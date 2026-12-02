@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CoachSync｜少年野球 同時並行練習プランナー</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans JP"', '"Inter"', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              800: '#162844',
+              900: '#0F1C30',
+            },
+            turf: {
+              50: '#F0FDF4',
+              100: '#DCFCE7',
+              600: '#16A34A',
+              700: '#15803D',
+              800: '#166534',
+            },
+            accent: {
+              500: '#F97316',
+              600: '#EA580C',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Noto Sans JP', 'Inter', sans-serif;
+      background-color: #F1F5F9;
+      color: #0F172A;
+    }
+
+    /* カスタムスクロールバー */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #E2E8F0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94A3B8;
+      border-radius: 9999px;
+    }
+
+    /* 印刷用スタイル（A4 1枚に美しく収める設定） */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 8mm;
+      }
+      body {
+        background: #FFFFFF !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        margin: 0;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #briefing-modal {
+        position: static !important;
+        inset: auto !important;
+        background: transparent !important;
+        padding: 0 !important;
+        display: block !important;
+        overflow: visible !important;
+      }
+      #briefing-sheet-container {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      #briefing-sheet {
+        border: 1.5px solid #1E293B !important;
+        padding: 12px !important;
+        font-size: 11px !important;
+        line-height: 1.35 !important;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- トースト通知（alert()代替） -->
+  <div id="toast-container" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ヘッダー -->
+  <header class="no-print bg-navy-900 text-white shadow-lg sticky top-0 z-30 border-b border-navy-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-turf-600 to-turf-800 flex items-center justify-center shadow-inner border border-turf-500/40 shrink-0">
+          <!-- 野球ボール＆戦術ボードアイコン SVG -->
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M6.5 6.5c2 2.5 2 8.5 0 11" stroke-dasharray="2 2" />
+            <path d="M17.5 6.5c-2 2.5-2 8.5 0 11" stroke-dasharray="2 2" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">CoachSync</h1>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-turf-700 text-turf-50 border border-turf-600">少年野球 同時並行プランナー</span>
+          </div>
+          <p class="text-xs text-slate-300 hidden sm:block">練習前日に「コーチの統一基準」と「選手の声かけ」を設計し、1枚シートで共有</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="openSavedPlansModal()" class="px-3 py-2 rounded-lg bg-navy-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 border border-slate-700">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" /></svg>
+          <span>保存履歴・振り返り</span>
+        </button>
+        <button onclick="loadSamplePreset()" class="px-3 py-2 rounded-lg bg-navy-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 border border-slate-700">
+          <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+          <span>サンプル読込</span>
+        </button>
+        <button onclick="copyLineText()" class="px-3.5 py-2 rounded-lg bg-turf-600 hover:bg-turf-700 text-white text-xs sm:text-sm font-bold shadow transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 5.82 2 10.53c0 4.21 3.74 7.74 8.79 8.41.34.07.81.23.93.52.1.26.07.67.03.94l-.15.9c-.05.27-.21 1.06.93.58 1.14-.48 6.16-3.63 8.41-6.21C22.43 13.99 22 12.31 22 10.53 22 5.82 17.52 2 12 2z"/></svg>
+          <span>LINE共有コピー</span>
+        </button>
+        <button onclick="openBriefingModal()" class="px-4 py-2 rounded-lg bg-accent-500 hover:bg-accent-600 text-white text-xs sm:text-sm font-extrabold shadow-md transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
+          <span>A4ブリーフィング出力</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- メインコンテンツ（編集画面） -->
+  <main class="no-print flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- 上部：基本設定 ＋ 負荷チェッカー ＋ グラウンド配置図 -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+      <!-- 1. 基本設定・全体テーマ（7カラム） -->
+      <section class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+            <h2 class="text-base font-extrabold text-navy-900 flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-navy-900 text-white text-xs flex items-center justify-center font-bold">1</span>
+              練習の枠組み＆コーチ間の「全体テーマ」設定
+            </h2>
+            <button onclick="saveCurrentPlan()" class="text-xs font-bold text-turf-700 hover:text-turf-800 bg-turf-50 hover:bg-turf-100 px-3 py-1.5 rounded-lg border border-turf-200 transition flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" /></svg>
+              プラン保存
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">練習日</label>
+              <input type="date" id="practice-date" onchange="updateState()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-turf-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">開始時刻</label>
+              <input type="time" id="start-time" value="09:30" onchange="updateState()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-turf-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">ステーション合計時間</label>
+              <select id="total-minutes" onchange="updateState()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-turf-600">
+                <option value="30">30分</option>
+                <option value="45" selected>45分（標準）</option>
+                <option value="60">60分</option>
+                <option value="75">75分</option>
+                <option value="90">90分</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">同時並行（班数）</label>
+              <select id="station-count" onchange="changeStationCount()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-navy-900 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-turf-600">
+                <option value="2">2班（2ローテ）</option>
+                <option value="3" selected>3班（3ローテ）</option>
+                <option value="4">4班（4ローテ）</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 自動計算タイムテーブルバー -->
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-navy-900 text-white text-xs font-extrabold">1ローテ <span id="per-rotation-min">15</span>分</span>
+              <span class="text-xs text-slate-500 font-medium">（移動・給水2分を含む目安）</span>
+            </div>
+            <div id="timetable-pills" class="flex flex-wrap items-center gap-1.5 text-xs font-bold text-slate-700">
+              <!-- JSで生成 -->
+            </div>
+          </div>
+
+          <!-- 今日の全体テーマ -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <label class="text-xs font-bold text-slate-700">今日の全体テーマ（分散するコーチ全員の共通目標）</label>
+              <div class="flex flex-wrap gap-1">
+                <button type="button" onclick="setThemePreset('スピードの中で正確に処理する（捕ってから1・2のリズム）')" class="text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-0.5 rounded-md font-medium transition">+ スピード＆正確性</button>
+                <button type="button" onclick="setThemePreset('一歩目の反応を早くし、仲間へ具体的な声を届ける')" class="text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-0.5 rounded-md font-medium transition">+ 一歩目＆声かけ</button>
+                <button type="button" onclick="setThemePreset('失敗を恐れず「攻めの姿勢（前への一歩）」を徹底する')" class="text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-0.5 rounded-md font-medium transition">+ 攻めの姿勢</button>
+              </div>
+            </div>
+            <input type="text" id="overall-theme" oninput="updateState()" placeholder="例：スピードの中で正確に処理する（捕ってから投げるまでを早く）" class="w-full rounded-xl border-2 border-turf-600/40 bg-turf-50/40 px-3.5 py-2.5 text-sm font-bold text-navy-900 focus:outline-none focus:border-turf-600" />
+          </div>
+        </div>
+
+        <!-- 負荷バランスチェッカー -->
+        <div id="balance-checker" class="mt-4 pt-3 border-t border-slate-100">
+          <!-- JSでリアルタイム描画 -->
+        </div>
+      </section>
+
+      <!-- 2. 簡易グラウンド配置図＆安全チェック（5カラム） -->
+      <section class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-3">
+          <h2 class="text-base font-extrabold text-navy-900 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-turf-700 text-white text-xs flex items-center justify-center font-bold">2</span>
+            グラウンド配置＆打球交錯チェック
+          </h2>
+          <span id="safety-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-turf-100 text-turf-800">配置OK</span>
+        </div>
+
+        <div class="flex-1 flex flex-col items-center justify-center bg-slate-50 rounded-xl p-3 border border-slate-200">
+          <!-- SVG 野球グラウンド図 -->
+          <svg id="field-svg" viewBox="0 0 360 260" class="w-full max-w-[340px] h-auto select-none">
+            <!-- 外野芝生 -->
+            <path d="M 180 235 L 25 110 A 210 210 0 0 1 335 110 Z" fill="#22C55E" fill-opacity="0.22" stroke="#16A34A" stroke-width="2"/>
+            <!-- 外野フェンスライン -->
+            <path d="M 25 110 A 210 210 0 0 1 335 110" fill="none" stroke="#15803D" stroke-width="3" stroke-linecap="round"/>
+            <!-- 内野土（ダイヤモンド） -->
+            <polygon points="180,225 115,165 180,105 245,165" fill="#D97706" fill-opacity="0.25" stroke="#B45309" stroke-width="1.5"/>
+            <!-- ファウルライン -->
+            <line x1="180" y1="235" x2="25" y2="110" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="180" y1="235" x2="335" y2="110" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <!-- ベース -->
+            <rect x="176" y="101" width="8" height="8" transform="rotate(45 180 105)" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+            <rect x="111" y="161" width="8" height="8" transform="rotate(45 115 165)" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+            <rect x="241" y="161" width="8" height="8" transform="rotate(45 245 165)" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+            <polygon points="180,232 175,227 175,222 185,222 185,227" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+            <!-- マウンド -->
+            <circle cx="180" cy="168" r="7" fill="#D97706" fill-opacity="0.4" stroke="#B45309" stroke-width="1"/>
+            <!-- バックネット裏エリア -->
+            <path d="M 145 246 Q 180 256 215 246" fill="none" stroke="#475569" stroke-width="2.5"/>
+            <text x="180" y="255" text-anchor="middle" font-size="9" fill="#64748B" font-weight="bold">バックネット・ベンチ側</text>
+
+            <!-- 動的ステーションマーカー描画レイヤー -->
+            <g id="field-markers"></g>
+          </svg>
+        </div>
+        <p id="safety-message" class="text-xs text-slate-600 mt-2.5 leading-relaxed">
+          ※ 各ステーションの場所を変更すると、上の図に自動配置され、同じエリアの重複や打球方向の交錯を検知します。
+        </p>
+      </section>
+    </div>
+
+    <!-- 中部：同時並行ステーション設計ボード -->
+    <section>
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-navy-900 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-accent-500 text-white text-xs flex items-center justify-center font-bold">3</span>
+            同時並行ステーション設計ボード（各班のメニュー・統一基準・声かけ）
+          </h2>
+          <p class="text-xs text-slate-600 mt-0.5">
+            同じ時間枠で各班が並行して練習し、時間ごとにローテーションします。<strong>「段階（Step）」</strong>を切り替えると次のレベルアップ基準に変化します。
+          </p>
+        </div>
+      </div>
+
+      <!-- ステーションカードコンテナ -->
+      <div id="stations-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- JSで動的生成 -->
+      </div>
+    </section>
+
+    <!-- 下部：班分けメモ＆練習後30秒振り返り -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-5 pb-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+        <h3 class="text-sm font-extrabold text-navy-900 mb-2 flex items-center gap-2">
+          <svg class="w-4 h-4 text-navy-800" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+          班分け・メンバーメモ（任意・シートに掲載）
+        </h3>
+        <textarea id="group-members" rows="3" oninput="updateState()" placeholder="例：&#10;A班（4名）：たろう、けんた、ゆうと、そうた&#10;B班（4名）：はるき、りく、あおい、みなと&#10;C班（4名）：だいち、れん、いつき、ひなた" class="w-full rounded-xl border border-slate-300 p-3 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-turf-600"></textarea>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-sm font-extrabold text-navy-900 flex items-center gap-2">
+            <svg class="w-4 h-4 text-accent-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+            練習後30秒振り返り・次回への申し送り
+          </h3>
+          <div class="flex items-center gap-1" id="rating-buttons">
+            <button type="button" onclick="setRating('◎ 狙い通り達成')" data-val="◎ 狙い通り達成" class="rating-btn text-xs px-2 py-1 rounded-lg border border-slate-200 hover:bg-turf-50 font-bold">◎ 達成</button>
+            <button type="button" onclick="setRating('○ 概ね良好')" data-val="○ 概ね良好" class="rating-btn text-xs px-2 py-1 rounded-lg border border-slate-200 hover:bg-turf-50 font-bold">○ 良好</button>
+            <button type="button" onclick="setRating('△ 要継続反復')" data-val="△ 要継続反復" class="rating-btn text-xs px-2 py-1 rounded-lg border border-slate-200 hover:bg-amber-50 font-bold">△ 継続</button>
+          </div>
+        </div>
+        <textarea id="reflection-note" rows="3" oninput="updateState()" placeholder="練習後に記録：選手同士の声かけは機能したか？次回どのステーションをStep2へ上げるか？" class="w-full rounded-xl border border-slate-300 p-3 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-accent-500"></textarea>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- A4ブリーフィングシート プレビュー＆印刷モーダル -->
+  <div id="briefing-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+    <div id="briefing-sheet-container" class="max-w-4xl mx-auto">
+      <!-- モーダル上部アクションバー（印刷時は非表示） -->
+      <div class="no-print bg-navy-900 text-white rounded-t-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 shadow-lg">
+        <div class="flex items-center gap-2">
+          <span class="text-sm font-extrabold">A4 1枚ブリーフィングシート プレビュー</span>
+          <span class="text-xs text-slate-300 hidden sm:inline">（印刷してバインダーに挟むか、スクショで共有）</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="copyLineText()" class="px-3 py-1.5 rounded-lg bg-turf-600 hover:bg-turf-700 text-xs font-bold transition">
+            LINE用テキストコピー
+          </button>
+          <button onclick="window.print()" class="px-4 py-1.5 rounded-lg bg-accent-500 hover:bg-accent-600 text-xs font-extrabold shadow transition flex items-center gap-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
+            <span>印刷 / PDF保存</span>
+          </button>
+          <button onclick="closeBriefingModal()" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-bold transition">
+            閉じる
+          </button>
+        </div>
+      </div>
+
+      <!-- 実際のA4ブリーフィングシート本体 -->
+      <div id="briefing-sheet" class="bg-white p-5 sm:p-7 rounded-b-2xl shadow-2xl border border-slate-300 text-slate-900">
+        <!-- JSで最新状態をレンダリング -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 保存履歴モーダル -->
+  <div id="saved-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-5 shadow-2xl border border-slate-200 max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-3">
+        <h3 class="text-base font-extrabold text-navy-900">保存済みの練習プラン・振り返り履歴</h3>
+        <button onclick="closeSavedPlansModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg px-2">&times;</button>
+      </div>
+      <div id="saved-plans-list" class="flex-1 overflow-y-auto space-y-2.5 pr-1">
+        <!-- JSで生成 -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 意図的練習ドリル図鑑データベース（Step1〜3段階設計＋コーチ基準＋選手声かけ）
+    // =========================================================================
+    const DRILL_LIBRARY = [
+      {
+        id: 'grounder_transfer',
+        category: '守備',
+        name: 'ゴロ捕球〜握り替え反復（近距離）',
+        armLoad: 1, // 1:低, 2:中, 3:高
+        staminaLoad: 2,
+        skillFocus: '捕球姿勢と握り替えスピード',
+        steps: {
+          1: {
+            label: 'Step 1：基本の型（正面・おへそ前）',
+            coachFocus: '打球の正面に入り、グラブを地面につけて「おへその前」で捕球する',
+            coachNg: '棒立ちで手先だけ出す／捕る瞬間に顔が上がる',
+            buddyWatch: '後ろに並んでいる子は「おへその前で捕れているか」を観察する',
+            buddyVoice: '「ナイス低い姿勢！」「おへそ前で捕れた！」'
+          },
+          2: {
+            label: 'Step 2：テンポ・反応（1・2のリズム）',
+            coachFocus: '捕ってから投げる形を作るまで「1・2」のリズムで素早く握り替える',
+            coachNg: '捕ってから一呼吸止まる／右手がグラブから離れている',
+            buddyWatch: '次の順番の子は「捕ってから右手がすぐボールに触れているか」を見る',
+            buddyVoice: '「握り替え早い！」「1・2のリズムいいよ！」'
+          },
+          3: {
+            label: 'Step 3：試合状況（左右一歩目＆送球ステップ）',
+            coachFocus: '左右に振られた打球に対し、右足→左足のステップで一塁方向へ勢いをつける',
+            coachNg: '横に流れて体勢が崩れたまま手投げになる',
+            buddyWatch: '観察役は「捕ったあとに一塁へステップできているか」を見る',
+            buddyVoice: '「ナイスステップ！」「今の足運び完璧！」'
+          }
+        }
+      },
+      {
+        id: 'fly_ball_dropstep',
+        category: '守備',
+        name: 'フライ追尾・背走ドロップステップ',
+        armLoad: 1,
+        staminaLoad: 3,
+        skillFocus: '打球判断と半身の背走',
+        steps: {
+          1: {
+            label: 'Step 1：基本の型（半身ターン・両手捕球）',
+            coachFocus: '合図と同時に半身になり、落下点へ先回りして「おでこの斜め前」で両手捕球',
+            coachNg: '正面を向いたまま後ろ歩きする（転倒・目測誤りの原因）',
+            buddyWatch: 'ペアの子は「スタート時にしっかり半身（横向き）になれたか」を見る',
+            buddyVoice: '「ターン早い！」「両手でしっかり捕れた！」'
+          },
+          2: {
+            label: 'Step 2：テンポ・反応（背走からの切り返し）',
+            coachFocus: '頭上を越える打球想定で背走し、視線をブレさせずに落下点で止まって捕る',
+            coachNg: '走りながらバンザイ捕球になる',
+            buddyWatch: '観察役は「捕る瞬間に足が止まって目線が安定しているか」を見る',
+            buddyVoice: '「ナイスバック！」「余裕あったよ！」'
+          },
+          3: {
+            label: 'Step 3：試合状況（声の優先権＆中継送球）',
+            coachFocus: '捕球前に大きな声で「オーライ！」を宣言し、捕球後すぐ内野方向へステップ',
+            coachNg: '無言で捕球する／捕ってから送球体制が遅れる',
+            buddyWatch: '次の順番の子は「捕る前にハッキリ声が出ていたか」をチェック',
+            buddyVoice: '「声バッチリ！」「ナイスコール！」'
+          }
+        }
+      },
+      {
+        id: 'relay_play',
+        category: '守備',
+        name: '3人一組・中継プレー（カットマン連携）',
+        armLoad: 2,
+        staminaLoad: 2,
+        skillFocus: '半身構えと一直線のライン作り',
+        steps: {
+          1: {
+            label: 'Step 1：基本の型（両手を上げて半身で待つ）',
+            coachFocus: '中継役は送球者と目標の一直線上に入り、両手を頭上に上げて半身で呼ぶ',
+            coachNg: '正面を向いて待つ（次の塁へ投げるのに時間がかかる）',
+            buddyWatch: '3人全員で「3人が一直線に並んでいるか」をお互い確認する',
+            buddyVoice: '「ライン一直線！」「両手見えてるよ！」'
+          },
+          2: {
+            label: 'Step 2：テンポ・反応（グラブ側へ流れてキャッチ）',
+            coachFocus: '中継役は自分の左側（グラブ側）で捕球し、止まらずに次の塁へ送球動作',
+            coachNg: '体の正面で止まって捕球し、足が止まる',
+            buddyWatch: '送球側は「中継役のグラブ側（左肩）を狙って投げられたか」を見る',
+            buddyVoice: '「左肩バッチリ！」「ターン速い！」'
+          },
+          3: {
+            label: 'Step 3：試合状況（カット指示の声かけ連動）',
+            coachFocus: '受け手（キャッチャー/内野役）が「カット！」か「スルー！」を声で指示する',
+            coachNg: '投げた後に誰も声をかけず、中継役が迷う',
+            buddyWatch: '全員で「ボールが飛んでいる間に次の指示の声が出たか」を確認',
+            buddyVoice: '「ナイス指示！」「声でつながった！」'
+          }
+        }
+      },
+      {
+        id: 'tee_batting_center',
+        category: '打撃',
+        name: '置きティー打撃（センター返し・軸足回転）',
+        armLoad: 1,
+        staminaLoad: 2,
+        skillFocus: 'レベルスイングと軸の回転',
+        steps: {
+          1: {
+            label: 'Step 1：基本の型（顔を残してセンター返し）',
+            coachFocus: '打った後もボールが置いてあった場所（ティー）を1秒見続け、センターへ強いライナー',
+            coachNg: '打つ瞬間に顔がピッチャー方向へ早く向く（ドアスイング）',
+            buddyWatch: '球置き役（ペア）は「打った瞬間にアゴが上がっていないか」を見る',
+            buddyVoice: '「顔残ってる！」「今のライナー最高！」'
+          },
+          2: {
+            label: 'Step 2：テンポ・反応（トップの割れと体重移動）',
+            coachFocus: '前足を踏み出した時にグリップを後ろに残し（割れ）、強いインパクトを作る',
+            coachNg: '前足と一緒に手も前に出てしまう（体が開く）',
+            buddyWatch: '観察役は「踏み出した足と手が同時に出ていないか」を見る',
+            buddyVoice: '「タメできてる！」「打球速い！」'
+          },
+          3: {
+            label: 'Step 3：試合状況（コース別打ち分け・高低対応）',
+            coachFocus: 'ティーの位置（高め/低め・内/外）を1球ずつ変え、ポイントの前後を意識して打つ',
+            coachNg: 'どのコースも同じポイントで無理やり引っ張る',
+            buddyWatch: '球置き役はコースを変えながら「逆方向に強い打球が飛んだか」を見る',
+            buddyVoice: '「ナイスコース打ち！」「逆方向強い！」'
+          }
+        }
+      },
+      {
+        id: 'continuous_tee',
+        category: '打撃',
+        name: '連続ティー打撃（スイング軌道＆体力）',
+        armLoad: 1,
+        staminaLoad: 3,
+        skillFocus: '連続スイングでの再現性と下半身主導',
+        steps: {
+          1: {
+            label: 'Step 1：基本の型（7割の力で同じ軌道10球）',
+            coachFocus: '力まず7割の力で、フィニッシュまで振り切ってすぐ次の構えに戻る',
+            coachNg: '振り終わりがふらつく／手打ちになってバットが下がる',
+            buddyWatch: 'トス役は「毎回同じ構えに戻ってから次をトスする」',
+            buddyVoice: '「リズムいいよ！」「あと3球、振り切ろう！」'
+          },
+          2: {
+            label: 'Step 2：テンポ・反応（2秒間隔のクイック連続）',
+            coachFocus: '2秒に1球のテンポで連続8球。疲れてきても腰の回転で打つ',
+            coachNg: '後半になると頭が突っ込んでゴロばかりになる',
+            buddyWatch: '次の打者は「後半でも頭の位置が動いていないか」を見て声をかける',
+            buddyVoice: '「頭動いてない！」「ラスト2球、腰で打とう！」'
+          },
+          3: {
+            label: 'Step 3：試合状況（緩急トス打ち分け）',
+            coachFocus: 'トス役が「普通のトス」と「山なり遅いトス」を混ぜ、前足で我慢して打つ',
+            coachNg: '遅いトスに体が前に泳いでしまう',
+            buddyWatch: 'トス役は「遅いトスを我慢して引きつけて打てたか」をチェック',
+            buddyVoice: '「ナイス我慢！」「引きつけて打てた！」'
+          }
+        }
+      },
+      {
+        id: 'bunt_control',
+        category: '打撃',
+        name: 'バント構えと打球殺し（3塁線・1塁線）',
+        armLoad: 1,
+        staminaLoad: 1,
+        skillFocus: '膝のクッションとバット角度',
+        steps: {
+          1: {
+            label: 'Step 1：基本の型（目線の高さ＋膝でクッション）',
+            coachFocus: 'バットを目線の高さに構え、手ではなく「膝の曲げ伸ばし」で高さを合わせる',
+            coachNg: 'バットを下げて手先でボールを押し出す',
+            buddyWatch: '観察役は「バットを前に突き出さず、膝で高さを合わせているか」を見る',
+            buddyVoice: '「膝使えてる！」「勢い殺せた！」'
+          },
+          2: {
+            label: 'Step 2：テンポ・反応（投球モーションで素早く構え）',
+            coachFocus: '投げ手が足を上げた瞬間にピボットターンで素早くバントの構えを作る',
+            coachNg: 'ボールが来てから慌てて構える',
+            buddyWatch: '次の順番の子は「ピッチャーが足を上げた瞬間に構えが完了しているか」を見る',
+            buddyVoice: '「構え早い！」「余裕あるよ！」'
+          },
+          3: {
+            label: 'Step 3：試合状況（3塁線・1塁線ターゲット転がし）',
+            coachFocus: 'ライン際に置いたマーカー（コーン）付近へ転がし、1バウンド目をフェアゾーン内に落とす',
+            coachNg: '強い打球になってピッチャー正面へ転がる',
+            buddyWatch: '全員で「マーカーの近くにピタッと止まったか」を拍手で盛り上げる',
+            buddyVoice: '「ナイスコース！」「完璧な送りバント！」'
+          }
+        }
+      },
+      {
+        id: 'quick_throw_accuracy',
+        category: '送球・捕球',
+        name: 'クイックスロー＆胸元ターゲット送球',
+        armLoad: 3,
+        staminaLoad: 1,
+        skillFocus: '回転の良い送球と持ち替えの速さ',
+        steps: {
+          1: {
+            label: 'Step 1：基本の型（相手の胸に構えたグラブへ）',
+            coachFocus: '10mの距離で、相手が構えたグラブ（胸の前）に真っ直ぐな回転で投げる',
+            coachNg: '肘が下がってシュート回転する／相手が動く位置に投げる',
+            buddyWatch: '受け手は胸に的を作り、「胸のグラブに収まったか」をすぐ伝える',
+            buddyVoice: '「ド真ん中！」「今の回転キレイ！」'
+          },
+          2: {
+            label: 'Step 2：テンポ・反応（捕球からリリース1.5秒）',
+            coachFocus: '捕球した瞬間から「1・2」でステップして投げる（球数制限：1人15球まで）',
+            coachNg: '急ぎすぎて肘が下がり、コントロールが乱れる',
+            buddyWatch: 'ペア同士で「急いでも相手の胸に届いているか」を確認し合う',
+            buddyVoice: '「早いのに正確！」「ナイスコントロール！」'
+          },
+          3: {
+            label: 'Step 3：試合状況（タイムトライアル10往復）',
+            coachFocus: 'ペアで10回連続ノーバウンド送球のタイムを計測（エラーしたらやり直し）',
+            coachNg: '受け手が雑に片手で捕ろうとして落とす',
+            buddyWatch: 'ペア同士で「両手で確実に捕ってすぐ投げる」声を掛け合う',
+            buddyVoice: '「両手キャッチ！」「いいテンポ、あと3回！」'
+          }
+        }
+      },
+      {
+        id: 'lead_steal_reaction',
+        category: '走塁・反応',
+        name: 'リード〜帰塁＆スタート反応ダッシュ',
+        armLoad: 0,
+        staminaLoad: 3,
+        skillFocus: '低い姿勢での重心移動と一歩目の爆発力',
+        steps: {
+          1: {
+            label: 'Step 1：基本の型（サイドステップ3歩＋帰塁）',
+            coachFocus: '頭の高さを変えずにサイドステップ3歩でリードし、合図で頭または足から素早く帰塁',
+            coachNg: 'リード中にピョンピョン跳ねて頭が上下する',
+            buddyWatch: '待機中の選手は「リード中に頭の位置が上下していないか」を見る',
+            buddyVoice: '「姿勢低い！」「帰塁速い！」'
+          },
+          2: {
+            label: 'Step 2：テンポ・反応（視覚・聴覚合図でのスタート）',
+            coachFocus: 'コーチ（投手役）の肩の向きを見て、牽制なら帰塁・投球なら二塁へスタート',
+            coachNg: 'スタートの瞬間に一度伸び上がってから走り出す',
+            buddyWatch: '観察役は「スタートの一歩目で頭が低く前に出ているか」を見る',
+            buddyVoice: '「一歩目爆発！」「低いスタートいいよ！」'
+          },
+          3: {
+            label: 'Step 3：試合状況（第2リード〜打球判断ダッシュ）',
+            coachFocus: '投球に合わせて第2リードを取り、ゴロならスタート・ライナーなら戻る判断',
+            coachNg: '打球を見ずに闇雲に走ってしまう',
+            buddyWatch: '仲間同士で「ライナーバック！」「ゴー！」とコーチャーの声を出す',
+            buddyVoice: '「ナイス判断！」「コーチャーの声聞こえた！」'
+          }
+        }
+      },
+      {
+        id: 'baserunning_turn',
+        category: '走塁・反応',
+        name: 'ベースランニング（膨らみ＆インコーナー踏み）',
+        armLoad: 0,
+        staminaLoad: 3,
+        skillFocus: '減速しない走路取りとベース踏み',
+        steps: {
+          1: {
+            label: 'Step 1：基本の型（3歩手前の膨らみ・左足踏み）',
+            coachFocus: 'ベースの3歩手前から外へ膨らみ、ベースの「内側の角」を左足で踏んで最短距離を走る',
+            coachNg: 'ベースに向かって直線で走り、大きく外へ膨らんでしまう',
+            buddyWatch: '待機組は「ベースの3歩手前から膨らみを作れているか」を見る',
+            buddyVoice: '「膨らみ完璧！」「スピード落ちてない！」'
+          },
+          2: {
+            label: 'Step 2：テンポ・反応（一塁駆け抜け vs 二塁狙い判断）',
+            coachFocus: '打席から全力疾走し、ベース手前のコーチの指示（駆け抜け or ターン）に瞬時に反応',
+            coachNg: 'ベースを踏む前に減速してしまう',
+            buddyWatch: 'ベンチ側の子は「ベースを通過するまで全力が緩んでいないか」を見る',
+            buddyVoice: '「最後まで全力！」「ナイスターン！」'
+          },
+          3: {
+            label: 'Step 3：試合状況（2人同時追いかけ走塁リレー）',
+            coachFocus: '一塁と三塁から同時スタートし、次の塁を陥れるスピード感で周回する',
+            coachNg: 'ベースを踏む時に視線が下を向いてバランスを崩す',
+            buddyWatch: 'チーム全員で「ナイスラン！」と手拍子・声かけで本番の雰囲気を作る',
+            buddyVoice: '「ナイスラン！」「次の塁狙えてる！」'
+          }
+        }
+      }
+    ];
+
+    // 配置エリア定義（SVG座標＆危険ゾーン分類付き）
+    const FIELD_AREAS = [
+      { id: 'infield_diamond', name: '内野ダイヤモンド（三遊間・二遊間）', x: 180, y: 155, zone: 'infield', color: '#2563EB' },
+      { id: 'first_base_area', name: '一塁側ファウルグラウンド', x: 280, y: 185, zone: 'right_foul', color: '#16A34A' },
+      { id: 'third_base_area', name: '三塁側ファウルグラウンド', x: 80, y: 185, zone: 'left_foul', color: '#EA580C' },
+      { id: 'outfield_left', name: '外野レフト側エリア', x: 105, y: 95, zone: 'outfield_l', color: '#9333EA' },
+      { id: 'outfield_right', name: '外野ライト側エリア', x: 255, y: 95, zone: 'outfield_r', color: '#0891B2' },
+      { id: 'backstop_net', name: 'バックネット前（ティー打撃用）', x: 180, y: 222, zone: 'backstop', color: '#DC2626' }
+    ];
+
+    const STATION_LABELS = ['A班', 'B班', 'C班', 'D班'];
+    const STATION_COLORS = [
+      { badge: 'bg-blue-600', border: 'border-blue-600', light: 'bg-blue-50', text: 'text-blue-800', hex: '#2563EB' },
+      { badge: 'bg-turf-600', border: 'border-turf-600', light: 'bg-turf-50', text: 'text-turf-800', hex: '#16A34A' },
+      { badge: 'bg-accent-500', border: 'border-accent-500', light: 'bg-orange-50', text: 'text-orange-800', hex: '#EA580C' },
+      { badge: 'bg-purple-600', border: 'border-purple-600', light: 'bg-purple-50', text: 'text-purple-800', hex: '#9333EA' }
+    ];
+
+    // =========================================================================
+    // 2. アプリケーション状態管理
+    // =========================================================================
+    let appState = {
+      id: null,
+      practiceDate: new Date().toISOString().split('T')[0],
+      startTime: '09:30',
+      totalMinutes: 45,
+      stationCount: 3,
+      overallTheme: 'スピードの中で正確に処理する（捕ってから1・2のリズム）',
+      stations: [],
+      groupMembers: 'A班（4名）：たろう、けんた、ゆうと、そうた\nB班（4名）：はるき、りく、あおい、みなと\nC班（4名）：だいち、れん、いつき、ひなた',
+      reflectionNote: '',
+      rating: ''
+    };
+
+    // 初期ステーション生成ヘルパー
+    function createStationFromDrill(index, drillId, step = 1, coachName = '', areaId = '') {
+      const drill = DRILL_LIBRARY.find(d => d.id === drillId) || DRILL_LIBRARY[0];
+      const stepData = drill.steps[step];
+      const defaultAreas = ['infield_diamond', 'backstop_net', 'outfield_right', 'third_base_area'];
+      const defaultCoaches = ['田中コーチ', '佐藤コーチ', '鈴木コーチ', '高橋コーチ'];
+
+      return {
+        label: STATION_LABELS[index],
+        coachName: coachName || defaultCoaches[index] || `${STATION_LABELS[index]}担当コーチ`,
+        areaId: areaId || defaultAreas[index] || 'infield_diamond',
+        drillId: drill.id,
+        customDrillName: drill.name,
+        category: drill.category,
+        step: step,
+        coachFocus: stepData.coachFocus,
+        coachNg: stepData.coachNg,
+        buddyWatch: stepData.buddyWatch,
+        buddyVoice: stepData.buddyVoice,
+        armLoad: drill.armLoad,
+        staminaLoad: drill.staminaLoad
+      };
+    }
+
+    // サンプル読込（最もバランスの取れた3班構成）
+    function loadSamplePreset(silent = false) {
+      appState = {
+        id: 'sample_' + Date.now(),
+        practiceDate: new Date().toISOString().split('T')[0],
+        startTime: '09:30',
+        totalMinutes: 45,
+        stationCount: 3,
+        overallTheme: 'スピードの中で正確に処理する（捕ってから1・2のリズム）',
+        stations: [
+          createStationFromDrill(0, 'grounder_transfer', 2, '田中コーチ', 'infield_diamond'),
+          createStationFromDrill(1, 'tee_batting_center', 1, '佐藤コーチ', 'backstop_net'),
+          createStationFromDrill(2, 'lead_steal_reaction', 2, '鈴木コーチ', 'outfield_right')
+        ],
+        groupMembers: 'A班（4名）：たろう、けんた、ゆうと、そうた\nB班（4名）：はるき、りく、あおい、みなと\nC班（4名）：だいち、れん、いつき、ひなた',
+        reflectionNote: '',
+        rating: ''
+      };
+      syncInputsFromState();
+      renderAll();
+      if (!silent) {
+        showToast('バランス重視のサンプルプラン（守備・打撃・走塁）を読み込みました');
+      }
+    }
+
+    // =========================================================================
+    // 3. UI同期＆レンダリングロジック
+    // =========================================================================
+    function syncInputsFromState() {
+      document.getElementById('practice-date').value = appState.practiceDate;
+      document.getElementById('start-time').value = appState.startTime;
+      document.getElementById('total-minutes').value = appState.totalMinutes;
+      document.getElementById('station-count').value = appState.stationCount;
+      document.getElementById('overall-theme').value = appState.overallTheme;
+      document.getElementById('group-members').value = appState.groupMembers;
+      document.getElementById('reflection-note').value = appState.reflectionNote;
+
+      document.querySelectorAll('.rating-btn').forEach(btn => {
+        if (btn.dataset.val === appState.rating) {
+          btn.classList.add('bg-navy-900', 'text-white', 'border-navy-900');
+        } else {
+          btn.classList.remove('bg-navy-900', 'text-white', 'border-navy-900');
+        }
+      });
+    }
+
+    function updateState() {
+      appState.practiceDate = document.getElementById('practice-date').value;
+      appState.startTime = document.getElementById('start-time').value;
+      appState.totalMinutes = parseInt(document.getElementById('total-minutes').value, 10);
+      appState.overallTheme = document.getElementById('overall-theme').value;
+      appState.groupMembers = document.getElementById('group-members').value;
+      appState.reflectionNote = document.getElementById('reflection-note').value;
+      renderTimetable();
+    }
+
+    function setThemePreset(text) {
+      appState.overallTheme = text;
+      document.getElementById('overall-theme').value = text;
+      showToast('全体テーマを設定しました');
+    }
+
+    function setRating(val) {
+      appState.rating = (appState.rating === val) ? '' : val;
+      syncInputsFromState();
+    }
+
+    function changeStationCount() {
+      const newCount = parseInt(document.getElementById('station-count').value, 10);
+      const defaultDrills = ['grounder_transfer', 'tee_batting_center', 'lead_steal_reaction', 'bunt_control'];
+      while (appState.stations.length < newCount) {
+        const idx = appState.stations.length;
+        appState.stations.push(createStationFromDrill(idx, defaultDrills[idx] || 'grounder_transfer', 1));
+      }
+      if (appState.stations.length > newCount) {
+        appState.stations = appState.stations.slice(0, newCount);
+      }
+      appState.stationCount = newCount;
+      renderAll();
+    }
+
+    // タイムテーブル計算
+    function calculateRotations() {
+      const perMin = Math.floor(appState.totalMinutes / appState.stationCount);
+      const [hStr, mStr] = (appState.startTime || '09:30').split(':');
+      let currentMins = parseInt(hStr, 10) * 60 + parseInt(mStr, 10);
+
+      const slots = [];
+      for (let i = 0; i < appState.stationCount; i++) {
+        const startH = String(Math.floor(currentMins / 60)).padStart(2, '0');
+        const startM = String(currentMins % 60).padStart(2, '0');
+        const endMins = currentMins + perMin;
+        const endH = String(Math.floor(endMins / 60)).padStart(2, '0');
+        const endM = String(endMins % 60).padStart(2, '0');
+        slots.push({
+          round: i + 1,
+          start: `${startH}:${startM}`,
+          end: `${endH}:${endM}`,
+          duration: perMin
+        });
+        currentMins = endMins;
+      }
+      return { perMin, slots };
+    }
+
+    function renderTimetable() {
+      const { perMin, slots } = calculateRotations();
+      document.getElementById('per-rotation-min').textContent = perMin;
+
+      const pillsContainer = document.getElementById('timetable-pills');
+      pillsContainer.innerHTML = slots.map(s => `
+        <span class="px-2 py-1 rounded-md bg-white border border-slate-200 shadow-2xs">
+          <strong class="text-navy-900">R${s.round}</strong> ${s.start}〜${s.end}
+        </span>
+      `).join('');
+    }
+
+    // 負荷バランスチェッカー描画
+    function renderBalanceChecker() {
+      const container = document.getElementById('balance-checker');
+      const highArmCount = appState.stations.filter(s => s.armLoad >= 2).length;
+      const categories = [...new Set(appState.stations.map(s => s.category))];
+      const totalArm = appState.stations.reduce((acc, s) => acc + s.armLoad, 0);
+      const totalStamina = appState.stations.reduce((acc, s) => acc + s.staminaLoad, 0);
+
+      let adviceHtml = '';
+      if (highArmCount >= 2) {
+        adviceHtml = `
+          <div class="flex items-start gap-2 text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-2.5">
+            <span class="font-extrabold shrink-0">⚠️ 肩肘注意：</span>
+            <span>送球負荷が高いメニューが${highArmCount}つ重なっています。ローテーションで連続投球になるため、1つを「打撃」または「走塁」に変えると肩肘を守れます。</span>
+          </div>`;
+      } else if (categories.length === 1 && appState.stations.length > 1) {
+        adviceHtml = `
+          <div class="flex items-start gap-2 text-xs text-sky-800 bg-sky-50 border border-sky-200 rounded-xl p-2.5">
+            <span class="font-extrabold shrink-0">💡 構成ヒント：</span>
+            <span>全班が「${categories[0]}」になっています。異なる要素（例：守備＋打撃＋走塁）を組み合わせると集中力が持続します。</span>
+          </div>`;
+      } else {
+        adviceHtml = `
+          <div class="flex items-start gap-2 text-xs text-turf-800 bg-turf-50 border border-turf-200 rounded-xl p-2.5">
+            <span class="font-extrabold shrink-0">✅ 最適バランス：</span>
+            <span>運動・技術・肩肘負荷が分散されています。全ローテーションを通しても集中力とフォームの質を保てる構成です。</span>
+          </div>`;
+      }
+
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-bold text-slate-600">全体負荷バランス自動診断</span>
+          <div class="flex items-center gap-3 text-xs font-bold">
+            <span class="text-slate-700">肩肘負荷: <strong class="${highArmCount >= 2 ? 'text-amber-600' : 'text-turf-700'}">${totalArm} / ${appState.stationCount * 3}</strong></span>
+            <span class="text-slate-700">運動量: <strong class="text-navy-900">${totalStamina} / ${appState.stationCount * 3}</strong></span>
+          </div>
+        </div>
+        ${adviceHtml}
+      `;
+    }
+
+    // ミニグラウンド配置図＆安全チェック描画
+    function renderFieldMap() {
+      const markersGroup = document.getElementById('field-markers');
+      const areaUsage = {};
+      let conflictFound = false;
+
+      let svgContent = '';
+      appState.stations.forEach((st, idx) => {
+        const area = FIELD_AREAS.find(a => a.id === st.areaId) || FIELD_AREAS[0];
+        const color = STATION_COLORS[idx].hex;
+
+        if (areaUsage[area.id]) {
+          conflictFound = true;
+        }
+        areaUsage[area.id] = (areaUsage[area.id] || 0) + 1;
+
+        // 重なった場合に少しずらす
+        const offset = (areaUsage[area.id] - 1) * 18;
+        const cx = area.x + offset;
+        const cy = area.y - offset * 0.5;
+
+        svgContent += `
+          <g transform="translate(${cx}, ${cy})">
+            <circle r="16" fill="${color}" fill-opacity="0.22" stroke="${color}" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <circle r="11" fill="${color}" stroke="#FFFFFF" stroke-width="1.5"/>
+            <text y="3.5" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#FFFFFF">${STATION_LABELS[idx].replace('班', '')}</text>
+            <rect x="-28" y="13" width="56" height="13" rx="3" fill="#0F1C30" fill-opacity="0.88"/>
+            <text y="22" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#FFFFFF">${escapeHtml(st.coachName.slice(0, 6))}</text>
+          </g>
+        `;
+      });
+
+      markersGroup.innerHTML = svgContent;
+
+      const badge = document.getElementById('safety-badge');
+      const msg = document.getElementById('safety-message');
+      if (conflictFound) {
+        badge.textContent = '⚠️ エリア重複あり';
+        badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800';
+        msg.innerHTML = '<strong class="text-amber-700">注意：</strong>同じエリアに複数のステーションが配置されています。打球や送球が交錯しないよう配置を分けるか、防球ネットを挟んでください。';
+      } else {
+        badge.textContent = '✅ 配置・安全OK';
+        badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-turf-100 text-turf-800';
+        msg.textContent = '各ステーションが独立したエリアに配置されており、同時進行でも安全に反復練習を行えます。';
+      }
+    }
+
+    // ステーション設計ボード描画
+    function renderStations() {
+      const grid = document.getElementById('stations-grid');
+      grid.className = appState.stationCount === 2
+        ? 'grid grid-cols-1 md:grid-cols-2 gap-5'
+        : appState.stationCount === 4
+          ? 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4'
+          : 'grid grid-cols-1 lg:grid-cols-3 gap-5';
+
+      grid.innerHTML = appState.stations.map((st, idx) => {
+        const theme = STATION_COLORS[idx];
+        const currentDrill = DRILL_LIBRARY.find(d => d.id === st.drillId);
+
+        // ドリル選択肢生成（カテゴリ別グループ化）
+        const categories = ['守備', '打撃', '送球・捕球', '走塁・反応'];
+        const drillOptionsHtml = categories.map(cat => {
+          const items = DRILL_LIBRARY.filter(d => d.category === cat);
+          return `<optgroup label="【${cat}】">
+            ${items.map(d => `<option value="${d.id}" ${d.id === st.drillId ? 'selected' : ''}>${d.name}</option>`).join('')}
+          </optgroup>`;
+        }).join('');
+
+        const areaOptionsHtml = FIELD_AREAS.map(a =>
+          `<option value="${a.id}" ${a.id === st.areaId ? 'selected' : ''}>${a.name}</option>`
+        ).join('');
+
+        return `
+          <article class="bg-white rounded-2xl shadow-sm border-2 ${theme.border} overflow-hidden flex flex-col">
+            <!-- カードヘッダー -->
+            <div class="${theme.badge} text-white px-4 py-3 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-white/20 font-black text-sm tracking-wide">${st.label}</span>
+                <span class="text-xs font-bold opacity-90">${st.category}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-bold bg-black/25 px-2 py-0.5 rounded-md">
+                  肩負荷: ${'●'.repeat(st.armLoad)}${'○'.repeat(3 - st.armLoad)}
+                </span>
+              </div>
+            </div>
+
+            <div class="p-4 space-y-3.5 flex-1 flex flex-col">
+              <!-- 担当コーチ & 配置場所 -->
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-500 mb-1">担当コーチ</label>
+                  <input type="text" value="${escapeHtml(st.coachName)}"
+                    oninput="updateStationField(${idx}, 'coachName', this.value)"
+                    placeholder="例：田中コーチ"
+                    class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-bold text-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-500 mb-1">配置エリア</label>
+                  <select onchange="updateStationField(${idx}, 'areaId', this.value)"
+                    class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-navy-800">
+                    ${areaOptionsHtml}
+                  </select>
+                </div>
+              </div>
+
+              <!-- ドリル選択 -->
+              <div>
+                <label class="block text-[11px] font-bold text-slate-500 mb-1">意図的練習ドリル（図鑑から選択）</label>
+                <select onchange="changeStationDrill(${idx}, this.value)"
+                  class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-extrabold text-navy-900 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-turf-600">
+                  ${drillOptionsHtml}
+                </select>
+                <input type="text" value="${escapeHtml(st.customDrillName)}"
+                  oninput="updateStationField(${idx}, 'customDrillName', this.value)"
+                  placeholder="メニュー名を微調整できます"
+                  class="mt-1.5 w-full rounded-lg border border-slate-200 px-2.5 py-1 text-xs text-slate-700 focus:outline-none focus:border-slate-400" />
+              </div>
+
+              <!-- レベルアップ段階（Step1〜3切り替え） -->
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="text-[11px] font-bold text-slate-600">レベルアップ段階（プログレッション）</label>
+                  <span class="text-[10px] font-bold ${theme.text}">切替で基準自動更新</span>
+                </div>
+                <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl">
+                  ${[1, 2, 3].map(stepNum => {
+                    const active = st.step === stepNum;
+                    const stepTitles = ['Step1 基本型', 'Step2 反応・速さ', 'Step3 試合判断'];
+                    return `<button type="button" onclick="changeStationStep(${idx}, ${stepNum})"
+                      class="py-1.5 px-1 rounded-lg text-[11px] font-extrabold transition ${active ? 'bg-navy-900 text-white shadow-xs' : 'text-slate-600 hover:bg-white/70'}">
+                      ${stepTitles[stepNum - 1]}
+                    </button>`;
+                  }).join('')}
+                </div>
+              </div>
+
+              <!-- コーチ間の統一指導基準ボックス -->
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2">
+                <div class="flex items-center gap-1.5 text-xs font-extrabold text-navy-900">
+                  <span class="w-2 h-2 rounded-full bg-navy-900"></span>
+                  コーチ陣の統一指導ポイント（1点集中）
+                </div>
+                <textarea rows="2" oninput="updateStationField(${idx}, 'coachFocus', this.value)"
+                  class="w-full rounded-lg border border-slate-200 bg-white p-2 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-1 focus:ring-navy-800">${escapeHtml(st.coachFocus)}</textarea>
+                <div>
+                  <label class="block text-[10px] font-bold text-rose-700 mb-0.5">見逃さないNG例（全コーチ共通チェック）</label>
+                  <input type="text" value="${escapeHtml(st.coachNg)}"
+                    oninput="updateStationField(${idx}, 'coachNg', this.value)"
+                    class="w-full rounded-lg border border-rose-200 bg-rose-50/50 px-2.5 py-1 text-xs text-rose-900 focus:outline-none" />
+                </div>
+              </div>
+
+              <!-- 選手同士の声かけミッション（バディ・チェック） -->
+              <div class="rounded-xl bg-turf-50 border border-turf-200 p-3 space-y-2 mt-auto">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-turf-800 flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-turf-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" /></svg>
+                    選手同士の声かけミッション
+                  </span>
+                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-turf-200/70 text-turf-900">待機中・ペア用</span>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-turf-800 mb-0.5">観察するポイント（何を見るか）</label>
+                  <textarea rows="2" oninput="updateStationField(${idx}, 'buddyWatch', this.value)"
+                    class="w-full rounded-lg border border-turf-200 bg-white p-2 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-turf-600">${escapeHtml(st.buddyWatch)}</textarea>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-turf-800 mb-0.5">具体的な声かけワード例</label>
+                  <input type="text" value="${escapeHtml(st.buddyVoice)}"
+                    oninput="updateStationField(${idx}, 'buddyVoice', this.value)"
+                    class="w-full rounded-lg border border-turf-300 bg-white px-2.5 py-1.5 text-xs font-extrabold text-turf-900 focus:outline-none" />
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function updateStationField(idx, field, value) {
+      appState.stations[idx][field] = value;
+      if (field === 'areaId' || field === 'coachName') {
+        renderFieldMap();
+      }
+    }
+
+    function changeStationDrill(idx, drillId) {
+      const current = appState.stations[idx];
+      appState.stations[idx] = createStationFromDrill(idx, drillId, 1, current.coachName, current.areaId);
+      renderAll();
+      showToast(`${STATION_LABELS[idx]}のメニューを更新しました`);
+    }
+
+    function changeStationStep(idx, stepNum) {
+      const current = appState.stations[idx];
+      const drill = DRILL_LIBRARY.find(d => d.id === current.drillId);
+      if (drill && drill.steps[stepNum]) {
+        const sData = drill.steps[stepNum];
+        current.step = stepNum;
+        current.coachFocus = sData.coachFocus;
+        current.coachNg = sData.coachNg;
+        current.buddyWatch = sData.buddyWatch;
+        current.buddyVoice = sData.buddyVoice;
+        renderStations();
+        showToast(`${STATION_LABELS[idx]}を Step ${stepNum} の指導基準へ切り替えました`);
+      }
+    }
+
+    function renderAll() {
+      renderTimetable();
+      renderBalanceChecker();
+      renderFieldMap();
+      renderStations();
+    }
+
+    // =========================================================================
+    // 4. アウトプット機能（A4ブリーフィングシート＆LINE共有テキスト）
+    // =========================================================================
+    function openBriefingModal() {
+      const { perMin, slots } = calculateRotations();
+      const sheet = document.getElementById('briefing-sheet');
+
+      // タイムテーブル表（どの班が何ラウンド目にどこへ行くか）
+      const rotationMatrixRows = slots.map((slot, rIdx) => {
+        const cells = appState.stations.map((st, sIdx) => {
+          // ローテーション：ラウンドが進むごとに班が次のステーションへ移動
+          const groupIdx = (sIdx + rIdx) % appState.stationCount;
+          return `<td class="border border-slate-300 px-2 py-1 text-center font-bold text-slate-800">${STATION_LABELS[groupIdx]}</td>`;
+        }).join('');
+
+        return `
+          <tr>
+            <td class="border border-slate-300 px-2 py-1 font-extrabold bg-slate-50 text-center">R${slot.round}（${slot.start}〜${slot.end}）</td>
+            ${cells}
+          </tr>
+        `;
+      }).join('');
+
+      const stationColsHtml = appState.stations.map((st, idx) => {
+        const area = FIELD_AREAS.find(a => a.id === st.areaId);
+        const theme = STATION_COLORS[idx];
+        return `
+          <div class="border-2 ${theme.border} rounded-xl overflow-hidden flex flex-col">
+            <div class="${theme.badge} text-white px-3 py-1.5 flex items-center justify-between">
+              <span class="font-black text-sm">${st.label}エリア（担当：${escapeHtml(st.coachName)}）</span>
+              <span class="text-[11px] font-bold bg-black/25 px-2 py-0.5 rounded">Step ${st.step}</span>
+            </div>
+            <div class="p-2.5 space-y-2 text-xs flex-1">
+              <div class="border-b border-slate-200 pb-1.5">
+                <div class="text-[10px] font-bold text-slate-500">場所：${area ? area.name : ''}</div>
+                <div class="font-black text-sm text-navy-900 mt-0.5">${escapeHtml(st.customDrillName)}</div>
+              </div>
+
+              <div class="bg-slate-50 p-2 rounded-lg border border-slate-200">
+                <div class="font-extrabold text-navy-900 text-[11px] mb-0.5">■ コーチ統一指導ポイント</div>
+                <p class="font-semibold text-slate-800 leading-snug">${escapeHtml(st.coachFocus)}</p>
+                <p class="text-[11px] text-rose-700 font-bold mt-1">× NG例：${escapeHtml(st.coachNg)}</p>
+              </div>
+
+              <div class="bg-turf-50 p-2 rounded-lg border border-turf-200">
+                <div class="font-extrabold text-turf-900 text-[11px] mb-0.5">■ 選手同士の声かけミッション</div>
+                <p class="text-slate-700 leading-snug mb-1">${escapeHtml(st.buddyWatch)}</p>
+                <div class="bg-white border border-turf-300 rounded px-2 py-1 font-extrabold text-turf-900 text-center">
+                  ${escapeHtml(st.buddyVoice)}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // SVGグラウンド図のクローン（ブリーフィングシート埋め込み用）
+      const svgInner = document.getElementById('field-svg').innerHTML;
+
+      sheet.innerHTML = `
+        <!-- シートヘッダー -->
+        <div class="flex flex-wrap items-end justify-between border-b-2 border-navy-900 pb-2.5 mb-3 gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="bg-navy-900 text-white text-[10px] font-black px-2 py-0.5 rounded uppercase tracking-wider">CoachSync Briefing Sheet</span>
+              <span class="text-xs font-bold text-slate-600">練習日：${appState.practiceDate}（${appState.startTime}〜 / 計${appState.totalMinutes}分）</span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-black text-navy-900 mt-1">
+              全体テーマ：${escapeHtml(appState.overallTheme || '未設定')}
+            </h2>
+          </div>
+          <div class="text-right text-[11px] font-bold text-slate-600">
+            <div>1ローテ：${perMin}分 × ${appState.stationCount}回転</div>
+            <div>※開始冒頭30秒で「選手の声かけミッション」を伝える</div>
+          </div>
+        </div>
+
+        <!-- 上段：ローテーション時間割 ＋ ミニ配置図 -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 mb-3">
+          <div class="sm:col-span-8">
+            <div class="text-xs font-extrabold text-navy-900 mb-1">■ ローテーション進行表（時間になったら笛で一斉移動）</div>
+            <table class="w-full border-collapse text-xs">
+              <thead>
+                <tr class="bg-navy-900 text-white">
+                  <th class="border border-slate-400 px-2 py-1">時間帯</th>
+                  ${appState.stations.map(st => `<th class="border border-slate-400 px-2 py-1">${escapeHtml(st.coachName)}（${escapeHtml(st.customDrillName.slice(0, 10))}…）</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody>
+                ${rotationMatrixRows}
+              </tbody>
+            </table>
+          </div>
+          <div class="sm:col-span-4 border border-slate-300 rounded-xl p-1.5 flex flex-col items-center justify-center bg-slate-50">
+            <div class="text-[10px] font-extrabold text-slate-600 mb-0.5">グラウンド配置図</div>
+            <svg viewBox="0 0 360 260" class="w-full max-w-[190px] h-auto">${svgInner}</svg>
+          </div>
+        </div>
+
+        <!-- 中段：各ステーションの統一指導基準＆声かけミッション -->
+        <div class="grid grid-cols-1 ${appState.stationCount === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'} gap-3 mb-3">
+          ${stationColsHtml}
+        </div>
+
+        <!-- 下段：班分けメンバー ＋ 現場手書き振り返り欄 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div class="border border-slate-300 rounded-xl p-2.5 bg-slate-50">
+            <div class="text-xs font-extrabold text-navy-900 mb-1">■ 班分けメンバー</div>
+            <pre class="text-xs font-sans whitespace-pre-wrap text-slate-800 leading-relaxed">${escapeHtml(appState.groupMembers || '（当日現地で均等割り振り）')}</pre>
+          </div>
+          <div class="border border-slate-300 rounded-xl p-2.5">
+            <div class="text-xs font-extrabold text-navy-900 mb-1">■ 練習後メモ（達成度・次回Stepアップ候補）</div>
+            <div class="text-xs text-slate-700 min-h-[48px] whitespace-pre-wrap">${escapeHtml(appState.reflectionNote || '□ 選手同士の声かけは機能したか？\n□ 次回Step2へ進めるメニュー：')}</div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('briefing-modal').classList.remove('hidden');
+    }
+
+    function closeBriefingModal() {
+      document.getElementById('briefing-modal').classList.add('hidden');
+    }
+
+    // LINE共有用テキスト生成＆クリップボードコピー（iFrame安全対応）
+    function copyLineText() {
+      const { perMin, slots } = calculateRotations();
+      const lines = [];
+      lines.push(`⚾【練習ブリーフィング共有】${appState.practiceDate}`);
+      lines.push(`⏰ 時間：${appState.startTime}〜（${perMin}分 × ${appState.stationCount}ローテ＝計${appState.totalMinutes}分）`);
+      lines.push(`🎯 全体テーマ：${appState.overallTheme}`);
+      lines.push(`━━━━━━━━━━━━━━`);
+
+      appState.stations.forEach((st, idx) => {
+        const area = FIELD_AREAS.find(a => a.id === st.areaId);
+        lines.push(`【${st.label}担当：${st.coachName}】`);
+        lines.push(`📍場所：${area ? area.name : ''}`);
+        lines.push(`📋メニュー：${st.customDrillName}（Step${st.step}）`);
+        lines.push(`👀コーチ統一基準：${st.coachFocus}`);
+        lines.push(`⚠️NG例：${st.coachNg}`);
+        lines.push(`🗣️選手の声かけ：${st.buddyWatch} → ${st.buddyVoice}`);
+        lines.push(`--------------`);
+      });
+
+      lines.push(`🔄 ローテーション時間割`);
+      slots.forEach((s, rIdx) => {
+        const order = appState.stations.map((_, sIdx) => {
+          const gIdx = (sIdx + rIdx) % appState.stationCount;
+          return `${appState.stations[sIdx].coachName}←${STATION_LABELS[gIdx]}`;
+        }).join(' / ');
+        lines.push(`・R${s.round}(${s.start}〜)：${order}`);
+      });
+
+      if (appState.groupMembers.trim()) {
+        lines.push(`━━━━━━━━━━━━━━`);
+        lines.push(`👥 班分け`);
+        lines.push(appState.groupMembers.trim());
+      }
+
+      const fullText = lines.join('\n');
+      copyTextFallback(fullText);
+    }
+
+    function copyTextFallback(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('LINE共有用テキストをコピーしました！そのままグループに貼り付けられます');
+      } catch (err) {
+        showToast('コピーに失敗しました。ブラウザの権限をご確認ください', true);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // =========================================================================
+    // 5. ローカルストレージ保存＆履歴機能
+    // =========================================================================
+    const STORAGE_KEY = 'coachsync_saved_plans_v1';
+
+    function getSavedPlans() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCurrentPlan() {
+      const plans = getSavedPlans();
+      const planToSave = {
+        ...JSON.parse(JSON.stringify(appState)),
+        id: 'plan_' + Date.now(),
+        savedAt: new Date().toLocaleString('ja-JP', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+      };
+      plans.unshift(planToSave);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(plans.slice(0, 20)));
+      showToast('現在の練習プランと振り返りを保存しました');
+    }
+
+    function openSavedPlansModal() {
+      const list = document.getElementById('saved-plans-list');
+      const plans = getSavedPlans();
+
+      if (plans.length === 0) {
+        list.innerHTML = `<p class="text-sm text-slate-500 text-center py-8">まだ保存されたプランはありません。<br>右上の「プラン保存」から記録できます。</p>`;
+      } else {
+        list.innerHTML = plans.map((p, index) => `
+          <div class="border border-slate-200 rounded-xl p-3 hover:border-turf-500 transition bg-slate-50/60">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-xs font-extrabold text-navy-900">${p.practiceDate}（${p.stationCount}班 / ${p.totalMinutes}分）</span>
+              <span class="text-[11px] text-slate-400">保存: ${p.savedAt}</span>
+            </div>
+            <div class="text-xs font-bold text-turf-800 mb-1.5">テーマ：${escapeHtml(p.overallTheme)}</div>
+            <div class="text-[11px] text-slate-600 mb-2">
+              メニュー：${p.stations.map(s => `${s.customDrillName}(Step${s.step})`).join(' / ')}
+            </div>
+            ${p.rating || p.reflectionNote ? `
+              <div class="text-[11px] bg-white border border-slate-200 rounded-lg p-2 mb-2 text-slate-700">
+                ${p.rating ? `<span class="font-bold text-accent-600 mr-1">[${escapeHtml(p.rating)}]</span>` : ''}
+                ${escapeHtml(p.reflectionNote)}
+              </div>
+            ` : ''}
+            <div class="flex items-center justify-end gap-2">
+              <button onclick="deleteSavedPlan(${index})" class="text-xs text-rose-600 hover:underline px-2 py-1">削除</button>
+              <button onclick="restoreSavedPlan(${index})" class="text-xs font-bold bg-navy-900 text-white px-3 py-1.5 rounded-lg hover:bg-navy-800">このプランを読み込む</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('saved-modal').classList.remove('hidden');
+    }
+
+    function closeSavedPlansModal() {
+      document.getElementById('saved-modal').classList.add('hidden');
+    }
+
+    function restoreSavedPlan(index) {
+      const plans = getSavedPlans();
+      if (plans[index]) {
+        appState = JSON.parse(JSON.stringify(plans[index]));
+        syncInputsFromState();
+        renderAll();
+        closeSavedPlansModal();
+        showToast('保存プランを読み込みました。Stepを1段階上げると次の練習になります！');
+      }
+    }
+
+    function deleteSavedPlan(index) {
+      const plans = getSavedPlans();
+      plans.splice(index, 1);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(plans));
+      openSavedPlansModal();
+    }
+
+    // =========================================================================
+    // 6. ユーティリティ
+    // =========================================================================
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function showToast(message, isError = false) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-bold text-white transition-all duration-300 transform translate-y-2 opacity-0 ${isError ? 'bg-rose-600' : 'bg-navy-900 border border-slate-700'}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // 初期化実行
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSamplePreset(true);
+    });
+  </script>
+</body>
+</html>

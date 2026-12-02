@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TapScoreの使い方・Q&amp;A｜少年野球のスコアブックアプリ</title>
+<meta name="description" content="少年野球の無料スコアブックアプリTapScoreの使い方。名簿の登録、試合の記録、選手交代、成績の見方、選手カルテ、AI相談、LINE速報、控えファイルまで、よくある質問とあわせて説明します。">
+<link rel="canonical" href="https://yatti3g-byte.github.io/TapScore/help.html">
+<meta name="theme-color" content="#f6f5f0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+/* TapScore / スコアブック読み取り と同じブランド */
+:root{--paper:#f6f5f0;--surface:#fff;--ink:#1f2a22;--muted:#6b756e;--line:#d9d8d0;--accent:#2f7d4f;--accent2:#e8f3ec;--wn:#fff4d6}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;line-height:1.7;font-size:16px}
+.wrap{max-width:680px;margin:0 auto;padding:16px 16px 64px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:800;font-size:20px}
+.open{background:var(--accent);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:10px 16px;font-size:15px}
+h1{font-size:24px;margin:18px 0 12px}
+h2{font-size:18px;margin:26px 0 8px}
+.apphead{display:flex;align-items:center;gap:10px}.apphead .series-tag{display:block;font-size:12px;color:var(--muted);font-weight:400;letter-spacing:0;line-height:1.3}
+.applogo{flex:none}.applogo .lb{fill:#cfe3d6}.applogo .lh{fill:#2f7d4f}.applogo .lp{fill:#1f2a22}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .applogo .lb{fill:#33423a}:root:not([data-theme="light"]) .applogo .lh{fill:#58b87e}:root:not([data-theme="light"]) .applogo .lp{fill:#e8ede9}}
+:root[data-theme="dark"] .applogo .lb{fill:#33423a}:root[data-theme="dark"] .applogo .lh{fill:#58b87e}:root[data-theme="dark"] .applogo .lp{fill:#e8ede9}
+.series-lead{color:var(--muted);font-size:14px;margin:0 0 10px}
+.family{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.family a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink);text-decoration:none}
+.family a b{color:var(--accent)}.family a span{display:block;font-size:14px;color:var(--muted)}
+.family a.here{background:var(--accent2,#e8f3ec);border-color:var(--accent)}.family a.here b{color:var(--ink)}
+header.top .apphead{display:flex;align-items:center;gap:8px}
+.data h3{font-size:15px;margin:12px 0 4px}.data h3:first-child{margin-top:0}.data p,.data li{font-size:14px;line-height:1.7;margin:0}.data ul{margin:0;padding-left:1.2em}.data .dnote{margin-top:12px;color:var(--muted);font-size:13px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 12px}
+ol.start{margin:0;padding-left:1.3em}ol.start li{margin:6px 0}
+.b{display:inline-block;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:0 6px;font-weight:700;font-size:.92em;line-height:1.6}
+.warn{background:var(--wn);border-radius:12px;padding:10px 14px;font-size:15px;margin:0 0 12px}
+.tut{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 0;padding:0;list-style:none;font-size:14px}
+.tut li{background:var(--accent2);border-radius:10px;padding:6px 10px}.tut b{display:block;color:var(--accent)}
+.search{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:0 0 10px}
+.grp{font-size:13px;font-weight:700;color:var(--muted);margin:16px 0 6px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:0 0 6px}
+summary{cursor:pointer;list-style:none;padding:11px 36px 11px 14px;font-weight:700;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";position:absolute;right:14px;top:10px;color:var(--accent)}
+details[open] summary::after{content:"－"}
+details p{margin:0;padding:0 14px 12px;font-size:15px}
+.none{display:none;color:var(--muted);font-size:15px}
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:28px}footer .coffee{margin-top:14px;line-height:1.7}footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><span class="brand apphead"><svg class="applogo" width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect class="lb" x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)"/><rect class="lb" x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)"/><rect class="lh" x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)"/><path class="lp" d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z"/></svg><span>TapScore<span class="series-tag">DugoutTools</span></span></span><a class="open" href="./index.html">アプリを開く</a></header>
+
+<h1>使い方・Q&amp;A</h1>
+
+<div class="card">
+<ol class="start">
+<li><b>名簿を登録する</b>：トップ画面の <span class="b">自チームの名簿</span>。なくても使えます。</li>
+<li><b>試合を作る</b>：<span class="b">新しい試合を始める</span> → 打順を入れる → <span class="b">記録</span> で先攻・後攻を選ぶ。</li>
+<li><b>記録する</b>：1球ずつボタンを押すだけ。打ったら <span class="b">打った</span> → 結果 → 打球の方向の野手（アウトなら捕った野手）。</li>
+</ol>
+<ul class="tut">
+<li><b>1分体験</b>サンプルの選手でAI相談まで</li>
+<li><b>記録画面の見方</b>どこに何が出るか</li>
+<li><b>記録の入力</b>押しながら覚える</li>
+<li><b>選手交代</b>代打・代走・投手交代</li>
+<li><b>試合が終わったら</b>LINE速報・画像・控え</li>
+<li><b>試合の準備</b>名簿から打順まで</li>
+<li><b>選手カルテ</b>選手ごとの成績</li>
+<li><b>AIに相談</b>記録をAIに渡す</li>
+</ul>
+<p style="margin:8px 0 0;font-size:14px;color:var(--muted)">画面の見方は、アプリのトップ画面の <span class="b">チュートリアル</span> で、サンプルの試合を使って1分ずつ案内します。「1分体験」では、サンプルの選手でAI相談までを案内します。「記録の入力」では、サンプルの試合で実際にボタンを押しながら、1球ずつの入れ方を覚えられます。ほかに「選手交代」「試合が終わったら」もあります。</p>
+</div>
+
+<div class="warn">記録はこのスマホに自動で保存されます（保存の操作はいりません）。スマホをなくしたときのために、ときどきトップ画面の <span class="b">控えファイルを作る</span> で、ドライブやLINEのKeepなどに控えを残してください。</div>
+
+<h2>データの扱い</h2>
+<div class="card data">
+<h3>どこで処理するか</h3>
+<p>記録・成績の計算は、すべてこのスマホのブラウザの中で行います。</p>
+<h3>この端末に保存するもの</h3>
+<ul>
+<li>試合の記録、名簿、設定、自動でとる予備をこのブラウザに保存します。</li>
+<li>控えファイルは、自分で作ったときだけできます。</li>
+<li>ブラウザのデータを消すと記録も消えるので、控えファイルを作っておいてください。</li>
+</ul>
+<h3>外と通信するとき</h3>
+<ul>
+<li>ページを開くときに、アプリ本体を読み込みます。一度開けば、電波がなくても開けます。</li>
+<li>次のときは、自分が選んだ相手に内容が渡ります。
+<ul><li>LINE速報や成績の画像を送ったとき</li><li>「記録係を交代する」でリンクを送ったとき（リンクの中に試合の記録が入ります）</li><li>AI相談の文をAIアプリに渡したとき</li></ul></li>
+</ul>
+<p class="dnote">記録や写真を、こちらのサーバーに送ることはありません。外に出るのは、自分で共有したり、AIアプリに渡したりしたときだけです。（claude.aiの中で開いた場合は、記録はそのチームの中で共有されます。）</p>
+</div>
+
+<h2>Q&amp;A</h2>
+<input class="search" id="q" type="search" placeholder="キーワードで探す（例：盗塁、名前、AI）" aria-label="Q&Aをキーワードで探す">
+<p class="none" id="none">見つかりませんでした。別の言葉で探してみてください。</p>
+
+<div id="faq">
+<p class="grp">記録のつけ方</p>
+<details><summary>球数は数えず、打席の結果だけ入れたい</summary><p>記録画面の <span class="b">その他</span> → <span class="b">打席の結果だけの入力にする</span>。試合の途中でも切りかえられます。</p></details>
+<details><summary>盗塁・暴投・けん制死はどう入れる？</summary><p>グラウンドの走者を指で行き先の塁へ動かすか、<span class="b">盗塁・進塁</span> を押して、行き先と理由を選びます。前の塁に走者がいる塁へは進めないので、前の走者から動かしてください。</p></details>
+<details><summary>犠牲フライは？</summary><p><span class="b">フライ</span> を選び、走者の確認で三塁走者を <span class="b">生還</span> にすると、自動で犠牲フライになります。</p></details>
+<details><summary>併殺、ライナーで走者が戻れなかったときは？</summary><p><span class="b">併殺</span> を押し、<span class="b">ゴロ</span>・<span class="b">ライナー</span>・<span class="b">フライ</span> のどれかを選びます。打者の「併殺打」に数えるのはゴロだけです。</p></details>
+<details><summary>振り逃げは？</summary><p><span class="b">振り逃げ</span> を押すと、三振のうえで打者が一塁に出た記録になります。一塁が空いているか2アウトのときだけ押せます。</p></details>
+<details><summary>ヒットで走者が2つ以上進んだ</summary><p>走者の確認の画面で、その走者の行き先を <span class="b">3塁</span> や <span class="b">生還</span> に変えます。</p></details>
+<details><summary>代打・代走・守備交代・投手交代は？</summary><p>どれも記録画面の <span class="b">選手交代</span>（または <span class="b">打順</span> タブ）で入れます。いくつかの交代をまとめて1回で保存できます。</p></details>
+<details><summary>DHを使う、10人目以降も打つ</summary><p><span class="b">打順</span> タブで、打者の守備位置を「指（DH）」にすると投手の欄が出ます。<span class="b">打者を追加</span> で10人目以降も入れられます。</p></details>
+<details><summary>タイブレークは？</summary><p>その回の最初に <span class="b">その他</span> → <span class="b">タイブレーク</span>。置かれた走者が還っても、投手の自責点にはなりません。</p></details>
+<details><summary>投球数の上限を知らせてほしい</summary><p>記録画面で投手の <b>球数を押す</b> と、上限の球数を選べます。上限まであと10球になると記録画面に残りの球数が、超えると超えた球数が出ます。次の試合にも引き継ぎます。同じ日の別の試合の球数は数えません。</p></details>
+<details><summary>時間切れ・コールドで終わった</summary><p><span class="b">その他</span> → <span class="b">試合を終了する</span> で理由を選びます。規定の回で決着したときは自動で終わります。</p></details>
+
+<p class="grp">間違えたとき</p>
+<details><summary>いま入れた記録を直したい</summary><p><span class="b">↩ 取り消し</span> で1つ戻すか、「直前：」の横の <span class="b">直す</span>。</p></details>
+<details><summary>前の打席の記録を直したい</summary><p><span class="b">経過</span> タブでその記録を押して直します。あとの記録は自動で計算し直します。</p></details>
+<details><summary>記録を入れ忘れた</summary><p><span class="b">経過</span> で、抜けた場所のすぐあとの記録を押し → <span class="b">この記録の前に、記録を追加する</span>。終わったら <span class="b">追加を終える</span>。</p></details>
+<details><summary>スタメンが間違っていた</summary><p><span class="b">打順</span> タブ → <span class="b">スタメンを直す</span>。名前を直すと、それまでの記録の名前も直ります。</p></details>
+<details><summary>勝利投手・セーブの判定が違う</summary><p>試合終了後、<span class="b">成績</span> タブの <span class="b">勝敗・セーブ・ホールドを直す</span> で変えられます。</p></details>
+
+<p class="grp">名簿・選手カルテ</p>
+<details><summary>名簿を表計算ソフト（CSV）で作りたい</summary><p>1行目を「チーム,背番号,名前（姓）,別名（下の名前など）」にしたCSVを、<span class="b">自チームの名簿</span> → <span class="b">CSVの名簿を読み込む</span> で読み込みます。同じ名前の選手は更新され、CSVにない選手は消えません。</p></details>
+<details><summary>選手カルテに成績が出ない</summary><p>その試合の <span class="b">打順</span> タブで、自チームの側の「名簿」にチームを選んでください。選んだ試合だけがカルテに入ります。</p></details>
+<details><summary>選手の名前や背番号を直したら、成績はどうなる？</summary><p>そのまま残ります。選手は名簿のIDで記録とつながっているので、名前を変えても離れません。</p></details>
+<details><summary>成長しているかを見たい</summary><p>選手カルテの <b>打撃の推移</b>（投手は <b>投球の推移</b>）で、試合ごとの値と直近3試合をまとめた線を見ます。打率より、空振り率や1打席の球数のような数字のほうが、少ない打席でも変化が見えやすいです。</p></details>
+<details><summary>課題を書きかえたら、前の課題は消える？</summary><p>消えません。取り組んだ期間といっしょに「これまでの課題」に残り、推移のグラフに取り組み始めた日の縦線が出ます。AIに相談するときも、課題ごとの期間で比べられます。</p></details>
+<details><summary>やめた・卒団した選手を消したい</summary><p>試合の記録がある選手は削除できません。名簿で <span class="b">退団</span> にすると、成績は残したまま打順の候補から外れます。</p></details>
+<details><summary>Aチーム・Bチームを行き来する選手は？</summary><p>選手はクラブで1つの名簿です。Aチーム・Bチーム・Cチームなどは、名簿の画面の「チーム」に足しておき、試合を作るときに選びます。どのチームで出ても同じ選手の成績にまとまり、選手カルテでは「Aチームだけ」などに絞って見られます。</p></details>
+<details><summary>同じ背番号の選手が何人かいる（Aチームの10番とBチームの10番など）</summary><p>名前が違えば、別の選手としてそのまま登録できます。打順で背番号を打つと、その試合のチーム（Aチーム・Bチームなど）の選手が入ります。チームが決まっていない試合で同じ番号の選手が何人かいるときは、名前が入らないので、下の名簿のボタンか名前で選んでください。大会で番号を変えて「名簿を合わせる」を押したときも、ほかのチームの同じ番号はそのまま残ります。</p></details>
+<details><summary>背番号が大会ごとに変わる</summary><p>新しい大会の最初の試合で、打順に新しい背番号を入れて保存すると「名簿を今の背番号に合わせますか？」と聞くので、「名簿を合わせる」を押すだけです。前の試合の記録は、そのときの背番号のまま残り、選手カルテに背番号の移りかわりが出ます。合わせなかったときも、背番号を打つと直近の試合でその番号だった選手が入ります。</p></details>
+<details><summary>同じ名前の選手が2人いる</summary><p>名簿の画面に「◯◯が2人います」と出ます。同じ子なら「同じ子なので1人にまとめる」で成績もまとまります。兄弟など別の子なら、別名（下の名前）を入れて区別してください。</p></details>
+
+<p class="grp">AIに相談</p>
+<details><summary>どう使う？</summary><p>選手カルテ・試合の成績タブ・選手カルテの一覧にある「AIに相談」で、質問を選びます。ベンチから見た印象や悩みがあれば書き足し、<span class="b">質問文をコピーして、AIアプリに送る</span> を押します（FormNoteと同じ操作です）。スマホでは送り先のアプリ（ChatGPT・Claude・Geminiなど）を選ぶと、質問文が入った状態で開きます。パソコンでは、質問文が入った状態でChatGPTが開きます。</p></details>
+<details><summary>質問文が入らなかった／ほかのAIを使いたい</summary><p>送るときに、質問文はコピーもしてあります。文章が入っていないときは、AIアプリの入力欄に貼り付けてください。パソコンでClaude・Geminiを使うときは、そのAIを開いて貼り付けます。質問文は、送る前に直すこともできます。</p></details>
+<details><summary>お金やアカウントは必要？</summary><p>TapScore側は不要です。貼り付けるAIアプリのアカウントと、その料金プランに従います。</p></details>
+<details><summary>子どもの名前がAIに渡らない？</summary><p>初めから「選手A」「相手1」などに置きかえてあります。<span class="b">渡す文章を見る</span> で、送る前に中身を確かめられます。</p></details>
+<details><summary>ベンチから見た印象は書いたほうがいい？</summary><p>書かなくても使えます。「最近ヒットが出ず焦っているように見える」のように書くと、その印象と記録が合っているところ・ずれているところをAIが答えるので、見ているだけでは気づかない点が出やすくなります。</p></details>
+<details><summary>「まだ判断できない」と言われる</summary><p>打席や試合が少ないと、偶然の差が大きいためです。記録が増えると、根拠のある答えが返るようになります。</p></details>
+<details><summary>成長の相談で、AIは何を比べる？</summary><p>直近3試合とそれより前を、出塁率・三振率・空振り率・1打席の球数・追い込まれてからの球数で比べます（数字はアプリが計算して、打席数もいっしょに渡します）。安打が出なかっただけで「伸び悩み」とはしないこと、時期が重なっても課題が原因と決めつけないこと、比べられないものは「記録不足」と書くことも、AIに伝えています。4試合未満のときや課題を書いていないときは、その比較はしません。</p></details>
+<details><summary>課題の「前と後」はいつで区切られる？</summary><p>課題に取り組み始めた日（書いた日）です。前の課題も期間といっしょに残るので、課題ごとの期間で比べた結果もAIに渡します。</p></details>
+
+<p class="grp">保存・共有</p>
+<details><summary>記録はどこに保存される？</summary><p>このスマホのブラウザの中だけです（サーバーには送りません）。ブラウザのデータを消す、プライベートモードで使う、別のブラウザで開くと見えなくなるので、ファイルで控えを残してください。</p></details>
+<details><summary>控え（バックアップ）はどう残す？</summary><p>トップ画面の <span class="b">控えファイルを作る</span>。スマホでは共有の画面が開くので、Googleドライブ・iCloud・LINEのKeepなどに保存します。トップ画面に最後に残した日が出て、そのあと記録が変わると知らせます。</p></details>
+<details><summary>スマホを買いかえる・記録を戻したい</summary><p>控えファイルを、新しいスマホのトップ画面の <span class="b">ファイルを開く</span> で開きます。同じファイルを2回読んでも増えず、古いファイルで新しい記録を上書きしません。</p></details>
+<details><summary>チームの記録を1台にまとめたい</summary><p>記録係それぞれが <span class="b">控えファイルを作る</span> でファイルを送り、まとめる人（監督など）が <span class="b">ファイルを開く</span> で開きます。新しい試合は追加、同じ試合は先まで進んでいる方が残ります。選手カルテは、まとめたスマホで全試合分が見られます。</p></details>
+<details><summary>記録係を交代したい</summary><p><span class="b">その他</span> → <span class="b">記録係を交代する・途中経過を送る</span> で、リンクを次の人に送ります。受け取った人は続きから入力できます。</p></details>
+<details><summary>2人で同じ試合を記録してしまった</summary><p>リンクやファイルを受け取ったとき、どちらが先まで進んでいるかを自動で見分けます。2台で別々に進んでいたときは、どちらを残すか、両方残すかを選べます。黙って消すことはありません。</p></details>
+<details><summary>チームの全員にリアルタイムで見せたい</summary><p>サーバーを使わないアプリなので、リアルタイムでは共有されません。途中経過は、そのとき記録している人がリンクを送ってください。</p></details>
+<details><summary>電波が悪いグラウンドでも使える？</summary><p>一度このページを開いたスマホなら、電波がなくても開いて記録できます（記録はスマホの中に保存されます）。リンクを送るときだけ通信が必要です。</p></details>
+<details><summary>成績を送りたい・残したい</summary><p><span class="b">成績</span> タブの <span class="b">成績を画像で保存・送る</span> で、LINEなどに送れる1枚の画像になります。記録そのものを残したいときは、トップ画面の「控えファイルを作る」（全試合と名簿）。ほかの人のスマホに試合を渡すときは、記録画面の「その他」→「記録係を交代する・途中経過を送る」。</p></details>
+<details><summary>どのファイルも「ファイルを開く」でいい？</summary><p>はい。控えファイル、送られてきた試合のファイル、名簿のCSVのどれでも、トップ画面の <span class="b">ファイルを開く</span> で開けます。中身を見て、アプリが自動で振り分けます。</p></details>
+<details><summary>以前HTMLで保存した試合を直したい</summary><p>トップ画面の <span class="b">ファイルを開く</span> で開くと、訂正や続きの入力ができます。</p></details>
+
+<p class="grp">そのほか</p>
+<details><summary>お金はかかる？登録は必要？</summary><p>どちらも不要です。ページを開くだけで使えます。応援したい方は、このページのいちばん下の「Buy Me a Coffee」から、シリーズ（DugoutTools）としてどうぞ（任意です。機能は変わりません）。</p></details>
+<details><summary>サンプルの試合を消したい</summary><p>トップ画面の下の <span class="b">そのほか</span> → <span class="b">サンプルの試合と名簿を消す</span>。自分で入れた試合と名簿は消えません。</p></details>
+<details><summary>試合を消したい</summary><p>トップ画面の「試合」の右にある <span class="b">試合を削除する</span> を押すと、各試合に <span class="b">削除</span> が出ます。元に戻せないので、先に記録をファイルで残すと安心です。</p></details>
+<details><summary>「LINE速報」は？</summary><p>試合の画面の右上の <span class="b">LINE速報</span> を押すと、両チームのスコア（回ごとの得点も）・回・アウト・走者と、自チームの得点の入ったプレー・直前の打席（守備中は投手と球数）をまとめた文が入った状態で、LINEの送り先を選ぶ画面が開きます。チームのグループを選んで送るだけです。文はコピーもしてあるので、LINEが開かないときは貼り付けてください。相手チームの得点の入ったプレーや、アプリのURLは入りません。自チームは、名簿をつないだ側（または「自チーム」に設定したチーム）です。試合が終わったあとは【試合終了】として送れます。</p></details>
+<details><summary>「戻る」はどこに戻る？</summary><p>左上の <span class="b">‹</span> は、来た画面に戻ります（行き先が「‹ 試合（成績）」のように書いてあります）。スマホの戻る操作（Androidの戻るボタン、iPhoneの画面の左端からのスワイプ）は、直前のタブ→直前の画面→試合一覧の順に戻ります。1球ごとの入力は取り消されません（取り消しは記録画面の「取り消し」で）。</p></details>
+<details><summary>試合中に画面が消えてしまう</summary><p>記録画面ではなるべく消えないようにしていますが、スマホの設定で自動ロックの時間を長くしておくと安心です。</p></details>
+</div>
+
+<section class="series"><h2>DugoutToolsのアプリ</h2><p class="series-lead">少年野球の現場で使える、無料・登録なしの道具</p>
+<div class="family"><a class="here" aria-current="page"><b>TapScore</b><span>1球ずつタップして記録するスコアブック</span></a><a href="https://yatti3g-byte.github.io/PitchCount/" target="_blank" rel="noopener"><b>PitchCount</b><span>球数制限に合わせた球数カウンター</span></a><a href="https://yatti3g-byte.github.io/form-note/" target="_blank" rel="noopener"><b>FormNote</b><span>コマ送りと角度の測定で、フォームを確認</span></a><a href="https://yatti3g-byte.github.io/ShotFind/" target="_blank" rel="noopener"><b>ShotFind</b><span>チームの試合写真から、わが子の写真を探す</span></a></div></section>
+<footer><a href="./index.html">TapScoreを開く</a><p class="coffee">TapScoreは、少年野球のための無料アプリのシリーズ「DugoutTools」のひとつです。気に入ったら、<a href="https://buymeacoffee.com/formnote" target="_blank" rel="noopener">☕ Buy Me a Coffee</a> でDugoutToolsを応援していただけるとうれしいです（応援ページはシリーズ共通です）。</p></footer>
+</div>
+<script>
+// キーワードで Q&A を絞り込む（質問と答えの両方から探す）
+(function(){const q=document.getElementById('q'),items=[...document.querySelectorAll('#faq details')],grps=[...document.querySelectorAll('#faq .grp')],none=document.getElementById('none');
+  q.addEventListener('input',()=>{const w=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);let n=0;
+    items.forEach(d=>{const t=d.textContent.toLowerCase(),hit=!w.length||w.every(x=>t.includes(x));d.style.display=hit?'':'none';if(hit)n++;d.open=!!w.length&&hit;});
+    grps.forEach(g=>{let e=g.nextElementSibling,any=false;while(e&&e.tagName==='DETAILS'){if(e.style.display!=='none')any=true;e=e.nextElementSibling;}g.style.display=any?'':'none';});
+    none.style.display=n?'none':'block';});})();
+</script>
+</body>
+</html>

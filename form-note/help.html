@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FormNoteの使い方｜野球フォームのコマ送り・2画面比較・AI相談</title>
+<meta name="description" content="FormNoteの使い方。野球のスイング・投球の動画を2つ並べて、コマ送りと角度の測定で比較し、AIに相談するまでの手順とよくある質問をまとめています。">
+<style>
+:root{--bg:#f6f5f0;--panel:#fff;--line:#c9d4cc;--ink:#14201c;--mute:#4f6158;--acc:#2f7d4f;--accInk:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a16;--panel:#18251f;--line:#2b3d35;--ink:#e6efe9;--mute:#9db0a5;--acc:#58b87e;--accInk:#14201c;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif}
+main{word-break:auto-phrase;line-break:strict;text-wrap:pretty}
+main{max-width:760px;margin:0 auto;padding:20px 16px 64px}
+h1,.card h3{word-break:keep-all;overflow-wrap:anywhere}
+h1{font-size:2rem;line-height:1.25;margin:8px 0 8px;letter-spacing:-.01em}
+h2{font-size:1.35rem;line-height:1.3;margin:2.4rem 0 .6rem}
+h3{font-size:1.05rem;margin:1.4rem 0 .2rem}
+p{margin:.4rem 0}
+.lead{color:var(--mute);font-size:1.05rem;max-width:60ch}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 1.1rem;border-radius:8px;background:var(--acc);color:var(--accInk);font-weight:600;text-decoration:none;margin-top:.8rem}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+a{color:var(--acc)}
+.shot{display:block;width:100%;max-width:420px;height:auto;margin:1.4rem auto .2rem;border-radius:12px;border:1px solid var(--line)}
+.cap{color:var(--mute);font-size:.9rem;margin:0 auto 1rem;max-width:420px}
+.gif{display:block;width:100%;max-width:300px;height:auto;margin:.8rem 0 .2rem;border-radius:12px;border:1px solid var(--line)}
+.gifcap{color:var(--mute);font-size:.9rem;margin:0}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:1rem 0}
+ol.steps>li{counter-increment:s;position:relative;padding:0 0 1.4rem 3.2rem}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:.05rem;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--acc);color:var(--accInk);display:grid;place-items:center;font-weight:700}
+ol.steps h3{margin:0 0 .15rem}
+table{width:100%;border-collapse:collapse;margin:.6rem 0;font-size:.97rem}
+th,td{text-align:left;vertical-align:top;padding:.6rem .7rem;border-bottom:1px solid var(--line)}
+th{font-weight:600;width:34%}
+details{border-bottom:1px solid var(--line);padding:.7rem 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+details p{margin:.2rem 0 .5rem;color:var(--mute)}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem;margin:1.2rem 0}
+ul{padding-left:1.2rem}
+li{margin:.25rem 0}
+.feat{display:grid;gap:12px;grid-template-columns:1fr;margin:1rem 0}
+@media (min-width:720px){.feat{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem}
+.card .no{display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--acc);color:var(--accInk);font-weight:700;font-size:.95rem}
+.card h3{margin:.5rem 0 .3rem;font-size:1.08rem;line-height:1.4}
+.card p{margin:0;color:var(--mute);font-size:.97rem;line-height:1.65}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:.8rem 0 0}
+.chips li{margin:0;padding:.3rem .8rem;border:1px solid var(--line);border-radius:999px;font-size:.92rem;background:var(--panel)}
+.nb{white-space:nowrap}
+.sub{color:var(--mute);margin:-.2rem 0 .6rem}
+footer{margin-top:2.4rem;color:var(--mute);font-size:.92rem}
+</style>
+</head>
+<body>
+<main>
+<h1>2つの動画を、<wbr>インパクトでそろえて<wbr>見比べる</h1>
+<p class="lead">FormNoteは、野球のフォームを動画で確認できる無料のツールです。自分とお手本、先週と今週など、2つの動画を同じ瞬間にそろえて、<span class="nb">1コマ</span>ずつ<span class="nb">見比べられます。</span>動画はお使いの端末の中だけで処理されます。</p>
+<a class="btn" href="./">アプリを開く</a>
+
+<img class="shot" src="screenshot.jpg" width="1236" height="2745" alt="2つの投球動画を左右に並べ、それぞれの肘の角度（110度と85度）を測っているFormNoteの画面。基準の瞬間から3コマ進んだ状態で、「基準 +3コマ」と表示されている。">
+<p class="cap">2つの動画を同じ基準でそろえて、<span class="nb">3コマ</span>進めたところ。サンプルの動画はイラストで、実在の選手ではありません。</p>
+<h2>FormNoteの強み</h2>
+<div class="feat"><div class="card"><span class="no">1</span><h3>インパクトで<wbr>そろえて比べる</h3><p>A・Bそれぞれで、ミートやリリースの瞬間に止めて「ここを基準に同期」を押すだけ。そこを0として、前後を同時に<span class="nb">1コマ</span>ずつ動かせます。撮り始めのタイミングが違う動画でも、同じ瞬間で見比べられます。</p></div><div class="card"><span class="no">2</span><h3>1回押すと、<wbr>ちょうど<span class="nb">1コマ</span></h3><p>30・120・<span class="nb">240fps</span>の動画で、1回押すと<span class="nb">1コマ</span>だけ進むように作っています。速いスイングや投球も、飛ばさずに<span class="nb">1コマ</span>ずつ追えます。書き込みは画面に固定されるので、基準線に対する体の動きを確かめられます。</p></div><div class="card"><span class="no">3</span><h3>比べた結果を、<wbr>共有・相談</h3><p>画面の「AIに相談」を押すと、前後<span class="nb">4枚</span>の画像と質問文（良い点・気になる点・改善ドリル）が用意され、お好きなAIアプリに送れます。LINEなどで共有する「保存・共有」もあります。</p></div></div>
+<ul class="chips"><li>動画は端末の外に出ません</li><li>登録・料金なし</li><li>ブラウザで開くだけ</li></ul>
+<h2>2つの動画を比べる（いちばんの使い方）</h2>
+<p class="sub">はじめてなら、この4ステップだけで比べられます。</p>
+<ol class="steps">
+<li><h3>2つの動画を選ぶ</h3><p><b>2画面で比較</b>を押して、Aの<b>動画を選ぶ</b>、Bの<b>動画を選ぶ</b>の順に、動画を選びます。比べたい動画をまとめて選ぶと、◀ ▶ですぐ入れ替えられます。</p></li>
+<li><h3>それぞれ、比べたい瞬間で止める</h3><p><b><span class="nb">1コマ</span> ▶</b>や<b>◀ <span class="nb">1コマ</span></b>、バーの操作で、Aをミートやリリースの瞬間に合わせます。次にBの画面をタップして選び、同じように瞬間に合わせます。</p></li>
+<li><h3>「ここを基準に同期」を押す</h3><p>A・Bそれぞれの瞬間で<b>ここを基準に同期</b>を押します。そこが0になります。以降、<b><span class="nb">1コマ</span> ▶</b>や再生で、前後を2つ同時に動かせます。画面には、基準からのコマ数が出ます。</p></li>
+<li><h3>保存して、共有・相談する</h3><p><b>AIに相談</b>を押すと、基準の前後が<span class="nb">1枚</span>の画像になり、質問文といっしょにAIアプリへ送れます。人に見せたいときは<b>保存・共有</b>で、書き込み入りの画像を共有します。</p></li>
+</ol>
+
+<h2>基本の使い方（1本の動画）</h2>
+<ol class="steps">
+<li><h3>動画を選ぶ</h3><p><b>動画を選ぶ</b>を押して、スマホの中の動画を選びます。2つの動画を比べるときは、先に<b>2画面で比較</b>を押してから、Bの動画を選びます。横向きの動画も縦向きの動画も、自動で見やすく表示されます。　動画は、まとめて複数選べます。2本以上選ぶと、名前の横の<b>◀ ▶</b>で、前後の動画にすばやく切り替えられます（切り替えると書き込みは消えます）。</p></li>
+<li><h3>見たい瞬間を探す</h3><p><b><span class="nb">1コマ</span> ▶</b>や<b>◀ <span class="nb">1コマ</span></b>で、<span class="nb">1コマ</span>ずつ進めたり戻したりできます。バーをドラッグすると大きく移動できます。<b>再生</b>を押すと、<span class="nb">0.1倍</span>から<span class="nb">1倍</span>までの速さで再生できます。<b>A・B連動</b>がオンのときは、2つの動画が一緒に動きます。</p><img class="gif" src="frame-step.gif" width="330" height="504" alt="「1コマ ▶」を押すたびに、2つの動画が1コマずつ進み、時間の表示が変わる様子。"><p class="gifcap"><b><span class="nb">1コマ</span> ▶</b>を押すたびに、<span class="nb">1コマ</span>ずつ進みます。選手はイラストです。</p></li>
+<li><h3>線を引く・角度を測る</h3><p>画面の下の<b>描画ツール</b>をひらいて、道具を選び、動画の上に書き込みます。書き込みは、コマを進めても画面に残ります。位置が変わっていないかを確かめるのに便利です。</p></li>
+<li><h3>保存・共有する</h3><p><b>保存・共有</b>を押すと、書き込み入りの画像ができます。上の<b>いまの場面</b>と<b>前後<span class="nb">4枚</span></b>で、<span class="nb">1枚</span>だけか、<span class="nb">4枚</span>並べた画像かを切り替えられます。画像の下には、アプリの名前、リンク、QRコードが入ります。共有した相手は、QRコードを読み取ってアプリを開けます。対応しているスマホでは、<b>共有する</b>を押すと、LINEなどのチャットアプリへ画像をそのまま送れます。アプリのリンクも文章として一緒に送りますが、表示されるかどうかはチャットアプリによります。画像を長押しして保存したり、スクリーンショットで残したりすることもできます。</p></li>
+<li><h3>重要な場面を<span class="nb">4枚</span>並べる・AIに相談</h3><p>画面の<b>AIに相談</b>を押すと、いま表示している場面とその前後を、選んだ間隔（コマ数）で自動的に<span class="nb">4枚</span>集めて<span class="nb">1枚</span>に並べます（例：間隔<span class="nb">5コマ</span>なら、−10・−5・0・＋<span class="nb">5コマ</span>。0が表示中の場面で、●が付きます。動画の端に近いときは、足りない分を反対側で補います）。2画面のときは、A・Bが同じ瞬間でそろった<span class="nb">4枚</span>になります。同じ画面に、AIへの質問文（良い点・気になる点・改善ドリル）が用意されます。年齢や悩みを書いて、2画面のときはA・Bの関係（どちらも自分／Aが自分・Bがお手本など）を選び、「質問文をコピーして、AIアプリに送る」を押して、Claude や ChatGPT などのアプリで画像と質問文を送ってください（質問文は自由に編集できます。質問文には、AとBを番号ごとに比べる指定、見てほしい点の候補、見えないものは「判断できない」と書く指定が入っています。2画面の画像には、AとBの印が付きます）。画像は、あなたが選んだアプリにだけ送られます。AIの指摘は目安で、痛みがあるときは医師や指導者に相談してください。</p></li>
+</ol>
+
+<h2>書き込みの道具</h2>
+<table>
+<tr><th>直線</th><td>ドラッグして、2点を結ぶ線を引きます。頭を通る縦線など、まっすぐな基準線を引くときに便利です。</td></tr>
+<tr><th>角度</th><td>3つの点を順番にタップします（画面に「端→頂点→端の3点をタップ」と出ます）。真ん中の点での角度が測られ、動画の上に表示されます。肘なら、肩、肘、手首の順にタップします。</td></tr>
+<tr><th>フリーハンド</th><td>ドラッグして、自由に書き込みます。</td></tr>
+<tr><th>色（黄色の四角）</th><td>これから引く線の色を変えます。</td></tr>
+<tr><th>戻す</th><td>選んでいる動画の、最後の点や書き込みを1つ消します。</td></tr>
+<tr><th>全消去</th><td>選んでいる動画の、書き込みをすべて消します。</td></tr>
+</table>
+
+<h2>再生の設定</h2>
+<table>
+<tr><th>速さ</th><td><span class="nb">0.1倍</span>、<span class="nb">0.25倍</span>、<span class="nb">0.5倍</span>、<span class="nb">1倍</span>から選べます。遅くすると、速い動きが見やすくなります。</td></tr>
+<tr><th>fps</th><td>撮影したときのコマ数に合わせます（例：30、60、240）。<b><span class="nb">1コマ</span></b>で進む量が決まるので、1回押すと動画の<span class="nb">1コマ</span>だけ進むように合わせてください。アプリは動画の実際のコマ数を自動では読み取れません。<span class="nb">240fps</span>で撮った動画を<span class="nb">30fps</span>の設定で見ると、「<span class="nb">1コマ</span>」の意味がずれます。また、撮影中にコマ数が変わる動画（可変フレームレート）では、正確な<span class="nb">1コマ</span>送りを保証できません。</td></tr>
+<tr><th>2画面で比較</th><td>AとBの動画を並べて表示します。<b>1画面に戻す</b>を押すと、1つの動画に戻ります。</td></tr>
+<tr><th>ここを基準に同期</th><td>Aの動画とBの動画を、それぞれ「一番比べたい瞬間」（ミートやリリースの瞬間など）で止めて、<b>ここを基準に同期</b>を押します。その瞬間が基準（0）になり、前後を同時に<span class="nb">1コマ</span>ずつ動かせます。画面には、基準から何コマ・何秒ずれているかが出ます。<b>基準へ戻る</b>で、いつでもその瞬間に戻れます。どちらかの動画の先頭や最後に着くと、ずれないように両方が止まります。動画を入れ替えると、基準は解除されます。</td></tr>
+<tr><th>A・B連動</th><td>オンのときは、再生、<span class="nb">1コマ</span>送り、バーの操作が2つの動画に効きます。オフにすると、選んでいる動画だけが動きます。撮影の開始タイミングが違う動画は、連動をオフにして、A・Bそれぞれを比べたい場面に合わせてから、オンに戻します。そのあとは、2つの位置の差を保ったまま動きます。</td></tr>
+</table>
+
+<h2>撮影のコツ</h2>
+<ul>
+<li>スマホは三脚か、動かない場所に置きます。映像のブレを防げます。</li><li>毎回、同じ場所、同じ角度から撮ると、動画を比べやすくなります。</li><li>投球や打撃のフォームは、横から全身が入るように撮ります。</li><li>できれば<span class="nb">60fps</span>以上で撮りましょう。スローモーション撮影なら、速い動きもよく見えます。</li><li>明るい場所で、背景がシンプルだと、体の動きが見やすくなります。</li>
+</ul>
+
+
+<h2>データの扱い</h2>
+<ul><li><b>どこで処理するか</b>: 動画の再生・コマ送り・画像の作成は、すべてこの端末のブラウザの中で行います。動画はアップロードしません。</li><li><b>この端末に保存するもの</b>: 動画は保存しません。ページを閉じると消えます。AI相談で選んだ種類やメモ、チュートリアルを見たかどうかだけを、このブラウザに保存します。</li><li><b>外と通信するとき</b>: ページを開くときに、アプリ本体を読み込みます。「共有」や「AIに相談」で送ったときは、画像と質問文が自分の選んだアプリに渡ります。</li></ul>
+<h2>DugoutToolsを応援する</h2>
+<p>FormNoteは、無料で使えるツールです。役に立ったと感じたら、コーヒー1杯分の支援をいただけると、開発の励みになります（任意です。支援しなくても、すべての機能をお使いいただけます）。</p>
+<a class="btn" href="https://buymeacoffee.com/formnote" target="_blank" rel="noopener">☕ DugoutToolsを応援する</a>
+<h2>DugoutToolsのアプリ</h2>
+<p>少年野球の現場で使える、無料・登録なしの道具。記録や写真を、こちらのサーバーに送ることはありません。外に出るのは、自分で共有したり、AIアプリに渡したりしたときだけです。</p>
+<ul>
+<li><a href="https://yatti3g-byte.github.io/TapScore/" target="_blank" rel="noopener">TapScore</a>：1球ずつタップして記録するスコアブック</li>
+<li><a href="https://yatti3g-byte.github.io/PitchCount/" target="_blank" rel="noopener">PitchCount</a>：球数制限に合わせた球数カウンター</li>
+<li><b>FormNote</b>：コマ送りと角度の測定で、フォームを確認（このアプリ）</li>
+<li><a href="https://yatti3g-byte.github.io/ShotFind/" target="_blank" rel="noopener">ShotFind</a>：チームの試合写真から、わが子の写真を探す</li>
+</ul>
+
+<h2>よくある質問</h2>
+<details><summary>動画はどこかにアップロードされますか？</summary><p>いいえ。動画はブラウザの中で、お使いの端末の上だけで処理されます。サーバーには送られません。</p></details><details><summary>保存した画像から、アプリを開けますか？</summary><p>はい。同じスマホで保存した画像を開き、QRコードを長押しするか、Googleフォトやレンズで検出されたリンクをタップしてください。別のスマホのカメラで読み取ることもできます。QRコードの横に書かれたリンクは、画像の一部なので、タップしても開きません。QRコードは、保存した画像でも、スクリーンショットでも使えます。ただし、画像を小さく縮小しすぎると、読み取れなくなります。<b>共有する</b>で送った場合は、リンクも文章として一緒に送られ、タップで開けるチャットアプリもあります。</p></details><details><summary>「共有する」ボタンが出ません。</summary><p>画像の共有に対応しているブラウザでだけ表示されます。出ないときは、画像を長押しして保存するか、スクリーンショットを撮って、その画像を送ってください。</p></details><details><summary>はじめてで、使い方がわかりません</summary><p>アプリの画面の下の「はじめての方へ」に、2つのガイドがあります。「1本の動画でAI相談」は、動画を選ぶところから、AIアプリに送るところまで。「2画面で比べてAI相談」は、2つの動画を並べ、基準をそろえてから、AIアプリに送るところまで。どちらも画面を指しながら案内します。初めて開いたときにも、案内のお知らせが出ます。</p></details><details><summary>保存した画像には何が入りますか？</summary><p><b>保存・共有</b>の画像は、見ていた画面のコマに、書き込みと角度が重なった画像です。<b>AIに相談</b>の画像には、書き込みは入りません。画像の下の帯には、アプリの名前、リンク、QRコードが入ります。</p></details><details><summary>動画の読み込みに時間がかかります。</summary><p>長い4K動画など、大きなファイルは開くのに時間がかかることがあります。1080pで撮影するか、必要な部分だけに切り取ると軽くなります。</p></details><details><summary>動画が再生できません。</summary><p>スマホの動画は、端末によって再生できない形式があります。特に、iPhoneのHEVC（H.265）形式の動画が当てはまります。iPhoneでは、<b>設定 → カメラ → フォーマット → 互換性優先</b>にしてから撮影し直すか、H.264のMP4に変換してから、もう一度選んでください。</p></details><details><summary>書き込みは、動画のコマに付いてきますか？</summary><p>いいえ。書き込みは、コマではなく画面の位置に固定されます。コマ送りをしても同じ場所に残るので、固定した線に対して体の動きを比べられます。書き込みは画面ごとに別々に保存され、別の動画を選ぶと消えます。</p></details><details><summary><span class="nb">1コマ</span>ずつ進みません。</summary><p>fpsの設定を確認してください。撮影したコマ数に合わせます。動画の実際のコマ数より大きい値にすると、1回で<span class="nb">1コマ</span>より少ししか進みません。</p></details><details><summary>動画を選ぶとき、いつも同じフォルダに戻ってしまいます。</summary><p>ファイルを選ぶ画面は、アプリではなくスマホが決めています。選ぶ画面の<b>最近</b>や<b>動画</b>の分類を使うと、フォルダをたどらずに動画を探せます。</p></details><details><summary>書き込みは残りますか？</summary><p>ページを開いている間は残ります。ページを読み込み直したり、別の動画を選んだりすると消えます。残したいときは<b>画像を保存</b>を使ってください。</p></details>
+
+<div class="note"><b>コーチ・保護者の方へ。</b>数値は、他の選手との比較ではなく、その子自身の過去の動画との比較に使いましょう。投球数や休養は、所属する団体のガイドラインに従ってください。</div>
+
+<p><a href="./">アプリに戻る</a></p>
+<footer>FormNoteは無料のツールです。サンプルの画像はイラストです。 FormNote 0.1（試作版）</footer>
+</main>
+</body>
+</html>
