@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo usar FormNote – Compara videos de bateo y pitcheo</title>
+<meta name="description" content="Cómo usar FormNote: pon dos videos de bateo o pitcheo lado a lado, avanza fotograma a fotograma, mide ángulos y consulta a la IA. Guía paso a paso y preguntas frecuentes.">
+<style>
+:root{--bg:#f6f5f0;--panel:#fff;--line:#c9d4cc;--ink:#14201c;--mute:#4f6158;--acc:#2f7d4f;--accInk:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a16;--panel:#18251f;--line:#2b3d35;--ink:#e6efe9;--mute:#9db0a5;--acc:#58b87e;--accInk:#14201c;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif}
+main{word-break:auto-phrase;line-break:strict;text-wrap:pretty}
+main{max-width:760px;margin:0 auto;padding:20px 16px 64px}
+h1,.card h3{word-break:keep-all;overflow-wrap:anywhere}
+h1{font-size:2rem;line-height:1.25;margin:8px 0 8px;letter-spacing:-.01em}
+h2{font-size:1.35rem;line-height:1.3;margin:2.4rem 0 .6rem}
+h3{font-size:1.05rem;margin:1.4rem 0 .2rem}
+p{margin:.4rem 0}
+.lead{color:var(--mute);font-size:1.05rem;max-width:60ch}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 1.1rem;border-radius:8px;background:var(--acc);color:var(--accInk);font-weight:600;text-decoration:none;margin-top:.8rem}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+a{color:var(--acc)}
+.shot{display:block;width:100%;max-width:420px;height:auto;margin:1.4rem auto .2rem;border-radius:12px;border:1px solid var(--line)}
+.cap{color:var(--mute);font-size:.9rem;margin:0 auto 1rem;max-width:420px}
+.gif{display:block;width:100%;max-width:300px;height:auto;margin:.8rem 0 .2rem;border-radius:12px;border:1px solid var(--line)}
+.gifcap{color:var(--mute);font-size:.9rem;margin:0}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:1rem 0}
+ol.steps>li{counter-increment:s;position:relative;padding:0 0 1.4rem 3.2rem}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:.05rem;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--acc);color:var(--accInk);display:grid;place-items:center;font-weight:700}
+ol.steps h3{margin:0 0 .15rem}
+table{width:100%;border-collapse:collapse;margin:.6rem 0;font-size:.97rem}
+th,td{text-align:left;vertical-align:top;padding:.6rem .7rem;border-bottom:1px solid var(--line)}
+th{font-weight:600;width:34%}
+details{border-bottom:1px solid var(--line);padding:.7rem 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+details p{margin:.2rem 0 .5rem;color:var(--mute)}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem;margin:1.2rem 0}
+ul{padding-left:1.2rem}
+li{margin:.25rem 0}
+.feat{display:grid;gap:12px;grid-template-columns:1fr;margin:1rem 0}
+@media (min-width:720px){.feat{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem}
+.card .no{display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--acc);color:var(--accInk);font-weight:700;font-size:.95rem}
+.card h3{margin:.5rem 0 .3rem;font-size:1.08rem;line-height:1.4}
+.card p{margin:0;color:var(--mute);font-size:.97rem;line-height:1.65}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:.8rem 0 0}
+.chips li{margin:0;padding:.3rem .8rem;border:1px solid var(--line);border-radius:999px;font-size:.92rem;background:var(--panel)}
+.nb{white-space:nowrap}
+.sub{color:var(--mute);margin:-.2rem 0 .6rem}
+footer{margin-top:2.4rem;color:var(--mute);font-size:.92rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Compara dos videos en el momento del contacto</h1>
+<p class="lead">FormNote es una herramienta gratuita para revisar la técnica de béisbol en video. Alinea dos clips en el mismo momento, por ejemplo tu mecánica y la de un jugador de referencia, o la semana pasada y esta, y <span class="nb">avanza fotograma a fotograma.</span> Los videos se procesan solo en tu dispositivo.</p>
+<a class="btn" href="./">Abrir la app</a>
+
+<img class="shot" src="screenshot.jpg" width="1236" height="2745" alt="FormNote con dos clips de pitcheo lado a lado, con el ángulo del codo medido en cada uno (110 y 85 grados), tres fotogramas después del punto de sincronía y mostrando “Sinc. +3 fotogramas”.">
+<p class="cap">Dos clips alineados en el mismo punto de sincronía y avanzados 3 fotogramas. Los clips de muestra son ilustraciones, no jugadores reales.</p>
+<h2>En qué destaca FormNote</h2>
+<div class="feat"><div class="card"><span class="no">1</span><h3>Alinea ambos clips <wbr>en el momento clave</h3><p>Detén A y B en el momento del contacto o de la suelta y pulsa “Sincronizar aquí”. Ese momento pasa a ser cero y puedes avanzar o retroceder en ambos clips a la vez. Aunque los clips empiecen en momentos distintos, comparas el mismo instante.</p></div><div class="card"><span class="no">2</span><h3>Un toque, <wbr>exactamente un fotograma</h3><p>Está hecho para que un toque avance exactamente un fotograma en clips de 30, 120 o 240 fps. Los swings y pitcheos rápidos se siguen sin saltos. Los dibujos quedan fijos en pantalla, así que puedes comprobar el movimiento del cuerpo frente a una línea de referencia.</p></div><div class="card"><span class="no">3</span><h3>Comparte o consulta a una IA <wbr>sobre el resultado</h3><p>Pulsa “Preguntar a la IA” para obtener 4 imágenes alrededor del momento y una pregunta lista (puntos buenos, problemas, ejercicios) para enviar a la app de IA que prefieras. “Compartir” envía imágenes a apps de chat.</p></div></div>
+<ul class="chips"><li>Los videos no salen de tu dispositivo</li><li>Sin registro ni costes</li><li>Solo abrir en el navegador</li></ul>
+<h2>Comparar dos videos (la mejor forma de usarlo)</h2>
+<p class="sub">Si es tu primera vez, con estos 4 pasos basta.</p>
+<ol class="steps">
+<li><h3>Elige dos videos</h3><p>Pulsa <b>Comparar</b> y usa <b>Elegir video</b> para A y para B. Si eliges varios videos a la vez, puedes cambiarlos rápido con ◀ ▶.</p></li>
+<li><h3>Detén cada uno en el momento a comparar</h3><p>Usa <b>1 fotograma ▶</b>, <b>◀ 1 fotograma</b> o el control deslizante para poner A en el momento del contacto o de la suelta. Luego toca la pantalla de B para seleccionarla y pon B en el mismo momento.</p></li>
+<li><h3>Pulsa “Sincronizar aquí”</h3><p>Con ambos en su momento, pulsa <b>Sincronizar aquí</b>. Ese momento pasa a ser cero. Desde ahora, <b>1 fotograma ▶</b> y Reproducir mueven ambos videos juntos. La pantalla muestra los fotogramas desde el punto de sincronía.</p></li>
+<li><h3>Guarda, comparte o pregunta a la IA</h3><p>Pulsa <b>Preguntar a la IA</b> para obtener una imagen de los momentos alrededor del punto de sincronía, lista para enviar a una app de IA con una pregunta. Para mostrarlo a alguien, usa <b>Compartir</b>, que incluye tus dibujos.</p></li>
+</ol>
+
+<h2>Uso básico (un video)</h2>
+<ol class="steps">
+<li><h3>Elige un video</h3><p>Pulsa <b>Elegir video</b> y escoge un clip de tu teléfono. Para comparar dos clips, pulsa primero <b>Comparar</b> y luego elige un segundo video para B. Los videos horizontales y verticales se muestran automáticamente. Puedes elegir varios videos a la vez; con dos o más, usa <b>◀ ▶</b> junto al nombre para cambiar entre ellos rápidamente (los dibujos se borran al cambiar).</p></li>
+<li><h3>Busca el momento</h3><p>Pulsa <b>1 fotograma ▶</b> o <b>◀ 1 fotograma</b> para avanzar un fotograma cada vez. Arrastra el control deslizante para moverte más rápido, o pulsa <b>Reproducir</b> y elige la velocidad de 0.1x a 1x. Con <b>Sincronizar A y B</b> activado, ambos videos se mueven juntos.</p><img class="gif" src="frame-step.gif" width="330" height="504" alt="Cada toque en Fotograma ▶ avanza los dos videos un fotograma y cambia el tiempo mostrado."><p class="gifcap">Cada toque en <b>Fotograma ▶</b> avanza un fotograma. Los jugadores son ilustraciones.</p></li>
+<li><h3>Dibuja y mide</h3><p>Abre <b>Herramientas de dibujo</b> en la parte de abajo de la pantalla, elige una herramienta y dibuja sobre el video. Los dibujos permanecen en pantalla al avanzar de fotograma, así puedes comprobar si una posición cambia.</p></li>
+<li><h3>Guarda y comparte</h3><p>Pulsa <b>Compartir</b> para obtener una imagen con tus dibujos. Con <b>Este momento</b> y <b>4 fotogramas</b>, arriba, cambias entre una sola imagen y un conjunto de cuatro. Abajo se añaden el nombre de la app, el enlace y un código QR, así quien la reciba puede abrir la app. En teléfonos compatibles, pulsa <b>Compartir</b> para enviar la imagen directamente a una app de chat; el enlace también se envía como texto, aunque que se vea depende de la app de chat. También puedes mantener pulsada la imagen para guardarla o hacer una captura.</p></li>
+<li><h3>Pregunta a la IA con 4 momentos clave</h3><p>Pulsa <b>Preguntar a la IA</b> en la pantalla principal. La app reúne 4 imágenes alrededor del momento que estás viendo, con el intervalo (en fotogramas) que elijas, y las junta en una sola imagen (por ejemplo, con intervalo de 5 fotogramas: −10, −5, 0 y +5; 0 es el momento que estás viendo, marcado con ●; cerca del final del video, los que faltan se toman del otro lado). Con dos videos, las 4 imágenes tienen A y B alineados en los mismos momentos. En la misma pantalla se prepara una pregunta para la IA (puntos buenos, problemas, ejercicios). Escribe tu edad y problema, elige la relación entre A y B si tienes dos videos (ambos soy yo / A soy yo y B es un jugador de referencia, etc.), pulsa “Copiar pregunta y enviar a app de IA” y envía la imagen y la pregunta en una app como Claude o ChatGPT. Puedes editar la pregunta libremente. Pide a la IA que compare A y B número por número, enumera puntos a observar e indica que escriba “no se puede determinar” sobre lo que no se ve. La imagen solo se envía a la app que elijas. Los comentarios de la IA son orientativos; si tienes dolor, consulta a un médico o entrenador.</p></li>
+</ol>
+
+<h2>Herramientas de dibujo</h2>
+<table>
+<tr><th>Línea</th><td>Arrastra de un punto a otro. Útil para comprobar una línea recta, como una vertical que pase por la cabeza.</td></tr>
+<tr><th>Ángulo</th><td>Toca tres puntos en orden (la pantalla dice “Toca 3 puntos”). El ángulo se mide en el punto del medio y se muestra sobre el video. Para un codo, toca hombro, codo y muñeca.</td></tr>
+<tr><th>Mano alzada</th><td>Arrastra para dibujar cualquier forma.</td></tr>
+<tr><th>Color (cuadrado amarillo)</th><td>Cambia el color de la próxima línea que dibujes.</td></tr>
+<tr><th>Deshacer</th><td>Elimina el último punto o dibujo del video seleccionado.</td></tr>
+<tr><th>Borrar todo</th><td>Elimina todos los dibujos del video seleccionado.</td></tr>
+</table>
+
+<h2>Ajustes de reproducción</h2>
+<table>
+<tr><th>Velocidad</th><td>0.1x, 0.25x, 0.5x o 1x. Con velocidades más lentas es más fácil ver los movimientos rápidos.</td></tr>
+<tr><th>fps</th><td>Ponlo igual que los fotogramas por segundo con los que grabaste (por ejemplo 30, 60 o 240). Define cuánto avanza <b>1 fotograma</b>, así que un toque debe ser un fotograma de tu video. La app no puede leer por sí sola los fotogramas por segundo reales de un video: si grabaste a 240 fps y lo dejas en 30, “un fotograma” no coincidirá con tu video. En videos cuya frecuencia de fotogramas cambia durante la grabación (frecuencia variable), no se puede garantizar un avance exacto.</td></tr>
+<tr><th>Comparar</th><td>Muestra los videos A y B juntos. Toca <b>Volver a un video</b> para volver a un solo video.</td></tr>
+<tr><th>Sincronizar aquí</th><td>Detén el video A y el video B en el momento que más quieres comparar (impacto, lanzamiento…) y toca <b>Sincronizar aquí</b>. Ese momento pasa a ser cero y los dos videos avanzan juntos, fotograma a fotograma, antes y después. La pantalla muestra cuántos fotogramas y segundos hay desde el punto base. <b>Volver al punto</b> devuelve ambos videos a él. Si uno llega a su primer o último fotograma, los dos se detienen para no perder la diferencia. Al elegir otro video, se borra el punto base.</td></tr>
+<tr><th>Sincronizar A y B</th><td>Si está activado, Reproducir, Fotograma y la barra controlan los dos videos. Desactívalo para mover solo un video. Si los videos empiezan en momentos distintos, desactívalo, ajusta cada uno a la escena que quieres comparar y vuelve a activarlo: se moverán manteniendo la diferencia entre ambos.</td></tr>
+</table>
+
+<h2>Consejos para grabar</h2>
+<ul>
+<li>Apoya el teléfono en un trípode o en una superficie estable para que la imagen no tiemble.</li><li>Graba siempre desde el mismo lugar y con el mismo ángulo, para comparar los clips con facilidad.</li><li>Graba de lado para la técnica de lanzar y de bateo, con todo el cuerpo dentro del cuadro.</li><li>Usa 60 fps o más si tu teléfono lo permite. El modo de cámara lenta es aún mejor para swings y pitcheos rápidos.</li><li>Con buena luz y un fondo sencillo, el cuerpo se ve mejor.</li>
+</ul>
+
+
+<h2>Cómo se tratan tus datos</h2>
+<ul><li><b>Dónde se procesa</b>: La reproducción, el avance por fotogramas y la creación de imágenes se hacen en el navegador de este dispositivo. Los videos no se suben.</li><li><b>Qué se guarda en este dispositivo</b>: Ningún video. Solo los ajustes de la pregunta para la IA y si ya viste la guía.</li><li><b>Cuándo se conecta a internet</b>: Al abrir la página. Al usar Compartir o Preguntar a la IA, la imagen y la pregunta van a la app que elijas.</li></ul>
+<h2>Apoya a DugoutTools</h2>
+<p>FormNote es de uso gratuito. Si te ha sido útil, puedes apoyar su desarrollo con un café. Es opcional: todas las funciones siguen siendo gratuitas.</p>
+<a class="btn" href="https://buymeacoffee.com/formnote" target="_blank" rel="noopener">☕ Apoya a DugoutTools</a>
+
+<h2>Preguntas</h2>
+<details><summary>Soy nuevo. ¿Cómo lo uso?</summary><p>Debajo de “¿Primera vez?”, en la parte de abajo de la app, hay dos guías. “IA: 1 video” va desde elegir un video hasta enviarlo a una app de IA. “IA: comparar 2” coloca dos videos lado a lado, alinea el punto de sincronía y sigue hasta enviarlo a una app de IA. Ambas señalan la pantalla paso a paso. La primera vez que abres la app también aparece un aviso sobre la guía.</p></details><details><summary>¿Se suben mis videos a algún sitio?</summary><p>No. Los videos se abren y se procesan en tu dispositivo, dentro del navegador. FormNote no los envía a ningún servidor.</p></details><details><summary>¿Se puede abrir la app desde la imagen guardada?</summary><p>Sí. Abre la imagen guardada en el mismo teléfono y mantén presionado el código QR (en Google Fotos o Google Lens, toca el enlace detectado), o escanéalo con la cámara de otro teléfono. El enlace escrito junto al código QR forma parte de la imagen, así que no se puede tocar. El código QR funciona en una imagen guardada o en una captura de pantalla, siempre que la imagen siga siendo lo bastante grande para leerse. Si usas <b>Compartir</b>, el enlace se envía también como texto y muchas apps de mensajería lo hacen tocable.</p></details><details><summary>No veo el botón Compartir.</summary><p>El botón Compartir solo aparece en los navegadores que pueden compartir imágenes. Si no lo ves, mantén presionada la imagen para guardarla o haz una captura de pantalla, y envía esa imagen.</p></details><details><summary>¿Qué incluye la imagen guardada?</summary><p>La imagen de <b>Compartir</b> es el fotograma que estabas viendo, con tus dibujos y ángulos encima. La imagen de <b>Preguntar a la IA</b> no lleva dibujos. Abajo se añade una barra con el nombre de la app, su enlace y un código QR.</p></details><details><summary>El video tarda mucho en cargar.</summary><p>Los archivos grandes, como clips largos en 4K, pueden tardar en abrirse. Prueba a grabar en 1080p o recorta el clip a la parte que necesitas.</p></details><details><summary>El video no se reproduce.</summary><p>Algunos videos del teléfono usan un formato que no todos los dispositivos pueden reproducir, sobre todo los de HEVC (H.265) del iPhone. En iPhone, elige <b>Ajustes → Cámara → Formatos → Más compatible</b> y vuelve a grabar, o convierte el video a MP4 con H.264. Luego elígelo de nuevo.</p></details><details><summary>¿Los dibujos siguen al video?</summary><p>No. Los dibujos quedan fijos en la zona de imagen, no en cada fotograma. Se mantienen en el mismo lugar al avanzar por el video, así puedes comparar el movimiento del cuerpo con una línea fija. Cada panel guarda sus propios dibujos, y se borran al elegir otro video.</p></details><details><summary>Fotograma no avanza de uno en uno.</summary><p>Revisa el ajuste de fps. Debe coincidir con los fotogramas por segundo con los que grabaste. Si es mayor que el real del video, cada toque avanza menos de un fotograma.</p></details><details><summary>Mi teléfono siempre abre la misma carpeta al elegir un video.</summary><p>El selector de archivos lo controla tu teléfono, no la app. Prueba la vista <b>Recientes</b> o <b>Videos</b> del selector para encontrar tus clips sin recorrer carpetas.</p></details><details><summary>¿Se quedan los dibujos en el video?</summary><p>Se quedan mientras la página está abierta. Si recargas la página o eliges otro video, se borran. Usa <b>Compartir</b> para conservar una imagen.</p></details>
+
+<div class="note"><b>Una nota para entrenadores y padres.</b> Usa los números para comparar a un jugador con sus propios clips anteriores, no con otros jugadores. Sigue las pautas de tu liga sobre número de lanzamientos y descanso.</div>
+
+<p><a href="./">Volver a la app</a></p>
+<footer>FormNote es una herramienta gratuita. Las imágenes de ejemplo son ilustraciones. FormNote 0.1 (prototipo)</footer>
+</main>
+</body>
+</html>

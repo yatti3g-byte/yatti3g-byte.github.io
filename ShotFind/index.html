@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShotFind｜少年野球の試合写真から、わが子の写真をAIで探す無料アプリ</title>
+<meta name="google-site-verification" content="ITxa_inRuPYXshXMjW5c9h8XO8YNBbA4dsuDdqyTWBI" />
+<meta name="description" content="LINEアルバムに保存された何百枚もの少年野球・中学野球の試合写真から、わが子が写っている写真だけをAIの顔認識で探せる無料アプリ。登録不要・インストール不要で、写真はサーバーに送らずスマホの中で処理。見つけた写真はそのまま家族のLINEに送れます。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ShotFind｜少年野球の試合写真から、わが子の写真をAIで探す無料アプリ">
+<meta property="og:description" content="LINEアルバムの何百枚から、わが子の写真だけをAIで探して、そのまま家族のLINEに送れる。登録なし・無料、写真はスマホの中で処理します。">
+<meta property="og:url" content="https://yatti3g-byte.github.io/ShotFind/">
+<meta property="og:image" content="https://yatti3g-byte.github.io/ShotFind/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f6f5f0">
+<link rel="canonical" href="https://yatti3g-byte.github.io/ShotFind/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"ShotFind","url":"https://yatti3g-byte.github.io/ShotFind/","description":"少年野球・中学野球の試合写真から、わが子が写っている写真をAIの顔認識で探す無料のWebアプリ。写真はサーバーに送らず、端末の中で処理します。","applicationCategory":"PhotographyApplication","operatingSystem":"iOS, Android, Windows, macOS（ブラウザ）","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"isPartOf":{"@type":"CreativeWorkSeries","name":"DugoutTools"}}
+</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+/* VOICE: 試合後のベンチ横で親が使う、落ち着いた道具。TapScore / FormNote と同じ家族。
+   NAME: ShotFind（ショットファインド）。DugoutToolsシリーズ（TapScore・PitchCount・FormNote）。
+   IDEA: 写真のコンタクトシート。わが子の顔に緑の枠がつく。
+   PICTURE: 結果のグリッドそのもの。
+   COLOUR and TYPE: TapScoreと同じ温かいオフホワイト、白いカード、グラウンドの緑。システムの日本語ゴシック。
+   LAYOUT: 1カラム、手順 1→2→結果。スマホ優先。 */
+:root{
+  --paper:#f6f5f0;--surface:#fff;--ink:#1f2a22;--muted:#6b756e;--line:#d9d8d0;--accent:#2f7d4f;--accent-ink:#fff;--accent2:#e8f3ec;--warn:#fff4d6;--miss:#9aa39c;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#141a16;--surface:#1e2721;--ink:#e8ede9;--muted:#98a49b;--line:#33423a;--accent:#58b87e;--accent-ink:#14201c;--accent2:#25382c;--warn:#3a3418;--miss:#5d6a61;color-scheme:dark}}
+:root[data-theme=dark]{--paper:#141a16;--surface:#1e2721;--ink:#e8ede9;--muted:#98a49b;--line:#33423a;--accent:#58b87e;--accent-ink:#14201c;--accent2:#25382c;--warn:#3a3418;--miss:#5d6a61;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{max-width:760px;margin:0 auto;padding:16px 16px 64px;display:flex;flex-direction:column;gap:14px}
+h1{font-size:30px;line-height:1.2;margin:8px 0 2px;letter-spacing:.02em}
+.lead{margin:0;color:var(--muted);font-size:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h2{font-size:18px;margin:0 0 4px;display:flex;gap:8px;align-items:center}
+.num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:14px;flex:none}
+.hint{margin:0 0 12px;color:var(--muted);font-size:14px}
+.pick{display:flex;align-items:center;justify-content:center;min-height:52px;border:2px dashed var(--line);border-radius:10px;cursor:pointer;font-weight:700;color:var(--accent);background:var(--accent2)}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.refs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ref{position:relative;width:72px;text-align:center;font-size:12px;color:var(--muted)}
+.ref img,.ref .ph{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);display:block;background:var(--paper)}
+.ref.bad img{border-color:var(--miss);filter:grayscale(1)}
+.ref button{position:absolute;top:-4px;right:-4px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer;line-height:1}
+.btn{min-height:48px;padding:0 18px;border-radius:10px;border:0;background:var(--accent);color:var(--accent-ink);font-weight:700;cursor:pointer}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.sub{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label.chk{display:flex;gap:8px;align-items:center;font-size:14px;min-height:44px;cursor:pointer}
+label.chk input{width:20px;height:20px;accent-color:var(--accent)}
+.how{background:var(--paper);border-radius:8px;padding:10px 12px}
+.how summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:28px}
+.quick{margin:0 0 10px;padding-left:1.3em}.quick li{margin:2px 0}
+.how ol,.how ul{margin:8px 0 0;padding-left:1.4em}
+.drop{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;border-radius:12px;padding:4px;transition:background .15s}
+.drop.over{background:var(--accent2);outline:2px dashed var(--accent)}
+.how li{margin:4px 0}
+.status{font-size:14px;color:var(--muted);min-height:1.5em;margin:10px 0 0}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:8px;display:none}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.banner{border-left:4px solid #e0b000;background:var(--warn);padding:10px 12px;border-radius:8px;font-size:14px;margin:0}
+.sum{font-size:22px;font-weight:800;margin:0}
+.sum small{font-size:14px;font-weight:400;color:var(--muted)}
+.slider{display:grid;grid-template-columns:auto minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px;margin:10px 0}
+.slider input{width:100%;accent-color:var(--accent);height:32px}
+.slider output{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
+.ph-card{position:relative;border-radius:8px;overflow:hidden;background:var(--paper);border:3px solid transparent;cursor:pointer}
+.ph-card.hit{border-color:var(--accent)}
+.ph-card.off{opacity:.55}
+.ph-card img{display:block;width:100%;height:auto}
+.box{position:absolute;border:2px solid #fff;box-shadow:0 0 0 2px var(--accent);border-radius:4px;pointer-events:none}
+.badge{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.68);color:#fff;font-size:12px;padding:2px 7px;border-radius:10px;font-variant-numeric:tabular-nums}
+.tick{position:absolute;right:6px;top:6px;width:28px;height:28px;border-radius:50%;background:var(--surface);border:2px solid var(--line);display:grid;place-items:center;font-weight:900;color:transparent}
+.ph-card.sel .tick{background:var(--accent);border-color:var(--accent-ink);color:var(--accent-ink)}
+.empty{color:var(--muted);font-size:14px;text-align:center;padding:24px 0}
+footer{color:var(--muted);font-size:13px}
+footer a{color:var(--accent)}
+.apphead{display:flex;align-items:center;gap:12px;margin:8px 0 6px}
+.apphead h1{margin:0}
+.apphead .series-tag{display:block;font-size:12px;color:var(--muted);font-weight:400;letter-spacing:0;line-height:1.3}
+.applogo{flex:none}.applogo .lb{fill:#cfe3d6}.applogo .lh{fill:#2f7d4f}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .applogo .lb{fill:#33423a}:root:not([data-theme=light]) .applogo .lh{fill:#58b87e}}
+:root[data-theme=dark] .applogo .lb{fill:#33423a}:root[data-theme=dark] .applogo .lh{fill:#58b87e}
+.series .family b.self{color:var(--ink)}
+.series h2{font-size:20px;margin:0 0 4px}
+.series-lead{color:var(--muted);font-size:14px;margin:0 0 10px}
+.family{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.family a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink);text-decoration:none}
+.family a b{color:var(--accent)}
+.family a span{display:block;font-size:14px;color:var(--muted)}
+.family a.here{background:var(--accent2);border-color:var(--accent)}
+.foot3{margin:2px 0;text-align:center;font-size:13px;color:var(--muted)}.foot3 a{color:var(--accent)}.foot3 b{color:var(--ink)}
+.data h3{font-size:16px;margin:14px 0 4px}.data ul{margin:0;padding-left:1.3em}.data li{margin:4px 0}.data p{margin:0}
+.about h3{font-size:16px;margin:14px 0 4px}.about ul{margin:0;padding-left:1.3em}.about li{margin:4px 0}.about p{margin:0 0 8px}.about a{color:var(--accent);font-weight:700}
+.series-note{color:var(--muted);font-size:13px;margin:-4px 0 10px}
+.foot{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:13px;color:var(--muted);margin:0}
+.foot a{color:var(--accent)}
+.toplinks{margin-top:10px}
+.toplinks .btn{min-height:44px;font-size:15px;display:inline-flex;align-items:center;text-decoration:none}
+.welcome{background:var(--accent2);border:1px solid var(--accent);border-radius:12px;padding:14px 16px}
+.welcome p{margin:0 0 8px}
+.bmc{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:12px;background:#ffdd00;color:#1f1f1f;font-weight:800;text-decoration:none}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.tab{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:14px;font-weight:700}
+.tab[aria-selected=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tab b{font-variant-numeric:tabular-nums;margin-left:4px}
+.tabnote{min-height:1.4em}
+.btn.small{min-height:44px;font-size:14px;padding:0 14px}
+.small-note{font-size:13px;margin:4px 0 0}
+.linkbtn{background:none;border:0;color:var(--accent);text-decoration:underline;cursor:pointer;font-size:13px;min-height:32px;padding:0 4px}
+.ph-card .tick{border:0;padding:0;cursor:pointer}
+.ph-card .tickhit{position:absolute;right:0;top:0;width:52px;height:52px;background:none;border:0;cursor:pointer;padding:0}
+.ph-card.check{border-color:#e0b000}
+.badge.warn{background:#8a6a00}
+.viewer{position:fixed;inset:0;z-index:40;background:#0b0f0c;color:#fff;display:flex;flex-direction:column}
+.v-top,.v-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px}
+.v-stage{flex:1;display:grid;place-items:center;min-height:0;padding:0 8px;touch-action:pan-y}
+.v-wrap{position:relative;line-height:0;max-width:100%;max-height:100%}
+.v-wrap img{display:block;border-radius:6px}
+.v-info{margin:0;text-align:center;font-size:14px;color:#cfd8d2;min-height:1.5em}
+.v-btn{min-height:44px;padding:0 14px;white-space:nowrap;border-radius:10px;border:1px solid #3a463e;background:#1b231e;color:#fff;cursor:pointer;font-weight:700}
+.v-btn[disabled]{opacity:.35}
+.tour{position:fixed;inset:0;z-index:50}
+.tour-spot{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(20,28,22,.62);outline:3px solid #fff;pointer-events:none;transition:all .2s ease}
+.tour-spot.none{left:50%;top:40%;width:0;height:0;outline:0}
+.tour-bub{position:fixed;left:12px;right:12px;max-width:520px;margin:0 auto;background:#2f7d4f;color:#fff;border-radius:16px;padding:14px 16px 12px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.tour-step{float:right;margin:0;font-size:13px;font-weight:700;opacity:.8}
+.tour-title{margin:0 0 4px;font-size:17px;font-weight:800}
+.tour-text{margin:0 0 10px;font-size:15px;line-height:1.65}
+.tour-bub .btn{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7);min-height:44px;padding:8px 16px}
+.tour-bub .btn.primary{background:#fff;color:#2f7d4f;border-color:#fff}
+.tour-x{margin-right:auto;order:-1;background:none;border:0;color:#fff;opacity:.85;min-height:44px;padding:0 4px;cursor:pointer;text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.tour-spot{transition:none}}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media (max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="apphead"><svg class="applogo" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect class="lb" x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)"/><rect class="lb" x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)"/><rect class="lb" x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)"/><path class="lh" d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z"/></svg><h1>ShotFind<span class="series-tag">DugoutTools</span></h1></div>
+    <p class="lead">チームの試合写真から、わが子が写っている写真だけをAIで探します。登録なし・無料。写真と顔の特徴データは外部のサーバーに送らず、この端末の中で処理します。</p>
+    <div class="row toplinks">
+      <button class="btn sub" id="tourBtn" type="button">チュートリアル（1分）</button>
+      <a class="btn sub" href="help.html">使い方・Q&amp;A</a>
+    </div>
+  </header>
+
+  <div class="welcome" id="welcome" hidden>
+    <p><b>はじめての方へ</b>　サンプルの絵を使って、1分で使い方を案内します。</p>
+    <div class="row">
+      <button class="btn" id="welcomeGo" type="button">チュートリアルを見る</button>
+      <button class="btn sub" id="welcomeSkip" type="button">あとで</button>
+    </div>
+  </div>
+
+  <p class="banner">試作版です。帽子やヘルメットで顔が隠れた写真、遠くて顔が小さい写真は見落とすことがあります。</p>
+
+  <section class="card" aria-labelledby="h-ref">
+    <h2 id="h-ref"><span class="num">1</span>わが子の顔写真</h2>
+    <p class="hint">照合に使う、わが子の正面の顔写真を3〜10枚選んでください。帽子あり・なし、角度違いがあると見つけやすくなります。写真に何人か写っている場合は、いちばん大きい顔を使います。きょうだいの顔は混ぜずに、1人ずつ探してください。</p>
+    <label class="pick" id="refPick">顔写真を選ぶ<input id="refInput" type="file" accept="image/*" multiple></label>
+    <div class="refs" id="refs"></div>
+    <label class="chk"><input type="checkbox" id="keepRefs">この端末に顔の特徴を保存して、次回も使う</label>
+    <p class="hint small-note">保存するのは照合用の数値と小さな顔の画像だけで、この端末のブラウザの中にだけ残ります。外部には送りません。初期設定はオフです。ブラウザの閲覧データを消したときも削除されます。<button class="linkbtn" id="forgetRefs" type="button" hidden>保存した顔を消す</button></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-pool">
+    <h2 id="h-pool"><span class="num">2</span>チームの試合写真</h2>
+    <ul class="hint quick"><li>LINEアルバムの写真を、先にスマホに保存する</li><li>保存した写真を、下のボタンでまとめて選ぶ</li><li>一度に全部選ばなくても、あとから追加できる</li></ul>
+    <details class="hint how">
+      <summary>LINEアルバムの写真をスマホに保存する方法</summary>
+      <ol>
+        <li>LINEでチームのトークを開き、アルバムを開く。</li>
+        <li>右上のメニュー（︙）から「ダウンロード」を選ぶ。全部、または選んだ写真だけを保存できます。</li>
+        <li>保存しても、ほかのメンバーには通知されません。</li>
+        <li>下の「試合写真を選ぶ」を押し、iPhoneは「写真」の「アルバム」から、Androidは「参照」やフォルダからアルバム名のフォルダを開く。</li>
+      </ol>
+    </details>
+    <details class="hint how">
+      <summary>たくさんの写真をすばやく選ぶコツ</summary>
+      <ul>
+        <li><b>iPhone：</b>写真を選ぶ画面で、1枚目に指を置いたまま横へ、そのまま下へなぞると、なぞった範囲がまとめて選ばれます。</li>
+        <li><b>Android・パソコン：</b>「フォルダごと選ぶ」で、保存したアルバムのフォルダを選ぶと中の写真を全部読み込みます。</li>
+        <li><b>パソコン：</b>フォルダや写真を、この枠の中へドラッグしても読み込めます。</li>
+        <li>何回かに分けて選ぶと、写真は追加されていきます。</li>
+      </ul>
+    </details>
+    <div class="drop" id="drop">
+      <label class="pick">試合写真を選ぶ<input id="poolInput" type="file" accept="image/*" multiple></label>
+      <label class="pick" id="dirPick">フォルダごと選ぶ<input id="dirInput" type="file" webkitdirectory multiple></label>
+    </div>
+    <div class="row">
+      <p class="status" id="poolCount">まだ選んでいません</p>
+      <button class="btn sub" id="clearPool" type="button" hidden>選んだ写真をクリア</button>
+    </div>
+    <div class="row">
+      <label class="chk"><input type="checkbox" id="fine">小さく写った顔も探す（通常より時間がかかります。目安は約5倍）</label>
+    </div>
+    <div class="row">
+      <button class="btn" id="run" disabled>うちの子をさがす</button>
+      <button class="btn sub" id="stop" type="button" hidden>ここで止める</button>
+    </div>
+    <div class="bar" id="bar"><i></i></div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="card" id="result" hidden aria-labelledby="h-res">
+    <h2 id="h-res">結果</h2>
+    <p class="sum" id="sum"></p>
+    <div class="slider">
+      <label for="thr">一致度（目安）</label>
+      <input type="range" id="thr" min="30" max="85" value="55">
+      <output id="thrOut">55</output>
+    </div>
+    <p class="hint">数字が高いほど、選んだ顔写真に似ています（正解の確率ではありません）。この数字以上の写真を「見つかった写真」にします。ほかの子が混ざるときは上げ、見落としが多いときは下げてください。</p>
+    <div class="tabs" id="tabs" role="tablist" aria-label="表示する写真"></div>
+    <p class="hint tabnote" id="tabNote"></p>
+    <div class="row selrow">
+      <button class="btn sub small" id="selAll" type="button">表示中をすべて選ぶ</button>
+      <button class="btn sub small" id="selNone" type="button">表示中をすべて外す</button>
+    </div>
+    <div class="row">
+      <button class="btn" id="share">選んだ写真を送る（LINEなど）</button>
+      <button class="btn sub" id="save">端末に保存</button>
+    </div>
+    <p class="hint">写真をタップすると大きく表示します。写真右上の丸をタップすると、選択・解除できます。</p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="card about" aria-labelledby="h-about">
+    <h2 id="h-about">ShotFindについて</h2>
+    <p>少年野球や中学野球では、試合や練習試合のたびに、お当番の保護者や撮影係がLINEアルバムに何百枚もの写真を上げてくれます。うれしい反面、その中からわが子が写っている写真を探すのは、スクロールを繰り返す大仕事です。ShotFindは、その「わが子さがし」をAIに任せるための無料アプリです。</p>
+    <h3>こんな場面におすすめ</h3>
+    <ul>
+      <li>公式戦や大会のあと、チームのLINEアルバムに写真がまとめて上がったとき</li>
+      <li>応援に来られなかった家族や祖父母に、わが子の活躍を送りたいとき</li>
+      <li>卒団アルバムや記念品づくりのために、1年分の写真から選びたいとき</li>
+      <li>外野の守備やベンチの様子など、自分では撮れなかった場面を見つけたいとき</li>
+    </ul>
+    <h3>写真をどこにも預けない</h3>
+    <p>写真の共有サービスと違い、ShotFindは写真をサーバーに預けません。顔の照合はスマホのブラウザの中で行うので、チームのほかのお子さんの写真が外に残る心配もありません。インストールや会員登録も不要で、ブラウザで開けばすぐに使えます。</p>
+    <p>手順や見落としを減らすコツ、よくある質問は<a href="help.html">使い方・Q&amp;A</a>にまとめています。</p>
+  </section>
+
+  <section class="card data compact" id="data" aria-labelledby="h-data">
+    <h2 id="h-data">データの扱い</h2>
+    <h3>どこで処理するか</h3>
+    <p>顔の照合は、すべてこの端末のブラウザの中で行います。写真はアップロードしません。</p>
+    <h3>この端末に保存するもの</h3>
+    <ul>
+      <li>写真と探した結果は保存しません。ページを閉じると消えます。</li>
+      <li>「この端末に顔の特徴を保存」をオンにしたときだけ、照合用の顔の特徴データと、確認用の小さな顔の画像を、このブラウザに保存します。</li>
+      <li>保存した顔は、「保存した顔を消す」を押すか、ブラウザの閲覧データ（サイトデータ）を消すと削除されます。</li>
+      <li>ほかに保存するのは、チュートリアルを見たかどうかだけです。</li>
+    </ul>
+    <h3>外と通信するとき</h3>
+    <ul>
+      <li>ページを開いたとき、顔を照合するAIのプログラムとモデル（数MB）を、公開の配信サービス（jsDelivr）から読み込みます。写真はこのとき送りません。</li>
+      <li>選んだ写真を共有したときは、自分が選んだ相手に写真が渡ります。</li>
+    </ul>
+  </section>
+
+  <section class="series" aria-labelledby="h-series">
+    <h2 id="h-series">DugoutToolsのアプリ</h2>
+    <p class="series-lead">少年野球の現場で使える、無料・登録なしの道具</p>
+    <p class="series-note">記録や写真を、こちらのサーバーに送ることはありません。外に出るのは、自分で共有したり、AIアプリに渡したりしたときだけです。</p>
+    <div class="family">
+      <a href="https://yatti3g-byte.github.io/TapScore/"><b>TapScore</b><span>1球ずつタップして記録するスコアブック</span></a>
+      <a href="https://yatti3g-byte.github.io/PitchCount/"><b>PitchCount</b><span>球数制限に合わせた球数カウンター</span></a>
+      <a href="https://yatti3g-byte.github.io/form-note/"><b>FormNote</b><span>コマ送りと角度の測定で、フォームを確認</span></a>
+      <a class="here" aria-current="page"><b>ShotFind</b><span>チームの試合写真から、わが子の写真を探す</span></a>
+    </div>
+  </section>
+
+  <section class="card support" id="support" aria-labelledby="h-sup">
+    <h2 id="h-sup">DugoutToolsを応援する</h2>
+    <p class="hint">ShotFindをはじめとするDugoutToolsのアプリは、無料・広告なしで、少年野球の親が個人で作っています。役に立ったら、コーヒー1杯分の応援をいただけると続ける力になります。</p>
+    <a class="bmc" id="bmcLink" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 8h13v5a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6zM17 9h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      Buy Me a Coffeeで応援する
+    </a>
+  </section>
+
+  <footer>
+    <p class="foot3"><span>ShotFind 0.1 · DugoutTools</span></p>
+    <p class="foot3">DugoutToolsのアプリ：<a href="https://yatti3g-byte.github.io/TapScore/">TapScore</a> ・ <a href="https://yatti3g-byte.github.io/PitchCount/">PitchCount</a> ・ <a href="https://yatti3g-byte.github.io/form-note/">FormNote</a> ・ <b>ShotFind</b></p>
+    <p class="foot3"><a href="https://buymeacoffee.com/formnote" target="_blank" rel="noopener">☕ DugoutToolsを応援する</a></p>
+  </footer>
+</main>
+
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="写真を大きく表示">
+  <div class="v-top">
+    <span id="vCount"></span>
+    <button class="v-btn" id="vClose" type="button">閉じる</button>
+  </div>
+  <div class="v-stage" id="vStage">
+    <div class="v-wrap" id="vWrap"><img id="vImg" alt=""><div class="box" id="vBox" hidden></div></div>
+  </div>
+  <p class="v-info" id="vInfo"></p>
+  <div class="v-bottom">
+    <button class="v-btn" id="vPrev" type="button" aria-label="前の写真">‹ 前へ</button>
+    <button class="btn" id="vSel" type="button"></button>
+    <button class="v-btn" id="vNext" type="button" aria-label="次の写真">次へ ›</button>
+  </div>
+</div>
+
+<div class="tour" id="tour" hidden>
+  <div class="tour-spot" id="tourSpot"></div>
+  <div class="tour-bub" id="tourBub" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+    <p class="tour-step" id="tourStep"></p>
+    <p class="tour-title" id="tourTitle"></p>
+    <p class="tour-text" id="tourText"></p>
+    <div class="row">
+      <button class="btn sub" id="tourPrev" type="button">戻る</button>
+      <button class="btn primary" id="tourNext" type="button">次へ</button>
+      <button class="tour-x" id="tourEnd" type="button">終了</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@vladmandic/human@3.3.6/dist/human.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const MODELS = 'https://cdn.jsdelivr.net/npm/@vladmandic/human@3.3.6/models/';
+const config = {
+  modelBasePath: MODELS, backend: 'webgl', cacheSensitivity: 0, debug: false,
+  filter: { enabled: false },
+  face: {
+    enabled: true,
+    detector: { rotation: true, maxDetected: 20, minConfidence: 0.4, return: false },
+    mesh: { enabled: true }, iris: { enabled: false }, description: { enabled: true },
+    emotion: { enabled: false }, antispoof: { enabled: false }, liveness: { enabled: false }, attention: { enabled: false }
+  },
+  body: { enabled: false }, hand: { enabled: false }, object: { enabled: false },
+  gesture: { enabled: false }, segmentation: { enabled: false }
+};
+
+let human = null;
+let refs = [];   // {file, emb, thumb, ok}
+let pool = [];   // File[]
+let photos = []; // {file, url, best, box, sel}
+let busy = false;
+
+const status = t => { $('status').textContent = t; };
+const progress = (n, total) => {
+  $('bar').style.display = total ? 'block' : 'none';
+  $('bar').firstElementChild.style.width = total ? (100 * n / total) + '%' : '0';
+};
+const yieldUI = () => new Promise(r => setTimeout(r, 0));
+
+async function getHuman() {
+  if (human) return human;
+  const NS = window.Human;
+  if (!NS) throw new Error('AIライブラリを読み込めませんでした。通信状態を確認してください。');
+  const Ctor = NS.Human || NS.default || NS;
+  human = new Ctor(config);
+  status('AIのモデルを読み込んでいます（初回のみ）…');
+  await human.load();
+  return human;
+}
+
+async function loadCanvas(file, max) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement('canvas');
+    c.width = Math.round(img.naturalWidth * s);
+    c.height = Math.round(img.naturalHeight * s);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return c;
+  } finally { URL.revokeObjectURL(url); }
+}
+
+async function detectFaces(canvas, ox = 0, oy = 0) {
+  const r = await human.detect(canvas);
+  return (r.face || []).filter(f => f.embedding && f.embedding.length)
+    .map(f => ({ emb: f.embedding, box: [f.box[0] + ox, f.box[1] + oy, f.box[2], f.box[3]] }));
+}
+
+// 小さい顔用：2×2に重ねて切り分け、それぞれ拡大して探す
+async function detectTiled(canvas) {
+  let all = await detectFaces(canvas);
+  const W = canvas.width, H = canvas.height, tw = Math.round(W * 0.6), th = Math.round(H * 0.6);
+  for (const [x, y] of [[0, 0], [W - tw, 0], [0, H - th], [W - tw, H - th]]) {
+    const t = document.createElement('canvas');
+    t.width = tw; t.height = th;
+    t.getContext('2d').drawImage(canvas, x, y, tw, th, 0, 0, tw, th);
+    all = all.concat(await detectFaces(t, x, y));
+    await yieldUI();
+  }
+  return all;
+}
+
+function faceThumb(canvas, box) {
+  const [x, y, w, h] = box, pad = w * 0.25;
+  const t = document.createElement('canvas');
+  t.width = t.height = 144;
+  t.getContext('2d').drawImage(canvas, x - pad, y - pad, w + pad * 2, h + pad * 2, 0, 0, 144, 144);
+  return t.toDataURL('image/jpeg', 0.85);
+}
+
+function renderRefs() {
+  const box = $('refs');
+  box.replaceChildren();
+  refs.forEach((r, i) => {
+    const d = document.createElement('div');
+    d.className = 'ref' + (r.ok ? '' : ' bad');
+    const img = document.createElement('img');
+    img.alt = r.ok ? '照合に使う顔' : '顔を検出できなかった写真';
+    img.src = r.thumb;
+    const cap = document.createElement('div');
+    cap.textContent = r.ok ? (r.saved ? '保存済み' : '照合に使用') : '顔を検出できず';
+    const x = document.createElement('button');
+    x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'この顔写真を外す');
+    x.addEventListener('click', () => { refs.splice(i, 1); renderRefs(); updateRun(); persistRefs(); });
+    d.append(img, cap, x);
+    box.append(d);
+  });
+}
+
+function updateRun() {
+  const n = refs.filter(r => r.ok).length;
+  $('run').disabled = busy || !n || !pool.length;
+  $('poolCount').textContent = pool.length ? pool.length + '枚を選びました' : 'まだ選んでいません';
+  $('clearPool').hidden = !pool.length || busy;
+}
+
+$('refInput').addEventListener('change', async e => {
+  const files = [...e.target.files];
+  e.target.value = '';
+  if (!files.length || busy) return;
+  busy = true; updateRun();
+  try {
+    await getHuman();
+    for (let i = 0; i < files.length; i++) {
+      status(`顔写真を確認中… ${i + 1}/${files.length}`);
+      const c = await loadCanvas(files[i], 1280);
+      const faces = await detectFaces(c);
+      if (faces.length) {
+        const f = faces.reduce((a, b) => (b.box[2] * b.box[3] > a.box[2] * a.box[3] ? b : a));
+        refs.push({ file: files[i], emb: f.emb, thumb: faceThumb(c, f.box), ok: true });
+      } else {
+        refs.push({ file: files[i], emb: null, thumb: c.toDataURL('image/jpeg', 0.6), ok: false });
+      }
+      renderRefs();
+      await yieldUI();
+    }
+    const bad = refs.filter(r => !r.ok).length;
+    status(bad ? `顔を検出できなかった写真が${bad}枚ありました。×で外してください。` : '顔写真を読み込みました。');
+    persistRefs();
+  } catch (err) { status('エラー：' + err.message); }
+  busy = false; updateRun();
+});
+
+// ---- 顔の特徴を端末に保存（希望した人だけ） ----
+const REF_KEY = 'shotfind-refs';
+function persistRefs() {
+  try {
+    if (!$('keepRefs').checked) { localStorage.removeItem(REF_KEY); $('forgetRefs').hidden = true; return; }
+    const data = refs.filter(r => r.ok).map(r => ({ emb: Array.from(r.emb), thumb: r.thumb }));
+    localStorage.setItem(REF_KEY, JSON.stringify(data));
+    $('forgetRefs').hidden = !data.length;
+  } catch (e) { status('この端末には顔の特徴を保存できませんでした。'); }
+}
+$('keepRefs').addEventListener('change', () => {
+  persistRefs();
+  status($('keepRefs').checked ? '顔の特徴をこの端末に保存しました。次回も選び直さずに使えます。' : '保存した顔の特徴を消しました。');
+});
+$('forgetRefs').addEventListener('click', () => {
+  try { localStorage.removeItem(REF_KEY); } catch (e) {}
+  $('keepRefs').checked = false; $('forgetRefs').hidden = true;
+  refs.forEach(r => { r.saved = false; });
+  renderRefs();
+  status('保存した顔の特徴を消しました。いま表示中の顔写真は、このページを閉じると消えます。');
+});
+try {
+  const saved = JSON.parse(localStorage.getItem(REF_KEY) || '[]');
+  if (Array.isArray(saved) && saved.length) {
+    refs = saved.filter(s => Array.isArray(s.emb) && typeof s.thumb === 'string' && s.thumb.startsWith('data:image/'))
+      .map(s => ({ file: null, emb: s.emb, thumb: s.thumb, ok: true, saved: true }));
+    if (refs.length) {
+      $('keepRefs').checked = true; $('forgetRefs').hidden = false;
+      renderRefs();
+      $('status').textContent = `前回保存した顔写真${refs.length}枚を使います。`;
+    }
+  }
+} catch (e) {}
+
+const isImage = f => /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic|heif|gif)$/i.test(f.name);
+function addToPool(files) {
+  const seen = new Set(pool.map(f => f.name + ':' + f.size));
+  let added = 0;
+  for (const f of files) {
+    if (!isImage(f)) continue;
+    const k = f.name + ':' + f.size;
+    if (seen.has(k)) continue;
+    seen.add(k); pool.push(f); added++;
+  }
+  status(added ? `${added}枚を追加しました。` : '新しく追加できる写真はありませんでした。');
+  updateRun();
+}
+for (const id of ['poolInput', 'dirInput']) {
+  $(id).addEventListener('change', e => {
+    addToPool([...e.target.files]);
+    e.target.value = '';
+  });
+}
+$('clearPool').addEventListener('click', () => {
+  pool = []; photos = [];
+  for (const e of faceCache.values()) if (e.thumb && e.thumb.startsWith('blob:')) URL.revokeObjectURL(e.thumb);
+  faceCache.clear();
+  $('result').hidden = true;
+  status(''); updateRun();
+});
+
+// ドラッグ＆ドロップ（フォルダも中まで読む）
+function readEntry(entry) {
+  return new Promise(resolve => {
+    if (entry.isFile) { entry.file(f => resolve([f]), () => resolve([])); return; }
+    if (!entry.isDirectory) { resolve([]); return; }
+    const reader = entry.createReader(), out = [];
+    const next = () => reader.readEntries(async list => {
+      if (!list.length) { resolve(out); return; }
+      for (const en of list) out.push(...await readEntry(en));
+      next();
+    }, () => resolve(out));
+    next();
+  });
+}
+const drop = $('drop');
+['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(t => drop.addEventListener(t, () => drop.classList.remove('over')));
+drop.addEventListener('drop', async e => {
+  e.preventDefault();
+  const items = [...(e.dataTransfer.items || [])];
+  const entries = items.map(it => it.webkitGetAsEntry && it.webkitGetAsEntry()).filter(Boolean);
+  let files = [];
+  if (entries.length) { status('フォルダを読み込んでいます…'); for (const en of entries) files.push(...await readEntry(en)); }
+  else files = [...e.dataTransfer.files];
+  addToPool(files);
+});
+// iPhone / iPad はフォルダ選択に対応していないので隠す
+if (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) $('dirPick').hidden = true;
+
+// 1枚ごとの顔データを覚えておく。顔写真を足したり一致度を変えても、写真を調べ直さない。
+const faceCache = new Map(); // key -> {faces:[{emb, box(0〜1)}], thumb}
+let stopReq = false;
+const keyOf = (f, fine) => f.name + ':' + f.size + ':' + f.lastModified + (fine ? ':fine' : '');
+
+function makeThumb(c) {
+  const s = Math.min(1, 360 / Math.max(c.width, c.height));
+  const t = document.createElement('canvas');
+  t.width = Math.round(c.width * s); t.height = Math.round(c.height * s);
+  t.getContext('2d').drawImage(c, 0, 0, t.width, t.height);
+  return new Promise(res => t.toBlob(b => res(b ? URL.createObjectURL(b) : t.toDataURL('image/jpeg', 0.8)), 'image/jpeg', 0.8));
+}
+
+$('stop').addEventListener('click', () => { stopReq = true; status('止めています…'); });
+
+$('run').addEventListener('click', async () => {
+  if (busy) return;
+  busy = true; stopReq = false; updateRun();
+  $('stop').hidden = false;
+  photos = [];
+  const fine = $('fine').checked;
+  const max = fine ? 2000 : 1024;
+  const refEmb = refs.filter(r => r.ok).map(r => r.emb);
+  const t0 = performance.now();
+  let fresh = 0;
+  // 次の写真の読み込みを、今の写真のAI処理と並行して進める
+  let pending = null, pendingIdx = -1;
+  const startLoad = j => {
+    while (j < pool.length && faceCache.has(keyOf(pool[j], fine))) j++;
+    pendingIdx = j < pool.length ? j : -1;
+    pending = pendingIdx >= 0 ? loadCanvas(pool[j], max).catch(() => null) : null;
+  };
+  try {
+    await getHuman();
+    $('result').hidden = false;
+    startLoad(0);
+    for (let i = 0; i < pool.length; i++) {
+      if (stopReq) break;
+      const file = pool[i], k = keyOf(file, fine);
+      let entry = faceCache.get(k);
+      if (!entry) {
+        const c = pendingIdx === i ? await pending : await loadCanvas(file, max).catch(() => null);
+        startLoad(i + 1);
+        entry = { faces: [], thumb: null, state: 'error' };
+        if (c) {
+          try {
+            const found = fine ? await detectTiled(c) : await detectFaces(c);
+            entry.faces = found.map(f => ({ emb: f.emb, box: [f.box[0] / c.width, f.box[1] / c.height, f.box[2] / c.width, f.box[3] / c.height] }));
+            entry.state = entry.faces.length ? 'ok' : 'noface';
+          } catch (err) { entry.state = 'error'; }
+          entry.thumb = await makeThumb(c);
+        } else {
+          entry.thumb = URL.createObjectURL(file); // 読めない形式（HEICなど）
+        }
+        faceCache.set(k, entry);
+        fresh++;
+      }
+      let best = 0, box = null;
+      for (const f of entry.faces) for (const r of refEmb) {
+        const s = human.match.similarity(r, f.emb);
+        if (s > best) { best = s; box = f.box; }
+      }
+      photos.push({ file, thumb: entry.thumb, best, box, sel: null, state: entry.state });
+      const done = i + 1, el = (performance.now() - t0) / 1000;
+      const left = fresh ? Math.round(el / done * (pool.length - done)) : 0;
+      status(`さがしています… ${done}/${pool.length}枚` + (left > 5 ? `（残り約${left >= 60 ? Math.round(left / 60) + '分' : left + '秒'}）` : ''));
+      progress(done, pool.length);
+      if (done % 8 === 0 || done === pool.length) render();
+      await yieldUI();
+    }
+    progress(0, 0);
+    render();
+    const sec = Math.round((performance.now() - t0) / 1000);
+    status(stopReq ? `${photos.length}枚で止めました（${sec}秒）。続きは、もう一度「さがす」を押すと途中から速く進みます。`
+                   : `${pool.length}枚を${sec}秒で調べました。` + (fresh < pool.length ? `（${pool.length - fresh}枚は前回の結果を使いました）` : ''));
+  } catch (err) { progress(0, 0); status('エラー：' + err.message); }
+  busy = false; $('stop').hidden = true; updateRun();
+});
+
+const thr = () => Number($('thr').value) / 100;
+const CHECK_BAND = 0.12; // しきい値のすぐ下は「確認をおすすめ」
+const cat = p => p.state !== 'ok' ? 'none' : p.best >= thr() ? 'hit' : p.best >= thr() - CHECK_BAND ? 'check' : 'other';
+const isSel = p => (p.sel === null ? cat(p) === 'hit' : p.sel);
+const TABS = [
+  { id: 'hit', label: '見つかった写真', note: '' },
+  { id: 'check', label: '確認をおすすめ', note: '一致度がしきい値に近い写真です。わが子が写っていないか、大きく表示して確かめてください。' },
+  { id: 'none', label: '顔を検出できなかった写真', note: 'AIが顔を見つけられなかった写真です（後ろ姿、帽子で隠れた顔、遠くて小さい顔など）。わが子が写っていることもあります。' },
+  { id: 'all', label: 'すべて', note: '' }
+];
+let tab = 'hit';
+let viewList = [];
+const reasonText = p => p.state === 'error' ? '読み込めず' : p.state === 'noface' ? '顔を検出できず' : '一致度 ' + Math.round(p.best * 100);
+
+function render() {
+  const t = thr();
+  $('thrOut').textContent = Math.round(t * 100);
+  const count = { hit: 0, check: 0, none: 0, all: photos.length };
+  photos.forEach(p => { const c = cat(p); if (count[c] !== undefined) count[c]++; });
+  const sel = photos.filter(isSel).length;
+  $('sum').replaceChildren(document.createTextNode(`見つかった写真 ${count.hit}枚`));
+  const sm = document.createElement('small');
+  sm.textContent = `　${photos.length}枚中・選択中 ${sel}枚`;
+  $('sum').append(sm);
+
+  $('tabs').replaceChildren(...TABS.map(tb => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'tab'; b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', String(tab === tb.id));
+    b.append(document.createTextNode(tb.label));
+    const n = document.createElement('b'); n.textContent = count[tb.id];
+    b.append(n);
+    b.addEventListener('click', () => { tab = tb.id; render(); });
+    return b;
+  }));
+  $('tabNote').textContent = TABS.find(x => x.id === tab).note;
+
+  const order = { hit: 0, check: 1, other: 2, none: 3 };
+  viewList = photos.filter(p => tab === 'all' || cat(p) === tab)
+    .sort((a, b) => order[cat(a)] - order[cat(b)] || b.best - a.best);
+  const grid = $('grid');
+  grid.replaceChildren();
+  if (!viewList.length) {
+    const e = document.createElement('p');
+    e.className = 'empty';
+    e.textContent = tab === 'hit' ? 'この一致度では見つかりませんでした。数字を下げるか、「確認をおすすめ」を見てください。' : 'ここに入る写真はありません。';
+    grid.append(e);
+  }
+  viewList.forEach((p, i) => {
+    const c = cat(p), on = isSel(p);
+    const d = document.createElement('div');
+    d.className = 'ph-card' + (c === 'hit' ? ' hit' : c === 'check' ? ' check' : '') + (on ? ' sel' : ' off');
+    const img = document.createElement('img');
+    img.src = p.thumb; img.alt = '写真を大きく表示'; img.loading = 'lazy';
+    img.tabIndex = 0;
+    img.addEventListener('click', () => openViewer(i));
+    img.addEventListener('keydown', ev => { if (ev.key === 'Enter') openViewer(i); });
+    d.append(img);
+    if (p.box && (c === 'hit' || c === 'check')) {
+      const b = document.createElement('div');
+      b.className = 'box';
+      Object.assign(b.style, { left: p.box[0] * 100 + '%', top: p.box[1] * 100 + '%', width: p.box[2] * 100 + '%', height: p.box[3] * 100 + '%' });
+      d.append(b);
+    }
+    const badge = document.createElement('span');
+    badge.className = 'badge' + (c === 'check' || c === 'none' ? ' warn' : '');
+    badge.textContent = reasonText(p);
+    const hitArea = document.createElement('button');
+    hitArea.type = 'button'; hitArea.className = 'tickhit';
+    hitArea.setAttribute('role', 'checkbox'); hitArea.setAttribute('aria-checked', String(on));
+    hitArea.setAttribute('aria-label', on ? 'この写真を外す' : 'この写真を選ぶ');
+    hitArea.addEventListener('click', () => { p.sel = !isSel(p); render(); });
+    const tick = document.createElement('span');
+    tick.className = 'tick'; tick.textContent = '✓';
+    d.append(badge, tick, hitArea);
+    grid.append(d);
+  });
+}
+
+$('thr').addEventListener('input', () => { photos.forEach(p => { p.sel = null; }); render(); });
+$('selAll').addEventListener('click', () => { viewList.forEach(p => { p.sel = true; }); render(); });
+$('selNone').addEventListener('click', () => { viewList.forEach(p => { p.sel = false; }); render(); });
+
+// ---- 大きく表示 ----
+let vAt = 0, vUrl = null, vItems = [];
+function showViewer() {
+  const p = vItems[vAt];
+  if (vUrl) { URL.revokeObjectURL(vUrl); vUrl = null; }
+  $('vImg').style.width = $('vImg').style.height = '';
+  if (p.file instanceof Blob) { vUrl = URL.createObjectURL(p.file); $('vImg').src = vUrl; }
+  else $('vImg').src = p.thumb;
+  $('vImg').alt = `${vAt + 1}枚目の写真`;
+  const c = cat(p), box = $('vBox');
+  box.hidden = !(p.box && (c === 'hit' || c === 'check'));
+  if (!box.hidden) Object.assign(box.style, { left: p.box[0] * 100 + '%', top: p.box[1] * 100 + '%', width: p.box[2] * 100 + '%', height: p.box[3] * 100 + '%' });
+  $('vCount').textContent = `${vAt + 1} / ${vItems.length}`;
+  $('vInfo').textContent = reasonText(p) + (c === 'check' ? '（確認をおすすめ）' : '');
+  const on = isSel(p);
+  $('vSel').textContent = on ? '✓ 選択中' : 'この写真を選ぶ';
+  $('vSel').className = on ? 'btn' : 'btn sub';
+  $('vPrev').disabled = vAt === 0;
+  $('vNext').disabled = vAt === vItems.length - 1;
+}
+function fitViewer() {
+  const img = $('vImg'), st = $('vStage');
+  if (!img.naturalWidth) return;
+  const r = Math.min((st.clientWidth - 16) / img.naturalWidth, (st.clientHeight - 8) / img.naturalHeight, 4);
+  img.style.width = Math.floor(img.naturalWidth * r) + 'px';
+  img.style.height = Math.floor(img.naturalHeight * r) + 'px';
+}
+$('vImg').addEventListener('load', fitViewer);
+addEventListener('resize', () => { if (!$('viewer').hidden) fitViewer(); });
+// 拡大表示を開くと履歴を1つ足す。ブラウザの「戻る」で拡大表示だけを閉じ、結果の一覧に戻る。
+let vHist = false, vScroll = 0;
+function openViewer(i) {
+  vItems = viewList.slice(); vAt = i;
+  vScroll = scrollY;
+  if (!vHist) { try { history.pushState({ shotfindViewer: true }, ''); vHist = true; } catch (e) {} }
+  $('viewer').hidden = false; showViewer(); $('vClose').focus();
+}
+function closeViewer(fromBack) {
+  if ($('viewer').hidden) return;
+  $('viewer').hidden = true;
+  if (vUrl) { URL.revokeObjectURL(vUrl); vUrl = null; }
+  $('vImg').removeAttribute('src');
+  render();
+  scrollTo(0, vScroll);
+  if (vHist) { vHist = false; if (fromBack !== true) history.back(); }
+}
+addEventListener('popstate', () => { if (!$('viewer').hidden) closeViewer(true); });
+const vMove = d => { const n = vAt + d; if (n >= 0 && n < vItems.length) { vAt = n; showViewer(); } };
+$('vClose').addEventListener('click', closeViewer);
+$('vPrev').addEventListener('click', () => vMove(-1));
+$('vNext').addEventListener('click', () => vMove(1));
+$('vSel').addEventListener('click', () => { const p = vItems[vAt]; p.sel = !isSel(p); showViewer(); });
+let tx = null, ty = null;
+$('vStage').addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+$('vStage').addEventListener('touchend', e => {
+  if (tx === null) return;
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) vMove(dx < 0 ? 1 : -1);
+  tx = null;
+});
+document.addEventListener('keydown', e => {
+  if ($('viewer').hidden) return;
+  if (e.key === 'Escape') closeViewer();
+  else if (e.key === 'ArrowRight') vMove(1);
+  else if (e.key === 'ArrowLeft') vMove(-1);
+});
+
+function saveFiles(files) {
+  files.forEach((f, i) => setTimeout(() => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(f);
+    a.download = f.name || `photo-${i + 1}.jpg`;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }, i * 300));
+}
+
+$('share').addEventListener('click', async () => {
+  if (sampleMode) { status('これはチュートリアルのサンプルです。'); return; }
+  const files = photos.filter(isSel).map(p => p.file);
+  if (!files.length) { status('送る写真が選ばれていません。'); return; }
+  try {
+    if (navigator.canShare && navigator.canShare({ files })) {
+      await navigator.share({ files });
+      return;
+    }
+    status('この端末では直接送れないため、保存します。保存した写真をLINEから送ってください。');
+    saveFiles(files);
+  } catch (err) {
+    if (err.name !== 'AbortError') status('送れませんでした：' + err.message);
+  }
+});
+
+$('save').addEventListener('click', () => {
+  if (sampleMode) { status('これはチュートリアルのサンプルです。'); return; }
+  const files = photos.filter(isSel).map(p => p.file);
+  if (!files.length) { status('保存する写真が選ばれていません。'); return; }
+  saveFiles(files);
+});
+
+// ---- Buy Me a Coffee ----
+// ↓ Buy Me a Coffee のユーザー名を入れてください（空のままだと応援欄は表示されません）
+const BMC_USER = 'formnote';
+if (BMC_USER) $('bmcLink').href = 'https://buymeacoffee.com/' + encodeURIComponent(BMC_USER);
+else $('support').hidden = true;
+
+// ---- チュートリアル ----
+// サンプルの「試合写真」を絵で作る。n人のうち me 番目がわが子（-1ならいない）
+function sampleThumb(n, me, sky) {
+  let kids = '', box = null;
+  for (let k = 0; k < n; k++) {
+    const cx = 240 * (k + 1) / (n + 1), mine = k === me;
+    kids += `<g transform="translate(${cx},118)"><path d="M-30 52q0-40 30-40t30 40z" fill="#fff" stroke="#c9cfc8"/><circle cy="-6" r="24" fill="${mine ? '#e5b98f' : '#f1d3b3'}"/><path d="M-27-12a27 24 0 0 1 54 0v4h-54z" fill="#1f4f8a"/></g>`;
+    if (mine) box = [(cx - 32) / 240, 76 / 180, 64 / 240, 64 / 180];
+  }
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 240 180"><rect width="240" height="180" fill="${sky}"/><path d="M0 130q120-26 240 0v50H0z" fill="#6aaa7b"/><path d="M70 180q50-30 100 0z" fill="#cfae7e"/>${kids}<text x="8" y="20" font-size="13" fill="#6b756e" font-family="sans-serif">サンプル</text></svg>`;
+  return { thumb: 'data:image/svg+xml,' + encodeURIComponent(svg), box };
+}
+const SAMPLE = [[3, 1, .91], [1, 0, .88], [4, 2, .79], [2, 0, .66], [3, 1, .49], [2, -1, .37], [5, -1, .33], [0, -1, 0]];
+let sampleMode = false, saved = null;
+function enterSample() {
+  if (sampleMode) return;
+  saved = { photos, hidden: $('result').hidden, thr: $('thr').value, tab };
+  sampleMode = true;
+  photos = SAMPLE.map(([n, me, best], i) => {
+    const s = sampleThumb(n, me, i % 2 ? '#dfe9e2' : '#e3ebf2');
+    return { file: { name: 'サンプル写真' }, thumb: s.thumb, best, box: me >= 0 ? s.box : null, sel: null, state: n ? 'ok' : 'noface' };
+  });
+  $('thr').value = 55; tab = 'hit';
+  $('result').hidden = false;
+  render();
+}
+function leaveSample() {
+  if (!sampleMode) return;
+  sampleMode = false;
+  photos = saved.photos; $('thr').value = saved.thr; tab = saved.tab;
+  $('result').hidden = saved.hidden;
+  render();
+}
+
+const STEPS = [
+  { t: 'ShotFindへようこそ', x: 'チームの試合写真から、わが子が写っている写真だけをAIで探します。サンプルの絵を使って、1分で流れを案内します。' },
+  { el: 'refPick', t: '① わが子の顔写真を登録', x: 'まず、わが子の顔写真を3〜10枚選びます。正面の顔に加えて、帽子をかぶった写真や角度の違う写真があると見つけやすくなります。' },
+  { el: 'drop', t: '② 試合写真を選ぶ', x: 'LINEアルバムの写真は、先にLINEでダウンロードしてスマホに保存しておきます。iPhoneは、写真を選ぶ画面で指でなぞるとまとめて選べます。' },
+  { el: 'run', t: '③ うちの子をさがす', x: 'このボタンを押すと、AIが1枚ずつ顔を照合します。照合はこの端末の中で行い、写真を外部のサーバーには送りません。' },
+  { el: 'grid', sample: true, t: '④ 結果を見る', x: '見つかった写真は一致度の高い順に並び、わが子の顔に緑の枠がつきます。左下の数字が「一致度」です（ここに出ているのはサンプルの絵です）。' },
+  { el: 'thrBox', sample: true, t: '⑤ 一致度で調整', x: '数字が高いほど、選んだ顔写真に似ています（正解の確率ではありません）。ほかの子が混ざるときは上げ、見落としが多いときは下げます。写真を調べ直さないので、すぐに切り替わります。' },
+  { el: 'tabs', sample: true, t: '⑥ 見落としを確かめる', x: '「確認をおすすめ」には一致度がしきい値に近い写真、「顔を検出できなかった写真」には後ろ姿や帽子で顔が隠れた写真が入ります。結果にないから写っていない、とは限りません。' },
+  { el: 'grid', sample: true, first: true, t: '⑦ 確かめて選ぶ', x: '写真をタップすると大きく表示し、左右にスワイプして次の写真へ進めます。写真右上の丸をタップすると、選択・解除できます。✓ がついた写真が送る写真です。' },
+  { el: 'share', sample: true, t: '⑧ LINEで送る', x: 'このボタンを押すと共有メニューが開きます。LINEを選べば、選んだ写真をそのまま家族や祖父母に送れます。' },
+  { t: '準備完了です', x: 'さっそく、わが子の顔写真から登録してみましょう。困ったときは「使い方・Q&A」も見てください。' }
+];
+$('thr').parentElement.id = 'thrBox';
+let tourAt = 0;
+const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function place() {
+  const s = STEPS[tourAt], spot = $('tourSpot'), bub = $('tourBub');
+  let target = s.el ? $(s.el) : null;
+  if (target && s.first && target.firstElementChild) target = target.firstElementChild;
+  if (!target) {
+    spot.classList.add('none'); spot.removeAttribute('style');
+    bub.style.top = '50%'; bub.style.bottom = 'auto'; bub.style.transform = 'translateY(-50%)';
+    return;
+  }
+  spot.classList.remove('none');
+  const r = target.getBoundingClientRect(), pad = 8, vh = innerHeight;
+  const h = Math.min(r.height + pad * 2, vh * 0.5);
+  Object.assign(spot.style, { left: r.left - pad + 'px', top: r.top - pad + 'px', width: r.width + pad * 2 + 'px', height: h + 'px' });
+  bub.style.transform = 'none';
+  if (r.top + h / 2 > vh / 2) { bub.style.top = '16px'; bub.style.bottom = 'auto'; }
+  else { bub.style.bottom = '16px'; bub.style.top = 'auto'; }
+}
+function showStep(i) {
+  tourAt = Math.max(0, Math.min(STEPS.length - 1, i));
+  const s = STEPS[tourAt];
+  if (s.sample) enterSample(); else leaveSample();
+  $('tourStep').textContent = `${tourAt + 1} / ${STEPS.length}`;
+  $('tourTitle').textContent = s.t;
+  $('tourText').textContent = s.x;
+  $('tourPrev').hidden = tourAt === 0;
+  $('tourNext').textContent = tourAt === STEPS.length - 1 ? 'はじめる' : '次へ';
+  const el = s.el && $(s.el);
+  if (el) el.scrollIntoView({ block: 'center', behavior: reduce() ? 'auto' : 'smooth' });
+  place();
+  setTimeout(place, reduce() ? 50 : 450);
+  $('tourNext').focus();
+}
+function startTour() {
+  $('welcome').hidden = true;
+  try { localStorage.setItem('shotfind-tour', '1'); } catch (e) {}
+  $('tour').hidden = false;
+  showStep(0);
+}
+function endTour() {
+  $('tour').hidden = true;
+  leaveSample();
+  scrollTo({ top: 0, behavior: reduce() ? 'auto' : 'smooth' });
+}
+$('tourBtn').addEventListener('click', startTour);
+$('welcomeGo').addEventListener('click', startTour);
+$('welcomeSkip').addEventListener('click', () => { $('welcome').hidden = true; try { localStorage.setItem('shotfind-tour', '1'); } catch (e) {} });
+$('tourNext').addEventListener('click', () => (tourAt === STEPS.length - 1 ? endTour() : showStep(tourAt + 1)));
+$('tourPrev').addEventListener('click', () => showStep(tourAt - 1));
+$('tourEnd').addEventListener('click', endTour);
+document.addEventListener('keydown', e => {
+  if ($('tour').hidden) return;
+  if (e.key === 'Escape') endTour();
+  else if (e.key === 'ArrowRight') $('tourNext').click();
+  else if (e.key === 'ArrowLeft' && tourAt > 0) showStep(tourAt - 1);
+});
+addEventListener('resize', () => { if (!$('tour').hidden) place(); });
+addEventListener('scroll', () => { if (!$('tour').hidden) place(); }, { passive: true });
+let seen = false;
+try { seen = localStorage.getItem('shotfind-tour') === '1'; } catch (e) {}
+if (!seen) $('welcome').hidden = false;
+
+if (!window.Human) status('AIライブラリを読み込めませんでした。通信状態を確認して、ページを再読み込みしてください。');
+}
+</script>
+</body>
+</html>
