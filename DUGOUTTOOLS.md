@@ -1,4 +1,4 @@
-# DugoutTools 共通仕様 v5（2026-12-03）
+# DugoutTools 共通仕様 v6（2026-12-03）
 
 リポジトリ `yatti3g-byte.github.io` の直下に置く。各アプリは直下のフォルダ（フォルダ名＝URLのパス。変えない）。アプリ固有の仕様と矛盾したらアプリ固有を優先し、その差分を §10 に書き足す。
 MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存データ・ファイル形式は壊さない（変えるときは移行処理を付ける）。
@@ -50,6 +50,7 @@ MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存�
 - 5つ目以降のアプリ：持ち場なし＝シリーズ用と同じ形（全塁 `on`）。アプリの区別は見出しのアプリ名で付ける
 - ファイル（各アプリのフォルダ直下）：`favicon.svg`（上の形）、`apple-touch-icon.png`（180×180：地 #2f7d4f、on #fff、off #7fb592、plate #1f2a22、マークを 128px 相当で中央）
 - 傾け・色替え・影・縁取りをしない
+- 色の地（見出しの帯など）に置くときは、apple-touch-icon と同じ配色の角丸の四角で置く
 - 見出し（SHOULD）：マーク 32〜40px＋アプリ名（太字）＋その下に小さく「DugoutTools」。英語・スペイン語版も同じ
 
 ## 4. デザイントークン（CSS変数名はこれに合わせる。既存の別名は触るときに置きかえる）
@@ -142,12 +143,9 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.a
 - リリース前（MUST）：読み込み時にコンソールのエラーなし／暗い画面で全画面を目視／375px幅で横スクロールなし／§2 の一覧・§5 のフッターが最新
 
 ## 10. 現状の差分（触るときに直す。直したら行を消す）
-- 全アプリ：`--muted` を #5f6962 に／薄緑の上の緑の文字を `--accent-text` に／色の地の上の文字を §4 の組み合わせに（ボールの緑や赤のランプに白い小さな文字を置いている所）／見出しのロゴ（§3）
-- TapScore：保存HTMLの「TapScore で記録」→「TapScoreで記録」
-- FormNote：CSS変数名が旧名（--bg --panel --acc --accInk --mute）
-- ShotFind：`human@3.3.6` の読み込みに SRI がない（§6）
+- FormNote：CSS変数名が旧名（--bg --panel --acc --accInk --mute）。置きかえるときに §4 の色の値と組み合わせ（`--muted`・`--accent-text`・色の地の上の文字）も合わせる
 - CoachSync：§5 の使い方ページがない／`cdn.tailwindcss.com` を読み込んでいる（版の固定・SRIができない。使っているクラスをCSSに書き出してリポジトリに置く）／§4 のトークンなし
-- TapScorebook：CSS変数名が独自（--bg --text --text-muted --primary など）／確認用キー `__tapscorebook_test__` を `tapscorebook_test` に（接頭辞で始める）
+- TapScorebook：CSS変数名が独自（--bg --text --text-muted --primary など）。置きかえるときに §4 の色の値と組み合わせも合わせる
 - 旧リポジトリ（TapScore ほか8つ）：Pages停止済み。README に移転先を書いて Archive する（以後は編集しない）
 - 直下の `index.html` がない（https://yatti3g-byte.github.io/ が404）。ポータルを作るまでの間は §11
 
