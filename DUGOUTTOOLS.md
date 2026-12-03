@@ -145,7 +145,7 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.a
 
 ## 10. 現状の差分（触るときに直す。直したら行を消す）
 - FormNote：CSS変数名が旧名（--bg --panel --acc --accInk --mute）。置きかえるときに §4 の色の値と組み合わせ（`--muted`・`--accent-text`・色の地の上の文字）も合わせる
-- CoachSync：§5 の使い方ページがない／`cdn.tailwindcss.com` を読み込んでいる（版の固定・SRIができない。使っているクラスをCSSに書き出してリポジトリに置く）／§4 のトークンなし
+- CoachSync：§5 の使い方ページがない／`cdn.tailwindcss.com` を読み込んでいる（版の固定・SRIができない。使っているクラスをCSSに書き出してリポジトリに置く。外部の読み込みをなくしたら、ポータル（直下の index.html と PORTAL.md §3-3）の「データの扱い」の CoachSync の記述も直す）／§4 のトークンなし
 - TapScorebook：CSS変数名が独自（--bg --text --text-muted --primary など）。置きかえるときに §4 の色の値と組み合わせも合わせる
 - 旧リポジトリ（TapScore ほか8つ）：Pages停止済み。README に移転先を書いて Archive する（以後は編集しない）
 
