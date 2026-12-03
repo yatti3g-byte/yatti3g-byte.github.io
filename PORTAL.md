@@ -10,8 +10,8 @@
 - アプリのフォルダの中は変えない
 
 ## 2. `<head>`（DUGOUTTOOLS.md §5 の形）
-- title：`DugoutTools｜少年野球の無料Webツール（スコア・球数・フォーム）`
-- description / og:description：`少年野球の現場で使える、無料・登録なしの道具をまとめています。試合のスコア、球数の管理、フォームの確認、練習メニュー作り、写真探しに。`
+- title：`DugoutTools｜少年野球・中学野球の無料Webツール（スコア・球数・フォーム）`
+- description / og:description：`少年野球・中学野球の現場で使える、無料・登録なしの道具をまとめています。試合のスコア、球数の記録、フォームの確認、練習メニュー作り、写真探しに。`
 - og:title：`DugoutTools`、og:url：`https://yatti3g-byte.github.io/`、og:type：website
 
 ## 3. ページの構成（この順。各見出しは h2）
