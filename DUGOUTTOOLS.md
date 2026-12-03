@@ -1,0 +1,165 @@
+# DugoutTools 共通仕様 v3（2026-12-03）
+
+リポジトリ `yatti3g-byte.github.io` の直下に置く。各アプリは直下のフォルダ（フォルダ名＝URLのパス。変えない）。アプリ固有の仕様と矛盾したらアプリ固有を優先し、その差分を §10 に書き足す。
+MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存データ・ファイル形式は壊さない（変えるときは移行処理を付ける）。
+§11「未決」は実装しない。
+
+## 1. ブランド
+- シリーズ名：`DugoutTools`（1語。読み「ダグアウトツールズ」は読みを示すときだけ）。NG：Dugout Tools / dugouttools / DUGOUTTOOLS
+- 日本語の文中で前後にスペースを入れない：「DugoutToolsのアプリ」「DugoutToolsを応援する」
+- アプリ名：2語をつないだ英字（TapScore など）。カタカナにしない。後ろの日本語との間にスペースを入れない（「TapScoreで記録」）
+- 紹介文：ja「少年野球の現場で使える、無料・登録なしの道具」／en「Free baseball tools for the dugout. No sign-up.」／es「Herramientas de béisbol gratis, sin registro.」
+- データの一言（紹介文に添える場合）：「記録や写真を、こちらのサーバーに送ることはありません。外に出るのは、自分で共有したり、AIアプリに渡したりしたときだけです。」
+- バージョン表記：`<App> X.Y`（半角スペース）。試作は後ろに「（試作版）」/「(prototype)」/「(prototipo)」
+- 応援：URL `https://buymeacoffee.com/formnote`、文言 ja「☕ DugoutToolsを応援する」／en「☕ Support DugoutTools」／es「☕ Apoya a DugoutTools」
+- ロゴ・ファビコンに⚾などの絵文字を使わない
+
+## 2. アプリ台帳（一覧は常にこの順）
+| id | 名前 | 塁 | URL（https://yatti3g-byte.github.io/…） | 言語 | 保存キー接頭辞 | sw |
+|---|---|---|---|---|---|---|
+| tapscore | TapScore | 一塁 | /TapScore/ | ja | `tapscore-` | あり |
+| pitchcount | PitchCount | 二塁 | /PitchCount/ | ja | `pitchcount-` | あり |
+| formnote | FormNote | 三塁 | /form-note/ /form-note-en/ /form-note-es/ | ja en es | `formnote-<lang>-` | なし |
+| shotfind | ShotFind | 本塁 | /ShotFind/ | ja | `shotfind-` | なし |
+| coachsync | CoachSync | なし | /CoachSync/ | ja | `coachsync_` | なし |
+| tapscorebook | TapScorebook | なし | /TapScorebook/ | ja | `tapscorebook_` | なし |
+
+一言説明（全ページ同じ文。MUST）：
+| 名前 | ja | 短い形（狭い場所だけ） | en | es |
+|---|---|---|---|---|
+| TapScore | 1球ずつタップして記録するスコアブック | スコアブック | A scorebook you keep one tap per pitch | Anotador de béisbol, un toque por lanzamiento |
+| PitchCount | 球数制限に合わせた球数カウンター | 球数カウンター | A pitch counter that follows pitch-count rules | Contador de lanzamientos según las reglas de tu liga |
+| FormNote | コマ送りと角度の測定で、フォームを確認 | フォームの確認 | Check form with frame-by-frame video and angle tools | Revisa la técnica cuadro a cuadro y con medición de ángulos |
+| ShotFind | チームの試合写真から、わが子の写真を探す | わが子の写真探し | Find photos of your child in team game photos | Encuentra las fotos de tu hijo entre las fotos del equipo |
+| CoachSync | 同時に進める練習メニューを組み立てる | 練習メニュー作り | Plan practice drills that run at the same time | Organiza ejercicios de práctica que se hacen al mismo tiempo |
+| TapScorebook | スコアブックの書き方を、場面から引けるガイド | スコアの書き方 | A scene-by-scene guide to keeping a scorebook | Guía para anotar el scorebook, buscando por jugada |
+- en/es のページで日本語だけのアプリには「(Japanese only)」「(solo en japonés)」を添える。en/es の文はネイティブ未確認
+- 一覧では表示中のアプリ自身を太字・リンクなしにする
+- 対象外：ScoreScan（claude.ai 内のみで動くため一覧に入れない）
+
+## 3. ロゴ
+シンボル＝内野（三つの塁＋本塁）。viewBox 64×64。アプリの塁だけ `on`、他の塁は `off`、本塁は `plate`（本塁のアプリは本塁が `on`）。シリーズ用は全塁 `on`。
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><style>.on{fill:#2f7d4f}.off{fill:#cfe3d6}.plate{fill:#1f2a22}@media (prefers-color-scheme:dark){.on{fill:#58b87e}.off{fill:#33423a}.plate{fill:#e8ede9}}</style>
+<rect class="off" x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)"/><!--二塁-->
+<rect class="off" x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)"/><!--三塁-->
+<rect class="on" x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)"/><!--一塁-->
+<path class="plate" d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z"/><!--本塁-->
+</svg>
+```
+- 5つ目以降のアプリ：持ち場なし＝シリーズ用と同じ形（全塁 `on`）。アプリの区別は見出しのアプリ名で付ける
+- ファイル（各アプリのフォルダ直下）：`favicon.svg`（上の形）、`apple-touch-icon.png`（180×180：地 #2f7d4f、on #fff、off #7fb592、plate #1f2a22、マークを 128px 相当で中央）
+- 傾け・色替え・影・縁取りをしない
+- 見出し（SHOULD）：マーク 32〜40px＋アプリ名（太字）＋その下に小さく「DugoutTools」。英語・スペイン語版も同じ
+
+## 4. デザイントークン（CSS変数名はこれに合わせる。既存の別名は触るときに置きかえる）
+```css
+:root{--paper:#f6f5f0;--surface:#fff;--ink:#1f2a22;--muted:#5f6962;--line:#d9d8d0;
+--accent:#2f7d4f;--accent-ink:#fff;--accent2:#e8f3ec;--accent-text:#256b42;--wn:#fff4d6;
+--lamp-b:#2fa04e;--lamp-s:#e0b000;--lamp-o:#d8432e;--hit:#c2402d;--on-color:#fff;
+--font:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#141a16;--surface:#1e2721;--ink:#e8ede9;--muted:#98a49b;--line:#33423a;
+--accent:#58b87e;--accent-ink:#14201c;--accent2:#25382c;--accent-text:#58b87e;--wn:#3a3418;
+--lamp-b:#3cc063;--lamp-s:#f0c21a;--lamp-o:#ef5a44;--hit:#ff7a66;--on-color:#14201c;color-scheme:dark}}
+:root[data-theme="dark"]{/* 上の暗い画面と同じ値 */}
+```
+- `--muted` は #5f6962（旧 #6b756e は紙色の上で 4.4:1 のため変更）
+- 文字と地のコントラスト 4.5:1 以上（24px以上の太字は 3:1）。組み合わせ：緑の地（`--accent`）→`--accent-ink`／赤の地→地は `--hit`、文字は `--on-color`（`--lamp-o` の地に小さな文字を置かない）／`--lamp-b`（ボールの緑）の地→#14201c／`--lamp-s`（黄）の地→#2a2104
+- 薄緑（`--accent2`）の上の緑の文字＝`--accent-text`
+- 例外：LINEの緑ボタン（#06c755 に白文字）、チュートリアルのカード（地 #2f7d4f 固定・文字 #fff）
+- en/es の font：`system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif`
+- 文字：本文 15px/1.6、アプリ見出し h1 20px、h2 16px、補足 13px、入力欄 16px 以上（iOSの拡大を防ぐ）
+- 角丸：カード 12px、ボタン 10px、チップ 99px。本体の幅 max 540px（動画アプリは画面いっぱい可）、使い方ページ 640〜720px
+- 部品（クラス名）：`.btn`（min-height 48px、最低 44px）、`.btn.primary`（緑の地。1画面に1つが基本）、`.btn.danger`（赤の文字と枠）、`.chip`／`.chip.on`（選択中＝`--accent2` の地・`--accent` の枠・`inset 0 0 0 1px`）、`.card`（`--surface`＋1px `--line`）、`.banner`（`--wn`）、`#toast`（画面上部中央）
+- フォーカス：`:focus-visible{outline:3px solid var(--accent);outline-offset:2px}`
+- `prefers-reduced-motion` で動きを止める
+
+## 5. ページの決まり
+`<head>`（MUST。順番どおり）：
+```html
+<!DOCTYPE html><html lang="ja"><!-- en / es-419 -->
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{App}</title><meta name="theme-color" content="#f6f5f0">
+<meta name="description" content="{2文以内}">
+<meta property="og:type" content="website"><meta property="og:title" content="{App}"><meta property="og:description" content="{…}">
+<meta property="og:url" content="{公開URL}"><meta property="og:image" content="{公開URL}og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+```
+- 使い方ページ `help.html`：`og:type` は article、`og:url` は help.html
+- 本体の最後（設定画面やページ末尾）に、フッターを3行（MUST）：
+  1. `{App} X.Y · DugoutTools`
+  2. `DugoutToolsのアプリ：` ＋ §2 の全アプリを順に「 ・ 」でつなぐ（自分は太字・リンクなし）
+  3. 応援リンク（§1）
+- 使い方ページ（MUST）：はじめる手順 → 主な機能 → データの扱い（§6 の3つの見出し） → よくある質問 → シリーズ一覧（一言説明つき） → フッター
+- 外部リンクは `target="_blank" rel="noopener"`
+
+## 6. データとプライバシー
+- 記録・写真・動画をサーバーへ送らない。AIのAPIをアプリから呼ばない
+- 使い方ページの「データの扱い」の見出し（文言固定）：
+  - ja：「どこで処理するか」「この端末に保存するもの」「外と通信するとき」
+  - en：「Where it runs」「What is saved on this device」「When it connects to the internet」
+  - es：「Dónde se procesa」「Qué se guarda en este dispositivo」「Cuándo se conecta a internet」
+- 保存（MUST）：全アプリが同じドメイン（yatti3g-byte.github.io）なので、localStorage・Cache Storage・IndexedDB は全アプリで共有される
+  - キーは必ず §2 の接頭辞で始める。言語版があるアプリは言語も入れる（`formnote-es-aikind`）
+  - CoachSync・TapScorebook は既存の保存データを壊さないため、接頭辞の区切りが `_`（`coachsync_saved_plans_v1`）。新しいキーも同じ区切りにする
+  - 汎用の名前（`settings`、`data` など）は禁止
+  - 選択肢を保存するときは、表示文ではなく固定の値（`value="bat"`）を保存する。読めない値なら既定値に戻す
+  - 保存は try/catch。失敗したら画面で知らせる（黙って消さない）
+  - 既存キーの名前を変えるときは、旧キーを読んで新キーに書き、旧キーを消す
+- 控えファイル（JSON）：`{"app":"{App}","kind":"backup","v":N,"at":<epoch ms>,…}`。読み込みは中身を検証し、置きかえか合わせるかをボタン名で明示する。置きかえる前の状態を1つ残す
+- 外部から読み込むスクリプト：版を固定し `integrity`（SRI）と `crossorigin="anonymous"` を付ける。できればリポジトリに置いて自ドメインから読む（複数アプリで使うものは `shared/`）
+- アクセス解析・Cookie：入れない（§11）
+- 見本データ：`sample:true` の印を付け、まとめて消せるようにする
+
+## 7. AI相談・共有
+- AI相談：アプリは質問文（と画像）を作るだけ。流れ＝文を表示（編集可）→ ボタン「質問文をコピーして、AIアプリに送る」→ クリップボードにコピー＋`navigator.share`（画像があれば files 付き）。共有できない端末はコピーと案内だけ
+  - 選手の名前を伏せる選択肢を付ける（初期値オン）
+  - 体に関わる相談には必ず添える：「肩やひじに痛み・違和感がある選手は、AIに相談せず、投げさせないでください。」（アプリに合わせて言い換え可）
+  - 計算できる数字（上限・残り球数など）はアプリが計算して渡し、AIに計算させない
+- 共有する画像：下に帯（地 #14201c、マーク、`{App}で記録 · DugoutTools`、URL、QRコード）。参考実装：FormNote の `withCredit()` と `qrMatrix()`
+- 共有する文（LINEなど）の最後の行：`（{App}で記録 · DugoutTools）`。URLを入れるかは §11
+- 子どもの写真そのもの（ShotFind の送信）には帯や文字を入れない
+
+## 8. オフライン（sw.js を置くアプリ）
+```js
+const PREFIX='{id}-',CACHE=PREFIX+'v1';            // 中身を変えたら v を上げる
+const FILES=['./','./index.html','./help.html','./favicon.svg','./apple-touch-icon.png'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+// fetch：ページは通信を先に、だめなら保存した版（常に最新を出す）
+```
+- 自分の接頭辞以外のキャッシュを絶対に消さない（他アプリのオフラインが壊れる）
+- 登録は `location.protocol==='https:'` かつ `window.self===window.top` のときだけ
+
+## 9. 文章・操作
+- です・ます。短く。専門用語には説明を添える。数字は半角
+- ボタンは「何が起きるか」の動詞（「控えファイルを作る」）。危ない操作は赤のボタン＋確認の画面（何が消えるか・元に戻せるかを書く）
+- エラー表示：何が起きたか＋次にすること（「ファイルを読めませんでした。TapScoreの控えファイルを選んでください」）
+- 野球用語は少年野球の現場の言い方（打席・投球数・登板・休養日）。規則に関わる判定には出典と確認日を画面に出す
+- タップ領域 44px 以上。アイコンだけのボタンに `aria-label`。色だけで区別しない
+- リリース前（MUST）：読み込み時にコンソールのエラーなし／暗い画面で全画面を目視／375px幅で横スクロールなし／§2 の一覧・§5 のフッターが最新
+
+## 10. 現状の差分（触るときに直す。直したら行を消す）
+- 全アプリ：`--muted` を #5f6962 に／薄緑の上の緑の文字を `--accent-text` に／色の地の上の文字を §4 の組み合わせに（ボールの緑や赤のランプに白い小さな文字を置いている所）／見出しのロゴ（§3）
+- TapScore：help.html 最後「で DugoutTools を応援」→ スペースなし／保存HTMLの「TapScore で記録」→「TapScoreで記録」／一覧の説明を §2 の文に（今は短い形）
+- PitchCount：一覧の FormNote・ShotFind の説明を §2 の文に（help.html は短い形を §2 の短い形に）
+- FormNote：保存キー `fn_aikind` `fn_aictx` `fn_aipair` `fn_tut` を `formnote-{lang}-…` に移行し、`aikind` は固定の値で保存（3言語でキーを共有して設定が混ざる不具合）／ja の一覧の TapScore・ShotFind の説明を §2 に／en・es にシリーズ一覧がない／CSS変数名が旧名（--bg --panel --acc --accInk --mute）
+- ShotFind：`human@3.3.6` の読み込みに SRI がない（§6）
+- CoachSync：§3〜§5 が未対応（ファビコン・`<head>` のdescription／OGP・フッター・使い方ページ・シリーズ一覧）／`cdn.tailwindcss.com` を読み込んでいる（版の固定・SRIができない。使っているクラスをCSSに書き出してリポジトリに置く）／§4 のトークンなし
+- TapScorebook：§3・§5 が未対応（ファビコン・`<head>` のdescription／OGP・フッター）／シリーズ一覧を §2 の全アプリ・順番・一言説明に合わせる／CSS変数名が独自（--bg --text --text-muted --primary など）／確認用キー `__tapscorebook_test__` を `tapscorebook_test` に（接頭辞で始める）
+- 旧リポジトリ（TapScore ほか8つ）：Pages停止済み。README に移転先を書いて Archive する（以後は編集しない）
+- 直下の `index.html` がない（https://yatti3g-byte.github.io/ が404）。ポータルを作るまでの間は §11
+
+## 11. 未決（実装しない）
+- 共有する文（LINE）にURLを入れるか・画像のない共有用ページを作るか
+- ポータル（シリーズの入口ページ）の中身。置き場所は直下の `index.html`
+- アクセス解析
+
+## 12. 新しいアプリを追加するとき
+0. アプリを直下のフォルダとして作る（フォルダ名＝URL）
+1. §2 に行を足す（id、名前、塁＝なし、URL、言語、接頭辞、sw）と一言説明（ja／短い形／en／es）
+2. §3 のロゴで `favicon.svg`・`apple-touch-icon.png` を作る
+3. §4 のトークン、§5 の `<head>`・フッター・使い方ページ、§6 の保存の決まり、§9 のリリース前の確認を満たす
+4. 既存の全アプリのシリーズ一覧（本体と使い方ページ）に追加する
+5. この文書の版と日付を上げる
