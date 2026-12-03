@@ -28,7 +28,7 @@ MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存�
 | 名前 | ja | 短い形（狭い場所だけ） | en | es |
 |---|---|---|---|---|
 | TapScore | 1球ずつタップして記録するスコアブック | スコアブック | A scorebook you keep one tap per pitch | Anotador de béisbol, un toque por lanzamiento |
-| PitchCount | 球数制限に合わせた球数カウンター | 球数カウンター | A pitch counter that follows pitch-count rules | Contador de lanzamientos según las reglas de tu liga |
+| PitchCount | 投げた球を1球ずつ記録し、制限まであと何球かを出す | 球数カウンター | Logs every pitch thrown and shows how many are left under your league's limit | Registra cada lanzamiento y muestra cuántos quedan según el límite de tu liga |
 | FormNote | コマ送りと角度の測定で、フォームを確認 | フォームの確認 | Check form with frame-by-frame video and angle tools | Revisa la técnica cuadro a cuadro y con medición de ángulos |
 | ShotFind | チームの試合写真から、わが子の写真を探す | わが子の写真探し | Find photos of your child in team game photos | Encuentra las fotos de tu hijo entre las fotos del equipo |
 | CoachSync | 同時に進める練習メニューを組み立てる | 練習メニュー作り | Plan practice drills that run at the same time | Organiza ejercicios de práctica que se hacen al mismo tiempo |
