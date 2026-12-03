@@ -1,4 +1,4 @@
-# DugoutTools 共通仕様 v4（2026-12-03）
+# DugoutTools 共通仕様 v5（2026-12-03）
 
 リポジトリ `yatti3g-byte.github.io` の直下に置く。各アプリは直下のフォルダ（フォルダ名＝URLのパス。変えない）。アプリ固有の仕様と矛盾したらアプリ固有を優先し、その差分を §10 に書き足す。
 MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存データ・ファイル形式は壊さない（変えるときは移行処理を付ける）。
@@ -79,7 +79,7 @@ MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存�
 ```html
 <!DOCTYPE html><html lang="ja"><!-- en / es-419 -->
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{App}</title><meta name="theme-color" content="#f6f5f0">
+<title>{App}｜{検索されやすい言葉を入れた説明}</title><meta name="theme-color" content="#f6f5f0">
 <meta name="description" content="{2文以内}">
 <meta property="og:type" content="website"><meta property="og:title" content="{App}"><meta property="og:description" content="{…}">
 <meta property="og:url" content="{公開URL}"><meta property="og:image" content="{公開URL}og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -146,8 +146,8 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.a
 - TapScore：保存HTMLの「TapScore で記録」→「TapScoreで記録」
 - FormNote：CSS変数名が旧名（--bg --panel --acc --accInk --mute）
 - ShotFind：`human@3.3.6` の読み込みに SRI がない（§6）
-- CoachSync：§5 の使い方ページがない／og.jpg がない（§5 の og:image が指す画像）／`cdn.tailwindcss.com` を読み込んでいる（版の固定・SRIができない。使っているクラスをCSSに書き出してリポジトリに置く）／§4 のトークンなし
-- TapScorebook：og.jpg がない（§5 の og:image が指す画像）／CSS変数名が独自（--bg --text --text-muted --primary など）／確認用キー `__tapscorebook_test__` を `tapscorebook_test` に（接頭辞で始める）
+- CoachSync：§5 の使い方ページがない／`cdn.tailwindcss.com` を読み込んでいる（版の固定・SRIができない。使っているクラスをCSSに書き出してリポジトリに置く）／§4 のトークンなし
+- TapScorebook：CSS変数名が独自（--bg --text --text-muted --primary など）／確認用キー `__tapscorebook_test__` を `tapscorebook_test` に（接頭辞で始める）
 - 旧リポジトリ（TapScore ほか8つ）：Pages停止済み。README に移転先を書いて Archive する（以後は編集しない）
 - 直下の `index.html` がない（https://yatti3g-byte.github.io/ が404）。ポータルを作るまでの間は §11
 
