@@ -7,6 +7,8 @@
  *   <div id="dt-series"></div>
  *   <script src="/shared/series.js" defer></script>
  * フッター1行目に版を出すときは、div に data-version="0.27" のように付ける。
+ * data-parts="foot" を付けると、一覧の欄（見出し・紹介文・データの一言・カード）とフッター2行目を出さず、
+ * フッター1行目と応援リンクだけを出す（ポータルのように、ページ自身がアプリを並べているとき）。
  *
  * - 言語は <html lang> で決める（en… → 英語、es… → スペイン語、それ以外 → 日本語）
  * - 表示中のアプリは、URLのフォルダ名で見分けて、太字・リンクなしにする
@@ -125,6 +127,11 @@
     }).join(T.sep);
 
     var first = me ? esc(me.name) + (ver ? ' ' + esc(ver) : '') + ' · DugoutTools' : 'DugoutTools';
+    var support = '<p class="dt-support"><a href="' + SUPPORT_URL + '" target="_blank" rel="noopener">' + esc(T.support) + '</a></p>';
+
+    if (el.getAttribute('data-parts') === 'foot') {
+      return '<div class="dt-foot"><p>' + first + '</p>' + support + '</div>';
+    }
 
     return '<section class="dt-list-wrap" aria-label="' + esc(T.title) + '">' +
         '<h2 class="dt-title">' + esc(T.title) + '</h2>' +
@@ -135,7 +142,7 @@
       '<div class="dt-foot">' +
         '<p>' + first + '</p>' +
         '<p>' + esc(T.line) + line + '</p>' +
-        '<p class="dt-support"><a href="' + SUPPORT_URL + '" target="_blank" rel="noopener">' + esc(T.support) + '</a></p>' +
+        support +
       '</div>';
   }
 

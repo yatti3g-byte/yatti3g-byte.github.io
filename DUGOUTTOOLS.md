@@ -93,6 +93,7 @@ MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存�
   2. `DugoutToolsのアプリ：` ＋ §2 の全アプリを順に「 ・ 」でつなぐ（自分は太字・リンクなし）
   3. 応援リンク（§1）
 - 一覧とフッターは /shared/series.js が描く。各ページには `<div id="dt-series" data-version="X.Y"></div>` と `<script src="/shared/series.js" defer></script>` だけを置き、手書きしない
+- `data-parts="foot"` を付けると、一覧の欄とフッター2行目を出さず、フッター1行目と応援リンクだけを出す（ポータルのように、ページ自身がアプリを並べるとき）
 - 使い方ページ（MUST）：はじめる手順 → 主な機能 → データの扱い（§6 の3つの見出し） → よくある質問 → シリーズ一覧（一言説明つき） → フッター
 - 外部リンクは `target="_blank" rel="noopener"`
 
