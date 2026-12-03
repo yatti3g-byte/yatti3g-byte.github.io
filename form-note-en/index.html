@@ -784,7 +784,17 @@ fixPlayW();addEventListener('resize',fixPlayW);if(document.fonts&&document.fonts
 
 
 
-const LSP=document.documentElement.lang==='ja'?'fn_':'fn_'+document.documentElement.lang+'_';
+/* 保存キーは formnote-{言語}-…（DUGOUTTOOLS.md §6）。前の版の fn_… / fn_en_… / fn_es-419_… があれば移して消す */
+const LANG=/^en/.test(document.documentElement.lang)?'en':/^es/.test(document.documentElement.lang)?'es':'ja';
+const LSP='formnote-'+LANG+'-';
+(function(){const old=LANG==='ja'?'fn_':'fn_'+document.documentElement.lang+'_';
+  // aikind は固定の値（bat / pitch）で保存する。前の版は表示文（「打者（スイング）」「Batting」など）を保存していた
+  const fix={aikind:v=>/^(bat|打者|Batting|Bateo)/.test(v)?'bat':/^(pitch|投手|Pitching|Pitcheo|Lanzamiento)/.test(v)?'pitch':null,
+    aipair:v=>['','self','AM','MA'].includes(v)?v:null,aictx:v=>v.slice(0,80),tut:v=>v};
+  // 書けなかったときは旧キーを消さない（次に開いたときにもう一度移す）
+  try{for(const k in fix){const v=localStorage.getItem(old+k);if(v==null)continue;
+    if(localStorage.getItem(LSP+k)==null){const n=fix[k](v);if(n!=null)localStorage.setItem(LSP+k,n)}
+    localStorage.removeItem(old+k)}}catch(e){}})();
 const TUTS={basic:[
  {t:'Choose video',m:'Choose a swing or pitching video from your phone. The video is only viewed on your phone and is never sent anywhere.',sel:()=>'.pane .bar label',done:()=>panes[0].v.videoWidth>0,need:true,hint:'Choose a video to go to the next step'},
  {t:'Stop at the moment you want reviewed',m:'Move frame by frame with ◀ ▶ and stop at the moment you want reviewed (for example, the moment of contact). You can also use the slider to move roughly.',sel:()=>['.g-play','.g-seek']},

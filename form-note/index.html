@@ -784,7 +784,17 @@ setActive(0);
 fixPlayW();addEventListener('resize',fixPlayW);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fixPlayW);
 
 /* はじめての方へ: AI相談までの流れを、画面を指しながら案内する */
-const LSP=document.documentElement.lang==='ja'?'fn_':'fn_'+document.documentElement.lang+'_';
+/* 保存キーは formnote-{言語}-…（DUGOUTTOOLS.md §6）。前の版の fn_… / fn_en_… / fn_es-419_… があれば移して消す */
+const LANG=/^en/.test(document.documentElement.lang)?'en':/^es/.test(document.documentElement.lang)?'es':'ja';
+const LSP='formnote-'+LANG+'-';
+(function(){const old=LANG==='ja'?'fn_':'fn_'+document.documentElement.lang+'_';
+  // aikind は固定の値（bat / pitch）で保存する。前の版は表示文（「打者（スイング）」「Batting」など）を保存していた
+  const fix={aikind:v=>/^(bat|打者|Batting|Bateo)/.test(v)?'bat':/^(pitch|投手|Pitching|Pitcheo|Lanzamiento)/.test(v)?'pitch':null,
+    aipair:v=>['','self','AM','MA'].includes(v)?v:null,aictx:v=>v.slice(0,80),tut:v=>v};
+  // 書けなかったときは旧キーを消さない（次に開いたときにもう一度移す）
+  try{for(const k in fix){const v=localStorage.getItem(old+k);if(v==null)continue;
+    if(localStorage.getItem(LSP+k)==null){const n=fix[k](v);if(n!=null)localStorage.setItem(LSP+k,n)}
+    localStorage.removeItem(old+k)}}catch(e){}})();
 const TUTS={basic:[
  {t:'動画を選ぶ',m:'スマホに入っているスイングや投球の動画を選びます。動画はスマホの中だけで見ていて、外には送られません。',sel:()=>'.pane .bar label',done:()=>panes[0].v.videoWidth>0,need:true,hint:'動画を選ぶと次へ進めます'},
  {t:'見てほしい瞬間に合わせる',m:'◀ ▶ で1コマずつ動かして、見てほしい瞬間（例：ボールを打つ瞬間）で止めます。スライダーで大まかに動かすこともできます。',sel:()=>['.g-play','.g-seek']},
