@@ -32,11 +32,11 @@
    COLOUR and TYPE: TapScoreと同じ温かいオフホワイト、白いカード、グラウンドの緑。システムの日本語ゴシック。
    LAYOUT: 1カラム、手順 1→2→結果。スマホ優先。 */
 :root{
-  --paper:#f6f5f0;--surface:#fff;--ink:#1f2a22;--muted:#6b756e;--line:#d9d8d0;--accent:#2f7d4f;--accent-ink:#fff;--accent2:#e8f3ec;--warn:#fff4d6;--miss:#9aa39c;
+  --paper:#f6f5f0;--surface:#fff;--ink:#1f2a22;--muted:#5f6962;--line:#d9d8d0;--accent:#2f7d4f;--accent-ink:#fff;--accent2:#e8f3ec;--accent-text:#256b42;--warn:#fff4d6;--miss:#9aa39c;
   color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#141a16;--surface:#1e2721;--ink:#e8ede9;--muted:#98a49b;--line:#33423a;--accent:#58b87e;--accent-ink:#14201c;--accent2:#25382c;--warn:#3a3418;--miss:#5d6a61;color-scheme:dark}}
-:root[data-theme=dark]{--paper:#141a16;--surface:#1e2721;--ink:#e8ede9;--muted:#98a49b;--line:#33423a;--accent:#58b87e;--accent-ink:#14201c;--accent2:#25382c;--warn:#3a3418;--miss:#5d6a61;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#141a16;--surface:#1e2721;--ink:#e8ede9;--muted:#98a49b;--line:#33423a;--accent:#58b87e;--accent-ink:#14201c;--accent2:#25382c;--accent-text:#58b87e;--warn:#3a3418;--miss:#5d6a61;color-scheme:dark}}
+:root[data-theme=dark]{--paper:#141a16;--surface:#1e2721;--ink:#e8ede9;--muted:#98a49b;--line:#33423a;--accent:#58b87e;--accent-ink:#14201c;--accent2:#25382c;--accent-text:#58b87e;--warn:#3a3418;--miss:#5d6a61;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0}
@@ -50,7 +50,7 @@ h1{font-size:30px;line-height:1.2;margin:8px 0 2px;letter-spacing:.02em}
 .card h2{font-size:18px;margin:0 0 4px;display:flex;gap:8px;align-items:center}
 .num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:14px;flex:none}
 .hint{margin:0 0 12px;color:var(--muted);font-size:14px}
-.pick{display:flex;align-items:center;justify-content:center;min-height:52px;border:2px dashed var(--line);border-radius:10px;cursor:pointer;font-weight:700;color:var(--accent);background:var(--accent2)}
+.pick{display:flex;align-items:center;justify-content:center;min-height:52px;border:2px dashed var(--line);border-radius:10px;cursor:pointer;font-weight:700;color:var(--accent-text);background:var(--accent2)}
 .pick input{position:absolute;opacity:0;width:1px;height:1px}
 .refs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .ref{position:relative;width:72px;text-align:center;font-size:12px;color:var(--muted)}
@@ -135,7 +135,7 @@ footer a{color:var(--accent)}
 .tour-text{margin:0 0 10px;font-size:15px;line-height:1.65}
 .tour-bub .btn{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7);min-height:44px;padding:8px 16px}
 .tour-bub .btn.primary{background:#fff;color:#2f7d4f;border-color:#fff}
-.tour-x{margin-right:auto;order:-1;background:none;border:0;color:#fff;opacity:.85;min-height:44px;padding:0 4px;cursor:pointer;text-decoration:underline}
+.tour-x{margin-right:auto;order:-1;background:none;border:0;color:#fff;min-height:44px;padding:0 4px;cursor:pointer;text-decoration:underline}
 @media (prefers-reduced-motion:reduce){.tour-spot{transition:none}}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
 @media (max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:26px}}
@@ -309,7 +309,7 @@ footer a{color:var(--accent)}
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@vladmandic/human@3.3.6/dist/human.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@vladmandic/human@3.3.6/dist/human.js" integrity="sha384-vASLsXJSh9FIgw41jM2fwBSF2MoEPlegwV4SO9G3NeyRMcWf7XjSdYvU6MlwOfQl" crossorigin="anonymous"></script>
 <script>
 {
 const $ = id => document.getElementById(id);

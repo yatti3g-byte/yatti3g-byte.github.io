@@ -1235,6 +1235,7 @@
         lines.push(`👥 班分け`);
         lines.push(appState.groupMembers.trim());
       }
+      lines.push('（CoachSyncで記録 · DugoutTools）');
 
       const fullText = lines.join('\n');
       copyTextFallback(fullText);

@@ -26,29 +26,29 @@
 /* Brand: same palette, type and components as the スコアブック読み取り app (warm off-white page, white cards,
    green primary, system Japanese sans). Ball/strike/out lamps keep baseball's own green/yellow/red. */
 :root{
-  --paper:#f6f5f0; --surface:#ffffff; --ink:#1f2a22; --muted:#6b756e; --line:#d9d8d0; --accent2:#e8f3ec; --wn:#fff4d6;
+  --paper:#f6f5f0; --surface:#ffffff; --ink:#1f2a22; --muted:#5f6962; --line:#d9d8d0; --accent2:#e8f3ec;--accent-text:#256b42; --wn:#fff4d6;
   --board:var(--surface); --board-ink:var(--ink); --board-dim:var(--muted);
   --grass:#5a9a6c; --grass-in:#6aaa7b; --dirt:#cfae7e;
   --accent:#2f7d4f; --accent-ink:#ffffff;
-  --lamp-b:#2fa04e; --lamp-s:#e0b000; --lamp-o:#d8432e; --hit:#c2402d;
+  --lamp-b:#2fa04e; --lamp-s:#e0b000; --lamp-o:#d8432e; --hit:#c2402d;--on-color:#fff;
   --font-display:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
   --font-body:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --paper:#141a16; --surface:#1e2721; --ink:#e8ede9; --muted:#98a49b; --line:#33423a; --accent2:#25382c; --wn:#3a3418;
+    --paper:#141a16; --surface:#1e2721; --ink:#e8ede9; --muted:#98a49b; --line:#33423a; --accent2:#25382c;--accent-text:#58b87e; --wn:#3a3418;
     --grass:#2f6444; --grass-in:#38724f; --dirt:#927851;
     --accent:#58b87e; --accent-ink:#14201c;
-    --lamp-b:#3cc063; --lamp-s:#f0c21a; --lamp-o:#ef5a44; --hit:#ff7a66;
+    --lamp-b:#3cc063; --lamp-s:#f0c21a; --lamp-o:#ef5a44; --hit:#ff7a66;--on-color:#14201c;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --paper:#141a16; --surface:#1e2721; --ink:#e8ede9; --muted:#98a49b; --line:#33423a; --accent2:#25382c; --wn:#3a3418;
+  --paper:#141a16; --surface:#1e2721; --ink:#e8ede9; --muted:#98a49b; --line:#33423a; --accent2:#25382c;--accent-text:#58b87e; --wn:#3a3418;
   --grass:#2f6444; --grass-in:#38724f; --dirt:#927851;
   --accent:#58b87e; --accent-ink:#14201c;
-  --lamp-b:#3cc063; --lamp-s:#f0c21a; --lamp-o:#ef5a44; --hit:#ff7a66;
+  --lamp-b:#3cc063; --lamp-s:#f0c21a; --lamp-o:#ef5a44; --hit:#ff7a66;--on-color:#14201c;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -82,7 +82,7 @@ button{cursor:pointer}
 .gcard .teams span:last-child{text-align:right}
 .gcard .teams b{font-variant-numeric:tabular-nums;font-size:20px;white-space:nowrap}
 .pill{font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;border:1px solid var(--line);white-space:nowrap}
-.pill.live{background:var(--lamp-o);color:#fff;border-color:transparent}
+.pill.live{background:var(--hit);color:var(--on-color);border-color:transparent}
 .pill.done{color:var(--muted)}
 .empty{color:var(--muted);text-align:center;padding:24px 0;margin:0}
 .foot{font-size:13px;color:var(--muted);margin:0}
@@ -199,7 +199,7 @@ h2{font-family:var(--font-display);font-size:17px;margin:8px 0 0;font-weight:800
 .log .hit .what{color:var(--hit)}
 .log .seq{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
 .pt{font-style:normal;font-size:11px;font-weight:700;line-height:1;padding:4px 7px;border-radius:99px;white-space:nowrap}
-.pt.b{background:var(--lamp-b);color:#fff}.pt.s{background:var(--lamp-s);color:#2a2104}.pt.x{background:var(--ink);color:var(--paper)}.pt.d{background:var(--lamp-o);color:#fff}
+.pt.b{background:var(--lamp-b);color:#14201c}.pt.s{background:var(--lamp-s);color:#2a2104}.pt.x{background:var(--ink);color:var(--paper)}.pt.d{background:var(--hit);color:var(--on-color)}
 .log .plus{font-weight:700;color:var(--hit);white-space:nowrap}
 
 .fld{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
@@ -343,7 +343,7 @@ h2,.rv h2{font-weight:700;font-size:16px}
 .banner{background:var(--wn);border:0;border-radius:8px;font-size:13px}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
 /* selected = tinted with a green outline; solid green is kept for the main action button only */
-.tabs button[aria-selected="true"],.seg button[aria-pressed="true"],.chip.on{background:var(--accent2);color:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:700}
+.tabs button[aria-selected="true"],.seg button[aria-pressed="true"],.chip.on{background:var(--accent2);color:var(--accent-text);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:700}
 .pad .bip{background:var(--accent);color:var(--accent-ink)}
 .pad .span3{grid-column:span 3}.pad .span2{grid-column:span 2}
 .seg button small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
@@ -401,10 +401,10 @@ h2,.rv h2{font-weight:700;font-size:16px}
 #tour .tcard.down::after{bottom:-19px;border-top-color:#2f7d4f}
 #tour .tcard .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
 #tour .tcard .btn.primary{background:#fff;color:#2f7d4f;border-color:#fff;font-weight:700}
-#tour .tcard .link{color:#fff;opacity:.85}
+#tour .tcard .link{color:#fff}
 #tour .tcard h3{margin:0 0 4px;font-size:17px}
 #tour .tcard p{margin:0 0 10px;font-size:15px;line-height:1.65}
-#tour .tcard .tn{float:right;font-size:13px;color:#fff;opacity:.8;font-weight:700}
+#tour .tcard .tn{float:right;font-size:13px;color:#fff;font-weight:700}
 #tour .tbar{display:flex;align-items:center;gap:8px}
 #tour .tbar .link{margin-right:auto}
 #tour .tbar .btn{min-height:44px;padding:8px 16px}
@@ -414,7 +414,7 @@ h2,.rv h2{font-weight:700;font-size:16px}
 /* ---------- 選手カルテ ---------- */
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0 0 14px}
 .pcard{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font:inherit;color:var(--ink);min-height:64px}
-.pcard .no{grid-row:1/3;display:grid;place-items:center;min-width:38px;height:38px;border-radius:10px;background:var(--accent2);color:var(--accent);font-weight:800;font-size:17px}
+.pcard .no{grid-row:1/3;display:grid;place-items:center;min-width:38px;height:38px;border-radius:10px;background:var(--accent2);color:var(--accent-text);font-weight:800;font-size:17px}
 .pcard .pn{font-weight:700;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pcard small{color:var(--muted);font-size:12px}
 .pcard.gone{opacity:.7}.pcard.gone .no{background:var(--paper);color:var(--muted)}
@@ -445,7 +445,7 @@ h2,.rv h2{font-weight:700;font-size:16px}
 .tours{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .tourbtn{width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;color:var(--ink);display:block}
 .tourbtn b{display:flex;justify-content:space-between;align-items:center;font-size:16px}.tourbtn small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
-.tourbtn .seen{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent2);border-radius:999px;padding:1px 8px}
+.tourbtn .seen{font-size:12px;font-weight:700;color:var(--accent-text);background:var(--accent2);border-radius:999px;padding:1px 8px}
 .helprow{margin-top:6px}.helpl2{color:inherit;text-decoration:none;text-align:center;display:grid;place-items:center}
 
 .glog summary{cursor:pointer;color:var(--accent);font-weight:700;font-size:14px}
@@ -470,12 +470,12 @@ h2,.rv h2{font-weight:700;font-size:16px}
 
 .plw{display:inline-block;margin-left:6px;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:800;vertical-align:middle}
 .plw.near{background:var(--wn);color:var(--ink);border:1px solid #d9a400}
-.plw.over{background:var(--hit);color:#fff}
+.plw.over{background:var(--hit);color:var(--on-color)}
 
 details.more{margin:14px 0}details.more>summary{cursor:pointer;font-weight:700;color:var(--accent);padding:10px 0;font-size:15px}
 
 .gitem.hero .gcard{border:2px solid var(--accent);background:var(--accent2)}
-.gitem.hero .go{display:block;margin-top:6px;font-weight:800;color:var(--accent);font-size:15px}
+.gitem.hero .go{display:block;margin-top:6px;font-weight:800;color:var(--accent-text);font-size:15px}
 .kcard{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:14px;padding:14px 16px;margin:12px 0;font:inherit;color:var(--ink)}
 .kcard .kt{display:block;font-size:18px;font-weight:800;color:var(--accent)}.kcard .kd{display:block;font-size:13px;color:var(--muted);margin-top:2px}
 .kcard.sub{border-left-color:var(--line)}.kcard.sub .kt{color:var(--ink);font-size:16px}
@@ -496,7 +496,7 @@ details.more.home[open]{padding-bottom:12px}details.more.home .btn{margin-top:6p
 
 .coffee{display:block;margin-top:14px;font-size:13px;color:var(--muted);text-decoration:none}
 .democard{background:var(--accent2);border:1px solid var(--accent);border-radius:16px;padding:14px 16px;margin:0 0 12px}
-.democard .dk{margin:0;font-size:12px;font-weight:700;color:var(--accent)}
+.democard .dk{margin:0;font-size:12px;font-weight:700;color:var(--accent-text)}
 .democard h2{margin:2px 0 6px;font-size:19px;line-height:1.35}
 .democard p{margin:0 0 10px;line-height:1.6}
 .democard small{display:block;color:var(--muted);font-size:12px;margin-top:6px}

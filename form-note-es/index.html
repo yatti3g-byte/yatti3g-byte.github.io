@@ -119,7 +119,11 @@ details.draw:not([open]) .g-tools,details.draw:not([open]) .g-edit{display:none}
 #tutbn span{flex:1}.nb{white-space:normal}#tutbn button{min-height:44px;border-radius:8px;border:1px solid #fff;background:transparent;color:#fff;font:inherit;padding:0 12px;cursor:pointer}
 #tutbn[hidden],#tutmask[hidden],#tutcard[hidden]{display:none!important}
 #tutbn button.go{background:#fff;color:#2f7d4f;font-weight:700}
-.brand{display:flex;gap:6px;align-items:baseline;font-size:12px;line-height:1.2;color:var(--mute);padding:0 2px}.brand b{color:var(--ink);font-size:13px}
+.brand{display:flex;gap:8px;align-items:center;font-size:12px;line-height:1.2;color:var(--mute);padding:0 2px}.brand b{display:block;color:var(--ink);font-size:16px}
+/* ロゴ（DUGOUTTOOLS.md §3）：FormNote は三塁が on */
+.applogo{flex:none}.applogo .lb{fill:#cfe3d6}.applogo .lh{fill:#2f7d4f}.applogo .lp{fill:#1f2a22}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .applogo .lb{fill:#33423a}:root:not([data-theme="light"]) .applogo .lh{fill:#58b87e}:root:not([data-theme="light"]) .applogo .lp{fill:#e8ede9}}
+:root[data-theme="dark"] .applogo .lb{fill:#33423a}:root[data-theme="dark"] .applogo .lh{fill:#58b87e}:root[data-theme="dark"] .applogo .lp{fill:#e8ede9}
 .about{margin:14px 2px 6px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}.about h2{margin:0 0 4px;font-size:14px;color:var(--ink)}.about h3{margin:10px 0 2px;font-size:13px;color:var(--ink)}.about p{margin:0;line-height:1.7}.about a{color:var(--acc)}
 html,body{height:auto;min-height:100%}
 body{display:block;padding:6px}
@@ -130,7 +134,7 @@ body{display:block;padding:6px}
 </head>
 <body>
 <div id="app">
-<div class="brand"><b>FormNote</b><span>· DugoutTools</span></div>
+<div class="brand"><svg class="applogo" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect class="lb" x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)"/><rect class="lh" x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)"/><rect class="lb" x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)"/><path class="lp" d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z"/></svg><span><b>FormNote</b><span>DugoutTools</span></span></div>
 <div id="tutbn" hidden><span><span class="nb">¿Primera vez? </span><span class="nb">Te guiamos para comparar dos videos y consultar </span><span class="nb">a la IA.</span></span><button class="go" id="tutgo">Ver guía</button><button id="tutno" aria-label="Cerrar">×</button></div>
 <div class="panes" id="panes"></div>
 

@@ -806,7 +806,7 @@
           if (typeof window === "undefined" || !("localStorage" in window) || window.localStorage === null) {
             return false;
           }
-          const testKey = "__tapscorebook_test__";
+          const testKey = "tapscorebook_test";
           window.localStorage.setItem(testKey, "1");
           window.localStorage.removeItem(testKey);
           return true;
