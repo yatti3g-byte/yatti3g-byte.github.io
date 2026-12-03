@@ -1,4 +1,4 @@
-# DugoutTools 共通仕様 v7（2026-12-03）
+# DugoutTools 共通仕様 v8（2026-12-03）
 
 リポジトリ `yatti3g-byte.github.io` の直下に置く。各アプリは直下のフォルダ（フォルダ名＝URLのパス。変えない）。アプリ固有の仕様と矛盾したらアプリ固有を優先し、その差分を §10 に書き足す。
 MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存データ・ファイル形式は壊さない（変えるときは移行処理を付ける）。
@@ -28,7 +28,7 @@ MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存�
 | 名前 | ja | 短い形（狭い場所だけ） | en | es |
 |---|---|---|---|---|
 | TapScore | 1球ずつタップして記録するスコアブック | スコアブック | A scorebook you keep one tap per pitch | Anotador de béisbol, un toque por lanzamiento |
-| PitchCount | 球数制限に合わせた球数カウンター | 球数カウンター | A pitch counter that follows pitch-count rules | Contador de lanzamientos según las reglas de tu liga |
+| PitchCount | 投げた球を1球ずつ記録し、制限まであと何球かを出す | 球数カウンター | Logs every pitch thrown and shows how many are left under your league's limit | Registra cada lanzamiento y muestra cuántos quedan según el límite de tu liga |
 | FormNote | コマ送りと角度の測定で、フォームを確認 | フォームの確認 | Check form with frame-by-frame video and angle tools | Revisa la técnica cuadro a cuadro y con medición de ángulos |
 | ShotFind | チームの試合写真から、わが子の写真を探す | わが子の写真探し | Find photos of your child in team game photos | Encuentra las fotos de tu hijo entre las fotos del equipo |
 | CoachSync | 同時に進める練習メニューを組み立てる | 練習メニュー作り | Plan practice drills that run at the same time | Organiza ejercicios de práctica que se hacen al mismo tiempo |
@@ -93,6 +93,7 @@ MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存�
   2. `DugoutToolsのアプリ：` ＋ §2 の全アプリを順に「 ・ 」でつなぐ（自分は太字・リンクなし）
   3. 応援リンク（§1）
 - 一覧とフッターは /shared/series.js が描く。各ページには `<div id="dt-series" data-version="X.Y"></div>` と `<script src="/shared/series.js" defer></script>` だけを置き、手書きしない
+- `data-parts="foot"` を付けると、一覧の欄とフッター2行目を出さず、フッター1行目と応援リンクだけを出す（ポータルのように、ページ自身がアプリを並べるとき）
 - 使い方ページ（MUST）：はじめる手順 → 主な機能 → データの扱い（§6 の3つの見出し） → よくある質問 → シリーズ一覧（一言説明つき） → フッター
 - 外部リンクは `target="_blank" rel="noopener"`
 
@@ -144,7 +145,7 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.a
 
 ## 10. 現状の差分（触るときに直す。直したら行を消す）
 - FormNote：CSS変数名が旧名（--bg --panel --acc --accInk --mute）。置きかえるときに §4 の色の値と組み合わせ（`--muted`・`--accent-text`・色の地の上の文字）も合わせる
-- CoachSync：§5 の使い方ページがない／`cdn.tailwindcss.com` を読み込んでいる（版の固定・SRIができない。使っているクラスをCSSに書き出してリポジトリに置く）／§4 のトークンなし
+- CoachSync：§5 の使い方ページがない／`cdn.tailwindcss.com` を読み込んでいる（版の固定・SRIができない。使っているクラスをCSSに書き出してリポジトリに置く。外部の読み込みをなくしたら、ポータル（直下の index.html と PORTAL.md §3-3）の「データの扱い」の CoachSync の記述も直す）／§4 のトークンなし
 - TapScorebook：CSS変数名が独自（--bg --text --text-muted --primary など）。置きかえるときに §4 の色の値と組み合わせも合わせる
 - 旧リポジトリ（TapScore ほか8つ）：Pages停止済み。README に移転先を書いて Archive する（以後は編集しない）
 
