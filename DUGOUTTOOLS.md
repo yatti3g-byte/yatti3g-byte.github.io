@@ -1,4 +1,4 @@
-# DugoutTools 共通仕様 v6（2026-12-03）
+# DugoutTools 共通仕様 v7（2026-12-03）
 
 リポジトリ `yatti3g-byte.github.io` の直下に置く。各アプリは直下のフォルダ（フォルダ名＝URLのパス。変えない）。アプリ固有の仕様と矛盾したらアプリ固有を優先し、その差分を §10 に書き足す。
 MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存データ・ファイル形式は壊さない（変えるときは移行処理を付ける）。
@@ -147,11 +147,9 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.a
 - CoachSync：§5 の使い方ページがない／`cdn.tailwindcss.com` を読み込んでいる（版の固定・SRIができない。使っているクラスをCSSに書き出してリポジトリに置く）／§4 のトークンなし
 - TapScorebook：CSS変数名が独自（--bg --text --text-muted --primary など）。置きかえるときに §4 の色の値と組み合わせも合わせる
 - 旧リポジトリ（TapScore ほか8つ）：Pages停止済み。README に移転先を書いて Archive する（以後は編集しない）
-- 直下の `index.html` がない（https://yatti3g-byte.github.io/ が404）。ポータルを作るまでの間は §11
 
 ## 11. 未決（実装しない）
 - 共有する文（LINE）にURLを入れるか・画像のない共有用ページを作るか
-- ポータル（シリーズの入口ページ）の中身。置き場所は直下の `index.html`
 - アクセス解析
 
 ## 12. 新しいアプリを追加するとき
@@ -160,4 +158,5 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.a
 2. §3 のロゴで `favicon.svg`・`apple-touch-icon.png` を作る
 3. §4 のトークン、§5 の `<head>`・フッター・使い方ページ、§6 の保存の決まり、§9 のリリース前の確認を満たす
 4. shared/series.js の APPS に1行足す（全アプリの一覧とフッターに出る）
-5. この文書の版と日付を上げる
+5. ポータルのカード（PORTAL.md §3 の表）にも足す
+6. この文書の版と日付を上げる
