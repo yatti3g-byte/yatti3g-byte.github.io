@@ -1,4 +1,4 @@
-# DugoutTools 共通仕様 v3（2026-12-03）
+# DugoutTools 共通仕様 v4（2026-12-03）
 
 リポジトリ `yatti3g-byte.github.io` の直下に置く。各アプリは直下のフォルダ（フォルダ名＝URLのパス。変えない）。アプリ固有の仕様と矛盾したらアプリ固有を優先し、その差分を §10 に書き足す。
 MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存データ・ファイル形式は壊さない（変えるときは移行処理を付ける）。
@@ -91,6 +91,7 @@ MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存�
   1. `{App} X.Y · DugoutTools`
   2. `DugoutToolsのアプリ：` ＋ §2 の全アプリを順に「 ・ 」でつなぐ（自分は太字・リンクなし）
   3. 応援リンク（§1）
+- 一覧とフッターは /shared/series.js が描く。各ページには `<div id="dt-series" data-version="X.Y"></div>` と `<script src="/shared/series.js" defer></script>` だけを置き、手書きしない
 - 使い方ページ（MUST）：はじめる手順 → 主な機能 → データの扱い（§6 の3つの見出し） → よくある質問 → シリーズ一覧（一言説明つき） → フッター
 - 外部リンクは `target="_blank" rel="noopener"`
 
@@ -160,5 +161,5 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.a
 1. §2 に行を足す（id、名前、塁＝なし、URL、言語、接頭辞、sw）と一言説明（ja／短い形／en／es）
 2. §3 のロゴで `favicon.svg`・`apple-touch-icon.png` を作る
 3. §4 のトークン、§5 の `<head>`・フッター・使い方ページ、§6 の保存の決まり、§9 のリリース前の確認を満たす
-4. 既存の全アプリのシリーズ一覧（本体と使い方ページ）に追加する
+4. shared/series.js の APPS に1行足す（全アプリの一覧とフッターに出る）
 5. この文書の版と日付を上げる
