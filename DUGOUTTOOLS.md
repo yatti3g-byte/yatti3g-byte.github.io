@@ -144,7 +144,7 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.a
 ## 10. 現状の差分（触るときに直す。直したら行を消す）
 - 全アプリ：`--muted` を #5f6962 に／薄緑の上の緑の文字を `--accent-text` に／色の地の上の文字を §4 の組み合わせに（ボールの緑や赤のランプに白い小さな文字を置いている所）／見出しのロゴ（§3）
 - TapScore：保存HTMLの「TapScore で記録」→「TapScoreで記録」
-- FormNote：保存キー `fn_aikind` `fn_aictx` `fn_aipair` `fn_tut` を `formnote-{lang}-…` に移行し、`aikind` は固定の値で保存（3言語でキーを共有して設定が混ざる不具合）／CSS変数名が旧名（--bg --panel --acc --accInk --mute）
+- FormNote：CSS変数名が旧名（--bg --panel --acc --accInk --mute）
 - ShotFind：`human@3.3.6` の読み込みに SRI がない（§6）
 - CoachSync：§3〜§5 が未対応（ファビコン・`<head>` のdescription／OGP・使い方ページ）／`cdn.tailwindcss.com` を読み込んでいる（版の固定・SRIができない。使っているクラスをCSSに書き出してリポジトリに置く）／§4 のトークンなし
 - TapScorebook：§3・§5 が未対応（ファビコン・`<head>` のdescription／OGP）／CSS変数名が独自（--bg --text --text-muted --primary など）／確認用キー `__tapscorebook_test__` を `tapscorebook_test` に（接頭辞で始める）
