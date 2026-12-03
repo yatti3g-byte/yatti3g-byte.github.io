@@ -120,15 +120,12 @@ details.draw:not([open]) .g-tools,details.draw:not([open]) .g-edit{display:none}
 #tutbn[hidden],#tutmask[hidden],#tutcard[hidden]{display:none!important}
 #tutbn button.go{background:#fff;color:#2f7d4f;font-weight:700}
 .brand{display:flex;gap:6px;align-items:baseline;font-size:12px;line-height:1.2;color:var(--mute);padding:0 2px}.brand b{color:var(--ink);font-size:13px}
-.ver{margin:4px 2px 12px;font-size:12px;color:var(--mute)}
 .about{margin:14px 2px 6px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}.about h2{margin:0 0 4px;font-size:14px;color:var(--ink)}.about h3{margin:10px 0 2px;font-size:13px;color:var(--ink)}.about p{margin:0;line-height:1.7}.about a{color:var(--acc)}
-.family{margin:14px 2px 6px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}.family h2{margin:0 0 4px;font-size:14px;color:var(--ink)}.family p{margin:0 0 6px;line-height:1.6}.family ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}.family li{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;padding:4px 0}.family li a,.family li b{color:var(--ink);min-width:6.5em}.family li a{color:var(--acc);font-weight:700}
-.g-sup{text-align:center}.g-sup[hidden]{display:none}.g-sup .lnk{display:inline-block;min-height:44px}
 html,body{height:auto;min-height:100%}
 body{display:block;padding:6px}
 #app{display:flex;flex-direction:column;gap:6px;height:calc(100vh - 12px);height:calc(100dvh - 12px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
 #foot{max-width:640px;margin:0 auto;padding-bottom:10px}
-@media (orientation:landscape) and (max-height:560px){.g-sup,.brand,.family,.ver,.about{display:none}}
+@media (orientation:landscape) and (max-height:560px){#dt-series,.brand,.about{display:none}}
 </style>
 </head>
 <body>
@@ -185,8 +182,7 @@ body{display:block;padding:6px}
 </div>
 <div id="foot">
 <section class="about" id="about"><h2>Acerca de FormNote</h2><h3>Cuándo es útil</h3><p>Entre entrenamientos y partidos, revisa de inmediato un video de bateo o de pitcheo grabado con tu teléfono. En el banco o en casa, comprueba si esta semana se ve mejor que la anterior, o en qué se diferencia tu técnica de la de un jugador de referencia, alineando dos videos en el mismo momento. Los padres también pueden llevar un registro del progreso de sus hijos.</p><h3>Qué puedes hacer</h3><p>Avanza fotograma a fotograma, mide ángulos y compara dos videos lado a lado. Luego envía la imagen de la comparación y una pregunta ya preparada a una app de IA como ChatGPT o Claude. Consulta la <a href="help.html" target="_blank" rel="noopener">guía de uso</a> para ver los pasos.</p><h3>Preguntas frecuentes</h3><p><b>¿Es gratis?</b> Sí. Sin registro y sin instalar nada.<br><b>¿Se suben mis videos?</b> No. Los videos se procesan solo en tu dispositivo.<br><b>¿Qué videos sirven?</b> Videos horizontales o verticales grabados con tu teléfono. Ajusta en la configuración los fps con los que grabaste.</p></section>
-    <p class="ver" id="ver">FormNote 0.1 (prototipo)</p>
-  <div class="g-sup" hidden><a class="lnk" id="supportlink" href="#" target="_blank" rel="noopener">☕ Apoya a DugoutTools</a></div>
+  <div id="dt-series" data-version="0.1 (prototipo)"></div>
 </div>
 
 <div id="tutmask" hidden></div><div id="tutcard" hidden role="dialog" aria-live="polite"></div>
@@ -789,8 +785,6 @@ fixPlayW();addEventListener('resize',fixPlayW);if(document.fonts&&document.fonts
 
 
 const LSP=document.documentElement.lang==='ja'?'fn_':'fn_'+document.documentElement.lang+'_';
-const SUPPORT_URL='https://buymeacoffee.com/formnote';
-if(SUPPORT_URL){$('#supportlink').href=SUPPORT_URL;document.querySelector('.g-sup').hidden=false}
 const TUTS={basic:[
  {t:'Elegir video',m:'Elige un video de swing o de pitcheo de tu teléfono. El video solo se ve en tu teléfono y no se envía a ningún sitio.',sel:()=>'.pane .bar label',done:()=>panes[0].v.videoWidth>0,need:true,hint:'Elige un video para pasar al siguiente paso'},
  {t:'Detente en el momento que quieras revisar',m:'Avanza fotograma a fotograma con ◀ ▶ y detente en el momento que quieras revisar (por ejemplo, el instante del contacto). También puedes mover el control deslizante para ir más rápido.',sel:()=>['.g-play','.g-seek']},
@@ -864,5 +858,6 @@ $('#tutno').onclick=()=>{tutLS();$('#tutbn').hidden=true};
 addEventListener('resize',tutPlace);
 try{if(!localStorage.getItem(LSP+'tut'))$('#tutbn').hidden=false}catch(e){$('#tutbn').hidden=false}
 </script>
+<script src="/shared/series.js" defer></script>
 </body>
 </html>
