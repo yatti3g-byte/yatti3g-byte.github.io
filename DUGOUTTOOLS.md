@@ -146,8 +146,8 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.a
 - TapScore：保存HTMLの「TapScore で記録」→「TapScoreで記録」
 - FormNote：CSS変数名が旧名（--bg --panel --acc --accInk --mute）
 - ShotFind：`human@3.3.6` の読み込みに SRI がない（§6）
-- CoachSync：§3〜§5 が未対応（ファビコン・`<head>` のdescription／OGP・使い方ページ）／`cdn.tailwindcss.com` を読み込んでいる（版の固定・SRIができない。使っているクラスをCSSに書き出してリポジトリに置く）／§4 のトークンなし
-- TapScorebook：§3・§5 が未対応（ファビコン・`<head>` のdescription／OGP）／CSS変数名が独自（--bg --text --text-muted --primary など）／確認用キー `__tapscorebook_test__` を `tapscorebook_test` に（接頭辞で始める）
+- CoachSync：§5 の使い方ページがない／og.jpg がない（§5 の og:image が指す画像）／`cdn.tailwindcss.com` を読み込んでいる（版の固定・SRIができない。使っているクラスをCSSに書き出してリポジトリに置く）／§4 のトークンなし
+- TapScorebook：og.jpg がない（§5 の og:image が指す画像）／CSS変数名が独自（--bg --text --text-muted --primary など）／確認用キー `__tapscorebook_test__` を `tapscorebook_test` に（接頭辞で始める）
 - 旧リポジトリ（TapScore ほか8つ）：Pages停止済み。README に移転先を書いて Archive する（以後は編集しない）
 - 直下の `index.html` がない（https://yatti3g-byte.github.io/ が404）。ポータルを作るまでの間は §11
 
