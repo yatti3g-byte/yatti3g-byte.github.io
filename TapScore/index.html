@@ -1548,7 +1548,7 @@ function viewHome(){
         '<a class="link coffee" href="https://buymeacoffee.com/formnote" target="_blank" rel="noopener">☕ DugoutToolsを応援する（Buy Me a Coffee）</a>'+
       '</details>';}
   h+='<div class="row helprow"><button class="btn" data-act="tours">チュートリアル</button><a class="btn helpl2" href="help.html">使い方・Q&A</a></div>';
-  h+='<p class="foot">TapScore 0.27　'+(ui.local?'記録はこのスマホの中にだけ保存されます（サーバーには送りません）。':'記録はチームで共有されます。')+'<br>'+sibLine()+'</p>';
+  h+='<p class="foot">'+(ui.local?'記録はこのスマホの中にだけ保存されます（サーバーには送りません）。':'記録はチームで共有されます。')+'</p><div id="dt-series" data-version="0.27"></div>';
   return h;
 }
 // LINE速報：自チームの情報を中心に（スコア・回・自チームの得点の入ったプレー・自チームの直前の打席／投手の球数）
@@ -1566,8 +1566,6 @@ function lineText(g,S){const T=S.teams,d=g.date?md(g.date):'',n=Math.max(S.line[
   const sc=S.log.filter(e=>e.runs>0&&mine.includes(e.half));if(sc.length){L.push('','得点');sc.forEach(e=>L.push(HS(e)+' '+(e.who?e.who+' ':'')+e.text+'（'+e.runs+'点）'));}
   if(!S.ended){const last=[...S.log].reverse().find(e=>e.k==='pa'&&mine.includes(e.half));if(last)L.push('','直前の打席：'+HS(last)+' '+(last.who?last.who+' ':'')+last.text);}
   return L.join('\n');}
-const SIBS=[['TapScore','https://yatti3g-byte.github.io/TapScore/'],['PitchCount','https://yatti3g-byte.github.io/PitchCount/'],['FormNote','https://yatti3g-byte.github.io/form-note/'],['ShotFind','https://yatti3g-byte.github.io/ShotFind/']];
-const sibLine=()=>'DugoutToolsのアプリ：'+SIBS.map(x=>x[0]==='TapScore'?'<b>TapScore</b>':'<a href="'+x[1]+'" target="_blank" rel="noopener">'+x[0]+'</a>').join('・');
 function lineCell(S,t,i){const v=S.line[t][i];if(v!=null)return v;
   const last=Math.max(S.line[0].length,S.line[1].length,1);
   return (S.ended&&t===1&&i===last-1&&S.line[0][i]!=null&&S.R[1]>S.R[0])?'X':'';}
@@ -3431,5 +3429,6 @@ if(hot&&hot.snapshot)hot.snapshot(()=>({gid:ui.gid,tab:ui.tab}));
 function start(d){if(d&&d.gid){ui.gid=d.gid;ui.tab=d.tab||'score';}boot();}
 if(hot&&hot.ready)hot.ready(start);else start((hot&&hot.data)||{});
 </script>
+<script src="/shared/series.js" defer></script>
 </body>
 </html>

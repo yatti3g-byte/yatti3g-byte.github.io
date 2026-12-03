@@ -484,45 +484,6 @@
       font-size: 0.72rem;
     }
 
-    .dugout-nav {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
-    }
-
-    .dugout-nav::-webkit-scrollbar {
-      display: none;
-    }
-
-    .dugout-link {
-      flex-shrink: 0;
-      color: #ffffff;
-      text-decoration: none;
-      padding: 4px 9px;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      font-size: 0.72rem;
-      line-height: 1.3;
-    }
-
-    .dugout-link:hover {
-      background: rgba(255, 255, 255, 0.14);
-    }
-
-    .dugout-current {
-      flex-shrink: 0;
-      background: #ffffff;
-      color: #285C43;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 6px;
-      font-size: 0.72rem;
-      line-height: 1.3;
-    }
-
     .role-note {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -538,42 +499,13 @@
       font-weight: 700;
     }
 
-    footer.dugout-footer {
+    .dugout-footer {
       max-width: 720px;
       margin: 24px auto 0;
       padding: 16px 14px;
       border-top: 1px solid var(--border);
       font-size: 0.78rem;
       color: var(--text-muted);
-    }
-
-    .footer-apps {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 12px;
-      margin: 8px 0 10px;
-    }
-
-    .footer-apps a {
-      color: #285C43;
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .footer-apps a:hover {
-      text-decoration: underline;
-    }
-
-    .footer-meta-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 6px;
-    }
-
-    .footer-meta-links a {
-      color: var(--text-muted);
-      text-decoration: underline;
     }
 
     .situations-panel {
@@ -753,15 +685,6 @@
         </span>
         <span class="dugout-tagline">少年野球・中学野球の現場で使える、無料・登録不要のWebツールシリーズ。</span>
       </div>
-      <nav class="dugout-nav" aria-label="DugoutTools 姉妹アプリ一覧">
-        <a class="dugout-link" href="https://yatti3g-byte.github.io/TapScore/">TapScore（試合記録・スコア管理・分析）</a>
-        <span class="dugout-current" aria-current="page">TapScorebook（書き方学習・現在利用中）</span>
-        <a class="dugout-link" href="https://yatti3g-byte.github.io/PitchCount/">PitchCount（投球数管理）</a>
-        <a class="dugout-link" href="https://yatti3g-byte.github.io/form-note/">FormNote（日本語）</a>
-        <a class="dugout-link" href="https://yatti3g-byte.github.io/form-note-en/">FormNote（English）</a>
-        <a class="dugout-link" href="https://yatti3g-byte.github.io/form-note-es/">FormNote（Español）</a>
-        <a class="dugout-link" href="https://yatti3g-byte.github.io/ShotFind/">ShotFind（写真検索）</a>
-      </nav>
     </div>
   </div>
   <header>
@@ -1700,25 +1623,10 @@
       renderList();
     })();
   </script>
-  <footer class="dugout-footer">
-    <div><strong>DugoutTools</strong> — 少年野球・中学野球の現場で使える、無料・登録不要のWebツールシリーズ。</div>
-    <p style="margin:6px 0 8px;">
-      DugoutToolsは、野球に関わる選手・保護者・指導者のための無料Webツールシリーズです。試合の記録、スコアブックの書き方、投球数の管理、フォーム分析、試合写真の検索など、野球の現場で生まれる困りごとを解決します。スマートフォンやPCのブラウザから、必要なときにすぐ使えます。
-    </p>
-    <div class="footer-apps" aria-label="姉妹アプリ一覧">
-      <a href="https://yatti3g-byte.github.io/TapScore/">TapScore（試合記録・スコア管理・分析）</a>
-      <span>TapScorebook（書き方学習・現在利用中）</span>
-      <a href="https://yatti3g-byte.github.io/PitchCount/">PitchCount（投球数・登板履歴・投球制限）</a>
-      <a href="https://yatti3g-byte.github.io/form-note/">FormNote（日本語）</a>
-      <a href="https://yatti3g-byte.github.io/form-note-en/">FormNote（English）</a>
-      <a href="https://yatti3g-byte.github.io/form-note-es/">FormNote（Español）</a>
-      <a href="https://yatti3g-byte.github.io/ShotFind/">ShotFind（写真検索）</a>
-    </div>
-    <div class="footer-meta-links">
-      <a href="https://github.com/yatti3g-byte" target="_blank" rel="noopener noreferrer">GitHub（yatti3g-byte）</a>
-      <a href="https://buymeacoffee.com/formnote" target="_blank" rel="noopener noreferrer">支援ページ（Buy Me a Coffee）</a>
-    </div>
-    <div style="margin-top:8px;">※表示設定・お気に入りはブラウザの保存領域（利用不可時は画面内のみ）に保持され、外部サーバーへの送信は行いません。</div>
-  </footer>
+  <div class="dugout-footer">
+    <p>※表示設定・お気に入りはブラウザの保存領域（利用不可時は画面内のみ）に保持され、外部サーバーへの送信は行いません。</p>
+    <div id="dt-series"></div>
+  </div>
+<script src="/shared/series.js" defer></script>
 </body>
 </html>
