@@ -10,6 +10,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="coachsync.css">
   <style>
+    /* 本体の幅（DUGOUTTOOLS.md §4：PC でも max 540px） */
+    .cs-wrap{max-width:540px}
     /* 色（DUGOUTTOOLS.md §4）。--cs-* は CoachSync だけの色（A4出力などの橙、A班の青、D班の紫） */
     :root{
       --font:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
@@ -121,7 +123,7 @@
 
   <!-- ヘッダー -->
   <header class="no-print bg-surface text-ink shadow-lg sticky top-0 z-30 border-b border-line">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="cs-wrap mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <!-- ロゴ（DUGOUTTOOLS.md §3）：色の地の上なので、apple-touch-icon と同じ配色（地 #2f7d4f・塁 #fff・本塁 #1f2a22） -->
         <svg class="shrink-0" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2f7d4f"/><g transform="translate(9.24 9.24) scale(.711)"><rect fill="#fff" x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)"/><rect fill="#fff" x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)"/><rect fill="#fff" x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)"/><path fill="#1f2a22" d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z"/></g></svg>
@@ -156,7 +158,7 @@
   </header>
 
   <!-- メインコンテンツ（編集画面） -->
-  <main class="no-print flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+  <main class="no-print flex-1 cs-wrap w-full mx-auto px-4 py-6 space-y-6">
 
     <!-- 保存データを読めないときの知らせ -->
     <div id="storage-banner" class="hidden bg-wn border border-line rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3" role="alert">
@@ -165,10 +167,10 @@
     </div>
 
     <!-- 上部：基本設定 ＋ 負荷チェッカー ＋ グラウンド配置図 -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+    <div class="grid grid-cols-1 gap-5">
 
       <!-- 1. 基本設定・全体テーマ（7カラム） -->
-      <section class="lg:col-span-7 bg-surface rounded-2xl shadow-sm border border-line p-5 flex flex-col justify-between">
+      <section class="bg-surface rounded-2xl shadow-sm border border-line p-5 flex flex-col justify-between">
         <div>
           <div class="flex items-center justify-between border-b border-line pb-3 mb-4">
             <h2 class="text-base font-extrabold text-ink flex items-center gap-2">
@@ -181,7 +183,7 @@
             </button>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
             <div>
               <label class="block text-xs font-bold text-muted mb-1">練習日</label>
               <input type="date" id="practice-date" onchange="updateState()" class="w-full rounded-xl border border-line px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-accent" />
@@ -242,7 +244,7 @@
       </section>
 
       <!-- 2. 簡易グラウンド配置図＆安全チェック（5カラム） -->
-      <section class="lg:col-span-5 bg-surface rounded-2xl shadow-sm border border-line p-5 flex flex-col">
+      <section class="bg-surface rounded-2xl shadow-sm border border-line p-5 flex flex-col">
         <div class="flex items-center justify-between border-b border-line pb-3 mb-3">
           <h2 class="text-base font-extrabold text-ink flex items-center gap-2">
             <span class="w-6 h-6 rounded-lg bg-accent text-accent-ink text-xs flex items-center justify-center font-bold">2</span>
@@ -299,13 +301,13 @@
       </div>
 
       <!-- ステーションカードコンテナ -->
-      <div id="stations-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <div id="stations-grid" class="grid grid-cols-1 gap-5">
         <!-- JSで動的生成 -->
       </div>
     </section>
 
     <!-- 下部：班分けメモ＆練習後30秒振り返り -->
-    <section class="grid grid-cols-1 lg:grid-cols-2 gap-5 pb-6">
+    <section class="grid grid-cols-1 gap-5 pb-6">
       <div class="bg-surface rounded-2xl shadow-sm border border-line p-5">
         <h3 class="text-sm font-extrabold text-ink mb-2 flex items-center gap-2">
           <svg class="w-4 h-4 text-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
@@ -941,11 +943,8 @@
     // ステーション設計ボード描画
     function renderStations() {
       const grid = document.getElementById('stations-grid');
-      grid.className = appState.stationCount === 2
-        ? 'grid grid-cols-1 md:grid-cols-2 gap-5'
-        : appState.stationCount === 4
-          ? 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4'
-          : 'grid grid-cols-1 lg:grid-cols-3 gap-5';
+      // 本体の幅は PC でも 540px・1列（DUGOUTTOOLS.md §4）
+      grid.className = 'grid grid-cols-1 ' + (appState.stationCount === 4 ? 'gap-4' : 'gap-5');
 
       grid.innerHTML = appState.stations.map((st, idx) => {
         const theme = STATION_COLORS[idx];
