@@ -25,6 +25,7 @@ main{max-width:720px;margin:0 auto;padding:20px 16px 32px}
 a{color:var(--accent-text)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 h2{font-size:16px;margin:28px 0 10px}
+h2+.sub{margin:-6px 0 12px;font-size:14px;color:var(--muted)}
 
 /* 先頭：マーク＋名前＋紹介文＋チップ */
 .top{display:flex;align-items:center;gap:12px}
@@ -66,11 +67,12 @@ a.card:hover{border-color:var(--accent)}
     <h1>DugoutTools</h1>
   </div>
   <p class="lead">少年野球・中学野球の現場で使える、無料・登録なしの道具</p>
-  <ul class="chips"><li class="chip">無料</li><li class="chip">登録なし</li><li class="chip">ブラウザで使える</li></ul>
+  <ul class="chips"><li class="chip">ブラウザで使える</li><li class="chip">記録は端末に保存</li></ul>
 </header>
 
 <section aria-labelledby="h-find">
   <h2 id="h-find">困りごとから探す</h2>
+  <p class="sub">登録なしで、開いたらすぐ使えます。</p>
   <ul class="apps">
     <li><a class="card" href="/TapScore/"><span class="when">試合中</span><span class="q">試合のスコアをスマホでつけたい</span><span class="app"><b>TapScore</b> 1球ずつタップして記録するスコアブック</span></a></li>
     <li><a class="card" href="/PitchCount/"><span class="when">試合中</span><span class="q">投手の球数を、1球ずつ記録したい</span><span class="app"><b>PitchCount</b> 投げた球を1球ずつ記録し、制限まであと何球かを出す</span></a></li>
