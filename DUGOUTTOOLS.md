@@ -1,4 +1,4 @@
-# DugoutTools 共通仕様 v12（2026-12-04）
+# DugoutTools 共通仕様 v13（2026-12-04）
 
 リポジトリ `yatti3g-byte.github.io` の直下に置く。各アプリは直下のフォルダ（フォルダ名＝URLのパス。変えない）。アプリ固有の仕様と矛盾したらアプリ固有を優先し、その差分を §10 に書き足す。
 MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存データ・ファイル形式は壊さない（変えるときは移行処理を付ける）。
@@ -11,7 +11,10 @@ MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存�
 - 紹介文：ja「少年野球・中学野球の現場で使える、無料・登録なしの道具」／en「Free baseball tools for the dugout. No sign-up.」／es「Herramientas de béisbol gratis, sin registro.」
 - データの一言（紹介文に添える場合）：「記録や写真を、こちらのサーバーに送ることはありません。外に出るのは、自分で共有したり、AIアプリに渡したりしたときだけです。」
 - バージョン表記：`<App> X.Y`（半角スペース）。試作は後ろに「（試作版）」/「(prototype)」/「(prototipo)」
-- 応援：URL `https://buymeacoffee.com/formnote`、文言 ja「☕ DugoutToolsを応援する」／en「☕ Support DugoutTools」／es「☕ Apoya a DugoutTools」
+- 応援：URL `https://buymeacoffee.com/formnote`。説明の一文＋リンクの形で出す
+  - ja「DugoutToolsは無料・広告なしで、個人で作っています。役に立ったら応援をお願いします（任意です）。」＋「☕ DugoutToolsを応援する」
+  - en「DugoutTools is free, ad-free, and made by one person. If it helps, please consider supporting it (optional).」＋「☕ Support DugoutTools」
+  - es「DugoutTools es gratis, sin anuncios y lo hace una sola persona. Si te sirve, puedes apoyarlo (es opcional).」＋「☕ Apoya a DugoutTools」
 - ロゴ・ファビコンに⚾などの絵文字を使わない
 
 ## 2. アプリ台帳（一覧は常にこの順）
@@ -96,12 +99,13 @@ note 記事（使い方ページ・ポータルからリンクする。別タブ
 ```
 - 使い方ページ `help.html`：`og:type` は article、`og:url` と canonical は help.html
 - 言語版のあるアプリ（FormNote など）は、canonical の後に `<link rel="alternate" hreflang="ja|en|es|x-default" href="…">` を入れる（各言語の同じページを指す。x-default は ja）
-- 本体の最後（設定画面やページ末尾）に、フッターを3行（MUST）：
+- 本体の最後（設定画面やページ末尾）に、シリーズ一覧＋フッター2行（MUST）：
+  - シリーズ一覧：見出し「DugoutToolsのアプリ」＋紹介文（§1）＋ §2 の全アプリのカード（一言説明つき。自分は太字・リンクなし）
   1. `{App} X.Y · DugoutTools`
-  2. `DugoutToolsのアプリ：` ＋ §2 の全アプリを順に「 ・ 」でつなぐ（自分は太字・リンクなし）
-  3. 応援リンク（§1）
+  2. 応援（§1 の説明の一文＋リンク）
+- 応援リンクは1ページに1つ（series.js が出す）。ページに独自の応援欄を作らない
 - 一覧とフッターは /shared/series.js が描く。各ページには `<div id="dt-series" data-version="X.Y"></div>` と `<script src="/shared/series.js" defer></script>` だけを置き、手書きしない
-- `data-parts="foot"` を付けると、一覧の欄とフッター2行目を出さず、フッター1行目と応援リンクだけを出す（ポータルのように、ページ自身がアプリを並べるとき）
+- `data-parts="foot"` を付けると、一覧の欄を出さず、フッターの2行（1行目と応援）だけを出す（ポータルのように、ページ自身がアプリを並べるとき）
 - 使い方ページ（MUST）：はじめる手順 → 主な機能 → データの扱い（§6 の3つの見出し） → よくある質問 → noteの記事（そのアプリの記事があるときだけ。ja のページだけ。§2 の「note 記事」の表から） → シリーズ一覧（一言説明つき） → フッター
 - 外部リンクは `target="_blank" rel="noopener"`
 
