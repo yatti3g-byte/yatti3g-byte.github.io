@@ -1666,6 +1666,11 @@ function scoreTab(g,S){
 }
 // 振り逃げができるのは、一塁が空いているか2アウトのとき
 function kdOk(S){return !S.bases[1]||S.outs===2;}
+// 訂正の画面で、振り逃げが選べない・成り立たないときの説明（P＝その記録の直前の場面）
+function kdEditBad(d){return !!d&&d.e.t==='pa'&&d.e.k==='KD'&&!kdOk(d.pre);}
+function kdEditNote(P,e){if(kdOk(P))return '';
+  const why='一塁に走者がいて'+P.outs+'アウトなので、振り逃げは選べません（一塁が空いているか、2アウトのときだけ）。';
+  return e.t==='pa'&&e.k==='KD'?'<p class="warn">この場面では振り逃げは成り立ちません。'+why+'ほかの結果に直してください。</p>':'<p class="sum">'+why+'</p>';}
 function quickMode(g){return !!g&&g.mode==='pa';}
 const SEQ={B:['b','ボール'],C:['s','見逃し'],S:['s','空振り'],F:['s','ファウル'],X:['x','打'],D:['d','死球']};
 function seqHTML(q){if(q.length===1&&q[0]==='X')return '<i class="pt x">初球打ち</i>';return q.map(c=>SEQ[c]?'<i class="pt '+SEQ[c][0]+'">'+SEQ[c][1]+'</i>':'').join('');}
@@ -2305,12 +2310,12 @@ function renderSheet(){
         '<h4>理由</h4><div class="chips">'+(e.to===0?['CS','PO']:['SB','WP','PB','BK','ADV']).map(k=>'<button class="chip'+(e.k===k?' on':'')+'" data-act="ed-k" data-v="'+k+'">'+(k==='ADV'?'その他の進塁':RUNK[k])+'</button>').join('')+'</div>';
     }else if(e.t==='pa'){
       h+='<p class="sum">'+P.inn+'回'+(bt?'裏':'表')+'　'+(P.cur.i+1)+'番 '+esc(P.cur.n)+'</p><div class="chips">'+
-        [['BB','四球'],['HBP','死球'],['K','三振'],['KD','振り逃げ']].map(x=>'<button class="chip'+(e.k===x[0]||(x[0]==='K'&&/^K[LS]?$/.test(e.k))?' on':'')+'" data-act="ed-pa" data-v="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>'+
+        [['BB','四球'],['HBP','死球'],['K','三振'],['KD','振り逃げ']].map(x=>'<button class="chip'+(e.k===x[0]||(x[0]==='K'&&/^K[LS]?$/.test(e.k))?' on':'')+'" data-act="ed-pa" data-v="'+x[0]+'"'+(x[0]==='KD'&&!kdOk(P)?' disabled':'')+'>'+x[1]+'</button>').join('')+'</div>'+kdEditNote(P,e)+
         '<p class="sum">打球の結果に直すときは、この記録を削除して入れ直してください。</p>';
     }else if(e.t==='p'||e.t==='hbp'){
       const curK=e.t==='hbp'?'D':e.k;
       h+='<p class="sum">'+P.inn+'回'+(bt?'裏':'表')+'　'+(P.cur.i+1)+'番 '+esc(P.cur.n)+'　この打席の最後の1球</p><div class="chips">'+
-        [['B','ボール'],['C','見逃し'],['S','空振り'],['F','ファウル'],['D','死球'],['KD','振り逃げ']].map(x=>'<button class="chip'+(curK===x[0]?' on':'')+'" data-act="ed-pk" data-v="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>';
+        [['B','ボール'],['C','見逃し'],['S','空振り'],['F','ファウル'],['D','死球'],['KD','振り逃げ']].map(x=>'<button class="chip'+(curK===x[0]?' on':'')+'" data-act="ed-pk" data-v="'+x[0]+'"'+(x[0]==='KD'&&!kdOk(P)?' disabled':'')+'>'+x[1]+'</button>').join('')+'</div>'+kdEditNote(P,e);
     }else if(e.t==='sub'||e.t==='add'){
       h+='<p class="sum">'+esc(P.teams[e.tm])+'　'+(e.t==='add'?'打順に加わった選手':(e.i+1)+'番に入った選手')+'</p>'+
         '<label class="fld" for="ed-n"><span>名前</span><input id="ed-n" maxlength="20" value="'+esc(e.n||'')+'"></label>'+
@@ -2320,7 +2325,7 @@ function renderSheet(){
       h+='<p class="sum">'+esc(P.teams[e.tm])+'　新しく入った投手</p><label class="fld" for="ed-n"><span>名前</span><input id="ed-n" maxlength="20" value="'+esc(e.n||'')+'"></label>';
     }else h+='<p class="sum">この記録は、削除だけできます。</p>';
     h+='<p class="sum">訂正すると、これより後の走者・アウト・得点・成績を自動で計算し直します。保存後に「経過」を確認してください。</p><div class="row">'+
-      '<button class="btn" data-act="sheet-close">やめる</button>'+((e.t==='pc'&&e.i!=null)||e.t==='tb'||e.t==='bat'||e.t==='cut'?'':'<button class="btn primary" data-act="ed-save"'+(e.t==='bip'&&destConflict(e.b,e.r)?' disabled':'')+'>訂正を保存</button>')+
+      '<button class="btn" data-act="sheet-close">やめる</button>'+((e.t==='pc'&&e.i!=null)||e.t==='tb'||e.t==='bat'||e.t==='cut'?'':'<button class="btn primary" data-act="ed-save"'+((e.t==='bip'&&destConflict(e.b,e.r))||kdEditBad(d)?' disabled':'')+'>訂正を保存</button>')+
       '</div><button class="btn" data-act="ins-here">この記録の前に、記録を追加する</button><button class="link danger" data-act="ed-del">この記録を削除</button>';
   }else if(ui.sheet==='share'){
     h+='<h3>記録係を交代する・途中経過を送る</h3><p class="sum">このリンクを開いた人のスマホに、いまの記録がそのまま入ります。次の記録係に送れば続きから入力でき、途中経過を見せたい人にも送れます。送ったあとの入力は自動では届かないので、交代のたびに送り直してください。</p>'+
@@ -2499,11 +2504,12 @@ const acts={
   'ed-rbi'(el){const v=+el.dataset.v;if(v<0)delete ui.ed.e.rbi;else ui.ed.e.rbi=v;renderSheet();},
   'ed-to'(el){const e=ui.ed.e;e.to=+el.dataset.v;const outK=e.k==='CS'||e.k==='PO';if(e.to===0&&!outK)e.k='CS';if(e.to!==0&&outK)e.k='SB';renderSheet();},
   'ed-k'(el){ui.ed.e.k=el.dataset.v;renderSheet();},
-  'ed-pa'(el){const pk=ui.ed.e.pk;ui.ed.e={t:'pa',k:el.dataset.v};if(pk)ui.ed.e.pk=pk;renderSheet();},
-  'ed-pk'(el){if(el.dataset.v==='KD'){ui.ed.e={t:'pa',k:'KD',pk:'S'};renderSheet();return;}const v=el.dataset.v;ui.ed.e=v==='D'?{t:'hbp'}:{t:'p',k:v};renderSheet();},
+  'ed-pa'(el){if(el.dataset.v==='KD'&&!kdOk(ui.ed.pre))return;const pk=ui.ed.e.pk;ui.ed.e={t:'pa',k:el.dataset.v};if(pk)ui.ed.e.pk=pk;renderSheet();},
+  'ed-pk'(el){if(el.dataset.v==='KD'){if(!kdOk(ui.ed.pre))return;ui.ed.e={t:'pa',k:'KD',pk:'S'};renderSheet();return;}const v=el.dataset.v;ui.ed.e=v==='D'?{t:'hbp'}:{t:'p',k:v};renderSheet();},
   'ed-save'(){const g=games[ui.gid],d=ui.ed,e=d.e;
     if(e.t==='sub'||e.t==='add'||e.t==='pc'){const n=$('#ed-n');if(n&&n.value.trim()!==String(e.n||'')){e.n=n.value.trim().slice(0,20);const gg=games[ui.gid],pl=gg&&e.tm!=null?rosterFind((gg.rt||[])[e.tm],e.n):null;if(pl)e.pid=pl.id;else delete e.pid;}const no=$('#ed-no');if(no)e.no=digits(no.value).slice(0,3);const ps=$('#ed-p');if(ps)e.p=+ps.value;}
     if(e.t==='bip'){if(destConflict(e.b,e.r))return;if(!Object.keys(e.r).length)delete e.r;}
+    if(kdEditBad(d)){toast('この場面では振り逃げにできません。一塁が空いているか、2アウトのときだけです');return;}
     applyEdit(g.ev.slice(0,d.ei).concat([e],g.ev.slice(d.ei+1)),'訂正しました。後ろの記録も計算し直しました');},
   'ins-here'(){const d=ui.ed;if(!d)return;ui.ins=d.ei;ui.insN=0;ui.redo=[];closeSheet();ui.tab='score';ui.mode='idle';ui.pend=null;render();window.scrollTo(0,0);
     toast('この時点の状況から記録してください。終わったら「追加を終える」');},
