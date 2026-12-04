@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoachSyncの使い方｜少年野球の練習メニュー・班分けローテーション</title><meta name="theme-color" content="#f6f5f0">
+<meta name="description" content="少年野球の練習を班に分けて同時に回すときの、CoachSyncの使い方です。班ごとのメニューとコーチの指導ポイント、ローテーションの時間割をまとめ、A4の1枚やLINE用の文にできます。">
+<meta property="og:type" content="article"><meta property="og:title" content="CoachSyncの使い方"><meta property="og:description" content="練習を班に分けて同時に回すときの、メニュー・指導ポイント・ローテーション時間割の作り方。">
+<meta property="og:url" content="https://yatti3g-byte.github.io/CoachSync/help.html"><link rel="canonical" href="https://yatti3g-byte.github.io/CoachSync/help.html"><meta property="og:image" content="https://yatti3g-byte.github.io/CoachSync/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+/* VOICE: 練習の前日にメニューを組むコーチ向けの、短い説明書。DugoutToolsの他の使い方ページと同じ作り。
+   IDEA: 練習の進行表。班が時間ごとに隣のコーチへ移っていく。
+   PICTURE: 3つの班が3ラウンドでコーチを1周するローテーション表。
+   COLOUR and TYPE: §4 のトークン。日本語ゴシック。
+   LAYOUT: 1カラム（720px）。見出し→図→はじめる手順→主な機能→データの扱い→よくある質問→シリーズ一覧。 */
+:root{--paper:#f6f5f0;--surface:#fff;--ink:#1f2a22;--muted:#5f6962;--line:#d9d8d0;
+--accent:#2f7d4f;--accent-ink:#fff;--accent2:#e8f3ec;--accent-text:#256b42;--wn:#fff4d6;
+--lamp-b:#2fa04e;--lamp-s:#e0b000;--lamp-o:#d8432e;--hit:#c2402d;--on-color:#fff;
+--cs-orange:#c2410c;--cs-orange-ink:#fff;--cs-blue:#2563eb;--cs-blue-ink:#fff;
+--font:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#141a16;--surface:#1e2721;--ink:#e8ede9;--muted:#98a49b;--line:#33423a;
+--accent:#58b87e;--accent-ink:#14201c;--accent2:#25382c;--accent-text:#58b87e;--wn:#3a3418;
+--lamp-b:#3cc063;--lamp-s:#f0c21a;--lamp-o:#ef5a44;--hit:#ff7a66;--on-color:#14201c;
+--cs-orange:#f08a4b;--cs-orange-ink:#1f1006;--cs-blue:#7aa2f7;--cs-blue-ink:#0d1526;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#141a16;--surface:#1e2721;--ink:#e8ede9;--muted:#98a49b;--line:#33423a;
+--accent:#58b87e;--accent-ink:#14201c;--accent2:#25382c;--accent-text:#58b87e;--wn:#3a3418;
+--lamp-b:#3cc063;--lamp-s:#f0c21a;--lamp-o:#ef5a44;--hit:#ff7a66;--on-color:#14201c;
+--cs-orange:#f08a4b;--cs-orange-ink:#1f1006;--cs-blue:#7aa2f7;--cs-blue-ink:#0d1526;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:15px/1.7 var(--font);-webkit-text-size-adjust:100%;overflow-x:clip}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a{color:var(--accent-text)}
+main{max-width:720px;margin:0 auto;padding:20px 16px 64px;display:flex;flex-direction:column;gap:16px}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:20px;line-height:1.3;margin:0 0 8px}
+h3{font-size:16px;margin:16px 0 4px}
+p{margin:0 0 10px}
+.lead{color:var(--muted);font-size:16px;margin:8px 0 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:800;text-decoration:none;font-size:16px}
+.apphead{display:flex;align-items:center;gap:12px}
+.apphead .series-tag{display:block;font-size:12px;color:var(--muted);font-weight:400;line-height:1.3}
+.applogo{flex:none}.applogo .on{fill:#2f7d4f}.applogo .plate{fill:#1f2a22}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .applogo .on{fill:#58b87e}:root:not([data-theme="light"]) .applogo .plate{fill:#e8ede9}}
+:root[data-theme="dark"] .applogo .on{fill:#58b87e}:root[data-theme="dark"] .applogo .plate{fill:#e8ede9}
+.rot{width:100%;max-width:480px;height:auto;display:block;margin:0 auto}
+.rot text{font-family:var(--font)}
+.cap{color:var(--muted);font-size:13px;margin:8px 0 0}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.n{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:800}
+.steps b{display:block;font-size:16px;margin-top:5px}
+.steps p{margin:2px 0 0}
+ul{margin:0;padding-left:1.3em}
+li{margin:4px 0}
+.note{background:var(--wn);border-radius:10px;padding:12px 14px;margin:12px 0 0}
+details{border-top:1px solid var(--line);padding:10px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;min-height:32px}
+details p{margin:6px 0 0}
+.data h3{margin:14px 0 4px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="apphead"><svg class="applogo" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect class="on" x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)"/><rect class="on" x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)"/><rect class="on" x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)"/><path class="plate" d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z"/></svg><h1>CoachSyncの使い方<span class="series-tag">DugoutTools</span></h1></div>
+    <p class="lead">練習を2〜4つの班に分けて同時に進めるときに、班ごとのメニュー、コーチの指導ポイント、選手どうしの声かけ、ローテーションの時間割を1つにまとめます。まとめたものは、A4の1枚にしたり、LINEに貼る文にしたりできます。</p>
+  </header>
+
+  <figure class="card" style="margin:0">
+    <svg class="rot" viewBox="0 0 360 236" role="img" aria-label="ローテーション進行表の例。3班・合計45分のとき、1ローテ15分。R1は田中コーチにA班、佐藤コーチにB班、鈴木コーチにC班。R2はB班・C班・A班、R3はC班・A班・B班と、班が1つずつずれていきます。">
+      <g font-size="14" font-weight="700" style="fill:var(--ink)">
+        <text x="0" y="24">時間帯</text>
+        <text x="143" y="24" text-anchor="middle">田中コーチ</text><text x="230" y="24" text-anchor="middle">佐藤コーチ</text><text x="317" y="24" text-anchor="middle">鈴木コーチ</text>
+        <text x="0" y="78">R1</text><text x="0" y="146">R2</text><text x="0" y="214">R3</text>
+      </g>
+      <g font-size="13" style="fill:var(--muted)"><text x="0" y="96">09:30〜09:45</text><text x="0" y="164">09:45〜10:00</text><text x="0" y="232">10:00〜10:15</text></g>
+      <line x1="0" y1="38" x2="360" y2="38" style="stroke:var(--line)" stroke-width="2"/>
+      <defs>
+        <g id="ga"><rect x="-39" y="-20" width="78" height="40" rx="10" style="fill:var(--cs-blue)"/><text y="6" text-anchor="middle" font-size="16" font-weight="800" style="fill:var(--cs-blue-ink)">A班</text></g>
+        <g id="gb"><rect x="-39" y="-20" width="78" height="40" rx="10" style="fill:var(--accent)"/><text y="6" text-anchor="middle" font-size="16" font-weight="800" style="fill:var(--accent-ink)">B班</text></g>
+        <g id="gc"><rect x="-39" y="-20" width="78" height="40" rx="10" style="fill:var(--cs-orange)"/><text y="6" text-anchor="middle" font-size="16" font-weight="800" style="fill:var(--cs-orange-ink)">C班</text></g>
+      </defs>
+      <use href="#ga" x="143" y="80"/><use href="#gb" x="230" y="80"/><use href="#gc" x="317" y="80"/>
+      <use href="#gb" x="143" y="148"/><use href="#gc" x="230" y="148"/><use href="#ga" x="317" y="148"/>
+      <use href="#gc" x="143" y="216"/><use href="#ga" x="230" y="216"/><use href="#gb" x="317" y="216"/>
+    </svg>
+    <figcaption class="cap">ローテーション進行表の例（3班・合計45分）。コーチは同じ場所に残り、班が時間ごとに次のコーチへ移ります。CoachSyncはこの表を自動で作ります。</figcaption>
+  </figure>
+
+  <p><a class="cta" href="./">CoachSyncを開く</a></p>
+
+  <section class="card" aria-labelledby="h-start">
+    <h2 id="h-start">はじめる手順</h2>
+    <ol class="steps">
+      <li><span class="n">1</span><div><b>練習の枠を決める</b><p>「練習日」「開始時刻」「ステーション合計時間」（30〜90分）「同時並行（班数）」（2〜4班）を選びます。1ローテの分数と、R1・R2…の時間帯が自動で出ます。</p></div></li>
+      <li><span class="n">2</span><div><b>今日の全体テーマを書く</b><p>コーチ全員で共有する目標を1行で書きます。「+ スピード＆正確性」などのボタンで、用意した文を入れることもできます。</p></div></li>
+      <li><span class="n">3</span><div><b>班ごとに、コーチ・場所・メニューを選ぶ</b><p>ステーション設計ボードで、班ごとに「担当コーチ」「配置エリア」「意図的練習ドリル」を選び、Step1〜3の段階を選びます。指導ポイントや声かけの文は、そのまま書き直せます。</p></div></li>
+      <li><span class="n">4</span><div><b>保存して、共有する</b><p>「プラン保存」でこの端末に残し、「A4ブリーフィング出力」で印刷するか、「LINE共有コピー」でコーチのグループに貼ります。</p></div></li>
+    </ol>
+    <p class="note">最初に開いたときは、見本のプラン（3班・守備／打撃／走塁）が入っています。ヘッダーの「サンプル読込」を押すと、いつでもこの見本に戻せます。今の内容は上書きされるので、残したいときは先に「プラン保存」を押してください。</p>
+  </section>
+
+  <section class="card" aria-labelledby="h-feat">
+    <h2 id="h-feat">主な機能</h2>
+    <h3>ローテーションの時間割</h3>
+    <p>合計時間を班の数で割って、1ローテの分数（1分未満は切り捨て）と各ラウンドの時間帯を出します。表示の「移動・給水2分を含む目安」のとおり、移動や給水の時間は別に引いていません。</p>
+    <h3>全体負荷バランスの診断</h3>
+    <p>選んだドリルごとに、図鑑に「肩肘負荷」と「運動量」が0〜3で決めてあります。その合計を「肩肘負荷: 2 / 9」のように出し、次のどれかを表示します。</p>
+    <ul>
+      <li>肩肘負荷が2以上のメニューが2つ以上あるとき：「⚠️ 肩肘注意」</li>
+      <li>全部の班が同じ種類（守備・打撃など）のとき：「💡 構成ヒント」</li>
+      <li>それ以外：「✅ 最適バランス」</li>
+    </ul>
+    <p>数字は、図鑑で決めた目安を足したものです。選手の状態や投げた球数は見ていません。</p>
+    <h3>グラウンド配置図と、エリアの重なり</h3>
+    <p>班ごとに選んだ配置エリア（内野ダイヤモンド、一塁側・三塁側ファウルグラウンド、外野レフト側・ライト側、バックネット前の6つ）に、班の印とコーチ名が出ます。2つ以上の班が同じエリアを選ぶと「⚠️ エリア重複あり」と出ます。違うエリアどうしの打球の向きまでは調べていません。</p>
+    <h3>ドリル図鑑とStep1〜3</h3>
+    <p>「守備」「打撃」「送球・捕球」「走塁・反応」の4種類、9つのドリルが入っています。ドリルごとにStep1（基本の型）、Step2（テンポ・反応）、Step3（試合状況）があり、段階ごとに次の4つが用意してあります。</p>
+    <ul>
+      <li>コーチ陣の統一指導ポイント</li>
+      <li>見逃さないNG例</li>
+      <li>観察するポイント（選手どうしで何を見るか）</li>
+      <li>具体的な声かけワード例</li>
+    </ul>
+    <p>どれも書き直せます。メニュー名も、ドリルを選んだあとに書き直せます。</p>
+    <h3>班分けメモと、練習後の振り返り</h3>
+    <p>「班分け・メンバーメモ」はA4のシートとLINE用の文に入ります。「練習後30秒振り返り」では、◎ 達成・○ 良好・△ 継続から1つ選び、メモを書けます。もう一度押すと選択が外れます。振り返りは、プランを保存すると一緒に残ります。</p>
+    <h3>A4ブリーフィングシート</h3>
+    <p>「A4ブリーフィング出力」で、次のものを1枚にまとめたプレビューが開きます。</p>
+    <ul>
+      <li>全体テーマ</li>
+      <li>ローテーション進行表</li>
+      <li>グラウンド配置図</li>
+      <li>班ごとの指導ポイントと声かけ</li>
+      <li>班分けメンバー</li>
+      <li>練習後メモ</li>
+    </ul>
+    <p>「印刷 / PDF保存」を押すと、ブラウザの印刷画面が開きます。PDFで保存できるかどうかは、使っている端末とブラウザによります。暗い画面で使っていても、シートは白地で出ます。</p>
+    <h3>LINE共有コピー</h3>
+    <p>日付・時間・全体テーマ、班ごとの場所・メニュー・指導ポイント・NG例・声かけ、ローテーションの時間割、班分けを、1つの文にしてコピーします。LINEのグループなどに貼り付けて送ってください。送るのは自分です（CoachSyncがLINEに送ることはありません）。</p>
+    <h3>保存履歴</h3>
+    <p>「プラン保存」を押すと、そのときの内容をこの端末に残します。新しい順に20件までです。「保存履歴・振り返り」で一覧を開き、「このプランを読み込む」で元に戻せます。「削除」は確認なしで、すぐに消えます。</p>
+  </section>
+
+  <section class="card data" id="data" aria-labelledby="h-data">
+    <h2 id="h-data">データの扱い</h2>
+    <h3>どこで処理するか</h3>
+    <p>時間割の計算、負荷の診断、エリアの重なりのチェック、シートや文の作成は、すべてこの端末のブラウザの中で行います。</p>
+    <h3>この端末に保存するもの</h3>
+    <ul>
+      <li>「プラン保存」を押したときだけ、そのプラン（班分けメモ・振り返りを含む）を、このブラウザの localStorage に保存します。新しい順に20件までです。</li>
+      <li>保存していない編集中の内容は、ページを閉じたり再読み込みしたりすると消えます。</li>
+      <li>保存したプランは、保存履歴の「削除」か、ブラウザの閲覧データ（サイトデータ）を消すと削除されます。</li>
+    </ul>
+    <h3>外と通信するとき</h3>
+    <ul>
+      <li>ページを開くときに、CoachSync自身のファイルを、このサイト（yatti3g-byte.github.io）から読み込みます。ほかの配信元からは何も読み込みません。</li>
+      <li>入力した内容や保存したプランを、サーバーに送ることはありません。外に出るのは、「LINE共有コピー」でコピーした文を自分で貼ったときと、印刷したときだけです。</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="h-faq">
+    <h2 id="h-faq">よくある質問</h2>
+    <details><summary>アプリのインストールや登録は必要ですか？</summary><p>いりません。ブラウザで開くだけで使えます。</p></details>
+    <details><summary>書き直した指導ポイントが、元の文に戻りました</summary><p>Stepを切り替えると、その班の指導ポイント・NG例・観察するポイント・声かけワード例が、図鑑のその段階の文に置きかわります。ドリルを選び直したときは、Step1に戻り、メニュー名も図鑑の名前に戻ります（担当コーチと配置エリアはそのままです）。先にStepとドリルを決めてから、文を書き直してください。</p></details>
+    <details><summary>班の数を減らしたら、班の内容が消えました</summary><p>班の数を減らすと、後ろの班（たとえば4班から3班ならD班）から外れます。もう一度増やすと、外れた班は最初の内容で作り直されます。</p></details>
+    <details><summary>ページを開き直したら、作ったプランがありません</summary><p>編集中の内容は自動では残りません。開くたびに見本のプランが入ります。「プラン保存」で保存したものは、「保存履歴・振り返り」から読み込めます。</p></details>
+    <details><summary>ほかのコーチのスマホでも同じプランを開けますか？</summary><p>保存したプランは、保存した端末のブラウザにだけあります。ほかのコーチには、A4のシート（印刷やPDF、スクリーンショット）か、「LINE共有コピー」の文で共有してください。</p></details>
+    <details><summary>ドリルを図鑑に足せますか？</summary><p>図鑑のドリルは決まった9つです。近いドリルを選んで、メニュー名と各項目の文を書き直して使ってください。</p></details>
+    <details><summary>「最適バランス」と出れば、そのまま練習して大丈夫ですか？</summary><p>診断は、図鑑で決めた負荷の目安を足しただけのものです。選手の体調や、その日に投げた球数は見ていません。肩やひじに痛み・違和感がある選手は、投げる練習に入れないでください。</p></details>
+  </section>
+
+  <div id="dt-series" data-version="1.0"></div>
+</main>
+<script src="/shared/series.js" defer></script>
+</body>
+</html>
