@@ -31,9 +31,9 @@
       en: "Logs every pitch thrown and shows how many are left under your league's limit",
       es: 'Registra cada lanzamiento y muestra cuántos quedan según el límite de tu liga' },
     { name: 'FormNote', path: { ja: '/form-note/', en: '/form-note-en/', es: '/form-note-es/' }, langs: ['ja', 'en', 'es'],
-      ja: 'コマ送りと角度の測定で、フォームを確認',
-      en: 'Check form with frame-by-frame video and angle tools',
-      es: 'Revisa la técnica cuadro a cuadro y con medición de ángulos' },
+      ja: '打撃・投球のフォームを、2画面比較・コマ送り・角度測定で確認',
+      en: 'Check batting and pitching form with side-by-side video, frame-by-frame and angle tools',
+      es: 'Revisa la técnica de bateo y pitcheo con dos videos lado a lado, cuadro a cuadro y medición de ángulos' },
     { name: 'ShotFind', path: '/ShotFind/', langs: ['ja'],
       ja: 'チームの試合写真から、わが子の写真を探す',
       en: 'Find photos of your child in team game photos',
@@ -43,9 +43,9 @@
       en: 'Plan practice drills that run at the same time',
       es: 'Organiza ejercicios de práctica que se hacen al mismo tiempo' },
     { name: 'TapScorebook', path: '/TapScorebook/', langs: ['ja'],
-      ja: 'スコアブックの書き方を、場面から引けるガイド',
-      en: 'A scene-by-scene guide to keeping a scorebook',
-      es: 'Guía para anotar el scorebook, buscando por jugada' }
+      ja: '迷ったプレーの記号と書き方を、場面から引けるガイド',
+      en: 'Look up how to mark tricky plays in a scorebook, by situation',
+      es: 'Busca cómo anotar jugadas difíciles en el scorebook, por situación' }
   ];
 
   // §1 の文言

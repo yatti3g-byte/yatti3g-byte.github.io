@@ -25,6 +25,7 @@ main{max-width:720px;margin:0 auto;padding:20px 16px 32px}
 a{color:var(--accent-text)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 h2{font-size:16px;margin:28px 0 10px}
+h2+.sub{margin:-6px 0 12px;font-size:14px;color:var(--muted)}
 
 /* 先頭：マーク＋名前＋紹介文＋チップ */
 .top{display:flex;align-items:center;gap:12px}
@@ -37,21 +38,23 @@ h2{font-size:16px;margin:28px 0 10px}
 :root[data-theme="dark"] .applogo .on{fill:#58b87e}:root[data-theme="dark"] .applogo .plate{fill:#e8ede9}
 
 /* 困りごとから探す：カード全体が1つのリンク */
-.apps{list-style:none;margin:0;padding:0;display:grid;gap:10px;align-items:start}
+.apps{list-style:none;margin:0;padding:0;display:grid;gap:10px;align-items:stretch}
 @media (min-width:600px){.apps{grid-template-columns:1fr 1fr}}
-.apps li{display:flex;flex-direction:column;gap:4px}
+.apps li{display:flex}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px}
-a.card{display:block;flex:1;padding:12px 14px;color:var(--ink);text-decoration:none}
+a.card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;flex:1;padding:14px 16px 16px;color:var(--ink);text-decoration:none}
 a.card:hover{border-color:var(--accent)}
-.card .q{display:block;font-weight:700}
-.card .app{display:block;margin-top:4px}
-.card .app b{color:var(--accent-text)}
-.card .when{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
-.langs{margin:0;padding:0 4px;font-size:13px;display:flex;gap:4px}
-.langs a{display:inline-block;padding:8px 6px;min-height:44px;line-height:28px}
+.card .when{display:inline-block;padding:1px 10px;border-radius:99px;background:var(--accent2);color:var(--accent-text);font-size:12px;font-weight:700;line-height:1.7}
+.card .q{display:block;font-weight:700;font-size:16px;line-height:1.45}
+.card .app{display:block;font-size:14px;line-height:1.55;color:var(--muted)}
+.card .app b{display:block;color:var(--accent-text);font-size:15px}
+.langs{margin:10px 0 0;font-size:14px;color:var(--muted)}
+.langs a{display:inline-block;min-height:44px;padding:11px 4px;font-weight:700}
 
-.data{margin:0;padding-left:1.4em}
-.data li{margin:0 0 4px}
+.data{display:grid;gap:14px}
+.data h3{font-size:15px;margin:0 0 2px}
+.data p{margin:0}
+.data .note{margin-top:6px;font-size:13px;color:var(--muted)}
 .checked{margin:6px 0 0;font-size:13px;color:var(--muted)}
 
 .about-links{display:flex;gap:16px;margin:8px 0 0;padding:0;list-style:none}
@@ -66,31 +69,34 @@ a.card:hover{border-color:var(--accent)}
     <h1>DugoutTools</h1>
   </div>
   <p class="lead">少年野球・中学野球の現場で使える、無料・登録なしの道具</p>
-  <ul class="chips"><li class="chip">無料</li><li class="chip">登録なし</li><li class="chip">ブラウザで使える</li></ul>
+  <ul class="chips"><li class="chip">ブラウザで使える</li><li class="chip">記録は端末に保存</li></ul>
 </header>
 
 <section aria-labelledby="h-find">
   <h2 id="h-find">困りごとから探す</h2>
+  <p class="sub">登録なしで、開いたらすぐ使えます。</p>
   <ul class="apps">
-    <li><a class="card" href="/TapScore/"><span class="q">試合のスコアをスマホでつけたい</span><span class="app"><b>TapScore</b>　1球ずつタップして記録するスコアブック</span><span class="when">試合中のベンチ・スタンドで</span></a></li>
-    <li><a class="card" href="/PitchCount/"><span class="q">投手の球数を、1球ずつ記録したい</span><span class="app"><b>PitchCount</b>　投げた球を1球ずつ記録し、制限まであと何球かを出す</span><span class="when">試合中、ベンチの記録係が</span></a></li>
-    <li><a class="card" href="/form-note/"><span class="q">打ち方・投げ方を見比べたい</span><span class="app"><b>FormNote</b>　コマ送りと角度の測定で、フォームを確認</span><span class="when">練習の動画を撮ったあとに</span></a>
-      <p class="langs"><a href="/form-note-en/" lang="en">English</a><a href="/form-note-es/" lang="es">Español</a></p></li>
-    <li><a class="card" href="/ShotFind/"><span class="q">チームの写真から、わが子を探したい</span><span class="app"><b>ShotFind</b>　チームの試合写真から、わが子の写真を探す</span><span class="when">LINEアルバムに写真が届いたら</span></a></li>
-    <li><a class="card" href="/CoachSync/"><span class="q">練習を班に分けて、同時に回したい</span><span class="app"><b>CoachSync</b>　同時に進める練習メニューを組み立てる</span><span class="when">練習の前日に</span></a></li>
-    <li><a class="card" href="/TapScorebook/"><span class="q">スコアブックの書き方が分からない</span><span class="app"><b>TapScorebook</b>　スコアブックの書き方を、場面から引けるガイド</span><span class="when">迷うプレーがあったとき</span></a></li>
+    <li><a class="card" href="/TapScore/"><span class="when">試合中</span><span class="q">試合のスコアをスマホでつけたい</span><span class="app"><b>TapScore</b> 1球ずつタップして記録するスコアブック</span></a></li>
+    <li><a class="card" href="/PitchCount/"><span class="when">試合中</span><span class="q">投手の球数を、1球ずつ記録したい</span><span class="app"><b>PitchCount</b> 投げた球を1球ずつ記録し、制限まであと何球かを出す</span></a></li>
+    <li><a class="card" href="/form-note/"><span class="when">練習後</span><span class="q">打ち方・投げ方を見比べたい</span><span class="app"><b>FormNote</b> 打撃・投球のフォームを、2画面比較・コマ送り・角度測定で確認</span></a></li>
+    <li><a class="card" href="/ShotFind/"><span class="when">写真整理</span><span class="q">チームの写真から、わが子を探したい</span><span class="app"><b>ShotFind</b> チームの試合写真から、わが子の写真を探す</span></a></li>
+    <li><a class="card" href="/CoachSync/"><span class="when">練習前日</span><span class="q">練習を班に分けて、同時に回したい</span><span class="app"><b>CoachSync</b> 同時に進める練習メニューを組み立てる</span></a></li>
+    <li><a class="card" href="/TapScorebook/"><span class="when">迷ったとき</span><span class="q">スコアブックの書き方が分からない</span><span class="app"><b>TapScorebook</b> 迷ったプレーの記号と書き方を、場面から引けるガイド</span></a></li>
   </ul>
+  <p class="langs">FormNote は英語・スペイン語版もあります：<a href="/form-note-en/" lang="en">English</a> ・ <a href="/form-note-es/" lang="es">Español</a></p>
 </section>
 
 <section aria-labelledby="h-data">
   <h2 id="h-data">データの扱い</h2>
-  <ul class="data">
-    <li>記録・写真・動画は、使っている端末のブラウザの中で処理・保存します。各アプリのコードに、それらをサーバーへ送る処理はありません。</li>
-    <li>外に出るのは、共有ボタンで送ったとき、AIアプリやLINEに渡したとき、控えファイルを自分で送ったときだけです。</li>
-    <li>ShotFind は、ページを開くときに、顔を見分ける部品とモデルを外部の配信元（jsDelivr）から読み込みます。</li>
-    <li>ページは GitHub Pages で配信しています。GitHub は、セキュリティのために閲覧者のIPアドレスを記録します。</li>
-    <li>アクセス解析・広告・Cookie は使っていません。</li>
-  </ul>
+  <div class="data">
+    <section aria-labelledby="h-data-in"><h3 id="h-data-in">端末の中で</h3>
+      <p>記録・写真・動画は、使っている端末のブラウザの中で処理・保存します。各アプリのコードに、それらをサーバーへ送る処理はありません。</p></section>
+    <section aria-labelledby="h-data-out"><h3 id="h-data-out">外に出るとき</h3>
+      <p>外に出るのは、共有ボタンで送ったとき、AIアプリやLINEに渡したとき、控えファイルを自分で送ったときだけです。</p>
+      <p class="note">※ShotFind は、ページを開くときに、顔を見分ける部品とモデルを外部の配信元（jsDelivr）から読み込みます（ダウンロードのみ）。ページは GitHub Pages で配信しています。GitHub は、セキュリティのために閲覧者のIPアドレスを記録します。</p></section>
+    <section aria-labelledby="h-data-no"><h3 id="h-data-no">使っていないもの</h3>
+      <p>アクセス解析・広告・Cookie は使っていません。</p></section>
+  </div>
   <p class="checked">2026年12月3日に各アプリのコードで確認</p>
 </section>
 

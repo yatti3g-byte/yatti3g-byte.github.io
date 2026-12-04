@@ -1,4 +1,4 @@
-# DugoutTools 共通仕様 v17（2026-12-04）
+# DugoutTools 共通仕様 v18（2026-12-04）
 
 リポジトリ `yatti3g-byte.github.io` の直下に置く。各アプリは直下のフォルダ（フォルダ名＝URLのパス。変えない）。アプリ固有の仕様と矛盾したらアプリ固有を優先し、その差分を §10 に書き足す。
 MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存データ・ファイル形式は壊さない（変えるときは移行処理を付ける）。
@@ -32,10 +32,10 @@ MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存�
 |---|---|---|---|---|
 | TapScore | 1球ずつタップして記録するスコアブック | スコアブック | A scorebook you keep one tap per pitch | Anotador de béisbol, un toque por lanzamiento |
 | PitchCount | 投げた球を1球ずつ記録し、制限まであと何球かを出す | 球数カウンター | Logs every pitch thrown and shows how many are left under your league's limit | Registra cada lanzamiento y muestra cuántos quedan según el límite de tu liga |
-| FormNote | コマ送りと角度の測定で、フォームを確認 | フォームの確認 | Check form with frame-by-frame video and angle tools | Revisa la técnica cuadro a cuadro y con medición de ángulos |
+| FormNote | 打撃・投球のフォームを、2画面比較・コマ送り・角度測定で確認 | フォームの確認 | Check batting and pitching form with side-by-side video, frame-by-frame and angle tools | Revisa la técnica de bateo y pitcheo con dos videos lado a lado, cuadro a cuadro y medición de ángulos |
 | ShotFind | チームの試合写真から、わが子の写真を探す | わが子の写真探し | Find photos of your child in team game photos | Encuentra las fotos de tu hijo entre las fotos del equipo |
 | CoachSync | 同時に進める練習メニューを組み立てる | 練習メニュー作り | Plan practice drills that run at the same time | Organiza ejercicios de práctica que se hacen al mismo tiempo |
-| TapScorebook | スコアブックの書き方を、場面から引けるガイド | スコアの書き方 | A scene-by-scene guide to keeping a scorebook | Guía para anotar el scorebook, buscando por jugada |
+| TapScorebook | 迷ったプレーの記号と書き方を、場面から引けるガイド | スコアの書き方 | Look up how to mark tricky plays in a scorebook, by situation | Busca cómo anotar jugadas difíciles en el scorebook, por situación |
 - en/es のページで日本語だけのアプリには「(Japanese only)」「(solo en japonés)」を添える。en/es の文はネイティブ未確認
 - 一覧では表示中のアプリ自身を太字・リンクなしにする
 - 対象外：ScoreScan（claude.ai 内のみで動くため一覧に入れない）
