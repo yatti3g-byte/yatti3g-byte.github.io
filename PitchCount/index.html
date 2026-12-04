@@ -234,7 +234,7 @@ const RULES={
 };
 
 let D={v:1,rule:'',custom:{day:'',two:'',week:''},players:[],outings:[],live:null};
-let noStore=false;
+let noStore=false,broken=0;   // broken：1＝読めない保存データを別のキーに残した／2＝残せなかったので、上書きしないよう保存を止めている
 // 保存データ・控えファイルの中身を確かめて、使える形だけを取り出す（壊れた行は捨てる）
 function cleanData(d){
   if(!d||typeof d!=='object'||!Array.isArray(d.players))return null;
@@ -252,8 +252,10 @@ function cleanData(d){
     feel:String(d.cq.feel||'').slice(0,80),free:String(d.cq.free||'').slice(0,300),hide:d.cq.hide!==false,ex:(Array.isArray(d.cq.ex)?d.cq.ex:[]).filter(x=>ids.has(x))};
   return out;
 }
-try{const v=cleanData(JSON.parse(localStorage.getItem(KEY)||'null'));if(v)D=v;}catch(e){noStore=true;}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(D));if(noStore){noStore=false;render();}}catch(e){noStore=true;toast('この画面では保存できません。閉じると記録が消えます');}}
+// 保存データが読めないとき（壊れている・形が違う）は、消さずに KEY+'.broken' へ残してから新しく始める。残せないときは保存を止める（黙って上書きしない）
+try{const raw=localStorage.getItem(KEY);if(raw!=null){let v=null;try{v=cleanData(JSON.parse(raw));}catch(_){}
+  if(v)D=v;else{try{localStorage.setItem(KEY+'.broken',raw);broken=1;}catch(_){broken=2;}}}}catch(e){noStore=true;}
+function save(){if(broken===2)return;try{localStorage.setItem(KEY,JSON.stringify(D));if(noStore){noStore=false;render();}}catch(e){noStore=true;toast('この画面では保存できません。閉じると記録が消えます');}}
 const ui={view:D.live?'count':'board',date:today(),sheet:null};
 
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2800);}
@@ -299,6 +301,8 @@ function render(){
   let h='<header class="mast"><div class="apphead"><svg class="applogo" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect class="lh" x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)"/><rect class="lb" x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)"/><rect class="lb" x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)"/><path class="lp" d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z"/></svg><h1>PitchCount<span class="series-tag">DugoutTools</span></h1></div><small>'+(rule()?esc(shortRule())+'　':'')+'<a class="helpl" href="help.html" target="_blank" rel="noopener">使い方</a></small></header>'+
     '<nav class="tabs" role="tablist">'+tabs.map(t=>'<button role="tab" data-act="tab" data-v="'+t[0]+'" aria-selected="'+(ui.view===t[0])+'">'+t[1]+(t[0]==='count'&&D.live?' ●':'')+'</button>').join('')+'</nav>';
   if(noStore)h+='<p class="banner">この画面では記録を保存できません。閉じると消えます。</p>';
+  if(broken===1)h+='<p class="banner">保存していた記録を読めなかったため、新しく始めました。読めなかった記録は消さずに、この端末に別に残してあります。</p>';
+  if(broken===2)h+='<p class="banner">保存していた記録を読めませんでした。記録を消さないよう、この画面では保存しません。閉じると、ここで入力した内容は消えます。</p>';
   if(D.players.some(p=>p.sample)&&!ui.tour)h+='<div class="samplebar"><span>見本のデータが入っています</span><button class="btn sm" data-act="sdel">見本を消す</button></div>';
   if(!D.rule&&ui.view!=='settings')h+=setupRule();
   else if(ui.view==='board')h+=board();
@@ -680,7 +684,8 @@ document.addEventListener('change',e=>{
     if(!c){toast('PitchCountの控えではないようです');return;}
     const skip=(d.data.players.length-c.players.length)+((d.data.outings||[]).length-c.outings.length);
     confirmSheet('控え（投手'+c.players.length+'人・登板'+c.outings.length+'件）に置き換えますか？'+(skip?'（読めない記録'+skip+'件は入れません）':''),'置き換える',()=>{
-      try{localStorage.setItem(KEY+'.before-restore',JSON.stringify(D));}catch(_){}   // 置き換える前の記録を1つだけ残しておく
+      // 置き換える前の記録を1つだけ残しておく。残せないときは置き換えない（黙って消さない）
+      try{localStorage.setItem(KEY+'.before-restore',JSON.stringify(D));}catch(_){toast('いまの記録を残せなかったので、控えからは戻していません。端末の空き容量を確かめてください');return;}
       D=c;save();ui.view='board';toast('控えから戻しました');render();},true);};
   fr.readAsText(e.target.files[0]);e.target.value='';
 });
