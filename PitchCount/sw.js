@@ -5,7 +5,7 @@
 // 保存（Cache Storage）はドメイン全体で共有される。古い版を消すときは、
 // 必ず「pitchcount-」で始まる自分の保存だけを消す（TapScore など、ほかのアプリの保存を消さない）。
 const PREFIX = 'pitchcount-';
-const CACHE = PREFIX + 'v6';
+const CACHE = PREFIX + 'v7';
 const FILES = ['./', './index.html', './help.html', './og.jpg', './favicon.svg', './apple-touch-icon.png', '/shared/series.js'];
 
 self.addEventListener('install', e => {
