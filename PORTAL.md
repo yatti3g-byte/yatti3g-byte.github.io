@@ -1,4 +1,4 @@
-# DugoutTools ポータル仕様 v3（2026-12-04）
+# DugoutTools ポータル仕様 v4（2026-12-04）
 
 直下の `index.html`（https://yatti3g-byte.github.io/）。DUGOUTTOOLS.md に従い、ここに書いたことだけを足す。
 目的：初めて来た保護者・指導者が、数秒で自分の困りごとに合うアプリを見つけて開けること。
@@ -27,7 +27,7 @@
    - 一部のアプリは、ページを開くときに部品を外部の配信元から読み込みます（ShotFind：顔を見分ける部品とモデルを jsDelivr から。CoachSync：見た目のために Tailwind CSS と Google Fonts から）。
    - ページは GitHub Pages で配信しています。GitHub は、セキュリティのために閲覧者のIPアドレスを記録します。
    - アクセス解析・広告・Cookie は使っていません。
-4. **DugoutToolsについて**：2文以内（例：少年野球の現場の小さな不便を、ひとつずつ道具にしている個人開発のシリーズです。開発の話は note に書いています。）＋ リンク `note`（https://note.com/hearty_quokka171）・`GitHub`（https://github.com/yatti3g-byte）
+4. **DugoutToolsについて**：2文以内（例：少年野球の現場の小さな不便を、ひとつずつ道具にしている個人開発のシリーズです。開発の話は note に書いています。）＋ その後に記事「野球の「ちょっと不便」を、自分で解決してみる。DugoutToolsを作っています。」（https://note.com/hearty_quokka171/n/n3125e677fe2a）へのリンク1行 ＋ リンク `note`（https://note.com/hearty_quokka171）・`GitHub`（https://github.com/yatti3g-byte）
 5. **フッター**：`<div id="dt-series" data-parts="foot"></div>` ＋ `/shared/series.js`（フッター1行目と応援リンクだけを出す。アプリは2のカードで並べているので、series.js の一覧とフッター2行目は出さない。ポータルで手書きしない）
 
 | アプリ | 困りごと | 使う場面 |
