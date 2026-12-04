@@ -110,8 +110,8 @@ button{cursor:pointer}
 .board td.now{background:var(--accent);color:var(--accent-ink);border-radius:4px}
 .board tr.atbat .tname::before{content:"▶";font-size:10px;margin-right:4px;color:var(--accent)}
 
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px}
-.tabs button{border:0;background:none;border-radius:7px;padding:8px 0;font-weight:700;color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px}
+.tabs button{border:0;background:none;border-radius:7px;padding:8px 0;min-height:44px;font-weight:700;color:var(--muted)}
 .tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
 
 .status{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
