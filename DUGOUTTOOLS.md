@@ -1,4 +1,4 @@
-# DugoutTools 共通仕様 v8（2026-12-03）
+# DugoutTools 共通仕様 v9（2026-12-04）
 
 リポジトリ `yatti3g-byte.github.io` の直下に置く。各アプリは直下のフォルダ（フォルダ名＝URLのパス。変えない）。アプリ固有の仕様と矛盾したらアプリ固有を優先し、その差分を §10 に書き足す。
 MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存データ・ファイル形式は壊さない（変えるときは移行処理を付ける）。
@@ -8,7 +8,7 @@ MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存�
 - シリーズ名：`DugoutTools`（1語。読み「ダグアウトツールズ」は読みを示すときだけ）。NG：Dugout Tools / dugouttools / DUGOUTTOOLS
 - 日本語の文中で前後にスペースを入れない：「DugoutToolsのアプリ」「DugoutToolsを応援する」
 - アプリ名：2語をつないだ英字（TapScore など）。カタカナにしない。後ろの日本語との間にスペースを入れない（「TapScoreで記録」）
-- 紹介文：ja「少年野球の現場で使える、無料・登録なしの道具」／en「Free baseball tools for the dugout. No sign-up.」／es「Herramientas de béisbol gratis, sin registro.」
+- 紹介文：ja「少年野球・中学野球の現場で使える、無料・登録なしの道具」／en「Free baseball tools for the dugout. No sign-up.」／es「Herramientas de béisbol gratis, sin registro.」
 - データの一言（紹介文に添える場合）：「記録や写真を、こちらのサーバーに送ることはありません。外に出るのは、自分で共有したり、AIアプリに渡したりしたときだけです。」
 - バージョン表記：`<App> X.Y`（半角スペース）。試作は後ろに「（試作版）」/「(prototype)」/「(prototipo)」
 - 応援：URL `https://buymeacoffee.com/formnote`、文言 ja「☕ DugoutToolsを応援する」／en「☕ Support DugoutTools」／es「☕ Apoya a DugoutTools」

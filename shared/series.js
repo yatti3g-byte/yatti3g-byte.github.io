@@ -49,7 +49,7 @@
   // §1 の文言
   var SUPPORT_URL = 'https://buymeacoffee.com/formnote';
   var TEXT = {
-    ja: { title: 'DugoutToolsのアプリ', lead: '少年野球の現場で使える、無料・登録なしの道具',
+    ja: { title: 'DugoutToolsのアプリ', lead: '少年野球・中学野球の現場で使える、無料・登録なしの道具',
           note: '記録や写真を、こちらのサーバーに送ることはありません。外に出るのは、自分で共有したり、AIアプリに渡したりしたときだけです。',
           line: 'DugoutToolsのアプリ：', sep: ' ・ ', only: '', support: '☕ DugoutToolsを応援する' },
     en: { title: 'DugoutTools apps', lead: 'Free baseball tools for the dugout. No sign-up.',
