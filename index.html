@@ -41,12 +41,12 @@ h2{font-size:16px;margin:28px 0 10px}
 @media (min-width:600px){.apps{grid-template-columns:1fr 1fr}}
 .apps li{display:flex;flex-direction:column;gap:4px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px}
-a.card{display:block;flex:1;padding:12px 14px;color:var(--ink);text-decoration:none}
+a.card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;flex:1;padding:14px 16px 16px;color:var(--ink);text-decoration:none}
 a.card:hover{border-color:var(--accent)}
-.card .q{display:block;font-weight:700}
-.card .app{display:block;margin-top:4px}
-.card .app b{color:var(--accent-text)}
-.card .when{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
+.card .when{display:inline-block;padding:1px 10px;border-radius:99px;background:var(--accent2);color:var(--accent-text);font-size:12px;font-weight:700;line-height:1.7}
+.card .q{display:block;font-weight:700;font-size:16px;line-height:1.45}
+.card .app{display:block;font-size:14px;line-height:1.55;color:var(--muted)}
+.card .app b{display:block;color:var(--accent-text);font-size:15px}
 .langs{margin:0;padding:0 4px;font-size:13px;display:flex;gap:4px}
 .langs a{display:inline-block;padding:8px 6px;min-height:44px;line-height:28px}
 
@@ -72,13 +72,13 @@ a.card:hover{border-color:var(--accent)}
 <section aria-labelledby="h-find">
   <h2 id="h-find">困りごとから探す</h2>
   <ul class="apps">
-    <li><a class="card" href="/TapScore/"><span class="q">試合のスコアをスマホでつけたい</span><span class="app"><b>TapScore</b>　1球ずつタップして記録するスコアブック</span><span class="when">試合中のベンチ・スタンドで</span></a></li>
-    <li><a class="card" href="/PitchCount/"><span class="q">投手の球数を、1球ずつ記録したい</span><span class="app"><b>PitchCount</b>　投げた球を1球ずつ記録し、制限まであと何球かを出す</span><span class="when">試合中、ベンチの記録係が</span></a></li>
-    <li><a class="card" href="/form-note/"><span class="q">打ち方・投げ方を見比べたい</span><span class="app"><b>FormNote</b>　打撃・投球のフォームを、2画面比較・コマ送り・角度測定で確認</span><span class="when">練習の動画を撮ったあとに</span></a>
+    <li><a class="card" href="/TapScore/"><span class="when">試合中</span><span class="q">試合のスコアをスマホでつけたい</span><span class="app"><b>TapScore</b> 1球ずつタップして記録するスコアブック</span></a></li>
+    <li><a class="card" href="/PitchCount/"><span class="when">試合中</span><span class="q">投手の球数を、1球ずつ記録したい</span><span class="app"><b>PitchCount</b> 投げた球を1球ずつ記録し、制限まであと何球かを出す</span></a></li>
+    <li><a class="card" href="/form-note/"><span class="when">練習後</span><span class="q">打ち方・投げ方を見比べたい</span><span class="app"><b>FormNote</b> 打撃・投球のフォームを、2画面比較・コマ送り・角度測定で確認</span></a>
       <p class="langs"><a href="/form-note-en/" lang="en">English</a><a href="/form-note-es/" lang="es">Español</a></p></li>
-    <li><a class="card" href="/ShotFind/"><span class="q">チームの写真から、わが子を探したい</span><span class="app"><b>ShotFind</b>　チームの試合写真から、わが子の写真を探す</span><span class="when">LINEアルバムに写真が届いたら</span></a></li>
-    <li><a class="card" href="/CoachSync/"><span class="q">練習を班に分けて、同時に回したい</span><span class="app"><b>CoachSync</b>　同時に進める練習メニューを組み立てる</span><span class="when">練習の前日に</span></a></li>
-    <li><a class="card" href="/TapScorebook/"><span class="q">スコアブックの書き方が分からない</span><span class="app"><b>TapScorebook</b>　迷ったプレーの記号と書き方を、場面から引けるガイド</span><span class="when">迷うプレーがあったとき</span></a></li>
+    <li><a class="card" href="/ShotFind/"><span class="when">写真整理</span><span class="q">チームの写真から、わが子を探したい</span><span class="app"><b>ShotFind</b> チームの試合写真から、わが子の写真を探す</span></a></li>
+    <li><a class="card" href="/CoachSync/"><span class="when">練習前日</span><span class="q">練習を班に分けて、同時に回したい</span><span class="app"><b>CoachSync</b> 同時に進める練習メニューを組み立てる</span></a></li>
+    <li><a class="card" href="/TapScorebook/"><span class="when">迷ったとき</span><span class="q">スコアブックの書き方が分からない</span><span class="app"><b>TapScorebook</b> 迷ったプレーの記号と書き方を、場面から引けるガイド</span></a></li>
   </ul>
 </section>
 
