@@ -494,7 +494,6 @@ details.more.home[open]{padding-bottom:12px}details.more.home .btn{margin-top:6p
 
 .phead .nhist{font-size:12px;color:var(--muted);margin-top:2px}
 
-.coffee{display:block;margin-top:14px;font-size:13px;color:var(--muted);text-decoration:none}
 .democard{background:var(--accent2);border:1px solid var(--accent);border-radius:16px;padding:14px 16px;margin:0 0 12px}
 .democard .dk{margin:0;font-size:12px;font-weight:700;color:var(--accent-text)}
 .democard h2{margin:2px 0 6px;font-size:19px;line-height:1.35}
@@ -1543,10 +1542,9 @@ function viewHome(){
   if(ui.canWrite){
     h+='<h2>名簿と控え</h2>'+(kn&&!kt.every(x=>x.c.sample)?'<button class="btn wide filebtn" data-act="roster">自チームの名簿<small>'+(CLUBS.filter(c=>!c.sample).length>1?CLUBS.filter(c=>!c.sample).length+'クラブ・':'')+kn+'人</small></button>':'')+
       (ui.local?'<div class="row"><button class="btn filebtn" data-act="backup">控えファイルを作る<small>全試合と名簿を1つのファイルに</small></button><label class="btn filebtn" for="fin">ファイルを開く<small>控えファイル・送られてきた試合・名簿</small></label><input id="fin" type="file" accept=".json,.html,.htm,.csv,.txt,application/json,text/html,text/csv" hidden></div>':'')+
-      '<details class="more home"><summary>そのほか</summary>'+
-        (sampleCount()?'<button class="link danger" data-act="sample-del">サンプルの試合と名簿を消す</button>':'')+
-        '<a class="link coffee" href="https://buymeacoffee.com/formnote" target="_blank" rel="noopener">☕ DugoutToolsを応援する（Buy Me a Coffee）</a>'+
-      '</details>';}
+      (sampleCount()?'<details class="more home"><summary>そのほか</summary>'+
+        '<button class="link danger" data-act="sample-del">サンプルの試合と名簿を消す</button>'+
+      '</details>':'');}
   h+='<div class="row helprow"><button class="btn" data-act="tours">チュートリアル</button><a class="btn helpl2" href="help.html">使い方・Q&A</a></div>';
   h+='<p class="foot">'+(ui.local?'記録はこのスマホの中にだけ保存されます（サーバーには送りません）。':'記録はチームで共有されます。')+'</p><div id="dt-series" data-version="0.27"></div>';
   return h;

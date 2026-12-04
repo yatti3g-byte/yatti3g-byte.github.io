@@ -68,7 +68,6 @@ footer{color:var(--muted);font-size:13px;text-align:center}
 .data h3{font-size:16px;margin:14px 0 4px}.data ul{margin:0;padding-left:1.3em}.data li{margin:4px 0}.data p{margin:0}
 .foot{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:13px;color:var(--muted);margin:0}
 .foot a{color:var(--accent)}
-.bmc{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:12px;background:#ffdd00;color:#1f1f1f;font-weight:800;text-decoration:none}
 @media (prefers-reduced-motion:no-preference){.hit{animation:pop 1.6s ease-out .4s both}@keyframes pop{0%{opacity:0;transform:scale(1.15)}60%{opacity:1}100%{transform:scale(1)}}}
 </style>
 </head>
@@ -176,26 +175,8 @@ footer{color:var(--muted);font-size:13px;text-align:center}
     <details><summary>送った写真の画質は落ちますか？</summary><p>一覧には小さく縮めた画像を出していますが、送るときと保存するときは元の写真をそのまま使います。</p></details>
   </section>
 
-  <section class="card" id="support" aria-labelledby="h-sup">
-    <h2 id="h-sup">DugoutToolsを応援する</h2>
-    <p>ShotFindをはじめとするDugoutToolsのアプリは、無料・広告なしで、少年野球の親が個人で作っています。役に立ったら、コーヒー1杯分の応援をいただけると続ける力になります。</p>
-    <a class="bmc" id="bmcLink" href="#" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 8h13v5a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6zM17 9h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      Buy Me a Coffeeで応援する
-    </a>
-  </section>
-
   <div id="dt-series" data-version="0.1"></div>
 </main>
-<script>
-{
-  // ↓ Buy Me a Coffee のユーザー名を入れてください（空のままだと応援欄は表示されません）
-  const BMC_USER = 'formnote';
-  const a = document.getElementById('bmcLink');
-  if (BMC_USER) a.href = 'https://buymeacoffee.com/' + encodeURIComponent(BMC_USER);
-  else document.getElementById('support').hidden = true;
-}
-</script>
 <script src="/shared/series.js" defer></script>
 </body>
 </html>

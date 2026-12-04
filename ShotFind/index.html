@@ -105,7 +105,6 @@ footer a{color:var(--accent)}
 .toplinks .btn{min-height:44px;font-size:15px;display:inline-flex;align-items:center;text-decoration:none}
 .welcome{background:var(--accent2);border:1px solid var(--accent);border-radius:12px;padding:14px 16px}
 .welcome p{margin:0 0 8px}
-.bmc{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:12px;background:#ffdd00;color:#1f1f1f;font-weight:800;text-decoration:none}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
 .tab{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:14px;font-weight:700}
 .tab[aria-selected=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -265,15 +264,6 @@ footer a{color:var(--accent)}
       <li>ページを開いたとき、顔を照合するAIのプログラムとモデル（数MB）を、公開の配信サービス（jsDelivr）から読み込みます。写真はこのとき送りません。</li>
       <li>選んだ写真を共有したときは、自分が選んだ相手に写真が渡ります。</li>
     </ul>
-  </section>
-
-  <section class="card support" id="support" aria-labelledby="h-sup">
-    <h2 id="h-sup">DugoutToolsを応援する</h2>
-    <p class="hint">ShotFindをはじめとするDugoutToolsのアプリは、無料・広告なしで、少年野球の親が個人で作っています。役に立ったら、コーヒー1杯分の応援をいただけると続ける力になります。</p>
-    <a class="bmc" id="bmcLink" href="#" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 8h13v5a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6zM17 9h1.5a2.5 2.5 0 0 1 0 5H17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      Buy Me a Coffeeで応援する
-    </a>
   </section>
 
   <div id="dt-series" data-version="0.1"></div>
@@ -798,12 +788,6 @@ $('save').addEventListener('click', () => {
   if (!files.length) { status('保存する写真が選ばれていません。'); return; }
   saveFiles(files);
 });
-
-// ---- Buy Me a Coffee ----
-// ↓ Buy Me a Coffee のユーザー名を入れてください（空のままだと応援欄は表示されません）
-const BMC_USER = 'formnote';
-if (BMC_USER) $('bmcLink').href = 'https://buymeacoffee.com/' + encodeURIComponent(BMC_USER);
-else $('support').hidden = true;
 
 // ---- チュートリアル ----
 // サンプルの「試合写真」を絵で作る。n人のうち me 番目がわが子（-1ならいない）
