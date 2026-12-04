@@ -1,4 +1,4 @@
-# DugoutTools ポータル仕様 v6（2026-12-04）
+# DugoutTools ポータル仕様 v7（2026-12-04）
 
 直下の `index.html`（https://yatti3g-byte.github.io/）。DUGOUTTOOLS.md に従い、ここに書いたことだけを足す。
 目的：初めて来た保護者・指導者が、数秒で自分の困りごとに合うアプリを見つけて開けること。
