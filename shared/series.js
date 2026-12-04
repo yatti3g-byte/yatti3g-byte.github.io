@@ -7,10 +7,14 @@
  *   <div id="dt-series"></div>
  *   <script src="/shared/series.js" defer></script>
  * フッター1行目に版を出すときは、div に data-version="0.27" のように付ける。
- * 出すもの：一覧の欄（見出し・紹介文・カード）＋フッター2行（{App} X.Y · DugoutTools／応援の一文とリンク）。
+ * 出すもの：一覧の欄（見出し・紹介文・カード）＋フッター（{App} X.Y · DugoutTools／紹介ボタン／応援の一文とリンク）。
  * 応援リンクは1ページに1つ（ここで出す）。ページに独自の応援欄を作らない。
- * data-parts="foot" を付けると、一覧の欄を出さず、フッター1行目と応援リンクだけを出す
+ * data-parts="foot" を付けると、一覧の欄を出さず、フッターだけを出す
  * （ポータルのように、ページ自身がアプリを並べているとき）。
+ *
+ * 紹介ボタン（DUGOUTTOOLS.md §7）：アプリの名前・一言説明・公開URLだけを送る。
+ * 記録・写真・名前など、利用者のデータは入れない。
+ * navigator.share が使えない端末では、文をクリップボードにコピーする。
  *
  * - 言語は <html lang> で決める（en… → 英語、es… → スペイン語、それ以外 → 日本語）
  * - 表示中のアプリは、URLのフォルダ名で見分けて、太字・リンクなしにする
@@ -50,16 +54,29 @@
 
   // §1 の文言
   var SUPPORT_URL = 'https://buymeacoffee.com/formnote';
+  var SITE = 'https://yatti3g-byte.github.io';
   var TEXT = {
     ja: { title: 'DugoutToolsのアプリ', lead: '少年野球・中学野球の現場で使える、無料・登録なしの道具', only: '',
           ask: 'DugoutToolsは無料・広告なしで、個人で作っています。役に立ったら応援をお願いします（任意です）。',
-          support: '☕ DugoutToolsを応援する' },
+          support: '☕ DugoutToolsを応援する',
+          share: '📣 このアプリを紹介する', shareSeries: '📣 DugoutToolsを紹介する',
+          pitch: '無料・登録なしで、ブラウザで使えます。', sep: '：', end: '。',
+          copied: 'コピーしました。LINEなどに貼り付けて送れます。',
+          copyFail: 'コピーできませんでした。下の文を長押ししてコピーしてください。' },
     en: { title: 'DugoutTools apps', lead: 'Free baseball tools for the dugout. No sign-up.', only: ' (Japanese only)',
           ask: 'DugoutTools is free, ad-free, and made by one person. If it helps, please consider supporting it (optional).',
-          support: '☕ Support DugoutTools' },
+          support: '☕ Support DugoutTools',
+          share: '📣 Share this app', shareSeries: '📣 Share DugoutTools',
+          pitch: 'Free, no sign-up, runs in your browser.', sep: ': ', end: '. ',
+          copied: 'Copied. You can paste it into any message.',
+          copyFail: 'Could not copy. Please copy the text below.' },
     es: { title: 'Apps de DugoutTools', lead: 'Herramientas de béisbol gratis, sin registro.', only: ' (solo en japonés)',
           ask: 'DugoutTools es gratis, sin anuncios y lo hace una sola persona. Si te sirve, puedes apoyarlo (es opcional).',
-          support: '☕ Apoya a DugoutTools' }
+          support: '☕ Apoya a DugoutTools',
+          share: '📣 Compartir esta app', shareSeries: '📣 Compartir DugoutTools',
+          pitch: 'Gratis, sin registro y funciona en el navegador.', sep: ': ', end: '. ',
+          copied: 'Copiado. Puedes pegarlo en cualquier mensaje.',
+          copyFail: 'No se pudo copiar. Copia el texto de abajo.' }
   };
 
   // 色は各アプリの変数を使う（§4 の名前がなければ旧名、なければ既定の色）
@@ -82,7 +99,13 @@
     '#dt-series .dt-foot{margin-top:20px;text-align:center;font-size:13px;color:' + MUTED + '}' +
     '#dt-series .dt-foot p{margin:2px 0}' +
     '#dt-series .dt-foot a{color:' + LINK + '}' +
-    '#dt-series .dt-support a{display:inline-block;padding:10px 4px}';
+    '#dt-series .dt-support a{display:inline-block;padding:10px 4px}' +
+    '#dt-series .dt-share{margin:10px 0 4px}' +
+    '#dt-series .dt-share button{min-height:44px;padding:8px 16px;border:1px solid ' + LINE + ';border-radius:10px;background:' + SURFACE + ';color:var(--ink,inherit);font:inherit;font-size:14px;font-weight:700;cursor:pointer}' +
+    '#dt-series .dt-share button:focus-visible{outline:3px solid ' + ACCENT + ';outline-offset:2px}' +
+    '#dt-series .dt-share-msg{margin:6px 0 0;font-size:13px;color:' + MUTED + '}' +
+    '#dt-series .dt-share-msg:empty{display:none}' +
+    '#dt-series .dt-share-text{display:block;margin:6px auto 0;max-width:100%;padding:8px;border:1px dashed ' + LINE + ';border-radius:10px;font-size:13px;text-align:left;white-space:pre-wrap;word-break:break-all;user-select:all;-webkit-user-select:all}';
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
@@ -110,6 +133,60 @@
     return null;
   }
 
+  // 紹介する中身：アプリならその名前・一言説明・公開URL（その言語の版）。ほかはシリーズ（ポータル）
+  function shareInfo(el) {
+    var lang = pageLang(), T = TEXT[lang], me = currentApp();
+    if (me) {
+      return { label: T.share, title: me.name, text: me.name + T.sep + me[lang].replace(/[。.]$/, '') + T.end + T.pitch,
+               url: SITE + pathOf(me, lang) };
+    }
+    return { label: TEXT.ja.shareSeries, title: 'DugoutTools', text: TEXT.ja.lead, url: SITE + '/' };
+  }
+
+  function copyText(s) {
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      return navigator.clipboard.writeText(s);
+    }
+    return new Promise(function (ok, ng) {
+      var ta = document.createElement('textarea');
+      ta.value = s; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px';
+      document.body.appendChild(ta); ta.select();
+      var done = false;
+      try { done = document.execCommand('copy'); } catch (e) { done = false; }
+      document.body.removeChild(ta);
+      if (done) ok(); else ng(new Error('copy'));
+    });
+  }
+
+  function onShare(el) {
+    var info = shareInfo(el), T = TEXT[pageLang()];
+    var msg = el.querySelector('.dt-share-msg');
+    var all = info.text + '\n' + info.url;
+    var say = function (t, showText) {
+      if (!msg) return;
+      msg.textContent = t;
+      if (showText) {
+        var box = document.createElement('span');
+        box.className = 'dt-share-text';
+        box.textContent = all;
+        msg.appendChild(box);
+      }
+    };
+    say('');
+    var fallback = function () {
+      copyText(all).then(function () { say(T.copied); }, function () { say(T.copyFail, true); });
+    };
+    // 共有の画面では、本文（text）とURL（url）を分けて渡す（URLが2回入らないように）
+    if (navigator.share) {
+      navigator.share({ title: info.title, text: info.text, url: info.url }).catch(function (e) {
+        if (e && e.name === 'AbortError') return;   // 利用者が閉じただけ
+        fallback();
+      });
+    } else {
+      fallback();
+    }
+  }
+
   function html(el) {
     var lang = pageLang(), T = TEXT[lang], me = currentApp();
     var ver = el.getAttribute('data-version');
@@ -124,10 +201,12 @@
     }).join('');
 
     var first = me ? esc(me.name) + (ver ? ' ' + esc(ver) : '') + ' · DugoutTools' : 'DugoutTools';
+    var share = '<div class="dt-share"><button type="button" data-dt-share>' + esc(shareInfo(el).label) + '</button>' +
+                '<p class="dt-share-msg" role="status" aria-live="polite"></p></div>';
     var support = '<p class="dt-support">' + esc(T.ask) + ' <a href="' + SUPPORT_URL + '" target="_blank" rel="noopener">' + esc(T.support) + '</a></p>';
 
     if (el.getAttribute('data-parts') === 'foot') {
-      return '<div class="dt-foot"><p>' + first + '</p>' + support + '</div>';
+      return '<div class="dt-foot"><p>' + first + '</p>' + share + support + '</div>';
     }
 
     return '<section class="dt-list-wrap" aria-label="' + esc(T.title) + '">' +
@@ -137,6 +216,7 @@
       '</section>' +
       '<div class="dt-foot">' +
         '<p>' + first + '</p>' +
+        share +
         support +
       '</div>';
   }
@@ -155,6 +235,8 @@
     el.setAttribute('data-dt-done', '1');
     addStyle();
     el.innerHTML = html(el);
+    var btn = el.querySelector('[data-dt-share]');
+    if (btn) btn.addEventListener('click', function () { onShare(el); });
   }
 
   function start() {
