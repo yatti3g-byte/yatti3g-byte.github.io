@@ -158,6 +158,12 @@
   <!-- メインコンテンツ（編集画面） -->
   <main class="no-print flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
 
+    <!-- 保存データを読めないときの知らせ -->
+    <div id="storage-banner" class="hidden bg-wn border border-line rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3" role="alert">
+      <p id="storage-banner-text" class="text-sm text-ink flex-1 min-w-[240px]"></p>
+      <button id="storage-banner-clear" type="button" onclick="clearBrokenPlans()" class="min-h-[44px] px-4 rounded-lg border border-hit text-hit bg-surface text-sm font-bold">読めないデータを消す…</button>
+    </div>
+
     <!-- 上部：基本設定 ＋ 負荷チェッカー ＋ グラウンド配置図 -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
 
@@ -354,6 +360,18 @@
       <!-- 実際のA4ブリーフィングシート本体 -->
       <div id="briefing-sheet" class="bg-surface p-5 sm:p-7 rounded-b-2xl shadow-2xl border border-line text-ink">
         <!-- JSで最新状態をレンダリング -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 確認の画面（消える操作の前に出す） -->
+  <div id="confirm-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="bg-surface rounded-2xl max-w-md w-full p-5 shadow-2xl border border-line">
+      <h3 id="confirm-title" class="text-base font-extrabold text-ink mb-2"></h3>
+      <p id="confirm-body" class="text-sm text-ink mb-4"></p>
+      <div class="flex flex-wrap items-center justify-end gap-2">
+        <button id="confirm-cancel" type="button" onclick="closeConfirm(false)" class="min-h-[44px] px-4 rounded-lg border border-line bg-surface text-ink text-sm font-bold hover:bg-paper">やめる</button>
+        <button id="confirm-ok" type="button" onclick="closeConfirm(true)" class="min-h-[44px] px-4 rounded-lg bg-hit text-on-color text-sm font-bold"></button>
       </div>
     </div>
   </div>
@@ -1274,43 +1292,114 @@
     // 5. ローカルストレージ保存＆履歴機能
     // =========================================================================
     const STORAGE_KEY = 'coachsync_saved_plans_v1';
+    const MAX_PLANS = 20;
+    const MSG_SAVE_FAIL = '保存できませんでした。端末の空き容量か、プライベートブラウズでないかを確かめてください。今の内容は画面に残っています。';
+    const MSG_DELETE_FAIL = '削除できませんでした。端末の空き容量か、プライベートブラウズでないかを確かめてください。';
+    const MSG_UNAVAILABLE = 'このブラウザでは、保存したプランを読み書きできません。プライベートブラウズやサイトデータの設定を確かめてください。';
+    const MSG_BROKEN = '保存したプランのデータを読めませんでした。データは消さずに残してあり、そのあいだはプランを保存しません（上書きしないため）。必要な内容は「A4ブリーフィング出力」か「LINE共有コピー」で残してください。';
 
-    function getSavedPlans() {
+    // 保存したプランを読む。{ ok:true, plans } か { ok:false, reason:'unavailable'|'broken' }
+    // 読めない（JSON が壊れている・配列でない）ときは空として扱わない（上書きしないため）
+    function readSavedPlans() {
+      let raw;
       try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        raw = localStorage.getItem(STORAGE_KEY);
       } catch (e) {
-        return [];
+        return { ok: false, reason: 'unavailable' };
+      }
+      if (raw === null) return { ok: true, plans: [] };
+      try {
+        const v = JSON.parse(raw);
+        if (Array.isArray(v)) return { ok: true, plans: v };
+      } catch (e) { /* 下で broken として返す */ }
+      return { ok: false, reason: 'broken' };
+    }
+
+    function writeSavedPlans(plans) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(plans));
+        return true;
+      } catch (e) {
+        return false;
       }
     }
 
+    // 一覧に出せる形のプランか（読み込みにも使う）
+    function isUsablePlan(p) {
+      return !!p && typeof p === 'object' && Array.isArray(p.stations) && p.stations.length >= 2 && p.stations.length <= 4
+        && p.stations.every(st => st && typeof st === 'object');
+    }
+
+    function readFailMessage(reason) {
+      return reason === 'broken' ? MSG_BROKEN : MSG_UNAVAILABLE;
+    }
+
+    // 読めないデータがあるときは、画面の上に知らせを出し続ける
+    function updateStorageBanner() {
+      const r = readSavedPlans();
+      const banner = document.getElementById('storage-banner');
+      if (r.ok) {
+        banner.classList.add('hidden');
+        return;
+      }
+      document.getElementById('storage-banner-text').textContent = readFailMessage(r.reason);
+      document.getElementById('storage-banner-clear').classList.toggle('hidden', r.reason !== 'broken');
+      banner.classList.remove('hidden');
+    }
+
     function saveCurrentPlan() {
-      const plans = getSavedPlans();
+      const r = readSavedPlans();
+      if (!r.ok) {
+        updateStorageBanner();
+        showToast(readFailMessage(r.reason), true);
+        return;
+      }
       const planToSave = {
         ...JSON.parse(JSON.stringify(appState)),
         id: 'plan_' + Date.now(),
         savedAt: new Date().toLocaleString('ja-JP', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
       };
-      plans.unshift(planToSave);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(plans.slice(0, 20)));
-      showToast('現在の練習プランと振り返りを保存しました');
+      const doSave = () => {
+        if (writeSavedPlans([planToSave, ...r.plans].slice(0, MAX_PLANS))) {
+          showToast('現在の練習プランと振り返りを保存しました');
+        } else {
+          showToast(MSG_SAVE_FAIL, true);
+        }
+      };
+      if (r.plans.length >= MAX_PLANS) {
+        const oldest = r.plans[r.plans.length - 1] || {};
+        const label = [oldest.practiceDate, oldest.overallTheme].filter(Boolean).map(String).join('・') || '日付のないプラン';
+        openConfirm({
+          title: '保存できるのは' + MAX_PLANS + '件までです',
+          body: '保存すると、いちばん古いプラン（' + label + '）が消えます。消したプランは元に戻せません。',
+          ok: '古いプランを消して保存する',
+          onOk: doSave
+        });
+        return;
+      }
+      doSave();
     }
 
     function openSavedPlansModal() {
       const list = document.getElementById('saved-plans-list');
-      const plans = getSavedPlans();
+      const r = readSavedPlans();
 
-      if (plans.length === 0) {
+      if (!r.ok) {
+        updateStorageBanner();
+        list.innerHTML = `<p class="text-sm text-ink bg-wn border border-line rounded-xl p-3"></p>`;
+        list.firstElementChild.textContent = readFailMessage(r.reason);
+      } else if (r.plans.length === 0) {
         list.innerHTML = `<p class="text-sm text-muted text-center py-8">まだ保存されたプランはありません。<br>右上の「プラン保存」から記録できます。</p>`;
       } else {
-        list.innerHTML = plans.map((p, index) => `
+        list.innerHTML = r.plans.map((p, index) => isUsablePlan(p) ? `
           <div class="border border-line rounded-xl p-3 hover:border-accent transition bg-paper">
             <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="text-xs font-extrabold text-ink">${p.practiceDate}（${p.stationCount}班 / ${p.totalMinutes}分）</span>
-              <span class="text-[11px] text-muted">保存: ${p.savedAt}</span>
+              <span class="text-xs font-extrabold text-ink">${escapeHtml(p.practiceDate)}（${escapeHtml(p.stationCount)}班 / ${escapeHtml(p.totalMinutes)}分）</span>
+              <span class="text-[11px] text-muted">保存: ${escapeHtml(p.savedAt)}</span>
             </div>
             <div class="text-xs font-bold text-accent-text mb-1.5">テーマ：${escapeHtml(p.overallTheme)}</div>
             <div class="text-[11px] text-muted mb-2">
-              メニュー：${p.stations.map(s => `${s.customDrillName}(Step${s.step})`).join(' / ')}
+              メニュー：${p.stations.map(s => `${escapeHtml(s.customDrillName)}(Step${escapeHtml(s.step)})`).join(' / ')}
             </div>
             ${p.rating || p.reflectionNote ? `
               <div class="text-[11px] bg-surface border border-line rounded-lg p-2 mb-2 text-ink">
@@ -1323,6 +1412,11 @@
               <button onclick="restoreSavedPlan(${index})" class="text-xs font-bold bg-accent text-accent-ink px-3 py-1.5 rounded-lg hover:bg-accent-text">このプランを読み込む</button>
             </div>
           </div>
+        ` : `
+          <div class="border border-line rounded-xl p-3 bg-paper flex items-center justify-between gap-2">
+            <span class="text-xs text-muted">読めないプランが1件あります（${index + 1}件目）</span>
+            <button onclick="deleteSavedPlan(${index})" class="text-xs text-hit hover:underline px-2 py-1">削除</button>
+          </div>
         `).join('');
       }
 
@@ -1334,21 +1428,74 @@
     }
 
     function restoreSavedPlan(index) {
-      const plans = getSavedPlans();
-      if (plans[index]) {
-        appState = JSON.parse(JSON.stringify(plans[index]));
-        syncInputsFromState();
-        renderAll();
-        closeSavedPlansModal();
-        showToast('保存プランを読み込みました。Stepを1段階上げると次の練習になります！');
+      const r = readSavedPlans();
+      if (!r.ok) {
+        showToast(readFailMessage(r.reason), true);
+        return;
       }
+      const plan = r.plans[index];
+      if (!isUsablePlan(plan)) {
+        showToast('このプランは読み込めませんでした。保存履歴を開き直してください。', true);
+        return;
+      }
+      appState = plan;
+      syncInputsFromState();
+      renderAll();
+      closeSavedPlansModal();
+      showToast('保存プランを読み込みました。Stepを1段階上げると次の練習になります！');
     }
 
     function deleteSavedPlan(index) {
-      const plans = getSavedPlans();
+      const r = readSavedPlans();
+      if (!r.ok) {
+        showToast(readFailMessage(r.reason), true);
+        openSavedPlansModal();
+        return;
+      }
+      const plans = r.plans.slice();
       plans.splice(index, 1);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(plans));
+      if (!writeSavedPlans(plans)) {
+        showToast(MSG_DELETE_FAIL, true);
+      }
       openSavedPlansModal();
+    }
+
+    // 読めないデータを、本人が確かめてから消す（黙って消さない）
+    function clearBrokenPlans() {
+      openConfirm({
+        title: '読めない保存データを消しますか？',
+        body: '保存したプランのデータ（読めない状態のもの）をすべて消して、また保存できるようにします。消したデータは元に戻せません。',
+        ok: '読めないデータを消す',
+        onOk: () => {
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+            showToast('読めない保存データを消しました。プランをまた保存できます');
+          } catch (e) {
+            showToast(MSG_DELETE_FAIL, true);
+          }
+          updateStorageBanner();
+        }
+      });
+    }
+
+    // 確認の画面（赤のボタン＝消える操作）
+    let confirmAction = null;
+    function openConfirm({ title, body, ok, onOk }) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-body').textContent = body;
+      document.getElementById('confirm-ok').textContent = ok;
+      confirmAction = onOk;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+      document.getElementById('confirm-cancel').focus();
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !document.getElementById('confirm-modal').classList.contains('hidden')) closeConfirm(false);
+    });
+    function closeConfirm(run) {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      const act = confirmAction;
+      confirmAction = null;
+      if (run && act) act();
     }
 
     // =========================================================================
@@ -1384,6 +1531,7 @@
     // 初期化実行
     window.addEventListener('DOMContentLoaded', () => {
       loadSamplePreset(true);
+      updateStorageBanner();
     });
   </script>
 <script src="/shared/series.js" defer></script>
