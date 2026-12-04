@@ -160,7 +160,8 @@ textarea{width:100%;font-size:13px;border:1px solid var(--line);border-radius:8p
 .about h2{font-size:15px;color:var(--ink);margin:16px 0 6px;padding-top:16px;border-top:1px solid var(--line)}
 .about h3{font-size:14px;color:var(--ink);margin:12px 0 4px}
 .about p{margin:0 0 8px}.about ul{margin:0 0 8px;padding-left:1.3em}.about a{color:var(--accent)}
-body[data-view="count"] .about,body.touring .about{display:none}
+.dtwrap{max-width:540px;margin:0 auto;padding:0 16px 32px}
+body[data-view="count"] .about,body.touring .about,body[data-view="count"] .dtwrap,body.touring .dtwrap{display:none}
 .linebtn{background:#06c755;color:#fff;border-color:#06c755;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 
 /* AIに相談（TapScore と同じ形） */
@@ -202,6 +203,7 @@ body[data-view="count"] .about,body.touring .about{display:none}
 <p><b>上限を超えて投げたら？</b>　記録は止めずに残し、超えた球数を表示します。打者との対戦が終わるまでの続投なども、事実として記録できます。</p>
 <p>画面の見方や、AIへの起用相談、データの控えのとり方は<a href="help.html">使い方ページ</a>にまとめています。</p>
 </section>
+<div class="dtwrap"><div id="dt-series" data-version="1.0"></div></div>
 <div id="sheet" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -332,7 +334,6 @@ function board(){
   h+='<details><summary>投手を追加・編集する</summary>'+playerForm()+playerList()+'</details>';
   return h;
 }
-const VERSION='1.0';
 function meter(i){const r=Math.min(1,i.u/i.l),lv=i.u>=i.l?'over':r>=.8?'warn':'ok';
   return '<div class="mt '+lv+'"><span>'+i.k+'</span><i><span style="width:'+(r*100).toFixed(0)+'%"></span></i><b>'+i.u+' / '+i.l+'</b></div>';}
 function clsName(p){const R=rule();if(!R||!R.classes)return '';const c=R.classes.find(c=>c[0]===(p.cls||''))||R.classes[0];return '・'+c[1];}
@@ -420,7 +421,6 @@ function settings(){
     '<div class="row"><button class="btn" data-act="export">控えを作る</button><label class="btn" style="display:flex;align-items:center;justify-content:center">控えで置き換える<input type="file" accept="application/json,.json" id="imp" hidden></label></div>'+
     '<button class="btn danger" data-act="wipe">すべての記録を消す</button></section>';
   h+='<section class="card" style="display:flex;flex-direction:column;gap:8px"><h2>使い方</h2><div class="row"><a class="btn" href="help.html" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink)">使い方ページ</a><button class="btn" data-act="tour">チュートリアル</button></div>'+(D.players.some(p=>p.sample)?'<button class="btn" data-act="sdel">見本のデータを消す</button>':'')+'</section>';
-  h+='<div id="dt-series" data-version="'+VERSION+'"></div>';
   return h;
 }
 

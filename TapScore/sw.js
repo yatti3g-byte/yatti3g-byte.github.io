@@ -1,6 +1,6 @@
 // TapScore：一度開いたら、電波がなくてもアプリを開き直せるようにする（サーバー不要・GitHub Pagesのまま）
 // ページは「まず通信、だめなら保存してある控え」。通信できるときは常に最新版が出る。
-const CACHE='tapscore-v5';
+const CACHE='tapscore-v6';
 const FILES=['./','./index.html','./help.html','./favicon.svg','./apple-touch-icon.png','/shared/series.js'];
 
 self.addEventListener('install',e=>{
