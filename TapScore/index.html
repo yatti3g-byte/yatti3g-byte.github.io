@@ -512,6 +512,7 @@ details.more.home[open]{padding-bottom:12px}details.more.home .btn{margin-top:6p
 .applogo{flex:none}.applogo .lb{fill:#cfe3d6}.applogo .lh{fill:#2f7d4f}.applogo .lp{fill:#1f2a22}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .applogo .lb{fill:#33423a}:root:not([data-theme="light"]) .applogo .lh{fill:#58b87e}:root:not([data-theme="light"]) .applogo .lp{fill:#e8ede9}}
 :root[data-theme="dark"] .applogo .lb{fill:#33423a}:root[data-theme="dark"] .applogo .lh{fill:#58b87e}:root[data-theme="dark"] .applogo .lp{fill:#e8ede9}
+.dtwrap{max-width:540px;margin:0 auto;padding:0 16px 32px}
 .about{max-width:640px;margin:8px auto 40px;padding:16px;color:var(--muted);font-size:13px;line-height:1.75;border-top:1px solid var(--line)}
 .about h2{font-size:15px;color:var(--ink);margin:0 0 6px}.about h3{font-size:14px;color:var(--ink);margin:12px 0 2px}.about p{margin:0 0 6px}.about b{color:var(--ink)}.about a{color:var(--accent);font-weight:700}
 </style>
@@ -529,6 +530,7 @@ details.more.home[open]{padding-bottom:12px}details.more.home .btn{margin-top:6p
 <b>ほかの人と記録を分けられる？</b> 記録係の交代や、控えファイルで別のスマホに渡せます。</p>
 <p>くわしい使い方は <a href="help.html">使い方・Q&amp;A</a> をご覧ください。TapScoreは、少年野球の現場で使える無料の道具「DugoutTools」のひとつです。</p>
 </section>
+<div class="dtwrap"><div id="dt-series" data-version="1.0"></div></div>
 
 <div id="sheet" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -1546,7 +1548,7 @@ function viewHome(){
         '<button class="link danger" data-act="sample-del">サンプルの試合と名簿を消す</button>'+
       '</details>':'');}
   h+='<div class="row helprow"><button class="btn" data-act="tours">チュートリアル</button><a class="btn helpl2" href="help.html">使い方・Q&A</a></div>';
-  h+='<p class="foot">'+(ui.local?'記録はこのスマホの中にだけ保存されます（サーバーには送りません）。':'記録はチームで共有されます。')+'</p><div id="dt-series" data-version="0.27"></div>';
+  h+='<p class="foot">'+(ui.local?'記録はこのスマホの中にだけ保存されます（サーバーには送りません）。':'記録はチームで共有されます。')+'</p>';
   return h;
 }
 // LINE速報：自チームの情報を中心に（スコア・回・自チームの得点の入ったプレー・自チームの直前の打席／投手の球数）
@@ -2162,6 +2164,7 @@ function render(){
   }
   navTrack();
   {const ab=document.getElementById('about');if(ab)ab.hidden=!!(ui.gid||ui.view)||ui.local===false;}   // claude.aiの中（チームで共有）では出さない
+  {const ds=document.getElementById('dt-series');if(ds)ds.hidden=!!(ui.gid||ui.view);}   // シリーズ一覧とフッターは、ページの最後（紹介の下）。ホームだけに出す
   m.innerHTML=ui.gid?viewGame():ui.view==='roster'?viewRoster():ui.view==='players'?viewPlayers():viewHome();
   m.className=(ui.gid&&ui.tab==='score')?'rec':'';paintSave();
   bindField();fitAll();keepAwake();luMarks();
