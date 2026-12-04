@@ -160,7 +160,6 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.a
 
 ## 10. 現状の差分（触るときに直す。直したら行を消す）
 - CoachSync：本体の幅が最大1280px（max-w-7xl）で、PC（1024px以上）では2〜3列の表示（§4 は540px）。PC で使う理由があればここに書いて残し、なければ1列・540pxに直す
-- TapScorebook：本体の幅が max 720px（§4 は540px。使い方ページと同じ幅）。続けるなら理由をここに書いて残す
 
 ## 11. 未決（実装しない）
 - 共有する文（LINE）にURLを入れるか・画像のない共有用ページを作るか
