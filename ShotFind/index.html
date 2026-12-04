@@ -439,20 +439,27 @@ $('refInput').addEventListener('change', async e => {
 
 // ---- 顔の特徴を端末に保存（希望した人だけ） ----
 const REF_KEY = 'shotfind-refs';
+// 保存・削除できたら true。失敗したときは画面で知らせて false（成功の知らせを出さない）
 function persistRefs() {
+  const keep = $('keepRefs').checked;
   try {
-    if (!$('keepRefs').checked) { localStorage.removeItem(REF_KEY); $('forgetRefs').hidden = true; return; }
+    if (!keep) { localStorage.removeItem(REF_KEY); $('forgetRefs').hidden = true; return true; }
     const data = refs.filter(r => r.ok).map(r => ({ emb: Array.from(r.emb), thumb: r.thumb }));
     localStorage.setItem(REF_KEY, JSON.stringify(data));
     $('forgetRefs').hidden = !data.length;
-  } catch (e) { status('この端末には顔の特徴を保存できませんでした。'); }
+    return true;
+  } catch (e) {
+    status(keep ? '顔の特徴をこの端末に保存できませんでした。端末の空き容量か、プライベートブラウズでないかを確かめてください。'
+                : '保存した顔の特徴を消せませんでした。ブラウザの閲覧データ（サイトデータ）を消すと削除できます。');
+    return false;
+  }
 }
 $('keepRefs').addEventListener('change', () => {
-  persistRefs();
+  if (!persistRefs()) return;
   status($('keepRefs').checked ? '顔の特徴をこの端末に保存しました。次回も選び直さずに使えます。' : '保存した顔の特徴を消しました。');
 });
 $('forgetRefs').addEventListener('click', () => {
-  try { localStorage.removeItem(REF_KEY); } catch (e) {}
+  try { localStorage.removeItem(REF_KEY); } catch (e) { status('保存した顔の特徴を消せませんでした。ブラウザの閲覧データ（サイトデータ）を消すと削除できます。'); return; }
   $('keepRefs').checked = false; $('forgetRefs').hidden = true;
   refs.forEach(r => { r.saved = false; });
   renderRefs();
