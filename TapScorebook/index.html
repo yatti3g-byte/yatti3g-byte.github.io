@@ -440,12 +440,36 @@
 
     .modal-actions {
       display: flex;
+      flex-direction: column;
       gap: 8px;
       margin-top: 12px;
     }
 
+    .modal-share-msg {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .modal-share-msg:empty {
+      display: none;
+    }
+
+    .modal-share-msg .share-text {
+      display: block;
+      margin-top: 4px;
+      padding: 8px;
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      white-space: pre-wrap;
+      word-break: break-all;
+      user-select: all;
+      -webkit-user-select: all;
+    }
+
     .modal-fav-btn {
       flex: 1;
+      min-height: 44px;
       padding: 11px;
       border-radius: 10px;
       border: 1px solid var(--line);
@@ -803,6 +827,8 @@
 
       <div class="modal-actions">
         <button type="button" class="modal-fav-btn" id="modalFavBtn">☆ お気に入りに追加</button>
+        <button type="button" class="modal-fav-btn" id="modalShareBtn">🔗 このプレーのリンクを送る</button>
+        <p class="modal-share-msg" id="modalShareMsg" role="status" aria-live="polite"></p>
       </div>
     </div>
   </div>
@@ -878,6 +904,8 @@
       }
 
       // P0: 再レビュー反映済み全16項目の野球記録データ
+      // 各プレーの id は、URL の #id（プレーごとのリンク）に使う固定の値。
+      // 並びや見出しを変えても id は変えない（送ったリンクが開けなくなるため）。新しいプレーには新しい id を付ける。
       const PLAYS = [
         {
           id: "infield-hit",
@@ -1243,6 +1271,9 @@
       const modalReasonEl = document.getElementById("modalReason");
       const modalGlossaryBoxEl = document.getElementById("modalGlossaryBox");
       const modalFavBtnEl = document.getElementById("modalFavBtn");
+      const modalShareBtnEl = document.getElementById("modalShareBtn");
+      const modalShareMsgEl = document.getElementById("modalShareMsg");
+      const PAGE_URL = "https://yatti3g-byte.github.io/TapScorebook/";
       const modalStyleBtns = document.querySelectorAll(".modal-style-btn");
 
       let selectedPlayId = null;
@@ -1519,12 +1550,95 @@
         setReasonExpanded(false);
 
         updateModalFavButton(id);
+        modalShareMsgEl.textContent = "";
+        setHash(id);
         modalBackdropEl.classList.add("open");
       }
 
       function closeModal() {
         state.activeModalId = null;
         modalBackdropEl.classList.remove("open");
+        setHash("");
+      }
+
+      // URL の #id：開いているプレーを表す（履歴は増やさない）
+      function setHash(id) {
+        if (!window.history || !history.replaceState) return;
+        const next = id ? "#" + id : "";
+        if (location.hash === next) return;
+        try {
+          history.replaceState(null, "", location.pathname + location.search + next);
+        } catch (e) { /* file:// などで使えないときは何もしない */ }
+      }
+
+      // #id で開いたとき：そのプレーを開く。検索や絞り込みで隠れていれば解除する。知らない id なら一覧のまま
+      function openFromHash() {
+        let id = "";
+        try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { id = ""; }
+        if (!id || !VALID_PLAY_IDS.has(id)) return false;
+        const visible = getFilteredPlays().some(function (p) { return p.id === id; });
+        if (!visible) {
+          state.query = "";
+          state.category = "all";
+          selectedPlayId = null;
+          searchInputEl.value = "";
+          clearSearchBtnEl.classList.remove("visible");
+          tabBtns.forEach(function (t) {
+            t.classList.toggle("active", t.getAttribute("data-cat") === "all");
+          });
+          renderList();
+        }
+        const card = cardListEl.querySelector('[data-id="' + id + '"]');
+        if (card && card.scrollIntoView) card.scrollIntoView({ block: "center" });
+        openModal(id);
+        return true;
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-1000px";
+          document.body.appendChild(ta);
+          ta.select();
+          let ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          if (ok) resolve(); else reject(new Error("copy"));
+        });
+      }
+
+      // このプレーのリンクを送る：プレー名とURLだけ（お気に入りなどの保存データは入れない）
+      function sharePlay(id) {
+        const play = PLAYS.find(function (p) { return p.id === id; });
+        if (!play) return;
+        const url = PAGE_URL + "#" + play.id;
+        const all = play.title + "\n" + url;
+        modalShareMsgEl.textContent = "";
+        const fallback = function () {
+          copyText(all).then(function () {
+            modalShareMsgEl.textContent = "リンクをコピーしました。LINEなどに貼り付けて送れます。";
+          }, function () {
+            modalShareMsgEl.textContent = "コピーできませんでした。下の文を長押ししてコピーしてください。";
+            const box = document.createElement("span");
+            box.className = "share-text";
+            box.textContent = all;
+            modalShareMsgEl.appendChild(box);
+          });
+        };
+        if (navigator.share) {
+          navigator.share({ title: play.title, url: url }).catch(function (e) {
+            if (e && e.name === "AbortError") return;
+            fallback();
+          });
+        } else {
+          fallback();
+        }
       }
 
       situationsPanelEl.addEventListener("click", function (e) {
@@ -1634,8 +1748,17 @@
         }
       });
 
+      modalShareBtnEl.addEventListener("click", function () {
+        if (state.activeModalId) {
+          sharePlay(state.activeModalId);
+        }
+      });
+
+      window.addEventListener("hashchange", openFromHash);
+
       updateStyleUI();
       renderList();
+      openFromHash();
     })();
   </script>
   <div class="dugout-footer">
