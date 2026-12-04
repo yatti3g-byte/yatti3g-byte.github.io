@@ -51,8 +51,10 @@ a.card:hover{border-color:var(--accent)}
 .langs{margin:10px 0 0;font-size:14px;color:var(--muted)}
 .langs a{display:inline-block;min-height:44px;padding:11px 4px;font-weight:700}
 
-.data{margin:0;padding-left:1.4em}
-.data li{margin:0 0 4px}
+.data{display:grid;gap:14px}
+.data h3{font-size:15px;margin:0 0 2px}
+.data p{margin:0}
+.data .note{margin-top:6px;font-size:13px;color:var(--muted)}
 .checked{margin:6px 0 0;font-size:13px;color:var(--muted)}
 
 .about-links{display:flex;gap:16px;margin:8px 0 0;padding:0;list-style:none}
@@ -86,13 +88,15 @@ a.card:hover{border-color:var(--accent)}
 
 <section aria-labelledby="h-data">
   <h2 id="h-data">データの扱い</h2>
-  <ul class="data">
-    <li>記録・写真・動画は、使っている端末のブラウザの中で処理・保存します。各アプリのコードに、それらをサーバーへ送る処理はありません。</li>
-    <li>外に出るのは、共有ボタンで送ったとき、AIアプリやLINEに渡したとき、控えファイルを自分で送ったときだけです。</li>
-    <li>ShotFind は、ページを開くときに、顔を見分ける部品とモデルを外部の配信元（jsDelivr）から読み込みます。</li>
-    <li>ページは GitHub Pages で配信しています。GitHub は、セキュリティのために閲覧者のIPアドレスを記録します。</li>
-    <li>アクセス解析・広告・Cookie は使っていません。</li>
-  </ul>
+  <div class="data">
+    <section aria-labelledby="h-data-in"><h3 id="h-data-in">端末の中で</h3>
+      <p>記録・写真・動画は、使っている端末のブラウザの中で処理・保存します。各アプリのコードに、それらをサーバーへ送る処理はありません。</p></section>
+    <section aria-labelledby="h-data-out"><h3 id="h-data-out">外に出るとき</h3>
+      <p>外に出るのは、共有ボタンで送ったとき、AIアプリやLINEに渡したとき、控えファイルを自分で送ったときだけです。</p>
+      <p class="note">※ShotFind は、ページを開くときに、顔を見分ける部品とモデルを外部の配信元（jsDelivr）から読み込みます（ダウンロードのみ）。ページは GitHub Pages で配信しています。GitHub は、セキュリティのために閲覧者のIPアドレスを記録します。</p></section>
+    <section aria-labelledby="h-data-no"><h3 id="h-data-no">使っていないもの</h3>
+      <p>アクセス解析・広告・Cookie は使っていません。</p></section>
+  </div>
   <p class="checked">2026年12月3日に各アプリのコードで確認</p>
 </section>
 
