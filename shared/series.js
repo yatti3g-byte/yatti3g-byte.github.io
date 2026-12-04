@@ -7,8 +7,10 @@
  *   <div id="dt-series"></div>
  *   <script src="/shared/series.js" defer></script>
  * フッター1行目に版を出すときは、div に data-version="0.27" のように付ける。
- * data-parts="foot" を付けると、一覧の欄（見出し・紹介文・データの一言・カード）とフッター2行目を出さず、
- * フッター1行目と応援リンクだけを出す（ポータルのように、ページ自身がアプリを並べているとき）。
+ * 出すもの：一覧の欄（見出し・紹介文・カード）＋フッター2行（{App} X.Y · DugoutTools／応援の一文とリンク）。
+ * 応援リンクは1ページに1つ（ここで出す）。ページに独自の応援欄を作らない。
+ * data-parts="foot" を付けると、一覧の欄を出さず、フッター1行目と応援リンクだけを出す
+ * （ポータルのように、ページ自身がアプリを並べているとき）。
  *
  * - 言語は <html lang> で決める（en… → 英語、es… → スペイン語、それ以外 → 日本語）
  * - 表示中のアプリは、URLのフォルダ名で見分けて、太字・リンクなしにする
@@ -49,13 +51,15 @@
   // §1 の文言
   var SUPPORT_URL = 'https://buymeacoffee.com/formnote';
   var TEXT = {
-    ja: { title: 'DugoutToolsのアプリ', lead: '少年野球・中学野球の現場で使える、無料・登録なしの道具',
-          note: '記録や写真を、こちらのサーバーに送ることはありません。外に出るのは、自分で共有したり、AIアプリに渡したりしたときだけです。',
-          line: 'DugoutToolsのアプリ：', sep: ' ・ ', only: '', support: '☕ DugoutToolsを応援する' },
-    en: { title: 'DugoutTools apps', lead: 'Free baseball tools for the dugout. No sign-up.',
-          note: '', line: 'DugoutTools apps: ', sep: ' · ', only: ' (Japanese only)', support: '☕ Support DugoutTools' },
-    es: { title: 'Apps de DugoutTools', lead: 'Herramientas de béisbol gratis, sin registro.',
-          note: '', line: 'Apps de DugoutTools: ', sep: ' · ', only: ' (solo en japonés)', support: '☕ Apoya a DugoutTools' }
+    ja: { title: 'DugoutToolsのアプリ', lead: '少年野球・中学野球の現場で使える、無料・登録なしの道具', only: '',
+          ask: 'DugoutToolsは無料・広告なしで、個人で作っています。役に立ったら応援をお願いします（任意です）。',
+          support: '☕ DugoutToolsを応援する' },
+    en: { title: 'DugoutTools apps', lead: 'Free baseball tools for the dugout. No sign-up.', only: ' (Japanese only)',
+          ask: 'DugoutTools is free, ad-free, and made by one person. If it helps, please consider supporting it (optional).',
+          support: '☕ Support DugoutTools' },
+    es: { title: 'Apps de DugoutTools', lead: 'Herramientas de béisbol gratis, sin registro.', only: ' (solo en japonés)',
+          ask: 'DugoutTools es gratis, sin anuncios y lo hace una sola persona. Si te sirve, puedes apoyarlo (es opcional).',
+          support: '☕ Apoya a DugoutTools' }
   };
 
   // 色は各アプリの変数を使う（§4 の名前がなければ旧名、なければ既定の色）
@@ -68,7 +72,6 @@
     '#dt-series{margin:24px 0 8px;font-size:14px;line-height:1.6}' +
     '#dt-series .dt-title{font-size:16px;margin:0 0 4px}' +
     '#dt-series .dt-lead{margin:0 0 4px;color:' + MUTED + '}' +
-    '#dt-series .dt-note{margin:0 0 10px;font-size:13px;color:' + MUTED + '}' +
     '#dt-series .dt-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}' +
     '#dt-series .dt-list li{margin:0;padding:0}' +
     '#dt-series .dt-app{display:block;min-height:44px;box-sizing:border-box;padding:9px 12px;border:1px solid ' + LINE + ';border-radius:12px;background:' + SURFACE + ';color:inherit;text-decoration:none}' +
@@ -79,7 +82,6 @@
     '#dt-series .dt-foot{margin-top:20px;text-align:center;font-size:13px;color:' + MUTED + '}' +
     '#dt-series .dt-foot p{margin:2px 0}' +
     '#dt-series .dt-foot a{color:' + LINK + '}' +
-    '#dt-series .dt-foot b{color:inherit}' +
     '#dt-series .dt-support a{display:inline-block;padding:10px 4px}';
 
   function esc(s) {
@@ -121,13 +123,8 @@
         : '<a class="dt-app" href="' + pathOf(a, lang) + '" target="_blank" rel="noopener">' + body + '</a>') + '</li>';
     }).join('');
 
-    var line = APPS.map(function (a) {
-      return (a === me ? '<b>' + esc(a.name) + '</b>'
-        : '<a href="' + pathOf(a, lang) + '" target="_blank" rel="noopener">' + esc(a.name) + '</a>') + esc(label(a));
-    }).join(T.sep);
-
     var first = me ? esc(me.name) + (ver ? ' ' + esc(ver) : '') + ' · DugoutTools' : 'DugoutTools';
-    var support = '<p class="dt-support"><a href="' + SUPPORT_URL + '" target="_blank" rel="noopener">' + esc(T.support) + '</a></p>';
+    var support = '<p class="dt-support">' + esc(T.ask) + ' <a href="' + SUPPORT_URL + '" target="_blank" rel="noopener">' + esc(T.support) + '</a></p>';
 
     if (el.getAttribute('data-parts') === 'foot') {
       return '<div class="dt-foot"><p>' + first + '</p>' + support + '</div>';
@@ -136,12 +133,10 @@
     return '<section class="dt-list-wrap" aria-label="' + esc(T.title) + '">' +
         '<h2 class="dt-title">' + esc(T.title) + '</h2>' +
         '<p class="dt-lead">' + esc(T.lead) + '</p>' +
-        (T.note ? '<p class="dt-note">' + esc(T.note) + '</p>' : '') +
         '<ul class="dt-list">' + list + '</ul>' +
       '</section>' +
       '<div class="dt-foot">' +
         '<p>' + first + '</p>' +
-        '<p>' + esc(T.line) + line + '</p>' +
         support +
       '</div>';
   }
