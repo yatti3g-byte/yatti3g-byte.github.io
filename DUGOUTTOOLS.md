@@ -1,4 +1,4 @@
-# DugoutTools 共通仕様 v9（2026-12-04）
+# DugoutTools 共通仕様 v10（2026-12-04）
 
 リポジトリ `yatti3g-byte.github.io` の直下に置く。各アプリは直下のフォルダ（フォルダ名＝URLのパス。変えない）。アプリ固有の仕様と矛盾したらアプリ固有を優先し、その差分を §10 に書き足す。
 MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存データ・ファイル形式は壊さない（変えるときは移行処理を付ける）。
@@ -83,11 +83,12 @@ MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存�
 <title>{App}｜{検索されやすい言葉を入れた説明}</title><meta name="theme-color" content="#f6f5f0">
 <meta name="description" content="{2文以内}">
 <meta property="og:type" content="website"><meta property="og:title" content="{App}"><meta property="og:description" content="{…}">
-<meta property="og:url" content="{公開URL}"><meta property="og:image" content="{公開URL}og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="{公開URL}"><link rel="canonical" href="{公開URL}"><meta property="og:image" content="{公開URL}og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 ```
-- 使い方ページ `help.html`：`og:type` は article、`og:url` は help.html
+- 使い方ページ `help.html`：`og:type` は article、`og:url` と canonical は help.html
+- 言語版のあるアプリ（FormNote など）は、canonical の後に `<link rel="alternate" hreflang="ja|en|es|x-default" href="…">` を入れる（各言語の同じページを指す。x-default は ja）
 - 本体の最後（設定画面やページ末尾）に、フッターを3行（MUST）：
   1. `{App} X.Y · DugoutTools`
   2. `DugoutToolsのアプリ：` ＋ §2 の全アプリを順に「 ・ 」でつなぐ（自分は太字・リンクなし）
@@ -160,4 +161,5 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.a
 3. §4 のトークン、§5 の `<head>`・フッター・使い方ページ、§6 の保存の決まり、§9 のリリース前の確認を満たす
 4. shared/series.js の APPS に1行足す（全アプリの一覧とフッターに出る）
 5. ポータルのカード（PORTAL.md §3 の表）にも足す
-6. この文書の版と日付を上げる
+6. アプリのフォルダに sitemap.xml を作り（各URLに lastmod）、直下の sitemap.xml に1行足す
+7. この文書の版と日付を上げる
