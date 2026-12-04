@@ -822,7 +822,8 @@ function loadLocal(){
   try{const v=JSON.parse(raw);if(!v||typeof v!=='object'||Array.isArray(v))throw 0;games=v;return;}
   catch(e){
     // keep the unreadable copy, then fall back to the rolling backup
-    try{localStorage.setItem(BRK,raw);}catch(_){}
+    // 残せないときは、上書きしないよう保存を止める（黙って消さない）
+    try{localStorage.setItem(BRK,raw);}catch(_){ui.keepBroken=true;}
     try{const b=JSON.parse(localStorage.getItem(BAK)||'null');if(b&&b.games&&typeof b.games==='object'){games=b.games;ui.recovered=b.at||1;return;}}catch(_){}
     games={};ui.recovered=-1;
   }
@@ -831,6 +832,7 @@ let retryT=null,retryN=0;
 function retryLater(){clearTimeout(retryT);const ms=[2000,5000,10000,30000][Math.min(retryN++,3)];retryT=setTimeout(()=>{
   if(ui.local)saveLocal();else Object.keys(games).forEach(id=>{if(dirty[id]&&!busy[id])flush(id);});},ms);}
 function saveLocal(){
+  if(ui.keepBroken){setSave('error');return false;}
   try{
     const txt=JSON.stringify(games);localStorage.setItem(LS,txt);
     if(localStorage.getItem(LS)!==txt)throw new Error('verify');
@@ -1503,6 +1505,7 @@ function banners(){
   else if(ui.save==='error')h+='<div class="banner err"><b>記録をこの端末に保存できていません。</b>ブラウザの空き容量不足やプライベートモードが原因のことがあります。自動でやり直していますが、画面を閉じる前に「控えファイルを作る」で控えを残してください。<div class="row"><button class="btn" data-act="backup">控えファイルを作る</button><button class="btn" data-act="save-retry">もう一度保存</button></div></div>';
   if(ui.recovered>0)h+='<p class="banner">保存データが'+(ui.recoveredWhy==='missing'?'見つからなかった':'壊れていた')+'ため、自動保存の予備（'+new Date(ui.recovered).toLocaleString('ja-JP')+'）から戻しました。それより後の記録が足りないときは、控えファイルがあれば「ファイルを開く」で戻してください。</p>';
   else if(ui.recovered<0)h+='<p class="banner">保存データを読み込めませんでした。記録のファイルがあれば、トップ画面の「ファイルを開く」で控えファイルを開くと戻せます。</p>';
+  if(ui.keepBroken)h+='<p class="banner">保存データが壊れていて、別に残すこともできませんでした。元のデータを上書きしないよう、この画面では保存しません。端末の空き容量を確かめて、開き直してください。</p>';
   if(ui.noStore)h+='<p class="banner">このブラウザでは記録を保存できません（プライベートモードなど）。通常のモードで開いてください。</p>';
   if(ui.failed)h+='<p class="banner">共有データを読み込めませんでした。ページを開き直してください。</p>';
   else if(ui.stale)h+='<p class="banner">共有データにまだ接続できていません。表示が古い可能性があります。</p>';
