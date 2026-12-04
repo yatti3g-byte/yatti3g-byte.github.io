@@ -9,22 +9,37 @@
   <meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
   <style>
+    /* 色は DUGOUTTOOLS.md §4 のトークン。--tsb-* はこのアプリだけの色（暗い画面の値つき） */
     :root {
-      --bg: #f6f8fa;
-      --surface: #ffffff;
-      --surface-alt: #f0f4f8;
-      --border: #d0d7de;
-      --text: #1f2328;
-      --text-muted: #59636e;
-      --primary: #1b5e20;
-      --primary-light: #e8f5e9;
-      --accent: #0969da;
-      --accent-light: #ddf4ff;
-      --warn-bg: #fff8c5;
+      --paper: #f6f5f0; --surface: #fff; --ink: #1f2a22; --muted: #5f6962; --line: #d9d8d0;
+      --accent: #2f7d4f; --accent-ink: #fff; --accent2: #e8f3ec; --accent-text: #256b42; --wn: #fff4d6;
+      --lamp-b: #2fa04e; --lamp-s: #e0b000; --lamp-o: #d8432e; --hit: #c2402d; --on-color: #fff;
       --warn-border: #d4a72c;
-      --danger: #cf222e;
       --radius: 12px;
       --shadow: 0 2px 8px rgba(31, 35, 40, 0.08);
+      --tsb-star: #9a6700; --tsb-reason: #7c4a03; --tsb-accent-line: #a7d7b0;
+      --tsb-info-bg: #f0f9ff; --tsb-info-line: #bae6fd; --tsb-info-text: #0369a1;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --paper: #141a16; --surface: #1e2721; --ink: #e8ede9; --muted: #98a49b; --line: #33423a;
+        --accent: #58b87e; --accent-ink: #14201c; --accent2: #25382c; --accent-text: #58b87e; --wn: #3a3418;
+        --lamp-b: #3cc063; --lamp-s: #f0c21a; --lamp-o: #ef5a44; --hit: #ff7a66; --on-color: #14201c;
+        --shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        --tsb-star: #f0c21a; --tsb-reason: #e3b341; --tsb-accent-line: #3d6b4e;
+        --tsb-info-bg: #15262f; --tsb-info-line: #2c4a5a; --tsb-info-text: #7cc4ef;
+        color-scheme: dark;
+      }
+    }
+    :root[data-theme="dark"] {
+      --paper: #141a16; --surface: #1e2721; --ink: #e8ede9; --muted: #98a49b; --line: #33423a;
+      --accent: #58b87e; --accent-ink: #14201c; --accent2: #25382c; --accent-text: #58b87e; --wn: #3a3418;
+      --lamp-b: #3cc063; --lamp-s: #f0c21a; --lamp-o: #ef5a44; --hit: #ff7a66; --on-color: #14201c;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      --tsb-star: #f0c21a; --tsb-reason: #e3b341; --tsb-accent-line: #3d6b4e;
+      --tsb-info-bg: #15262f; --tsb-info-line: #2c4a5a; --tsb-info-text: #7cc4ef;
+      color-scheme: dark;
     }
 
     * {
@@ -35,8 +50,8 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      background: var(--paper);
+      color: var(--ink);
       line-height: 1.55;
       padding-bottom: 48px;
     }
@@ -45,8 +60,8 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: var(--primary);
-      color: #fff;
+      background: var(--accent);
+      color: var(--accent-ink);
       padding: 12px 16px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
     }
@@ -71,7 +86,6 @@
 
     .app-subtitle {
       font-size: 0.72rem;
-      opacity: 0.9;
       display: block;
       font-weight: 400;
     }
@@ -88,7 +102,7 @@
     .style-btn {
       border: none;
       background: transparent;
-      color: #fff;
+      color: var(--accent-ink);
       font-size: 0.78rem;
       font-weight: 700;
       padding: 6px 11px;
@@ -99,8 +113,8 @@
     }
 
     .style-btn.active {
-      background: #fff;
-      color: var(--primary);
+      background: var(--surface);
+      color: var(--accent-text);
     }
 
     .container {
@@ -110,12 +124,12 @@
     }
 
     .notice-banner {
-      background: var(--warn-bg);
+      background: var(--wn);
       border: 1px solid var(--warn-border);
       border-radius: 10px;
       padding: 9px 12px;
       font-size: 0.78rem;
-      color: #4d3800;
+      color: var(--ink);
       margin-bottom: 12px;
     }
 
@@ -128,15 +142,15 @@
       width: 100%;
       padding: 12px 40px 12px 14px;
       font-size: 1rem;
-      border: 1.5px solid var(--border);
+      border: 1.5px solid var(--line);
       border-radius: var(--radius);
       background: var(--surface);
-      color: var(--text);
+      color: var(--ink);
       outline: none;
     }
 
     .search-input:focus {
-      border-color: var(--primary);
+      border-color: var(--accent);
     }
 
     .clear-btn {
@@ -145,8 +159,8 @@
       top: 50%;
       transform: translateY(-50%);
       border: none;
-      background: var(--surface-alt);
-      color: var(--text-muted);
+      background: var(--paper);
+      color: var(--muted);
       width: 28px;
       height: 28px;
       border-radius: 50%;
@@ -176,9 +190,9 @@
 
     .tab-btn {
       flex-shrink: 0;
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       background: var(--surface);
-      color: var(--text);
+      color: var(--ink);
       border-radius: 999px;
       padding: 8px 14px;
       font-size: 0.84rem;
@@ -188,14 +202,14 @@
     }
 
     .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
     }
 
     .result-meta {
       font-size: 0.8rem;
-      color: var(--text-muted);
+      color: var(--muted);
       margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
@@ -210,7 +224,7 @@
 
     .play-card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 13px 14px;
       box-shadow: var(--shadow);
@@ -236,8 +250,8 @@
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 6px;
-      background: var(--surface-alt);
-      color: var(--text-muted);
+      background: var(--paper);
+      color: var(--muted);
     }
 
     .fav-btn {
@@ -247,13 +261,13 @@
       line-height: 1;
       padding: 4px;
       cursor: pointer;
-      color: #afb8c1;
+      color: var(--muted);
       min-width: 34px;
       min-height: 34px;
     }
 
     .fav-btn.active {
-      color: #e3b341;
+      color: var(--tsb-star);
     }
 
     .card-title {
@@ -266,7 +280,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: var(--primary-light);
+      background: var(--accent2);
       border-radius: 8px;
       padding: 8px 10px;
       gap: 8px;
@@ -276,29 +290,29 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 1.05rem;
       font-weight: 800;
-      color: var(--primary);
+      color: var(--accent-text);
     }
 
     .card-pos-preview {
       font-size: 0.78rem;
-      color: var(--text);
+      color: var(--ink);
       text-align: right;
     }
 
     .empty-state {
       text-align: center;
       background: var(--surface);
-      border: 1px dashed var(--border);
+      border: 1px dashed var(--line);
       border-radius: var(--radius);
       padding: 28px 16px;
-      color: var(--text-muted);
+      color: var(--muted);
     }
 
     .empty-state button {
       margin-top: 12px;
-      border: 1px solid var(--primary);
-      background: var(--primary-light);
-      color: var(--primary);
+      border: 1px solid var(--accent);
+      background: var(--accent2);
+      color: var(--accent-text);
       font-weight: 700;
       padding: 9px 16px;
       border-radius: 8px;
@@ -359,9 +373,9 @@
     }
 
     .close-modal-btn {
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
       width: 36px;
       height: 36px;
       border-radius: 50%;
@@ -372,15 +386,15 @@
     }
 
     .section-box {
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       border-radius: 10px;
       padding: 12px;
       margin-bottom: 10px;
     }
 
     .section-box.conclusion-box {
-      background: var(--primary-light);
-      border-color: #a7d7b0;
+      background: var(--accent2);
+      border-color: var(--tsb-accent-line);
     }
 
     .section-label {
@@ -388,30 +402,30 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: var(--primary);
+      color: var(--accent-text);
       margin-bottom: 4px;
       display: block;
     }
 
     .section-box.position-box .section-label {
-      color: var(--accent);
+      color: var(--accent-text);
     }
 
     .section-box.reason-box .section-label {
-      color: #7c4a03;
+      color: var(--tsb-reason);
     }
 
     .big-symbol {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 1.35rem;
       font-weight: 800;
-      color: var(--primary);
+      color: var(--accent-text);
       margin: 2px 0 4px;
     }
 
     .alt-style-note {
       font-size: 0.8rem;
-      color: var(--text-muted);
+      color: var(--muted);
     }
 
     .diagram-wrap {
@@ -419,7 +433,7 @@
       justify-content: center;
       margin: 10px 0 4px;
       background: #fff;
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       border-radius: 8px;
       padding: 8px;
     }
@@ -434,17 +448,18 @@
       flex: 1;
       padding: 11px;
       border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      background: var(--paper);
       font-weight: 700;
       font-size: 0.9rem;
       cursor: pointer;
+      color: var(--ink);
     }
 
     .modal-fav-btn.active {
-      background: #fff8c5;
-      border-color: #d4a72c;
-      color: #634600;
+      background: var(--wn);
+      border-color: var(--warn-border);
+      color: var(--ink);
     }
 
 
@@ -490,16 +505,16 @@
 
     .role-note {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       border-radius: 8px;
       padding: 9px 12px;
       font-size: 0.78rem;
-      color: var(--text-muted);
+      color: var(--muted);
       margin-bottom: 10px;
     }
 
     .role-note a {
-      color: #285C43;
+      color: var(--accent-text);
       font-weight: 700;
     }
 
@@ -507,14 +522,14 @@
       max-width: 720px;
       margin: 24px auto 0;
       padding: 16px 14px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--line);
       font-size: 0.78rem;
-      color: var(--text-muted);
+      color: var(--muted);
     }
 
     .situations-panel {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 10px 12px;
       margin-bottom: 10px;
@@ -528,7 +543,7 @@
     .situations-heading {
       font-size: 0.78rem;
       font-weight: 700;
-      color: var(--text-muted);
+      color: var(--muted);
       margin-bottom: 8px;
     }
 
@@ -539,9 +554,9 @@
     }
 
     .situation-chip {
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
       border-radius: 8px;
       padding: 7px 10px;
       font-size: 0.8rem;
@@ -553,28 +568,28 @@
 
     .situation-chip:hover,
     .situation-chip.selected {
-      background: var(--primary-light);
-      border-color: var(--primary);
-      color: var(--primary);
+      background: var(--accent2);
+      border-color: var(--accent);
+      color: var(--accent-text);
     }
 
     .section-box.what-happened-box {
-      background: var(--surface-alt);
-      border-color: var(--border);
+      background: var(--paper);
+      border-color: var(--line);
     }
 
     .section-box.what-happened-box .section-label {
-      color: var(--text);
+      color: var(--ink);
     }
 
     .situation-example-box {
       margin-top: 8px;
       padding: 8px 10px;
-      background: #ffffff;
-      border-left: 3px solid var(--primary);
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
       border-radius: 6px;
       font-size: 0.82rem;
-      color: var(--text);
+      color: var(--ink);
     }
 
     .conclusion-header-row {
@@ -588,8 +603,8 @@
 
     .modal-style-switch {
       display: inline-flex;
-      background: #ffffff;
-      border: 1px solid #a7d7b0;
+      background: var(--surface);
+      border: 1px solid var(--tsb-accent-line);
       border-radius: 999px;
       padding: 2px;
       gap: 2px;
@@ -598,7 +613,7 @@
     .modal-style-btn {
       border: none;
       background: transparent;
-      color: var(--text-muted);
+      color: var(--muted);
       font-size: 0.72rem;
       font-weight: 700;
       padding: 4px 9px;
@@ -607,16 +622,16 @@
     }
 
     .modal-style-btn.active {
-      background: var(--primary);
-      color: #ffffff;
+      background: var(--accent);
+      color: var(--accent-ink);
     }
 
     .detail-toggle-btn {
       width: 100%;
       text-align: left;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--text);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
       font-size: 0.84rem;
       font-weight: 700;
       padding: 8px 10px;
@@ -632,9 +647,9 @@
     .glossary-box {
       margin-top: 10px;
       padding-top: 8px;
-      border-top: 1px dashed var(--border);
+      border-top: 1px dashed var(--line);
       font-size: 0.8rem;
-      color: var(--text-muted);
+      color: var(--muted);
     }
 
     .glossary-item {
@@ -643,12 +658,12 @@
 
 
     .section-box.runner-followup-box {
-      background: #f0f9ff;
-      border-color: #bae6fd;
+      background: var(--tsb-info-bg);
+      border-color: var(--tsb-info-line);
     }
 
     .section-box.runner-followup-box .section-label {
-      color: #0369a1;
+      color: var(--tsb-info-text);
     }
 
     .followup-steps {
@@ -663,9 +678,9 @@
 
     .followup-link-btn {
       margin-top: 8px;
-      border: 1px solid #7dd3fc;
-      background: #ffffff;
-      color: #0369a1;
+      border: 1px solid var(--tsb-info-line);
+      background: var(--surface);
+      color: var(--tsb-info-text);
       font-size: 0.8rem;
       font-weight: 700;
       padding: 6px 10px;
@@ -1304,7 +1319,7 @@
           situationsPanelEl.classList.add("open");
           situationsPanelEl.innerHTML = `
             <div class="situations-heading">${labelText}の具体的なプレー例</div>
-            <div style="font-size:0.82rem; color:var(--text-muted);">まだ登録されたプレーがありません。</div>
+            <div style="font-size:0.82rem; color:var(--muted);">まだ登録されたプレーがありません。</div>
           `;
           return;
         }
@@ -1374,7 +1389,7 @@
         if (items.length === 0) {
           cardListEl.innerHTML = `
             <div class="empty-state">
-              <div style="font-weight:700; color:var(--text); margin-bottom:4px;">該当するプレーが見つかりませんでした</div>
+              <div style="font-weight:700; color:var(--ink); margin-bottom:4px;">該当するプレーが見つかりませんでした</div>
               <div style="font-size:0.84rem;">別の言葉（例：バント、走った、そらした、三振、エラー）で探すか、絞り込みを解除してください。</div>
               <button type="button" id="resetFilterBtn">すべて表示する</button>
             </div>
@@ -1411,7 +1426,7 @@
                 >${favActive ? "★" : "☆"}</button>
               </div>
               <h3 class="card-title">${play.title}</h3>
-              ${play.plainSummary ? `<p style="margin:0 0 8px; font-size:0.84rem; color:var(--text-muted);">${play.plainSummary}</p>` : ""}
+              ${play.plainSummary ? `<p style="margin:0 0 8px; font-size:0.84rem; color:var(--muted);">${play.plainSummary}</p>` : ""}
               <div class="card-conclusion">
                 <span class="symbol-pill">${symbolText}</span>
                 <span class="card-pos-preview">書き方を見る ▶</span>
@@ -1495,7 +1510,7 @@
         modalReasonEl.textContent = play.reason;
         if (Array.isArray(play.terms) && play.terms.length > 0) {
           modalGlossaryBoxEl.style.display = "block";
-          modalGlossaryBoxEl.innerHTML = `<div style="font-weight:700; color:var(--text);">ことばの短い説明</div>` +
+          modalGlossaryBoxEl.innerHTML = `<div style="font-weight:700; color:var(--ink);">ことばの短い説明</div>` +
             play.terms.map(function (item) {
               return `<div class="glossary-item"><strong>${item.term}：</strong>${item.desc}</div>`;
             }).join("");
