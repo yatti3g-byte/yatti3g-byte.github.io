@@ -10,11 +10,54 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="coachsync.css">
   <style>
-    body {
-      font-family: "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
-      background-color: #F1F5F9;
-      color: #0F172A;
+    /* 色（DUGOUTTOOLS.md §4）。--cs-* は CoachSync だけの色（A4出力などの橙、A班の青、D班の紫） */
+    :root{
+      --font:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
+      --paper:#f6f5f0;--surface:#fff;--ink:#1f2a22;--muted:#5f6962;--line:#d9d8d0;
+      --accent:#2f7d4f;--accent-ink:#fff;--accent2:#e8f3ec;--accent-text:#256b42;--wn:#fff4d6;
+      --lamp-b:#2fa04e;--lamp-s:#e0b000;--lamp-o:#d8432e;--hit:#c2402d;--on-color:#fff;
+      --cs-orange:#c2410c;--cs-orange-hover:#9a3412;--cs-orange-ink:#fff;--cs-orange-text:#b23c0b;
+      --cs-blue:#2563eb;--cs-blue-ink:#fff;--cs-blue-text:#1e40af;
+      --cs-purple:#9333ea;--cs-purple-ink:#fff;--cs-purple-text:#6b21a8;
+      color-scheme:light;
     }
+    @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+      --paper:#141a16;--surface:#1e2721;--ink:#e8ede9;--muted:#98a49b;--line:#33423a;
+      --accent:#58b87e;--accent-ink:#14201c;--accent2:#25382c;--accent-text:#58b87e;--wn:#3a3418;
+      --lamp-b:#3cc063;--lamp-s:#f0c21a;--lamp-o:#ef5a44;--hit:#ff7a66;--on-color:#14201c;
+      --cs-orange:#f08a4b;--cs-orange-hover:#f4a06c;--cs-orange-ink:#1f1006;--cs-orange-text:#f4a06c;
+      --cs-blue:#7aa2f7;--cs-blue-ink:#0d1526;--cs-blue-text:#9dbbff;
+      --cs-purple:#c39bf0;--cs-purple-ink:#1c0f2b;--cs-purple-text:#d2b3f5;
+      color-scheme:dark;
+    }}
+    :root[data-theme="dark"]{
+      --paper:#141a16;--surface:#1e2721;--ink:#e8ede9;--muted:#98a49b;--line:#33423a;
+      --accent:#58b87e;--accent-ink:#14201c;--accent2:#25382c;--accent-text:#58b87e;--wn:#3a3418;
+      --lamp-b:#3cc063;--lamp-s:#f0c21a;--lamp-o:#ef5a44;--hit:#ff7a66;--on-color:#14201c;
+      --cs-orange:#f08a4b;--cs-orange-hover:#f4a06c;--cs-orange-ink:#1f1006;--cs-orange-text:#f4a06c;
+      --cs-blue:#7aa2f7;--cs-blue-ink:#0d1526;--cs-blue-text:#9dbbff;
+      --cs-purple:#c39bf0;--cs-purple-ink:#1c0f2b;--cs-purple-text:#d2b3f5;
+      color-scheme:dark;
+    }
+    /* A4 ブリーフィングシートは、暗い画面でも白地・濃い文字（印刷と同じ見た目） */
+    #briefing-sheet{
+      --paper:#f6f5f0;--surface:#fff;--ink:#1f2a22;--muted:#5f6962;--line:#d9d8d0;
+      --accent:#2f7d4f;--accent-ink:#fff;--accent2:#e8f3ec;--accent-text:#256b42;--wn:#fff4d6;
+      --lamp-b:#2fa04e;--lamp-s:#e0b000;--lamp-o:#d8432e;--hit:#c2402d;--on-color:#fff;
+      --cs-orange:#c2410c;--cs-orange-hover:#9a3412;--cs-orange-ink:#fff;--cs-orange-text:#b23c0b;
+      --cs-blue:#2563eb;--cs-blue-ink:#fff;--cs-blue-text:#1e40af;
+      --cs-purple:#9333ea;--cs-purple-ink:#fff;--cs-purple-text:#6b21a8;
+      color-scheme:light;
+    }
+    body {
+      font-family: var(--font);
+      background-color: var(--paper);
+      color: var(--ink);
+    }
+    input, select, textarea { background-color: var(--surface); color: var(--ink); }
+    input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 
     /* カスタムスクロールバー */
     ::-webkit-scrollbar {
@@ -22,10 +65,10 @@
       height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #E2E8F0;
+      background: var(--line);
     }
     ::-webkit-scrollbar-thumb {
-      background: #94A3B8;
+      background: var(--muted);
       border-radius: 9999px;
     }
 
@@ -62,7 +105,7 @@
         padding: 0 !important;
       }
       #briefing-sheet {
-        border: 1.5px solid #1E293B !important;
+        border: 1.5px solid #1f2a22 !important;
         padding: 12px !important;
         font-size: 11px !important;
         line-height: 1.35 !important;
@@ -77,7 +120,7 @@
   <div id="toast-container" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- ヘッダー -->
-  <header class="no-print bg-navy-900 text-white shadow-lg sticky top-0 z-30 border-b border-navy-800">
+  <header class="no-print bg-surface text-ink shadow-lg sticky top-0 z-30 border-b border-line">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <!-- ロゴ（DUGOUTTOOLS.md §3）：色の地の上なので、apple-touch-icon と同じ配色（地 #2f7d4f・塁 #fff・本塁 #1f2a22） -->
@@ -85,26 +128,26 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">CoachSync</h1>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-turf-700 text-turf-50 border border-turf-600">少年野球 同時並行プランナー</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-accent2 text-accent-text border border-accent">少年野球 同時並行プランナー</span>
           </div>
-          <p class="text-xs text-slate-300 hidden sm:block">練習前日に「コーチの統一基準」と「選手の声かけ」を設計し、1枚シートで共有</p>
+          <p class="text-xs text-muted hidden sm:block">練習前日に「コーチの統一基準」と「選手の声かけ」を設計し、1枚シートで共有</p>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <button onclick="openSavedPlansModal()" class="px-3 py-2 rounded-lg bg-navy-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 border border-slate-700">
-          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" /></svg>
+        <button onclick="openSavedPlansModal()" class="px-3 py-2 rounded-lg bg-surface hover:bg-paper text-ink text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 border border-line">
+          <svg class="w-4 h-4 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" /></svg>
           <span>保存履歴・振り返り</span>
         </button>
-        <button onclick="loadSamplePreset()" class="px-3 py-2 rounded-lg bg-navy-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 border border-slate-700">
-          <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+        <button onclick="loadSamplePreset()" class="px-3 py-2 rounded-lg bg-surface hover:bg-paper text-ink text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 border border-line">
+          <svg class="w-4 h-4 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
           <span>サンプル読込</span>
         </button>
-        <button onclick="copyLineText()" class="px-3.5 py-2 rounded-lg bg-turf-600 hover:bg-turf-700 text-white text-xs sm:text-sm font-bold shadow transition flex items-center gap-1.5">
+        <button onclick="copyLineText()" class="px-3.5 py-2 rounded-lg bg-[#06c755] hover:bg-[#05b34c] text-white text-xs sm:text-sm font-bold shadow transition flex items-center gap-1.5">
           <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 5.82 2 10.53c0 4.21 3.74 7.74 8.79 8.41.34.07.81.23.93.52.1.26.07.67.03.94l-.15.9c-.05.27-.21 1.06.93.58 1.14-.48 6.16-3.63 8.41-6.21C22.43 13.99 22 12.31 22 10.53 22 5.82 17.52 2 12 2z"/></svg>
           <span>LINE共有コピー</span>
         </button>
-        <button onclick="openBriefingModal()" class="px-4 py-2 rounded-lg bg-accent-500 hover:bg-accent-600 text-white text-xs sm:text-sm font-extrabold shadow-md transition flex items-center gap-1.5">
+        <button onclick="openBriefingModal()" class="px-4 py-2 rounded-lg bg-cs-orange hover:bg-cs-orange-hover text-cs-orange-ink text-xs sm:text-sm font-extrabold shadow-md transition flex items-center gap-1.5">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
           <span>A4ブリーフィング出力</span>
         </button>
@@ -119,14 +162,14 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
 
       <!-- 1. 基本設定・全体テーマ（7カラム） -->
-      <section class="lg:col-span-7 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between">
+      <section class="lg:col-span-7 bg-surface rounded-2xl shadow-sm border border-line p-5 flex flex-col justify-between">
         <div>
-          <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
-            <h2 class="text-base font-extrabold text-navy-900 flex items-center gap-2">
-              <span class="w-6 h-6 rounded-lg bg-navy-900 text-white text-xs flex items-center justify-center font-bold">1</span>
+          <div class="flex items-center justify-between border-b border-line pb-3 mb-4">
+            <h2 class="text-base font-extrabold text-ink flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-ink text-surface text-xs flex items-center justify-center font-bold">1</span>
               練習の枠組み＆コーチ間の「全体テーマ」設定
             </h2>
-            <button onclick="saveCurrentPlan()" class="text-xs font-bold text-turf-700 hover:text-turf-800 bg-turf-50 hover:bg-turf-100 px-3 py-1.5 rounded-lg border border-turf-200 transition flex items-center gap-1">
+            <button onclick="saveCurrentPlan()" class="text-xs font-bold text-accent-text bg-accent2 hover:border-accent px-3 py-1.5 rounded-lg border border-line transition flex items-center gap-1">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" /></svg>
               プラン保存
             </button>
@@ -134,16 +177,16 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-4">
             <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">練習日</label>
-              <input type="date" id="practice-date" onchange="updateState()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-turf-600" />
+              <label class="block text-xs font-bold text-muted mb-1">練習日</label>
+              <input type="date" id="practice-date" onchange="updateState()" class="w-full rounded-xl border border-line px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-accent" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">開始時刻</label>
-              <input type="time" id="start-time" value="09:30" onchange="updateState()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-turf-600" />
+              <label class="block text-xs font-bold text-muted mb-1">開始時刻</label>
+              <input type="time" id="start-time" value="09:30" onchange="updateState()" class="w-full rounded-xl border border-line px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-accent" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">ステーション合計時間</label>
-              <select id="total-minutes" onchange="updateState()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-turf-600">
+              <label class="block text-xs font-bold text-muted mb-1">ステーション合計時間</label>
+              <select id="total-minutes" onchange="updateState()" class="w-full rounded-xl border border-line px-3 py-2 text-sm font-semibold bg-surface focus:outline-none focus:ring-2 focus:ring-accent">
                 <option value="30">30分</option>
                 <option value="45" selected>45分（標準）</option>
                 <option value="60">60分</option>
@@ -152,8 +195,8 @@
               </select>
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">同時並行（班数）</label>
-              <select id="station-count" onchange="changeStationCount()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-navy-900 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-turf-600">
+              <label class="block text-xs font-bold text-muted mb-1">同時並行（班数）</label>
+              <select id="station-count" onchange="changeStationCount()" class="w-full rounded-xl border border-line px-3 py-2 text-sm font-bold text-ink bg-paper focus:outline-none focus:ring-2 focus:ring-accent">
                 <option value="2">2班（2ローテ）</option>
                 <option value="3" selected>3班（3ローテ）</option>
                 <option value="4">4班（4ローテ）</option>
@@ -162,12 +205,12 @@
           </div>
 
           <!-- 自動計算タイムテーブルバー -->
-          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div class="bg-paper rounded-xl p-3 border border-line mb-4 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-navy-900 text-white text-xs font-extrabold">1ローテ <span id="per-rotation-min">15</span>分</span>
-              <span class="text-xs text-slate-500 font-medium">（移動・給水2分を含む目安）</span>
+              <span class="px-2.5 py-1 rounded-lg bg-ink text-surface text-xs font-extrabold">1ローテ <span id="per-rotation-min">15</span>分</span>
+              <span class="text-xs text-muted font-medium">（移動・給水2分を含む目安）</span>
             </div>
-            <div id="timetable-pills" class="flex flex-wrap items-center gap-1.5 text-xs font-bold text-slate-700">
+            <div id="timetable-pills" class="flex flex-wrap items-center gap-1.5 text-xs font-bold text-ink">
               <!-- JSで生成 -->
             </div>
           </div>
@@ -175,34 +218,34 @@
           <!-- 今日の全体テーマ -->
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-              <label class="text-xs font-bold text-slate-700">今日の全体テーマ（分散するコーチ全員の共通目標）</label>
+              <label class="text-xs font-bold text-ink">今日の全体テーマ（分散するコーチ全員の共通目標）</label>
               <div class="flex flex-wrap gap-1">
-                <button type="button" onclick="setThemePreset('スピードの中で正確に処理する（捕ってから1・2のリズム）')" class="text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-0.5 rounded-md font-medium transition">+ スピード＆正確性</button>
-                <button type="button" onclick="setThemePreset('一歩目の反応を早くし、仲間へ具体的な声を届ける')" class="text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-0.5 rounded-md font-medium transition">+ 一歩目＆声かけ</button>
-                <button type="button" onclick="setThemePreset('失敗を恐れず「攻めの姿勢（前への一歩）」を徹底する')" class="text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-0.5 rounded-md font-medium transition">+ 攻めの姿勢</button>
+                <button type="button" onclick="setThemePreset('スピードの中で正確に処理する（捕ってから1・2のリズム）')" class="text-[11px] bg-paper hover:bg-line text-ink px-2 py-0.5 rounded-md font-medium transition">+ スピード＆正確性</button>
+                <button type="button" onclick="setThemePreset('一歩目の反応を早くし、仲間へ具体的な声を届ける')" class="text-[11px] bg-paper hover:bg-line text-ink px-2 py-0.5 rounded-md font-medium transition">+ 一歩目＆声かけ</button>
+                <button type="button" onclick="setThemePreset('失敗を恐れず「攻めの姿勢（前への一歩）」を徹底する')" class="text-[11px] bg-paper hover:bg-line text-ink px-2 py-0.5 rounded-md font-medium transition">+ 攻めの姿勢</button>
               </div>
             </div>
-            <input type="text" id="overall-theme" oninput="updateState()" placeholder="例：スピードの中で正確に処理する（捕ってから投げるまでを早く）" class="w-full rounded-xl border-2 border-turf-600/40 bg-turf-50/40 px-3.5 py-2.5 text-sm font-bold text-navy-900 focus:outline-none focus:border-turf-600" />
+            <input type="text" id="overall-theme" oninput="updateState()" placeholder="例：スピードの中で正確に処理する（捕ってから投げるまでを早く）" class="w-full rounded-xl border-2 border-accent bg-accent2 px-3.5 py-2.5 text-sm font-bold text-ink focus:outline-none focus:border-accent" />
           </div>
         </div>
 
         <!-- 負荷バランスチェッカー -->
-        <div id="balance-checker" class="mt-4 pt-3 border-t border-slate-100">
+        <div id="balance-checker" class="mt-4 pt-3 border-t border-line">
           <!-- JSでリアルタイム描画 -->
         </div>
       </section>
 
       <!-- 2. 簡易グラウンド配置図＆安全チェック（5カラム） -->
-      <section class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-3">
-          <h2 class="text-base font-extrabold text-navy-900 flex items-center gap-2">
-            <span class="w-6 h-6 rounded-lg bg-turf-700 text-white text-xs flex items-center justify-center font-bold">2</span>
+      <section class="lg:col-span-5 bg-surface rounded-2xl shadow-sm border border-line p-5 flex flex-col">
+        <div class="flex items-center justify-between border-b border-line pb-3 mb-3">
+          <h2 class="text-base font-extrabold text-ink flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-accent text-accent-ink text-xs flex items-center justify-center font-bold">2</span>
             グラウンド配置＆打球交錯チェック
           </h2>
-          <span id="safety-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-turf-100 text-turf-800">配置OK</span>
+          <span id="safety-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-accent2 text-accent-text">配置OK</span>
         </div>
 
-        <div class="flex-1 flex flex-col items-center justify-center bg-slate-50 rounded-xl p-3 border border-slate-200">
+        <div class="flex-1 flex flex-col items-center justify-center bg-paper rounded-xl p-3 border border-line">
           <!-- SVG 野球グラウンド図 -->
           <svg id="field-svg" viewBox="0 0 360 260" class="w-full max-w-[340px] h-auto select-none">
             <!-- 外野芝生 -->
@@ -223,13 +266,13 @@
             <circle cx="180" cy="168" r="7" fill="#D97706" fill-opacity="0.4" stroke="#B45309" stroke-width="1"/>
             <!-- バックネット裏エリア -->
             <path d="M 145 246 Q 180 256 215 246" fill="none" stroke="#475569" stroke-width="2.5"/>
-            <text x="180" y="255" text-anchor="middle" font-size="9" fill="#64748B" font-weight="bold">バックネット・ベンチ側</text>
+            <text x="180" y="255" text-anchor="middle" font-size="9" style="fill:var(--muted)" font-weight="bold">バックネット・ベンチ側</text>
 
             <!-- 動的ステーションマーカー描画レイヤー -->
             <g id="field-markers"></g>
           </svg>
         </div>
-        <p id="safety-message" class="text-xs text-slate-600 mt-2.5 leading-relaxed">
+        <p id="safety-message" class="text-xs text-muted mt-2.5 leading-relaxed">
           ※ 各ステーションの場所を変更すると、上の図に自動配置され、同じエリアの重複や打球方向の交錯を検知します。
         </p>
       </section>
@@ -239,11 +282,11 @@
     <section>
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div>
-          <h2 class="text-lg font-extrabold text-navy-900 flex items-center gap-2">
-            <span class="w-6 h-6 rounded-lg bg-accent-500 text-white text-xs flex items-center justify-center font-bold">3</span>
+          <h2 class="text-lg font-extrabold text-ink flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-cs-orange text-cs-orange-ink text-xs flex items-center justify-center font-bold">3</span>
             同時並行ステーション設計ボード（各班のメニュー・統一基準・声かけ）
           </h2>
-          <p class="text-xs text-slate-600 mt-0.5">
+          <p class="text-xs text-muted mt-0.5">
             同じ時間枠で各班が並行して練習し、時間ごとにローテーションします。<strong>「段階（Step）」</strong>を切り替えると次のレベルアップ基準に変化します。
           </p>
         </div>
@@ -257,31 +300,31 @@
 
     <!-- 下部：班分けメモ＆練習後30秒振り返り -->
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-5 pb-6">
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
-        <h3 class="text-sm font-extrabold text-navy-900 mb-2 flex items-center gap-2">
-          <svg class="w-4 h-4 text-navy-800" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+      <div class="bg-surface rounded-2xl shadow-sm border border-line p-5">
+        <h3 class="text-sm font-extrabold text-ink mb-2 flex items-center gap-2">
+          <svg class="w-4 h-4 text-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
           班分け・メンバーメモ（任意・シートに掲載）
         </h3>
-        <textarea id="group-members" rows="3" oninput="updateState()" placeholder="例：&#10;A班（4名）：たろう、けんた、ゆうと、そうた&#10;B班（4名）：はるき、りく、あおい、みなと&#10;C班（4名）：だいち、れん、いつき、ひなた" class="w-full rounded-xl border border-slate-300 p-3 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-turf-600"></textarea>
+        <textarea id="group-members" rows="3" oninput="updateState()" placeholder="例：&#10;A班（4名）：たろう、けんた、ゆうと、そうた&#10;B班（4名）：はるき、りく、あおい、みなと&#10;C班（4名）：だいち、れん、いつき、ひなた" class="w-full rounded-xl border border-line p-3 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-accent"></textarea>
       </div>
 
-      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+      <div class="bg-surface rounded-2xl shadow-sm border border-line p-5">
         <div class="flex items-center justify-between mb-2">
-          <h3 class="text-sm font-extrabold text-navy-900 flex items-center gap-2">
-            <svg class="w-4 h-4 text-accent-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+          <h3 class="text-sm font-extrabold text-ink flex items-center gap-2">
+            <svg class="w-4 h-4 text-cs-orange-text" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
             練習後30秒振り返り・次回への申し送り
           </h3>
           <div class="flex items-center gap-1" id="rating-buttons">
-            <button type="button" onclick="setRating('◎ 狙い通り達成')" data-val="◎ 狙い通り達成" class="rating-btn text-xs px-2 py-1 rounded-lg border border-slate-200 hover:bg-turf-50 font-bold">◎ 達成</button>
-            <button type="button" onclick="setRating('○ 概ね良好')" data-val="○ 概ね良好" class="rating-btn text-xs px-2 py-1 rounded-lg border border-slate-200 hover:bg-turf-50 font-bold">○ 良好</button>
-            <button type="button" onclick="setRating('△ 要継続反復')" data-val="△ 要継続反復" class="rating-btn text-xs px-2 py-1 rounded-lg border border-slate-200 hover:bg-amber-50 font-bold">△ 継続</button>
+            <button type="button" onclick="setRating('◎ 狙い通り達成')" data-val="◎ 狙い通り達成" class="rating-btn text-xs px-2 py-1 rounded-lg border border-line hover:bg-accent2 font-bold">◎ 達成</button>
+            <button type="button" onclick="setRating('○ 概ね良好')" data-val="○ 概ね良好" class="rating-btn text-xs px-2 py-1 rounded-lg border border-line hover:bg-accent2 font-bold">○ 良好</button>
+            <button type="button" onclick="setRating('△ 要継続反復')" data-val="△ 要継続反復" class="rating-btn text-xs px-2 py-1 rounded-lg border border-line hover:bg-wn font-bold">△ 継続</button>
           </div>
         </div>
-        <textarea id="reflection-note" rows="3" oninput="updateState()" placeholder="練習後に記録：選手同士の声かけは機能したか？次回どのステーションをStep2へ上げるか？" class="w-full rounded-xl border border-slate-300 p-3 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-accent-500"></textarea>
+        <textarea id="reflection-note" rows="3" oninput="updateState()" placeholder="練習後に記録：選手同士の声かけは機能したか？次回どのステーションをStep2へ上げるか？" class="w-full rounded-xl border border-line p-3 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-accent"></textarea>
       </div>
     </section>
 
-    <p class="cs-data" style="margin:24px 0 0;font-size:13px;line-height:1.6;color:#5f6962;text-align:center">保存したプランは、この端末のブラウザ（localStorage）にだけ残ります。外に出るのは、「LINE共有コピー」でコピーした文を自分で貼ったときと、印刷したときだけです。</p>
+    <p class="cs-data" style="margin:24px 0 0;font-size:13px;line-height:1.6;color:var(--muted);text-align:center">保存したプランは、この端末のブラウザ（localStorage）にだけ残ります。外に出るのは、「LINE共有コピー」でコピーした文を自分で貼ったときと、印刷したときだけです。</p>
     <div id="dt-series" data-version="1.0"></div>
   </main>
 
@@ -289,27 +332,27 @@
   <div id="briefing-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
     <div id="briefing-sheet-container" class="max-w-4xl mx-auto">
       <!-- モーダル上部アクションバー（印刷時は非表示） -->
-      <div class="no-print bg-navy-900 text-white rounded-t-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 shadow-lg">
+      <div class="no-print bg-surface text-ink border border-line rounded-t-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 shadow-lg">
         <div class="flex items-center gap-2">
           <span class="text-sm font-extrabold">A4 1枚ブリーフィングシート プレビュー</span>
-          <span class="text-xs text-slate-300 hidden sm:inline">（印刷してバインダーに挟むか、スクショで共有）</span>
+          <span class="text-xs text-muted hidden sm:inline">（印刷してバインダーに挟むか、スクショで共有）</span>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="copyLineText()" class="px-3 py-1.5 rounded-lg bg-turf-600 hover:bg-turf-700 text-xs font-bold transition">
+          <button onclick="copyLineText()" class="px-3 py-1.5 rounded-lg bg-[#06c755] hover:bg-[#05b34c] text-white text-xs font-bold transition">
             LINE用テキストコピー
           </button>
-          <button onclick="window.print()" class="px-4 py-1.5 rounded-lg bg-accent-500 hover:bg-accent-600 text-xs font-extrabold shadow transition flex items-center gap-1">
+          <button onclick="window.print()" class="px-4 py-1.5 rounded-lg bg-cs-orange hover:bg-cs-orange-hover text-cs-orange-ink text-xs font-extrabold shadow transition flex items-center gap-1">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
             <span>印刷 / PDF保存</span>
           </button>
-          <button onclick="closeBriefingModal()" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-bold transition">
+          <button onclick="closeBriefingModal()" class="px-3 py-1.5 rounded-lg bg-paper hover:bg-line text-ink border border-line text-xs font-bold transition">
             閉じる
           </button>
         </div>
       </div>
 
       <!-- 実際のA4ブリーフィングシート本体 -->
-      <div id="briefing-sheet" class="bg-white p-5 sm:p-7 rounded-b-2xl shadow-2xl border border-slate-300 text-slate-900">
+      <div id="briefing-sheet" class="bg-surface p-5 sm:p-7 rounded-b-2xl shadow-2xl border border-line text-ink">
         <!-- JSで最新状態をレンダリング -->
       </div>
     </div>
@@ -317,10 +360,10 @@
 
   <!-- 保存履歴モーダル -->
   <div id="saved-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-xl w-full p-5 shadow-2xl border border-slate-200 max-h-[85vh] flex flex-col">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-3">
-        <h3 class="text-base font-extrabold text-navy-900">保存済みの練習プラン・振り返り履歴</h3>
-        <button onclick="closeSavedPlansModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg px-2">&times;</button>
+    <div class="bg-surface rounded-2xl max-w-xl w-full p-5 shadow-2xl border border-line max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-line pb-3 mb-3">
+        <h3 class="text-base font-extrabold text-ink">保存済みの練習プラン・振り返り履歴</h3>
+        <button onclick="closeSavedPlansModal()" class="text-muted hover:text-ink font-bold text-lg px-2">&times;</button>
       </div>
       <div id="saved-plans-list" class="flex-1 overflow-y-auto space-y-2.5 pr-1">
         <!-- JSで生成 -->
@@ -626,10 +669,10 @@
 
     const STATION_LABELS = ['A班', 'B班', 'C班', 'D班'];
     const STATION_COLORS = [
-      { badge: 'bg-blue-600', border: 'border-blue-600', light: 'bg-blue-50', text: 'text-blue-800', hex: '#2563EB' },
-      { badge: 'bg-turf-600', border: 'border-turf-600', light: 'bg-turf-50', text: 'text-turf-800', hex: '#16A34A' },
-      { badge: 'bg-accent-500', border: 'border-accent-500', light: 'bg-orange-50', text: 'text-orange-800', hex: '#EA580C' },
-      { badge: 'bg-purple-600', border: 'border-purple-600', light: 'bg-purple-50', text: 'text-purple-800', hex: '#9333EA' }
+      { badge: 'bg-cs-blue', ink: 'text-cs-blue-ink', border: 'border-cs-blue', text: 'text-cs-blue-text', hex: '#2563EB' },
+      { badge: 'bg-accent', ink: 'text-accent-ink', border: 'border-accent', text: 'text-accent-text', hex: '#2F7D4F' },
+      { badge: 'bg-cs-orange', ink: 'text-cs-orange-ink', border: 'border-cs-orange', text: 'text-cs-orange-text', hex: '#C2410C' },
+      { badge: 'bg-cs-purple', ink: 'text-cs-purple-ink', border: 'border-cs-purple', text: 'text-cs-purple-text', hex: '#9333EA' }
     ];
 
     // =========================================================================
@@ -711,9 +754,9 @@
 
       document.querySelectorAll('.rating-btn').forEach(btn => {
         if (btn.dataset.val === appState.rating) {
-          btn.classList.add('bg-navy-900', 'text-white', 'border-navy-900');
+          btn.classList.add('bg-ink', 'text-surface', 'border-ink');
         } else {
-          btn.classList.remove('bg-navy-900', 'text-white', 'border-navy-900');
+          btn.classList.remove('bg-ink', 'text-surface', 'border-ink');
         }
       });
     }
@@ -783,8 +826,8 @@
 
       const pillsContainer = document.getElementById('timetable-pills');
       pillsContainer.innerHTML = slots.map(s => `
-        <span class="px-2 py-1 rounded-md bg-white border border-slate-200 shadow-2xs">
-          <strong class="text-navy-900">R${s.round}</strong> ${s.start}〜${s.end}
+        <span class="px-2 py-1 rounded-md bg-surface border border-line shadow-2xs">
+          <strong class="text-ink">R${s.round}</strong> ${s.start}〜${s.end}
         </span>
       `).join('');
     }
@@ -800,19 +843,19 @@
       let adviceHtml = '';
       if (highArmCount >= 2) {
         adviceHtml = `
-          <div class="flex items-start gap-2 text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-2.5">
+          <div class="flex items-start gap-2 text-xs text-ink bg-wn border border-line rounded-xl p-2.5">
             <span class="font-extrabold shrink-0">⚠️ 肩肘注意：</span>
             <span>送球負荷が高いメニューが${highArmCount}つ重なっています。ローテーションで連続投球になるため、1つを「打撃」または「走塁」に変えると肩肘を守れます。</span>
           </div>`;
       } else if (categories.length === 1 && appState.stations.length > 1) {
         adviceHtml = `
-          <div class="flex items-start gap-2 text-xs text-sky-800 bg-sky-50 border border-sky-200 rounded-xl p-2.5">
+          <div class="flex items-start gap-2 text-xs text-ink bg-paper border border-line rounded-xl p-2.5">
             <span class="font-extrabold shrink-0">💡 構成ヒント：</span>
             <span>全班が「${categories[0]}」になっています。異なる要素（例：守備＋打撃＋走塁）を組み合わせると集中力が持続します。</span>
           </div>`;
       } else {
         adviceHtml = `
-          <div class="flex items-start gap-2 text-xs text-turf-800 bg-turf-50 border border-turf-200 rounded-xl p-2.5">
+          <div class="flex items-start gap-2 text-xs text-accent-text bg-accent2 border border-line rounded-xl p-2.5">
             <span class="font-extrabold shrink-0">✅ 最適バランス：</span>
             <span>運動・技術・肩肘負荷が分散されています。全ローテーションを通しても集中力とフォームの質を保てる構成です。</span>
           </div>`;
@@ -820,10 +863,10 @@
 
       container.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <span class="text-xs font-bold text-slate-600">全体負荷バランス自動診断</span>
+          <span class="text-xs font-bold text-muted">全体負荷バランス自動診断</span>
           <div class="flex items-center gap-3 text-xs font-bold">
-            <span class="text-slate-700">肩肘負荷: <strong class="${highArmCount >= 2 ? 'text-amber-600' : 'text-turf-700'}">${totalArm} / ${appState.stationCount * 3}</strong></span>
-            <span class="text-slate-700">運動量: <strong class="text-navy-900">${totalStamina} / ${appState.stationCount * 3}</strong></span>
+            <span class="text-ink">肩肘負荷: <strong class="${highArmCount >= 2 ? 'text-hit' : 'text-accent-text'}">${totalArm} / ${appState.stationCount * 3}</strong></span>
+            <span class="text-ink">運動量: <strong class="text-ink">${totalStamina} / ${appState.stationCount * 3}</strong></span>
           </div>
         </div>
         ${adviceHtml}
@@ -868,11 +911,11 @@
       const msg = document.getElementById('safety-message');
       if (conflictFound) {
         badge.textContent = '⚠️ エリア重複あり';
-        badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800';
-        msg.innerHTML = '<strong class="text-amber-700">注意：</strong>同じエリアに複数のステーションが配置されています。打球や送球が交錯しないよう配置を分けるか、防球ネットを挟んでください。';
+        badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-wn text-ink';
+        msg.innerHTML = '<strong class="text-ink">注意：</strong>同じエリアに複数のステーションが配置されています。打球や送球が交錯しないよう配置を分けるか、防球ネットを挟んでください。';
       } else {
         badge.textContent = '✅ 配置・安全OK';
-        badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-turf-100 text-turf-800';
+        badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-accent2 text-accent-text';
         msg.textContent = '各ステーションが独立したエリアに配置されており、同時進行でも安全に反復練習を行えます。';
       }
     }
@@ -904,15 +947,15 @@
         ).join('');
 
         return `
-          <article class="bg-white rounded-2xl shadow-sm border-2 ${theme.border} overflow-hidden flex flex-col">
+          <article class="bg-surface rounded-2xl shadow-sm border-2 ${theme.border} overflow-hidden flex flex-col">
             <!-- カードヘッダー -->
-            <div class="${theme.badge} text-white px-4 py-3 flex items-center justify-between">
+            <div class="${theme.badge} ${theme.ink} px-4 py-3 flex items-center justify-between">
               <div class="flex items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-lg bg-white/20 font-black text-sm tracking-wide">${st.label}</span>
-                <span class="text-xs font-bold opacity-90">${st.category}</span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-surface ${theme.text} font-black text-sm tracking-wide">${st.label}</span>
+                <span class="text-xs font-bold">${st.category}</span>
               </div>
               <div class="flex items-center gap-1.5">
-                <span class="text-[11px] font-bold bg-black/25 px-2 py-0.5 rounded-md">
+                <span class="text-[11px] font-bold bg-surface ${theme.text} px-2 py-0.5 rounded-md">
                   肩負荷: ${'●'.repeat(st.armLoad)}${'○'.repeat(3 - st.armLoad)}
                 </span>
               </div>
@@ -922,16 +965,16 @@
               <!-- 担当コーチ & 配置場所 -->
               <div class="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label class="block text-[11px] font-bold text-slate-500 mb-1">担当コーチ</label>
+                  <label class="block text-[11px] font-bold text-muted mb-1">担当コーチ</label>
                   <input type="text" value="${escapeHtml(st.coachName)}"
                     oninput="updateStationField(${idx}, 'coachName', this.value)"
                     placeholder="例：田中コーチ"
-                    class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-bold text-navy-900 focus:outline-none focus:ring-2 focus:ring-navy-800" />
+                    class="w-full rounded-lg border border-line px-2.5 py-1.5 text-xs font-bold text-ink focus:outline-none focus:ring-2 focus:ring-accent" />
                 </div>
                 <div>
-                  <label class="block text-[11px] font-bold text-slate-500 mb-1">配置エリア</label>
+                  <label class="block text-[11px] font-bold text-muted mb-1">配置エリア</label>
                   <select onchange="updateStationField(${idx}, 'areaId', this.value)"
-                    class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-navy-800">
+                    class="w-full rounded-lg border border-line px-2 py-1.5 text-xs font-semibold bg-surface focus:outline-none focus:ring-2 focus:ring-accent">
                     ${areaOptionsHtml}
                   </select>
                 </div>
@@ -939,29 +982,29 @@
 
               <!-- ドリル選択 -->
               <div>
-                <label class="block text-[11px] font-bold text-slate-500 mb-1">意図的練習ドリル（図鑑から選択）</label>
+                <label class="block text-[11px] font-bold text-muted mb-1">意図的練習ドリル（図鑑から選択）</label>
                 <select onchange="changeStationDrill(${idx}, this.value)"
-                  class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-extrabold text-navy-900 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-turf-600">
+                  class="w-full rounded-xl border border-line px-3 py-2 text-xs sm:text-sm font-extrabold text-ink bg-paper focus:outline-none focus:ring-2 focus:ring-accent">
                   ${drillOptionsHtml}
                 </select>
                 <input type="text" value="${escapeHtml(st.customDrillName)}"
                   oninput="updateStationField(${idx}, 'customDrillName', this.value)"
                   placeholder="メニュー名を微調整できます"
-                  class="mt-1.5 w-full rounded-lg border border-slate-200 px-2.5 py-1 text-xs text-slate-700 focus:outline-none focus:border-slate-400" />
+                  class="mt-1.5 w-full rounded-lg border border-line px-2.5 py-1 text-xs text-ink focus:outline-none focus:border-muted" />
               </div>
 
               <!-- レベルアップ段階（Step1〜3切り替え） -->
               <div>
                 <div class="flex items-center justify-between mb-1">
-                  <label class="text-[11px] font-bold text-slate-600">レベルアップ段階（プログレッション）</label>
+                  <label class="text-[11px] font-bold text-muted">レベルアップ段階（プログレッション）</label>
                   <span class="text-[10px] font-bold ${theme.text}">切替で基準自動更新</span>
                 </div>
-                <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl">
+                <div class="grid grid-cols-3 gap-1 bg-paper p-1 rounded-xl">
                   ${[1, 2, 3].map(stepNum => {
                     const active = st.step === stepNum;
                     const stepTitles = ['Step1 基本型', 'Step2 反応・速さ', 'Step3 試合判断'];
                     return `<button type="button" onclick="changeStationStep(${idx}, ${stepNum})"
-                      class="py-1.5 px-1 rounded-lg text-[11px] font-extrabold transition ${active ? 'bg-navy-900 text-white shadow-xs' : 'text-slate-600 hover:bg-white/70'}">
+                      class="py-1.5 px-1 rounded-lg text-[11px] font-extrabold transition ${active ? 'bg-ink text-surface shadow-xs' : 'text-muted hover:bg-surface'}">
                       ${stepTitles[stepNum - 1]}
                     </button>`;
                   }).join('')}
@@ -969,40 +1012,40 @@
               </div>
 
               <!-- コーチ間の統一指導基準ボックス -->
-              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2">
-                <div class="flex items-center gap-1.5 text-xs font-extrabold text-navy-900">
-                  <span class="w-2 h-2 rounded-full bg-navy-900"></span>
+              <div class="rounded-xl bg-paper border border-line p-3 space-y-2">
+                <div class="flex items-center gap-1.5 text-xs font-extrabold text-ink">
+                  <span class="w-2 h-2 rounded-full bg-ink"></span>
                   コーチ陣の統一指導ポイント（1点集中）
                 </div>
                 <textarea rows="2" oninput="updateStationField(${idx}, 'coachFocus', this.value)"
-                  class="w-full rounded-lg border border-slate-200 bg-white p-2 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-1 focus:ring-navy-800">${escapeHtml(st.coachFocus)}</textarea>
+                  class="w-full rounded-lg border border-line bg-surface p-2 text-xs font-semibold text-ink focus:outline-none focus:ring-1 focus:ring-accent">${escapeHtml(st.coachFocus)}</textarea>
                 <div>
-                  <label class="block text-[10px] font-bold text-rose-700 mb-0.5">見逃さないNG例（全コーチ共通チェック）</label>
+                  <label class="block text-[10px] font-bold text-hit mb-0.5">見逃さないNG例（全コーチ共通チェック）</label>
                   <input type="text" value="${escapeHtml(st.coachNg)}"
                     oninput="updateStationField(${idx}, 'coachNg', this.value)"
-                    class="w-full rounded-lg border border-rose-200 bg-rose-50/50 px-2.5 py-1 text-xs text-rose-900 focus:outline-none" />
+                    class="w-full rounded-lg border border-line bg-surface px-2.5 py-1 text-xs text-ink focus:outline-none" />
                 </div>
               </div>
 
               <!-- 選手同士の声かけミッション（バディ・チェック） -->
-              <div class="rounded-xl bg-turf-50 border border-turf-200 p-3 space-y-2 mt-auto">
+              <div class="rounded-xl bg-accent2 border border-line p-3 space-y-2 mt-auto">
                 <div class="flex items-center justify-between">
-                  <span class="text-xs font-extrabold text-turf-800 flex items-center gap-1.5">
-                    <svg class="w-4 h-4 text-turf-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" /></svg>
+                  <span class="text-xs font-extrabold text-accent-text flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-accent-text" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" /></svg>
                     選手同士の声かけミッション
                   </span>
-                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-turf-200/70 text-turf-900">待機中・ペア用</span>
+                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-surface text-accent-text">待機中・ペア用</span>
                 </div>
                 <div>
-                  <label class="block text-[10px] font-bold text-turf-800 mb-0.5">観察するポイント（何を見るか）</label>
+                  <label class="block text-[10px] font-bold text-accent-text mb-0.5">観察するポイント（何を見るか）</label>
                   <textarea rows="2" oninput="updateStationField(${idx}, 'buddyWatch', this.value)"
-                    class="w-full rounded-lg border border-turf-200 bg-white p-2 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-turf-600">${escapeHtml(st.buddyWatch)}</textarea>
+                    class="w-full rounded-lg border border-line bg-surface p-2 text-xs text-ink focus:outline-none focus:ring-1 focus:ring-accent">${escapeHtml(st.buddyWatch)}</textarea>
                 </div>
                 <div>
-                  <label class="block text-[10px] font-bold text-turf-800 mb-0.5">具体的な声かけワード例</label>
+                  <label class="block text-[10px] font-bold text-accent-text mb-0.5">具体的な声かけワード例</label>
                   <input type="text" value="${escapeHtml(st.buddyVoice)}"
                     oninput="updateStationField(${idx}, 'buddyVoice', this.value)"
-                    class="w-full rounded-lg border border-turf-300 bg-white px-2.5 py-1.5 text-xs font-extrabold text-turf-900 focus:outline-none" />
+                    class="w-full rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs font-extrabold text-accent-text focus:outline-none" />
                 </div>
               </div>
             </div>
@@ -1059,12 +1102,12 @@
         const cells = appState.stations.map((st, sIdx) => {
           // ローテーション：ラウンドが進むごとに班が次のステーションへ移動
           const groupIdx = (sIdx + rIdx) % appState.stationCount;
-          return `<td class="border border-slate-300 px-2 py-1 text-center font-bold text-slate-800">${STATION_LABELS[groupIdx]}</td>`;
+          return `<td class="border border-line px-2 py-1 text-center font-bold text-ink">${STATION_LABELS[groupIdx]}</td>`;
         }).join('');
 
         return `
           <tr>
-            <td class="border border-slate-300 px-2 py-1 font-extrabold bg-slate-50 text-center">R${slot.round}（${slot.start}〜${slot.end}）</td>
+            <td class="border border-line px-2 py-1 font-extrabold bg-paper text-center">R${slot.round}（${slot.start}〜${slot.end}）</td>
             ${cells}
           </tr>
         `;
@@ -1075,26 +1118,26 @@
         const theme = STATION_COLORS[idx];
         return `
           <div class="border-2 ${theme.border} rounded-xl overflow-hidden flex flex-col">
-            <div class="${theme.badge} text-white px-3 py-1.5 flex items-center justify-between">
+            <div class="${theme.badge} ${theme.ink} px-3 py-1.5 flex items-center justify-between">
               <span class="font-black text-sm">${st.label}エリア（担当：${escapeHtml(st.coachName)}）</span>
-              <span class="text-[11px] font-bold bg-black/25 px-2 py-0.5 rounded">Step ${st.step}</span>
+              <span class="text-[11px] font-bold bg-surface ${theme.text} px-2 py-0.5 rounded">Step ${st.step}</span>
             </div>
             <div class="p-2.5 space-y-2 text-xs flex-1">
-              <div class="border-b border-slate-200 pb-1.5">
-                <div class="text-[10px] font-bold text-slate-500">場所：${area ? area.name : ''}</div>
-                <div class="font-black text-sm text-navy-900 mt-0.5">${escapeHtml(st.customDrillName)}</div>
+              <div class="border-b border-line pb-1.5">
+                <div class="text-[10px] font-bold text-muted">場所：${area ? area.name : ''}</div>
+                <div class="font-black text-sm text-ink mt-0.5">${escapeHtml(st.customDrillName)}</div>
               </div>
 
-              <div class="bg-slate-50 p-2 rounded-lg border border-slate-200">
-                <div class="font-extrabold text-navy-900 text-[11px] mb-0.5">■ コーチ統一指導ポイント</div>
-                <p class="font-semibold text-slate-800 leading-snug">${escapeHtml(st.coachFocus)}</p>
-                <p class="text-[11px] text-rose-700 font-bold mt-1">× NG例：${escapeHtml(st.coachNg)}</p>
+              <div class="bg-paper p-2 rounded-lg border border-line">
+                <div class="font-extrabold text-ink text-[11px] mb-0.5">■ コーチ統一指導ポイント</div>
+                <p class="font-semibold text-ink leading-snug">${escapeHtml(st.coachFocus)}</p>
+                <p class="text-[11px] text-hit font-bold mt-1">× NG例：${escapeHtml(st.coachNg)}</p>
               </div>
 
-              <div class="bg-turf-50 p-2 rounded-lg border border-turf-200">
-                <div class="font-extrabold text-turf-900 text-[11px] mb-0.5">■ 選手同士の声かけミッション</div>
-                <p class="text-slate-700 leading-snug mb-1">${escapeHtml(st.buddyWatch)}</p>
-                <div class="bg-white border border-turf-300 rounded px-2 py-1 font-extrabold text-turf-900 text-center">
+              <div class="bg-accent2 p-2 rounded-lg border border-line">
+                <div class="font-extrabold text-accent-text text-[11px] mb-0.5">■ 選手同士の声かけミッション</div>
+                <p class="text-ink leading-snug mb-1">${escapeHtml(st.buddyWatch)}</p>
+                <div class="bg-surface border border-line rounded px-2 py-1 font-extrabold text-accent-text text-center">
                   ${escapeHtml(st.buddyVoice)}
                 </div>
               </div>
@@ -1108,17 +1151,17 @@
 
       sheet.innerHTML = `
         <!-- シートヘッダー -->
-        <div class="flex flex-wrap items-end justify-between border-b-2 border-navy-900 pb-2.5 mb-3 gap-2">
+        <div class="flex flex-wrap items-end justify-between border-b-2 border-ink pb-2.5 mb-3 gap-2">
           <div>
             <div class="flex items-center gap-2">
-              <span class="bg-navy-900 text-white text-[10px] font-black px-2 py-0.5 rounded uppercase tracking-wider">CoachSync Briefing Sheet</span>
-              <span class="text-xs font-bold text-slate-600">練習日：${appState.practiceDate}（${appState.startTime}〜 / 計${appState.totalMinutes}分）</span>
+              <span class="bg-ink text-surface text-[10px] font-black px-2 py-0.5 rounded uppercase tracking-wider">CoachSync Briefing Sheet</span>
+              <span class="text-xs font-bold text-muted">練習日：${appState.practiceDate}（${appState.startTime}〜 / 計${appState.totalMinutes}分）</span>
             </div>
-            <h2 class="text-lg sm:text-xl font-black text-navy-900 mt-1">
+            <h2 class="text-lg sm:text-xl font-black text-ink mt-1">
               全体テーマ：${escapeHtml(appState.overallTheme || '未設定')}
             </h2>
           </div>
-          <div class="text-right text-[11px] font-bold text-slate-600">
+          <div class="text-right text-[11px] font-bold text-muted">
             <div>1ローテ：${perMin}分 × ${appState.stationCount}回転</div>
             <div>※開始冒頭30秒で「選手の声かけミッション」を伝える</div>
           </div>
@@ -1127,12 +1170,12 @@
         <!-- 上段：ローテーション時間割 ＋ ミニ配置図 -->
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 mb-3">
           <div class="sm:col-span-8">
-            <div class="text-xs font-extrabold text-navy-900 mb-1">■ ローテーション進行表（時間になったら笛で一斉移動）</div>
+            <div class="text-xs font-extrabold text-ink mb-1">■ ローテーション進行表（時間になったら笛で一斉移動）</div>
             <table class="w-full border-collapse text-xs">
               <thead>
-                <tr class="bg-navy-900 text-white">
-                  <th class="border border-slate-400 px-2 py-1">時間帯</th>
-                  ${appState.stations.map(st => `<th class="border border-slate-400 px-2 py-1">${escapeHtml(st.coachName)}（${escapeHtml(st.customDrillName.slice(0, 10))}…）</th>`).join('')}
+                <tr class="bg-ink text-surface">
+                  <th class="border border-line px-2 py-1">時間帯</th>
+                  ${appState.stations.map(st => `<th class="border border-line px-2 py-1">${escapeHtml(st.coachName)}（${escapeHtml(st.customDrillName.slice(0, 10))}…）</th>`).join('')}
                 </tr>
               </thead>
               <tbody>
@@ -1140,8 +1183,8 @@
               </tbody>
             </table>
           </div>
-          <div class="sm:col-span-4 border border-slate-300 rounded-xl p-1.5 flex flex-col items-center justify-center bg-slate-50">
-            <div class="text-[10px] font-extrabold text-slate-600 mb-0.5">グラウンド配置図</div>
+          <div class="sm:col-span-4 border border-line rounded-xl p-1.5 flex flex-col items-center justify-center bg-paper">
+            <div class="text-[10px] font-extrabold text-muted mb-0.5">グラウンド配置図</div>
             <svg viewBox="0 0 360 260" class="w-full max-w-[190px] h-auto">${svgInner}</svg>
           </div>
         </div>
@@ -1153,13 +1196,13 @@
 
         <!-- 下段：班分けメンバー ＋ 現場手書き振り返り欄 -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-          <div class="border border-slate-300 rounded-xl p-2.5 bg-slate-50">
-            <div class="text-xs font-extrabold text-navy-900 mb-1">■ 班分けメンバー</div>
-            <pre class="text-xs font-sans whitespace-pre-wrap text-slate-800 leading-relaxed">${escapeHtml(appState.groupMembers || '（当日現地で均等割り振り）')}</pre>
+          <div class="border border-line rounded-xl p-2.5 bg-paper">
+            <div class="text-xs font-extrabold text-ink mb-1">■ 班分けメンバー</div>
+            <pre class="text-xs font-sans whitespace-pre-wrap text-ink leading-relaxed">${escapeHtml(appState.groupMembers || '（当日現地で均等割り振り）')}</pre>
           </div>
-          <div class="border border-slate-300 rounded-xl p-2.5">
-            <div class="text-xs font-extrabold text-navy-900 mb-1">■ 練習後メモ（達成度・次回Stepアップ候補）</div>
-            <div class="text-xs text-slate-700 min-h-[48px] whitespace-pre-wrap">${escapeHtml(appState.reflectionNote || '□ 選手同士の声かけは機能したか？\n□ 次回Step2へ進めるメニュー：')}</div>
+          <div class="border border-line rounded-xl p-2.5">
+            <div class="text-xs font-extrabold text-ink mb-1">■ 練習後メモ（達成度・次回Stepアップ候補）</div>
+            <div class="text-xs text-ink min-h-[48px] whitespace-pre-wrap">${escapeHtml(appState.reflectionNote || '□ 選手同士の声かけは機能したか？\n□ 次回Step2へ進めるメニュー：')}</div>
           </div>
         </div>
       `;
@@ -1257,27 +1300,27 @@
       const plans = getSavedPlans();
 
       if (plans.length === 0) {
-        list.innerHTML = `<p class="text-sm text-slate-500 text-center py-8">まだ保存されたプランはありません。<br>右上の「プラン保存」から記録できます。</p>`;
+        list.innerHTML = `<p class="text-sm text-muted text-center py-8">まだ保存されたプランはありません。<br>右上の「プラン保存」から記録できます。</p>`;
       } else {
         list.innerHTML = plans.map((p, index) => `
-          <div class="border border-slate-200 rounded-xl p-3 hover:border-turf-500 transition bg-slate-50/60">
+          <div class="border border-line rounded-xl p-3 hover:border-accent transition bg-paper">
             <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="text-xs font-extrabold text-navy-900">${p.practiceDate}（${p.stationCount}班 / ${p.totalMinutes}分）</span>
-              <span class="text-[11px] text-slate-400">保存: ${p.savedAt}</span>
+              <span class="text-xs font-extrabold text-ink">${p.practiceDate}（${p.stationCount}班 / ${p.totalMinutes}分）</span>
+              <span class="text-[11px] text-muted">保存: ${p.savedAt}</span>
             </div>
-            <div class="text-xs font-bold text-turf-800 mb-1.5">テーマ：${escapeHtml(p.overallTheme)}</div>
-            <div class="text-[11px] text-slate-600 mb-2">
+            <div class="text-xs font-bold text-accent-text mb-1.5">テーマ：${escapeHtml(p.overallTheme)}</div>
+            <div class="text-[11px] text-muted mb-2">
               メニュー：${p.stations.map(s => `${s.customDrillName}(Step${s.step})`).join(' / ')}
             </div>
             ${p.rating || p.reflectionNote ? `
-              <div class="text-[11px] bg-white border border-slate-200 rounded-lg p-2 mb-2 text-slate-700">
-                ${p.rating ? `<span class="font-bold text-accent-600 mr-1">[${escapeHtml(p.rating)}]</span>` : ''}
+              <div class="text-[11px] bg-surface border border-line rounded-lg p-2 mb-2 text-ink">
+                ${p.rating ? `<span class="font-bold text-cs-orange-text mr-1">[${escapeHtml(p.rating)}]</span>` : ''}
                 ${escapeHtml(p.reflectionNote)}
               </div>
             ` : ''}
             <div class="flex items-center justify-end gap-2">
-              <button onclick="deleteSavedPlan(${index})" class="text-xs text-rose-600 hover:underline px-2 py-1">削除</button>
-              <button onclick="restoreSavedPlan(${index})" class="text-xs font-bold bg-navy-900 text-white px-3 py-1.5 rounded-lg hover:bg-navy-800">このプランを読み込む</button>
+              <button onclick="deleteSavedPlan(${index})" class="text-xs text-hit hover:underline px-2 py-1">削除</button>
+              <button onclick="restoreSavedPlan(${index})" class="text-xs font-bold bg-accent text-accent-ink px-3 py-1.5 rounded-lg hover:bg-accent-text">このプランを読み込む</button>
             </div>
           </div>
         `).join('');
@@ -1324,7 +1367,7 @@
     function showToast(message, isError = false) {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
-      toast.className = `px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-bold text-white transition-all duration-300 transform translate-y-2 opacity-0 ${isError ? 'bg-rose-600' : 'bg-navy-900 border border-slate-700'}`;
+      toast.className = `px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-bold transition-all duration-300 transform translate-y-2 opacity-0 ${isError ? 'bg-hit text-on-color' : 'bg-ink text-paper'}`;
       toast.textContent = message;
       container.appendChild(toast);
 
