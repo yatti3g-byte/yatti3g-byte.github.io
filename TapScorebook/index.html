@@ -47,101 +47,153 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
-      background: var(--paper);
-      color: var(--ink);
-      line-height: 1.55;
-      padding-bottom: 48px;
+    /* 下の固定バーの高さ（本文・フッター・開いた画面がバーに隠れないように使う） */
+    :root {
+      --bar-h: 68px;
     }
 
+    body {
+      margin: 0;
+      font-family: var(--font, "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif);
+      font-size: 15px;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+      padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px) + 24px);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+    }
+
+    button {
+      font: inherit;
+    }
+
+    /* 見出し：マーク＋アプリ名＋小さく DugoutTools（§3） */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
       background: var(--accent);
       color: var(--accent-ink);
-      padding: 12px 16px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      padding: 10px 16px;
     }
 
     .header-top {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       max-width: 540px;
       margin: 0 auto;
     }
 
     .app-title {
-      font-size: 1.15rem;
+      margin: 0;
+      font-size: 20px;
       font-weight: 800;
-      letter-spacing: 0.02em;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      line-height: 1.2;
     }
 
     .app-subtitle {
-      font-size: 0.72rem;
       display: block;
+      font-size: 12px;
       font-weight: 400;
-    }
-
-    .style-toggle {
-      display: inline-flex;
-      background: rgba(255, 255, 255, 0.18);
-      border-radius: 999px;
-      padding: 3px;
-      gap: 2px;
-      flex-shrink: 0;
-    }
-
-    .style-btn {
-      border: none;
-      background: transparent;
-      color: var(--accent-ink);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 6px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-      min-height: 34px;
-      transition: background 0.15s, color 0.15s;
-    }
-
-    .style-btn.active {
-      background: var(--surface);
-      color: var(--accent-text);
     }
 
     .container {
       max-width: 540px;
       margin: 0 auto;
-      padding: 12px 14px;
+      padding: 10px 14px;
     }
 
-    .notice-banner {
+    /* 上部：1行＋「詳しく」 */
+    .intro {
+      margin-bottom: 8px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    .intro summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 44px;
+      padding: 4px 12px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .intro summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .intro-more {
+      flex-shrink: 0;
+      font-weight: 700;
+      color: var(--accent-text);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .intro-more::after {
+      content: " ▼";
+      font-size: 11px;
+    }
+
+    .intro[open] .intro-more::after {
+      content: " ▲";
+    }
+
+    .intro-body {
+      padding: 0 12px 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .intro-body h2 {
+      font-size: 14px;
+      margin: 12px 0 4px;
+    }
+
+    .intro-body p {
+      margin: 4px 0;
+    }
+
+    .intro-body ul {
+      margin: 4px 0;
+      padding-left: 1.2em;
+    }
+
+    .intro-body a {
+      color: var(--accent-text);
+      font-weight: 700;
+    }
+
+    .notice {
       background: var(--wn);
       border: 1px solid var(--warn-border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 0.78rem;
-      color: var(--ink);
-      margin-bottom: 12px;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-top: 8px;
     }
 
+    /* 検索 */
     .search-box {
       position: relative;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .search-input {
       width: 100%;
-      padding: 12px 40px 12px 14px;
-      font-size: 1rem;
+      min-height: 48px;
+      padding: 10px 48px 10px 14px;
+      font-size: 16px;
       border: 1.5px solid var(--line);
       border-radius: var(--radius);
       background: var(--surface);
@@ -155,16 +207,16 @@
 
     .clear-btn {
       position: absolute;
-      right: 8px;
+      right: 2px;
       top: 50%;
       transform: translateY(-50%);
       border: none;
-      background: var(--paper);
+      background: transparent;
       color: var(--muted);
-      width: 28px;
-      height: 28px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      font-size: 0.9rem;
+      font-size: 16px;
       cursor: pointer;
       display: none;
       align-items: center;
@@ -175,47 +227,71 @@
       display: flex;
     }
 
-    .tabs {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 10px;
-      scrollbar-width: none;
-    }
-
-    .tabs::-webkit-scrollbar {
-      display: none;
-    }
-
-    .tab-btn {
-      flex-shrink: 0;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      min-height: 38px;
-    }
-
-    .tab-btn.active {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-color: var(--accent);
-    }
-
+    /* 件数・絞り込みの状態・方式の切りかえ */
     .result-meta {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 8px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
     }
 
+    .result-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      min-width: 0;
+    }
+
+    .filter-clear {
+      min-height: 44px;
+      padding: 0 10px;
+      border: 1px solid var(--accent);
+      border-radius: 99px;
+      background: var(--accent2);
+      color: var(--accent-text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .style-switch {
+      display: inline-flex;
+      gap: 4px;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+
+    .style-btn {
+      min-height: 44px;
+      padding: 0 12px;
+      border: 1px solid transparent;
+      border-radius: 99px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .style-btn[aria-pressed="true"] {
+      background: var(--accent2);
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+      color: var(--accent-text);
+    }
+
+    .style-btn[aria-pressed="true"]::before {
+      content: "✓ ";
+    }
+
+    /* プレーのカード：記号が主役 */
     .card-list {
       display: flex;
       flex-direction: column;
@@ -226,103 +302,319 @@
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 13px 14px;
+      padding: 8px 12px 12px;
       box-shadow: var(--shadow);
       cursor: pointer;
-      transition: transform 0.1s;
-    }
-
-    .play-card:active {
-      transform: scale(0.99);
     }
 
     .card-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 8px;
-      margin-bottom: 6px;
     }
 
     .cat-badge {
       display: inline-block;
-      font-size: 0.72rem;
+      font-size: 12px;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 6px;
       background: var(--paper);
+      border: 1px solid var(--line);
       color: var(--muted);
     }
 
     .fav-btn {
       border: none;
       background: transparent;
-      font-size: 1.3rem;
+      font-size: 22px;
       line-height: 1;
-      padding: 4px;
       cursor: pointer;
       color: var(--muted);
-      min-width: 34px;
-      min-height: 34px;
+      min-width: 44px;
+      min-height: 44px;
+      margin-right: -8px;
     }
 
     .fav-btn.active {
       color: var(--tsb-star);
     }
 
-    .card-title {
-      font-size: 1rem;
-      font-weight: 700;
-      margin: 0 0 8px 0;
-    }
-
-    .card-conclusion {
+    .sym-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      background: var(--accent2);
-      border-radius: 8px;
-      padding: 8px 10px;
-      gap: 8px;
+      justify-content: center;
+      gap: 8px 16px;
+      padding: 4px 0 6px;
     }
 
-    .symbol-pill {
+    .sym-big {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 1.05rem;
+      font-size: 28px;
       font-weight: 800;
-      color: var(--accent-text);
+      line-height: 1.2;
+      color: var(--ink);
+      text-align: center;
+      word-break: keep-all;
     }
 
-    .card-pos-preview {
-      font-size: 0.78rem;
-      color: var(--ink);
-      text-align: right;
+    .sym-dia {
+      flex-shrink: 0;
+      line-height: 0;
     }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.45;
+      margin: 0;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .card-open {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--accent-text);
+      text-align: center;
+    }
+
+    /* マス目の図（色だけでなく、進んだ塁は太い線と大きい丸で示す） */
+    .dg-bg { fill: var(--paper); stroke: var(--line); }
+    .dg-dia { fill: var(--surface); stroke: var(--muted); stroke-width: 1.5; }
+    .dg-run { stroke: var(--hit); stroke-width: 4; stroke-linecap: round; }
+    .dg-base { fill: var(--muted); }
+    .dg-base.on { fill: var(--hit); }
+    .dg-out { fill: var(--ink); font-size: 16px; font-weight: 800; }
+    .dg-label { fill: var(--accent-text); font-size: 11px; font-weight: 700; }
 
     .empty-state {
       text-align: center;
       background: var(--surface);
       border: 1px dashed var(--line);
       border-radius: var(--radius);
-      padding: 28px 16px;
+      padding: 24px 16px;
       color: var(--muted);
     }
 
     .empty-state button {
       margin-top: 12px;
+      min-height: 44px;
       border: 1px solid var(--accent);
       background: var(--accent2);
       color: var(--accent-text);
       font-weight: 700;
-      padding: 9px 16px;
-      border-radius: 8px;
+      padding: 0 16px;
+      border-radius: 10px;
       cursor: pointer;
     }
 
-    /* Modal */
-    .modal-backdrop {
+    /* 下の固定バー */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08);
+      padding: 6px 12px calc(6px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .bottom-bar-inner {
+      max-width: 540px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .bar-btn {
+      min-height: 56px;
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.25;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bar-btn small {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .bar-btn.filtered {
+      border-color: var(--accent);
+      background: var(--accent2);
+    }
+
+    .bar-btn.filtered small {
+      color: var(--accent-text);
+    }
+
+    /* 下から出る画面（絞り込み・守備番号） */
+    .sheet-backdrop {
       position: fixed;
       inset: 0;
+      z-index: 80;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .sheet-backdrop.open {
+      display: flex;
+    }
+
+    .sheet {
+      background: var(--surface);
+      color: var(--ink);
+      width: 100%;
+      max-width: 540px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 16px 16px 0 0;
+      padding: 12px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .sheet-head h2 {
+      font-size: 16px;
+      margin: 0;
+    }
+
+    .close-btn {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      min-height: 64px;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.3;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .filter-btn small {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background: var(--accent2);
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+      color: var(--accent-text);
+    }
+
+    .filter-btn[aria-pressed="true"] small {
+      color: var(--accent-text);
+    }
+
+    .filter-btn[aria-pressed="true"]::before {
+      content: "✓ 選択中";
+      font-size: 12px;
+    }
+
+    .field-wrap {
+      line-height: 0;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .field-wrap svg {
+      width: 100%;
+      height: auto;
+    }
+
+    .fd-grass { fill: var(--accent2); stroke: var(--line); }
+    .fd-dirt { fill: var(--wn); stroke: var(--warn-border); }
+    .fd-line { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+    .fd-base { fill: var(--surface); stroke: var(--muted); }
+    .fd-pos { fill: var(--surface); stroke: var(--accent); stroke-width: 2; }
+    .fd-num { fill: var(--accent-text); font-size: 17px; font-weight: 800; }
+    .fd-name { fill: var(--ink); font-size: 11px; font-weight: 700; }
+
+    .pos-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px 8px;
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: 14px;
+    }
+
+    .pos-list b {
+      display: inline-block;
+      min-width: 1.4em;
+      color: var(--accent-text);
+    }
+
+    .sheet-note {
+      margin: 10px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* プレーを開いた画面（下の固定バーは見えたまま） */
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px));
       background: rgba(15, 23, 42, 0.55);
       z-index: 50;
       display: none;
@@ -334,28 +626,15 @@
       display: flex;
     }
 
-    @media (min-width: 640px) {
-      .modal-backdrop.open {
-        align-items: center;
-        padding: 16px;
-      }
-    }
-
     .modal-sheet {
       background: var(--surface);
       width: 100%;
-      max-width: 640px;
-      max-height: 90vh;
+      max-width: 540px;
+      max-height: calc(100% - 16px);
       overflow-y: auto;
-      border-radius: 18px 18px 0 0;
-      padding: 18px 16px 28px;
+      border-radius: 16px 16px 0 0;
+      padding: 12px 16px 20px;
       box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.2);
-    }
-
-    @media (min-width: 640px) {
-      .modal-sheet {
-        border-radius: 16px;
-      }
     }
 
     .modal-header {
@@ -363,26 +642,57 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
 
     .modal-title {
-      font-size: 1.12rem;
+      font-size: 16px;
       font-weight: 800;
+      line-height: 1.45;
       margin: 4px 0 0;
     }
 
-    .close-modal-btn {
-      border: 1px solid var(--line);
-      background: var(--paper);
-      color: var(--ink);
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      font-size: 1.1rem;
+    .sym-hero {
+      background: var(--accent2);
+      border: 1px solid var(--tsb-accent-line);
+      border-radius: 12px;
+      padding: 10px 12px 12px;
+      margin-bottom: 10px;
+    }
+
+    .sym-hero-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sym-hero .sym-big {
+      font-size: 36px;
+    }
+
+    .sym-hero .sym-row {
+      padding: 8px 0;
+    }
+
+    .hero-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent-text);
+    }
+
+    .sym-detail {
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .sym-detail p {
+      margin: 4px 0 0;
+    }
+
+    .sym-detail .how {
       font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
     }
 
     .section-box {
@@ -392,50 +702,98 @@
       margin-bottom: 10px;
     }
 
-    .section-box.conclusion-box {
-      background: var(--accent2);
-      border-color: var(--tsb-accent-line);
-    }
-
     .section-label {
-      font-size: 0.74rem;
+      font-size: 13px;
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
       color: var(--accent-text);
       margin-bottom: 4px;
       display: block;
     }
 
-    .section-box.position-box .section-label {
-      color: var(--accent-text);
+    .section-box.what-happened-box {
+      background: var(--paper);
+    }
+
+    .section-box.what-happened-box .section-label {
+      color: var(--ink);
     }
 
     .section-box.reason-box .section-label {
       color: var(--tsb-reason);
     }
 
-    .big-symbol {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--accent-text);
-      margin: 2px 0 4px;
+    .situation-example-box {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--ink);
     }
 
-    .alt-style-note {
-      font-size: 0.8rem;
+    .detail-toggle-btn {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .collapsible-body {
+      margin-top: 8px;
+    }
+
+    .glossary-box {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--line);
+      font-size: 13px;
       color: var(--muted);
     }
 
-    .diagram-wrap {
-      display: flex;
-      justify-content: center;
-      margin: 10px 0 4px;
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 8px;
+    .glossary-item {
+      margin-top: 4px;
+    }
+
+    .section-box.runner-followup-box {
+      background: var(--tsb-info-bg);
+      border-color: var(--tsb-info-line);
+    }
+
+    .section-box.runner-followup-box .section-label {
+      color: var(--tsb-info-text);
+    }
+
+    .followup-steps {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 14px;
+    }
+
+    .followup-steps li {
+      margin-bottom: 5px;
+    }
+
+    .followup-link-btn {
+      margin-top: 8px;
+      min-height: 44px;
+      border: 1px solid var(--tsb-info-line);
+      background: var(--surface);
+      color: var(--tsb-info-text);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: left;
     }
 
     .modal-actions {
@@ -447,7 +805,7 @@
 
     .modal-share-msg {
       margin: 0;
-      font-size: 0.84rem;
+      font-size: 13px;
       color: var(--muted);
     }
 
@@ -468,14 +826,13 @@
     }
 
     .modal-fav-btn {
-      flex: 1;
-      min-height: 44px;
-      padding: 11px;
+      min-height: 48px;
+      padding: 10px;
       border-radius: 10px;
       border: 1px solid var(--line);
       background: var(--paper);
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 15px;
       cursor: pointer;
       color: var(--ink);
     }
@@ -486,341 +843,122 @@
       color: var(--ink);
     }
 
-
-    /* DugoutTools Brand Specification (TapScorebook) */
-    .dugout-bar {
-      background: #285C43;
-      color: #ffffff;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-      font-size: 0.78rem;
-    }
-
-    .dugout-bar-inner {
-      max-width: 540px;
-      margin: 0 auto;
-      padding: 8px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .dugout-brand-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .dugout-brand-mark {
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.86rem;
-    }
-
-    .dugout-tagline {
-      color: #f4f1e9;
-      font-size: 0.72rem;
-    }
-
-    .role-note {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 9px 12px;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .role-note a {
-      color: var(--accent-text);
-      font-weight: 700;
-    }
-
     .dugout-footer {
       max-width: 540px;
       margin: 24px auto 0;
       padding: 16px 14px;
       border-top: 1px solid var(--line);
-      font-size: 0.78rem;
+      font-size: 13px;
       color: var(--muted);
-    }
-
-    .situations-panel {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 10px 12px;
-      margin-bottom: 10px;
-      display: none;
-    }
-
-    .situations-panel.open {
-      display: block;
-    }
-
-    .situations-heading {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .situation-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .situation-chip {
-      border: 1px solid var(--line);
-      background: var(--paper);
-      color: var(--ink);
-      border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: left;
-      line-height: 1.35;
-    }
-
-    .situation-chip:hover,
-    .situation-chip.selected {
-      background: var(--accent2);
-      border-color: var(--accent);
-      color: var(--accent-text);
-    }
-
-    .section-box.what-happened-box {
-      background: var(--paper);
-      border-color: var(--line);
-    }
-
-    .section-box.what-happened-box .section-label {
-      color: var(--ink);
-    }
-
-    .situation-example-box {
-      margin-top: 8px;
-      padding: 8px 10px;
-      background: var(--surface);
-      border-left: 3px solid var(--accent);
-      border-radius: 6px;
-      font-size: 0.82rem;
-      color: var(--ink);
-    }
-
-    .conclusion-header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 4px;
-    }
-
-    .modal-style-switch {
-      display: inline-flex;
-      background: var(--surface);
-      border: 1px solid var(--tsb-accent-line);
-      border-radius: 999px;
-      padding: 2px;
-      gap: 2px;
-    }
-
-    .modal-style-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .modal-style-btn.active {
-      background: var(--accent);
-      color: var(--accent-ink);
-    }
-
-    .detail-toggle-btn {
-      width: 100%;
-      text-align: left;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 0.84rem;
-      font-weight: 700;
-      padding: 8px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-      margin-top: 4px;
-    }
-
-    .collapsible-body {
-      margin-top: 8px;
-    }
-
-    .glossary-box {
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--line);
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .glossary-item {
-      margin-top: 4px;
-    }
-
-
-    .section-box.runner-followup-box {
-      background: var(--tsb-info-bg);
-      border-color: var(--tsb-info-line);
-    }
-
-    .section-box.runner-followup-box .section-label {
-      color: var(--tsb-info-text);
-    }
-
-    .followup-steps {
-      margin: 8px 0 0;
-      padding-left: 18px;
-      font-size: 0.86rem;
-    }
-
-    .followup-steps li {
-      margin-bottom: 5px;
-    }
-
-    .followup-link-btn {
-      margin-top: 8px;
-      border: 1px solid var(--tsb-info-line);
-      background: var(--surface);
-      color: var(--tsb-info-text);
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 8px;
-      cursor: pointer;
     }
 
   </style>
 </head>
 <body>
 
-  <div class="dugout-bar" role="region" aria-label="DugoutTools ブランドナビゲーション">
-    <div class="dugout-bar-inner">
-      <div class="dugout-brand-row">
-        <span class="dugout-brand-mark">
-          <span>DugoutTools</span>
-        </span>
-        <span class="dugout-tagline">少年野球・中学野球の現場で使える、無料・登録不要のWebツールシリーズ。</span>
-      </div>
-    </div>
-  </div>
   <header>
     <div class="header-top">
+      <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2f7d4f"/><g transform="translate(9.24 9.24) scale(.711)"><rect fill="#fff" x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)"/><rect fill="#fff" x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)"/><rect fill="#fff" x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)"/><path fill="#1f2a22" d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z"/></g></svg>
       <div>
-        <div class="app-title"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2f7d4f"/><g transform="translate(9.24 9.24) scale(.711)"><rect fill="#fff" x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)"/><rect fill="#fff" x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)"/><rect fill="#fff" x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)"/><path fill="#1f2a22" d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z"/></g></svg>TapScorebook</div>
-        <span class="app-subtitle">迷ったプレーを3秒で逆引き</span>
+        <h1 class="app-title">TapScorebook</h1>
+        <span class="app-subtitle">DugoutTools</span>
       </div>
-      
     </div>
   </header>
 
   <main class="container">
-    <div class="role-note">
-      <strong>TapScorebook</strong> は「野球のスコアブックの書き方・記入方法を学ぶ」ための無料Webツールです。試合の記録・スコア管理・分析を行う場合は
-      <a href="https://yatti3g-byte.github.io/TapScore/">TapScore</a> をご利用ください。
-    </div>
-    <div class="notice-banner">
-      ※スコア記号は<strong>流派（早稲田式・慶應式）・連盟・チームごとに慣例や表記差</strong>があります。本ガイドは少年野球で広く使われる代表的な記入例です。最終的には所属チームのルールに合わせて記入してください。
-    </div>
+    <details class="intro" id="intro">
+      <summary><span>※記号の書き方は、流派やチームで違います</span><span class="intro-more">詳しく</span></summary>
+      <div class="intro-body">
+        <p><strong>TapScorebook</strong> は「野球のスコアブックの書き方・記入方法を学ぶ」ための無料Webツールです。試合の記録・スコア管理・分析を行う場合は
+          <a href="https://yatti3g-byte.github.io/TapScore/">TapScore</a> をご利用ください。</p>
+        <p class="notice">※スコア記号は<strong>流派（早稲田式・慶應式）・連盟・チームごとに慣例や表記差</strong>があります。本ガイドは少年野球で広く使われる代表的な記入例です。最終的には所属チームのルールに合わせて記入してください。</p>
+        <h2>画面の見方</h2>
+        <ul>
+          <li>カードの大きな文字が、スコアブックに書く記号です（例：E6＝遊撃手の失策）。横の図は、打者のマス目のどこに書くかの目安です。</li>
+          <li>記号の数字は守備番号です（1 投手〜9 右翼手）。下の「守備番号」を押すと、位置の図が出ます。</li>
+          <li>「早稲田式」「慶應式」を押すと、その方式の記号に切りかわります。カードを押すと、説明と書く場所が出ます。</li>
+        </ul>
+      </div>
+    </details>
 
     <div class="search-box">
       <input
         type="search"
         id="searchInput"
         class="search-input"
-        placeholder="例：振り逃げ、盗塁、バント、エラー、内野安打…"
+        placeholder="例：振り逃げ、盗塁、バント、E6…"
         aria-label="プレーを検索"
       />
       <button type="button" id="clearSearchBtn" class="clear-btn" aria-label="検索をクリア">✕</button>
     </div>
 
-    <nav class="tabs" id="categoryTabs" aria-label="状況から選ぶカテゴリ">
-      <button type="button" class="tab-btn active" data-cat="all">すべて (16)</button>
-      <button type="button" class="tab-btn" data-cat="fav">★ お気に入り</button>
-      <button type="button" class="tab-btn" data-cat="batted">バットで打った</button>
-      <button type="button" class="tab-btn" data-cat="strikeout">三振・フォアボール</button>
-      <button type="button" class="tab-btn" data-cat="runner">走者が動いた</button>
-      <button type="button" class="tab-btn" data-cat="sub">守備で起きたこと</button>
-    </nav>
-    <div id="situationsPanel" class="situations-panel" aria-label="具体的なプレー例から選ぶ"></div>
-
     <div class="result-meta">
-      <span id="resultCount">16件のプレーを表示中</span>
-      <span id="activeStyleLabel">表示：早稲田式目安</span>
+      <div class="result-left">
+        <span id="resultCount">16件</span>
+        <button type="button" class="filter-clear" id="filterClearBtn" hidden>✕ 絞り込みを解除</button>
+      </div>
+      <div class="style-switch" role="group" aria-label="記入の方式">
+        <button type="button" class="style-btn" data-style="waseda" aria-pressed="true">早稲田式</button>
+        <button type="button" class="style-btn" data-style="keio" aria-pressed="false">慶應式</button>
+      </div>
     </div>
 
-    <section class="card-list" id="cardList" aria-live="polite"></section>
+    <section class="card-list" id="cardList" aria-live="polite" aria-label="プレーの一覧"></section>
   </main>
 
-  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-sheet" id="modalSheet">
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-sheet" id="modalSheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-header">
         <div>
           <span class="cat-badge" id="modalCat">カテゴリ</span>
           <h2 class="modal-title" id="modalTitle">プレータイトル</h2>
         </div>
-        <button type="button" class="close-modal-btn" id="closeModalBtn" aria-label="閉じる">✕</button>
+        <button type="button" class="close-btn" id="closeModalBtn" aria-label="閉じる">✕</button>
+      </div>
+
+      <div class="sym-hero">
+        <div class="sym-hero-head">
+          <span class="hero-label" id="modalStyleName">書く記号（早稲田式）</span>
+          <div class="style-switch" role="group" aria-label="記入の方式">
+            <button type="button" class="style-btn" data-style="waseda" aria-pressed="true">早稲田式</button>
+            <button type="button" class="style-btn" data-style="keio" aria-pressed="false">慶應式</button>
+          </div>
+        </div>
+        <div class="sym-row">
+          <div class="sym-big" id="modalSymbol">記号</div>
+          <div class="sym-dia" id="modalDiagram"></div>
+        </div>
+        <div class="sym-detail">
+          <p class="how" id="modalHow"></p>
+          <p id="modalConclusionText"></p>
+          <p class="alt-style-note" id="modalAltStyle"></p>
+        </div>
       </div>
 
       <div class="section-box what-happened-box">
-        <span class="section-label">① 何が起きたか</span>
-        <div id="modalWhatHappened" style="font-size:0.93rem; font-weight:600;"></div>
+        <span class="section-label">何が起きたか</span>
+        <div id="modalWhatHappened" style="font-size:14px; font-weight:600;"></div>
         <div id="modalSituationExample" class="situation-example-box"></div>
       </div>
 
-      <div class="section-box conclusion-box">
-        <div class="conclusion-header-row">
-          <span class="section-label">② スコアブックへの記入例</span>
-          <div class="modal-style-switch" role="group" aria-label="記入スタイルの目安切替">
-            <button type="button" class="modal-style-btn active" data-style="waseda">早稲田式目安</button>
-            <button type="button" class="modal-style-btn" data-style="keio">慶應式目安</button>
-          </div>
-        </div>
-        <div class="big-symbol" id="modalSymbol">記号</div>
-        <div id="modalConclusionText" style="font-size:0.9rem;"></div>
-        <div class="alt-style-note" id="modalAltStyle"></div>
-      </div>
-
       <div class="section-box position-box">
-        <span class="section-label">③ どこに書くか</span>
-        <div id="modalPosition" style="font-size:0.9rem;"></div>
-        <div class="diagram-wrap" id="modalDiagram"></div>
+        <span class="section-label">どこに書くか</span>
+        <div id="modalPosition" style="font-size:14px;"></div>
       </div>
 
       <div class="section-box runner-followup-box" id="modalRunnerFollowupBox" hidden>
         <span class="section-label">続いて：ランナーはどう書く？</span>
-        <div id="modalRunnerFollowupLead" style="font-size:0.88rem;"></div>
+        <div id="modalRunnerFollowupLead" style="font-size:14px;"></div>
         <ul class="followup-steps" id="modalRunnerFollowupSteps"></ul>
         <button type="button" class="followup-link-btn" id="modalRelatedPlayBtn" hidden></button>
       </div>
 
       <div class="section-box reason-box">
-        <span class="section-label">④ なぜその記録になるか（補足）</span>
+        <span class="section-label">なぜその記録になるか（補足）</span>
         <button type="button" class="detail-toggle-btn" id="toggleReasonBtn" aria-expanded="false">判断の理由・用語の補足を見る ▼</button>
         <div id="modalReasonWrap" class="collapsible-body" hidden>
-          <div id="modalReason" style="font-size:0.88rem;"></div>
+          <div id="modalReason" style="font-size:14px;"></div>
           <div id="modalGlossaryBox" class="glossary-box"></div>
         </div>
       </div>
@@ -830,6 +968,58 @@
         <button type="button" class="modal-fav-btn" id="modalShareBtn">🔗 このプレーのリンクを送る</button>
         <p class="modal-share-msg" id="modalShareMsg" role="status" aria-live="polite"></p>
       </div>
+    </div>
+  </div>
+
+  <nav class="bottom-bar" aria-label="絞り込みと守備番号">
+    <div class="bottom-bar-inner">
+      <button type="button" class="bar-btn" id="filterBarBtn" aria-haspopup="dialog">絞り込み<small id="filterBarLabel">すべて</small></button>
+      <button type="button" class="bar-btn" id="posBarBtn" aria-haspopup="dialog">守備番号<small>1〜9の位置</small></button>
+    </div>
+  </nav>
+
+  <div class="sheet-backdrop" id="filterSheet">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="filterSheetTitle">
+      <div class="sheet-head">
+        <h2 id="filterSheetTitle">絞り込み</h2>
+        <button type="button" class="close-btn" data-close-sheet aria-label="絞り込みを閉じる">✕</button>
+      </div>
+      <div class="filter-grid" id="filterGrid"></div>
+    </div>
+  </div>
+
+  <div class="sheet-backdrop" id="posSheet">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="posSheetTitle">
+      <div class="sheet-head">
+        <h2 id="posSheetTitle">守備番号（1〜9）</h2>
+        <button type="button" class="close-btn" data-close-sheet aria-label="守備番号を閉じる">✕</button>
+      </div>
+      <div class="field-wrap">
+        <svg viewBox="0 0 320 320" role="img" aria-label="守備位置の図。1 投手、2 捕手、3 一塁手、4 二塁手、5 三塁手、6 遊撃手、7 左翼手、8 中堅手、9 右翼手">
+          <path class="fd-grass" d="M160 268 L18 126 A150 150 0 0 1 302 126 Z"/>
+          <polygon class="fd-dirt" points="160,276 238,198 160,120 82,198"/>
+          <path class="fd-line" d="M160 268 L18 126 M160 268 L302 126"/>
+          <rect class="fd-base" x="153" y="261" width="14" height="14" transform="rotate(45 160 268)"/>
+          <rect class="fd-base" x="225" y="190" width="12" height="12" transform="rotate(45 231 196)"/>
+          <rect class="fd-base" x="154" y="121" width="12" height="12" transform="rotate(45 160 127)"/>
+          <rect class="fd-base" x="83" y="190" width="12" height="12" transform="rotate(45 89 196)"/>
+          <circle class="fd-pos" cx="160" cy="196" r="16"/><text class="fd-num" x="160" y="202" text-anchor="middle">1</text><text class="fd-name" x="160" y="230" text-anchor="middle">投手</text>
+          <circle class="fd-pos" cx="160" cy="298" r="16"/><text class="fd-num" x="160" y="304" text-anchor="middle">2</text><text class="fd-name" x="202" y="303" text-anchor="middle">捕手</text>
+          <circle class="fd-pos" cx="252" cy="170" r="16"/><text class="fd-num" x="252" y="176" text-anchor="middle">3</text><text class="fd-name" x="276" y="204" text-anchor="middle">一塁手</text>
+          <circle class="fd-pos" cx="208" cy="132" r="16"/><text class="fd-num" x="208" y="138" text-anchor="middle">4</text><text class="fd-name" x="208" y="164" text-anchor="middle">二塁手</text>
+          <circle class="fd-pos" cx="68" cy="170" r="16"/><text class="fd-num" x="68" y="176" text-anchor="middle">5</text><text class="fd-name" x="44" y="204" text-anchor="middle">三塁手</text>
+          <circle class="fd-pos" cx="112" cy="132" r="16"/><text class="fd-num" x="112" y="138" text-anchor="middle">6</text><text class="fd-name" x="112" y="164" text-anchor="middle">遊撃手</text>
+          <circle class="fd-pos" cx="76" cy="90" r="16"/><text class="fd-num" x="76" y="96" text-anchor="middle">7</text><text class="fd-name" x="76" y="66" text-anchor="middle">左翼手</text>
+          <circle class="fd-pos" cx="160" cy="58" r="16"/><text class="fd-num" x="160" y="64" text-anchor="middle">8</text><text class="fd-name" x="160" y="90" text-anchor="middle">中堅手</text>
+          <circle class="fd-pos" cx="244" cy="90" r="16"/><text class="fd-num" x="244" y="96" text-anchor="middle">9</text><text class="fd-name" x="244" y="66" text-anchor="middle">右翼手</text>
+        </svg>
+      </div>
+      <ul class="pos-list">
+        <li><b>1</b>投手</li><li><b>2</b>捕手</li><li><b>3</b>一塁手</li>
+        <li><b>4</b>二塁手</li><li><b>5</b>三塁手</li><li><b>6</b>遊撃手</li>
+        <li><b>7</b>左翼手</li><li><b>8</b>中堅手</li><li><b>9</b>右翼手</li>
+      </ul>
+      <p class="sheet-note">記号の数字は守備番号です。例：E6＝遊撃手の失策、6-4-3＝遊撃手→二塁手→一塁手とボールが渡ったアウト。</p>
     </div>
   </div>
 
@@ -904,11 +1094,14 @@
       }
 
       // P0: 再レビュー反映済み全16項目の野球記録データ
+      // sym：カードと開いた画面に大きく出す「書く記号」（短い形）。symbols（書き方の説明）と図（diagram）から取り出したもの。
+      //      新しい書き方は作らない。例の数字（6・7・8 など）は symbols の例と同じ。
       // 各プレーの id は、URL の #id（プレーごとのリンク）に使う固定の値。
       // 並びや見出しを変えても id は変えない（送ったリンクが開けなくなるため）。新しいプレーには新しい id を付ける。
       const PLAYS = [
         {
           id: "infield-hit",
+          sym: { waseda: "― 6", keio: "1B 6" },
           plainSummary: 'バッターが打ったゴロが内野を抜けるか、野手が捕って一塁へ投げたけれどランナーの足が速くセーフになった場面です。',
           situationExample: '例：サードやショートが深いゴロをさばいて一塁へ投げたが、ギリギリ間に合わずセーフになった。',
           terms: [{'term': '安打（ヒット）', 'desc': '守備のミスではなく、打者の打撃や走力によって出塁できた記録です。'}],
@@ -927,6 +1120,7 @@
         },
         {
           id: "error-throwing",
+          sym: { waseda: "E6", keio: "6E" },
           plainSummary: '内野ゴロを捕った野手が、一塁へ投げるボールを逸らしたり暴投したりして、バッターがセーフになった場面です。',
           situationExample: '例：ショートがゴロを捕って一塁へ投げたが、送球が大きくそれてファーストが捕れずセーフになった。',
           terms: [{'term': '失策（エラー）', 'desc': '普通の守備でアウトにできたはずのプレーを、捕球や送球のミスで逃した記録です。'}],
@@ -945,6 +1139,7 @@
         },
         {
           id: "error-fly-drop",
+          sym: { waseda: "E7", keio: "7E" },
           plainSummary: '空中に上がったフライを、守っている野手がグラブで捕りきれず落としてしまった場面です。',
           situationExample: '例：レフトがフライの落下地点に入って構えたが、ボールを落としてバッターが一塁へ進んだ。',
           terms: [{'term': '捕球失策', 'desc': '打球を捕る守備動作のミスによって出塁や進塁を許した記録です。'}],
@@ -963,6 +1158,7 @@
         },
         {
           id: "fielders-choice",
+          sym: { waseda: "FC", keio: "FC" },
           runnerFollowup: {'lead': '野選（FC）は、**「バッターのマス」と「狙われた／進んだ先行ランナーのマス」の両方**をつなげて書きます。', 'steps': ['① バッターのマス：一塁へ進塁線を引き、処理した野手番号と「FC」（例：6FC）を書く。', '② 先行ランナーのマス：送球された先の塁へ進塁線を引き、いま打席に立っている打順番号を添える。', '③ 悪送球が絡んでさらに進塁した場合：送球ミスによる進塁があれば失策（E）の判断もあわせて確認する。'], 'relatedId': 'error-throwing', 'relatedLabel': '悪送球でセーフ／進塁した場合（送球失策）を見る ▶'},
           plainSummary: 'ゴロを捕った野手が、一塁のバッターではなく進んでいるランナーを狙って別の塁へ投げ、結果としてみんなセーフになった場面です。',
           situationExample: '例：1アウト一塁でショートゴロ。二塁のランナーをアウトにしようと二塁へ投げたが間に合わず、バッターも一塁でセーフになった。',
@@ -982,6 +1178,7 @@
         },
         {
           id: "unassisted-out",
+          sym: { waseda: "3", keio: "3" },
           plainSummary: 'ファーストがゴロを捕り、他の人に投げずに自分で一塁ベースを踏んでバッターをアウトにした場面です。',
           situationExample: '例：ファーストの近くに飛んだゴロをファーストが捕球し、そのまま一塁ベースを踏んで1アウトを取った。',
           terms: [{'term': '無補殺', 'desc': '他の野手からの送球を受けず、1人の野手だけでアウトを成立させた形です。'}],
@@ -1000,6 +1197,7 @@
         },
         {
           id: "strikeout-swinging-looking",
+          sym: { waseda: "SO / K", keio: "K" },
           plainSummary: 'バッターが3つ目のストライクを取られてアウトになった場面です（バットを振って空振りしたか、見逃したか）。',
           situationExample: '例：カウント2ストライクから、バッターが空振りした／ストライクを見逃して審判に三振を宣告された。',
           terms: [{'term': '空振り三振・見逃し三振', 'desc': '3ストライク目でアウトになった記録です。チームや流派で使う記号（K / SO など）が異なることがあります。'}],
@@ -1018,6 +1216,7 @@
         },
         {
           id: "dropped-third-strike",
+          sym: { waseda: "K＋WP/PB", keio: "K＋WP/PB" },
           runnerFollowup: {'lead': '振り逃げのあとは、**「バッターが一塁へ生きられたか／アウトになったか」と「塁上のランナーがいるか」**をつなげて確認します。', 'steps': ['① バッターのマス：まず三振記号（K/SO）を小さく書き、投手には奪三振を記録する。', '② 一塁へセーフになった場合：アウトカウントは書かず、ホーム〜一塁間に進塁線を引き、WP または PB を添える。', '③ 一塁でアウトになった場合：アウトカウントと送球番号（例：2-3）を書き、その打席で3アウト目になった場合は次の回の先頭打者に同じ打者が入る点に注意する。'], 'relatedId': 'wp-vs-pb', 'relatedLabel': 'WP（暴投）と PB（捕逸）の違いを詳しく見る ▶'},
           plainSummary: '3つ目のストライクになったボールをキャッチャーが正規に捕球できず、条件を満たしているためバッターが一塁へ走れる（または送球でアウトになる）場面です。',
           situationExample: '例：ノーアウトまたは1アウトで一塁が空いているとき（または2アウトのとき）、3ストライク目のボールをキャッチャーが止められず、バッターが一塁へ走った。',
@@ -1037,6 +1236,7 @@
         },
         {
           id: "walk-hbp",
+          sym: { waseda: "B / DB", keio: "BB / HBP" },
           plainSummary: 'ボールが4つになって一塁へ歩くか、投球がバッターに当たって一塁へ進む場面です。',
           situationExample: '例：4つ目のボールを見送ってフォアボールになった／打者にボールが当たってデッドボールになった。',
           terms: [{'term': '四球・死球', 'desc': 'それぞれフォアボール・デッドボールのことです。打数（打率の分母）には含まれません。'}],
@@ -1055,6 +1255,7 @@
         },
         {
           id: "stolen-base",
+          sym: { waseda: "S", keio: "SB" },
           plainSummary: 'ピッチャーが投げた隙に、ランナーが次の塁へ走ってセーフになった場面です。',
           situationExample: '例：一塁ランナーがピッチャーの投球に合わせてスタートし、キャッチャーの二塁送球より早く二塁へ到達した。',
           terms: [{'term': '盗塁', 'desc': '走者が自分の判断と走力で次の塁を奪うプレーです。'}],
@@ -1073,6 +1274,7 @@
         },
         {
           id: "wp-vs-pb",
+          sym: { waseda: "WP / PB", keio: "WP / PB" },
           plainSummary: 'キャッチャーがボールを後ろや横にそらした隙に、ランナーが次の塁へ進んだ場面です。',
           situationExample: '例：ランナーがいる場面で、キャッチャーがボールを止めきれず後ろにそらし、その間にランナーが二塁へ進んだ。',
           terms: [{'term': 'WP（ワイルドピッチ・暴投）', 'desc': 'キャッチャーが通常の守備努力では止められないほど大きく外れた投球による進塁です。'}, {'term': 'PB（パスボール・捕逸）', 'desc': 'キャッチャーが通常の守備努力で止められたはずの投球をそらしたり落としたりした進塁です。'}],
@@ -1091,6 +1293,7 @@
         },
         {
           id: "sacrifice-bunt",
+          sym: { waseda: "◇ 1-3", keio: "SH 1-3" },
           runnerFollowup: {'lead': '送りバントのあとは、**「進んだランナーのマス」に次塁への進塁線と打順番号**をつなげて書きます。', 'steps': ['① バッターのマス：アウトカウント（例：Ⅰ）、犠打の印、処理野手番号（例：1-3）を書く。', '② 先行ランナーのマス：次の塁（例：一塁→二塁）へ進塁線を引き、いま打席に立っている打順番号（例：③）を添える。', '③ もし先行走者が進塁先でアウトになった場合：犠打ではなく「野選（FC）」や「バントゴロアウト」の扱いになるため、その走者の進塁途中にアウト線と打順番号・アウトカウントを書く。'], 'relatedId': 'fielders-choice', 'relatedLabel': '先行走者が進塁先でアウト／全員セーフだった場合（野選）を見る ▶'},
           plainSummary: '0アウトまたは1アウトで、バッターがバントをしてランナーを進め、自分は一塁でアウトになった場面です。',
           situationExample: '例：1アウト一塁でバッターがバント。ピッチャーが捕って一塁へ投げバッターはアウトになり、一塁ランナーは二塁へ進んだ。',
@@ -1110,6 +1313,7 @@
         },
         {
           id: "sacrifice-fly",
+          sym: { waseda: "SF 8", keio: "SF 8" },
           runnerFollowup: {'lead': '犠牲フライのあとは、**「得点する三塁ランナーのマス」で三塁〜本塁の進塁線と得点印**をつなげます。', 'steps': ['① バッターのマス：0死または1死のフライアウトとして、犠飛記号・捕球野手番号（例：8）・アウトカウントを書く。', '② 三塁ランナーのマス：捕球後にタッチアップして三塁〜本塁へ進塁線を引き、その打席の打順番号と得点印（例：●）を記入する。', '③ 他のランナーがいる場合：別塁へ進んだランナーがいれば、その走者のマスにも同じ打順番号で進塁線を引く。'], 'relatedId': 'runner-out-on-base', 'relatedLabel': 'タッチアップで本塁へ突入してアウトになった場合を見る ▶'},
           plainSummary: '0アウトまたは1アウトの外野フライで、三塁ランナーがベースを離れずに待ち、捕球されたあとに走り出してホームへ帰ってきた場面です。',
           situationExample: '例：1アウト三塁でセンターフライ。センターが捕ったのを見て三塁ランナーがスタートし、ホームインして1点が入った。',
@@ -1129,6 +1333,7 @@
         },
         {
           id: "double-play",
+          sym: { waseda: "6-4-3 DP", keio: "6-4-3 DP" },
           runnerFollowup: {'lead': 'ダブルプレーは、**「先にアウトになったランナーのマス」→「打者のマス」の順**でアウトカウントをつなぐと整理しやすくなります。', 'steps': ['① 先行ランナーのマス（例：一塁走者）：一塁〜二塁の途中で進塁線を止め、先行したアウトカウント（例：Ⅰ）と打順番号を書く。', '② バッターのマス：2つ目のアウトカウント（例：Ⅱ）と、関わった野手番号＋DP（例：6-4-3 DP）を書く。', '③ 三塁走者が本塁へ帰ってきた場合：無死一・三塁などで本塁生還が絡むときは、三塁〜本塁の進塁線と得点印（ただし打点がつくかどうかの条件に注意）を走者マスに書く。'], 'relatedId': 'runner-out-on-base', 'relatedLabel': '塁間でアウトになった場合の書き方を見る ▶'},
           plainSummary: '1つの打球で、ランナーとバッターの2人が続けてアウトになった場面です。',
           situationExample: '例：1アウト一塁でショートゴロ。ショートが二塁へ投げて一塁ランナーをアウトにし、セカンドから一塁へ送球してバッターもアウトになった。',
@@ -1148,6 +1353,7 @@
         },
         {
           id: "runner-out-on-base",
+          sym: { waseda: "2-6", keio: "CS 2-6" },
           plainSummary: '塁と塁の間でランナーがタッチされたり、牽制や送球でアウトになった場面です。',
           situationExample: '例：一塁ランナーが二塁へ走ったが、キャッチャーからショートへ送球されて二塁手前でタッチアウトになった。',
           terms: [{'term': '盗塁死・牽制アウト', 'desc': '走塁中に次の塁へ進む途中や帰塁のタイミングでアウトになった記録です。'}],
@@ -1166,6 +1372,7 @@
         },
         {
           id: "position-swap",
+          sym: { waseda: "1 / 3", keio: "1 → 3" },
           plainSummary: '新しい選手は入らず、今いる選手同士で守るポジションだけを入れ替えた場面です。',
           situationExample: '例：ピッチャーとファーストが守備位置だけを交換して試合を続けた（打順は変わらない）。',
           terms: [{'term': '守備位置の変更', 'desc': '選手の交代ではなくポジションの入れ替えなので、打順表の順番は変わりません。'}],
@@ -1184,6 +1391,7 @@
         },
         {
           id: "pinch-hitter",
+          sym: { waseda: "PH", keio: "PH" },
           plainSummary: 'バッターの代わりにベンチから別の選手が出て打席に立ち、そのまま守備についた場面です。',
           situationExample: '例：7番バッターの打席で代打の選手が登場し、そのまま次の回から守備についた。',
           terms: [{'term': '代打（PH）', 'desc': '打者の代わりに打席に入る交代のことです。打順の枠はそのまま引き継ぎます。'}],
@@ -1242,21 +1450,39 @@
         activeModalId: null
       };
 
+      const CATEGORIES = [
+        { id: "all", label: "すべて" },
+        { id: "fav", label: "★ お気に入り" },
+        { id: "batted", label: "バットで打った" },
+        { id: "strikeout", label: "三振・フォアボール" },
+        { id: "runner", label: "走者が動いた" },
+        { id: "sub", label: "守備で起きたこと" }
+      ];
+      const STYLE_NAMES = { waseda: "早稲田式", keio: "慶應式" };
+
       const cardListEl = document.getElementById("cardList");
       const searchInputEl = document.getElementById("searchInput");
       const clearSearchBtnEl = document.getElementById("clearSearchBtn");
       const resultCountEl = document.getElementById("resultCount");
-      const activeStyleLabelEl = document.getElementById("activeStyleLabel");
-      const situationsPanelEl = document.getElementById("situationsPanel");
-      const tabBtns = document.querySelectorAll(".tab-btn");
+      const filterClearBtnEl = document.getElementById("filterClearBtn");
+      const styleBtns = document.querySelectorAll(".style-btn");
+
+      const filterBarBtnEl = document.getElementById("filterBarBtn");
+      const filterBarLabelEl = document.getElementById("filterBarLabel");
+      const posBarBtnEl = document.getElementById("posBarBtn");
+      const filterSheetEl = document.getElementById("filterSheet");
+      const filterGridEl = document.getElementById("filterGrid");
+      const posSheetEl = document.getElementById("posSheet");
 
       const modalBackdropEl = document.getElementById("modalBackdrop");
       const closeModalBtnEl = document.getElementById("closeModalBtn");
       const modalCatEl = document.getElementById("modalCat");
       const modalTitleEl = document.getElementById("modalTitle");
+      const modalStyleNameEl = document.getElementById("modalStyleName");
       const modalWhatHappenedEl = document.getElementById("modalWhatHappened");
       const modalSituationExampleEl = document.getElementById("modalSituationExample");
       const modalSymbolEl = document.getElementById("modalSymbol");
+      const modalHowEl = document.getElementById("modalHow");
       const modalConclusionTextEl = document.getElementById("modalConclusionText");
       const modalAltStyleEl = document.getElementById("modalAltStyle");
       const modalPositionEl = document.getElementById("modalPosition");
@@ -1274,9 +1500,12 @@
       const modalShareBtnEl = document.getElementById("modalShareBtn");
       const modalShareMsgEl = document.getElementById("modalShareMsg");
       const PAGE_URL = "https://yatti3g-byte.github.io/TapScorebook/";
-      const modalStyleBtns = document.querySelectorAll(".modal-style-btn");
 
-      let selectedPlayId = null;
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
 
       function isFav(id) {
         return state.favorites.indexOf(id) !== -1;
@@ -1299,85 +1528,55 @@
         }
       }
 
-      function buildDiamondSvg(diagram) {
+      function symOf(play) {
+        return play.sym[state.style];
+      }
+
+      // マス目の図。進んだ塁は「赤い太線＋大きい丸」で示す（色だけに頼らない）。small はカード用（文字なし）
+      function buildDiamondSvg(diagram, small) {
         const bases = diagram && Array.isArray(diagram.bases) ? diagram.bases : [];
         const has1 = bases.indexOf(1) !== -1;
         const has2 = bases.indexOf(2) !== -1;
         const label = diagram && diagram.label ? diagram.label : "";
         const out = diagram && diagram.out ? diagram.out : "";
-
+        const w = small ? 88 : 150;
+        const h = small ? 70 : 120;
+        const desc = "マス目の図：" + (has2 ? "二塁まで進塁" : has1 ? "一塁まで進塁" : "進塁なし") + (out ? "、アウト" + out : "") + (label && !small ? "、記入「" + label + "」" : "");
         return `
-          <svg width="150" height="120" viewBox="0 0 150 120" aria-label="スコアブック記入イメージ図">
-            <rect x="4" y="4" width="142" height="112" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
-            <polygon points="60,16 104,60 60,104 16,60" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
-            ${has1 ? '<line x1="60" y1="104" x2="104" y2="60" stroke="#cf222e" stroke-width="3.2" stroke-linecap="round" />' : ""}
-            ${has2 ? '<line x1="104" y1="60" x2="60" y2="16" stroke="#cf222e" stroke-width="3.2" stroke-linecap="round" />' : ""}
-            <circle cx="60" cy="104" r="3" fill="#475569" />
-            <circle cx="104" cy="60" r="3.5" fill="${has1 ? "#cf222e" : "#94a3b8"}" />
-            <circle cx="60" cy="16" r="3.5" fill="${has2 ? "#cf222e" : "#94a3b8"}" />
-            <circle cx="16" cy="60" r="3" fill="#94a3b8" />
-            ${out ? `<text x="60" y="65" text-anchor="middle" font-size="16" font-weight="800" fill="#1f2328">${out}</text>` : ""}
-            <text x="112" y="106" text-anchor="end" font-size="11" font-weight="700" fill="#1b5e20">${label}</text>
+          <svg width="${w}" height="${h}" viewBox="0 0 150 120" role="img" aria-label="${esc(desc)}">
+            <rect class="dg-bg" x="4" y="4" width="142" height="112" rx="8" />
+            <polygon class="dg-dia" points="60,16 104,60 60,104 16,60" />
+            ${has1 ? '<line class="dg-run" x1="60" y1="104" x2="104" y2="60" />' : ""}
+            ${has2 ? '<line class="dg-run" x1="104" y1="60" x2="60" y2="16" />' : ""}
+            <circle class="dg-base" cx="60" cy="104" r="3" />
+            <circle class="dg-base${has1 ? " on" : ""}" cx="104" cy="60" r="${has1 ? 6 : 3.5}" />
+            <circle class="dg-base${has2 ? " on" : ""}" cx="60" cy="16" r="${has2 ? 6 : 3.5}" />
+            <circle class="dg-base" cx="16" cy="60" r="3" />
+            ${out ? `<text class="dg-out" x="60" y="65" text-anchor="middle">${out}</text>` : ""}
+            ${label && !small ? `<text class="dg-label" x="112" y="106" text-anchor="end">${esc(label)}</text>` : ""}
           </svg>
         `;
       }
 
-      function getCategoryPlays(category) {
-        if (category === "fav") {
-          return PLAYS.filter(function (play) { return isFav(play.id); });
-        }
-        if (category === "all") {
-          return PLAYS;
-        }
-        return PLAYS.filter(function (play) { return play.category === category; });
+      function categoryLabel(id) {
+        const c = CATEGORIES.find(function (x) { return x.id === id; });
+        return c ? c.label : "すべて";
       }
 
-      function renderSituationsPanel() {
-        if (state.category === "all") {
-          situationsPanelEl.classList.remove("open");
-          situationsPanelEl.innerHTML = "";
-          return;
-        }
-        const catPlays = getCategoryPlays(state.category);
-        const activeTabBtn = Array.prototype.find.call(tabBtns, function (b) {
-          return b.getAttribute("data-cat") === state.category;
-        });
-        const labelText = activeTabBtn ? activeTabBtn.textContent : "この状況";
-
-        if (catPlays.length === 0) {
-          situationsPanelEl.classList.add("open");
-          situationsPanelEl.innerHTML = `
-            <div class="situations-heading">${labelText}の具体的なプレー例</div>
-            <div style="font-size:0.82rem; color:var(--muted);">まだ登録されたプレーがありません。</div>
-          `;
-          return;
-        }
-
-        const chipsHtml = catPlays.map(function (play) {
-          const isSel = selectedPlayId === play.id;
-          return `<button type="button" class="situation-chip ${isSel ? "selected" : ""}" data-pick-id="${play.id}">${play.title}</button>`;
-        }).join("");
-
-        situationsPanelEl.classList.add("open");
-        situationsPanelEl.innerHTML = `
-          <div class="situations-heading">「${labelText}」の具体的なプレー例（タップで詳しく見る）</div>
-          <div class="situation-chips">${chipsHtml}</div>
-        `;
+      function categoryCount(id) {
+        if (id === "all") return PLAYS.length;
+        if (id === "fav") return state.favorites.length;
+        return PLAYS.filter(function (p) { return p.category === id; }).length;
       }
 
       function getFilteredPlays() {
         const q = state.query.trim().toLowerCase();
         return PLAYS.filter(function (play) {
-          if (selectedPlayId && play.id !== selectedPlayId) {
+          if (state.category === "fav" && !isFav(play.id)) {
             return false;
           }
-          if (!selectedPlayId) {
-            if (state.category === "fav" && !isFav(play.id)) {
-              return false;
-            }
-            if (state.category !== "all" && state.category !== "fav" && play.category !== state.category) {
-              return false;
-            }
+          if (state.category !== "all" && state.category !== "fav" && play.category !== state.category) {
+            return false;
           }
           if (!q) {
             return true;
@@ -1392,6 +1591,8 @@
             play.situationExample || "",
             termsText,
             play.keywords,
+            play.sym.waseda,
+            play.sym.keio,
             play.symbols.waseda,
             play.symbols.keio,
             play.conclusionText,
@@ -1402,74 +1603,82 @@
       }
 
       function updateStyleUI() {
-        modalStyleBtns.forEach(function (btn) {
-          const active = btn.getAttribute("data-style") === state.style;
-          btn.classList.toggle("active", active);
-          btn.setAttribute("aria-pressed", active ? "true" : "false");
+        styleBtns.forEach(function (btn) {
+          btn.setAttribute("aria-pressed", btn.getAttribute("data-style") === state.style ? "true" : "false");
         });
-        activeStyleLabelEl.textContent = "目安：" + (state.style === "waseda" ? "早稲田式" : "慶應式");
+      }
+
+      function updateFilterUI() {
+        const filtered = state.category !== "all";
+        filterBarLabelEl.textContent = categoryLabel(state.category);
+        filterBarBtnEl.classList.toggle("filtered", filtered);
+        filterBarBtnEl.setAttribute("aria-label", "絞り込み（いま：" + categoryLabel(state.category) + "）");
+        filterClearBtnEl.hidden = !filtered;
+        filterGridEl.innerHTML = CATEGORIES.map(function (c) {
+          const on = c.id === state.category;
+          return `<button type="button" class="filter-btn" data-cat="${c.id}" aria-pressed="${on ? "true" : "false"}">${esc(c.label)}<small>${categoryCount(c.id)}件</small></button>`;
+        }).join("");
+      }
+
+      function setCategory(cat) {
+        state.category = CATEGORIES.some(function (c) { return c.id === cat; }) ? cat : "all";
+        renderList();
+      }
+
+      function clearFilters() {
+        state.query = "";
+        state.category = "all";
+        searchInputEl.value = "";
+        clearSearchBtnEl.classList.remove("visible");
+        renderList();
       }
 
       function renderList() {
-        renderSituationsPanel();
+        updateFilterUI();
         const items = getFilteredPlays();
-        resultCountEl.textContent = items.length + "件のプレーを表示中";
+        resultCountEl.textContent = (state.category === "all" ? "" : categoryLabel(state.category) + "：") + items.length + "件";
 
         if (items.length === 0) {
           cardListEl.innerHTML = `
             <div class="empty-state">
               <div style="font-weight:700; color:var(--ink); margin-bottom:4px;">該当するプレーが見つかりませんでした</div>
-              <div style="font-size:0.84rem;">別の言葉（例：バント、走った、そらした、三振、エラー）で探すか、絞り込みを解除してください。</div>
+              <div style="font-size:13px;">別の言葉（例：バント、走った、そらした、三振、エラー）で探すか、絞り込みを解除してください。</div>
               <button type="button" id="resetFilterBtn">すべて表示する</button>
             </div>
           `;
-          const resetBtn = document.getElementById("resetFilterBtn");
-          if (resetBtn) {
-            resetBtn.addEventListener("click", function () {
-              state.query = "";
-              state.category = "all";
-              selectedPlayId = null;
-              searchInputEl.value = "";
-              clearSearchBtnEl.classList.remove("visible");
-              tabBtns.forEach(function (t) {
-                t.classList.toggle("active", t.getAttribute("data-cat") === "all");
-              });
-              renderList();
-            });
-          }
+          document.getElementById("resetFilterBtn").addEventListener("click", clearFilters);
           return;
         }
 
-        const html = items.map(function (play) {
+        cardListEl.innerHTML = items.map(function (play) {
           const favActive = isFav(play.id);
-          const symbolText = play.symbols[state.style];
           return `
-            <article class="play-card" data-id="${play.id}" tabindex="0" role="button" aria-label="${play.title}の詳細を開く">
+            <article class="play-card" data-id="${play.id}" tabindex="0" role="button" aria-label="${esc(play.title)}。記号 ${esc(symOf(play))}。詳細を開く">
               <div class="card-top">
                 <span class="cat-badge">${play.catLabel}</span>
                 <button
                   type="button"
                   class="fav-btn ${favActive ? "active" : ""}"
                   data-fav-id="${play.id}"
-                  aria-label="${favActive ? "お気に入り解除" : "お気に入り登録"}"
+                  aria-pressed="${favActive ? "true" : "false"}"
+                  aria-label="${favActive ? "お気に入りから外す" : "お気に入りに追加"}"
                 >${favActive ? "★" : "☆"}</button>
               </div>
-              <h3 class="card-title">${play.title}</h3>
-              ${play.plainSummary ? `<p style="margin:0 0 8px; font-size:0.84rem; color:var(--muted);">${play.plainSummary}</p>` : ""}
-              <div class="card-conclusion">
-                <span class="symbol-pill">${symbolText}</span>
-                <span class="card-pos-preview">書き方を見る ▶</span>
+              <div class="sym-row">
+                <div class="sym-big">${esc(symOf(play))}</div>
+                <div class="sym-dia">${buildDiamondSvg(play.diagram, true)}</div>
               </div>
+              <h3 class="card-title">${play.title}</h3>
+              <span class="card-open" aria-hidden="true">書き方を見る ▶</span>
             </article>
           `;
         }).join("");
-
-        cardListEl.innerHTML = html;
       }
 
       function updateModalFavButton(id) {
         const fav = isFav(id);
         modalFavBtnEl.classList.toggle("active", fav);
+        modalFavBtnEl.setAttribute("aria-pressed", fav ? "true" : "false");
         modalFavBtnEl.textContent = fav ? "★ お気に入り登録済み（解除する）" : "☆ お気に入りに追加";
       }
 
@@ -1481,15 +1690,30 @@
         modalReasonWrapEl.hidden = !expanded;
       }
 
+      function fillModalSymbol(play) {
+        const altStyle = state.style === "waseda" ? "keio" : "waseda";
+        modalStyleNameEl.textContent = "書く記号（" + STYLE_NAMES[state.style] + "）";
+        modalSymbolEl.textContent = symOf(play);
+        modalDiagramEl.innerHTML = buildDiamondSvg(play.diagram, false);
+        modalHowEl.textContent = "書き方：" + play.symbols[state.style];
+        modalConclusionTextEl.textContent = play.conclusionText;
+        modalAltStyleEl.textContent = "別の目安（" + STYLE_NAMES[altStyle] + "）：" + play.symbols[altStyle];
+      }
+
       function openModal(id) {
         const play = PLAYS.find(function (p) { return p.id === id; });
         if (!play) return;
+        const wasOpen = modalBackdropEl.classList.contains("open");
 
         state.activeModalId = id;
         modalCatEl.textContent = play.catLabel;
         modalTitleEl.textContent = play.title;
 
-        // ① 何が起きたか
+        // 書く記号（主役）
+        updateStyleUI();
+        fillModalSymbol(play);
+
+        // 何が起きたか
         modalWhatHappenedEl.textContent = play.plainSummary || play.title;
         if (play.situationExample) {
           modalSituationExampleEl.style.display = "block";
@@ -1499,18 +1723,8 @@
           modalSituationExampleEl.textContent = "";
         }
 
-        // ② スコアブックへの記入例
-        updateStyleUI();
-        modalSymbolEl.textContent = play.symbols[state.style];
-        modalConclusionTextEl.textContent = play.conclusionText;
-
-        const altStyleName = state.style === "waseda" ? "慶應式目安" : "早稲田式目安";
-        const altSymbol = state.style === "waseda" ? play.symbols.keio : play.symbols.waseda;
-        modalAltStyleEl.textContent = "別の目安（" + altStyleName + "）：" + altSymbol;
-
-        // ③ どこに書くか
+        // どこに書くか
         modalPositionEl.textContent = play.position;
-        modalDiagramEl.innerHTML = buildDiamondSvg(play.diagram);
 
         // 続いて：ランナーはどう書く？（複雑パターン連動）
         if (play.runnerFollowup && Array.isArray(play.runnerFollowup.steps)) {
@@ -1535,7 +1749,7 @@
           modalRelatedPlayBtnEl.hidden = true;
         }
 
-        // ④ なぜその記録になるか（段階表示）
+        // なぜその記録になるか（段階表示）
         modalReasonEl.textContent = play.reason;
         if (Array.isArray(play.terms) && play.terms.length > 0) {
           modalGlossaryBoxEl.style.display = "block";
@@ -1553,12 +1767,44 @@
         modalShareMsgEl.textContent = "";
         setHash(id);
         modalBackdropEl.classList.add("open");
+        document.getElementById("modalSheet").scrollTop = 0;
+        if (!wasOpen) {
+          lastFocus = document.activeElement;
+          closeModalBtnEl.focus({ preventScroll: true });
+        }
       }
+
+      let lastFocus = null;
 
       function closeModal() {
         state.activeModalId = null;
         modalBackdropEl.classList.remove("open");
         setHash("");
+        if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
+        lastFocus = null;
+      }
+
+      // 下から出る画面（絞り込み・守備番号）。どの画面からでも開ける
+      let sheetOpener = null;
+      function openSheet(el, opener) {
+        closeSheets(false);
+        sheetOpener = opener || document.activeElement;
+        el.classList.add("open");
+        const c = el.querySelector("[data-close-sheet]");
+        if (c) c.focus({ preventScroll: true });
+      }
+
+      function closeSheets(restoreFocus) {
+        let was = false;
+        [filterSheetEl, posSheetEl].forEach(function (el) {
+          if (el.classList.contains("open")) was = true;
+          el.classList.remove("open");
+        });
+        if (was && restoreFocus !== false && sheetOpener && document.contains(sheetOpener)) {
+          sheetOpener.focus({ preventScroll: true });
+        }
+        if (restoreFocus !== false) sheetOpener = null;
+        return was;
       }
 
       // URL の #id：開いているプレーを表す（履歴は増やさない）
@@ -1578,16 +1824,9 @@
         if (!id || !VALID_PLAY_IDS.has(id)) return false;
         const visible = getFilteredPlays().some(function (p) { return p.id === id; });
         if (!visible) {
-          state.query = "";
-          state.category = "all";
-          selectedPlayId = null;
-          searchInputEl.value = "";
-          clearSearchBtnEl.classList.remove("visible");
-          tabBtns.forEach(function (t) {
-            t.classList.toggle("active", t.getAttribute("data-cat") === "all");
-          });
-          renderList();
+          clearFilters();
         }
+        closeSheets(false);
         const card = cardListEl.querySelector('[data-id="' + id + '"]');
         if (card && card.scrollIntoView) card.scrollIntoView({ block: "center" });
         openModal(id);
@@ -1641,45 +1880,23 @@
         }
       }
 
-      situationsPanelEl.addEventListener("click", function (e) {
-        const chip = e.target.closest("[data-pick-id]");
-        if (!chip) return;
-        const pickedId = chip.getAttribute("data-pick-id");
-        selectedPlayId = selectedPlayId === pickedId ? null : pickedId;
-        renderList();
-        if (selectedPlayId) {
-          openModal(selectedPlayId);
-        }
-      });
-
-      modalStyleBtns.forEach(function (btn) {
+      // 方式（早稲田式・慶應式）の切りかえ：一覧と開いた画面の両方にある
+      styleBtns.forEach(function (btn) {
         btn.addEventListener("click", function () {
           const nextStyle = btn.getAttribute("data-style");
-          if (!isValidStyle(nextStyle)) return;
+          if (!isValidStyle(nextStyle) || nextStyle === state.style) return;
           state.style = nextStyle;
           writeSafeJson("tapscorebook_style", state.style);
           updateStyleUI();
           renderList();
-          if (state.activeModalId) {
-            openModal(state.activeModalId);
-          }
+          const play = state.activeModalId && PLAYS.find(function (p) { return p.id === state.activeModalId; });
+          if (play) fillModalSymbol(play);
         });
       });
 
       toggleReasonBtnEl.addEventListener("click", function () {
         const currentlyExpanded = toggleReasonBtnEl.getAttribute("aria-expanded") === "true";
         setReasonExpanded(!currentlyExpanded);
-      });
-
-      tabBtns.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          state.category = btn.getAttribute("data-cat") || "all";
-          selectedPlayId = null;
-          tabBtns.forEach(function (t) {
-            t.classList.toggle("active", t === btn);
-          });
-          renderList();
-        });
       });
 
       searchInputEl.addEventListener("input", function () {
@@ -1696,6 +1913,10 @@
         renderList();
       });
 
+      filterClearBtnEl.addEventListener("click", function () {
+        setCategory("all");
+      });
+
       cardListEl.addEventListener("click", function (e) {
         const favBtn = e.target.closest("[data-fav-id]");
         if (favBtn) {
@@ -1710,6 +1931,7 @@
       });
 
       cardListEl.addEventListener("keydown", function (e) {
+        if (e.target.closest("[data-fav-id]")) return;
         if (e.key === "Enter" || e.key === " ") {
           const card = e.target.closest("[data-id]");
           if (card) {
@@ -1726,19 +1948,37 @@
         }
       });
 
+      // 下の固定バー
+      filterBarBtnEl.addEventListener("click", function () {
+        updateFilterUI();
+        openSheet(filterSheetEl, filterBarBtnEl);
+      });
+      posBarBtnEl.addEventListener("click", function () {
+        openSheet(posSheetEl, posBarBtnEl);
+      });
+      filterGridEl.addEventListener("click", function (e) {
+        const b = e.target.closest("[data-cat]");
+        if (!b) return;
+        if (state.activeModalId) closeModal();
+        setCategory(b.getAttribute("data-cat"));
+        closeSheets();
+        window.scrollTo(0, 0);
+      });
+      [filterSheetEl, posSheetEl].forEach(function (el) {
+        el.addEventListener("click", function (e) {
+          if (e.target === el || e.target.closest("[data-close-sheet]")) closeSheets();
+        });
+      });
+
       document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && state.activeModalId) {
-          closeModal();
-        }
+        if (e.key !== "Escape") return;
+        if (closeSheets()) return;
+        if (state.activeModalId) closeModal();
       });
 
       modalRelatedPlayBtnEl.addEventListener("click", function () {
         if (currentRelatedPlayId) {
-          selectedPlayId = currentRelatedPlayId;
-          renderList();
           openModal(currentRelatedPlayId);
-          const sheet = document.getElementById("modalSheet");
-          if (sheet) sheet.scrollTop = 0;
         }
       });
 
@@ -1763,7 +2003,7 @@
   </script>
   <div class="dugout-footer">
     <p>※表示設定・お気に入りはブラウザの保存領域（利用不可時は画面内のみ）に保持され、外部サーバーへの送信は行いません。</p>
-    <div id="dt-series" data-version="1.0"></div>
+    <div id="dt-series" data-version="1.1"></div>
   </div>
 <script src="/shared/series.js" defer></script>
 </body>
