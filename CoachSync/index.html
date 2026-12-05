@@ -362,7 +362,7 @@
             同時並行ステーション設計ボード（各班のメニュー・統一基準・声かけ）
           </h2>
           <p class="text-xs text-muted mt-0.5">
-            同じ時間枠で各班が並行して練習し、時間ごとにローテーションします。<strong>「段階（Step）」</strong>を切り替えると次のレベルアップ基準に変化します。
+            同じ時間枠で各班が並行して練習し、時間ごとにローテーションします。<strong>「段階」</strong>を切り替えると、指導ポイントや声かけが次の段階の文に変わります。
           </p>
         </div>
       </div>
@@ -395,12 +395,12 @@
             <button type="button" onclick="setRating('△ 要継続反復')" data-val="△ 要継続反復" class="rating-btn text-xs px-2 py-1 rounded-lg border border-line hover:bg-wn font-bold">△ 継続</button>
           </div>
         </div>
-        <textarea id="reflection-note" rows="3" oninput="updateState()" placeholder="練習後に記録：選手同士の声かけは機能したか？次回どのステーションをStep2へ上げるか？" class="w-full rounded-xl border border-line p-3 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-accent"></textarea>
+        <textarea id="reflection-note" rows="3" oninput="updateState()" placeholder="練習後に記録：選手同士の声かけは機能したか？次回どの班を段階2へ上げるか？" class="w-full rounded-xl border border-line p-3 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-accent"></textarea>
       </div>
     </section>
 
     <p class="cs-data" style="margin:24px 0 0;font-size:13px;line-height:1.6;color:var(--muted);text-align:center">保存したプランは、この端末のブラウザ（localStorage）にだけ残ります。外に出るのは、「LINE共有コピー」でコピーした文を自分で貼ったときと、印刷したときだけです。手順やよくある質問は<a href="help.html" style="color:var(--accent-text)">使い方ページ</a>にまとめています。</p>
-    <div id="dt-series" data-version="1.1"></div>
+    <div id="dt-series" data-version="1.2"></div>
   </main>
 
   <datalist id="pre-candidates"><option value="ウォームアップ"></option><option value="ランニング"></option><option value="キャッチボール"></option><option value="シートノック"></option></datalist>
@@ -462,34 +462,34 @@
 
   <script>
     // =========================================================================
-    // 1. 意図的練習ドリル図鑑データベース（Step1〜3段階設計＋コーチ基準＋選手声かけ）
+    // 1. 意図的練習ドリル図鑑データベース（段階1〜3＋コーチ基準＋選手声かけ）
     // =========================================================================
     const DRILL_LIBRARY = [
       {
         id: 'grounder_transfer',
         category: '守備',
-        name: 'ゴロ捕球〜握り替え反復（近距離）',
+        name: 'ゴロ捕球と握り替え（近い距離で反復）',
         armLoad: 1, // 1:低, 2:中, 3:高
         staminaLoad: 2,
-        skillFocus: '捕球姿勢と握り替えスピード',
+        skillFocus: '捕球の姿勢と握り替えの速さ',
         steps: {
           1: {
-            label: 'Step 1：基本の型（正面・おへそ前）',
+            label: '段階1 基本：正面に入り、おへその前で捕る',
             coachFocus: '打球の正面に入り、グラブを地面につけて「おへその前」で捕球する',
             coachNg: '棒立ちで手先だけ出す／捕る瞬間に顔が上がる',
-            buddyWatch: '後ろに並んでいる子は「おへその前で捕れているか」を観察する',
-            buddyVoice: '「ナイス低い姿勢！」「おへそ前で捕れた！」'
+            buddyWatch: '後ろに並んでいる子は「おへその前で捕れているか」を見る',
+            buddyVoice: '「低い姿勢いいよ！」「おへその前で捕れた！」'
           },
           2: {
-            label: 'Step 2：テンポ・反応（1・2のリズム）',
+            label: '段階2 テンポ：「1・2」のリズムで握り替える',
             coachFocus: '捕ってから投げる形を作るまで「1・2」のリズムで素早く握り替える',
-            coachNg: '捕ってから一呼吸止まる／右手がグラブから離れている',
-            buddyWatch: '次の順番の子は「捕ってから右手がすぐボールに触れているか」を見る',
-            buddyVoice: '「握り替え早い！」「1・2のリズムいいよ！」'
+            coachNg: '捕ってから一呼吸止まる／投げる手（右投げなら右手）がグラブから離れている',
+            buddyWatch: '次の順番の子は「捕ってすぐ、投げる手がボールに触れているか」を見る',
+            buddyVoice: '「握り替え速い！」「1・2のリズムいいよ！」'
           },
           3: {
-            label: 'Step 3：試合状況（左右一歩目＆送球ステップ）',
-            coachFocus: '左右に振られた打球に対し、右足→左足のステップで一塁方向へ勢いをつける',
+            label: '段階3 実戦形式：左右の打球を捕って、一塁へステップ',
+            coachFocus: '左右に振られた打球を捕ったら、右足→左足のステップで一塁へ勢いをつける（右投げの場合）',
             coachNg: '横に流れて体勢が崩れたまま手投げになる',
             buddyWatch: '観察役は「捕ったあとに一塁へステップできているか」を見る',
             buddyVoice: '「ナイスステップ！」「今の足運び完璧！」'
@@ -499,30 +499,30 @@
       {
         id: 'fly_ball_dropstep',
         category: '守備',
-        name: 'フライ追尾・背走ドロップステップ',
+        name: 'フライの捕球（背走・ドロップステップ）',
         armLoad: 1,
         staminaLoad: 3,
         skillFocus: '打球判断と半身の背走',
         steps: {
           1: {
-            label: 'Step 1：基本の型（半身ターン・両手捕球）',
-            coachFocus: '合図と同時に半身になり、落下点へ先回りして「おでこの斜め前」で両手捕球',
-            coachNg: '正面を向いたまま後ろ歩きする（転倒・目測誤りの原因）',
+            label: '段階1 基本：半身でスタートし、両手で捕る',
+            coachFocus: '合図と同時に半身になり、落下点へ先回りして「おでこの斜め前」で両手で捕る',
+            coachNg: '正面を向いたまま後ろ歩きで下がる（転んだり、落下点を見誤ったりする）',
             buddyWatch: 'ペアの子は「スタート時にしっかり半身（横向き）になれたか」を見る',
-            buddyVoice: '「ターン早い！」「両手でしっかり捕れた！」'
+            buddyVoice: '「ターン速い！」「両手でしっかり捕れた！」'
           },
           2: {
-            label: 'Step 2：テンポ・反応（背走からの切り返し）',
-            coachFocus: '頭上を越える打球想定で背走し、視線をブレさせずに落下点で止まって捕る',
-            coachNg: '走りながらバンザイ捕球になる',
+            label: '段階2 テンポ：背走して、落下点で止まって捕る',
+            coachFocus: '頭を越える打球を想定して背走し、目線をぶらさずに落下点で止まって捕る',
+            coachNg: '走ったまま捕ろうとして、バンザイ（頭の上を抜かれる）になる',
             buddyWatch: '観察役は「捕る瞬間に足が止まって目線が安定しているか」を見る',
-            buddyVoice: '「ナイスバック！」「余裕あったよ！」'
+            buddyVoice: '「よく下がった！」「余裕あったよ！」'
           },
           3: {
-            label: 'Step 3：試合状況（声の優先権＆中継送球）',
-            coachFocus: '捕球前に大きな声で「オーライ！」を宣言し、捕球後すぐ内野方向へステップ',
-            coachNg: '無言で捕球する／捕ってから送球体制が遅れる',
-            buddyWatch: '次の順番の子は「捕る前にハッキリ声が出ていたか」をチェック',
+            label: '段階3 実戦形式：声を出して捕り、すぐ内野へ返す',
+            coachFocus: '捕る前に大きな声で「オーライ！」と言い、捕ったらすぐ内野へ向かってステップする',
+            coachNg: '声を出さずに捕る／捕ってから送球の体勢に入るのが遅れる',
+            buddyWatch: '次の順番の子は「捕る前にハッキリ声が出ていたか」を見る',
             buddyVoice: '「声バッチリ！」「ナイスコール！」'
           }
         }
@@ -530,30 +530,30 @@
       {
         id: 'relay_play',
         category: '守備',
-        name: '3人一組・中継プレー（カットマン連携）',
+        name: '中継プレー（3人1組・カットマンの連係）',
         armLoad: 2,
         staminaLoad: 2,
-        skillFocus: '半身構えと一直線のライン作り',
+        skillFocus: '半身の構えと、送球の線を一直線にそろえること',
         steps: {
           1: {
-            label: 'Step 1：基本の型（両手を上げて半身で待つ）',
-            coachFocus: '中継役は送球者と目標の一直線上に入り、両手を頭上に上げて半身で呼ぶ',
+            label: '段階1 基本：両手を上げ、半身で待つ',
+            coachFocus: '中継役は、投げる子と送球先を結ぶ一直線上に入り、両手を頭の上に上げて半身で呼ぶ',
             coachNg: '正面を向いて待つ（次の塁へ投げるのに時間がかかる）',
-            buddyWatch: '3人全員で「3人が一直線に並んでいるか」をお互い確認する',
+            buddyWatch: '3人で「一直線に並んでいるか」を確かめ合う',
             buddyVoice: '「ライン一直線！」「両手見えてるよ！」'
           },
           2: {
-            label: 'Step 2：テンポ・反応（グラブ側へ流れてキャッチ）',
-            coachFocus: '中継役は自分の左側（グラブ側）で捕球し、止まらずに次の塁へ送球動作',
-            coachNg: '体の正面で止まって捕球し、足が止まる',
-            buddyWatch: '送球側は「中継役のグラブ側（左肩）を狙って投げられたか」を見る',
-            buddyVoice: '「左肩バッチリ！」「ターン速い！」'
+            label: '段階2 テンポ：グラブ側で捕り、止まらずに投げる',
+            coachFocus: '中継役は自分のグラブ側（右投げなら左側）で捕り、止まらずに次の塁へ投げる動きに入る',
+            coachNg: '体の正面で捕って、足が止まる',
+            buddyWatch: '投げる子は「中継役のグラブ側の肩（右投げなら左肩）を狙って投げられたか」を見る',
+            buddyVoice: '「グラブ側バッチリ！」「ターン速い！」'
           },
           3: {
-            label: 'Step 3：試合状況（カット指示の声かけ連動）',
-            coachFocus: '受け手（キャッチャー/内野役）が「カット！」か「スルー！」を声で指示する',
+            label: '段階3 実戦形式：「カット」「スルー」の声で動く',
+            coachFocus: '最後に受ける子（キャッチャー・内野役）が「カット！」か「スルー！」を声で指示する',
             coachNg: '投げた後に誰も声をかけず、中継役が迷う',
-            buddyWatch: '全員で「ボールが飛んでいる間に次の指示の声が出たか」を確認',
+            buddyWatch: '全員で「ボールが飛んでいる間に次の指示の声が出たか」を確かめる',
             buddyVoice: '「ナイス指示！」「声でつながった！」'
           }
         }
@@ -561,30 +561,30 @@
       {
         id: 'tee_batting_center',
         category: '打撃',
-        name: '置きティー打撃（センター返し・軸足回転）',
+        name: '置きティー（センター返し・軸足で回る）',
         armLoad: 1,
         staminaLoad: 2,
         skillFocus: 'レベルスイングと軸の回転',
         steps: {
           1: {
-            label: 'Step 1：基本の型（顔を残してセンター返し）',
-            coachFocus: '打った後もボールが置いてあった場所（ティー）を1秒見続け、センターへ強いライナー',
-            coachNg: '打つ瞬間に顔がピッチャー方向へ早く向く（ドアスイング）',
-            buddyWatch: '球置き役（ペア）は「打った瞬間にアゴが上がっていないか」を見る',
+            label: '段階1 基本：顔を残してセンター返し',
+            coachFocus: '打ったあともボールがあった場所（ティー）を1秒見続け、センターへ強いライナーを打つ',
+            coachNg: '打つ瞬間に、顔が早くピッチャーの方へ向く（顔が早く開く）',
+            buddyWatch: 'ボールを置く役（ペア）は「打った瞬間にあごが上がっていないか」を見る',
             buddyVoice: '「顔残ってる！」「今のライナー最高！」'
           },
           2: {
-            label: 'Step 2：テンポ・反応（トップの割れと体重移動）',
+            label: '段階2 テンポ：トップの「割れ」と体重移動',
             coachFocus: '前足を踏み出した時にグリップを後ろに残し（割れ）、強いインパクトを作る',
-            coachNg: '前足と一緒に手も前に出てしまう（体が開く）',
+            coachNg: '前足と一緒に手も前に出てしまう（割れができない）',
             buddyWatch: '観察役は「踏み出した足と手が同時に出ていないか」を見る',
             buddyVoice: '「タメできてる！」「打球速い！」'
           },
           3: {
-            label: 'Step 3：試合状況（コース別打ち分け・高低対応）',
-            coachFocus: 'ティーの位置（高め/低め・内/外）を1球ずつ変え、ポイントの前後を意識して打つ',
+            label: '段階3 実戦形式：コース・高さで打ち分ける',
+            coachFocus: 'ティーの位置（高め・低め、内角・外角）を1球ずつ変え、ポイントの前後を意識して打つ',
             coachNg: 'どのコースも同じポイントで無理やり引っ張る',
-            buddyWatch: '球置き役はコースを変えながら「逆方向に強い打球が飛んだか」を見る',
+            buddyWatch: 'ボールを置く役はコースを変えながら「逆方向に強い打球が飛んだか」を見る',
             buddyVoice: '「ナイスコース打ち！」「逆方向強い！」'
           }
         }
@@ -592,28 +592,28 @@
       {
         id: 'continuous_tee',
         category: '打撃',
-        name: '連続ティー打撃（スイング軌道＆体力）',
+        name: '連続ティー（スイングの軌道と体力）',
         armLoad: 1,
         staminaLoad: 3,
-        skillFocus: '連続スイングでの再現性と下半身主導',
+        skillFocus: '続けて振っても崩れないスイングと、下半身から動くこと',
         steps: {
           1: {
-            label: 'Step 1：基本の型（7割の力で同じ軌道10球）',
+            label: '段階1 基本：7割の力で、同じ軌道で10球',
             coachFocus: '力まず7割の力で、フィニッシュまで振り切ってすぐ次の構えに戻る',
             coachNg: '振り終わりがふらつく／手打ちになってバットが下がる',
-            buddyWatch: 'トス役は「毎回同じ構えに戻ってから次をトスする」',
+            buddyWatch: 'トス役は「打つ子が同じ構えに戻ったか」を見てから、次をトスする',
             buddyVoice: '「リズムいいよ！」「あと3球、振り切ろう！」'
           },
           2: {
-            label: 'Step 2：テンポ・反応（2秒間隔のクイック連続）',
-            coachFocus: '2秒に1球のテンポで連続8球。疲れてきても腰の回転で打つ',
+            label: '段階2 テンポ：2秒に1球で続けて打つ',
+            coachFocus: '2秒に1球のテンポで8球続けて打つ。疲れてきても腰の回転で打つ',
             coachNg: '後半になると頭が突っ込んでゴロばかりになる',
             buddyWatch: '次の打者は「後半でも頭の位置が動いていないか」を見て声をかける',
             buddyVoice: '「頭動いてない！」「ラスト2球、腰で打とう！」'
           },
           3: {
-            label: 'Step 3：試合状況（緩急トス打ち分け）',
-            coachFocus: 'トス役が「普通のトス」と「山なり遅いトス」を混ぜ、前足で我慢して打つ',
+            label: '段階3 実戦形式：緩急をつけたトスを打つ',
+            coachFocus: 'トス役が「普通のトス」と「山なりの遅いトス」を混ぜ、前足で我慢して打つ',
             coachNg: '遅いトスに体が前に泳いでしまう',
             buddyWatch: 'トス役は「遅いトスを我慢して引きつけて打てたか」をチェック',
             buddyVoice: '「ナイス我慢！」「引きつけて打てた！」'
@@ -623,30 +623,30 @@
       {
         id: 'bunt_control',
         category: '打撃',
-        name: 'バント構えと打球殺し（3塁線・1塁線）',
+        name: 'バントの構えと転がし方（三塁線・一塁線）',
         armLoad: 1,
         staminaLoad: 1,
-        skillFocus: '膝のクッションとバット角度',
+        skillFocus: 'ひざのクッションとバットの角度',
         steps: {
           1: {
-            label: 'Step 1：基本の型（目線の高さ＋膝でクッション）',
-            coachFocus: 'バットを目線の高さに構え、手ではなく「膝の曲げ伸ばし」で高さを合わせる',
+            label: '段階1 基本：バットは目の高さ、ひざで合わせる',
+            coachFocus: 'バットを目線の高さに構え、手ではなく「ひざの曲げ伸ばし」で高さを合わせる',
             coachNg: 'バットを下げて手先でボールを押し出す',
-            buddyWatch: '観察役は「バットを前に突き出さず、膝で高さを合わせているか」を見る',
-            buddyVoice: '「膝使えてる！」「勢い殺せた！」'
+            buddyWatch: '観察役は「バットを前に突き出さず、ひざで高さを合わせているか」を見る',
+            buddyVoice: '「ひざ使えてる！」「勢い殺せた！」'
           },
           2: {
-            label: 'Step 2：テンポ・反応（投球モーションで素早く構え）',
-            coachFocus: '投げ手が足を上げた瞬間にピボットターンで素早くバントの構えを作る',
+            label: '段階2 テンポ：投げる動きに合わせて素早く構える',
+            coachFocus: '投げる子が足を上げた瞬間に、足の向きを変えて（ピボット）素早くバントの構えを作る',
             coachNg: 'ボールが来てから慌てて構える',
-            buddyWatch: '次の順番の子は「ピッチャーが足を上げた瞬間に構えが完了しているか」を見る',
+            buddyWatch: '次の順番の子は「ピッチャーが足を上げた瞬間に構えができているか」を見る',
             buddyVoice: '「構え早い！」「余裕あるよ！」'
           },
           3: {
-            label: 'Step 3：試合状況（3塁線・1塁線ターゲット転がし）',
-            coachFocus: 'ライン際に置いたマーカー（コーン）付近へ転がし、1バウンド目をフェアゾーン内に落とす',
+            label: '段階3 実戦形式：三塁線・一塁線のコーンを狙って転がす',
+            coachFocus: 'ライン際に置いたコーンの近くへ転がし、最初のバウンドをフェアゾーンに落とす',
             coachNg: '強い打球になってピッチャー正面へ転がる',
-            buddyWatch: '全員で「マーカーの近くにピタッと止まったか」を拍手で盛り上げる',
+            buddyWatch: '全員で「コーンの近くにピタッと止まったか」を見て、止まったら拍手で盛り上げる',
             buddyVoice: '「ナイスコース！」「完璧な送りバント！」'
           }
         }
@@ -654,30 +654,30 @@
       {
         id: 'quick_throw_accuracy',
         category: '送球・捕球',
-        name: 'クイックスロー＆胸元ターゲット送球',
+        name: 'クイックスロー（相手の胸へ正確に）',
         armLoad: 3,
         staminaLoad: 1,
-        skillFocus: '回転の良い送球と持ち替えの速さ',
+        skillFocus: '回転のよい送球と握り替えの速さ',
         steps: {
           1: {
-            label: 'Step 1：基本の型（相手の胸に構えたグラブへ）',
+            label: '段階1 基本：相手が胸に構えたグラブへ投げる',
             coachFocus: '10mの距離で、相手が構えたグラブ（胸の前）に真っ直ぐな回転で投げる',
-            coachNg: '肘が下がってシュート回転する／相手が動く位置に投げる',
-            buddyWatch: '受け手は胸に的を作り、「胸のグラブに収まったか」をすぐ伝える',
+            coachNg: 'ひじが下がってシュート回転する／相手が動かないと捕れない所に投げる',
+            buddyWatch: '受ける子は胸の前にグラブを構え、「胸のグラブに入ったか」をすぐ伝える',
             buddyVoice: '「ド真ん中！」「今の回転キレイ！」'
           },
           2: {
-            label: 'Step 2：テンポ・反応（捕球からリリース1.5秒）',
-            coachFocus: '捕球した瞬間から「1・2」でステップして投げる（球数制限：1人15球まで）',
-            coachNg: '急ぎすぎて肘が下がり、コントロールが乱れる',
+            label: '段階2 テンポ：捕ってから1.5秒で投げる',
+            coachFocus: '捕った瞬間から「1・2」でステップして投げる（投げるのは1人15球まで）',
+            coachNg: '急ぎすぎてひじが下がり、コントロールが乱れる',
             buddyWatch: 'ペア同士で「急いでも相手の胸に届いているか」を確認し合う',
             buddyVoice: '「早いのに正確！」「ナイスコントロール！」'
           },
           3: {
-            label: 'Step 3：試合状況（タイムトライアル10往復）',
-            coachFocus: 'ペアで10回連続ノーバウンド送球のタイムを計測（エラーしたらやり直し）',
-            coachNg: '受け手が雑に片手で捕ろうとして落とす',
-            buddyWatch: 'ペア同士で「両手で確実に捕ってすぐ投げる」声を掛け合う',
+            label: '段階3 実戦形式：10往復のタイムを計る',
+            coachFocus: 'ペアでノーバウンドの送球を10回続け、タイムを計る（エラーしたら最初から）',
+            coachNg: '受ける子が片手で雑に捕ろうとして落とす',
+            buddyWatch: 'ペア同士で「両手で捕って、すぐ投げよう」と声をかけ合う',
             buddyVoice: '「両手キャッチ！」「いいテンポ、あと3回！」'
           }
         }
@@ -685,30 +685,30 @@
       {
         id: 'lead_steal_reaction',
         category: '走塁・反応',
-        name: 'リード〜帰塁＆スタート反応ダッシュ',
+        name: 'リードと帰塁・スタートの反応',
         armLoad: 0,
         staminaLoad: 3,
-        skillFocus: '低い姿勢での重心移動と一歩目の爆発力',
+        skillFocus: '低い姿勢での重心移動と、一歩目の速さ',
         steps: {
           1: {
-            label: 'Step 1：基本の型（サイドステップ3歩＋帰塁）',
-            coachFocus: '頭の高さを変えずにサイドステップ3歩でリードし、合図で頭または足から素早く帰塁',
+            label: '段階1 基本：サイドステップ3歩でリードし、帰塁する',
+            coachFocus: '頭の高さを変えずにサイドステップ3歩でリードし、合図で頭または足から素早く帰塁する',
             coachNg: 'リード中にピョンピョン跳ねて頭が上下する',
-            buddyWatch: '待機中の選手は「リード中に頭の位置が上下していないか」を見る',
+            buddyWatch: '待っている子は「リード中に頭の位置が上下していないか」を見る',
             buddyVoice: '「姿勢低い！」「帰塁速い！」'
           },
           2: {
-            label: 'Step 2：テンポ・反応（視覚・聴覚合図でのスタート）',
-            coachFocus: 'コーチ（投手役）の肩の向きを見て、牽制なら帰塁・投球なら二塁へスタート',
+            label: '段階2 テンポ：投手役の動きを見てスタート',
+            coachFocus: 'コーチ（投手役）の肩の向きを見て、牽制なら帰塁、投球なら二塁へスタートする',
             coachNg: 'スタートの瞬間に一度伸び上がってから走り出す',
             buddyWatch: '観察役は「スタートの一歩目で頭が低く前に出ているか」を見る',
-            buddyVoice: '「一歩目爆発！」「低いスタートいいよ！」'
+            buddyVoice: '「一歩目速い！」「低いスタートいいよ！」'
           },
           3: {
-            label: 'Step 3：試合状況（第2リード〜打球判断ダッシュ）',
-            coachFocus: '投球に合わせて第2リードを取り、ゴロならスタート・ライナーなら戻る判断',
-            coachNg: '打球を見ずに闇雲に走ってしまう',
-            buddyWatch: '仲間同士で「ライナーバック！」「ゴー！」とコーチャーの声を出す',
+            label: '段階3 実戦形式：第2リードから打球を見て判断',
+            coachFocus: '投球に合わせて第2リードを取り、ゴロならスタート、ライナーなら戻る',
+            coachNg: '打球を見ずに走り出してしまう',
+            buddyWatch: '待っている子がコーチャー役になり、「ライナーバック！」「ゴー！」と声を出す',
             buddyVoice: '「ナイス判断！」「コーチャーの声聞こえた！」'
           }
         }
@@ -716,29 +716,29 @@
       {
         id: 'baserunning_turn',
         category: '走塁・反応',
-        name: 'ベースランニング（膨らみ＆インコーナー踏み）',
+        name: 'ベースランニング（ふくらみ方・ベースの踏み方）',
         armLoad: 0,
         staminaLoad: 3,
-        skillFocus: '減速しない走路取りとベース踏み',
+        skillFocus: 'スピードを落とさない走り方と、ベースの踏み方',
         steps: {
           1: {
-            label: 'Step 1：基本の型（3歩手前の膨らみ・左足踏み）',
-            coachFocus: 'ベースの3歩手前から外へ膨らみ、ベースの「内側の角」を左足で踏んで最短距離を走る',
-            coachNg: 'ベースに向かって直線で走り、大きく外へ膨らんでしまう',
-            buddyWatch: '待機組は「ベースの3歩手前から膨らみを作れているか」を見る',
-            buddyVoice: '「膨らみ完璧！」「スピード落ちてない！」'
+            label: '段階1 基本：3歩手前からふくらみ、左足で踏む',
+            coachFocus: 'ベースの3歩手前から外へふくらみ、ベースの「内側の角」を左足で踏んで最短距離を走る',
+            coachNg: 'ベースに向かって直線で走り、大きく外へふくらんでしまう',
+            buddyWatch: '待っている子は「ベースの3歩手前からふくらめているか」を見る',
+            buddyVoice: '「ふくらみ完璧！」「スピード落ちてない！」'
           },
           2: {
-            label: 'Step 2：テンポ・反応（一塁駆け抜け vs 二塁狙い判断）',
-            coachFocus: '打席から全力疾走し、ベース手前のコーチの指示（駆け抜け or ターン）に瞬時に反応',
+            label: '段階2 テンポ：駆け抜けかターンか、指示にすぐ反応',
+            coachFocus: '打席から全力で走り、ベース手前のコーチの指示（駆け抜け／ターン）にすぐ反応する',
             coachNg: 'ベースを踏む前に減速してしまう',
             buddyWatch: 'ベンチ側の子は「ベースを通過するまで全力が緩んでいないか」を見る',
             buddyVoice: '「最後まで全力！」「ナイスターン！」'
           },
           3: {
-            label: 'Step 3：試合状況（2人同時追いかけ走塁リレー）',
-            coachFocus: '一塁と三塁から同時スタートし、次の塁を陥れるスピード感で周回する',
-            coachNg: 'ベースを踏む時に視線が下を向いてバランスを崩す',
+            label: '段階3 実戦形式：2人同時スタートの追いかけ走塁',
+            coachFocus: '一塁と三塁から同時にスタートし、次の塁を狙う気持ちで塁を回る',
+            coachNg: 'ベースを踏むときに下を向いて、バランスを崩す',
             buddyWatch: 'チーム全員で「ナイスラン！」と手拍子・声かけで本番の雰囲気を作る',
             buddyVoice: '「ナイスラン！」「次の塁狙えてる！」'
           }
@@ -748,11 +748,11 @@
 
     // 配置エリア定義（SVG座標＆危険ゾーン分類付き）
     const FIELD_AREAS = [
-      { id: 'infield_diamond', name: '内野ダイヤモンド（三遊間・二遊間）', x: 180, y: 155, zone: 'infield', color: '#2563EB' },
+      { id: 'infield_diamond', name: '内野（三遊間・二遊間）', x: 180, y: 155, zone: 'infield', color: '#2563EB' },
       { id: 'first_base_area', name: '一塁側ファウルグラウンド', x: 280, y: 185, zone: 'right_foul', color: '#16A34A' },
       { id: 'third_base_area', name: '三塁側ファウルグラウンド', x: 80, y: 185, zone: 'left_foul', color: '#EA580C' },
-      { id: 'outfield_left', name: '外野レフト側エリア', x: 105, y: 95, zone: 'outfield_l', color: '#9333EA' },
-      { id: 'outfield_right', name: '外野ライト側エリア', x: 255, y: 95, zone: 'outfield_r', color: '#0891B2' },
+      { id: 'outfield_left', name: '外野（レフト側）', x: 105, y: 95, zone: 'outfield_l', color: '#9333EA' },
+      { id: 'outfield_right', name: '外野（ライト側）', x: 255, y: 95, zone: 'outfield_r', color: '#0891B2' },
       { id: 'backstop_net', name: 'バックネット前（ティー打撃用）', x: 180, y: 222, zone: 'backstop', color: '#DC2626' }
     ];
 
@@ -1204,16 +1204,16 @@
                   class="mt-1.5 w-full rounded-lg border border-line px-2.5 py-1 text-xs text-ink focus:outline-none focus:border-muted" />
               </div>
 
-              <!-- レベルアップ段階（Step1〜3切り替え） -->
+              <!-- 段階1〜3の切り替え -->
               <div>
                 <div class="flex items-center justify-between mb-1">
-                  <label class="text-[11px] font-bold text-muted">レベルアップ段階（プログレッション）</label>
-                  <span class="text-[10px] font-bold ${theme.text}">切替で基準自動更新</span>
+                  <label class="text-[11px] font-bold text-muted">段階（レベルアップ）</label>
+                  <span class="text-[10px] font-bold ${theme.text}">切り替えると文も変わります</span>
                 </div>
                 <div class="grid grid-cols-3 gap-1 bg-paper p-1 rounded-xl">
                   ${[1, 2, 3].map(stepNum => {
                     const active = st.step === stepNum;
-                    const stepTitles = ['Step1 基本型', 'Step2 反応・速さ', 'Step3 試合判断'];
+                    const stepTitles = ['段階1 基本', '段階2 テンポ', '段階3 実戦形式'];
                     return `<button type="button" onclick="changeStationStep(${idx}, ${stepNum})"
                       class="py-1.5 px-1 rounded-lg text-[11px] font-extrabold transition ${active ? 'bg-ink text-surface shadow-xs' : 'text-muted hover:bg-surface'}">
                       ${stepTitles[stepNum - 1]}
@@ -1290,7 +1290,7 @@
         current.buddyWatch = sData.buddyWatch;
         current.buddyVoice = sData.buddyVoice;
         renderStations();
-        showToast(`${STATION_LABELS[idx]}を Step ${stepNum} の指導基準へ切り替えました`);
+        showToast(`${STATION_LABELS[idx]}を段階${stepNum}の指導ポイントへ切り替えました`);
       }
     }
 
@@ -1353,7 +1353,7 @@
           <div class="border-2 ${theme.border} rounded-xl overflow-hidden flex flex-col">
             <div class="${theme.badge} ${theme.ink} px-3 py-1.5 flex items-center justify-between">
               <span class="font-black text-sm">${st.label}エリア（担当：${escapeHtml(st.coachName)}）</span>
-              <span class="text-[11px] font-bold bg-surface ${theme.text} px-2 py-0.5 rounded">Step ${st.step}</span>
+              <span class="text-[11px] font-bold bg-surface ${theme.text} px-2 py-0.5 rounded">段階${st.step}</span>
             </div>
             <div class="p-2.5 space-y-2 text-xs flex-1">
               <div class="border-b border-line pb-1.5">
@@ -1435,8 +1435,8 @@
             <pre class="text-xs font-sans whitespace-pre-wrap text-ink leading-relaxed">${escapeHtml(appState.groupMembers || '（当日現地で均等割り振り）')}</pre>
           </div>
           <div class="border border-line rounded-xl p-2.5">
-            <div class="text-xs font-extrabold text-ink mb-1">■ 練習後メモ（達成度・次回Stepアップ候補）</div>
-            <div class="text-xs text-ink min-h-[48px] whitespace-pre-wrap">${escapeHtml(appState.reflectionNote || '□ 選手同士の声かけは機能したか？\n□ 次回Step2へ進めるメニュー：')}</div>
+            <div class="text-xs font-extrabold text-ink mb-1">■ 練習後メモ（達成度・次回、段階を上げる候補）</div>
+            <div class="text-xs text-ink min-h-[48px] whitespace-pre-wrap">${escapeHtml(appState.reflectionNote || '□ 選手同士の声かけは機能したか？\n□ 次回、段階2へ進めるメニュー：')}</div>
           </div>
         </div>
       `;
@@ -1474,7 +1474,7 @@
         const area = FIELD_AREAS.find(a => a.id === st.areaId);
         lines.push(`【${st.label}担当：${st.coachName}】`);
         lines.push(`📍場所：${area ? area.name : ''}`);
-        lines.push(`📋メニュー：${st.customDrillName}（Step${st.step}）`);
+        lines.push(`📋メニュー：${st.customDrillName}（段階${st.step}）`);
         lines.push(`👀コーチ統一基準：${st.coachFocus}`);
         lines.push(`⚠️NG例：${st.coachNg}`);
         lines.push(`🗣️選手の声かけ：${st.buddyWatch} → ${st.buddyVoice}`);
@@ -1628,7 +1628,7 @@
             </div>
             <div class="text-xs font-bold text-accent-text mb-1.5">テーマ：${escapeHtml(p.overallTheme)}</div>
             <div class="text-[11px] text-muted mb-2">
-              メニュー：${p.stations.map(s => `${escapeHtml(s.customDrillName)}(Step${escapeHtml(s.step)})`).join(' / ')}
+              メニュー：${p.stations.map(s => `${escapeHtml(s.customDrillName)}（段階${escapeHtml(s.step)}）`).join(' / ')}
             </div>
             ${p.rating || p.reflectionNote ? `
               <div class="text-[11px] bg-surface border border-line rounded-lg p-2 mb-2 text-ink">
@@ -1679,7 +1679,7 @@
       syncInputsFromState();
       renderAll();
       closeSavedPlansModal();
-      showToast('保存プランを読み込みました。Stepを1段階上げると次の練習になります！');
+      showToast('保存プランを読み込みました。段階を1つ上げると、次の練習になります。');
     }
 
     function deleteSavedPlan(index) {
