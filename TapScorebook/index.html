@@ -75,6 +75,10 @@
       font: inherit;
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
     /* 見出し：マーク＋アプリ名＋小さく DugoutTools（§3） */
     header {
       background: var(--accent);
@@ -341,6 +345,123 @@
       color: var(--tsb-star);
     }
 
+    /* カード：プレー名（いちばん大きく）→ 状況（1行）→ 記号（小さめ） */
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .card-name {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.35;
+      margin: 6px 0 0;
+      color: var(--ink);
+    }
+
+    .card-line {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .card-sym {
+      font-size: 13px;
+      color: var(--muted);
+      min-width: 0;
+    }
+
+    .card-sym b {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-left: 4px;
+    }
+
+    .card-open {
+      flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-text);
+    }
+
+    /* 検索の例（押すと検索欄に入る） */
+    .search-examples {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: -2px 0 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .ex-chip {
+      min-height: 44px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* 方式の短い説明（「詳しく」で開く） */
+    .style-help {
+      margin: 0 0 10px;
+      font-size: 13px;
+    }
+
+    .style-help summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 44px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .style-help summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .style-help-body {
+      margin: 0;
+      padding: 8px 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      line-height: 1.6;
+    }
+
+    .sym-hero .style-help {
+      margin: 4px 0 0;
+    }
+
+    .style-help[open] .intro-more::after {
+      content: " ▲";
+    }
+
     .sym-row {
       display: flex;
       flex-wrap: wrap;
@@ -363,23 +484,6 @@
     .sym-dia {
       flex-shrink: 0;
       line-height: 0;
-    }
-
-    .card-title {
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1.45;
-      margin: 0;
-      color: var(--ink);
-      text-align: center;
-    }
-
-    .card-open {
-      display: block;
-      margin-top: 4px;
-      font-size: 12px;
-      color: var(--accent-text);
-      text-align: center;
     }
 
     /* マス目の図（色だけでなく、進んだ塁は太い線と大きい丸で示す） */
@@ -646,7 +750,7 @@
     }
 
     .modal-title {
-      font-size: 16px;
+      font-size: 20px;
       font-weight: 800;
       line-height: 1.45;
       margin: 4px 0 0;
@@ -716,6 +820,79 @@
 
     .section-box.what-happened-box .section-label {
       color: var(--ink);
+    }
+
+    .what-text {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .what-happened-box .section-label + .what-text {
+      margin-bottom: 8px;
+    }
+
+    .example-text {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .section-box.diff-box {
+      background: var(--wn);
+      border-color: var(--warn-border);
+    }
+
+    .section-box.diff-box .section-label {
+      color: var(--ink);
+    }
+
+    .diff-text {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .diff-link {
+      margin-top: 8px;
+      min-height: 44px;
+      border: 1px solid var(--warn-border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .position-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      align-items: flex-start;
+    }
+
+    .position-row .sym-dia {
+      flex-shrink: 0;
+    }
+
+    .position-text {
+      flex: 1 1 160px;
+      min-width: 0;
+      font-size: 14px;
+    }
+
+    .position-text p {
+      margin: 0 0 6px;
+    }
+
+    .position-text .how {
+      font-weight: 700;
+    }
+
+    .position-text .alt-style-note {
+      font-size: 13px;
+      color: var(--muted);
     }
 
     .section-box.reason-box .section-label {
@@ -875,9 +1052,9 @@
         <p class="notice">※スコア記号は<strong>流派（早稲田式・慶應式）・連盟・チームごとに慣例や表記差</strong>があります。本ガイドは少年野球で広く使われる代表的な記入例です。最終的には所属チームのルールに合わせて記入してください。</p>
         <h2>画面の見方</h2>
         <ul>
-          <li>カードの大きな文字が、スコアブックに書く記号です（例：E6＝遊撃手の失策）。横の図は、打者のマス目のどこに書くかの目安です。</li>
+          <li>カードの「記号」が、スコアブックに書く記号です（例：E6＝遊撃手の失策）。カードを押すと、何が起きたか・具体例・記号・書く場所（図）の順に出ます。</li>
           <li>記号の数字は守備番号です（1 投手〜9 右翼手）。下の「守備番号」を押すと、位置の図が出ます。</li>
-          <li>「早稲田式」「慶應式」を押すと、その方式の記号に切りかわります。カードを押すと、説明と書く場所が出ます。</li>
+          <li>「早稲田式」「慶應式」を押すと、その方式の記号に切りかわります。</li>
         </ul>
       </div>
     </details>
@@ -887,10 +1064,18 @@
         type="search"
         id="searchInput"
         class="search-input"
-        placeholder="例：振り逃げ、盗塁、バント、E6…"
+        placeholder="例：ボールをそらした、バント"
         aria-label="プレーを検索"
       />
       <button type="button" id="clearSearchBtn" class="clear-btn" aria-label="検索をクリア">✕</button>
+    </div>
+    <!-- 検索の例：今の検索で1件以上出る言葉だけ（PR に件数を記載） -->
+    <div class="search-examples" id="searchExamples">
+      <span>例：</span>
+      <button type="button" class="ex-chip" data-q="そらした">そらした</button>
+      <button type="button" class="ex-chip" data-q="落とした">落とした</button>
+      <button type="button" class="ex-chip" data-q="走った">走った</button>
+      <button type="button" class="ex-chip" data-q="交代">交代</button>
     </div>
 
     <div class="result-meta">
@@ -903,6 +1088,10 @@
         <button type="button" class="style-btn" data-style="keio" aria-pressed="false">慶應式</button>
       </div>
     </div>
+    <details class="style-help" id="styleHelpList">
+      <summary><span>早稲田式・慶應式とは？</span><span class="intro-more">詳しく</span></summary>
+      <p class="style-help-body"></p>
+    </details>
 
     <section class="card-list" id="cardList" aria-live="polite" aria-label="プレーの一覧"></section>
   </main>
@@ -917,6 +1106,14 @@
         <button type="button" class="close-btn" id="closeModalBtn" aria-label="閉じる">✕</button>
       </div>
 
+      <!-- 並び：何が起きたか → 具体例 → 記号 → 記入位置（図） → 補足 -->
+      <div class="section-box what-happened-box">
+        <span class="section-label">何が起きたか</span>
+        <p class="what-text" id="modalWhatHappened"></p>
+        <span class="section-label" id="modalExampleLabel">具体例</span>
+        <p class="example-text" id="modalSituationExample"></p>
+      </div>
+
       <div class="sym-hero">
         <div class="sym-hero-head">
           <span class="hero-label" id="modalStyleName">書く記号（早稲田式）</span>
@@ -927,24 +1124,32 @@
         </div>
         <div class="sym-row">
           <div class="sym-big" id="modalSymbol">記号</div>
-          <div class="sym-dia" id="modalDiagram"></div>
         </div>
         <div class="sym-detail">
-          <p class="how" id="modalHow"></p>
           <p id="modalConclusionText"></p>
-          <p class="alt-style-note" id="modalAltStyle"></p>
         </div>
-      </div>
-
-      <div class="section-box what-happened-box">
-        <span class="section-label">何が起きたか</span>
-        <div id="modalWhatHappened" style="font-size:14px; font-weight:600;"></div>
-        <div id="modalSituationExample" class="situation-example-box"></div>
+        <details class="style-help" id="styleHelpModal">
+          <summary><span>早稲田式・慶應式とは？</span><span class="intro-more">詳しく</span></summary>
+          <p class="style-help-body"></p>
+        </details>
       </div>
 
       <div class="section-box position-box">
-        <span class="section-label">どこに書くか</span>
-        <div id="modalPosition" style="font-size:14px;"></div>
+        <span class="section-label">記入する位置（図）</span>
+        <div class="position-row">
+          <div class="sym-dia" id="modalDiagram"></div>
+          <div class="position-text">
+            <p class="how" id="modalHow"></p>
+            <p id="modalPosition"></p>
+            <p class="alt-style-note" id="modalAltStyle"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-box diff-box" id="modalDiffBox" hidden>
+        <span class="section-label" id="modalDiffLabel">違い</span>
+        <p class="diff-text" id="modalDiffText"></p>
+        <button type="button" class="diff-link" id="modalDiffLink" hidden></button>
       </div>
 
       <div class="section-box runner-followup-box" id="modalRunnerFollowupBox" hidden>
@@ -955,7 +1160,7 @@
       </div>
 
       <div class="section-box reason-box">
-        <span class="section-label">なぜその記録になるか（補足）</span>
+        <span class="section-label">補足：なぜその記録になるか</span>
         <button type="button" class="detail-toggle-btn" id="toggleReasonBtn" aria-expanded="false">判断の理由・用語の補足を見る ▼</button>
         <div id="modalReasonWrap" class="collapsible-body" hidden>
           <div id="modalReason" style="font-size:14px;"></div>
@@ -1410,6 +1615,62 @@
         }
       ];
 
+      // 一覧カードの「プレー名」と「状況（1行）」。title・plainSummary から短くしたもの。
+      // 検索の対象には入れない（今までの検索の件数を変えないため）。
+      const CARD_TEXT = {
+        "infield-hit": ["内野安打", "内野ゴロで、一塁への送球が間に合わずセーフ"],
+        "error-throwing": ["送球失策（悪送球）", "内野ゴロの一塁への送球がそれてセーフ"],
+        "error-fly-drop": ["捕球失策（落球）", "フライを落として、打者が一塁へ進んだ"],
+        "fielders-choice": ["野選（野手選択）", "ランナーを狙って別の塁へ投げ、全員セーフ"],
+        "unassisted-out": ["無補殺", "一塁手が捕って、自分でベースを踏みアウト"],
+        "strikeout-swinging-looking": ["空振り三振・見逃し三振", "3つ目のストライクで打者がアウト"],
+        "dropped-third-strike": ["振り逃げ", "3つ目のストライクを捕手が捕れず、打者が走る"],
+        "walk-hbp": ["フォアボール・デッドボール", "ボール4つ、または投球が当たって一塁へ"],
+        "stolen-base": ["盗塁", "投球の間にランナーが次の塁へ走ってセーフ"],
+        "wp-vs-pb": ["暴投（WP）・捕逸（PB）", "捕手が球をそらした間に、ランナーが進んだ"],
+        "sacrifice-bunt": ["送りバント（犠打）", "バントでランナーを進め、打者は一塁でアウト"],
+        "sacrifice-fly": ["犠牲フライ", "外野フライの捕球後に、三塁ランナーが生還"],
+        "double-play": ["ダブルプレー（併殺）", "1つの打球で、ランナーと打者の2人がアウト"],
+        "runner-out-on-base": ["牽制アウト・盗塁失敗", "ランナーが塁と塁の間でアウトになった"],
+        "position-swap": ["守備位置の交換", "選手は代えず、守る位置だけ入れかえた"],
+        "pinch-hitter": ["代打", "ベンチの選手が代わりに打席に入った"]
+      };
+      PLAYS.forEach(function (p) {
+        const t = CARD_TEXT[p.id] || [p.title, ""];
+        p.name = t[0];
+        p.line = t[1];
+      });
+
+      // 混同しやすい組の「違い」。記録係の判断が入るところは言い切らない（要確認：マージ前に人が確かめる）
+      const DIFFS = [
+        {
+          ids: ["infield-hit", "error-throwing"],
+          label: "違い：ヒット（内野安打）とエラー",
+          text: "ヒットかエラーかは、記録係が判断します。ふつうに守っていればアウトにできたと記録係が判断したらエラー（E）、ふつうに守っても間に合わなかったと判断したら内野安打です。悪送球でセーフになったときは、エラーになることが多いです。"
+        },
+        {
+          ids: ["stolen-base", "wp-vs-pb"],
+          label: "違い：盗塁と WP・PB",
+          text: "ランナーが投球に合わせて自分から走り、セーフになれば盗塁（S / SB）です。捕手が球をそらした間に進んだときは、WP（投手の責任）か PB（捕手の責任）を書きます。投球の前から走り出していたときは盗塁になることもあり、どれにするかは記録係が判断します。"
+        },
+        {
+          ids: ["sacrifice-bunt"],
+          label: "違い：犠打とバントアウト",
+          text: "バントで打者がアウトになっても、いつも犠打とは限りません。0アウトか1アウトで、ランナーが1つ以上進み、ほかに誰もアウトになっていなければ犠打（打数に入らない）です。ランナーが先の塁でアウトになったときや、打者がヒットをねらったと記録係が判断したときは、犠打にならないことがあります（バントゴロアウト・野選）。"
+        },
+        {
+          ids: ["dropped-third-strike", "strikeout-swinging-looking"],
+          label: "違い：振り逃げと三振",
+          text: "振り逃げでも、投手には三振（奪三振）が記録されます。3つ目のストライクを捕手が地面につく前に捕れず、0・1アウトで一塁が空いているか2アウトなら、打者は一塁へ走れます。捕手がそのまま捕れば、ふつうの三振でアウトです。"
+        }
+      ];
+      function diffOf(id) {
+        return DIFFS.find(function (d) { return d.ids.indexOf(id) !== -1; }) || null;
+      }
+
+      // 方式の短い説明（一覧と開いた画面の「早稲田式・慶應式とは？」）
+      const STYLE_HELP = "スコアの書き方には、早稲田式と慶應式があります。一般に広く使われているのは早稲田式で、プロ野球の公式記録員は慶應式で書きます。迷ったら、チームのスコアブックやほかの記録係の書き方に合わせてください。";
+
       const VALID_PLAY_IDS = new Set(PLAYS.map(function (p) { return p.id; }));
 
       function isValidStyle(val) {
@@ -1481,6 +1742,14 @@
       const modalStyleNameEl = document.getElementById("modalStyleName");
       const modalWhatHappenedEl = document.getElementById("modalWhatHappened");
       const modalSituationExampleEl = document.getElementById("modalSituationExample");
+      const modalExampleLabelEl = document.getElementById("modalExampleLabel");
+      const modalDiffBoxEl = document.getElementById("modalDiffBox");
+      const modalDiffLabelEl = document.getElementById("modalDiffLabel");
+      const modalDiffTextEl = document.getElementById("modalDiffText");
+      const modalDiffLinkEl = document.getElementById("modalDiffLink");
+      const styleHelpModalEl = document.getElementById("styleHelpModal");
+      let diffOtherId = null;
+      document.querySelectorAll(".style-help-body").forEach(function (el) { el.textContent = STYLE_HELP; });
       const modalSymbolEl = document.getElementById("modalSymbol");
       const modalHowEl = document.getElementById("modalHow");
       const modalConclusionTextEl = document.getElementById("modalConclusionText");
@@ -1653,9 +1922,9 @@
         cardListEl.innerHTML = items.map(function (play) {
           const favActive = isFav(play.id);
           return `
-            <article class="play-card" data-id="${play.id}" tabindex="0" role="button" aria-label="${esc(play.title)}。記号 ${esc(symOf(play))}。詳細を開く">
-              <div class="card-top">
-                <span class="cat-badge">${play.catLabel}</span>
+            <article class="play-card" data-id="${play.id}" tabindex="0" role="button" aria-label="${esc(play.name)}。${esc(play.line)}。記号 ${esc(symOf(play))}。詳細を開く">
+              <div class="card-head">
+                <h3 class="card-name">${esc(play.name)}</h3>
                 <button
                   type="button"
                   class="fav-btn ${favActive ? "active" : ""}"
@@ -1664,12 +1933,11 @@
                   aria-label="${favActive ? "お気に入りから外す" : "お気に入りに追加"}"
                 >${favActive ? "★" : "☆"}</button>
               </div>
-              <div class="sym-row">
-                <div class="sym-big">${esc(symOf(play))}</div>
-                <div class="sym-dia">${buildDiamondSvg(play.diagram, true)}</div>
+              <p class="card-line">${esc(play.line)}</p>
+              <div class="card-foot">
+                <span class="card-sym">記号<b class="sym-small">${esc(symOf(play))}</b></span>
+                <span class="card-open" aria-hidden="true">書き方を見る ▶</span>
               </div>
-              <h3 class="card-title">${play.title}</h3>
-              <span class="card-open" aria-hidden="true">書き方を見る ▶</span>
             </article>
           `;
         }).join("");
@@ -1707,24 +1975,31 @@
 
         state.activeModalId = id;
         modalCatEl.textContent = play.catLabel;
-        modalTitleEl.textContent = play.title;
+        modalTitleEl.textContent = play.name;
 
-        // 書く記号（主役）
+        // 何が起きたか → 具体例
+        modalWhatHappenedEl.textContent = play.plainSummary || play.title;
+        const example = (play.situationExample || "").replace(/^例：/, "");
+        modalExampleLabelEl.hidden = !example;
+        modalSituationExampleEl.hidden = !example;
+        modalSituationExampleEl.textContent = example;
+
+        // 記号 → 記入する位置（図）
         updateStyleUI();
         fillModalSymbol(play);
-
-        // 何が起きたか
-        modalWhatHappenedEl.textContent = play.plainSummary || play.title;
-        if (play.situationExample) {
-          modalSituationExampleEl.style.display = "block";
-          modalSituationExampleEl.textContent = play.situationExample;
-        } else {
-          modalSituationExampleEl.style.display = "none";
-          modalSituationExampleEl.textContent = "";
-        }
-
-        // どこに書くか
         modalPositionEl.textContent = play.position;
+
+        // 違い（混同しやすい組）
+        const diff = diffOf(id);
+        modalDiffBoxEl.hidden = !diff;
+        modalDiffLabelEl.textContent = diff ? diff.label : "";
+        modalDiffTextEl.textContent = diff ? diff.text : "";
+        const otherId = diff ? diff.ids.find(function (x) { return x !== id; }) : null;
+        const other = otherId && PLAYS.find(function (p) { return p.id === otherId; });
+        diffOtherId = other ? other.id : null;
+        modalDiffLinkEl.hidden = !other;
+        modalDiffLinkEl.textContent = other ? "「" + other.name + "」を見る ▶" : "";
+        styleHelpModalEl.open = false;
 
         // 続いて：ランナーはどう書く？（複雑パターン連動）
         if (play.runnerFollowup && Array.isArray(play.runnerFollowup.steps)) {
@@ -1976,6 +2251,20 @@
         if (state.activeModalId) closeModal();
       });
 
+      modalDiffLinkEl.addEventListener("click", function () {
+        if (diffOtherId) openModal(diffOtherId);
+      });
+
+      // 検索の例：押すと検索欄に入れて検索する
+      document.getElementById("searchExamples").addEventListener("click", function (e) {
+        const chip = e.target.closest("[data-q]");
+        if (!chip) return;
+        searchInputEl.value = chip.getAttribute("data-q");
+        state.query = searchInputEl.value;
+        clearSearchBtnEl.classList.add("visible");
+        renderList();
+      });
+
       modalRelatedPlayBtnEl.addEventListener("click", function () {
         if (currentRelatedPlayId) {
           openModal(currentRelatedPlayId);
@@ -2003,7 +2292,7 @@
   </script>
   <div class="dugout-footer">
     <p>※表示設定・お気に入りはブラウザの保存領域（利用不可時は画面内のみ）に保持され、外部サーバーへの送信は行いません。</p>
-    <div id="dt-series" data-version="1.1"></div>
+    <div id="dt-series" data-version="1.2"></div>
   </div>
 <script src="/shared/series.js" defer></script>
 </body>
