@@ -74,6 +74,39 @@
       border-radius: 9999px;
     }
 
+    /* 全体の時間（ローテの前後）。coachsync.css に無いクラスを使わないよう、ここで書く */
+    [hidden]{display:none!important}
+    .cs-flow-box{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:16px}
+    .cs-flow-box h3{font-size:14px;font-weight:800;margin:0;color:var(--ink)}
+    .cs-flow-note{font-size:12px;line-height:1.5;color:var(--muted);margin:2px 0 0}
+    .cs-flow-sub{font-size:13px;font-weight:800;color:var(--ink);margin:12px 0 6px}
+    .cs-chips{display:flex;flex-wrap:wrap;gap:8px}
+    .cs-chip{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--ink);font-size:14px;font-weight:700;cursor:pointer}
+    .cs-pre-row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+    .cs-in{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font-size:16px;background:var(--surface);color:var(--ink)}
+    .cs-pre-row .cs-name{flex:1 1 auto;min-width:0}
+    .cs-min{width:56px;text-align:right;padding:0 8px}
+    .cs-pre-head{display:flex;gap:8px;font-size:12px;font-weight:700;color:var(--muted);margin:0 0 2px}
+    .cs-pre-head span:first-child{flex:1 1 auto}
+    .cs-pre-head-min{width:56px;text-align:center}
+    .cs-pre-head-del{width:44px}
+    .cs-unit{font-size:14px;color:var(--ink);flex-shrink:0}
+    .cs-del{min-width:44px;min-height:44px;border:1px solid var(--hit);color:var(--hit);background:var(--surface);border-radius:10px;font-weight:700;cursor:pointer;flex-shrink:0}
+    .cs-gather{display:grid;grid-template-columns:1fr;gap:10px}
+    .cs-gather-item label{display:block;font-size:13px;font-weight:800;color:var(--ink)}
+    .cs-gather-item .cs-flow-note{margin:0 0 4px}
+    .cs-gather-line{display:flex;align-items:center;gap:8px}
+    .cs-flow-list{list-style:none;margin:0 0 16px;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+    .cs-flow-list li{display:grid;grid-template-columns:96px 1fr;gap:8px;padding:8px 12px;border-top:1px solid var(--line);font-size:14px;line-height:1.45;color:var(--ink)}
+    .cs-flow-list li:first-child{border-top:none}
+    .cs-flow-list .cs-ft{font-variant-numeric:tabular-nums;font-weight:800}
+    .cs-flow-list .cs-fl b{display:block;font-weight:800}
+    .cs-flow-list .cs-fl span{display:block;font-size:13px;color:var(--muted)}
+    .cs-flow-list li.cs-rot{background:var(--accent2)}
+    .cs-flow-list li.cs-rot .cs-fl b{color:var(--accent-text)}
+    .cs-flow-list li.cs-end{font-weight:800}
+    .cs-flow-title{font-size:13px;font-weight:800;color:var(--ink);margin:0 0 6px}
+
     /* 印刷用スタイル（A4 1枚に美しく収める設定） */
     @media print {
       @page {
@@ -212,15 +245,49 @@
             </div>
           </div>
 
+          <!-- 全体の時間（ローテの前後）。すべて0・空なら、時間割はローテだけ（前の版と同じ） -->
+          <div class="cs-flow-box" id="flow-inputs">
+            <h3>全体の時間（ローテの前後）</h3>
+            <p class="cs-flow-note">班に分かれる前と後に、全員でやる時間を入れます。時刻は開始時刻から順に自動で出します。使わないときは0分・空のままにしてください。</p>
+            <p class="cs-flow-sub">全体練習（前）<span id="pre-count" style="font-weight:400;color:var(--muted)"></span></p>
+            <div class="cs-pre-head" id="pre-head" aria-hidden="true"><span>メニュー名</span><span class="cs-pre-head-min">分</span><span class="cs-pre-head-del"></span></div>
+            <div id="pre-drill-rows"></div>
+            <div class="cs-chips" id="pre-add">
+              <button type="button" class="cs-chip" data-pre="ウォームアップ">＋ ウォームアップ</button>
+              <button type="button" class="cs-chip" data-pre="ランニング">＋ ランニング</button>
+              <button type="button" class="cs-chip" data-pre="キャッチボール">＋ キャッチボール</button>
+              <button type="button" class="cs-chip" data-pre="シートノック">＋ シートノック</button>
+              <button type="button" class="cs-chip" data-pre="">＋ 自由に書く</button>
+            </div>
+            <div class="cs-gather" style="margin-top:12px">
+              <div class="cs-gather-item">
+                <label for="gather-before">集合（ローテ前）</label>
+                <p class="cs-flow-note">全体テーマと班分けを伝える</p>
+                <div class="cs-gather-line"><input type="number" inputmode="numeric" id="gather-before" class="cs-in cs-min" min="0" max="60" step="1" value="5" oninput="updateFlowField('gatherBefore', this.value)" /><span class="cs-unit">分（0で出さない）</span></div>
+              </div>
+              <div class="cs-gather-item">
+                <label for="gather-after">集合（ローテ後）・まとめ</label>
+                <p class="cs-flow-note">全体テーマに沿って振り返る</p>
+                <div class="cs-gather-line"><input type="number" inputmode="numeric" id="gather-after" class="cs-in cs-min" min="0" max="60" step="1" value="5" oninput="updateFlowField('gatherAfter', this.value)" /><span class="cs-unit">分（0で出さない）</span></div>
+              </div>
+            </div>
+          </div>
+
           <!-- 自動計算タイムテーブルバー -->
           <div class="bg-paper rounded-xl p-3 border border-line mb-4 flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <span class="px-2.5 py-1 rounded-lg bg-ink text-surface text-xs font-extrabold">1ローテ <span id="per-rotation-min">15</span>分</span>
-              <span class="text-xs text-muted font-medium">（移動・給水2分を含む目安）</span>
+              <span class="text-xs text-muted font-medium">（移動・給水の2分ほども、1ローテの時間に含みます）</span>
             </div>
             <div id="timetable-pills" class="flex flex-wrap items-center gap-1.5 text-xs font-bold text-ink">
               <!-- JSで生成 -->
             </div>
+          </div>
+
+          <!-- 練習の流れ（前後があるときだけ。上から時間の順） -->
+          <div id="flow-timetable" hidden>
+            <p class="cs-flow-title">練習の流れ（時刻つき）</p>
+            <ol class="cs-flow-list" id="flow-list"></ol>
           </div>
 
           <!-- 今日の全体テーマ -->
@@ -333,8 +400,10 @@
     </section>
 
     <p class="cs-data" style="margin:24px 0 0;font-size:13px;line-height:1.6;color:var(--muted);text-align:center">保存したプランは、この端末のブラウザ（localStorage）にだけ残ります。外に出るのは、「LINE共有コピー」でコピーした文を自分で貼ったときと、印刷したときだけです。手順やよくある質問は<a href="help.html" style="color:var(--accent-text)">使い方ページ</a>にまとめています。</p>
-    <div id="dt-series" data-version="1.0"></div>
+    <div id="dt-series" data-version="1.1"></div>
   </main>
+
+  <datalist id="pre-candidates"><option value="ウォームアップ"></option><option value="ランニング"></option><option value="キャッチボール"></option><option value="シートノック"></option></datalist>
 
   <!-- A4ブリーフィングシート プレビュー＆印刷モーダル -->
   <div id="briefing-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
@@ -708,8 +777,30 @@
       stations: [],
       groupMembers: 'A班（4名）：たろう、けんた、ゆうと、そうた\nB班（4名）：はるき、りく、あおい、みなと\nC班（4名）：だいち、れん、いつき、ひなた',
       reflectionNote: '',
-      rating: ''
+      rating: '',
+      // 1.1 で追加（前の版のプランには無い。無ければ「前後なし」として読む）
+      preDrills: [],
+      gatherBefore: 5,
+      gatherAfter: 5
     };
+
+    // 全体の時間（ローテの前後）
+    const MAX_PRE_DRILLS = 4;
+    function clampInt(v, min, max, def) {
+      const n = Number(v);
+      if (v === '' || v === null || v === undefined || !isFinite(n)) return def;
+      return Math.min(max, Math.max(min, Math.round(n)));
+    }
+    // 保存データ・入力から来た値を、使える形にそろえる（読めない値は「なし」に）
+    function normalizeFlow(st) {
+      st.preDrills = Array.isArray(st.preDrills)
+        ? st.preDrills.filter(d => d && typeof d === 'object').slice(0, MAX_PRE_DRILLS)
+            .map(d => ({ name: String(d.name == null ? '' : d.name).slice(0, 40), minutes: clampInt(d.minutes, 0, 120, 0) }))
+        : [];
+      st.gatherBefore = clampInt(st.gatherBefore, 0, 60, 0);
+      st.gatherAfter = clampInt(st.gatherAfter, 0, 60, 0);
+      return st;
+    }
 
     // 初期ステーション生成ヘルパー
     function createStationFromDrill(index, drillId, step = 1, coachName = '', areaId = '') {
@@ -751,7 +842,10 @@
         ],
         groupMembers: 'A班（4名）：たろう、けんた、ゆうと、そうた\nB班（4名）：はるき、りく、あおい、みなと\nC班（4名）：だいち、れん、いつき、ひなた',
         reflectionNote: '',
-        rating: ''
+        rating: '',
+        preDrills: [],
+        gatherBefore: 5,
+        gatherAfter: 5
       };
       syncInputsFromState();
       renderAll();
@@ -771,6 +865,9 @@
       document.getElementById('overall-theme').value = appState.overallTheme;
       document.getElementById('group-members').value = appState.groupMembers;
       document.getElementById('reflection-note').value = appState.reflectionNote;
+      document.getElementById('gather-before').value = appState.gatherBefore;
+      document.getElementById('gather-after').value = appState.gatherAfter;
+      renderPreDrillInputs();
 
       document.querySelectorAll('.rating-btn').forEach(btn => {
         if (btn.dataset.val === appState.rating) {
@@ -794,6 +891,7 @@
     function setThemePreset(text) {
       appState.overallTheme = text;
       document.getElementById('overall-theme').value = text;
+      renderTimetable();
       showToast('全体テーマを設定しました');
     }
 
@@ -817,10 +915,18 @@
     }
 
     // タイムテーブル計算
+    // 開始時刻（分）。前後が無ければ、ローテは開始時刻から始まる（前の版と同じ）
+    function startMinutes() {
+      const [hStr, mStr] = (appState.startTime || '09:30').split(':');
+      return parseInt(hStr, 10) * 60 + parseInt(mStr, 10);
+    }
+    function fmtMins(m) {
+      return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+    }
+
     function calculateRotations() {
       const perMin = Math.floor(appState.totalMinutes / appState.stationCount);
-      const [hStr, mStr] = (appState.startTime || '09:30').split(':');
-      let currentMins = parseInt(hStr, 10) * 60 + parseInt(mStr, 10);
+      let currentMins = startMinutes() + preMinutesBeforeRotation();
 
       const slots = [];
       for (let i = 0; i < appState.stationCount; i++) {
@@ -840,7 +946,95 @@
       return { perMin, slots };
     }
 
+    // ローテ前の全体の時間（全体練習＋集合）
+    function preMinutesBeforeRotation() {
+      return (appState.preDrills || []).reduce((a, d) => a + (d.minutes > 0 ? d.minutes : 0), 0) + (appState.gatherBefore || 0);
+    }
+
+    // 練習全体の流れ：全体練習（前）→ 集合（前）→ 班別ローテ → 集合（後）・まとめ → 終了
+    function calculateSchedule() {
+      const { perMin, slots } = calculateRotations();
+      const theme = (appState.overallTheme || '').trim();
+      const items = [];
+      let cur = startMinutes();
+      (appState.preDrills || []).forEach(d => {
+        if (!(d.minutes > 0)) return;
+        items.push({ kind: 'pre', start: fmtMins(cur), end: fmtMins(cur + d.minutes), minutes: d.minutes,
+          title: '全体練習：' + ((d.name || '').trim() || '全体練習'), note: '' });
+        cur += d.minutes;
+      });
+      if (appState.gatherBefore > 0) {
+        items.push({ kind: 'gather', start: fmtMins(cur), end: fmtMins(cur + appState.gatherBefore), minutes: appState.gatherBefore,
+          title: '集合（ローテ前）', note: theme ? `全体テーマ「${theme}」と班分けを伝える` : '全体テーマと班分けを伝える' });
+        cur += appState.gatherBefore;
+      }
+      const rotStart = cur;
+      cur += perMin * slots.length;
+      items.push({ kind: 'rot', start: fmtMins(rotStart), end: fmtMins(cur), minutes: perMin * slots.length,
+        title: `班別ローテーション（R1〜R${slots.length}）`, note: `${perMin}分 × ${slots.length}ローテ` });
+      if (appState.gatherAfter > 0) {
+        items.push({ kind: 'gather', start: fmtMins(cur), end: fmtMins(cur + appState.gatherAfter), minutes: appState.gatherAfter,
+          title: '集合（ローテ後）・まとめ', note: theme ? `全体テーマ「${theme}」に沿って振り返る` : '全体テーマに沿って振り返る' });
+        cur += appState.gatherAfter;
+      }
+      const hasFlow = items.some(it => it.kind !== 'rot');
+      return { perMin, slots, items, hasFlow, start: fmtMins(startMinutes()), end: fmtMins(cur), totalAll: cur - startMinutes() };
+    }
+
+    function renderFlowTimetable() {
+      const sch = calculateSchedule();
+      const box = document.getElementById('flow-timetable');
+      box.hidden = !sch.hasFlow;
+      if (!sch.hasFlow) return;
+      document.getElementById('flow-list').innerHTML = sch.items.map(it => `
+        <li class="${it.kind === 'rot' ? 'cs-rot' : ''}">
+          <span class="cs-ft">${it.start}〜${it.end}</span>
+          <span class="cs-fl"><b>${escapeHtml(it.title)}（${it.minutes}分）</b>${it.note ? `<span>${escapeHtml(it.note)}</span>` : ''}</span>
+        </li>`).join('') + `
+        <li class="cs-end"><span class="cs-ft">${sch.end}</span><span class="cs-fl"><b>終了（全体 ${sch.totalAll}分）</b></span></li>`;
+    }
+
+    function renderPreDrillInputs() {
+      const list = appState.preDrills || [];
+      document.getElementById('pre-drill-rows').innerHTML = list.map((d, i) => `
+        <div class="cs-pre-row">
+          <input type="text" class="cs-in cs-name" list="pre-candidates" maxlength="40" value="${escapeHtml(d.name)}" placeholder="メニュー名" aria-label="全体練習${i + 1}の名前" oninput="updatePreDrill(${i}, 'name', this.value)" />
+          <input type="number" inputmode="numeric" class="cs-in cs-min" min="0" max="120" step="1" value="${d.minutes}" aria-label="全体練習${i + 1}の分数（分）" oninput="updatePreDrill(${i}, 'minutes', this.value)" />
+          <button type="button" class="cs-del" aria-label="全体練習${i + 1}（${escapeHtml(d.name || 'メニュー')}）を外す" onclick="removePreDrill(${i})">✕</button>
+        </div>`).join('');
+      document.getElementById('pre-count').textContent = `（${list.length} / ${MAX_PRE_DRILLS}個）`;
+      document.getElementById('pre-add').hidden = list.length >= MAX_PRE_DRILLS;
+      document.getElementById('pre-head').hidden = list.length === 0;
+    }
+    function addPreDrill(name) {
+      if ((appState.preDrills || []).length >= MAX_PRE_DRILLS) return;
+      appState.preDrills.push({ name: name, minutes: 10 });
+      renderPreDrillInputs();
+      renderTimetable();
+      if (!name) {
+        const rows = document.querySelectorAll('#pre-drill-rows .cs-name');
+        if (rows.length) rows[rows.length - 1].focus();
+      }
+    }
+    function removePreDrill(i) {
+      appState.preDrills.splice(i, 1);
+      renderPreDrillInputs();
+      renderTimetable();
+    }
+    function updatePreDrill(i, field, value) {
+      const d = appState.preDrills[i];
+      if (!d) return;
+      if (field === 'name') d.name = String(value).slice(0, 40);
+      else d.minutes = clampInt(value, 0, 120, 0);
+      renderTimetable();
+    }
+    function updateFlowField(field, value) {
+      appState[field] = clampInt(value, 0, 60, 0);
+      renderTimetable();
+    }
+
     function renderTimetable() {
+      renderFlowTimetable();
       const { perMin, slots } = calculateRotations();
       document.getElementById('per-rotation-min').textContent = perMin;
 
@@ -1112,6 +1306,28 @@
     // =========================================================================
     function openBriefingModal() {
       const { perMin, slots } = calculateRotations();
+      const sch = calculateSchedule();
+      // 前後があるときだけ、練習の流れ（時刻つき）を時間割の上に出す
+      const flowHtml = sch.hasFlow ? `
+        <div class="mb-3">
+          <div class="text-xs font-extrabold text-ink mb-1">■ 練習の流れ（${sch.start}〜${sch.end}）</div>
+          <table class="w-full border-collapse text-xs">
+            <tbody>
+              ${sch.items.map(it => `
+                <tr>
+                  <td class="border border-line px-2 py-1 font-extrabold bg-paper text-center">${it.start}〜${it.end}</td>
+                  <td class="border border-line px-2 py-1 text-ink"><strong>${escapeHtml(it.title)}（${it.minutes}分）</strong>${it.note ? `　${escapeHtml(it.note)}` : ''}${it.kind === 'rot' ? '　※下の進行表' : ''}</td>
+                </tr>`).join('')}
+              <tr>
+                <td class="border border-line px-2 py-1 font-extrabold bg-paper text-center">${sch.end}</td>
+                <td class="border border-line px-2 py-1 font-extrabold text-ink">終了（全体 ${sch.totalAll}分）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>` : '';
+      const headTime = sch.hasFlow
+        ? `${sch.start}〜${sch.end} / 全体${sch.totalAll}分・うちローテ${appState.totalMinutes}分`
+        : `${appState.startTime}〜 / 計${appState.totalMinutes}分`;
       const sheet = document.getElementById('briefing-sheet');
 
       // タイムテーブル表（どの班が何ラウンド目にどこへ行くか）
@@ -1172,7 +1388,7 @@
           <div>
             <div class="flex items-center gap-2">
               <span class="bg-ink text-surface text-[10px] font-black px-2 py-0.5 rounded uppercase tracking-wider">CoachSync Briefing Sheet</span>
-              <span class="text-xs font-bold text-muted">練習日：${appState.practiceDate}（${appState.startTime}〜 / 計${appState.totalMinutes}分）</span>
+              <span class="text-xs font-bold text-muted">練習日：${appState.practiceDate}（${headTime}）</span>
             </div>
             <h2 class="text-lg sm:text-xl font-black text-ink mt-1">
               全体テーマ：${escapeHtml(appState.overallTheme || '未設定')}
@@ -1184,6 +1400,7 @@
           </div>
         </div>
 
+        ${flowHtml}
         <!-- 上段：ローテーション時間割 ＋ ミニ配置図 -->
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 mb-3">
           <div class="sm:col-span-8">
@@ -1236,8 +1453,21 @@
       const { perMin, slots } = calculateRotations();
       const lines = [];
       lines.push(`⚾【練習ブリーフィング共有】${appState.practiceDate}`);
-      lines.push(`⏰ 時間：${appState.startTime}〜（${perMin}分 × ${appState.stationCount}ローテ＝計${appState.totalMinutes}分）`);
+      const sch = calculateSchedule();
+      if (sch.hasFlow) {
+        lines.push(`⏰ 時間：${sch.start}〜${sch.end}（全体${sch.totalAll}分。うちローテ ${perMin}分 × ${appState.stationCount}ローテ＝計${appState.totalMinutes}分）`);
+      } else {
+        lines.push(`⏰ 時間：${appState.startTime}〜（${perMin}分 × ${appState.stationCount}ローテ＝計${appState.totalMinutes}分）`);
+      }
       lines.push(`🎯 全体テーマ：${appState.overallTheme}`);
+      if (sch.hasFlow) {
+        lines.push(`━━━━━━━━━━━━━━`);
+        lines.push(`🕘 練習の流れ`);
+        sch.items.forEach(it => {
+          lines.push(`・${it.start}〜${it.end} ${it.title}（${it.minutes}分）${it.note ? '：' + it.note : ''}`);
+        });
+        lines.push(`・${sch.end} 終了`);
+      }
       lines.push(`━━━━━━━━━━━━━━`);
 
       appState.stations.forEach((st, idx) => {
@@ -1393,7 +1623,7 @@
         list.innerHTML = r.plans.map((p, index) => isUsablePlan(p) ? `
           <div class="border border-line rounded-xl p-3 hover:border-accent transition bg-paper">
             <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="text-xs font-extrabold text-ink">${escapeHtml(p.practiceDate)}（${escapeHtml(p.stationCount)}班 / ${escapeHtml(p.totalMinutes)}分）</span>
+              <span class="text-xs font-extrabold text-ink">${escapeHtml(p.practiceDate)}（${escapeHtml(p.stationCount)}班 / ${escapeHtml(p.totalMinutes)}分${flowExtraLabel(p)}）</span>
               <span class="text-[11px] text-muted">保存: ${escapeHtml(p.savedAt)}</span>
             </div>
             <div class="text-xs font-bold text-accent-text mb-1.5">テーマ：${escapeHtml(p.overallTheme)}</div>
@@ -1422,6 +1652,13 @@
       document.getElementById('saved-modal').classList.remove('hidden');
     }
 
+    // 保存一覧の見出しに、前後の時間があれば添える（無いプランは何も足さない）
+    function flowExtraLabel(p) {
+      const f = normalizeFlow({ preDrills: p.preDrills, gatherBefore: p.gatherBefore, gatherAfter: p.gatherAfter });
+      const n = f.preDrills.reduce((a, d) => a + d.minutes, 0) + f.gatherBefore + f.gatherAfter;
+      return n > 0 ? ` ＋ 前後${n}分` : '';
+    }
+
     function closeSavedPlansModal() {
       document.getElementById('saved-modal').classList.add('hidden');
     }
@@ -1437,7 +1674,8 @@
         showToast('このプランは読み込めませんでした。保存履歴を開き直してください。', true);
         return;
       }
-      appState = plan;
+      // 1.0 で保存したプランには前後の項目が無い → 「前後なし」（0分・空）として読む
+      appState = normalizeFlow(plan);
       syncInputsFromState();
       renderAll();
       closeSavedPlansModal();
@@ -1526,6 +1764,11 @@
         setTimeout(() => toast.remove(), 300);
       }, 3200);
     }
+
+    document.getElementById('pre-add').addEventListener('click', e => {
+      const b = e.target.closest('[data-pre]');
+      if (b) addPreDrill(b.dataset.pre);
+    });
 
     // 初期化実行
     window.addEventListener('DOMContentLoaded', () => {
