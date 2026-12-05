@@ -349,8 +349,7 @@
     .card-head {
       display: flex;
       align-items: flex-start;
-      justify-content: space-between;
-      gap: 4px;
+      gap: 6px;
     }
 
     .card-name {
@@ -370,35 +369,25 @@
       text-overflow: ellipsis;
     }
 
-    .card-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 6px;
-      padding-top: 6px;
-      border-top: 1px dashed var(--line);
-    }
-
-    .card-sym {
-      font-size: 13px;
-      color: var(--muted);
+    .card-name {
+      flex: 1 1 auto;
       min-width: 0;
     }
 
-    .card-sym b {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--ink);
-      margin-left: 4px;
-    }
-
-    .card-open {
+    /* 記号：プレー名と同じ行の右に小さく（慣れた人は記号だけ見て探せる） */
+    .card-sym {
       flex-shrink: 0;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--accent-text);
+      margin-top: 8px;
+      padding: 1px 8px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--paper);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.5;
+      color: var(--ink);
+      white-space: nowrap;
     }
 
     /* 検索の例（押すと検索欄に入る） */
@@ -756,6 +745,35 @@
       margin: 4px 0 0;
     }
 
+    /* 「くわしく」：何が起きたか・具体例・違い・補足をまとめて開閉 */
+    .more-toggle {
+      width: 100%;
+      min-height: 44px;
+      margin: 0 0 10px;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .more-toggle .more-state {
+      flex-shrink: 0;
+      color: var(--accent-text);
+    }
+
+    .modal-sheet.is-brief .detail-more {
+      display: none;
+    }
+
     .sym-hero {
       background: var(--accent2);
       border: 1px solid var(--tsb-accent-line);
@@ -1052,7 +1070,7 @@
         <p class="notice">※スコア記号は<strong>流派（早稲田式・慶應式）・連盟・チームごとに慣例や表記差</strong>があります。本ガイドは少年野球で広く使われる代表的な記入例です。最終的には所属チームのルールに合わせて記入してください。</p>
         <h2>画面の見方</h2>
         <ul>
-          <li>カードの「記号」が、スコアブックに書く記号です（例：E6＝遊撃手の失策）。カードを押すと、何が起きたか・具体例・記号・書く場所（図）の順に出ます。</li>
+          <li>カードのプレー名の右にある小さな文字が、スコアブックに書く記号です（例：E6＝遊撃手の失策）。カードを押すと、何が起きたか・具体例・記号・書く場所（図）の順に出ます。説明がいらないときは「くわしく」を閉じると、記号と書く場所だけになります（次に開いたときも覚えています）。</li>
           <li>記号の数字は守備番号です（1 投手〜9 右翼手）。下の「守備番号」を押すと、位置の図が出ます。</li>
           <li>「早稲田式」「慶應式」を押すと、その方式の記号に切りかわります。</li>
         </ul>
@@ -1106,8 +1124,11 @@
         <button type="button" class="close-btn" id="closeModalBtn" aria-label="閉じる">✕</button>
       </div>
 
-      <!-- 並び：何が起きたか → 具体例 → 記号 → 記入位置（図） → 補足 -->
-      <div class="section-box what-happened-box">
+      <!-- 並び：何が起きたか → 具体例 → 記号 → 記入位置（図） → 補足。class="detail-more" は「くわしく」でまとめて開閉 -->
+      <button type="button" class="more-toggle" id="moreToggleBtn" aria-expanded="true" aria-controls="modalWhatBox modalDiffBox modalReasonBox">
+        <span>くわしく<small style="font-weight:400;color:var(--muted);">（説明・違い・補足）</small></span><span class="more-state" id="moreToggleState">閉じる ▲</span>
+      </button>
+      <div class="section-box what-happened-box detail-more" id="modalWhatBox">
         <span class="section-label">何が起きたか</span>
         <p class="what-text" id="modalWhatHappened"></p>
         <span class="section-label" id="modalExampleLabel">具体例</span>
@@ -1146,7 +1167,7 @@
         </div>
       </div>
 
-      <div class="section-box diff-box" id="modalDiffBox" hidden>
+      <div class="section-box diff-box detail-more" id="modalDiffBox" hidden>
         <span class="section-label" id="modalDiffLabel">違い</span>
         <p class="diff-text" id="modalDiffText"></p>
         <button type="button" class="diff-link" id="modalDiffLink" hidden></button>
@@ -1159,7 +1180,7 @@
         <button type="button" class="followup-link-btn" id="modalRelatedPlayBtn" hidden></button>
       </div>
 
-      <div class="section-box reason-box">
+      <div class="section-box reason-box detail-more" id="modalReasonBox">
         <span class="section-label">補足：なぜその記録になるか</span>
         <button type="button" class="detail-toggle-btn" id="toggleReasonBtn" aria-expanded="false">判断の理由・用語の補足を見る ▼</button>
         <div id="modalReasonWrap" class="collapsible-body" hidden>
@@ -1705,6 +1726,8 @@
 
       let state = {
         style: readSafeJson("tapscorebook_style", isValidStyle, "waseda"),
+        // 詳細の「くわしく」を開いておくか（初期は開く）
+        detailOpen: readSafeJson("tapscorebook_detail_open", function (v) { return typeof v === "boolean"; }, true),
         favorites: loadSanitizedFavorites("tapscorebook_favs"),
         category: "all",
         query: "",
@@ -1925,6 +1948,7 @@
             <article class="play-card" data-id="${play.id}" tabindex="0" role="button" aria-label="${esc(play.name)}。${esc(play.line)}。記号 ${esc(symOf(play))}。詳細を開く">
               <div class="card-head">
                 <h3 class="card-name">${esc(play.name)}</h3>
+                <span class="card-sym" title="記号">${esc(symOf(play))}</span>
                 <button
                   type="button"
                   class="fav-btn ${favActive ? "active" : ""}"
@@ -1934,10 +1958,6 @@
                 >${favActive ? "★" : "☆"}</button>
               </div>
               <p class="card-line">${esc(play.line)}</p>
-              <div class="card-foot">
-                <span class="card-sym">記号<b class="sym-small">${esc(symOf(play))}</b></span>
-                <span class="card-open" aria-hidden="true">書き方を見る ▶</span>
-              </div>
             </article>
           `;
         }).join("");
@@ -2251,6 +2271,20 @@
         if (state.activeModalId) closeModal();
       });
 
+      const moreToggleBtnEl = document.getElementById("moreToggleBtn");
+      const moreToggleStateEl = document.getElementById("moreToggleState");
+      function applyDetailOpen() {
+        document.getElementById("modalSheet").classList.toggle("is-brief", !state.detailOpen);
+        moreToggleBtnEl.setAttribute("aria-expanded", state.detailOpen ? "true" : "false");
+        moreToggleStateEl.textContent = state.detailOpen ? "閉じる ▲" : "開く ▼";
+      }
+      moreToggleBtnEl.addEventListener("click", function () {
+        state.detailOpen = !state.detailOpen;
+        writeSafeJson("tapscorebook_detail_open", state.detailOpen);
+        applyDetailOpen();
+      });
+      applyDetailOpen();
+
       modalDiffLinkEl.addEventListener("click", function () {
         if (diffOtherId) openModal(diffOtherId);
       });
@@ -2292,7 +2326,7 @@
   </script>
   <div class="dugout-footer">
     <p>※表示設定・お気に入りはブラウザの保存領域（利用不可時は画面内のみ）に保持され、外部サーバーへの送信は行いません。</p>
-    <div id="dt-series" data-version="1.2"></div>
+    <div id="dt-series" data-version="1.3"></div>
   </div>
 <script src="/shared/series.js" defer></script>
 </body>
