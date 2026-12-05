@@ -813,6 +813,52 @@
       margin: 4px 0 0;
     }
 
+    .sym-detail .sym-example {
+      margin: 0 0 6px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .extra-note {
+      margin: 0 0 6px;
+      font-size: 14px;
+    }
+
+    /* 保存できなかったときの知らせ（§4：画面上部中央） */
+    #toast {
+      position: fixed;
+      top: calc(12px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      width: calc(100% - 32px);
+      max-width: 508px;
+      padding: 10px 44px 10px 14px;
+      border-radius: 12px;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 14px;
+      line-height: 1.5;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    #toast[hidden] {
+      display: none;
+    }
+
+    #toast .toast-close {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 44px;
+      height: 44px;
+      border: none;
+      background: transparent;
+      color: var(--paper);
+      font-size: 16px;
+      cursor: pointer;
+    }
+
     .sym-detail .how {
       font-weight: 700;
     }
@@ -1147,6 +1193,7 @@
           <div class="sym-big" id="modalSymbol">記号</div>
         </div>
         <div class="sym-detail">
+          <p class="sym-example" id="modalSymExample" hidden></p>
           <p id="modalConclusionText"></p>
         </div>
         <details class="style-help" id="styleHelpModal">
@@ -1182,6 +1229,7 @@
 
       <div class="section-box reason-box detail-more" id="modalReasonBox">
         <span class="section-label">補足：なぜその記録になるか</span>
+        <p class="extra-note" id="modalExtraNote" hidden></p>
         <button type="button" class="detail-toggle-btn" id="toggleReasonBtn" aria-expanded="false">判断の理由・用語の補足を見る ▼</button>
         <div id="modalReasonWrap" class="collapsible-body" hidden>
           <div id="modalReason" style="font-size:14px;"></div>
@@ -1196,6 +1244,8 @@
       </div>
     </div>
   </div>
+
+  <div id="toast" role="alert" hidden><span id="toastText"></span><button type="button" class="toast-close" id="toastClose" aria-label="知らせを閉じる">✕</button></div>
 
   <nav class="bottom-bar" aria-label="絞り込みと守備番号">
     <div class="bottom-bar-inner">
@@ -1307,15 +1357,18 @@
         }
       }
 
+      // 保存できたら true。できなかったら false（呼び出し側が画面で知らせる。§6）
       function writeSafeJson(key, value) {
-        memoryStore[key] = value;
         if (!canUseLocalStorage) {
-          return;
+          return false;
         }
         try {
           window.localStorage.setItem(key, JSON.stringify(value));
+          memoryStore[key] = value;
+          return true;
         } catch (e) {
-          // 容量超過や制限時もメモリ保持で動作継続
+          // 容量超過・プライベートブラウズなど
+          return false;
         }
       }
 
@@ -1580,6 +1633,10 @@
         {
           id: "runner-out-on-base",
           sym: { waseda: "2-6", keio: "CS 2-6" },
+          // 記号の近くに出す「どんな場面の記号か」。いまの記号・図は盗塁失敗の例
+          symExample: "例：一塁走者が二塁へ盗塁し、捕手→遊撃手の送球でアウトになった場合の記号です。",
+          // 補足の先頭に出す1行（検索の対象には入れない）
+          extraNote: "牽制でアウトになったときは、送球の番号が変わります（例：投手→一塁手なら 1-3）。",
           plainSummary: '塁と塁の間でランナーがタッチされたり、牽制や送球でアウトになった場面です。',
           situationExample: '例：一塁ランナーが二塁へ走ったが、キャッチャーからショートへ送球されて二塁手前でタッチアウトになった。',
           terms: [{'term': '盗塁死・牽制アウト', 'desc': '走塁中に次の塁へ進む途中や帰塁のタイミングでアウトになった記録です。'}],
@@ -1594,7 +1651,7 @@
           conclusionText: "走者のマスの進塁線の途中にアウト（行き止まり）の印をつけ、アウトカウントと野手番号を書きます。",
           position: "たとえば一塁走者が二塁盗塁で刺された場合、一塁〜二塁の辺の中央付近で進塁線を止め、その打席の打順番号とアウトカウント、送球番号（例：2-6）を記入します。",
           reason: "このプレーで3アウト目になった場合、その時打席に立っていた打者は打撃を完了していないため、次のイニングの先頭打者として改めて打席に入ります（次イニングの欄に同じ打者を再度記入します）。",
-          diagram: { bases: [1], label: "CS 2-6", out: "Ⅲ" }
+          diagram: { bases: [1], label: { waseda: "2-6", keio: "CS 2-6" }, out: "Ⅲ" }
         },
         {
           id: "position-swap",
@@ -1776,6 +1833,8 @@
       const modalSymbolEl = document.getElementById("modalSymbol");
       const modalHowEl = document.getElementById("modalHow");
       const modalConclusionTextEl = document.getElementById("modalConclusionText");
+      const modalSymExampleEl = document.getElementById("modalSymExample");
+      const modalExtraNoteEl = document.getElementById("modalExtraNote");
       const modalAltStyleEl = document.getElementById("modalAltStyle");
       const modalPositionEl = document.getElementById("modalPosition");
       const modalDiagramEl = document.getElementById("modalDiagram");
@@ -1799,6 +1858,31 @@
         });
       }
 
+      const toastEl = document.getElementById("toast");
+      const toastTextEl = document.getElementById("toastText");
+      let toastTimer = null;
+      function showToast(msg) {
+        toastTextEl.textContent = msg;
+        toastEl.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.hidden = true; }, 8000);
+      }
+      document.getElementById("toastClose").addEventListener("click", function () {
+        clearTimeout(toastTimer);
+        toastEl.hidden = true;
+      });
+
+      const MSG_FAV_FAIL = "お気に入りを保存できませんでした。端末の空き容量か、プライベートブラウズでないかを確かめてください";
+      const MSG_PREF_FAIL = "表示の設定を保存できませんでした。この画面では切りかわりますが、次に開いたときは元に戻ります。端末の空き容量か、プライベートブラウズでないかを確かめてください";
+      let prefFailShown = false;
+      // 表示設定（方式・くわしくの開閉）：失敗しても画面は切りかえ、知らせは1回だけ
+      function savePref(key, value) {
+        if (!writeSafeJson(key, value) && !prefFailShown) {
+          prefFailShown = true;
+          showToast(MSG_PREF_FAIL);
+        }
+      }
+
       function isFav(id) {
         return state.favorites.indexOf(id) !== -1;
       }
@@ -1807,13 +1891,19 @@
         if (!VALID_PLAY_IDS.has(id)) {
           return;
         }
-        const idx = state.favorites.indexOf(id);
+        // 保存できたときだけ画面の状態を変える（画面と保存がずれないように）
+        const next = state.favorites.slice();
+        const idx = next.indexOf(id);
         if (idx === -1) {
-          state.favorites.push(id);
+          next.push(id);
         } else {
-          state.favorites.splice(idx, 1);
+          next.splice(idx, 1);
         }
-        writeSafeJson("tapscorebook_favs", state.favorites);
+        if (writeSafeJson("tapscorebook_favs", next)) {
+          state.favorites = next;
+        } else {
+          showToast(MSG_FAV_FAIL);
+        }
         renderList();
         if (state.activeModalId === id) {
           updateModalFavButton(id);
@@ -1829,7 +1919,9 @@
         const bases = diagram && Array.isArray(diagram.bases) ? diagram.bases : [];
         const has1 = bases.indexOf(1) !== -1;
         const has2 = bases.indexOf(2) !== -1;
-        const label = diagram && diagram.label ? diagram.label : "";
+        // label は文字列か、方式ごとの { waseda, keio }（選んでいる方式の記号と合わせる）
+        const rawLabel = diagram && diagram.label ? diagram.label : "";
+        const label = typeof rawLabel === "string" ? rawLabel : (rawLabel[state.style] || "");
         const out = diagram && diagram.out ? diagram.out : "";
         const w = small ? 88 : 150;
         const h = small ? 70 : 120;
@@ -1985,6 +2077,10 @@
         modalDiagramEl.innerHTML = buildDiamondSvg(play.diagram, false);
         modalHowEl.textContent = "書き方：" + play.symbols[state.style];
         modalConclusionTextEl.textContent = play.conclusionText;
+        modalSymExampleEl.hidden = !play.symExample;
+        modalSymExampleEl.textContent = play.symExample || "";
+        modalExtraNoteEl.hidden = !play.extraNote;
+        modalExtraNoteEl.textContent = play.extraNote || "";
         modalAltStyleEl.textContent = "別の目安（" + STYLE_NAMES[altStyle] + "）：" + play.symbols[altStyle];
       }
 
@@ -2181,7 +2277,7 @@
           const nextStyle = btn.getAttribute("data-style");
           if (!isValidStyle(nextStyle) || nextStyle === state.style) return;
           state.style = nextStyle;
-          writeSafeJson("tapscorebook_style", state.style);
+          savePref("tapscorebook_style", state.style);
           updateStyleUI();
           renderList();
           const play = state.activeModalId && PLAYS.find(function (p) { return p.id === state.activeModalId; });
@@ -2280,7 +2376,7 @@
       }
       moreToggleBtnEl.addEventListener("click", function () {
         state.detailOpen = !state.detailOpen;
-        writeSafeJson("tapscorebook_detail_open", state.detailOpen);
+        savePref("tapscorebook_detail_open", state.detailOpen);
         applyDetailOpen();
       });
       applyDetailOpen();
@@ -2325,8 +2421,8 @@
     })();
   </script>
   <div class="dugout-footer">
-    <p>※表示設定・お気に入りはブラウザの保存領域（利用不可時は画面内のみ）に保持され、外部サーバーへの送信は行いません。</p>
-    <div id="dt-series" data-version="1.3"></div>
+    <p>※表示設定・お気に入りはこの端末のブラウザに保存し、外部のサーバーへは送りません。保存できなかったときは、画面でお知らせします。</p>
+    <div id="dt-series" data-version="1.4"></div>
   </div>
 <script src="/shared/series.js" defer></script>
 </body>
