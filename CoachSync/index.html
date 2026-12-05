@@ -123,6 +123,7 @@
     .cs-pills{display:flex;flex-wrap:wrap;gap:6px}
     .cs-pill{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:13px;color:var(--ink)}
     .cs-pill-over{background:var(--wn);border-color:var(--hit)}
+    .cs-rem{flex-basis:100%;font-size:12px;font-weight:700;color:var(--ink);background:var(--wn);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
     .cs-warn{margin:0;font-size:13px;line-height:1.5;font-weight:700;color:var(--ink);background:var(--wn);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
     .cs-warn-box{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--ink);background:var(--wn);border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px}
     .cs-pos-board{display:grid;grid-template-columns:1fr;gap:20px}
@@ -477,7 +478,7 @@
     </section>
 
     <p class="cs-data" style="margin:24px 0 0;font-size:13px;line-height:1.6;color:var(--muted);text-align:center">保存したプランは、この端末のブラウザ（localStorage）にだけ残ります。外に出るのは、「LINE共有コピー」でコピーした文を自分で貼ったときと、印刷したときだけです。手順やよくある質問は<a href="help.html" style="color:var(--accent-text)">使い方ページ</a>にまとめています。</p>
-    <div id="dt-series" data-version="1.4"></div>
+    <div id="dt-series" data-version="1.5"></div>
   </main>
 
   <datalist id="pre-candidates"><option value="ウォームアップ"></option><option value="ランニング"></option><option value="キャッチボール"></option><option value="シートノック"></option></datalist>
@@ -1146,9 +1147,13 @@
     // =========================================================================
     // 2. アプリケーション状態管理
     // =========================================================================
+    // 端末の現地時刻の日付（YYYY-MM-DD）。toISOString は UTC なので、日本の 0:00〜8:59 は前の日になってしまう
+    function todayLocal(d = new Date()) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
     let appState = {
       id: null,
-      practiceDate: new Date().toISOString().split('T')[0],
+      practiceDate: todayLocal(),
       startTime: '09:30',
       totalMinutes: 45,
       stationCount: 3,
@@ -1165,7 +1170,9 @@
       layout: 'rotation',
       posGroups: [],
       // 1.4 で追加：レベル別の組（ポジション別と同じ形。別々に持つ）
-      levelGroups: []
+      levelGroups: [],
+      // 1.5 で追加：班・組の数を減らしたときに、後ろの班・組の設定を番号の位置に持っておく（戻したら使う。最大4つ）
+      spare: emptySpare()
     };
 
     // 全体の時間（ローテの前後）
@@ -1272,20 +1279,39 @@
     }
     function normalizeGroups(list) {
       let groups = Array.isArray(list)
-        ? list.filter(g => g && typeof g === 'object').slice(0, MAX_GROUPS).map((g, i) => ({
-            name: (typeof g.name === 'string' ? g.name : `組${i + 1}`).slice(0, 12),
-            fit: FIT_KEYS.includes(g.fit) ? g.fit : 'all',
-            coachName: (typeof g.coachName === 'string' ? g.coachName : '').slice(0, 30),
-            areaId: FIELD_AREAS.some(a => a.id === g.areaId) ? g.areaId : FIELD_AREAS[0].id,
-            drills: (Array.isArray(g.drills) ? g.drills : []).map(normalizeEntry).filter(Boolean).slice(0, MAX_GROUP_DRILLS)
-          }))
+        ? list.filter(g => g && typeof g === 'object').slice(0, MAX_GROUPS).map(normalizeGroup)
         : [];
       return groups.length < MIN_GROUPS ? [] : groups;
+    }
+    function normalizeGroup(g, i) {
+      return {
+        name: (typeof g.name === 'string' ? g.name : `組${i + 1}`).slice(0, 12),
+        fit: FIT_KEYS.includes(g.fit) ? g.fit : 'all',
+        coachName: (typeof g.coachName === 'string' ? g.coachName : '').slice(0, 30),
+        areaId: FIELD_AREAS.some(a => a.id === g.areaId) ? g.areaId : FIELD_AREAS[0].id,
+        drills: (Array.isArray(g.drills) ? g.drills : []).map(normalizeEntry).filter(Boolean).slice(0, MAX_GROUP_DRILLS)
+      };
+    }
+    // 持っておいた班・組（1.5）。1.4 までのプランには無い → 空。番号の位置（0〜3）ごとに、読めないものは捨てる
+    function emptySpare() { return { stations: [null, null, null, null], position: [null, null, null, null], level: [null, null, null, null] }; }
+    function normalizeSpare(sp) {
+      const out = emptySpare();
+      if (!sp || typeof sp !== 'object') return out;
+      for (let i = 0; i < MAX_GROUPS; i++) {
+        const st = Array.isArray(sp.stations) ? sp.stations[i] : null;
+        if (st && typeof st === 'object' && DRILL_LIBRARY.some(d => d.id === st.drillId)) out.stations[i] = st;
+        ['position', 'level'].forEach(k => {
+          const g = Array.isArray(sp[k]) ? sp[k][i] : null;
+          if (g && typeof g === 'object') out[k][i] = normalizeGroup(g, i);
+        });
+      }
+      return out;
     }
     // 1.3 までのプランには levelGroups が無い／1.2 までは layout も無い → そのまま「ローテーション」（またはポジション別）で開く
     function normalizeLayout(st) {
       st.posGroups = normalizeGroups(st.posGroups);
       st.levelGroups = normalizeGroups(st.levelGroups);
+      st.spare = normalizeSpare(st.spare);
       st.layout = (st.layout === 'position' && st.posGroups.length) ? 'position'
         : (st.layout === 'level' && st.levelGroups.length) ? 'level' : 'rotation';
       return st;
@@ -1342,7 +1368,7 @@
       const keepLayout = ['position', 'level'].includes(appState.layout) ? appState.layout : 'rotation';
       appState = {
         id: 'sample_' + Date.now(),
-        practiceDate: new Date().toISOString().split('T')[0],
+        practiceDate: todayLocal(),
         startTime: '09:30',
         totalMinutes: 45,
         stationCount: 3,
@@ -1360,7 +1386,8 @@
         gatherAfter: 5,
         layout: keepLayout,
         posGroups: defaultPosGroups(),
-        levelGroups: defaultLevelGroups()
+        levelGroups: defaultLevelGroups(),
+        spare: emptySpare()
       };
       openEntries.clear();
       syncInputsFromState();
@@ -1424,12 +1451,17 @@
     function changeStationCount() {
       const newCount = parseInt(document.getElementById('station-count').value, 10);
       const defaultDrills = ['grounder_transfer', 'tee_batting_center', 'lead_steal_reaction', 'bunt_control'];
+      const spare = appState.spare.stations;
+      // 減らすとき：後ろの班の設定は消さずに、同じ番号の位置に持っておく
+      while (appState.stations.length > newCount) {
+        const idx = appState.stations.length - 1;
+        spare[idx] = appState.stations.pop();
+      }
+      // 増やすとき：持っておいた設定があれば、そのまま戻す
       while (appState.stations.length < newCount) {
         const idx = appState.stations.length;
-        appState.stations.push(createStationFromDrill(idx, defaultDrills[idx] || 'grounder_transfer', 1));
-      }
-      if (appState.stations.length > newCount) {
-        appState.stations = appState.stations.slice(0, newCount);
+        appState.stations.push(spare[idx] || createStationFromDrill(idx, defaultDrills[idx] || 'grounder_transfer', 1));
+        spare[idx] = null;
       }
       appState.stationCount = newCount;
       renderAll();
@@ -1464,8 +1496,14 @@
         });
         currentMins = endMins;
       }
-      return { perMin, slots };
+      // 1ローテはどの班も同じ分数。割り切れない分（余り）は、最後のローテの後にまとめて出す
+      const rem = Math.max(0, appState.totalMinutes - perMin * appState.stationCount);
+      return { perMin, slots, rem, remStart: fmtMins(currentMins), remEnd: fmtMins(currentMins + rem) };
     }
+    const REM_NOTE = '移動・給水や、まとめの前に使えます';
+    function remText(rem) { return `余り${rem}分（${REM_NOTE}）`; }
+    // 練習の流れの1行の太字の部分（余りは「余り○分（…）」の形で出す）
+    function flowItemLabel(it) { return it.kind === 'rem' ? remText(it.minutes) : `${it.title}（${it.minutes}分）`; }
 
     // ローテ前の全体の時間（全体練習＋集合）
     function preMinutesBeforeRotation() {
@@ -1474,7 +1512,7 @@
 
     // 練習全体の流れ：全体練習（前）→ 集合（前）→ 班別ローテ → 集合（後）・まとめ → 終了
     function calculateSchedule() {
-      const { perMin, slots } = calculateRotations();
+      const { perMin, slots, rem } = calculateRotations();
       const theme = (appState.overallTheme || '').trim();
       const W = isPos() ? '班別練習' : 'ローテ';
       const split = isPos() ? '組分け' : '班分け';
@@ -1501,13 +1539,17 @@
         cur += perMin * slots.length;
         items.push({ kind: 'rot', start: fmtMins(rotStart), end: fmtMins(cur), minutes: perMin * slots.length,
           title: `班別ローテーション（R1〜R${slots.length}）`, note: `${perMin}分 × ${slots.length}ローテ` });
+        if (rem > 0) {
+          items.push({ kind: 'rem', start: fmtMins(cur), end: fmtMins(cur + rem), minutes: rem, title: '余り', note: '' });
+          cur += rem;
+        }
       }
       if (appState.gatherAfter > 0) {
         items.push({ kind: 'gather', start: fmtMins(cur), end: fmtMins(cur + appState.gatherAfter), minutes: appState.gatherAfter,
           title: `集合（${W}後）・まとめ`, note: theme ? `全体テーマ「${theme}」に沿って振り返る` : '全体テーマに沿って振り返る' });
         cur += appState.gatherAfter;
       }
-      const hasFlow = items.some(it => it.kind !== 'rot');
+      const hasFlow = items.some(it => it.kind !== 'rot' && it.kind !== 'rem'); // 余りだけでは「流れ」を出さない（前後なしは今まで通り）
       return { perMin, slots, items, hasFlow, start: fmtMins(startMinutes()), end: fmtMins(cur), totalAll: cur - startMinutes() };
     }
 
@@ -1519,7 +1561,7 @@
       document.getElementById('flow-list').innerHTML = sch.items.map(it => `
         <li class="${it.kind === 'rot' ? 'cs-rot' : ''}">
           <span class="cs-ft">${it.start}〜${it.end}</span>
-          <span class="cs-fl"><b>${escapeHtml(it.title)}（${it.minutes}分）</b>${it.note ? `<span>${escapeHtml(it.note)}</span>` : ''}</span>
+          <span class="cs-fl"><b>${escapeHtml(flowItemLabel(it))}</b>${it.note ? `<span>${escapeHtml(it.note)}</span>` : ''}</span>
         </li>`).join('') + `
         <li class="cs-end"><span class="cs-ft">${sch.end}</span><span class="cs-fl"><b>終了（全体 ${sch.totalAll}分）</b></span></li>`;
     }
@@ -1565,7 +1607,8 @@
 
     function renderTimetable() {
       renderFlowTimetable();
-      const { perMin, slots } = calculateRotations();
+      const rot = calculateRotations();
+      const { perMin, slots } = rot;
       document.getElementById('per-rotation-min').textContent = perMin;
 
       const pillsContainer = document.getElementById('timetable-pills');
@@ -1573,7 +1616,8 @@
         <span class="px-2 py-1 rounded-md bg-surface border border-line shadow-2xs">
           <strong class="text-ink">R${s.round}</strong> ${s.start}〜${s.end}
         </span>
-      `).join('');
+      `).join('') + (rot.rem > 0 ? `
+        <span class="cs-rem">${rot.remStart}〜${rot.remEnd} ${remText(rot.rem)}</span>` : '');
 
       document.getElementById('rot-bar').hidden = isPos();
       document.getElementById('pos-bar').hidden = !isPos();
@@ -1931,9 +1975,15 @@
 
     function changeGroupCount() {
       const n = clampInt(document.getElementById('group-count').value, MIN_GROUPS, MAX_GROUPS, 3);
-      const list = groups();
-      while (list.length < n) list.push(isLevel() ? newLevelGroup(list.length) : newPosGroup(list.length));
-      setGroups(list.slice(0, n));
+      const list = groups().slice();
+      const spare = appState.spare[isLevel() ? 'level' : 'position'];
+      while (list.length > n) { const i = list.length - 1; spare[i] = list.pop(); }
+      while (list.length < n) {
+        const i = list.length;
+        list.push(spare[i] || (isLevel() ? newLevelGroup(i) : newPosGroup(i)));
+        spare[i] = null;
+      }
+      setGroups(list);
       openEntries.clear();
       renderAll();
     }
@@ -2116,7 +2166,7 @@
               ${sch.items.map(it => `
                 <tr>
                   <td class="border border-line px-2 py-1 font-extrabold bg-paper text-center">${it.start}〜${it.end}</td>
-                  <td class="border border-line px-2 py-1 text-ink"><strong>${escapeHtml(it.title)}（${it.minutes}分）</strong>${it.note ? `　${escapeHtml(it.note)}` : ''}${it.kind === 'rot' ? '　※下の進行表' : ''}</td>
+                  <td class="border border-line px-2 py-1 text-ink"><strong>${escapeHtml(flowItemLabel(it))}</strong>${it.note ? `　${escapeHtml(it.note)}` : ''}${it.kind === 'rot' ? '　※下の進行表' : ''}</td>
                 </tr>`).join('')}
               <tr>
                 <td class="border border-line px-2 py-1 font-extrabold bg-paper text-center">${sch.end}</td>
@@ -2129,7 +2179,7 @@
 
     function openBriefingModal() {
       if (isPos()) { openPosBriefing(); return; }
-      const { perMin, slots } = calculateRotations();
+      const { perMin, slots, rem, remStart, remEnd } = calculateRotations();
       const sch = calculateSchedule();
       const flowHtml = flowTableHtml(sch);
       const headTime = sch.hasFlow
@@ -2151,7 +2201,11 @@
             ${cells}
           </tr>
         `;
-      }).join('');
+      }).join('') + (rem > 0 ? `
+          <tr>
+            <td class="border border-line px-2 py-1 font-extrabold bg-paper text-center">${remStart}〜${remEnd}</td>
+            <td class="border border-line px-2 py-1 font-bold text-ink" colspan="${appState.stations.length}">${remText(rem)}</td>
+          </tr>` : '');
 
       const stationColsHtml = appState.stations.map((st, idx) => {
         const area = FIELD_AREAS.find(a => a.id === st.areaId);
@@ -2344,7 +2398,7 @@
     // LINE共有用テキスト生成＆クリップボードコピー（iFrame安全対応）
     function copyLineText() {
       if (isPos()) { copyTextFallback(posLineText()); return; }
-      const { perMin, slots } = calculateRotations();
+      const { perMin, slots, rem, remStart, remEnd } = calculateRotations();
       const lines = [];
       lines.push(`⚾【練習ブリーフィング共有】${appState.practiceDate}`);
       const sch = calculateSchedule();
@@ -2358,7 +2412,7 @@
         lines.push(`━━━━━━━━━━━━━━`);
         lines.push(`🕘 練習の流れ`);
         sch.items.forEach(it => {
-          lines.push(`・${it.start}〜${it.end} ${it.title}（${it.minutes}分）${it.note ? '：' + it.note : ''}`);
+          lines.push(`・${it.start}〜${it.end} ${flowItemLabel(it)}${it.note ? '：' + it.note : ''}`);
         });
         lines.push(`・${sch.end} 終了`);
       }
@@ -2384,6 +2438,7 @@
         }).join(' / ');
         lines.push(`・R${s.round}(${s.start}〜)：${order}`);
       });
+      if (rem > 0) lines.push(`・${remStart}〜${remEnd} ${remText(rem)}`);
 
       if (appState.groupMembers.trim()) {
         lines.push(`━━━━━━━━━━━━━━`);
@@ -2410,7 +2465,7 @@
       if (sch.hasFlow) {
         lines.push(`━━━━━━━━━━━━━━`);
         lines.push(`🕘 練習の流れ`);
-        sch.items.forEach(it => lines.push(`・${it.start}〜${it.end} ${it.title}（${it.minutes}分）${it.note ? '：' + it.note : ''}`));
+        sch.items.forEach(it => lines.push(`・${it.start}〜${it.end} ${flowItemLabel(it)}${it.note ? '：' + it.note : ''}`));
         lines.push(`・${sch.end} 終了`);
       }
       lines.push(`━━━━━━━━━━━━━━`);
