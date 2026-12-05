@@ -59,14 +59,9 @@ a.card:hover{border-color:var(--accent)}
 
 .about-links{display:flex;gap:16px;margin:8px 0 0;padding:0;list-style:none}
 .about-links a{display:inline-block;padding:10px 0}
-
-/* その他の個人開発アプリ：DugoutTools のカードより目立たせない、1行ずつの一覧 */
-.others{list-style:none;margin:0;padding:0;font-size:14px}
-.others li{border-top:1px solid var(--line)}
-.others li:last-child{border-bottom:1px solid var(--line)}
-.others li{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px}
-.others a{display:inline-block;min-height:44px;padding:11px 0;font-weight:700;line-height:22px}
-.others span{flex:1 1 12em;color:var(--muted);padding-bottom:10px}
+/* 野球以外のアプリ（文の中のリンク。押しやすいよう行間と上下の余白を広げる） */
+.about-more{line-height:46px;margin:6px 0}
+.about-more a{padding:13px 0}
 </style>
 </head>
 <body>
@@ -112,18 +107,8 @@ a.card:hover{border-color:var(--accent)}
   <h2 id="h-about">DugoutToolsについて</h2>
   <p>少年野球の現場の小さな不便を、ひとつずつ道具にしている個人開発のシリーズです。開発の話は note に書いています。</p>
   <p><a href="https://note.com/hearty_quokka171/n/n3125e677fe2a" target="_blank" rel="noopener">野球の「ちょっと不便」を、自分で解決してみる。DugoutToolsを作っています。</a></p>
+  <p class="about-more">野球のほかにも、<a href="/ThinkTrace/">ThinkTrace</a>（英検の練習）・<a href="/TapRhythm/">TapRhythm</a>（習慣の記録）・<a href="/tsukaikire/">そのお金、使い切れ</a>（買い物ゲーム）・<a href="/password-game/">パスワードを設定してください。</a>（ことばのゲーム）を作っています。</p>
   <ul class="about-links"><li><a href="https://note.com/hearty_quokka171" target="_blank" rel="noopener">note</a></li><li><a href="https://github.com/yatti3g-byte" target="_blank" rel="noopener">GitHub</a></li></ul>
-</section>
-
-<section aria-labelledby="h-others">
-  <h2 id="h-others">その他の個人開発アプリ</h2>
-  <p class="sub">DugoutToolsとは別の、野球以外のアプリです。上の『データの扱い』は DugoutTools のアプリについての説明です。</p>
-  <ul class="others">
-    <li><a href="/ThinkTrace/">ThinkTrace</a><span>英検5級・4級・3級の問題を、考え方から練習する</span></li>
-    <li><a href="/TapRhythm/">TapRhythm</a><span>睡眠・体重・習慣を、タップだけで記録する</span></li>
-    <li><a href="/tsukaikire/">そのお金、使い切れ</a><span>大金持ちの資産を使い切る、買い物ゲーム</span></li>
-    <li><a href="/password-game/">パスワードを設定してください。</a><span>条件がどんどん増える、日本語パスワードゲーム</span></li>
-  </ul>
 </section>
 
 <div id="dt-series" data-parts="foot"></div>
