@@ -585,7 +585,7 @@
             <span id="board-title">ステーション設計ボード（各ステーションのメニュー・統一基準・声かけ）</span>
           </h2>
           <p class="text-xs text-muted mt-0.5" id="board-desc-pos" hidden>
-            組ごとに、ドリルを上から順にやります（ローテなし）。レベル別では、ドリルを足したときの段階が組の順に3・2・1になります。分数を入れると時刻が出ます。各ドリルの「段階・指導ポイント・声かけ」を開くと、段階の切り替えと文の書き直しができます。
+            組ごとに、ドリルを上から順にやります（ローテなし）。<span id="board-desc-level">ドリルを足したときの段階は、組の順に3・2・1になります。</span>分数を入れると時刻が出ます。各ドリルの「段階・指導ポイント・声かけ」を開くと、段階の切り替えと文の書き直しができます。
           </p>
           <p class="text-xs text-muted mt-0.5" id="board-desc-rot">
             各班が同じ時間に別々のステーションで練習し、時間ごとに次のステーションへ回ります。<strong>「段階」</strong>を切り替えると、指導ポイントや声かけが次の段階の文に変わります。
@@ -606,9 +606,9 @@
       <div class="bg-surface rounded-2xl shadow-sm border border-line p-5">
         <h3 class="text-sm font-extrabold text-ink mb-2 flex items-center gap-2">
           <svg class="w-4 h-4 text-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-          班分け・メンバーメモ（任意・シートに掲載）
+          <span><span class="cs-split">班分け</span>・メンバーメモ（任意・シートに掲載）</span>
         </h3>
-        <p class="cs-flow-note" style="margin:0 0 8px">1つの班は3〜5人が目安です。多いときは、同じメニューを2か所に分けると待ち時間が減ります。</p>
+        <p class="cs-flow-note" style="margin:0 0 8px" id="members-note">1つの班は3〜5人が目安です。多いときは、同じメニューを2か所に分けると待ち時間が減ります。</p>
         <textarea id="group-members" rows="3" oninput="updateState()" placeholder="例：&#10;A班（4名）：たろう、けんた、ゆうと、そうた&#10;B班（4名）：はるき、りく、あおい、みなと&#10;C班（4名）：だいち、れん、いつき、ひなた" class="w-full rounded-xl border border-line p-3 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-accent"></textarea>
       </div>
 
@@ -628,7 +628,7 @@
     </section>
 
     <p class="cs-data" style="margin:24px 0 0;font-size:13px;line-height:1.6;color:var(--muted);text-align:center">保存したプランは、この端末のブラウザ（localStorage）にだけ残ります。外に出るのは、「LINE用の文をコピー」でコピーした文を自分で貼ったときと、印刷したときだけです。手順やよくある質問は<a href="help.html" style="color:var(--accent-text)">使い方ページ</a>にまとめています。</p>
-    <div id="dt-series" data-version="1.9"></div>
+    <div id="dt-series" data-version="1.10"></div>
   </main>
 
   <datalist id="pre-candidates"><option value="ウォームアップ"></option><option value="ランニング"></option><option value="キャッチボール"></option><option value="シートノック"></option><option value="グラウンド整備"></option></datalist>
@@ -679,7 +679,7 @@
       </div>
       <div class="cs-ai-body flex-1 overflow-y-auto">
         <p class="cs-ai-plan" id="ai-plan"></p>
-        <p class="cs-ai-lead">今の練習計画から、AIへの質問文を作ります。このアプリからAIには送りません。コピーして、使っているAIアプリに貼り付けてください。</p>
+        <p class="cs-ai-lead">今の練習計画から、AIへの質問文を作ります。時間の配分・待ち時間・内容の難しさ・場所と動線・テーマとのずれを見直して、見落としを挙げてもらう文です。このアプリからAIには送りません。コピーして、使っているAIアプリに貼り付けてください。</p>
         <p class="cs-ai-warn">⚠️ 肩やひじに痛み・違和感がある選手は、AIに相談せず、投げさせないでください。</p>
         <p class="cs-ai-sub">わかる範囲で入れてください（空欄は「不明」と書きます。保存はしません）</p>
         <div class="cs-ai-grid">
@@ -2247,7 +2247,8 @@
     function applyLayoutUI() {
       const pos = isPos();
       document.querySelectorAll('#layout-seg [data-layout]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.layout === appState.layout)));
-      document.querySelectorAll('#layout-modes [data-mode]').forEach(li => li.classList.toggle('on', li.dataset.mode === appState.layout));
+      // 方式の説明は、選んでいる方式の1行だけ出す（1.10）
+      document.querySelectorAll('#layout-modes [data-mode]').forEach(li => { const on = li.dataset.mode === appState.layout; li.classList.toggle('on', on); li.hidden = !on; });
       // 用語：ローテーション＝「班」がステーションを順に回る／ポジション別・レベル別＝「組」が場所を動かずメニューを順に行う
       document.getElementById('layout-note').textContent = pos
         ? '「組」は場所を動かず、メニューを上から順に行います（ローテなし）。'
@@ -2266,6 +2267,16 @@
         : 'ステーション設計ボード（各ステーションのメニュー・統一基準・声かけ）';
       document.getElementById('board-desc-rot').hidden = pos;
       document.getElementById('board-desc-pos').hidden = !pos;
+      document.getElementById('board-desc-level').hidden = !isLevel();
+      // 班分けメモ：組の方式では「組」の言い方と例にする（1.10。入力した文はそのまま）
+      document.getElementById('members-note').textContent = pos
+        ? '1つの組は3〜5人が目安です。多いときは、同じドリルを2か所に分けると待ち時間が減ります。'
+        : '1つの班は3〜5人が目安です。多いときは、同じメニューを2か所に分けると待ち時間が減ります。';
+      document.getElementById('group-members').placeholder = !pos
+        ? '例：\nA班（4名）：たろう、けんた、ゆうと、そうた\nB班（4名）：はるき、りく、あおい、みなと\nC班（4名）：だいち、れん、いつき、ひなた'
+        : isLevel()
+          ? '例：\n上級（4名）：たろう、けんた、ゆうと、そうた\n中級（4名）：はるき、りく、あおい、みなと\n初級（4名）：だいち、れん、いつき、ひなた'
+          : '例：\nバッテリー組（3名）：たろう、けんた、ゆうと\n内野組（5名）：そうた、はるき、りく、あおい、みなと\n外野組（4名）：だいち、れん、いつき、ひなた';
     }
 
     function setLayout(v) {
@@ -2974,6 +2985,12 @@
       }).map(x => x.trim()).filter(Boolean);
       return { coaches: [...new Set(coaches)], members: [...new Set(members)] };
     }
+    // 指導ポイントと声かけ（AIの質問文用。改行は詰めて1行に）。1.10
+    function aiCueText(d) {
+      const one = v => String(v || '').replace(/\s+/g, ' ').trim();
+      const f = one(d.coachFocus), v = one(d.buddyVoice);
+      return [f && `指導ポイント：${f}`, v && `声かけ：${v}`].filter(Boolean).join('／');
+    }
     function buildAiPlanText(mask) {
       const sch = calculateSchedule();
       const L = [];
@@ -3006,14 +3023,22 @@
         groups().forEach((g, gi) => {
           const t = ts[gi];
           L.push(`　【${groupName(g, gi)}】コーチ：${coach(g.coachName)}／エリア：${area(g.areaId)}`);
-          g.drills.forEach((e, i) => L.push(`　　${t.items[i].start}〜${t.items[i].end} ${e.customDrillName}（段階${e.step}・${t.items[i].minutes}分・肩肘負荷${e.armLoad}・運動量${e.staminaLoad}）`));
+          g.drills.forEach((e, i) => {
+            L.push(`　　${t.items[i].start}〜${t.items[i].end} ${e.customDrillName}（段階${e.step}・${t.items[i].minutes}分・肩肘負荷${e.armLoad}・運動量${e.staminaLoad}）`);
+            const cue = aiCueText(e);
+            if (cue) L.push(`　　　${cue}`);
+          });
           if (!g.drills.length) L.push('　　ドリルなし');
           L.push(`　　${groupSumText(t)}`);
         });
       } else {
         const r = calculateRotations();
         L.push('・ステーションごとのドリル（班が順に回る）：');
-        appState.stations.forEach((st, i) => L.push(`　【${stationName(i)}】${st.customDrillName}（段階${st.step}・1ローテ${r.perMin}分・肩肘負荷${st.armLoad}・運動量${st.staminaLoad}）／エリア：${area(st.areaId)}／コーチ：${coach(st.coachName)}`));
+        appState.stations.forEach((st, i) => {
+          L.push(`　【${stationName(i)}】${st.customDrillName}（段階${st.step}・1ローテ${r.perMin}分・肩肘負荷${st.armLoad}・運動量${st.staminaLoad}）／エリア：${area(st.areaId)}／コーチ：${coach(st.coachName)}`);
+          const cue = aiCueText(st);
+          if (cue) L.push(`　　${cue}`);
+        });
         L.push('・ローテーション（どの班がどのステーションにいるか）：');
         r.slots.forEach((sl, ri) => L.push(`　R${sl.round} ${sl.start}〜${sl.end}：` + appState.stations.map((_, si) => `${stationName(si)}＝${STATION_LABELS[(si + ri) % appState.stationCount]}`).join('、')));
       }
@@ -3022,7 +3047,7 @@
       const wk = warnKind(isPos() ? groups().flatMap(g => g.drills) : appState.stations);
       L.push(`・負荷バランス診断（アプリの判定）：肩肘負荷 ${br.totalArm} / ${br.max}、運動量 ${br.totalStamina} / ${br.max}。${br.head.replace(/^\S+\s/, '')}：${br.text}${wk ? `（${warnLabel(wk)}が投げるメニューあり）` : ''}`);
       const ov = areaOverlaps();
-      L.push(`・エリアの重なり（アプリの判定）：${ov.length ? '重なりあり（' + ov.map(o => `${o.area}に${o.who.join('・')}`).join('、') + '）' : 'なし（同じエリアを選んだ班・組はありません）'}。打球の方向や飛距離による交錯は判定していません`);
+      L.push(`・エリアの重なり（アプリの判定）：${ov.length ? '重なりあり（' + ov.map(o => `${o.area}に${o.who.join('・')}`).join('、') + '）' : `なし（同じエリアを選んだ${isPos() ? '組' : '班'}はありません）`}。打球の方向や飛距離による交錯は判定していません`);
       const mem = String(appState.groupMembers || '').trim();
       if (!mem) L.push(`・${isPos() ? '組' : '班'}分けメンバー：未入力`);
       else if (mask) L.push(`・${isPos() ? '組' : '班'}分けメンバー（名前は伏せて人数だけ）：${memberCounts(mem).join('、')}`);
@@ -3041,7 +3066,7 @@
       const parts = [
         'あなたは少年野球の指導経験が豊富なコーチです。以下の練習計画をレビューしてください。',
         '',
-        '【レビューの目的】子どもたちが安全かつ効率的に練習できる計画になっているか確認したいです。',
+        '【レビューの目的】子どもたちが安全かつ効率的に練習できる計画になっているか確認したいです。安全を保証してほしいのではなく、見落としや、現地で確かめるべき点を挙げてほしいです。',
         `【チームの情報】学年：${AI_GRADES[v.grade]}／人数：${v.players ? v.players + '人' : '不明'}／コーチ：${v.coaches ? v.coaches + '人' : '不明'}／グラウンド：${v.ground || '不明'}`
       ];
       if (v.ask) parts.push(`【相談したいこと】${v.ask}`);
@@ -3051,7 +3076,7 @@
         `2. 子どもの待ち時間が多くないか${v.players ? '' : '（人数が不明なので、確認事項として挙げてください）'}`,
         '3. 学年・経験に対して練習内容が適切か',
         '4. 練習場所や移動動線に安全上の懸念がないか',
-        '5. 練習テーマと各メニューに一貫性があるか',
+        '5. 練習テーマと各メニュー・指導ポイント・声かけに一貫性があるか',
         '6. 改善するとしたら、何をどう変更すべきか',
         '【回答方法】良い点／問題点（重要度順）／具体的な改善案／修正後の練習計画の例',
         '- 修正後の例は、次の範囲で書いてください：方式（ローテーション・ポジション別・レベル別）、班・組は2〜4、時間は分単位、ドリルは下の【使えるドリル】から選ぶ',
