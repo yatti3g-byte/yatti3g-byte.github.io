@@ -1,4 +1,4 @@
-# DugoutTools 共通仕様 v26（2026-12-06）
+# DugoutTools 共通仕様 v27（2026-12-06）
 
 リポジトリ `yatti3g-byte.github.io` の直下に置く。各アプリは直下のフォルダ（フォルダ名＝URLのパス。変えない）。アプリ固有の仕様と矛盾したらアプリ固有を優先し、その差分を §10 に書き足す。
 MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存データ・ファイル形式は壊さない（変えるときは移行処理を付ける）。
@@ -43,8 +43,11 @@ MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存�
 note 記事（使い方ページ・ポータルからリンクする。別タブ・`rel="noopener"`）：
 | アプリ | 題名 | URL |
 |---|---|---|
+| TapScore・TapScorebook | スコアブック、書けるようになったらいいな。少年野球の記録を少しずつ覚える方法 | https://note.com/hearty_quokka171/n/n455b749e24db |
+| PitchCount | 【2026年版】学童野球・中学軟式の球数制限は？1日・1週間の投球数と管理方法 | https://note.com/hearty_quokka171/n/n00c4cf0015bf |
 | FormNote | 撮っただけで終わらせない。野球のフォームを動画で比べて、AIに相談する方法 | https://note.com/hearty_quokka171/n/nc588bcf5b0b0 |
 | シリーズ（ポータル） | 野球の「ちょっと不便」を、自分で解決してみる。DugoutToolsを作っています。 | https://note.com/hearty_quokka171/n/n3125e677fe2a |
+- 使い方ページのないアプリ（TapScorebook）は、本体のページ下部、シリーズ一覧の前に「noteの記事」を置く
 - 記事を足すときは、この表と、そのアプリの使い方ページ（ja）の「noteの記事」に足す（シリーズの記事はポータルの「DugoutToolsについて」と PORTAL.md §3-4）
 
 ## 3. ロゴ
