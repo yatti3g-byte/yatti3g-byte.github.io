@@ -92,6 +92,20 @@
     .cs-sample:hover{background:var(--accent2);border-color:var(--accent)}
     .cs-sample b{font-size:15px}
     .cs-sample span{font-size:12px;color:var(--muted);line-height:1.5}
+    .cs-ai-btn{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:8px;border:1px solid var(--accent);background:var(--accent2);color:var(--accent-text);font-size:14px;font-weight:800;cursor:pointer}
+    .cs-ai-body{display:flex;flex-direction:column;gap:8px;padding-right:2px}
+    .cs-ai-lead{margin:0;font-size:13px;line-height:1.6;color:var(--ink)}
+    .cs-ai-warn{margin:0;font-size:13px;line-height:1.5;font-weight:700;color:var(--ink);background:var(--wn);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+    .cs-ai-sub{margin:4px 0 0;font-size:12px;color:var(--muted)}
+    .cs-ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .cs-ai-grid label,.cs-ai-full{display:flex;flex-direction:column;gap:2px;font-size:12px;font-weight:700;color:var(--ink);min-width:0}
+    .cs-ai-grid .cs-in,.cs-ai-full .cs-in{width:100%;min-width:0}
+    .cs-ai-full textarea{padding:8px 10px;line-height:1.5}
+    .cs-ai-check{display:flex;align-items:center;gap:8px;min-height:44px;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
+    .cs-ai-check input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--accent)}
+    .cs-ai-text{width:100%;min-height:200px;padding:8px 10px;font-size:16px;line-height:1.5;font-family:inherit;resize:vertical}
+    .cs-ai-done{margin:0;font-size:13px;line-height:1.5;color:var(--accent-text);background:var(--accent2);border-radius:10px;padding:8px 10px}
+    .cs-ai-send{margin-top:10px;min-height:48px;border-radius:10px;border:0;background:var(--accent);color:var(--accent-ink);font-size:15px;font-weight:800;cursor:pointer}
     [hidden]{display:none!important}
     .cs-flow-box{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:16px}
     .cs-flow-box h3{font-size:14px;font-weight:800;margin:0;color:var(--ink)}
@@ -266,6 +280,10 @@
         <button onclick="openBriefingModal()" class="px-4 py-2 rounded-lg bg-cs-orange hover:bg-cs-orange-hover text-cs-orange-ink text-xs sm:text-sm font-extrabold shadow-md transition flex items-center gap-1.5">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
           <span>A4ブリーフィング出力</span>
+        </button>
+        <button type="button" onclick="openAiModal()" class="cs-ai-btn">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h8M8 14h5m-9 6l2.5-3H18a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v14z"/></svg>
+          <span>AIに相談する</span>
         </button>
       </div>
     </div>
@@ -533,7 +551,7 @@
     </section>
 
     <p class="cs-data" style="margin:24px 0 0;font-size:13px;line-height:1.6;color:var(--muted);text-align:center">保存したプランは、この端末のブラウザ（localStorage）にだけ残ります。外に出るのは、「LINE用の文をコピー」でコピーした文を自分で貼ったときと、印刷したときだけです。手順やよくある質問は<a href="help.html" style="color:var(--accent-text)">使い方ページ</a>にまとめています。</p>
-    <div id="dt-series" data-version="1.7"></div>
+    <div id="dt-series" data-version="1.8"></div>
   </main>
 
   <datalist id="pre-candidates"><option value="ウォームアップ"></option><option value="ランニング"></option><option value="キャッチボール"></option><option value="シートノック"></option><option value="グラウンド整備"></option></datalist>
@@ -572,6 +590,34 @@
       <div id="briefing-sheet" class="bg-surface p-5 sm:p-7 rounded-b-2xl shadow-2xl border border-line text-ink">
         <!-- JSで最新状態をレンダリング -->
       </div>
+    </div>
+  </div>
+
+  <!-- AIに練習計画を相談する（1.8）。質問文を作るだけ。入力は保存しない -->
+  <div id="ai-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3" role="dialog" aria-modal="true" aria-labelledby="ai-title">
+    <div class="bg-surface rounded-2xl max-w-xl w-full p-4 shadow-2xl border border-line max-h-[92vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-line pb-2 mb-2">
+        <h3 id="ai-title" class="text-base font-extrabold text-ink">AIに練習計画を相談する</h3>
+        <button type="button" onclick="closeAiModal()" aria-label="閉じる" class="text-muted hover:text-ink font-bold text-lg px-2 min-w-[44px]">&times;</button>
+      </div>
+      <div class="cs-ai-body flex-1 overflow-y-auto">
+        <p class="cs-ai-lead">今の練習計画から、AIへの質問文を作ります。このアプリからAIには送りません。コピーして、使っているAIアプリに貼り付けてください。</p>
+        <p class="cs-ai-warn">⚠️ 肩やひじに痛み・違和感がある選手は、AIに相談せず、投げさせないでください。</p>
+        <p class="cs-ai-sub">わかる範囲で入れてください（空欄は「不明」と書きます。保存はしません）</p>
+        <div class="cs-ai-grid">
+          <label>学年<select id="ai-grade" class="cs-in" onchange="refreshAiText()"><option value="">選ばない</option><option value="low">低学年</option><option value="high">高学年</option><option value="jhs">中学生</option><option value="mix">混在</option></select></label>
+          <label>人数（選手）<input id="ai-players" class="cs-in" type="number" inputmode="numeric" min="1" max="999" placeholder="例：14" oninput="refreshAiText()" /></label>
+          <label>コーチの人数<input id="ai-coaches" class="cs-in" type="number" inputmode="numeric" min="1" max="999" placeholder="例：3" oninput="refreshAiText()" /></label>
+          <label>グラウンドの広さ<input id="ai-ground" class="cs-in" type="text" maxlength="60" list="ai-ground-list" placeholder="例：学校の校庭" oninput="refreshAiText()" /></label>
+        </div>
+        <datalist id="ai-ground-list"><option value="学校の校庭"></option><option value="野球場1面"></option><option value="野球場の半面"></option><option value="河川敷のグラウンド"></option></datalist>
+        <label class="cs-ai-full">相談したいこと（自由に）<textarea id="ai-ask" class="cs-in" rows="2" maxlength="600" placeholder="例：待ち時間を減らしたい／低学年が飽きないようにしたい" oninput="refreshAiText()"></textarea></label>
+        <label class="cs-ai-check"><input type="checkbox" id="ai-mask" checked onchange="refreshAiText()" />メンバーの名前を伏せる（コーチは「コーチA」、選手は人数だけ）</label>
+        <label class="cs-ai-full" for="ai-text">質問文（このまま直せます。上の項目を変えると作り直します）</label>
+        <textarea id="ai-text" class="cs-in cs-ai-text" rows="10"></textarea>
+        <p id="ai-done" class="cs-ai-done" role="status" hidden></p>
+      </div>
+      <button type="button" onclick="sendAiQuestion()" class="cs-ai-send">質問文をコピーして、AIアプリに送る</button>
     </div>
   </div>
 
@@ -1802,34 +1848,31 @@
       const k = warnKind(list);
       return k ? `<div class="cs-warn-box"><span class="font-extrabold shrink-0">⚠️ ${warnLabel(k)}：</span><span>${PITCHER_WARN}</span></div>` : '';
     }
-    function renderBalanceChecker() {
-      if (isPos()) { renderPosBalance(); return; }
-      const container = document.getElementById('balance-checker');
+    // 負荷バランス診断（ローテーション）の結果。画面と AI相談の質問文で同じものを使う
+    function rotBalanceResult() {
       const highArmCount = appState.stations.filter(s => s.armLoad >= 2).length;
       const categories = [...new Set(appState.stations.map(s => s.category))];
       const totalArm = appState.stations.reduce((acc, s) => acc + s.armLoad, 0);
       const totalStamina = appState.stations.reduce((acc, s) => acc + s.staminaLoad, 0);
-
-      let adviceHtml = '';
-      if (highArmCount >= 2) {
-        adviceHtml = `
-          <div class="flex items-start gap-2 text-xs text-ink bg-wn border border-line rounded-xl p-2.5">
-            <span class="font-extrabold shrink-0">⚠️ 肩肘注意：</span>
-            <span>送球負荷が高いメニューが${highArmCount}つ重なっています。ローテーションで連続投球になるため、1つを「打撃」または「走塁」に変えると肩肘を守れます。</span>
+      const max = appState.stationCount * 3;
+      if (highArmCount >= 2) return { kind: 'warn', head: '⚠️ 肩肘注意', totalArm, totalStamina, max, highArmCount,
+        text: `送球負荷が高いメニューが${highArmCount}つ重なっています。ローテーションで連続投球になるため、1つを「打撃」または「走塁」に変えると肩肘を守れます。` };
+      if (categories.length === 1 && appState.stations.length > 1) return { kind: 'hint', head: '💡 構成ヒント', totalArm, totalStamina, max, highArmCount,
+        text: `全ステーションが「${categories[0]}」になっています。異なる要素（例：守備＋打撃＋走塁）を組み合わせると集中力が持続します。` };
+      return { kind: 'ok', head: '✅ 最適バランス', totalArm, totalStamina, max, highArmCount,
+        text: '運動・技術・肩肘負荷が分散されています。全ローテーションを通しても集中力とフォームの質を保てる構成です。' };
+    }
+    function renderBalanceChecker() {
+      if (isPos()) { renderPosBalance(); return; }
+      const container = document.getElementById('balance-checker');
+      const br = rotBalanceResult();
+      const { highArmCount, totalArm, totalStamina } = br;
+      const box = { warn: 'text-ink bg-wn', hint: 'text-ink bg-paper', ok: 'text-accent-text bg-accent2' }[br.kind];
+      const adviceHtml = `
+          <div class="flex items-start gap-2 text-xs ${box} border border-line rounded-xl p-2.5">
+            <span class="font-extrabold shrink-0">${br.head}：</span>
+            <span>${escapeHtml(br.text)}</span>
           </div>`;
-      } else if (categories.length === 1 && appState.stations.length > 1) {
-        adviceHtml = `
-          <div class="flex items-start gap-2 text-xs text-ink bg-paper border border-line rounded-xl p-2.5">
-            <span class="font-extrabold shrink-0">💡 構成ヒント：</span>
-            <span>全ステーションが「${categories[0]}」になっています。異なる要素（例：守備＋打撃＋走塁）を組み合わせると集中力が持続します。</span>
-          </div>`;
-      } else {
-        adviceHtml = `
-          <div class="flex items-start gap-2 text-xs text-accent-text bg-accent2 border border-line rounded-xl p-2.5">
-            <span class="font-extrabold shrink-0">✅ 最適バランス：</span>
-            <span>運動・技術・肩肘負荷が分散されています。全ローテーションを通しても集中力とフォームの質を保てる構成です。</span>
-          </div>`;
-      }
 
       container.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -1844,12 +1887,20 @@
     }
 
     // ポジション別：同じ組の子は、その組のドリルを全部続けてやる → 組の中で肩肘の負荷が高いメニューが重なっていないかを見る
-    function renderPosBalance() {
-      const container = document.getElementById('balance-checker');
+    // 負荷バランス診断（ポジション別・レベル別）の結果。画面と AI相談の質問文で同じものを使う
+    function posBalanceResult() {
       const all = groups().flatMap(g => g.drills);
       const heavy = groups().map((g, i) => ({ name: groupName(g, i), n: g.drills.filter(e => e.armLoad >= 2).length })).filter(x => x.n >= 2);
       const totalArm = all.reduce((a, e) => a + e.armLoad, 0);
       const totalStamina = all.reduce((a, e) => a + e.staminaLoad, 0);
+      const r = { all, heavy, totalArm, totalStamina, max: all.length * 3 };
+      if (heavy.length) return Object.assign(r, { head: '⚠️ 肩肘注意', text: `${heavy.map(h => `${h.name}に、肩肘の負荷が高いメニュー（2以上）が${h.n}つ`).join('、')}あります。同じ子が何度も投げることになるため、球数・本数を先に決め、合計が多くなりすぎないようにしてください。` });
+      if (all.length === 0) return Object.assign(r, { head: '💡 構成ヒント', text: 'どの組にもドリルがありません。下のボードで、組ごとにドリルを足してください。' });
+      return Object.assign(r, { head: '✅ 最適バランス', text: 'どの組でも、肩肘の負荷が高いメニューが重なっていません。' });
+    }
+    function renderPosBalance() {
+      const container = document.getElementById('balance-checker');
+      const { all, heavy, totalArm, totalStamina } = posBalanceResult();
       let adviceHtml;
       if (heavy.length) {
         adviceHtml = `
@@ -1880,6 +1931,16 @@
         </div>
         ${adviceHtml}${warnBoxHtml(all)}
       `;
+    }
+
+    // エリアの重なり（同じエリアに2つ以上）。画面の判定と同じ。[{ area, who:[…] }]
+    function areaOverlaps() {
+      const list = isPos()
+        ? groups().map((g, i) => ({ areaId: g.areaId, who: groupName(g, i) }))
+        : appState.stations.map((st, i) => ({ areaId: st.areaId, who: stationName(i) }));
+      const by = {};
+      list.forEach(x => { const a = FIELD_AREAS.find(f => f.id === x.areaId) || FIELD_AREAS[0]; (by[a.id] = by[a.id] || { area: a.name, who: [] }).who.push(x.who); });
+      return Object.values(by).filter(x => x.who.length > 1);
     }
 
     // ミニグラウンド配置図＆安全チェック描画
@@ -2793,6 +2854,173 @@
       return lines.join('\n');
     }
 
+    // =========================================================================
+    // AIに練習計画を相談する（1.8。DUGOUTTOOLS.md §7）
+    //   アプリは質問文を作るだけ。AI の API は呼ばない。入力欄の値は保存しない（その場だけ）
+    // =========================================================================
+    const AI_GRADES = { '': '不明', low: '低学年', high: '高学年', jhs: '中学生', mix: '混在' };
+    const AI_ARM_NOTE = '肩やひじに痛み・違和感がある選手は、AIに相談せず、投げさせないでください。';
+    function aiInputs() {
+      const v = id => document.getElementById(id).value;
+      const num = id => { const n = clampInt(v(id), 1, 999, 0); return n > 0 ? n : 0; };
+      return { grade: AI_GRADES[v('ai-grade')] ? v('ai-grade') : '', players: num('ai-players'), coaches: num('ai-coaches'),
+        ground: v('ai-ground').trim().slice(0, 60), ask: v('ai-ask').trim().slice(0, 600), mask: document.getElementById('ai-mask').checked };
+    }
+    // メンバーの1行を名前に分ける。「、 , ・ /」があればそれで分け、なければ空白で分ける（「中村 健」を2人にしないため）
+    function splitMemberNames(body) {
+      const sep = /[、,，・\/／]/.test(body) ? /[、,，・\/／]+/ : /[\s　]+/;
+      return body.split(sep).map(x => x.replace(/[（(][^）)]*[）)]/g, '').trim()).filter(x => x && !/^[0-9０-９]+名?$/.test(x));
+    }
+    // 班分けメンバーの欄から、行ごとの見出し（「A班」など）と人数を出す（名前は出さない）
+    // 見出しは「〜班・〜組・〜級」か、今の班・組の名前のときだけ使う（人の名前かもしれないので、ほかは「グループ1」など）
+    function memberCounts(text) {
+      const known = new Set((isPos() ? groups().map(groupName) : STATION_LABELS).map(x => String(x).trim()));
+      return String(text || '').split('\n').map(l => l.trim()).filter(Boolean).map((l, i) => {
+        const m = l.match(/^(.{0,20}?)[：:](.*)$/);
+        const head = m ? m[1].replace(/[（(][^）)]*[）)]/g, '').trim() : '';
+        const n = splitMemberNames(m ? m[2] : l).length;
+        const label = head && (known.has(head) || /^[A-Za-zＡ-Ｚ0-9０-９一-龠ぁ-んァ-ヶー]{0,8}[班組級]$/.test(head)) ? head : `グループ${i + 1}`;
+        return `${label}：${n}名`;
+      });
+    }
+    // 伏せる名前：コーチ名（「〇〇コーチ」の〇〇も）と、班分けメンバーの名前
+    function personNames() {
+      const coaches = (isPos() ? groups().map(g => g.coachName) : appState.stations.map(st => st.coachName)).map(c => String(c || '').trim()).filter(Boolean);
+      const members = String(appState.groupMembers || '').split('\n').flatMap(l => {
+        const m = l.match(/^(.{0,20}?)[：:](.*)$/);
+        // 見出しが人の名前のこともあるので、見出しも伏せる対象に入れる（班・組・級の見出しは除く）
+        const head = m ? m[1].replace(/[（(][^）)]*[）)]/g, '').trim() : '';
+        const extra = head && !/[班組級]$/.test(head) ? [head] : [];
+        // 「中村 健」は「中村 健」「中村」「健」のどれも伏せる
+        return splitMemberNames(m ? m[2] : l).flatMap(x => [x, ...x.split(/[\s　]+/)]).concat(extra);
+      }).map(x => x.trim()).filter(Boolean);
+      return { coaches: [...new Set(coaches)], members: [...new Set(members)] };
+    }
+    function buildAiPlanText(mask) {
+      const sch = calculateSchedule();
+      const L = [];
+      const names = personNames();
+      const coachAlias = {};
+      names.coaches.forEach((c, i) => { coachAlias[c] = 'コーチ' + 'ABCDEFGH'.charAt(i); });
+      const coach = c => { const t = String(c || '').trim(); return t ? (mask ? coachAlias[t] : t) : '未入力'; };
+      const area = id => (FIELD_AREAS.find(a => a.id === id) || FIELD_AREAS[0]).name;
+      const flowList = key => (appState[key] || []).filter(d => d.minutes > 0).map(d => `${(d.name || '').trim() || '全体練習'}${d.minutes}分`).join('、') || 'なし';
+      L.push(`・練習日：${appState.practiceDate || '未入力'}／${sch.start}〜${sch.end}（全体${sch.totalAll}分）`);
+      L.push(isPos()
+        ? `・方式：${layoutName()}（組は場所を動かず、各組でドリルを上から順に行う。ローテなし）`
+        : `・方式：ローテーション（班が時間ごとに次のステーションへ回る。全員が全部のメニューをやる）`);
+      L.push(`・全体練習（前）：${flowList('preDrills')}`);
+      L.push(`・集合（前）：${appState.gatherBefore > 0 ? appState.gatherBefore + '分' : 'なし'}`);
+      if (isPos()) {
+        L.push(`・分かれて練習する時間：${appState.totalMinutes}分（各組の持ち時間）／組の数：${groups().length}`);
+      } else {
+        const r = calculateRotations();
+        L.push(`・分かれて練習する時間：${appState.totalMinutes}分／班の数：${appState.stationCount}／1ローテ${r.perMin}分 × ${appState.stationCount}ローテ／余り${r.rem}分${r.rem > 0 ? '（ローテの後）' : ''}`);
+      }
+      L.push(`・全体練習（後）：${flowList('postDrills')}`);
+      L.push(`・集合（後）・まとめ：${appState.gatherAfter > 0 ? appState.gatherAfter + '分' : 'なし'}`);
+      L.push('・時刻の流れ：');
+      sch.items.forEach(it => L.push(`　${it.start}〜${it.end} ${flowItemLabel(it)}`));
+      L.push(`　${sch.end} 終了`);
+      if (isPos()) {
+        const ts = calculateGroupTimes();
+        L.push(`・組ごとのドリル（${layoutName()}）：`);
+        groups().forEach((g, gi) => {
+          const t = ts[gi];
+          L.push(`　【${groupName(g, gi)}】コーチ：${coach(g.coachName)}／エリア：${area(g.areaId)}`);
+          g.drills.forEach((e, i) => L.push(`　　${t.items[i].start}〜${t.items[i].end} ${e.customDrillName}（段階${e.step}・${t.items[i].minutes}分・肩肘負荷${e.armLoad}・運動量${e.staminaLoad}）`));
+          if (!g.drills.length) L.push('　　ドリルなし');
+          L.push(`　　${groupSumText(t)}`);
+        });
+      } else {
+        const r = calculateRotations();
+        L.push('・ステーションごとのドリル（班が順に回る）：');
+        appState.stations.forEach((st, i) => L.push(`　【${stationName(i)}】${st.customDrillName}（段階${st.step}・1ローテ${r.perMin}分・肩肘負荷${st.armLoad}・運動量${st.staminaLoad}）／エリア：${area(st.areaId)}／コーチ：${coach(st.coachName)}`));
+        L.push('・ローテーション（どの班がどのステーションにいるか）：');
+        r.slots.forEach((sl, ri) => L.push(`　R${sl.round} ${sl.start}〜${sl.end}：` + appState.stations.map((_, si) => `${stationName(si)}＝${STATION_LABELS[(si + ri) % appState.stationCount]}`).join('、')));
+      }
+      L.push(`・全体テーマ：${(appState.overallTheme || '').trim() || '未入力'}`);
+      const br = isPos() ? posBalanceResult() : rotBalanceResult();
+      const wk = warnKind(isPos() ? groups().flatMap(g => g.drills) : appState.stations);
+      L.push(`・負荷バランス診断（アプリの判定）：肩肘負荷 ${br.totalArm} / ${br.max}、運動量 ${br.totalStamina} / ${br.max}。${br.head.replace(/^\S+\s/, '')}：${br.text}${wk ? `（${warnLabel(wk)}が投げるメニューあり）` : ''}`);
+      const ov = areaOverlaps();
+      L.push(`・エリアの重なり（アプリの判定）：${ov.length ? '重なりあり（' + ov.map(o => `${o.area}に${o.who.join('・')}`).join('、') + '）' : 'なし（同じエリアを選んだ班・組はありません）'}。打球の方向や飛距離による交錯は判定していません`);
+      const mem = String(appState.groupMembers || '').trim();
+      if (!mem) L.push(`・${isPos() ? '組' : '班'}分けメンバー：未入力`);
+      else if (mask) L.push(`・${isPos() ? '組' : '班'}分けメンバー（名前は伏せて人数だけ）：${memberCounts(mem).join('、')}`);
+      else { L.push(`・${isPos() ? '組' : '班'}分けメンバー：`); mem.split('\n').forEach(l => l.trim() && L.push('　' + l.trim())); }
+      let text = L.join('\n');
+      if (mask) {
+        // ほかの欄（テーマ・メニュー名など）に名前が書かれていても残さない
+        names.coaches.forEach(c => { text = text.split(c).join(coachAlias[c]); const base = c.replace(/\s*(コーチ|監督|さん|先生)$/, ''); if (base.length >= 2 && base !== c) text = text.split(base).join(coachAlias[c]); });
+        names.members.sort((a, b) => b.length - a.length).forEach(n => { if (n.length >= 2) text = text.split(n).join('（名前）'); });
+      }
+      return text;
+    }
+    function buildAiQuestion() {
+      const v = aiInputs();
+      const dr = DRILL_LIBRARY.map(d => `・${d.name}（${d.category}／向いている組：${fitsLabel(d)}／肩肘負荷${d.armLoad}）`).join('\n');
+      const parts = [
+        'あなたは少年野球の指導経験が豊富なコーチです。以下の練習計画をレビューしてください。',
+        '',
+        '【レビューの目的】子どもたちが安全かつ効率的に練習できる計画になっているか確認したいです。',
+        `【チームの情報】学年：${AI_GRADES[v.grade]}／人数：${v.players ? v.players + '人' : '不明'}／コーチ：${v.coaches ? v.coaches + '人' : '不明'}／グラウンド：${v.ground || '不明'}`
+      ];
+      if (v.ask) parts.push(`【相談したいこと】${v.ask}`);
+      parts.push(
+        '【確認してほしいこと】',
+        '1. 練習時間の配分に無理がないか',
+        `2. 子どもの待ち時間が多くないか${v.players ? '' : '（人数が不明なので、確認事項として挙げてください）'}`,
+        '3. 学年・経験に対して練習内容が適切か',
+        '4. 練習場所や移動動線に安全上の懸念がないか',
+        '5. 練習テーマと各メニューに一貫性があるか',
+        '6. 改善するとしたら、何をどう変更すべきか',
+        '【回答方法】良い点／問題点（重要度順）／具体的な改善案／修正後の練習計画の例',
+        '- 修正後の例は、次の範囲で書いてください：方式（ローテーション・ポジション別・レベル別）、班・組は2〜4、時間は分単位、ドリルは下の【使えるドリル】から選ぶ',
+        '- 根拠のない問題指摘は避けてください。情報が不足している場合は、推測せず確認事項として示してください',
+        '- 安全性については、現地の状況を確認できないため、危険がないと断定しないでください。このアプリはエリアの重なりだけを確認しており、打球の方向や飛距離による交錯は判定していません',
+        '- 肩やひじに痛み・違和感がある選手は、投げさせない前提で考えてください',
+        '【練習計画】（アプリが計算した値）',
+        buildAiPlanText(v.mask),
+        '【使えるドリル】（段階1 基本・段階2 テンポ・段階3 実戦形式）',
+        dr
+      );
+      return parts.join('\n');
+    }
+    function refreshAiText() { document.getElementById('ai-text').value = buildAiQuestion(); }
+    function openAiModal() {
+      refreshAiText();
+      document.getElementById('ai-modal').classList.remove('hidden');
+      document.getElementById('ai-done').hidden = true;
+    }
+    function closeAiModal() { document.getElementById('ai-modal').classList.add('hidden'); }
+    // クリップボードにコピー（使えなければ選択してコピー）。成功したら true
+    async function copyPlain(text) {
+      try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; } } catch (e) {}
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    async function sendAiQuestion() {
+      const text = document.getElementById('ai-text').value;
+      const copied = await copyPlain(text);
+      const done = document.getElementById('ai-done');
+      if (navigator.share) {
+        try { await navigator.share({ title: 'CoachSync：練習計画の相談', text }); } catch (e) { /* 閉じたときも、コピーは済んでいる */ }
+      }
+      done.hidden = false;
+      done.textContent = copied
+        ? (navigator.share
+          ? '質問文をコピーしました。共有の画面でAIアプリを選ぶか、AIアプリを開いて貼り付けて送ってください。'
+          : '質問文をコピーしました。AIアプリ（チャット）を開いて、入力欄に貼り付けて送ってください。')
+        : 'コピーできませんでした。上の質問文を長押し（PCはドラッグ）して選び、コピーしてください。';
+      showToast(copied ? '質問文をコピーしました' : 'コピーできませんでした。質問文を選んでコピーしてください', !copied);
+    }
+
     function copyTextFallback(text) {
       const textarea = document.createElement('textarea');
       textarea.value = text;
@@ -3063,6 +3291,7 @@
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape' && !document.getElementById('confirm-modal').classList.contains('hidden')) closeConfirm(false);
       else if (e.key === 'Escape' && !document.getElementById('sample-modal').classList.contains('hidden')) closeSampleModal();
+      else if (e.key === 'Escape' && !document.getElementById('ai-modal').classList.contains('hidden')) closeAiModal();
     });
     function closeConfirm(run) {
       document.getElementById('confirm-modal').classList.add('hidden');
