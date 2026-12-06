@@ -92,8 +92,9 @@
     .cs-sample:hover{background:var(--accent2);border-color:var(--accent)}
     .cs-sample b{font-size:15px}
     .cs-sample span{font-size:12px;color:var(--muted);line-height:1.5}
-    .cs-ai-btn{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:8px;border:1px solid var(--accent);background:var(--accent2);color:var(--accent-text);font-size:14px;font-weight:800;cursor:pointer}
-    .cs-ai-body{display:flex;flex-direction:column;gap:8px;padding-right:2px}
+    /* 相談の画面は画面の高さに収める（max-h-[92vh] は coachsync.css に無いので、ここで書く。1.9） */
+    #ai-modal > div{max-height:92vh;max-height:92dvh}
+    .cs-ai-body{display:flex;flex-direction:column;gap:8px;padding-right:2px;min-height:0}
     .cs-ai-lead{margin:0;font-size:13px;line-height:1.6;color:var(--ink)}
     .cs-ai-warn{margin:0;font-size:13px;line-height:1.5;font-weight:700;color:var(--ink);background:var(--wn);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
     .cs-ai-sub{margin:4px 0 0;font-size:12px;color:var(--muted)}
@@ -152,9 +153,52 @@
     .cs-layout .cs-flow-note{margin-top:6px}
     /* 押す所は44px以上（1.6）。ボタン・入力欄・選択欄すべて */
     button,select,input:not([type="checkbox"]):not([type="radio"]){min-height:44px}
-    .cs-head-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
-    .cs-head-btns button{justify-content:center;padding-left:6px;padding-right:6px;white-space:nowrap}
-    .cs-save-btn{flex:none;white-space:nowrap}
+    /* ヘッダー（1.9）：スマホは2段（高さ120px以内）。PC（640px以上）は副題と説明も出す */
+    .cs-head-in{padding:6px 12px 8px;display:flex;flex-direction:column;gap:6px}
+    .cs-head-row1{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .cs-brand{display:flex;align-items:center;gap:8px;min-width:0}
+    .cs-logo{flex:none;width:32px;height:32px}
+    .cs-brand-text{min-width:0}
+    .cs-brand-line{display:flex;align-items:center;gap:8px}
+    .cs-title{margin:0;font-size:20px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+    .cs-series{margin:0;font-size:11px;line-height:1.2;font-weight:700;color:var(--muted)}
+    .cs-sub{display:none}
+    .cs-desc{margin:-4px 0 0;font-size:12px;line-height:1.4;color:var(--muted)}
+    .cs-head-row2{display:flex;gap:8px}
+    .cs-head-row2 > *{flex:1 0 auto}
+    .cs-hbtn{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:44px;padding:0 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:14px;font-weight:700;white-space:nowrap;cursor:pointer}
+    .cs-hbtn:hover{background:var(--paper)}
+    .cs-hbtn[aria-expanded="true"]{background:var(--accent2);border-color:var(--accent);color:var(--accent-text)}
+    .cs-hai{width:auto;background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:800}
+    .cs-hai:hover{background:var(--accent);filter:brightness(1.08)}
+    .cs-hsave{flex:none;width:auto;padding:0 14px;border-color:var(--accent);background:var(--accent2);color:var(--accent-text);font-weight:800}
+    .cs-hsave:hover{background:var(--accent2);border-color:var(--accent)}
+    .cs-hico{flex:none;width:16px;height:16px}
+    .cs-caret{font-size:11px;line-height:1;color:var(--muted)}
+    .cs-hbtn[aria-expanded="true"] .cs-caret{color:var(--accent-text)}
+    .cs-menu{position:relative}
+    .cs-menu-pop{position:absolute;top:calc(100% + 6px);left:0;z-index:40;min-width:232px;padding:6px;display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.22)}
+    .cs-mi{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:0 12px;border:0;border-radius:10px;background:var(--surface);color:var(--ink);font-size:15px;font-weight:700;text-align:left;text-decoration:none;white-space:nowrap;cursor:pointer}
+    .cs-mi:hover{background:var(--paper)}
+    .cs-mi .cs-hico{width:18px;height:18px;color:var(--muted)}
+    .cs-mi .cs-ico-orange{color:var(--cs-orange-text)}
+    .cs-mi-line,.cs-mi-line:hover{background:#06c755;color:#fff}
+    .cs-mi-line .cs-hico{color:#fff}
+    @media (max-width:359px){.cs-head-row2{gap:6px}.cs-hbtn{font-size:13px;padding:0 6px;gap:3px}.cs-hsave{padding:0 12px}}
+    @media (min-width:640px){
+      .cs-head-in{padding:8px 16px 10px;gap:8px}
+      .cs-logo{width:40px;height:40px}
+      .cs-sub{display:block}
+      .cs-brand-line .cs-sub{display:inline-block}
+      .cs-series{font-size:11px}
+    }
+    /* 固定ヘッダーが見出しを隠さない（ページ内リンクで移動したときも）。値は JS がヘッダーの高さに合わせる */
+    main [id],main h2,main h3{scroll-margin-top:var(--cs-head-h,116px)}
+    .cs-start{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:48px;padding:0 14px;border:1px solid var(--accent);border-radius:12px;background:var(--accent2);color:var(--accent-text);cursor:pointer;text-align:left}
+    .cs-start-main{font-size:15px;font-weight:800;white-space:nowrap}
+    .cs-start-sub{font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap}
+    .cs-ai-after{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;margin:0 0 4px;border-radius:10px;border:1px solid var(--accent);background:var(--accent2);color:var(--accent-text);font-size:15px;font-weight:800;cursor:pointer}
+    .cs-ai-plan{margin:0;font-size:14px;line-height:1.5;font-weight:800;color:var(--ink);background:var(--accent2);border:1px solid var(--accent);border-radius:10px;padding:8px 10px}
     .cs-rating{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 8px}
     .cs-rating button{min-height:44px;padding:4px 6px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:13px;font-weight:800;line-height:1.3}
     .cs-rating button[aria-pressed="true"]{background:var(--accent2);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent-text)}
@@ -250,47 +294,79 @@
   <div id="toast-container" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- ヘッダー -->
-  <header class="no-print bg-surface text-ink shadow-lg sticky top-0 z-30 border-b border-line">
-    <div class="cs-wrap mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <!-- ロゴ（DUGOUTTOOLS.md §3）：色の地の上なので、apple-touch-icon と同じ配色（地 #2f7d4f・塁 #fff・本塁 #1f2a22） -->
-        <svg class="shrink-0" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2f7d4f"/><g transform="translate(9.24 9.24) scale(.711)"><rect fill="#fff" x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)"/><rect fill="#fff" x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)"/><rect fill="#fff" x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)"/><path fill="#1f2a22" d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z"/></g></svg>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">CoachSync</h1>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-accent2 text-accent-text border border-accent">少年野球 同時並行プランナー</span>
+  <!-- ヘッダー（1.9）：1段目＝マーク・アプリ名・保存、2段目＝AIに相談・共有・出力・その他。メニューはヘッダーの中に下向きに開く -->
+  <header id="cs-head" class="no-print bg-surface text-ink shadow-lg sticky top-0 z-30 border-b border-line">
+    <div class="cs-wrap mx-auto cs-head-in">
+      <div class="cs-head-row1">
+        <div class="cs-brand">
+          <!-- ロゴ（DUGOUTTOOLS.md §3）：色の地の上なので、apple-touch-icon と同じ配色（地 #2f7d4f・塁 #fff・本塁 #1f2a22） -->
+          <svg class="cs-logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2f7d4f"/><g transform="translate(9.24 9.24) scale(.711)"><rect fill="#fff" x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)"/><rect fill="#fff" x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)"/><rect fill="#fff" x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)"/><path fill="#1f2a22" d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z"/></g></svg>
+          <div class="cs-brand-text">
+            <div class="cs-brand-line">
+              <h1 class="cs-title">CoachSync</h1>
+              <span class="cs-sub text-[11px] font-bold px-2 py-0.5 rounded-full bg-accent2 text-accent-text border border-accent">少年野球 同時並行プランナー</span>
+            </div>
+            <p class="cs-series">DugoutTools</p>
           </div>
-          <p class="text-xs text-muted hidden sm:block">練習前日に「コーチの統一基準」と「選手の声かけ」を設計し、1枚シートで共有</p>
         </div>
+        <button type="button" id="save-btn" onclick="saveCurrentPlan()" class="cs-hbtn cs-hsave">
+          <svg class="cs-hico" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" /></svg>
+          <span>保存</span>
+        </button>
       </div>
-
-      <div class="cs-head-btns">
-        <button onclick="openSavedPlansModal()" class="px-3 py-2 rounded-lg bg-surface hover:bg-paper text-ink text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 border border-line">
-          <svg class="w-4 h-4 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" /></svg>
-          <span>保存履歴・振り返り</span>
+      <p class="cs-sub cs-desc">練習前日に「コーチの統一基準」と「選手の声かけ」を設計し、1枚シートで共有</p>
+      <div class="cs-head-row2">
+        <button type="button" onclick="openAiModal()" class="cs-hbtn cs-hai">
+          <svg class="cs-hico" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h8M8 14h5m-9 6l2.5-3H18a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v14z"/></svg>
+          <span>AIに相談</span>
         </button>
-        <button onclick="openSampleModal()" class="px-3 py-2 rounded-lg bg-surface hover:bg-paper text-ink text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 border border-line">
-          <svg class="w-4 h-4 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
-          <span>サンプルを選ぶ</span>
-        </button>
-        <button onclick="copyLineText()" class="px-3.5 py-2 rounded-lg bg-[#06c755] hover:bg-[#05b34c] text-white text-xs sm:text-sm font-bold shadow transition flex items-center gap-1.5">
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 5.82 2 10.53c0 4.21 3.74 7.74 8.79 8.41.34.07.81.23.93.52.1.26.07.67.03.94l-.15.9c-.05.27-.21 1.06.93.58 1.14-.48 6.16-3.63 8.41-6.21C22.43 13.99 22 12.31 22 10.53 22 5.82 17.52 2 12 2z"/></svg>
-          <span>LINE用の文をコピー</span>
-        </button>
-        <button onclick="openBriefingModal()" class="px-4 py-2 rounded-lg bg-cs-orange hover:bg-cs-orange-hover text-cs-orange-ink text-xs sm:text-sm font-extrabold shadow-md transition flex items-center gap-1.5">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
-          <span>A4ブリーフィング出力</span>
-        </button>
-        <button type="button" onclick="openAiModal()" class="cs-ai-btn">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h8M8 14h5m-9 6l2.5-3H18a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v14z"/></svg>
-          <span>AIに相談する</span>
-        </button>
+        <div class="cs-menu">
+          <button type="button" id="menu-share-btn" class="cs-hbtn" aria-haspopup="true" aria-expanded="false" aria-controls="menu-share" onclick="toggleMenu('menu-share')">
+            <svg class="cs-hico" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 12v7a2 2 0 002 2h12a2 2 0 002-2v-7M16 6l-4-4-4 4M12 2v13"/></svg>
+            <span>共有・出力</span><span class="cs-caret" aria-hidden="true">▾</span>
+          </button>
+          <div id="menu-share" class="cs-menu-pop" hidden>
+            <button type="button" class="cs-mi cs-mi-line" onclick="closeMenus();copyLineText()">
+              <svg class="cs-hico" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 5.82 2 10.53c0 4.21 3.74 7.74 8.79 8.41.34.07.81.23.93.52.1.26.07.67.03.94l-.15.9c-.05.27-.21 1.06.93.58 1.14-.48 6.16-3.63 8.41-6.21C22.43 13.99 22 12.31 22 10.53 22 5.82 17.52 2 12 2z"/></svg>
+              <span>LINE用の文をコピー</span>
+            </button>
+            <button type="button" class="cs-mi" onclick="closeMenus();openBriefingModal()">
+              <svg class="cs-hico cs-ico-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
+              <span>A4ブリーフィング出力</span>
+            </button>
+          </div>
+        </div>
+        <div class="cs-menu">
+          <button type="button" id="menu-more-btn" class="cs-hbtn" aria-haspopup="true" aria-expanded="false" aria-controls="menu-more" onclick="toggleMenu('menu-more')">
+            <svg class="cs-hico" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+            <span>その他</span><span class="cs-caret" aria-hidden="true">▾</span>
+          </button>
+          <div id="menu-more" class="cs-menu-pop" hidden>
+            <button type="button" class="cs-mi" onclick="closeMenus();openSampleModal()">
+              <svg class="cs-hico" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+              <span>サンプルを選ぶ</span>
+            </button>
+            <button type="button" class="cs-mi" onclick="closeMenus();openSavedPlansModal()">
+              <svg class="cs-hico" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" /></svg>
+              <span>保存履歴・振り返り</span>
+            </button>
+            <a class="cs-mi" href="help.html" onclick="closeMenus()">
+              <svg class="cs-hico" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-width="2"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.5 9a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg>
+              <span>使い方ページ</span>
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
   <!-- メインコンテンツ（編集画面） -->
   <main class="no-print flex-1 cs-wrap w-full mx-auto px-4 py-6 space-y-6">
+
+    <!-- 初めての人（保存したプランが0件のときだけ。1.9） -->
+    <button type="button" id="start-sample" class="cs-start" onclick="openSampleModal()" hidden>
+      <span class="cs-start-main">サンプルから始める</span><span class="cs-start-sub">はじめての方へ ›</span>
+    </button>
 
     <!-- 保存データを読めないときの知らせ -->
     <div id="storage-banner" class="hidden bg-wn border border-line rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3" role="alert">
@@ -309,10 +385,6 @@
               <span class="w-6 h-6 rounded-lg bg-ink text-surface text-xs flex items-center justify-center font-bold">1</span>
               練習の枠組み＆コーチ間の「全体テーマ」設定
             </h2>
-            <button onclick="saveCurrentPlan()" class="cs-save-btn text-xs font-bold text-accent-text bg-accent2 hover:border-accent px-3 py-1.5 rounded-lg border border-line transition flex items-center gap-1">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" /></svg>
-              プラン保存
-            </button>
           </div>
 
           <!-- 基本設定（1.6 で並びを変更）：練習日・開始時刻 → 方式 → 班数・組数 → 分かれて練習する時間 → 全体の時間（前後）→ 全体テーマ -->
@@ -447,6 +519,11 @@
             <p class="cs-flow-sum" id="flow-sum"></p>
             <ol class="cs-flow-list" id="flow-list"></ol>
           </div>
+          <!-- 計画を作り終えたところから、AIに相談（1.9）。ヘッダーの「AIに相談」と同じ画面を開く -->
+          <button type="button" id="ai-after-btn" class="cs-ai-after" onclick="openAiModal()">
+            <svg class="cs-hico" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h8M8 14h5m-9 6l2.5-3H18a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v14z"/></svg>
+            <span>この練習計画をAIに相談する</span>
+          </button>
         </div>
 
         <!-- 負荷バランスチェッカー -->
@@ -551,7 +628,7 @@
     </section>
 
     <p class="cs-data" style="margin:24px 0 0;font-size:13px;line-height:1.6;color:var(--muted);text-align:center">保存したプランは、この端末のブラウザ（localStorage）にだけ残ります。外に出るのは、「LINE用の文をコピー」でコピーした文を自分で貼ったときと、印刷したときだけです。手順やよくある質問は<a href="help.html" style="color:var(--accent-text)">使い方ページ</a>にまとめています。</p>
-    <div id="dt-series" data-version="1.8"></div>
+    <div id="dt-series" data-version="1.9"></div>
   </main>
 
   <datalist id="pre-candidates"><option value="ウォームアップ"></option><option value="ランニング"></option><option value="キャッチボール"></option><option value="シートノック"></option><option value="グラウンド整備"></option></datalist>
@@ -601,6 +678,7 @@
         <button type="button" onclick="closeAiModal()" aria-label="閉じる" class="text-muted hover:text-ink font-bold text-lg px-2 min-w-[44px]">&times;</button>
       </div>
       <div class="cs-ai-body flex-1 overflow-y-auto">
+        <p class="cs-ai-plan" id="ai-plan"></p>
         <p class="cs-ai-lead">今の練習計画から、AIへの質問文を作ります。このアプリからAIには送りません。コピーして、使っているAIアプリに貼り付けてください。</p>
         <p class="cs-ai-warn">⚠️ 肩やひじに痛み・違和感がある選手は、AIに相談せず、投げさせないでください。</p>
         <p class="cs-ai-sub">わかる範囲で入れてください（空欄は「不明」と書きます。保存はしません）</p>
@@ -1588,7 +1666,7 @@
       if (isDirty()) {
         openConfirm({
           title: '今の内容を置きかえますか？',
-          body: `まだ保存していない変更があります。サンプル「${sampleById(id).name}」を開くと、今の画面の内容（練習の枠・メニュー・振り返り）が置きかわります。置きかえた内容は元に戻せません。残すときは、先に「プラン保存」を押してください。`,
+          body: `まだ保存していない変更があります。サンプル「${sampleById(id).name}」を開くと、今の画面の内容（練習の枠・メニュー・振り返り）が置きかわります。置きかえた内容は元に戻せません。残すときは「やめる」を押して、先に上の「保存」で保存してください。`,
           ok: '保存せずにサンプルを開く',
           onOk: () => applySample(id)
         });
@@ -2988,7 +3066,15 @@
       return parts.join('\n');
     }
     function refreshAiText() { document.getElementById('ai-text').value = buildAiQuestion(); }
+    // 相談の対象のプラン（今作っているプラン）を1行で示す（1.9）
+    function aiPlanLine() {
+      const sch = calculateSchedule();
+      const method = isPos() ? layoutName() : 'ローテーション';
+      return `相談するプラン：${appState.practiceDate || '練習日未入力'}・${method}・${sch.start}〜${sch.end}`;
+    }
     function openAiModal() {
+      closeMenus();
+      document.getElementById('ai-plan').textContent = aiPlanLine();
       refreshAiText();
       document.getElementById('ai-modal').classList.remove('hidden');
       document.getElementById('ai-done').hidden = true;
@@ -3067,6 +3153,7 @@
     function writeSavedPlans(plans) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(plans));
+        updateStartSample();
         return true;
       } catch (e) {
         return false;
@@ -3141,7 +3228,7 @@
         list.innerHTML = `<p class="text-sm text-ink bg-wn border border-line rounded-xl p-3"></p>`;
         list.firstElementChild.textContent = readFailMessage(r.reason);
       } else if (r.plans.length === 0) {
-        list.innerHTML = `<p class="text-sm text-muted text-center py-8">まだ保存されたプランはありません。<br>右上の「プラン保存」から記録できます。</p>`;
+        list.innerHTML = `<p class="text-sm text-muted text-center py-8">まだ保存されたプランはありません。<br>上の「保存」から記録できます。</p>`;
       } else {
         list.innerHTML = r.plans.map((p, index) => isUsablePlan(p) ? `
           <div class="border border-line rounded-xl p-3 hover:border-accent transition bg-paper">
@@ -3213,7 +3300,7 @@
         closeSavedPlansModal();
         openConfirm({
           title: '今の内容を置きかえますか？',
-          body: 'まだ保存していない変更があります。読み込むと、今の画面の内容（練習の枠・メニュー・振り返り）が、選んだプランに置きかわります。置きかえた内容は元に戻せません。残すときは、先に「プラン保存」を押してください。',
+          body: 'まだ保存していない変更があります。読み込むと、今の画面の内容（練習の枠・メニュー・振り返り）が、選んだプランに置きかわります。置きかえた内容は元に戻せません。残すときは「やめる」を押して、先に上の「保存」で保存してください。',
           ok: '保存せずに読み込む',
           onOk: () => doRestoreSavedPlan(index)
         });
@@ -3269,6 +3356,7 @@
         onOk: () => {
           try {
             localStorage.removeItem(STORAGE_KEY);
+            updateStartSample();
             showToast('読めない保存データを消しました。プランをまた保存できます');
           } catch (e) {
             showToast(MSG_DELETE_FAIL, true);
@@ -3288,6 +3376,76 @@
       document.getElementById('confirm-modal').classList.remove('hidden');
       document.getElementById('confirm-cancel').focus();
     }
+    // ヘッダーのメニュー（1.9）：下に開く。外を押す・Esc・項目を選ぶと閉じる。ヘッダーの中にあるので、スクロールしても位置は変わらない
+    const MENUS = ['menu-share', 'menu-more'];
+    function menuItems(id) { return [...document.getElementById(id).querySelectorAll('.cs-mi')]; }
+    function openMenu(id) {
+      closeMenus();
+      const pop = document.getElementById(id);
+      const btn = document.getElementById(id + '-btn');
+      pop.hidden = false;
+      btn.setAttribute('aria-expanded', 'true');
+      // 画面の右・左からはみ出すときは、内側へずらす
+      pop.style.left = '0px';
+      const r = pop.getBoundingClientRect();
+      const vw = document.documentElement.clientWidth;
+      let shift = 0;
+      if (r.right > vw - 8) shift = vw - 8 - r.right;
+      if (r.left + shift < 8) shift = 8 - r.left;
+      pop.style.left = shift + 'px';
+      const first = menuItems(id)[0];
+      if (first) first.focus({ preventScroll: true });
+    }
+    function closeMenus(focusBtn) {
+      let closed = null;
+      MENUS.forEach(id => {
+        const pop = document.getElementById(id);
+        if (pop && !pop.hidden) {
+          pop.hidden = true;
+          document.getElementById(id + '-btn').setAttribute('aria-expanded', 'false');
+          closed = id;
+        }
+      });
+      if (focusBtn && closed) document.getElementById(closed + '-btn').focus();
+      return closed;
+    }
+    function toggleMenu(id) {
+      if (document.getElementById(id).hidden) openMenu(id); else closeMenus();
+    }
+    document.addEventListener('pointerdown', e => {
+      if (!e.target.closest('.cs-menu')) closeMenus();
+    });
+    document.addEventListener('focusin', e => {
+      if (!e.target.closest('.cs-menu')) closeMenus();
+    });
+    document.addEventListener('keydown', e => {
+      const openId = MENUS.find(id => { const el = document.getElementById(id); return el && !el.hidden; });
+      if (!openId) return;
+      if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); closeMenus(true); return; }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        const items = menuItems(openId);
+        const i = items.indexOf(document.activeElement);
+        const next = e.key === 'ArrowDown' ? (i + 1) % items.length : (i - 1 + items.length) % items.length;
+        items[next].focus();
+        e.preventDefault();
+      }
+    }, true);
+
+    // 保存したプランが0件のときだけ「サンプルから始める」を出す（1.9）
+    function updateStartSample() {
+      const el = document.getElementById('start-sample');
+      if (!el) return;
+      const r = readSavedPlans();
+      el.hidden = !(r.ok && r.plans.length === 0);
+    }
+
+    // 固定ヘッダーの高さを、見出しの scroll-margin-top に使う（1.9）
+    function syncHeadHeight() {
+      const h = document.getElementById('cs-head');
+      if (h) document.documentElement.style.setProperty('--cs-head-h', Math.ceil(h.getBoundingClientRect().height) + 8 + 'px');
+    }
+    window.addEventListener('resize', syncHeadHeight);
+
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape' && !document.getElementById('confirm-modal').classList.contains('hidden')) closeConfirm(false);
       else if (e.key === 'Escape' && !document.getElementById('sample-modal').classList.contains('hidden')) closeSampleModal();
@@ -3343,6 +3501,8 @@
     window.addEventListener('DOMContentLoaded', () => {
       loadSamplePreset(true);
       updateStorageBanner();
+      updateStartSample();
+      syncHeadHeight();
     });
   </script>
 <script src="/shared/series.js" defer></script>
