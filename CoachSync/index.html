@@ -106,6 +106,8 @@
     .cs-flow-list li.cs-rot .cs-fl b{color:var(--accent-text)}
     .cs-flow-list li.cs-end{font-weight:800}
     .cs-flow-title{font-size:13px;font-weight:800;color:var(--ink);margin:0 0 6px}
+    .cs-flow-sum{margin:-2px 0 8px;font-size:15px;font-weight:800;color:var(--ink)}
+    .cs-step-tag{flex:none;margin-right:8px;padding:2px 8px;border-radius:99px;background:var(--ink);color:var(--surface);font-size:12px;font-weight:800}
 
     /* 組み方（1.3）：ローテーション／ポジション別 */
     .cs-layout{margin:0 0 16px}
@@ -117,6 +119,18 @@
     #layout-seg{gap:6px}
     #layout-seg button{white-space:nowrap;font-size:13px;padding:4px 2px;letter-spacing:-.02em}
     .cs-layout .cs-flow-note{margin-top:6px}
+    /* 押す所は44px以上（1.6）。ボタン・入力欄・選択欄すべて */
+    button,select,input:not([type="checkbox"]):not([type="radio"]){min-height:44px}
+    .cs-head-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+    .cs-head-btns button{justify-content:center;padding-left:6px;padding-right:6px;white-space:nowrap}
+    .cs-save-btn{flex:none;white-space:nowrap}
+    .cs-rating{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 8px}
+    .cs-rating button{min-height:44px;padding:4px 6px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:13px;font-weight:800;line-height:1.3}
+    .cs-rating button[aria-pressed="true"]{background:var(--accent2);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent-text)}
+    .cs-modes{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:2px;font-size:13px;line-height:1.5;color:var(--muted)}
+    .cs-modes li{padding:2px 8px;border-radius:8px;border:1px solid transparent}
+    .cs-modes li.on{color:var(--ink);background:var(--accent2);border-color:var(--accent)}
+    .cs-modes b{color:var(--ink)}
     .cs-pos-bar{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:16px}
     .cs-pos-bar p{margin:0 0 8px;font-size:13px;color:var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
     .cs-pos-tag{background:var(--ink);color:var(--surface);border-radius:8px;padding:2px 10px;font-weight:800;font-size:13px}
@@ -124,6 +138,7 @@
     .cs-pill{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:13px;color:var(--ink)}
     .cs-pill-over{background:var(--wn);border-color:var(--hit)}
     .cs-rem{flex-basis:100%;font-size:12px;font-weight:700;color:var(--ink);background:var(--wn);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
+    .cs-safe-note{margin:8px 0 0;font-size:12px;line-height:1.5;font-weight:700;color:var(--ink)}
     .cs-warn{margin:0;font-size:13px;line-height:1.5;font-weight:700;color:var(--ink);background:var(--wn);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
     .cs-warn-box{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--ink);background:var(--wn);border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px}
     .cs-pos-board{display:grid;grid-template-columns:1fr;gap:20px}
@@ -218,7 +233,7 @@
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="cs-head-btns">
         <button onclick="openSavedPlansModal()" class="px-3 py-2 rounded-lg bg-surface hover:bg-paper text-ink text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 border border-line">
           <svg class="w-4 h-4 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" /></svg>
           <span>保存履歴・振り返り</span>
@@ -229,7 +244,7 @@
         </button>
         <button onclick="copyLineText()" class="px-3.5 py-2 rounded-lg bg-[#06c755] hover:bg-[#05b34c] text-white text-xs sm:text-sm font-bold shadow transition flex items-center gap-1.5">
           <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 5.82 2 10.53c0 4.21 3.74 7.74 8.79 8.41.34.07.81.23.93.52.1.26.07.67.03.94l-.15.9c-.05.27-.21 1.06.93.58 1.14-.48 6.16-3.63 8.41-6.21C22.43 13.99 22 12.31 22 10.53 22 5.82 17.52 2 12 2z"/></svg>
-          <span>LINE共有コピー</span>
+          <span>LINE用の文をコピー</span>
         </button>
         <button onclick="openBriefingModal()" class="px-4 py-2 rounded-lg bg-cs-orange hover:bg-cs-orange-hover text-cs-orange-ink text-xs sm:text-sm font-extrabold shadow-md transition flex items-center gap-1.5">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
@@ -259,44 +274,43 @@
               <span class="w-6 h-6 rounded-lg bg-ink text-surface text-xs flex items-center justify-center font-bold">1</span>
               練習の枠組み＆コーチ間の「全体テーマ」設定
             </h2>
-            <button onclick="saveCurrentPlan()" class="text-xs font-bold text-accent-text bg-accent2 hover:border-accent px-3 py-1.5 rounded-lg border border-line transition flex items-center gap-1">
+            <button onclick="saveCurrentPlan()" class="cs-save-btn text-xs font-bold text-accent-text bg-accent2 hover:border-accent px-3 py-1.5 rounded-lg border border-line transition flex items-center gap-1">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" /></svg>
               プラン保存
             </button>
           </div>
 
-          <!-- 組み方（1.3）。前の版のプランは「ローテーション」で開く -->
+          <!-- 基本設定（1.6 で並びを変更）：練習日・開始時刻 → 方式 → 班数・組数 → 分かれて練習する時間 → 全体の時間（前後）→ 全体テーマ -->
+          <div class="grid grid-cols-2 gap-3 mb-4">
+            <div>
+              <label class="block text-xs font-bold text-muted mb-1" for="practice-date">練習日</label>
+              <input type="date" id="practice-date" onchange="updateState()" class="w-full rounded-xl border border-line px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-accent" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-muted mb-1" for="start-time">開始時刻</label>
+              <input type="time" id="start-time" value="09:30" onchange="updateState()" class="w-full rounded-xl border border-line px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-accent" />
+            </div>
+          </div>
+
+          <!-- 練習の方式（1.3 の「組み方」）。前の版のプランは「ローテーション」で開く -->
           <div class="cs-layout">
-            <p class="cs-flow-sub" id="layout-label" style="margin-top:0">組み方</p>
+            <p class="cs-flow-sub" id="layout-label" style="margin-top:0">練習の方式</p>
             <div class="cs-seg" id="layout-seg" role="radiogroup" aria-labelledby="layout-label">
               <button type="button" role="radio" data-layout="rotation" aria-checked="true" onclick="setLayout('rotation')">ローテーション</button>
               <button type="button" role="radio" data-layout="position" aria-checked="false" onclick="setLayout('position')">ポジション別</button>
               <button type="button" role="radio" data-layout="level" aria-checked="false" onclick="setLayout('level')">レベル別</button>
             </div>
+            <ul class="cs-modes" id="layout-modes">
+              <li data-mode="rotation"><b>ローテーション</b>：班が、ステーション（場所とメニュー）を順に回る</li>
+              <li data-mode="position"><b>ポジション別</b>：バッテリー・内野・外野などの組に分かれる</li>
+              <li data-mode="level"><b>レベル別</b>：上達度で組に分かれ、組ごとに段階を変える</li>
+            </ul>
             <p class="cs-flow-note" id="layout-note"></p>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-            <div>
-              <label class="block text-xs font-bold text-muted mb-1">練習日</label>
-              <input type="date" id="practice-date" onchange="updateState()" class="w-full rounded-xl border border-line px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-accent" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-muted mb-1">開始時刻</label>
-              <input type="time" id="start-time" value="09:30" onchange="updateState()" class="w-full rounded-xl border border-line px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-accent" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-muted mb-1" id="total-label" for="total-minutes">ステーション合計時間</label>
-              <select id="total-minutes" onchange="updateState()" class="w-full rounded-xl border border-line px-3 py-2 text-sm font-semibold bg-surface focus:outline-none focus:ring-2 focus:ring-accent">
-                <option value="30">30分</option>
-                <option value="45" selected>45分（標準）</option>
-                <option value="60">60分</option>
-                <option value="75">75分</option>
-                <option value="90">90分</option>
-              </select>
-            </div>
+          <div class="grid grid-cols-1 gap-3 mb-4">
             <div id="station-count-wrap">
-              <label class="block text-xs font-bold text-muted mb-1">同時並行（班数）</label>
+              <label class="block text-xs font-bold text-muted mb-1" for="station-count">班の数</label>
               <select id="station-count" onchange="changeStationCount()" class="w-full rounded-xl border border-line px-3 py-2 text-sm font-bold text-ink bg-paper focus:outline-none focus:ring-2 focus:ring-accent">
                 <option value="2">2班（2ローテ）</option>
                 <option value="3" selected>3班（3ローテ）</option>
@@ -311,12 +325,23 @@
                 <option value="4">4組</option>
               </select>
             </div>
+            <div>
+              <label class="block text-xs font-bold text-muted mb-1" id="total-label" for="total-minutes">分かれて練習する時間</label>
+              <select id="total-minutes" onchange="updateState()" aria-describedby="total-hint" class="w-full rounded-xl border border-line px-3 py-2 text-sm font-semibold bg-surface focus:outline-none focus:ring-2 focus:ring-accent">
+                <option value="30">30分</option>
+                <option value="45" selected>45分（標準）</option>
+                <option value="60">60分</option>
+                <option value="75">75分</option>
+                <option value="90">90分</option>
+              </select>
+              <p class="cs-flow-note" id="total-hint" style="margin-top:4px"></p>
+            </div>
           </div>
 
           <!-- 全体の時間（ローテの前後）。すべて0・空なら、時間割はローテだけ（前の版と同じ） -->
           <div class="cs-flow-box" id="flow-inputs">
             <h3>全体の時間（<span class="cs-w">ローテ</span>の前後）</h3>
-            <p class="cs-flow-note">班に分かれる前と後に、全員でやる時間を入れます。時刻は開始時刻から順に自動で出します。使わないときは0分・空のままにしてください。</p>
+            <p class="cs-flow-note">分かれて練習する前と後に、全員でやる時間です。時刻は自動で出ます。</p>
             <p class="cs-flow-sub">全体練習（前）<span id="pre-count" style="font-weight:400;color:var(--muted)"></span></p>
             <div class="cs-pre-head" id="pre-head" aria-hidden="true"><span>メニュー名</span><span class="cs-pre-head-min">分</span><span class="cs-pre-head-del"></span></div>
             <div id="pre-drill-rows"></div>
@@ -341,9 +366,22 @@
             </div>
           </div>
 
+          <!-- 今日の全体テーマ -->
+          <div class="mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <label class="text-xs font-bold text-ink">今日の全体テーマ（分散するコーチ全員の共通目標）</label>
+              <div class="flex flex-wrap gap-1">
+                <button type="button" onclick="setThemePreset('スピードの中で正確に処理する（捕ってから1・2のリズム）')" class="text-[11px] bg-paper hover:bg-line text-ink px-2 py-0.5 rounded-md font-medium transition">+ スピード＆正確性</button>
+                <button type="button" onclick="setThemePreset('一歩目の反応を早くし、仲間へ具体的な声を届ける')" class="text-[11px] bg-paper hover:bg-line text-ink px-2 py-0.5 rounded-md font-medium transition">+ 一歩目＆声かけ</button>
+                <button type="button" onclick="setThemePreset('失敗を恐れず「攻めの姿勢（前への一歩）」を徹底する')" class="text-[11px] bg-paper hover:bg-line text-ink px-2 py-0.5 rounded-md font-medium transition">+ 攻めの姿勢</button>
+              </div>
+            </div>
+            <input type="text" id="overall-theme" oninput="updateState()" placeholder="例：スピードの中で正確に処理する（捕ってから投げるまでを早く）" class="w-full rounded-xl border-2 border-accent bg-accent2 px-3.5 py-2.5 text-sm font-bold text-ink focus:outline-none focus:border-accent" />
+          </div>
+
           <!-- 自動計算タイムテーブルバー -->
           <div id="pos-bar" class="cs-pos-bar" hidden>
-            <p><span class="cs-pos-tag">班別 <span id="pos-block-min">45</span>分</span><span id="pos-bar-name">ポジション別</span>（ローテなし）。組ごとの合計：</p>
+            <p><span class="cs-pos-tag">持ち時間 <span id="pos-block-min">45</span>分</span><span id="pos-bar-name">ポジション別</span>（ローテなし）。組ごとの合計：</p>
             <div id="pos-pills" class="cs-pills"></div>
           </div>
           <div id="rot-bar" class="bg-paper rounded-xl p-3 border border-line mb-4 flex flex-wrap items-center justify-between gap-2">
@@ -359,20 +397,8 @@
           <!-- 練習の流れ（前後があるときだけ。上から時間の順） -->
           <div id="flow-timetable" hidden>
             <p class="cs-flow-title">練習の流れ（時刻つき）</p>
+            <p class="cs-flow-sum" id="flow-sum"></p>
             <ol class="cs-flow-list" id="flow-list"></ol>
-          </div>
-
-          <!-- 今日の全体テーマ -->
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-              <label class="text-xs font-bold text-ink">今日の全体テーマ（分散するコーチ全員の共通目標）</label>
-              <div class="flex flex-wrap gap-1">
-                <button type="button" onclick="setThemePreset('スピードの中で正確に処理する（捕ってから1・2のリズム）')" class="text-[11px] bg-paper hover:bg-line text-ink px-2 py-0.5 rounded-md font-medium transition">+ スピード＆正確性</button>
-                <button type="button" onclick="setThemePreset('一歩目の反応を早くし、仲間へ具体的な声を届ける')" class="text-[11px] bg-paper hover:bg-line text-ink px-2 py-0.5 rounded-md font-medium transition">+ 一歩目＆声かけ</button>
-                <button type="button" onclick="setThemePreset('失敗を恐れず「攻めの姿勢（前への一歩）」を徹底する')" class="text-[11px] bg-paper hover:bg-line text-ink px-2 py-0.5 rounded-md font-medium transition">+ 攻めの姿勢</button>
-              </div>
-            </div>
-            <input type="text" id="overall-theme" oninput="updateState()" placeholder="例：スピードの中で正確に処理する（捕ってから投げるまでを早く）" class="w-full rounded-xl border-2 border-accent bg-accent2 px-3.5 py-2.5 text-sm font-bold text-ink focus:outline-none focus:border-accent" />
           </div>
         </div>
 
@@ -387,9 +413,9 @@
         <div class="flex items-center justify-between border-b border-line pb-3 mb-3">
           <h2 class="text-base font-extrabold text-ink flex items-center gap-2">
             <span class="w-6 h-6 rounded-lg bg-accent text-accent-ink text-xs flex items-center justify-center font-bold">2</span>
-            グラウンド配置＆打球交錯チェック
+            グラウンド配置＆エリア重複チェック
           </h2>
-          <span id="safety-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-accent2 text-accent-text">配置OK</span>
+          <span id="safety-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-accent2 text-accent-text">エリア重複なし</span>
         </div>
 
         <div class="flex-1 flex flex-col items-center justify-center bg-paper rounded-xl p-3 border border-line">
@@ -420,8 +446,9 @@
           </svg>
         </div>
         <p id="safety-message" class="text-xs text-muted mt-2.5 leading-relaxed">
-          ※ 各ステーションの場所を変更すると、上の図に自動配置され、同じエリアの重複や打球方向の交錯を検知します。
+          ※ 各ステーションの場所を変更すると、上の図に自動配置され、同じエリアの重複を検知します。
         </p>
+        <p class="cs-safe-note" id="safety-note">※打球方向や打球の飛距離による交錯は判定しません。実際の練習前に、周囲の安全を確認してください。</p>
       </section>
     </div>
 
@@ -431,13 +458,13 @@
         <div>
           <h2 class="text-lg font-extrabold text-ink flex items-center gap-2">
             <span class="w-6 h-6 rounded-lg bg-cs-orange text-cs-orange-ink text-xs flex items-center justify-center font-bold">3</span>
-            <span id="board-title">同時並行ステーション設計ボード（各班のメニュー・統一基準・声かけ）</span>
+            <span id="board-title">ステーション設計ボード（各ステーションのメニュー・統一基準・声かけ）</span>
           </h2>
           <p class="text-xs text-muted mt-0.5" id="board-desc-pos" hidden>
             組ごとに、ドリルを上から順にやります（ローテなし）。レベル別では、ドリルを足したときの段階が組の順に3・2・1になります。分数を入れると時刻が出ます。各ドリルの「段階・指導ポイント・声かけ」を開くと、段階の切り替えと文の書き直しができます。
           </p>
           <p class="text-xs text-muted mt-0.5" id="board-desc-rot">
-            同じ時間枠で各班が並行して練習し、時間ごとにローテーションします。<strong>「段階」</strong>を切り替えると、指導ポイントや声かけが次の段階の文に変わります。
+            各班が同じ時間に別々のステーションで練習し、時間ごとに次のステーションへ回ります。<strong>「段階」</strong>を切り替えると、指導ポイントや声かけが次の段階の文に変わります。
           </p>
         </div>
       </div>
@@ -450,7 +477,7 @@
       <div id="pos-board" class="cs-pos-board" hidden></div>
     </section>
 
-    <!-- 下部：班分けメモ＆練習後30秒振り返り -->
+    <!-- 下部：班分けメモ＆練習後の振り返り -->
     <section class="grid grid-cols-1 gap-5 pb-6">
       <div class="bg-surface rounded-2xl shadow-sm border border-line p-5">
         <h3 class="text-sm font-extrabold text-ink mb-2 flex items-center gap-2">
@@ -462,23 +489,22 @@
       </div>
 
       <div class="bg-surface rounded-2xl shadow-sm border border-line p-5">
-        <div class="flex items-center justify-between mb-2">
-          <h3 class="text-sm font-extrabold text-ink flex items-center gap-2">
-            <svg class="w-4 h-4 text-cs-orange-text" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
-            練習後30秒振り返り・次回への申し送り
-          </h3>
-          <div class="flex items-center gap-1" id="rating-buttons">
-            <button type="button" onclick="setRating('◎ 狙い通り達成')" data-val="◎ 狙い通り達成" class="rating-btn text-xs px-2 py-1 rounded-lg border border-line hover:bg-accent2 font-bold">◎ 達成</button>
-            <button type="button" onclick="setRating('○ 概ね良好')" data-val="○ 概ね良好" class="rating-btn text-xs px-2 py-1 rounded-lg border border-line hover:bg-accent2 font-bold">○ 良好</button>
-            <button type="button" onclick="setRating('△ 要継続反復')" data-val="△ 要継続反復" class="rating-btn text-xs px-2 py-1 rounded-lg border border-line hover:bg-wn font-bold">△ 継続</button>
-          </div>
+        <h3 class="text-sm font-extrabold text-ink mb-2 flex items-center gap-2">
+          <svg class="w-4 h-4 text-cs-orange-text" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+          練習後の振り返り・次回への申し送り
+        </h3>
+        <!-- 評価：保存する値（data-val）は前の版のまま。表示だけ RATING_LABELS で出す -->
+        <div class="cs-rating" id="rating-buttons" role="group" aria-label="今日の練習の評価">
+          <button type="button" onclick="setRating('◎ 狙い通り達成')" data-val="◎ 狙い通り達成" class="rating-btn">◎ 狙い通り</button>
+          <button type="button" onclick="setRating('○ 概ね良好')" data-val="○ 概ね良好" class="rating-btn">○ おおむね良好</button>
+          <button type="button" onclick="setRating('△ 要継続反復')" data-val="△ 要継続反復" class="rating-btn">△ 次回も継続</button>
         </div>
         <textarea id="reflection-note" rows="3" oninput="updateState()" placeholder="練習後に記録：選手同士の声かけは機能したか？次回どの班を段階2へ上げるか？" class="w-full rounded-xl border border-line p-3 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-accent"></textarea>
       </div>
     </section>
 
-    <p class="cs-data" style="margin:24px 0 0;font-size:13px;line-height:1.6;color:var(--muted);text-align:center">保存したプランは、この端末のブラウザ（localStorage）にだけ残ります。外に出るのは、「LINE共有コピー」でコピーした文を自分で貼ったときと、印刷したときだけです。手順やよくある質問は<a href="help.html" style="color:var(--accent-text)">使い方ページ</a>にまとめています。</p>
-    <div id="dt-series" data-version="1.5"></div>
+    <p class="cs-data" style="margin:24px 0 0;font-size:13px;line-height:1.6;color:var(--muted);text-align:center">保存したプランは、この端末のブラウザ（localStorage）にだけ残ります。外に出るのは、「LINE用の文をコピー」でコピーした文を自分で貼ったときと、印刷したときだけです。手順やよくある質問は<a href="help.html" style="color:var(--accent-text)">使い方ページ</a>にまとめています。</p>
+    <div id="dt-series" data-version="1.6"></div>
   </main>
 
   <datalist id="pre-candidates"><option value="ウォームアップ"></option><option value="ランニング"></option><option value="キャッチボール"></option><option value="シートノック"></option></datalist>
@@ -494,7 +520,7 @@
         </div>
         <div class="flex items-center gap-2">
           <button onclick="copyLineText()" class="px-3 py-1.5 rounded-lg bg-[#06c755] hover:bg-[#05b34c] text-white text-xs font-bold transition">
-            LINE用テキストコピー
+            LINE用の文をコピー
           </button>
           <button onclick="window.print()" class="px-4 py-1.5 rounded-lg bg-cs-orange hover:bg-cs-orange-hover text-cs-orange-ink text-xs font-extrabold shadow transition flex items-center gap-1">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
@@ -1137,6 +1163,8 @@
     ];
 
     const STATION_LABELS = ['A班', 'B班', 'C班', 'D班'];
+    // ローテーションの場所（場所とメニュー）の呼び名。班（選手のまとまり）が順に回ってくる。R1 では A班がステーションAから始める
+    function stationName(i) { return 'ステーション' + 'ABCD'.charAt(i); }
     const STATION_COLORS = [
       { badge: 'bg-cs-blue', ink: 'text-cs-blue-ink', border: 'border-cs-blue', text: 'text-cs-blue-text', hex: '#2563EB' },
       { badge: 'bg-accent', ink: 'text-accent-ink', border: 'border-accent', text: 'text-accent-text', hex: '#2F7D4F' },
@@ -1335,8 +1363,8 @@
     }
     function groupSumText(t) {
       return t.over > 0
-        ? `合計${t.sum}分。班別の時間（${appState.totalMinutes}分）を${t.over}分超えています`
-        : `合計${t.sum}分 / 班別の時間 ${appState.totalMinutes}分${t.left > 0 ? `（あと${t.left}分）` : ''}`;
+        ? `合計${t.sum}分。持ち時間（${appState.totalMinutes}分）を${t.over}分超えています`
+        : `合計${t.sum}分 / 持ち時間 ${appState.totalMinutes}分${t.left > 0 ? `（あと${t.left}分）` : ''}`;
     }
 
     // 初期ステーション生成ヘルパー
@@ -1392,6 +1420,7 @@
       openEntries.clear();
       syncInputsFromState();
       renderAll();
+      markClean();
       if (!silent) {
         showToast(isLevel()
           ? 'レベル別のサンプルプラン（上級・中級・初級）を読み込みました'
@@ -1418,11 +1447,7 @@
       renderPreDrillInputs();
 
       document.querySelectorAll('.rating-btn').forEach(btn => {
-        if (btn.dataset.val === appState.rating) {
-          btn.classList.add('bg-ink', 'text-surface', 'border-ink');
-        } else {
-          btn.classList.remove('bg-ink', 'text-surface', 'border-ink');
-        }
+        btn.setAttribute('aria-pressed', String(btn.dataset.val === appState.rating));
       });
     }
 
@@ -1443,6 +1468,9 @@
       showToast('全体テーマを設定しました');
     }
 
+    // 評価の表示（1.6）。保存する値は前の版と同じ。知らない値は、そのまま出す
+    const RATING_LABELS = { '◎ 狙い通り達成': '◎ 狙い通り', '○ 概ね良好': '○ おおむね良好', '△ 要継続反復': '△ 次回も継続' };
+    function ratingLabel(v) { return RATING_LABELS[v] || String(v); }
     function setRating(val) {
       appState.rating = (appState.rating === val) ? '' : val;
       syncInputsFromState();
@@ -1500,6 +1528,7 @@
       const rem = Math.max(0, appState.totalMinutes - perMin * appState.stationCount);
       return { perMin, slots, rem, remStart: fmtMins(currentMins), remEnd: fmtMins(currentMins + rem) };
     }
+    const SAFETY_NOTE = '※打球方向や打球の飛距離による交錯は判定しません。実際の練習前に、周囲の安全を確認してください。';
     const REM_NOTE = '移動・給水や、まとめの前に使えます';
     function remText(rem) { return `余り${rem}分（${REM_NOTE}）`; }
     // 練習の流れの1行の太字の部分（余りは「余り○分（…）」の形で出す）
@@ -1514,7 +1543,7 @@
     function calculateSchedule() {
       const { perMin, slots, rem } = calculateRotations();
       const theme = (appState.overallTheme || '').trim();
-      const W = isPos() ? '班別練習' : 'ローテ';
+      const W = isPos() ? '組別練習' : 'ローテ';
       const split = isPos() ? '組分け' : '班分け';
       const items = [];
       let cur = startMinutes();
@@ -1558,6 +1587,7 @@
       const box = document.getElementById('flow-timetable');
       box.hidden = !sch.hasFlow;
       if (!sch.hasFlow) return;
+      document.getElementById('flow-sum').textContent = `${sch.start}〜${sch.end}（全体${sch.totalAll}分）`;
       document.getElementById('flow-list').innerHTML = sch.items.map(it => `
         <li class="${it.kind === 'rot' ? 'cs-rot' : ''}">
           <span class="cs-ft">${it.start}〜${it.end}</span>
@@ -1655,7 +1685,7 @@
         adviceHtml = `
           <div class="flex items-start gap-2 text-xs text-ink bg-paper border border-line rounded-xl p-2.5">
             <span class="font-extrabold shrink-0">💡 構成ヒント：</span>
-            <span>全班が「${categories[0]}」になっています。異なる要素（例：守備＋打撃＋走塁）を組み合わせると集中力が持続します。</span>
+            <span>全ステーションが「${categories[0]}」になっています。異なる要素（例：守備＋打撃＋走塁）を組み合わせると集中力が持続します。</span>
           </div>`;
       } else {
         adviceHtml = `
@@ -1761,11 +1791,11 @@
         badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-wn text-ink';
         msg.innerHTML = '<strong class="text-ink">注意：</strong>同じエリアに複数の' + (isPos() ? '組' : 'ステーション') + 'が配置されています。打球や送球が交錯しないよう配置を分けるか、防球ネットを挟んでください。';
       } else {
-        badge.textContent = '✅ 配置・安全OK';
+        badge.textContent = '✅ エリア重複なし';
         badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-accent2 text-accent-text';
         msg.textContent = isPos()
-          ? '各組が別々のエリアに配置されています。違うエリアどうしの打球や送球の向きは、現地で確かめてください。'
-          : '各ステーションが独立したエリアに配置されており、同時進行でも安全に反復練習を行えます。';
+          ? '各組が別々のエリアに配置されています（同じエリアの重複はありません）。'
+          : '各ステーションが別々のエリアに配置されています（同じエリアの重複はありません）。';
       }
     }
 
@@ -1797,7 +1827,7 @@
             <!-- カードヘッダー -->
             <div class="${theme.badge} ${theme.ink} px-4 py-3 flex items-center justify-between">
               <div class="flex items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded-lg bg-surface ${theme.text} font-black text-sm tracking-wide">${st.label}</span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-surface ${theme.text} font-black text-sm tracking-wide">${stationName(idx)}</span>
                 <span class="text-xs font-bold">${st.category}</span>
               </div>
               <div class="flex items-center gap-1.5">
@@ -1912,7 +1942,7 @@
       const current = appState.stations[idx];
       appState.stations[idx] = createStationFromDrill(idx, drillId, 1, current.coachName, current.areaId);
       renderAll();
-      showToast(`${STATION_LABELS[idx]}のメニューを更新しました`);
+      showToast(`${stationName(idx)}のメニューを更新しました`);
     }
 
     function changeStationStep(idx, stepNum) {
@@ -1926,7 +1956,7 @@
         current.buddyWatch = sData.buddyWatch;
         current.buddyVoice = sData.buddyVoice;
         renderStations();
-        showToast(`${STATION_LABELS[idx]}を段階${stepNum}の指導ポイントへ切り替えました`);
+        showToast(`${stationName(idx)}を段階${stepNum}の指導ポイントへ切り替えました`);
       }
     }
 
@@ -1942,21 +1972,23 @@
     function applyLayoutUI() {
       const pos = isPos();
       document.querySelectorAll('#layout-seg [data-layout]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.layout === appState.layout)));
-      document.getElementById('layout-note').textContent = isLevel()
-        ? 'うまさ（レベル）で組を分け、組ごとにドリルを上から順にやります（ローテなし。場所は回りません）。同じドリルでも、組ごとに段階を変えられます。組ごとの合計の分数が、班別の時間を超えたら知らせます。'
-        : pos
-          ? 'ポジションで組を分け、組ごとにドリルを上から順にやります（ローテなし。場所は回りません）。組ごとの合計の分数が、班別の時間を超えたら知らせます。'
-          : '班ごとに場所を分け、時間ごとに全班が次の場所へ回ります（全員が全部のメニューをやります）。';
+      document.querySelectorAll('#layout-modes [data-mode]').forEach(li => li.classList.toggle('on', li.dataset.mode === appState.layout));
+      // 用語：ローテーション＝「班」がステーションを順に回る／ポジション別・レベル別＝「組」が場所を動かずメニューを順に行う
+      document.getElementById('layout-note').textContent = pos
+        ? '「組」は場所を動かず、メニューを上から順に行います（ローテなし）。'
+        : '「班」は、時間ごとに次のステーションへ回ります（全員が全部のメニューをやります）。';
+      document.getElementById('total-hint').textContent = pos
+        ? '各組の持ち時間です。組ごとのドリルの合計が超えたら知らせます。'
+        : '班別ローテの合計です。班の数で割って1ローテの分数を出します。';
       document.getElementById('station-count-wrap').hidden = pos;
       document.getElementById('group-count-wrap').hidden = !pos;
-      document.getElementById('total-label').textContent = pos ? '班別の時間（各組の持ち時間）' : 'ステーション合計時間';
-      document.querySelectorAll('.cs-w').forEach(el => { el.textContent = pos ? '班別練習' : 'ローテ'; });
+      document.querySelectorAll('.cs-w').forEach(el => { el.textContent = pos ? '組別練習' : 'ローテ'; });
       document.querySelectorAll('.cs-split').forEach(el => { el.textContent = pos ? '組分け' : '班分け'; });
       document.getElementById('stations-grid').hidden = pos;
       document.getElementById('pos-board').hidden = !pos;
       document.getElementById('board-title').textContent = pos
         ? `${layoutName()}ボード（組ごとのドリル・統一基準・声かけ）`
-        : '同時並行ステーション設計ボード（各班のメニュー・統一基準・声かけ）';
+        : 'ステーション設計ボード（各ステーションのメニュー・統一基準・声かけ）';
       document.getElementById('board-desc-rot').hidden = pos;
       document.getElementById('board-desc-pos').hidden = !pos;
     }
@@ -1970,7 +2002,7 @@
       openEntries.clear();
       syncInputsFromState();
       renderAll();
-      showToast(v === 'rotation' ? '組み方を「ローテーション」にしました' : `組み方を「${layoutName()}（ローテなし）」にしました`);
+      showToast(v === 'rotation' ? '方式を「ローテーション」にしました' : `方式を「${layoutName()}（ローテなし）」にしました`);
     }
 
     function changeGroupCount() {
@@ -2008,7 +2040,7 @@
 
     const openEntries = new Set(); // 開いている「指導ポイント・声かけ」（組-番号）
     function toggleEntry(key, open) { if (open) openEntries.add(key); else openEntries.delete(key); }
-    function timeLabel(t) { return t ? `${t.start}〜${t.end}${t.over ? '（班別の時間を過ぎます）' : ''}` : ''; }
+    function timeLabel(t) { return t ? `${t.start}〜${t.end}${t.over ? '（持ち時間を過ぎます）' : ''}` : ''; }
 
     function renderPosBoard() {
       const box = document.getElementById('pos-board');
@@ -2034,7 +2066,7 @@
               <button type="button" class="cs-del" aria-label="${no}（${escapeHtml(e.customDrillName)}）を外す" onclick="removeGroupDrill(${gi}, ${i})">✕</button>
             </div>
             <details class="cs-det" ${openEntries.has(key) ? 'open' : ''} ontoggle="toggleEntry('${key}', this.open)">
-              <summary>段階${e.step}・指導ポイント・声かけ</summary>
+              <summary><span class="cs-step-tag">${STEP_TITLES[e.step - 1]}</span>指導ポイント・声かけ</summary>
               <div class="cs-seg cs-seg3" role="group" aria-label="${no}の段階">${[1, 2, 3].map(n => `<button type="button" aria-pressed="${e.step === n}" onclick="changeGroupStep(${gi}, ${i}, ${n})">${STEP_TITLES[n - 1]}</button>`).join('')}</div>
               <label class="cs-lab">メニュー名<input class="cs-in cs-full" maxlength="60" value="${escapeHtml(e.customDrillName)}" oninput="updateEntryField(${gi}, ${i}, 'customDrillName', this.value)" /></label>
               <label class="cs-lab">コーチ陣の統一指導ポイント<textarea class="cs-in cs-ta" rows="3" oninput="updateEntryField(${gi}, ${i}, 'coachFocus', this.value)">${escapeHtml(e.coachFocus)}</textarea></label>
@@ -2214,7 +2246,7 @@
         return `
           <div class="border-2 ${theme.border} rounded-xl overflow-hidden flex flex-col">
             <div class="${theme.badge} ${theme.ink} px-3 py-1.5 flex items-center justify-between">
-              <span class="font-black text-sm">${st.label}エリア（担当：${escapeHtml(st.coachName)}）</span>
+              <span class="font-black text-sm">${stationName(idx)}（担当：${escapeHtml(st.coachName)}）</span>
               <span class="text-[11px] font-bold bg-surface ${theme.text} px-2 py-0.5 rounded">段階${st.step}</span>
             </div>
             <div class="p-2.5 space-y-2 text-xs flex-1">
@@ -2283,6 +2315,7 @@
           <div class="sm:col-span-4 border border-line rounded-xl p-1.5 flex flex-col items-center justify-center bg-paper">
             <div class="text-[10px] font-extrabold text-muted mb-0.5">グラウンド配置図</div>
             <svg viewBox="0 0 360 260" class="w-full max-w-[190px] h-auto">${svgInner}</svg>
+            <div class="text-[10px] text-muted leading-snug mt-0.5 px-1">${SAFETY_NOTE}</div>
           </div>
         </div>
 
@@ -2314,8 +2347,8 @@
       const gs = groups();
       const total = appState.totalMinutes;
       const headTime = sch.hasFlow
-        ? `${sch.start}〜${sch.end} / 全体${sch.totalAll}分・うち班別${total}分`
-        : `${sch.start}〜${sch.end} / 班別${total}分`;
+        ? `${sch.start}〜${sch.end} / 全体${sch.totalAll}分・うち組別練習${total}分`
+        : `${sch.start}〜${sch.end} / 組別練習${total}分`;
       const rows = Math.max(0, ...gs.map(g => g.drills.length));
       const matrix = Array.from({ length: rows }, (_, i) => `
         <tr>${gs.map((g, gi) => {
@@ -2375,6 +2408,7 @@
           <div class="sm:col-span-4 border border-line rounded-xl p-1.5 flex flex-col items-center justify-center bg-paper">
             <div class="text-[10px] font-extrabold text-muted mb-0.5">グラウンド配置図</div>
             <svg viewBox="0 0 360 260" class="w-full max-w-[190px] h-auto">${svgInner}</svg>
+            <div class="text-[10px] text-muted leading-snug mt-0.5 px-1">${SAFETY_NOTE}</div>
           </div>
         </div>
         <div class="grid grid-cols-1 ${gs.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'} gap-3 mb-3">${cards}</div>
@@ -2420,7 +2454,7 @@
 
       appState.stations.forEach((st, idx) => {
         const area = FIELD_AREAS.find(a => a.id === st.areaId);
-        lines.push(`【${st.label}担当：${st.coachName}】`);
+        lines.push(`【${stationName(idx)}：${st.coachName}】`);
         lines.push(`📍場所：${area ? area.name : ''}`);
         lines.push(`📋メニュー：${st.customDrillName}（段階${st.step}）`);
         lines.push(`👀コーチ統一基準：${st.coachFocus}`);
@@ -2459,8 +2493,8 @@
       const lines = [];
       lines.push(`⚾【練習ブリーフィング共有】${appState.practiceDate}`);
       lines.push(sch.hasFlow
-        ? `⏰ 時間：${sch.start}〜${sch.end}（全体${sch.totalAll}分。うち班別${total}分・${layoutName()}）`
-        : `⏰ 時間：${sch.start}〜${sch.end}（${layoutName()}・班別${total}分）`);
+        ? `⏰ 時間：${sch.start}〜${sch.end}（全体${sch.totalAll}分。うち組別練習${total}分・${layoutName()}）`
+        : `⏰ 時間：${sch.start}〜${sch.end}（${layoutName()}・組別練習${total}分）`);
       lines.push(`🎯 全体テーマ：${appState.overallTheme}`);
       if (sch.hasFlow) {
         lines.push(`━━━━━━━━━━━━━━`);
@@ -2469,7 +2503,7 @@
         lines.push(`・${sch.end} 終了`);
       }
       lines.push(`━━━━━━━━━━━━━━`);
-      lines.push(`🧩 組み方：${layoutName()}（ローテなし。各組でドリルを上から順に）`);
+      lines.push(`🧩 方式：${layoutName()}（ローテなし。各組でドリルを上から順に）`);
       groups().forEach((g, gi) => {
         const area = FIELD_AREAS.find(a => a.id === g.areaId);
         const t = ts[gi];
@@ -2504,7 +2538,7 @@
       textarea.select();
       try {
         document.execCommand('copy');
-        showToast('LINE共有用テキストをコピーしました！そのままグループに貼り付けられます');
+        showToast('LINE用の文をコピーしました。LINEのトークに貼り付けて送ってください');
       } catch (err) {
         showToast('コピーに失敗しました。ブラウザの権限をご確認ください', true);
       }
@@ -2519,7 +2553,7 @@
     const MSG_SAVE_FAIL = '保存できませんでした。端末の空き容量か、プライベートブラウズでないかを確かめてください。今の内容は画面に残っています。';
     const MSG_DELETE_FAIL = '削除できませんでした。端末の空き容量か、プライベートブラウズでないかを確かめてください。';
     const MSG_UNAVAILABLE = 'このブラウザでは、保存したプランを読み書きできません。プライベートブラウズやサイトデータの設定を確かめてください。';
-    const MSG_BROKEN = '保存したプランのデータを読めませんでした。データは消さずに残してあり、そのあいだはプランを保存しません（上書きしないため）。必要な内容は「A4ブリーフィング出力」か「LINE共有コピー」で残してください。';
+    const MSG_BROKEN = '保存したプランのデータを読めませんでした。データは消さずに残してあり、そのあいだはプランを保存しません（上書きしないため）。必要な内容は「A4ブリーフィング出力」か「LINE用の文をコピー」で残してください。';
 
     // 保存したプランを読む。{ ok:true, plans } か { ok:false, reason:'unavailable'|'broken' }
     // 読めない（JSON が壊れている・配列でない）ときは空として扱わない（上書きしないため）
@@ -2583,8 +2617,11 @@
         savedAt: new Date().toLocaleString('ja-JP', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
       };
       const doSave = () => {
-        if (writeSavedPlans([planToSave, ...r.plans].slice(0, MAX_PLANS))) {
-          showToast('現在の練習プランと振り返りを保存しました');
+        const next = [planToSave, ...r.plans].slice(0, MAX_PLANS);
+        if (writeSavedPlans(next)) {
+          markClean();
+          // 新しいプランは保存履歴のいちばん上（1件目）に入る
+          showToast(`保存しました。保存履歴の1件目です（全${next.length}件・最大${MAX_PLANS}件）`);
         } else {
           showToast(MSG_SAVE_FAIL, true);
         }
@@ -2626,7 +2663,7 @@
             </div>
             ${p.rating || p.reflectionNote ? `
               <div class="text-[11px] bg-surface border border-line rounded-lg p-2 mb-2 text-ink">
-                ${p.rating ? `<span class="font-bold text-cs-orange-text mr-1">[${escapeHtml(p.rating)}]</span>` : ''}
+                ${p.rating ? `<span class="font-bold text-cs-orange-text mr-1">[${escapeHtml(ratingLabel(p.rating))}]</span>` : ''}
                 ${escapeHtml(p.reflectionNote)}
               </div>
             ` : ''}
@@ -2673,7 +2710,26 @@
       document.getElementById('saved-modal').classList.add('hidden');
     }
 
+    // まだ保存していない変更があるか（1.6）。保存・読み込み・サンプル読込・開いた直後の内容と比べる
+    let cleanKey = '';
+    function stateKey() { return JSON.stringify({ ...appState, id: null }); }
+    function markClean() { cleanKey = stateKey(); }
+    function isDirty() { return stateKey() !== cleanKey; }
+
     function restoreSavedPlan(index) {
+      if (isDirty()) {
+        closeSavedPlansModal();
+        openConfirm({
+          title: '今の内容を置きかえますか？',
+          body: 'まだ保存していない変更があります。読み込むと、今の画面の内容（練習の枠・メニュー・振り返り）が、選んだプランに置きかわります。置きかえた内容は元に戻せません。残すときは、先に「プラン保存」を押してください。',
+          ok: '保存せずに読み込む',
+          onOk: () => doRestoreSavedPlan(index)
+        });
+        return;
+      }
+      doRestoreSavedPlan(index);
+    }
+    function doRestoreSavedPlan(index) {
       const r = readSavedPlans();
       if (!r.ok) {
         showToast(readFailMessage(r.reason), true);
@@ -2690,6 +2746,7 @@
       openEntries.clear();
       syncInputsFromState();
       renderAll();
+      markClean();
       closeSavedPlansModal();
       showToast(isPos()
         ? `保存プラン（${layoutName()}）を読み込みました。段階を1つ上げると、次の練習になります。`
