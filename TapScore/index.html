@@ -789,11 +789,12 @@ function replay(g){
 const $=(s,r)=>(r||document).querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ui={gid:null,tab:'score',mode:'idle',pend:null,rs:null,sheet:null,conf:null,statTeam:0,luTeam:0,luDraft:null,redo:[],
-  loading:true,stale:false,local:false,failed:false,canWrite:true,drag:null,needRender:false,S:null};
+  loading:true,stale:false,local:false,failed:false,canWrite:true,drag:null,needRender:false,migrationFailed:false,S:null};
 let games={};
 const store={db:null};
 const dirty={},busy={};
-const LS='team-scorebook-games';
+const LS='tapscore-games-v1',LEGACY_LS='team-scorebook-games';
+let legacyGamesLoaded=false;
 const SAMPLE_SEED=[3,7];
 const STORY_SEED=6973;
 
@@ -807,15 +808,35 @@ function canInput(){return ui.canWrite&&ui.S&&!ui.S.ended;}
 
 /* ---------- storage ---------- */
 const BAK=LS+'.bak',BRK=LS+'.broken';
+const LEGACY_BAK=LEGACY_LS+'.bak',LEGACY_BRK=LEGACY_LS+'.broken';
+function migrateLegacyKey(oldKey,newKey){
+  const oldValue=localStorage.getItem(oldKey);
+  if(oldValue===null)return;
+  const newValue=localStorage.getItem(newKey);
+  if(newValue===null){
+    localStorage.setItem(newKey,oldValue);
+    if(localStorage.getItem(newKey)!==oldValue)throw new Error('verify');
+  }
+  if(localStorage.getItem(newKey)===oldValue)localStorage.removeItem(oldKey);
+}
+function migrateLocalStorage(){
+  [[LEGACY_LS,LS],[LEGACY_BAK,BAK],[LEGACY_BRK,BRK]].forEach(([oldKey,newKey])=>{
+    try{migrateLegacyKey(oldKey,newKey);}catch(e){ui.migrationFailed=true;}
+  });
+}
+function storageValue(key,legacyKey){
+  const value=localStorage.getItem(key);
+  return value===null&&legacyKey?localStorage.getItem(legacyKey):value;
+}
 function setSave(st){if(ui.save===st)return;const was=ui.save;ui.save=st;paintSave();if(was==='error'||st==='error')render();}
 function paintSave(){
   const t={ok:'✓ 保存済み',saving:'保存中…',error:'⚠ 保存できていません'}[ui.save||'ok'];
   document.querySelectorAll('.savest').forEach(el=>{el.textContent=t;el.dataset.st=ui.save||'ok';});
 }
 function loadLocal(){
-  let raw=null;try{raw=localStorage.getItem(LS);}catch(e){ui.noStore=true;}
+  let raw=null;try{raw=localStorage.getItem(LS);if(raw===null){raw=localStorage.getItem(LEGACY_LS);legacyGamesLoaded=raw!==null;}}catch(e){ui.noStore=true;}
   // メインの保存データがないときも、自動保存の予備（.bak）に試合が残っていればそこから戻す（壊れていたときと同じ扱い）
-  if(!raw){games={};try{const b=JSON.parse(localStorage.getItem(BAK)||'null');
+  if(!raw){games={};try{const b=JSON.parse(storageValue(BAK,LEGACY_BAK)||'null');
     if(b&&b.games&&typeof b.games==='object'&&!Array.isArray(b.games)&&Object.keys(b.games).length){games=b.games;ui.recovered=b.at||1;ui.recoveredWhy='missing';
       try{localStorage.setItem(LS,JSON.stringify(games));}catch(_){}}}catch(_){}
     return;}
@@ -824,7 +845,7 @@ function loadLocal(){
     // keep the unreadable copy, then fall back to the rolling backup
     // 残せないときは、上書きしないよう保存を止める（黙って消さない）
     try{localStorage.setItem(BRK,raw);}catch(_){ui.keepBroken=true;}
-    try{const b=JSON.parse(localStorage.getItem(BAK)||'null');if(b&&b.games&&typeof b.games==='object'){games=b.games;ui.recovered=b.at||1;return;}}catch(_){}
+    try{const b=JSON.parse(storageValue(BAK,LEGACY_BAK)||'null');if(b&&b.games&&typeof b.games==='object'){games=b.games;ui.recovered=b.at||1;return;}}catch(_){}
     games={};ui.recovered=-1;
   }
 }
@@ -836,6 +857,7 @@ function saveLocal(){
   try{
     const txt=JSON.stringify(games);localStorage.setItem(LS,txt);
     if(localStorage.getItem(LS)!==txt)throw new Error('verify');
+    if(legacyGamesLoaded){try{localStorage.removeItem(LEGACY_LS);legacyGamesLoaded=false;}catch(e){ui.migrationFailed=true;}}
     retryN=0;setSave('ok');
     const now=Date.now();if(now-(ui.bakAt||0)>5*60000){try{localStorage.setItem(BAK,JSON.stringify({at:now,games}));ui.bakAt=now;}catch(_){}}
     return true;
@@ -916,11 +938,17 @@ function restoreBackup(file){
     const m=d.roster?mergeClubs(CLUBS,normClubs(d.roster)):{clubs:CLUBS,added:0};
     if(!add&&!upd&&!fork&&!m.added){toast('すべて入っていました'+(keep?'（この端末の方が新しい試合が'+keep+'件あります）':''));return;}
     // まとめて書き込み、途中で失敗したら何も変えない
-    if(ui.local){let og=null,or=null;try{og=localStorage.getItem(LS);or=localStorage.getItem(CKEY);}catch(e){}
+    if(ui.local){let og=null,or=null,hadOg=false,hadOr=false;
+      try{og=localStorage.getItem(LS);or=localStorage.getItem(CKEY);hadOg=og!==null;hadOr=or!==null;}
+      catch(e){toast('変更前の記録を確認できなかったため、控えを戻しませんでした');return;}
       const gt=JSON.stringify(next);let ok=false;
       try{localStorage.setItem(LS,gt);if(localStorage.getItem(LS)!==gt)throw 0;
         if(m.added){const rt=JSON.stringify({v:1,clubs:clubsOut(m.clubs)});localStorage.setItem(CKEY,rt);if(localStorage.getItem(CKEY)!==rt)throw 0;}ok=true;}catch(e){}
-      if(!ok){try{if(og!=null)localStorage.setItem(LS,og);if(or!=null)localStorage.setItem(CKEY,or);}catch(e){}toast('控えファイルを開けませんでした（ブラウザの空き容量など）。何も変えていません');return;}
+      if(!ok){try{
+          if(hadOg)localStorage.setItem(LS,og);else localStorage.removeItem(LS);
+          if(m.added){if(hadOr)localStorage.setItem(CKEY,or);else localStorage.removeItem(CKEY);}
+        }catch(e){toast('控えの復元に失敗し、変更前の状態へ戻せませんでした。記録を確認してください');return;}
+        toast('控えファイルを開けませんでした（ブラウザの空き容量など）。何も変えていません');return;}
       games=next;if(m.added){CLUBS=normClubs({clubs:clubsOut(m.clubs)});ROSTER_V++;}setSave('ok');}
     else{if(m.added&&!saveRoster(m.clubs)){toast('名簿を戻せませんでした。何も変えていません');return;}
       Object.keys(next).forEach(id=>{if(next[id]!==games[id]){games[id]=next[id];save(id);}});}
@@ -943,6 +971,7 @@ async function boot(){
     }
   }catch(e){}
   if(user){try{const c=await user.can('data.write');if(c===false)ui.canWrite=false;}catch(e){}}
+  if(!db)migrateLocalStorage();
   loadRoster();
   if(!db){ui.local=true;loadLocal();ui.save='ok';if(stampAll().length)saveLocal();
     // 一度開いたら電波がなくても開き直せるように（https の公開ページだけ。claude.ai のアーティファクトでは使えない）
@@ -1242,7 +1271,7 @@ function importReaderFile(file){
 /* ---------- 自チームの名簿 ----------
    クラブ1つ分 = {id, clubName, aliases:[別の書き方], opponents:[対戦相手], teams:[{id,name,players:[{number,name,nick}]}]}
    （id以外はスコアブック読み取りアプリの名簿と同じ形）。CLUBS はその配列。 */
-const RKEY='scorebook-roster-v2',CKEY='tapscore-clubs-v1';
+const LEGACY_RKEY='scorebook-roster-v2',CKEY='tapscore-clubs-v1';
 // 複数のクラブを持てる。1クラブ分は読み取りアプリの名簿と同じ形（＋id）なので、CSVの書き出し・読み込みはクラブ単位で互換。
 let CLUBS=[];
 const digits=v=>String(v==null?'':v).replace(/\D/g,'');
@@ -1298,9 +1327,9 @@ function normClubs(d){
   const one=normClub(d,'c1');return one&&(one.clubName||one.teams.length)?[one]:[];
 }
 function loadRoster(){
-  let ok=false,mig=false;try{const v=JSON.parse(localStorage.getItem(CKEY)||'null');if(v&&Array.isArray(v.clubs)){mig=v.clubs.some(c=>!Array.isArray(c.teams)||c.teams.length!==1||String((c.teams[0]||{}).name||'').trim());CLUBS=normClubs(v);ok=true;}}catch(e){}
-  if(!ok){try{CLUBS=normClubs(JSON.parse(localStorage.getItem(RKEY)||'null'));}catch(e){CLUBS=[];}}   // 以前の1クラブ形式から引き継ぐ
-  if(ensureIds(CLUBS)||mig||!ok)saveRoster(CLUBS);   // IDのない選手・チームごとの名簿（古い版）を、クラブ単位にして保存
+  let ok=false,mig=false,legacy=false;try{const v=JSON.parse(localStorage.getItem(CKEY)||'null');if(v&&Array.isArray(v.clubs)){mig=v.clubs.some(c=>!Array.isArray(c.teams)||c.teams.length!==1||String((c.teams[0]||{}).name||'').trim());CLUBS=normClubs(v);ok=true;}}catch(e){}
+  if(!ok){try{const raw=localStorage.getItem(LEGACY_RKEY);if(raw!==null){CLUBS=normClubs(JSON.parse(raw));legacy=true;}else CLUBS=[];}catch(e){CLUBS=[];}}   // 以前の1クラブ形式から引き継ぐ
+  if(ensureIds(CLUBS)||mig||!ok){const saved=saveRoster(CLUBS);if(legacy){if(saved){try{localStorage.removeItem(LEGACY_RKEY);}catch(e){ui.migrationFailed=true;}}else ui.migrationFailed=true;}}   // IDのない選手・旧キーの名簿を、クラブ単位にして保存
   ROSTER_V++;
 }
 function saveRoster(L){ensureIds(L);const data=clubsOut(L),txt=JSON.stringify({v:1,clubs:data});
@@ -1506,6 +1535,7 @@ function banners(){
   if(ui.recovered>0)h+='<p class="banner">保存データが'+(ui.recoveredWhy==='missing'?'見つからなかった':'壊れていた')+'ため、自動保存の予備（'+new Date(ui.recovered).toLocaleString('ja-JP')+'）から戻しました。それより後の記録が足りないときは、控えファイルがあれば「ファイルを開く」で戻してください。</p>';
   else if(ui.recovered<0)h+='<p class="banner">保存データを読み込めませんでした。記録のファイルがあれば、トップ画面の「ファイルを開く」で控えファイルを開くと戻せます。</p>';
   if(ui.keepBroken)h+='<p class="banner">保存データが壊れていて、別に残すこともできませんでした。元のデータを上書きしないよう、この画面では保存しません。端末の空き容量を確かめて、開き直してください。</p>';
+  if(ui.migrationFailed)h+='<p class="banner">以前の記録を新しい保存先へ移せませんでした。端末の空き容量を確認してください。古い記録は削除せず残しています。</p>';
   if(ui.noStore)h+='<p class="banner">このブラウザでは記録を保存できません（プライベートモードなど）。通常のモードで開いてください。</p>';
   if(ui.failed)h+='<p class="banner">共有データを読み込めませんでした。ページを開き直してください。</p>';
   else if(ui.stale)h+='<p class="banner">共有データにまだ接続できていません。表示が古い可能性があります。</p>';
