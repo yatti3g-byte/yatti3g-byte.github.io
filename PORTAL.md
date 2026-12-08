@@ -28,8 +28,8 @@
      - その下に小さく（13px・`--muted`）：※ShotFind は、ページを開くときに、顔を見分ける部品とモデルを外部の配信元（jsDelivr）から読み込みます（ダウンロードのみ）。ページは GitHub Pages で配信しています。GitHub は、セキュリティのために閲覧者のIPアドレスを記録します。
    - **使っていないもの**：アクセス解析・広告・Cookie は使っていません。
 4. **DugoutToolsについて**：本文は2文以内（例：少年野球の現場の小さな不便を、ひとつずつ道具にしている個人開発のシリーズです。開発の話は note に書いています。）＋ その後に記事「野球の「ちょっと不便」を、自分で解決してみる。DugoutToolsを作っています。」（https://note.com/hearty_quokka171/n/n3125e677fe2a）へのリンク1行 ＋ 野球以外のアプリの1文（下）＋ リンク `note`（https://note.com/hearty_quokka171）・`GitHub`（https://github.com/yatti3g-byte）
-   - **野球以外のアプリの1文**（記事のリンクの後、note・GitHub の前。`p.about-more`）：「野球のほかにも、ThinkTrace（英検の練習）・TapRhythm（習慣の記録）・そのお金、使い切れ（買い物ゲーム）・パスワードを設定してください。（ことばのゲーム）を作っています。」
-     - 4つのアプリ名だけがリンク（同じタブ）。URL：ThinkTrace＝/ThinkTrace/、TapRhythm＝/TapRhythm/、そのお金、使い切れ＝/tsukaikire/、パスワードを設定してください。＝/password-game/
+   - **野球以外のアプリの1文**（記事のリンクの後、note・GitHub の前。`p.about-more`）：「野球のほかにも、ThinkTrace・ThreeStep（英検の練習）・TapRhythm（習慣の記録）・そのお金、使い切れ（買い物ゲーム）・パスワードを設定してください。（ことばのゲーム）を作っています。」
+     - 5つのアプリ名だけがリンク（同じタブ）。URL：ThinkTrace＝/ThinkTrace/、ThreeStep＝/ThinkTrace/reading/、TapRhythm＝/TapRhythm/、そのお金、使い切れ＝/tsukaikire/、パスワードを設定してください。＝/password-game/
      - リンクは文の中に置いたまま、押せる高さを 44px 相当にする（行の高さ 46px＋リンクの上下の余白 13px）。文字は本文と同じ大きさ、色はリンク色
      - 載せ方の決まり：欄・見出し・カード・アプリごとの説明文を作らない。DugoutTools のアプリの説明（2 のカード・3 のデータの扱い）と並べない
      - 入れないもの：これらのアプリを `shared/series.js`（DugoutToolsのアプリ一覧・フッター）、DUGOUTTOOLS.md §2 の台帳、各アプリのページ、sitemap.xml には入れない。各アプリは別リポジトリ（CLAUDE.md）で、ここはリンクだけ
@@ -58,5 +58,5 @@
 
 ## 6. 確認（DUGOUTTOOLS.md §9 に加えて）
 - 375px 幅で、先頭と1枚目のカードが1画面に入る
-- 全リンク（6アプリ＋FormNote en/es＋note・GitHub・応援＋§3-4 の1文の4つ）が 200
+- 全リンク（6アプリ＋FormNote en/es＋note・GitHub・応援＋§3-4 の1文の5つ）が 200
 - 各アプリのページが変わっていない
