@@ -789,11 +789,13 @@ function replay(g){
 const $=(s,r)=>(r||document).querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ui={gid:null,tab:'score',mode:'idle',pend:null,rs:null,sheet:null,conf:null,statTeam:0,luTeam:0,luDraft:null,redo:[],
-  loading:true,stale:false,local:false,failed:false,canWrite:true,drag:null,needRender:false,S:null};
+  loading:true,stale:false,local:false,failed:false,canWrite:true,drag:null,needRender:false,migrationFailed:false,legacyConflict:false,S:null};
 let games={};
 const store={db:null};
 const dirty={},busy={};
-const LS='team-scorebook-games';
+const NEW_LS='tapscore-games-v1',LEGACY_LS='team-scorebook-games';
+let LS=NEW_LS,BAK=LS+'.bak',BRK=LS+'.broken';
+const LEGACY_BAK=LEGACY_LS+'.bak';
 const SAMPLE_SEED=[3,7];
 const STORY_SEED=6973;
 
@@ -806,7 +808,32 @@ function newId(){return 'g'+Date.now().toString(36)+Math.random().toString(36).s
 function canInput(){return ui.canWrite&&ui.S&&!ui.S.ended;}
 
 /* ---------- storage ---------- */
-const BAK=LS+'.bak',BRK=LS+'.broken';
+function migrateLocalStorage(){
+  let oldValue=null,newValue=null;
+  try{oldValue=localStorage.getItem(LEGACY_LS);newValue=localStorage.getItem(NEW_LS);}
+  catch(e){LS=LEGACY_LS;ui.noStore=true;ui.migrationFailed=true;}
+  if(!ui.noStore){
+    if(newValue!==null){
+      LS=NEW_LS;
+      if(oldValue!==null){
+        if(oldValue===newValue){try{localStorage.removeItem(LEGACY_LS);}catch(e){ui.migrationFailed=true;}}
+        else ui.legacyConflict=true;
+      }
+    }else if(oldValue!==null){
+      try{
+        localStorage.setItem(NEW_LS,oldValue);
+        if(localStorage.getItem(NEW_LS)!==oldValue)throw new Error('verify');
+        LS=NEW_LS;
+        try{localStorage.removeItem(LEGACY_LS);}catch(e){ui.migrationFailed=true;}
+      }catch(e){LS=LEGACY_LS;ui.migrationFailed=true;}
+    }else LS=NEW_LS;
+  }
+  BAK=LS+'.bak';BRK=LS+'.broken';
+}
+function storageValue(key,legacyKey){
+  const value=localStorage.getItem(key);
+  return value===null&&legacyKey?localStorage.getItem(legacyKey):value;
+}
 function setSave(st){if(ui.save===st)return;const was=ui.save;ui.save=st;paintSave();if(was==='error'||st==='error')render();}
 function paintSave(){
   const t={ok:'✓ 保存済み',saving:'保存中…',error:'⚠ 保存できていません'}[ui.save||'ok'];
@@ -815,7 +842,7 @@ function paintSave(){
 function loadLocal(){
   let raw=null;try{raw=localStorage.getItem(LS);}catch(e){ui.noStore=true;}
   // メインの保存データがないときも、自動保存の予備（.bak）に試合が残っていればそこから戻す（壊れていたときと同じ扱い）
-  if(!raw){games={};try{const b=JSON.parse(localStorage.getItem(BAK)||'null');
+  if(!raw){games={};try{const b=JSON.parse(storageValue(BAK,LEGACY_BAK)||'null');
     if(b&&b.games&&typeof b.games==='object'&&!Array.isArray(b.games)&&Object.keys(b.games).length){games=b.games;ui.recovered=b.at||1;ui.recoveredWhy='missing';
       try{localStorage.setItem(LS,JSON.stringify(games));}catch(_){}}}catch(_){}
     return;}
@@ -824,7 +851,7 @@ function loadLocal(){
     // keep the unreadable copy, then fall back to the rolling backup
     // 残せないときは、上書きしないよう保存を止める（黙って消さない）
     try{localStorage.setItem(BRK,raw);}catch(_){ui.keepBroken=true;}
-    try{const b=JSON.parse(localStorage.getItem(BAK)||'null');if(b&&b.games&&typeof b.games==='object'){games=b.games;ui.recovered=b.at||1;return;}}catch(_){}
+    try{const b=JSON.parse(storageValue(BAK,LEGACY_BAK)||'null');if(b&&b.games&&typeof b.games==='object'){games=b.games;ui.recovered=b.at||1;return;}}catch(_){}
     games={};ui.recovered=-1;
   }
 }
@@ -837,7 +864,8 @@ function saveLocal(){
     const txt=JSON.stringify(games);localStorage.setItem(LS,txt);
     if(localStorage.getItem(LS)!==txt)throw new Error('verify');
     retryN=0;setSave('ok');
-    const now=Date.now();if(now-(ui.bakAt||0)>5*60000){try{localStorage.setItem(BAK,JSON.stringify({at:now,games}));ui.bakAt=now;}catch(_){}}
+    const now=Date.now();if(now-(ui.bakAt||0)>5*60000){try{localStorage.setItem(BAK,JSON.stringify({at:now,games}));ui.bakAt=now;
+      if(BAK!==LEGACY_BAK)localStorage.removeItem(LEGACY_BAK);}catch(e){if(BAK!==LEGACY_BAK)ui.migrationFailed=true;}}
     return true;
   }catch(e){setSave('error');retryLater();return false;}
 }
@@ -890,7 +918,20 @@ function backupNote(){if(!ui.local)return '';const t=lastBackup(),n=unbacked();
   if(!n&&t)return '<p class="bknote ok">控えファイル：'+(d<=0?'今日':d+'日前')+'に作成（そのあとの変更はありません）</p>';
   if(!n)return '';
   return '<div class="bknote warn"><b>'+(t?'控えファイルを作った日（'+(d<=0?'今日':d+'日前')+'）のあと、'+n+'試合の記録が変わっています。':'まだ控えファイルがありません（'+n+'試合）。')+'</b>記録はこのスマホに自動で保存されています。スマホをなくしたときのために、控えファイルを作っておきましょう。<button class="btn primary" data-act="backup">控えファイルを作る</button></div>';}
-function backupBlob(){return new Blob([JSON.stringify({app:'TapScore',kind:'backup',v:2,at:Date.now(),games,roster:{v:1,clubs:clubsOut(CLUBS)}},null,1)],{type:'application/json'});}
+function backupBlob(gameData=games){return new Blob([JSON.stringify({app:'TapScore',kind:'backup',v:2,at:Date.now(),games:gameData,roster:{v:1,clubs:clubsOut(CLUBS)}},null,1)],{type:'application/json'});}
+async function saveLegacyBackup(){
+  let oldGames=null;try{const raw=localStorage.getItem(LEGACY_LS);oldGames=raw===null?null:JSON.parse(raw);}
+  catch(e){toast('以前の記録を読み込めませんでした');return false;}
+  if(!oldGames||typeof oldGames!=='object'||Array.isArray(oldGames)){toast('以前の記録を控えファイルにできませんでした');return false;}
+  const name='tapscore-previous-records-'+today()+'.json',blob=backupBlob(oldGames);
+  if(!(window.claude&&window.claude.use)&&navigator.canShare){try{const file=new File([blob],name,{type:'application/json'});
+    if(navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'TapScoreの以前の記録'});toast('以前の記録を送りました。ドライブなどに保存してください');return true;}}
+    catch(e){if(e&&e.name==='AbortError')return false;}}
+  const result=await saveFile(blob,name);
+  if(result){toast('以前の記録を控えファイルに保存しました');return true;}
+  if(result===false)toast('以前の記録を保存できませんでした');
+  return false;
+}
 function cleanGame(g){
   if(!g||!Array.isArray(g.ev)||g.ev.length>5000||!Array.isArray(g.teams))return null;
   return {tbd:g.tbd?true:undefined,inn:regInn(g),mode:g.mode==='pa'?'pa':undefined,rt:Array.isArray(g.rt)?[String(g.rt[0]||''),String(g.rt[1]||'')]:undefined,sp:Array.isArray(g.sp)?[String(g.sp[0]||'').slice(0,20),String(g.sp[1]||'').slice(0,20)]:undefined,decFix:g.decFix&&typeof g.decFix==='object'?g.decFix:undefined,
@@ -916,11 +957,17 @@ function restoreBackup(file){
     const m=d.roster?mergeClubs(CLUBS,normClubs(d.roster)):{clubs:CLUBS,added:0};
     if(!add&&!upd&&!fork&&!m.added){toast('すべて入っていました'+(keep?'（この端末の方が新しい試合が'+keep+'件あります）':''));return;}
     // まとめて書き込み、途中で失敗したら何も変えない
-    if(ui.local){let og=null,or=null;try{og=localStorage.getItem(LS);or=localStorage.getItem(CKEY);}catch(e){}
+    if(ui.local){let og=null,or=null,hadOg=false,hadOr=false;
+      try{og=localStorage.getItem(LS);or=localStorage.getItem(CKEY);hadOg=og!==null;hadOr=or!==null;}
+      catch(e){toast('変更前の記録を確認できなかったため、控えを戻しませんでした');return;}
       const gt=JSON.stringify(next);let ok=false;
       try{localStorage.setItem(LS,gt);if(localStorage.getItem(LS)!==gt)throw 0;
         if(m.added){const rt=JSON.stringify({v:1,clubs:clubsOut(m.clubs)});localStorage.setItem(CKEY,rt);if(localStorage.getItem(CKEY)!==rt)throw 0;}ok=true;}catch(e){}
-      if(!ok){try{if(og!=null)localStorage.setItem(LS,og);if(or!=null)localStorage.setItem(CKEY,or);}catch(e){}toast('控えファイルを開けませんでした（ブラウザの空き容量など）。何も変えていません');return;}
+      if(!ok){try{
+          if(hadOg)localStorage.setItem(LS,og);else localStorage.removeItem(LS);
+          if(m.added){if(hadOr)localStorage.setItem(CKEY,or);else localStorage.removeItem(CKEY);}
+        }catch(e){toast('控えの復元に失敗し、変更前の状態へ戻せませんでした。記録を確認してください');return;}
+        toast('控えファイルを開けませんでした（ブラウザの空き容量など）。何も変えていません');return;}
       games=next;if(m.added){CLUBS=normClubs({clubs:clubsOut(m.clubs)});ROSTER_V++;}setSave('ok');}
     else{if(m.added&&!saveRoster(m.clubs)){toast('名簿を戻せませんでした。何も変えていません');return;}
       Object.keys(next).forEach(id=>{if(next[id]!==games[id]){games[id]=next[id];save(id);}});}
@@ -943,6 +990,7 @@ async function boot(){
     }
   }catch(e){}
   if(user){try{const c=await user.can('data.write');if(c===false)ui.canWrite=false;}catch(e){}}
+  if(!db)migrateLocalStorage();
   loadRoster();
   if(!db){ui.local=true;loadLocal();ui.save='ok';if(stampAll().length)saveLocal();
     // 一度開いたら電波がなくても開き直せるように（https の公開ページだけ。claude.ai のアーティファクトでは使えない）
@@ -1242,7 +1290,8 @@ function importReaderFile(file){
 /* ---------- 自チームの名簿 ----------
    クラブ1つ分 = {id, clubName, aliases:[別の書き方], opponents:[対戦相手], teams:[{id,name,players:[{number,name,nick}]}]}
    （id以外はスコアブック読み取りアプリの名簿と同じ形）。CLUBS はその配列。 */
-const RKEY='scorebook-roster-v2',CKEY='tapscore-clubs-v1';
+const LEGACY_RKEY='scorebook-roster-v2';
+let CKEY='tapscore-clubs-v1';
 // 複数のクラブを持てる。1クラブ分は読み取りアプリの名簿と同じ形（＋id）なので、CSVの書き出し・読み込みはクラブ単位で互換。
 let CLUBS=[];
 const digits=v=>String(v==null?'':v).replace(/\D/g,'');
@@ -1298,9 +1347,9 @@ function normClubs(d){
   const one=normClub(d,'c1');return one&&(one.clubName||one.teams.length)?[one]:[];
 }
 function loadRoster(){
-  let ok=false,mig=false;try{const v=JSON.parse(localStorage.getItem(CKEY)||'null');if(v&&Array.isArray(v.clubs)){mig=v.clubs.some(c=>!Array.isArray(c.teams)||c.teams.length!==1||String((c.teams[0]||{}).name||'').trim());CLUBS=normClubs(v);ok=true;}}catch(e){}
-  if(!ok){try{CLUBS=normClubs(JSON.parse(localStorage.getItem(RKEY)||'null'));}catch(e){CLUBS=[];}}   // 以前の1クラブ形式から引き継ぐ
-  if(ensureIds(CLUBS)||mig||!ok)saveRoster(CLUBS);   // IDのない選手・チームごとの名簿（古い版）を、クラブ単位にして保存
+  let ok=false,mig=false,legacy=false;try{const v=JSON.parse(localStorage.getItem(CKEY)||'null');if(v&&Array.isArray(v.clubs)){mig=v.clubs.some(c=>!Array.isArray(c.teams)||c.teams.length!==1||String((c.teams[0]||{}).name||'').trim());CLUBS=normClubs(v);ok=true;}}catch(e){}
+  if(!ok){try{const raw=localStorage.getItem(LEGACY_RKEY);if(raw!==null){CLUBS=normClubs(JSON.parse(raw));legacy=true;}else CLUBS=[];}catch(e){CLUBS=[];}}   // 以前の1クラブ形式から引き継ぐ
+  if(ensureIds(CLUBS)||mig||!ok){const saved=saveRoster(CLUBS);if(legacy){if(saved){try{localStorage.removeItem(LEGACY_RKEY);}catch(e){ui.migrationFailed=true;}}else{CKEY=LEGACY_RKEY;ui.migrationFailed=true;}}}   // IDのない選手・旧キーの名簿を、クラブ単位にして保存
   ROSTER_V++;
 }
 function saveRoster(L){ensureIds(L);const data=clubsOut(L),txt=JSON.stringify({v:1,clubs:data});
@@ -1501,11 +1550,13 @@ function createGame(away,home,date,name,inn,rt,mode,tbd){
 /* ---------- views ---------- */
 function banners(){
   let h='';
+  if(ui.legacyConflict)h+='<div class="banner"><b>以前の保存先に、別の記録が残っています。消さずに残しています。</b><div class="row"><button class="btn" data-act="backup-legacy">以前の記録を控えファイルに書き出す</button></div></div>';
   if(ui.save==='error'&&!ui.local&&ui.unsavedGid)h+='<div class="banner err"><b>入れた記録を保存できていません（閲覧のみの共有設定です）。</b>画面を閉じると消えるので、試合をHTMLで保存して残してください。共有した人に「編集できる」設定を頼むと、続けて記録できます。<div class="row"><button class="btn" data-act="save-unsaved">この試合をHTMLで保存</button></div></div>';
   else if(ui.save==='error')h+='<div class="banner err"><b>記録をこの端末に保存できていません。</b>ブラウザの空き容量不足やプライベートモードが原因のことがあります。自動でやり直していますが、画面を閉じる前に「控えファイルを作る」で控えを残してください。<div class="row"><button class="btn" data-act="backup">控えファイルを作る</button><button class="btn" data-act="save-retry">もう一度保存</button></div></div>';
   if(ui.recovered>0)h+='<p class="banner">保存データが'+(ui.recoveredWhy==='missing'?'見つからなかった':'壊れていた')+'ため、自動保存の予備（'+new Date(ui.recovered).toLocaleString('ja-JP')+'）から戻しました。それより後の記録が足りないときは、控えファイルがあれば「ファイルを開く」で戻してください。</p>';
   else if(ui.recovered<0)h+='<p class="banner">保存データを読み込めませんでした。記録のファイルがあれば、トップ画面の「ファイルを開く」で控えファイルを開くと戻せます。</p>';
   if(ui.keepBroken)h+='<p class="banner">保存データが壊れていて、別に残すこともできませんでした。元のデータを上書きしないよう、この画面では保存しません。端末の空き容量を確かめて、開き直してください。</p>';
+  if(ui.migrationFailed)h+='<p class="banner">以前の記録を新しい保存先へ移せませんでした。端末の空き容量を確認してください。古い記録は削除せず残しています。</p>';
   if(ui.noStore)h+='<p class="banner">このブラウザでは記録を保存できません（プライベートモードなど）。通常のモードで開いてください。</p>';
   if(ui.failed)h+='<p class="banner">共有データを読み込めませんでした。ページを開き直してください。</p>';
   else if(ui.stale)h+='<p class="banner">共有データにまだ接続できていません。表示が古い可能性があります。</p>';
@@ -2464,6 +2515,7 @@ const acts={
     try{navigator.clipboard.writeText(ui.shareUrl).then(done,()=>{t.focus();t.select();toast('リンクを長押ししてコピーしてください');});}
     catch(e){t.focus();t.select();toast('リンクを長押ししてコピーしてください');}},
   async backup(){const r=await saveBackup();if(r)render();},
+  async 'backup-legacy'(){await saveLegacyBackup();},
   'save-retry'(){if(ui.save==='ok'){toast('記録は保存されています');return;}retryN=0;if(ui.local)saveLocal();else Object.keys(games).forEach(id=>{if(dirty[id]&&!busy[id])flush(id);});toast(ui.save==='ok'?'保存しました':'まだ保存できていません');},
   async 'save-html'(){const g=games[ui.gid];if(!g)return;
     const blob=new Blob([resultDocHTML(ui.gid,g)],{type:'text/html'});
