@@ -789,7 +789,7 @@ function replay(g){
 const $=(s,r)=>(r||document).querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ui={gid:null,tab:'score',mode:'idle',pend:null,rs:null,sheet:null,conf:null,statTeam:0,luTeam:0,luDraft:null,redo:[],
-  loading:true,stale:false,local:false,failed:false,canWrite:true,drag:null,needRender:false,migrationFailed:false,S:null};
+  loading:true,stale:false,local:false,failed:false,canWrite:true,drag:null,needRender:false,migrationFailed:false,legacyConflict:false,S:null};
 let games={};
 const store={db:null};
 const dirty={},busy={};
@@ -817,7 +817,7 @@ function migrateLocalStorage(){
       LS=NEW_LS;
       if(oldValue!==null){
         if(oldValue===newValue){try{localStorage.removeItem(LEGACY_LS);}catch(e){ui.migrationFailed=true;}}
-        else ui.migrationFailed=true;
+        else ui.legacyConflict=true;
       }
     }else if(oldValue!==null){
       try{
@@ -918,7 +918,20 @@ function backupNote(){if(!ui.local)return '';const t=lastBackup(),n=unbacked();
   if(!n&&t)return '<p class="bknote ok">控えファイル：'+(d<=0?'今日':d+'日前')+'に作成（そのあとの変更はありません）</p>';
   if(!n)return '';
   return '<div class="bknote warn"><b>'+(t?'控えファイルを作った日（'+(d<=0?'今日':d+'日前')+'）のあと、'+n+'試合の記録が変わっています。':'まだ控えファイルがありません（'+n+'試合）。')+'</b>記録はこのスマホに自動で保存されています。スマホをなくしたときのために、控えファイルを作っておきましょう。<button class="btn primary" data-act="backup">控えファイルを作る</button></div>';}
-function backupBlob(){return new Blob([JSON.stringify({app:'TapScore',kind:'backup',v:2,at:Date.now(),games,roster:{v:1,clubs:clubsOut(CLUBS)}},null,1)],{type:'application/json'});}
+function backupBlob(gameData=games){return new Blob([JSON.stringify({app:'TapScore',kind:'backup',v:2,at:Date.now(),games:gameData,roster:{v:1,clubs:clubsOut(CLUBS)}},null,1)],{type:'application/json'});}
+async function saveLegacyBackup(){
+  let oldGames=null;try{const raw=localStorage.getItem(LEGACY_LS);oldGames=raw===null?null:JSON.parse(raw);}
+  catch(e){toast('以前の記録を読み込めませんでした');return false;}
+  if(!oldGames||typeof oldGames!=='object'||Array.isArray(oldGames)){toast('以前の記録を控えファイルにできませんでした');return false;}
+  const name='tapscore-previous-records-'+today()+'.json',blob=backupBlob(oldGames);
+  if(!(window.claude&&window.claude.use)&&navigator.canShare){try{const file=new File([blob],name,{type:'application/json'});
+    if(navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'TapScoreの以前の記録'});toast('以前の記録を送りました。ドライブなどに保存してください');return true;}}
+    catch(e){if(e&&e.name==='AbortError')return false;}}
+  const result=await saveFile(blob,name);
+  if(result){toast('以前の記録を控えファイルに保存しました');return true;}
+  if(result===false)toast('以前の記録を保存できませんでした');
+  return false;
+}
 function cleanGame(g){
   if(!g||!Array.isArray(g.ev)||g.ev.length>5000||!Array.isArray(g.teams))return null;
   return {tbd:g.tbd?true:undefined,inn:regInn(g),mode:g.mode==='pa'?'pa':undefined,rt:Array.isArray(g.rt)?[String(g.rt[0]||''),String(g.rt[1]||'')]:undefined,sp:Array.isArray(g.sp)?[String(g.sp[0]||'').slice(0,20),String(g.sp[1]||'').slice(0,20)]:undefined,decFix:g.decFix&&typeof g.decFix==='object'?g.decFix:undefined,
@@ -1537,6 +1550,7 @@ function createGame(away,home,date,name,inn,rt,mode,tbd){
 /* ---------- views ---------- */
 function banners(){
   let h='';
+  if(ui.legacyConflict)h+='<div class="banner"><b>以前の保存先に、別の記録が残っています。消さずに残しています。</b><div class="row"><button class="btn" data-act="backup-legacy">以前の記録を控えファイルに書き出す</button></div></div>';
   if(ui.save==='error'&&!ui.local&&ui.unsavedGid)h+='<div class="banner err"><b>入れた記録を保存できていません（閲覧のみの共有設定です）。</b>画面を閉じると消えるので、試合をHTMLで保存して残してください。共有した人に「編集できる」設定を頼むと、続けて記録できます。<div class="row"><button class="btn" data-act="save-unsaved">この試合をHTMLで保存</button></div></div>';
   else if(ui.save==='error')h+='<div class="banner err"><b>記録をこの端末に保存できていません。</b>ブラウザの空き容量不足やプライベートモードが原因のことがあります。自動でやり直していますが、画面を閉じる前に「控えファイルを作る」で控えを残してください。<div class="row"><button class="btn" data-act="backup">控えファイルを作る</button><button class="btn" data-act="save-retry">もう一度保存</button></div></div>';
   if(ui.recovered>0)h+='<p class="banner">保存データが'+(ui.recoveredWhy==='missing'?'見つからなかった':'壊れていた')+'ため、自動保存の予備（'+new Date(ui.recovered).toLocaleString('ja-JP')+'）から戻しました。それより後の記録が足りないときは、控えファイルがあれば「ファイルを開く」で戻してください。</p>';
@@ -2501,6 +2515,7 @@ const acts={
     try{navigator.clipboard.writeText(ui.shareUrl).then(done,()=>{t.focus();t.select();toast('リンクを長押ししてコピーしてください');});}
     catch(e){t.focus();t.select();toast('リンクを長押ししてコピーしてください');}},
   async backup(){const r=await saveBackup();if(r)render();},
+  async 'backup-legacy'(){await saveLegacyBackup();},
   'save-retry'(){if(ui.save==='ok'){toast('記録は保存されています');return;}retryN=0;if(ui.local)saveLocal();else Object.keys(games).forEach(id=>{if(dirty[id]&&!busy[id])flush(id);});toast(ui.save==='ok'?'保存しました':'まだ保存できていません');},
   async 'save-html'(){const g=games[ui.gid];if(!g)return;
     const blob=new Blob([resultDocHTML(ui.gid,g)],{type:'text/html'});
