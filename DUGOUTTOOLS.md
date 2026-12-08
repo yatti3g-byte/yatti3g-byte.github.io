@@ -1,4 +1,4 @@
-# DugoutTools 共通仕様 v32（2026-12-08）
+# DugoutTools 共通仕様 v33（2026-12-08）
 
 リポジトリ `yatti3g-byte.github.io` の直下に置く。各アプリは直下のフォルダ（フォルダ名＝URLのパス。変えない）。アプリ固有の仕様と矛盾したらアプリ固有を優先し、その差分を §10 に書き足す。
 MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存データ・ファイル形式は壊さない（変えるときは移行処理を付ける）。
@@ -44,7 +44,7 @@ note 記事（使い方ページ・ポータルからリンクする。別タブ
 | アプリ | 題名 | URL |
 |---|---|---|
 | TapScore | 試合のスコアをチームの財産に。少年野球のデータを蓄積してAIで活用する | https://note.com/hearty_quokka171/n/n1fcd2c83f934 |
-| TapScore・TapScorebook | スコアブック、書けるようになったらいいな。少年野球の記録を少しずつ覚える方法 | https://note.com/hearty_quokka171/n/n455b749e24db |
+| TapScorebook | スコアブック、書けるようになったらいいな。少年野球の記録を少しずつ覚える方法 | https://note.com/hearty_quokka171/n/n455b749e24db |
 | PitchCount | 【2026年版】学童野球・中学軟式の球数制限は？1日・1週間の投球数と管理方法 | https://note.com/hearty_quokka171/n/n00c4cf0015bf |
 | FormNote | 撮っただけで終わらせない。野球のフォームを動画で比べて、AIに相談する方法 | https://note.com/hearty_quokka171/n/nc588bcf5b0b0 |
 | CoachSync | 経験と勘に、AIという新しい視点を。少年野球の練習計画を進化させる | https://note.com/hearty_quokka171/n/n82e3402a6cb8 |
