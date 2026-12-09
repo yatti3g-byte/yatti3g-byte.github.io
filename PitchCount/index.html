@@ -206,17 +206,20 @@ body[data-view="count"] .about,body.touring .about,body[data-view="count"] .dtwr
 <div class="dtwrap"><div id="dt-series" data-version="1.0"></div></div>
 <div id="sheet" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
+<script src="/shared/datetime.v1.js"></script>
 <script>
 {
 const KEY='pitchcount-v1',CHECKED='2026年11月26日';
 const $=(s,r)=>(r||document).querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
-const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-const today=()=>ymd(new Date());
-const addDays=(s,n)=>{const d=new Date(s+'T00:00:00');d.setDate(d.getDate()+n);return ymd(d);};
+const DT=window.DTDateTime;
+const ymd=d=>{const value=DT&&DT.toLocalDateString&&DT.toLocalDateString(d);return value||d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());};
+const localDate=s=>{const shared=DT&&DT.parseLocalDate&&DT.parseLocalDate(s);if(shared)return shared;const d=new Date(s+'T00:00:00');return !isNaN(d)&&ymd(d)===s?d:null;};
+const today=()=>DT&&DT.todayLocal&&DT.todayLocal()||ymd(new Date());
+const addDays=(s,n)=>DT&&DT.addDays&&DT.addDays(s,n)||(()=>{const d=localDate(s);if(!d)return '';d.setDate(d.getDate()+n);return ymd(d);})();
 const WD='日月火水木金土';
-const md=s=>{const d=new Date(s+'T00:00:00');return (d.getMonth()+1)+'/'+d.getDate()+'('+WD[d.getDay()]+')';};
+const md=s=>{const d=localDate(s);return d?(d.getMonth()+1)+'/'+d.getDate()+'('+WD[d.getDay()]+')':'';};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 
 /* ---------- 団体ごとの球数ルール（数字はアプリの中でも確認できるように出典を付ける） ---------- */
@@ -239,7 +242,7 @@ let noStore=false,broken=0;   // broken：1＝読めない保存データを別�
 function cleanData(d){
   if(!d||typeof d!=='object'||!Array.isArray(d.players))return null;
   const okId=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,40}$/.test(x),seen=new Set();
-  const realDay=x=>{if(typeof x!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(x))return false;const t=new Date(x+'T00:00:00');return !isNaN(t)&&ymd(t)===x;};
+  const realDay=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&!!localDate(x);
   const players=d.players.filter(p=>p&&okId(p.id)&&!seen.has(p.id)&&seen.add(p.id)&&typeof p.name==='string'&&p.name.trim())
     .map(p=>({id:p.id.slice(0,40),name:p.name.trim().slice(0,16),no:String(p.no==null?'':p.no).slice(0,4),cls:typeof p.cls==='string'?p.cls:'',...(p.sample?{sample:true}:{})}));
   const ids=new Set(players.map(p=>p.id));
@@ -436,7 +439,7 @@ const CQ=[
   {k:'free',l:'自分で書く',q:()=>''}];
 const HOW=['1. 起用案（試合ごとに、先発と継投の順番、各投手の球数のめやす）','2. ルールの確認表（投手ごと・日ごとの予定球数と、1日・連続2日・1週間の上限までの残り）','3. 予定がくずれたとき（先発が早く崩れた、試合が長引いた）の代わりの手','4. 気をつけること（1つ）'];
 // 月〜金：その週の土日／土：今日と明日／日：次の週の土日
-function nextWeekend(){const w=new Date(today()+'T00:00:00').getDay(),sat=addDays(today(),(6-w+7)%7);return [{d:sat,n:1,m:''},{d:addDays(sat,1),n:1,m:''}];}
+function nextWeekend(){const d=localDate(today()),w=d?d.getDay():new Date().getDay(),sat=addDays(today(),(6-w+7)%7);return [{d:sat,n:1,m:''},{d:addDays(sat,1),n:1,m:''}];}
 function cq(){if(!D.cq||!Array.isArray(D.cq.games))D.cq={q:'plan',games:nextWeekend(),feel:'',free:'',hide:true,ex:[]};
   // 過ぎた予定は消し、空になったら次の週末を入れる
   D.cq.games=D.cq.games.filter(g=>g&&g.d&&g.d>=today());if(!D.cq.games.length)D.cq.games=nextWeekend();return D.cq;}
