@@ -23,11 +23,11 @@
 <meta name="google-site-verification" content="ITxa_inRuPYXshXMjW5c9h8XO8YNBbA4dsuDdqyTWBI" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="/shared/tokens.v1.css">
 <style>
-:root{--paper:#f6f5f0;--surface:#fff;--line:#d9d8d0;--ink:#1f2a22;--muted:#5f6962;--accent:#2f7d4f;--accent-ink:#fff;--accent2:#e8f3ec;--accent-text:#256b42;--wn:#fff4d6;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#141a16;--surface:#1e2721;--line:#33423a;--ink:#e8ede9;--muted:#98a49b;--accent:#58b87e;--accent-ink:#14201c;--accent2:#25382c;--accent-text:#58b87e;--wn:#3a3418;color-scheme:dark}}
-:root[data-theme="dark"]{--paper:#141a16;--surface:#1e2721;--line:#33423a;--ink:#e8ede9;--muted:#98a49b;--accent:#58b87e;--accent-ink:#14201c;--accent2:#25382c;--accent-text:#58b87e;--wn:#3a3418;color-scheme:dark}
+:root{
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);}
+
 html,body{height:100%;overscroll-behavior:none}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;gap:6px;padding:6px;box-sizing:border-box}
 .panes{display:grid;grid-template-columns:1fr;gap:6px;flex:1;min-height:0}
@@ -263,7 +263,7 @@ const panes=[0,1].map(i=>{
   $('#panes').append(el);
   const p={i,el,v:el.querySelector('video'),c:el.querySelector('canvas'),shapes:[],cur:null,pend:null,list:[],pos:0};
   p.x=p.c.getContext('2d');
-  
+
   const navUI=()=>{const nv=el.querySelector('.nav'),n=p.list.length,[b0,b1]=nv.querySelectorAll('button');
     nv.hidden=n<2;el.querySelector('.cnt').textContent=(p.pos+1)+'/'+n;b0.disabled=p.pos<=0;b1.disabled=p.pos>=n-1};
   const open=n=>{
@@ -277,21 +277,21 @@ const panes=[0,1].map(i=>{
   };
   p.open=open;
   el.querySelector('input').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;
-    
+
     if(fs.length>=2&&(!compare||!panes.some(q=>q.v.getAttribute('src')))){
       if(!compare)setCompare(true);
-      
+
       panes[0].list=[fs[0]];panes[1].list=[fs[1]];panes[0].open(0);panes[1].open(0);setActive(0);return}
     p.list=fs;open(0)};
   el.querySelectorAll('.nav button').forEach(bt=>bt.onclick=()=>open(p.pos+(+bt.dataset.d)));
   const bad=()=>{const m=el.querySelector('.empty');m.innerHTML='This video cannot be played<br>Your device may not support this format';m.hidden=false};
   p.v.onerror=()=>{if(p.v.getAttribute('src'))bad()};
   p.v.onloadedmetadata=()=>{if(!p.v.videoWidth){bad();return}layout();redraw(p);sync();ancUI()};
-  
+
   p.pts=null;p.first=true;
   p.wait=[];
   const tick=(n,m)=>{p.pts=m.mediaTime;p.stale=false;if(p.first){p.off=m.mediaTime||0;p.first=false}p.wait.splice(0).forEach(f=>f());p.v.requestVideoFrameCallback(tick)};
-  
+
   p.v.addEventListener('seeking',()=>{p.stale=true;p.mid=Math.abs(p.v.currentTime-(p.tgt??-1))<1e-3});
   if(p.v.requestVideoFrameCallback)p.v.requestVideoFrameCallback(tick);
   p.v.ontimeupdate=()=>{if(active===i)sync()};
@@ -317,7 +317,7 @@ const panes=[0,1].map(i=>{
     if(p.cur.t==='line')p.cur.p[1]=n;else p.cur.p.push(n);
     redraw(p);
   });
-  
+
   const tiny=s=>{const R=rect(p),xs=s.p.map(q=>q[0]*R.w),ys=s.p.map(q=>q[1]*R.h);
     return s.p.length<2||Math.max(...xs)-Math.min(...xs)<4&&Math.max(...ys)-Math.min(...ys)<4};
   const end=()=>{if(p.cur){if(!tiny(p.cur))p.shapes.push(p.cur);p.cur=null;redraw(p)}};
@@ -344,7 +344,7 @@ function sync(){
   if(!d||!isFinite(d)){$('#time').textContent='0.00 / 0.00 s';$('#rel').textContent=compare?'Set a sync point to see frame offsets':'';return}
   $('#seek').value=v.currentTime/d*1000;
   let extra=compare?'Set a sync point to see frame offsets':'';
-  
+
   if(compare&&panes.every(q=>q.anchor!=null)){
     const rel=v.currentTime-panes[active].anchor,n=Math.round(rel*fps()),a=(n>0?'+':n<0?'−':'±')+Math.abs(n),b=(Math.abs(rel)<0.0005?'±':rel>0?'+':'−')+Math.abs(rel).toFixed(3);
     extra=('Sync '+a+' frames ('+b+' s)');
@@ -410,7 +410,7 @@ $('#play').onclick=()=>{
     const f=fps();
     const valid=()=>LK&&LK.ps.length===ts.length&&LK.ps.every((p,k)=>p===ts[k]);
     if(ts.every(p=>p.v.ended)){
-      
+
       if(valid()){const m=Math.min(...LK.diff);ts.forEach((p,j)=>{const o=(p.off||0)%(1/f);p.tgt=o+(LK.diff[j]-m+0.5)/f;p.v.currentTime=p.tgt})}
       else{ts.forEach(p=>{const o=(p.off||0)%(1/f);p.tgt=o+0.5/f;p.v.currentTime=p.tgt});LK={ps:ts.slice(),diff:ts.map(()=>0)}}
     }else if(!valid()){const cs=ts.map(p=>curFrame(p,f));LK={ps:ts.slice(),diff:cs.map(c=>c.n-cs[0].n)}}
@@ -422,7 +422,7 @@ $('#seek').oninput=e=>{
   const ts=T(),base=ts.includes(panes[active])?panes[active]:ts[0];if(!base)return;
   const raw=e.target.value/1000*(base.v.duration||0);
   if(ts.length<2){ts.forEach(p=>{p.v.pause();p.v.currentTime=raw});return}
-  
+
   ts.forEach(p=>p.v.pause());
   settled(ts,()=>{
     const f=fps(),cs=framesOf(ts,f),b=cs[ts.indexOf(base)];
@@ -433,7 +433,7 @@ $('#seek').oninput=e=>{
 };
 function setCompare(on){
   compare=on;LK=null;
-  
+
   if(compare)$('#link').checked=false;
   panes[1].el.hidden=!compare;
   $('#panes').classList.toggle('two',compare);
@@ -471,7 +471,7 @@ function frame(p,ws){
 
 const view={1:null,4:null,5:null};let mode=1,aiPair=false;
 $('#snap').onclick=()=>{
-  
+
   const ts=T();ts.forEach(p=>p.v.pause());playLabel();
   settled(ts,snapNow);
 };
@@ -573,7 +573,7 @@ async function buildFour(clean){
   try{
     await settleP(ts);
     const cs=framesOf(ts,f),lo=-Math.min(...cs.map(c=>c.n)),hi=Math.min(...cs.map(c=>c.last-c.n));
-    
+
     const mb=Math.floor(-lo/iv),ma=Math.floor(hi/iv);
     let nb=Math.min(2,mb),na=Math.min(ma,3-nb);nb=Math.min(mb,3-na);
     let ds=[];for(let k=-nb;k<=na;k++)ds.push(k*iv);

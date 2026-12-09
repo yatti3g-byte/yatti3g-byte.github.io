@@ -8,38 +8,27 @@
   <meta property="og:url" content="https://yatti3g-byte.github.io/TapScorebook/"><link rel="canonical" href="https://yatti3g-byte.github.io/TapScorebook/"><meta property="og:image" content="https://yatti3g-byte.github.io/TapScorebook/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
   <meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <style>
+  <link rel="stylesheet" href="/shared/tokens.v1.css">
+<style>
     /* 色は DUGOUTTOOLS.md §4 のトークン。--tsb-* はこのアプリだけの色（暗い画面の値つき） */
     :root {
-      --paper: #f6f5f0; --surface: #fff; --ink: #1f2a22; --muted: #5f6962; --line: #d9d8d0;
-      --accent: #2f7d4f; --accent-ink: #fff; --accent2: #e8f3ec; --accent-text: #256b42; --wn: #fff4d6;
-      --lamp-b: #2fa04e; --lamp-s: #e0b000; --lamp-o: #d8432e; --hit: #c2402d; --on-color: #fff;
       --warn-border: #d4a72c;
       --radius: 12px;
       --shadow: 0 2px 8px rgba(31, 35, 40, 0.08);
       --tsb-star: #9a6700; --tsb-reason: #7c4a03; --tsb-accent-line: #a7d7b0;
       --tsb-info-bg: #f0f9ff; --tsb-info-line: #bae6fd; --tsb-info-text: #0369a1;
-      color-scheme: light;
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-        --paper: #141a16; --surface: #1e2721; --ink: #e8ede9; --muted: #98a49b; --line: #33423a;
-        --accent: #58b87e; --accent-ink: #14201c; --accent2: #25382c; --accent-text: #58b87e; --wn: #3a3418;
-        --lamp-b: #3cc063; --lamp-s: #f0c21a; --lamp-o: #ef5a44; --hit: #ff7a66; --on-color: #14201c;
         --shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
         --tsb-star: #f0c21a; --tsb-reason: #e3b341; --tsb-accent-line: #3d6b4e;
         --tsb-info-bg: #15262f; --tsb-info-line: #2c4a5a; --tsb-info-text: #7cc4ef;
-        color-scheme: dark;
       }
     }
     :root[data-theme="dark"] {
-      --paper: #141a16; --surface: #1e2721; --ink: #e8ede9; --muted: #98a49b; --line: #33423a;
-      --accent: #58b87e; --accent-ink: #14201c; --accent2: #25382c; --accent-text: #58b87e; --wn: #3a3418;
-      --lamp-b: #3cc063; --lamp-s: #f0c21a; --lamp-o: #ef5a44; --hit: #ff7a66; --on-color: #14201c;
       --shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
       --tsb-star: #f0c21a; --tsb-reason: #e3b341; --tsb-accent-line: #3d6b4e;
       --tsb-info-bg: #15262f; --tsb-info-line: #2c4a5a; --tsb-info-text: #7cc4ef;
-      color-scheme: dark;
     }
 
     * {

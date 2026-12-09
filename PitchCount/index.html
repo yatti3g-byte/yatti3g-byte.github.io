@@ -24,6 +24,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"PitchCount","alternateName":"少年野球の球数カウンター","url":"https://yatti3g-byte.github.io/PitchCount/","applicationCategory":"SportsApplication","operatingSystem":"Web","inLanguage":"ja","description":"少年野球の投手の球数を数え、団体の球数制限に合わせて残りの球数と次に投げられる日を計算する無料のWebアプリ。","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"isPartOf":{"@type":"CreativeWorkSeries","name":"DugoutTools"}}
 </script>
+<link rel="stylesheet" href="/shared/tokens.v1.css">
 <style>
 /* VOICE: a quiet bench tool, same family as TapScore / FormNote / ShotFind.
    IDEA: the manager's pitch-count card: one big counter, a board of who can pitch today.
@@ -31,15 +32,13 @@
    COLOUR and TYPE: TapScore's brand: warm off-white, white cards, green primary, lamp yellow/red; system Japanese sans.
    LAYOUT: one 540px column, tabs on top, everything pressed lives in the lower half on the count screen. */
 :root{
-  --paper:#f6f5f0;--surface:#fff;--ink:#1f2a22;--muted:#5f6962;--line:#d9d8d0;--accent2:#e8f3ec;--accent-text:#256b42;--wn:#fff4d6;
-  --accent:#2f7d4f;--accent-ink:#fff;--lamp-s:#e0b000;--lamp-o:#d8432e;--hit:#c2402d;--on-color:#fff;--ov:#fde8e4;
-  --font:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;color-scheme:light;
+  --ov:#fde8e4;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#141a16;--surface:#1e2721;--ink:#e8ede9;--muted:#98a49b;--line:#33423a;--accent2:#25382c;--accent-text:#58b87e;--wn:#3a3418;
-  --accent:#58b87e;--accent-ink:#14201c;--lamp-s:#f0c21a;--lamp-o:#ef5a44;--hit:#ff7a66;--on-color:#14201c;--ov:#3d201b;color-scheme:dark}}
-:root[data-theme="dark"]{--paper:#141a16;--surface:#1e2721;--ink:#e8ede9;--muted:#98a49b;--line:#33423a;--accent2:#25382c;--accent-text:#58b87e;--wn:#3a3418;
-  --accent:#58b87e;--accent-ink:#14201c;--lamp-s:#f0c21a;--lamp-o:#ef5a44;--hit:#ff7a66;--on-color:#14201c;--ov:#3d201b;color-scheme:dark}
+
+  --ov:#3d201b;}}
+:root[data-theme="dark"]{
+  --ov:#3d201b;}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--paper);color:var(--ink);font:15px/1.6 var(--font);-webkit-text-size-adjust:100%;overflow-x:clip}
