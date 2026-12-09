@@ -24,6 +24,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="/shared/tokens.v1.css">
+<script src="/shared/storage.v1.js"></script>
 <style>
 :root{
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);}
@@ -64,6 +65,7 @@ input[type=color]{width:44px;height:44px;padding:2px;border:1px solid var(--line
 input[type=range]{flex:1;min-width:120px;accent-color:var(--accent);height:44px}
 .t{color:var(--muted);font-size:13px;flex:0 0 auto;width:10.5em;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 #rel{width:auto;flex:none;align-self:stretch;min-height:1.5em;text-align:left;overflow:hidden;text-overflow:ellipsis}
+.storage-notice{margin:0 0 6px;padding:8px 10px;border-radius:8px;background:var(--wn);color:var(--ink);font-size:13px}
 .anc{display:contents}
 label.chk{display:inline-flex;align-items:center;gap:6px;min-height:44px}
 #snapbox{position:fixed;inset:0;background:rgba(0,0,0,.94);display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:flex-start;padding:12px;z-index:9;color:#fff;text-align:center;overflow:auto}
@@ -143,6 +145,7 @@ body{display:block;padding:6px}
 <div id="app">
 <div class="brand"><svg class="applogo" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect class="lb" x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)"/><rect class="lh" x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)"/><rect class="lb" x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)"/><path class="lp" d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z"/></svg><span><b>FormNote</b><span>DugoutTools</span></span></div>
 <div id="tutbn" hidden><span><span class="nb">はじめての方へ：</span><span class="nb">動画を比べてAIに相談するまでを</span><span class="nb">案内します</span></span><button class="go" id="tutgo">見てみる</button><button id="tutno" aria-label="閉じる">×</button></div>
+<p id="storageNotice" class="storage-notice" role="status" aria-live="polite" hidden></p>
 <div class="panes" id="panes"></div>
 
 <div class="ctl">
@@ -618,10 +621,19 @@ function aiPrompt(){
 let aiEdited=false;
 function aiFill(){
   $('#aipair').hidden=!aiPair;
-  try{const k=localStorage.getItem(LSP+'aikind'),c=localStorage.getItem(LSP+'aictx'),q=localStorage.getItem(LSP+'aipair');if(q!=null){$('#aipair').value=q;if($('#aipair').selectedIndex<0)$('#aipair').selectedIndex=0}if(k==='bat'||k==='pitch')$('#aikind').value=k;if(c!=null&&!$('#aictx').value)$('#aictx').value=c}catch(e){}
+  const k=readSetting('aikind',v=>v==='bat'||v==='pitch');
+  const c=readSetting('aictx',v=>typeof v==='string');
+  const q=readSetting('aipair',v=>['','self','AM','MA'].includes(v));
+  if(q!==null){$('#aipair').value=q;if($('#aipair').selectedIndex<0)$('#aipair').selectedIndex=0}
+  if(k==='bat'||k==='pitch')$('#aikind').value=k;
+  if(c!==null&&!$('#aictx').value)$('#aictx').value=c;
   aiEdited=false;$('#aitext').value=aiPrompt();
 }
-function aiRefresh(){try{localStorage.setItem(LSP+'aikind',$('#aikind').value);localStorage.setItem(LSP+'aictx',$('#aictx').value);localStorage.setItem(LSP+'aipair',$('#aipair').value)}catch(e){}if(!aiEdited)$('#aitext').value=aiPrompt()}
+function aiRefresh(){
+  const saved=storage&&storage.write(LSP+'aikind',$('#aikind').value)&&storage.write(LSP+'aictx',$('#aictx').value)&&storage.write(LSP+'aipair',$('#aipair').value);
+  if(storage&&!saved)notifyStorage('saveFailed');else if(saved)clearStorageNotice();
+  if(!aiEdited)$('#aitext').value=aiPrompt();
+}
 $('#aikind').onchange=$('#aipair').onchange=$('#aictx').oninput=aiRefresh;
 $('#aitext').oninput=()=>{aiEdited=true};
 async function copyText(t){
@@ -799,7 +811,24 @@ fixPlayW();addEventListener('resize',fixPlayW);if(document.fonts&&document.fonts
 /* 保存キーは formnote-{言語}-…（DUGOUTTOOLS.md §6）。前の版の fn_… / fn_en_… / fn_es-419_… があれば移して消す */
 const LANG=/^en/.test(document.documentElement.lang)?'en':/^es/.test(document.documentElement.lang)?'es':'ja';
 const LSP='formnote-'+LANG+'-';
-(function(){const old=LANG==='ja'?'fn_':'fn_'+document.documentElement.lang+'_';
+const storage=window.DTStorage&&typeof window.DTStorage.scope==='function'?window.DTStorage.scope(LSP):null;
+const unavailableText={ja:'この端末では設定を保存できません。',en:'Settings cannot be saved on this device.',es:'No se puede guardar la configuración en este dispositivo.'};
+const brokenSettingsText={ja:'保存した設定を読めなかったため、初めの状態で表示しています。',en:'The saved settings could not be read, so the default settings are shown.',es:'No se pudo leer la configuración guardada, así que se muestra la configuración inicial.'};
+function storageMessage(kind){return window.DTStorage.message(kind,LANG)}
+function notifyStorage(kind){const notice=$('#storageNotice');notice.textContent=storageMessage(kind);notice.hidden=false}
+function notifyStorageText(message){const notice=$('#storageNotice');notice.textContent=message;notice.hidden=false}
+function clearStorageNotice(){const notice=$('#storageNotice');notice.textContent='';notice.hidden=true}
+function readSetting(name,validate){
+  if(!storage)return null;
+  const result=storage.read(LSP+name,{validate});
+  if(result.ok)return result.value;
+  if(result.reason==='missing')return null;
+  if(result.reason==='broken'&&typeof result.raw==='string'&&validate(result.raw))return result.raw;
+  if(result.reason==='broken')notifyStorageText(brokenSettingsText[LANG]);else notifyStorage('unavailable');
+  return null;
+}
+if(!storage){const notice=$('#storageNotice');notice.textContent=unavailableText[LANG];notice.hidden=false}
+if(storage)(function(){const old=LANG==='ja'?'fn_':'fn_'+document.documentElement.lang+'_';
   // aikind は固定の値（bat / pitch）で保存する。前の版は表示文（「打者（スイング）」「Batting」など）を保存していた
   const fix={aikind:v=>/^(bat|打者|Batting|Bateo)/.test(v)?'bat':/^(pitch|投手|Pitching|Pitcheo|Lanzamiento)/.test(v)?'pitch':null,
     aipair:v=>['','self','AM','MA'].includes(v)?v:null,aictx:v=>v.slice(0,80),tut:v=>v};
@@ -833,7 +862,7 @@ function tutRect(sel){
   const l=Math.min(...R.map(r=>r.left)),t=Math.min(...R.map(r=>r.top)),rt=Math.max(...R.map(r=>r.right)),b=Math.max(...R.map(r=>r.bottom));
   return{left:l,top:t,width:rt-l,height:b-t};
 }
-const tutLS=v=>{try{localStorage.setItem(LSP+'tut','1')}catch(e){}};
+const tutLS=()=>{if(!storage)return;if(!storage.write(LSP+'tut','1'))notifyStorage('saveFailed');else clearStorageNotice()};
 function tutPlace(){
   if(tutI<0)return;const st=TUT[tutI];const mk=$('#tutmask'),cd=$('#tutcard');
   const q=tutRect(st.sel());
@@ -878,7 +907,8 @@ $('#tutbtn2').onclick=()=>tutStart('cmp');
 $('#tutgo').onclick=()=>tutStart('cmp');
 $('#tutno').onclick=()=>{tutLS();$('#tutbn').hidden=true};
 addEventListener('resize',tutPlace);
-try{if(!localStorage.getItem(LSP+'tut'))$('#tutbn').hidden=false}catch(e){$('#tutbn').hidden=false}
+if(readSetting('tut',v=>v==='1')!=='1')$('#tutbn').hidden=false;
+aiFill();
 </script>
 <script src="/shared/series.js" defer></script>
 </body>

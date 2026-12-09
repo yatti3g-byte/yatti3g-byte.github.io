@@ -18,7 +18,8 @@ for (const timezone of timezones) {
 const browser = spawnSync(process.execPath, [
   "--test",
   "datetime.browser.test.js",
-  "pitchcount.datetime.browser.test.js"
+  "pitchcount.datetime.browser.test.js",
+  "storage-migration.browser.test.js"
 ], {
   cwd: process.cwd(),
   env: { ...process.env, TZ: "Asia/Tokyo" },
