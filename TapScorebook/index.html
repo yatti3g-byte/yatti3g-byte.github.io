@@ -1309,77 +1309,44 @@
     </div>
   </div>
 
+  <script src="/shared/storage.v1.js"></script>
   <script>
     (function () {
       "use strict";
 
-      // P1: localStorageへの安全アクセス（直接呼び出し排除・破損データ耐性・型検証）
-      const memoryStore = Object.create(null);
-
-      function isStorageAvailable() {
-        try {
-          if (typeof window === "undefined" || !("localStorage" in window) || window.localStorage === null) {
-            return false;
-          }
-          const testKey = "tapscorebook_test";
-          window.localStorage.setItem(testKey, "1");
-          window.localStorage.removeItem(testKey);
-          return true;
-        } catch (e) {
-          return false;
-        }
+      let storage = null;
+      let storageUnavailable = false;
+      if (window.DTStorage && typeof window.DTStorage.scope === "function") {
+        storage = window.DTStorage.scope("tapscorebook_");
+      } else {
+        storageUnavailable = true;
       }
-
-      const canUseLocalStorage = isStorageAvailable();
+      const memoryStore = Object.create(null);
+      let storageBroken = false;
 
       function readSafeJson(key, validator, fallback) {
-        let raw = null;
-        if (canUseLocalStorage) {
-          try {
-            raw = window.localStorage.getItem(key);
-          } catch (e) {
-            raw = null;
-          }
+        if (!storage) return fallback;
+        const result = storage.read(key, { validate: validator });
+        if (result.ok) {
+          memoryStore[key] = result.value;
+          return result.value;
         }
-        if (raw === null && Object.prototype.hasOwnProperty.call(memoryStore, key)) {
+        if (result.reason === "broken") storageBroken = true;
+        if (result.reason !== "broken" && Object.prototype.hasOwnProperty.call(memoryStore, key)) {
           return memoryStore[key];
         }
-        if (typeof raw !== "string" || raw.trim() === "") {
-          return fallback;
-        }
-        try {
-          const parsed = JSON.parse(raw);
-          if (validator(parsed)) {
-            memoryStore[key] = parsed;
-            return parsed;
-          }
-          return fallback;
-        } catch (e) {
-          // 破損JSONの場合は破損データを破棄しフォールバックで起動継続
-          if (canUseLocalStorage) {
-            try {
-              window.localStorage.removeItem(key);
-            } catch (removeErr) {
-              // ignore
-            }
-          }
-          return fallback;
-        }
+        return fallback;
       }
 
       // 保存できたら true。できなかったら false（呼び出し側が画面で知らせる。§6）
       function writeSafeJson(key, value) {
-        if (!canUseLocalStorage) {
-          return false;
-        }
-        try {
-          window.localStorage.setItem(key, JSON.stringify(value));
+        if (!storage) {
           memoryStore[key] = value;
           return true;
-        } catch (e) {
-          // 容量超過・プライベートブラウズなど
-          return false;
         }
+        const saved = storage.write(key, value);
+        if (saved) memoryStore[key] = value;
+        return saved;
       }
 
       // P0: 再レビュー反映済み全16項目の野球記録データ
@@ -1876,6 +1843,11 @@
         toastEl.hidden = false;
         clearTimeout(toastTimer);
         toastTimer = setTimeout(function () { toastEl.hidden = true; }, 8000);
+      }
+      if (storageBroken) {
+        showToast("保存した設定を読めなかったため、初めの状態で表示しています。");
+      } else if (storageUnavailable) {
+        showToast("この端末では設定を保存できません。");
       }
       document.getElementById("toastClose").addEventListener("click", function () {
         clearTimeout(toastTimer);

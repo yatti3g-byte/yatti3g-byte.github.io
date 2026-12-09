@@ -34,3 +34,5 @@ jobs:
           npx playwright install --with-deps chromium
       - name: リリース前の確認（結果はこのジョブのまとめに出る）
         run: npm run check
+      - name: 共通ストレージのテスト
+        run: npm run test
