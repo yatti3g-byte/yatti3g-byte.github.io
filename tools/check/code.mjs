@@ -29,6 +29,7 @@ export function readPrefixes(root) {
   const sec = md.split(/^## 2\./m)[1].split(/^## 3\./m)[0];
   const rows = sec.split("\n").filter(l => /^\|\s*[a-z]+\s*\|/.test(l) && !/^\|\s*id\s*\|/.test(l));
   const byFolder = {};
+  const siblings = {}; // 同じアプリのほかの言語の接頭辞
   const all = new Set();
   for (const r of rows) {
     const c = r.split("|").map(s => s.trim());
@@ -37,11 +38,18 @@ export function readPrefixes(root) {
     const langs = c[5].split(/\s+/).filter(Boolean);
     const raw = (c[6].match(/`([^`]+)`/) || [])[1];
     if (!raw) continue;
-    const prefixes = raw.includes("<lang>") ? langs.map(l => raw.replace("<lang>", l)) : [raw];
-    prefixes.forEach(p => all.add(p));
-    for (const f of folders) byFolder[f] = prefixes;
+    if (raw.includes("<lang>")) {
+      // 言語版：URL の列と言語の列を、同じ順番で1対1に対応させる（/form-note/ → ja、/form-note-en/ → en …）
+      // 英語のページがスペイン語のキーを使う、といった取り違えも失敗にするため
+      if (folders.length !== langs.length) throw new Error(`DUGOUTTOOLS.md §2：${c[2]} の URL（${folders.length}個）と言語（${langs.length}個）の数が合いません`);
+      const family = langs.map(l => raw.replace("<lang>", l));
+      folders.forEach((f, i) => { byFolder[f] = [family[i]]; siblings[f] = family.filter((_, j) => j !== i); all.add(family[i]); });
+    } else {
+      all.add(raw);
+      for (const f of folders) byFolder[f] = [raw];
+    }
   }
-  return { byFolder, all: [...all] };
+  return { byFolder, siblings, all: [...all] };
 }
 
 // ---- JS の読み取り（文字列・コメント・正規表現を飛ばして、try の範囲を求める） ----
@@ -198,19 +206,22 @@ function firstArgUntil(code, start) { // 代入の右辺（; , ) 改行 まで�
   return code.slice(start, i).trim();
 }
 
-export function keyOk(head, prefixes) {
-  return prefixes.some(p => head.startsWith(p) || (p.startsWith(head) && head.length >= 6));
+// head：キーの、わかっている先頭の部分。partial：その後ろに式からわからない部分が続く
+// （'formnote-' + LANG + '-' のように、接頭辞の途中までしかわからないときだけ、途中まで合っていればよい。正しいかは実行時の確認で見る）
+export function keyOk(head, prefixes, partial = false) {
+  return prefixes.some(p => head.startsWith(p) || (partial && p.startsWith(head) && head.length >= 6));
 }
 
 export function checkCode(root) {
   const findings = [];
   const add = (check, level, file, line, msg) => findings.push({ check, level, file, line, msg });
-  const { byFolder, all } = readPrefixes(root);
+  const { byFolder, siblings, all } = readPrefixes(root);
   const files = listFiles(root);
   for (const file of files) {
     const text = fs.readFileSync(path.join(root, file), "utf8");
     const folder = file.includes("/") ? file.split("/")[0] : "";
     const prefixes = byFolder[folder] || all;
+    const others = siblings[folder] || [];
 
     // 外部のスクリプトには integrity（SRI）を付ける（§6）
     if (file.endsWith(".html")) {
@@ -236,10 +247,13 @@ export function checkCode(root) {
       const st = /\blocalStorage\s*(?:\.\s*(?:getItem|setItem|removeItem)\s*\(|\[)/g;
       while ((m = st.exec(code))) {
         const arg = firstArg(code, m.index + m[0].length);
-        for (const v of resolveKey(arg, code)) {
-          const head = v.split("\u0000")[0];
-          if (!head) continue; // 式からはわからない（実行時の確認で見る）
-          if (!keyOk(head, prefixes)) add("storage-key", "fail", file, lineOf(text, offset + m.index), `接頭辞のない保存キー：${JSON.stringify(head)}${v.includes("\u0000") ? "…" : ""}（${prefixes.join(" / ")} で始める）`);
+        const cands = resolveKey(arg, code).map(v => ({ v, head: v.split("\u0000")[0], partial: v.includes("\u0000") })).filter(c => c.head);
+        // ページの言語で切りかえる式（'formnote-' + LANG + '-' の LANG など）は、どの言語になるかを式から決められない。
+        // 自分の言語の候補があるときだけ、ほかの言語の候補を見のがす（実際に使われたキーは、実行時の確認で1対1に見る）
+        const ownFits = cands.some(c => keyOk(c.head, prefixes, c.partial));
+        for (const { v, head, partial } of cands) {
+          if (ownFits && keyOk(head, others, partial)) continue;
+          if (!keyOk(head, prefixes, partial)) add("storage-key", "fail", file, lineOf(text, offset + m.index), `このフォルダの接頭辞で始まらない保存キー：${JSON.stringify(head)}${v.includes("\u0000") ? "…" : ""}（${prefixes.join(" / ")} で始める）`);
         }
       }
 

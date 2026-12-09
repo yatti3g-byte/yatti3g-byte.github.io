@@ -190,7 +190,7 @@ export async function checkPages(browser, { origin, root, pages, allow, prefixes
           for (const l of r.links) if (!linkTargets.has(l.split("#")[0])) linkTargets.set(l.split("#")[0], pg.path);
           const folder = pg.path.split("/")[1] || "";
           const pfx = prefixes.byFolder[folder] || prefixes.all;
-          for (const k of r.keys) if (!keyOk(k, pfx)) add("storage-run", "fail", pg.path, "", `実行時に使われた、接頭辞のない保存キー：${JSON.stringify(k)}（${pfx.join(" / ")} で始める）`);
+          for (const k of r.keys) if (!keyOk(k, pfx)) add("storage-run", "fail", pg.path, "", `実行時に使われた、このフォルダの接頭辞で始まらない保存キー：${JSON.stringify(k)}（${pfx.join(" / ")} で始める）`);
         }
       } catch (e) {
         add("console", "fail", pg.path, v.label, `ページを調べられなかった：${String(e.message || e).split("\n")[0]}`);
