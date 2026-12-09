@@ -25,6 +25,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="/shared/tokens.v1.css">
+<script src="/shared/storage.v1.js"></script>
 <style>
 /* VOICE: 試合後のベンチ横で親が使う、落ち着いた道具。TapScore / FormNote と同じ家族。
    NAME: ShotFind（ショットファインド）。DugoutToolsシリーズ（TapScore・PitchCount・FormNote）。
@@ -150,6 +151,8 @@ footer a{color:var(--accent)}
       <a class="btn sub" href="help.html">使い方・Q&amp;A</a>
     </div>
   </header>
+
+  <p class="status" id="storageNotice" role="status" aria-live="polite" hidden></p>
 
   <div class="welcome" id="welcome" hidden>
     <p><b>はじめての方へ</b>　サンプルの絵を使って、1分で使い方を案内します。</p>
@@ -324,6 +327,16 @@ let photos = []; // {file, url, best, box, sel}
 let busy = false;
 
 const status = t => { $('status').textContent = t; };
+const storage = window.DTStorage && typeof window.DTStorage.scope === 'function'
+  ? window.DTStorage.scope('shotfind-')
+  : null;
+function storageMessage(kind) { return window.DTStorage.message(kind, 'ja'); }
+function showStorageNotice(message) {
+  const notice = $('storageNotice');
+  notice.textContent = message;
+  notice.hidden = false;
+}
+if (!storage) showStorageNotice('この端末では設定を保存できません。');
 const progress = (n, total) => {
   $('bar').style.display = total ? 'block' : 'none';
   $('bar').firstElementChild.style.width = total ? (100 * n / total) + '%' : '0';
@@ -442,32 +455,37 @@ const REF_KEY = 'shotfind-refs';
 // 保存・削除できたら true。失敗したときは画面で知らせて false（成功の知らせを出さない）
 function persistRefs() {
   const keep = $('keepRefs').checked;
-  try {
-    if (!keep) { localStorage.removeItem(REF_KEY); $('forgetRefs').hidden = true; return true; }
-    const data = refs.filter(r => r.ok).map(r => ({ emb: Array.from(r.emb), thumb: r.thumb }));
-    localStorage.setItem(REF_KEY, JSON.stringify(data));
-    $('forgetRefs').hidden = !data.length;
+  if (!storage) return false;
+  if (!keep) {
+    if (!storage.remove(REF_KEY)) { status(storageMessage('removeFailed')); return false; }
+    $('forgetRefs').hidden = true;
     return true;
-  } catch (e) {
-    status(keep ? '顔の特徴をこの端末に保存できませんでした。端末の空き容量か、プライベートブラウズでないかを確かめてください。'
-                : '保存した顔の特徴を消せませんでした。ブラウザの閲覧データ（サイトデータ）を消すと削除できます。');
+  }
+  const data = refs.filter(r => r.ok).map(r => ({ emb: Array.from(r.emb), thumb: r.thumb }));
+  if (!storage.write(REF_KEY, data)) {
+    status(storageMessage('saveFailed'));
     return false;
   }
+  $('forgetRefs').hidden = !data.length;
+  return true;
 }
 $('keepRefs').addEventListener('change', () => {
-  if (!persistRefs()) return;
+  const keep = $('keepRefs').checked;
+  if (!persistRefs()) { $('keepRefs').checked = !keep; return; }
   status($('keepRefs').checked ? '顔の特徴をこの端末に保存しました。次回も選び直さずに使えます。' : '保存した顔の特徴を消しました。');
 });
 $('forgetRefs').addEventListener('click', () => {
-  try { localStorage.removeItem(REF_KEY); } catch (e) { status('保存した顔の特徴を消せませんでした。ブラウザの閲覧データ（サイトデータ）を消すと削除できます。'); return; }
+  if (!storage) return;
+  if (!storage.remove(REF_KEY)) { status(storageMessage('removeFailed')); return; }
   $('keepRefs').checked = false; $('forgetRefs').hidden = true;
   refs.forEach(r => { r.saved = false; });
   renderRefs();
   status('保存した顔の特徴を消しました。いま表示中の顔写真は、このページを閉じると消えます。');
 });
-try {
-  const saved = JSON.parse(localStorage.getItem(REF_KEY) || '[]');
-  if (Array.isArray(saved) && saved.length) {
+if (storage) {
+  const result = storage.read(REF_KEY, { validate: Array.isArray });
+  if (result.ok && result.value.length) {
+    const saved = result.value;
     refs = saved.filter(s => Array.isArray(s.emb) && typeof s.thumb === 'string' && s.thumb.startsWith('data:image/'))
       .map(s => ({ file: null, emb: s.emb, thumb: s.thumb, ok: true, saved: true }));
     if (refs.length) {
@@ -475,8 +493,12 @@ try {
       renderRefs();
       $('status').textContent = `前回保存した顔写真${refs.length}枚を使います。`;
     }
+  } else if (result.reason === 'broken') {
+    showStorageNotice('保存した顔の登録を読めませんでした。もう一度登録してください。');
+  } else if (result.reason === 'unavailable') {
+    showStorageNotice(storageMessage('unavailable'));
   }
-} catch (e) {}
+}
 
 const isImage = f => /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic|heif|gif)$/i.test(f.name);
 function addToPool(files) {
@@ -879,7 +901,7 @@ function showStep(i) {
 }
 function startTour() {
   $('welcome').hidden = true;
-  try { localStorage.setItem('shotfind-tour', '1'); } catch (e) {}
+  saveTourSeen();
   $('tour').hidden = false;
   showStep(0);
 }
@@ -890,7 +912,7 @@ function endTour() {
 }
 $('tourBtn').addEventListener('click', startTour);
 $('welcomeGo').addEventListener('click', startTour);
-$('welcomeSkip').addEventListener('click', () => { $('welcome').hidden = true; try { localStorage.setItem('shotfind-tour', '1'); } catch (e) {} });
+$('welcomeSkip').addEventListener('click', () => { $('welcome').hidden = true; saveTourSeen(); });
 $('tourNext').addEventListener('click', () => (tourAt === STEPS.length - 1 ? endTour() : showStep(tourAt + 1)));
 $('tourPrev').addEventListener('click', () => showStep(tourAt - 1));
 $('tourEnd').addEventListener('click', endTour);
@@ -903,7 +925,17 @@ document.addEventListener('keydown', e => {
 addEventListener('resize', () => { if (!$('tour').hidden) place(); });
 addEventListener('scroll', () => { if (!$('tour').hidden) place(); }, { passive: true });
 let seen = false;
-try { seen = localStorage.getItem('shotfind-tour') === '1'; } catch (e) {}
+function saveTourSeen() {
+  if (!storage) return false;
+  if (storage.write('shotfind-tour', '1')) return true;
+  status(storageMessage('saveFailed'));
+  return false;
+}
+if (storage) {
+  const result = storage.read('shotfind-tour', { validate: value => value === '1' });
+  seen = result.ok ? true : result.reason === 'broken' && result.raw === '1';
+  if (result.reason === 'unavailable') status(storageMessage('unavailable'));
+}
 if (!seen) $('welcome').hidden = false;
 
 if (!window.Human) status('AIライブラリを読み込めませんでした。通信状態を確認して、ページを再読み込みしてください。');

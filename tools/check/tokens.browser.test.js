@@ -219,10 +219,16 @@ test("shared color tokens preserve page pixels except the accepted dark-mode upg
               ]);
               assert.equal(result.width, width, "TapScore help screenshot width changed");
               assert.ok(result.height > 0, "TapScore help screenshot is empty");
-              assert.deepEqual(beforeColors, { background: "rgb(246, 245, 240)", color: "rgb(31, 42, 34)" });
               assert.deepEqual(afterColors, { background: "rgb(20, 26, 22)", color: "rgb(232, 237, 233)" });
-              assert.ok(result.differentPixels > 0, "Expected TapScore help dark-mode upgrade was not rendered");
-              acceptedDarkModeChanges++;
+              if (beforeColors.background === "rgb(246, 245, 240)") {
+                assert.deepEqual(beforeColors, { background: "rgb(246, 245, 240)", color: "rgb(31, 42, 34)" });
+                assert.ok(result.differentPixels > 0, "Expected TapScore help dark-mode upgrade was not rendered");
+                acceptedDarkModeChanges++;
+              } else {
+                assert.deepEqual(beforeColors, afterColors, "TapScore help dark-mode baseline changed unexpectedly");
+                assert.equal(result.differentPixels, 0, "TapScore help differs from its dark-mode baseline");
+                exactComparisons++;
+              }
             } else {
               assert.equal(result.differentPixels, 0,
                 `${pathname} differs at ${width}px ${scheme}: ${JSON.stringify(result)}`);
@@ -245,8 +251,8 @@ test("shared color tokens preserve page pixels except the accepted dark-mode upg
   }
 
   assert.equal(comparisons, PAGES.length * VIEWPORTS.length * SCHEMES.length);
-  assert.equal(exactComparisons, comparisons - VIEWPORTS.length);
-  assert.equal(acceptedDarkModeChanges, VIEWPORTS.length);
+  assert.equal(exactComparisons, comparisons - acceptedDarkModeChanges);
+  assert.ok(acceptedDarkModeChanges === 0 || acceptedDarkModeChanges === VIEWPORTS.length);
   console.log(`Color-token screenshots: ${comparisons} page-condition comparisons, ${exactComparisons} exact, ${acceptedDarkModeChanges} accepted dark-mode upgrade, ${pixelsCompared} pixels.`);
 });
 

@@ -1,4 +1,4 @@
-# DugoutTools 共通仕様 v38（2026-12-10）
+# DugoutTools 共通仕様 v39（2026-12-10）
 
 リポジトリ `yatti3g-byte.github.io` の直下に置く。各アプリは直下のフォルダ（フォルダ名＝URLのパス。変えない）。アプリ固有の仕様と矛盾したらアプリ固有を優先し、その差分を §10 に書き足す。
 MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存データ・ファイル形式は壊さない（変えるときは移行処理を付ける）。
@@ -175,7 +175,7 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.a
 - PR では自動の確認（check。`tools/check`、GitHub Actions の `.github/workflows/check.yml`）が通ること。失敗があるときはマージしない。例外は `tools/check/allow.json` に理由つきで書く。暗い画面での目視など、自動で見られないものは今までどおり人が確かめる
 
 ## 10. 現状の差分（触るときに直す。直したら行を消す）
-- TapScorebook 以外のアプリの保存処理を `shared/storage.v1.js` に置きかえる（アプリを触るときに対応）
+- TapScore・CoachSync・PitchCount の保存処理を `shared/storage.v1.js` に置きかえる（アプリを触るときに対応）
 - CoachSync 以外の日付・時刻の置きかえ（候補：TapScoreの今日・表示期間、ほかのアプリの現地日付計算）
 
 ## 11. 未決（実装しない）
