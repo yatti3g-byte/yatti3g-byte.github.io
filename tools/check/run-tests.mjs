@@ -26,3 +26,14 @@ const browser = spawnSync(process.execPath, [
 });
 
 if (browser.status !== 0) process.exit(browser.status || 1);
+
+const tokensBrowser = spawnSync(process.execPath, [
+  "--test",
+  "tokens.browser.test.js"
+], {
+  cwd: process.cwd(),
+  env: { ...process.env, TZ: "Asia/Tokyo" },
+  stdio: "inherit"
+});
+
+if (tokensBrowser.status !== 0) process.exit(tokensBrowser.status || 1);

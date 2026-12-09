@@ -80,11 +80,11 @@
   };
 
   // 色は各アプリの変数を使う（§4 の名前がなければ旧名、なければ既定の色）
-  var MUTED = 'var(--muted,var(--mute,var(--text-muted,#5f6962)))';
-  var LINE = 'var(--line,var(--border,#d9d8d0))';
-  var SURFACE = 'var(--surface,var(--panel,#fff))';
+  var MUTED = 'var(--muted,var(--mute,var(--text-muted,CanvasText)))';
+  var LINE = 'var(--line,var(--border,CanvasText))';
+  var SURFACE = 'var(--surface,var(--panel,Canvas))';
   var ACCENT = 'var(--accent,var(--acc,var(--primary,#2f7d4f)))';
-  var LINK = 'var(--accent-text,' + ACCENT + ')';
+  var LINK = 'var(--accent-text,LinkText)';
   var CSS =
     '#dt-series{margin:24px 0 8px;font-size:14px;line-height:1.6}' +
     '#dt-series .dt-title{font-size:16px;margin:0 0 4px}' +
@@ -94,8 +94,8 @@
     '#dt-series .dt-app{display:block;min-height:44px;box-sizing:border-box;padding:9px 12px;border:1px solid ' + LINE + ';border-radius:12px;background:' + SURFACE + ';color:inherit;text-decoration:none}' +
     '#dt-series .dt-app .dt-name{color:' + LINK + ';text-decoration:underline;text-underline-offset:2px}' +
     '#dt-series .dt-app .dt-desc{display:block;font-size:13px;color:' + MUTED + '}' +
-    '#dt-series .dt-here{background:var(--accent2,#e8f3ec);border-color:' + ACCENT + '}' +
-    '#dt-series .dt-here .dt-name{color:inherit;font-weight:700;text-decoration:none}' +
+    '#dt-series .dt-here{background:var(--accent2,Canvas);border-color:' + ACCENT + '}' +
+    '#dt-series .dt-here .dt-name{color:var(--ink,CanvasText);font-weight:700;text-decoration:none}' +
     '#dt-series .dt-foot{margin-top:20px;text-align:center;font-size:13px;color:' + MUTED + '}' +
     '#dt-series .dt-foot p{margin:2px 0}' +
     '#dt-series .dt-foot a{color:' + LINK + '}' +
