@@ -813,8 +813,10 @@ const LANG=/^en/.test(document.documentElement.lang)?'en':/^es/.test(document.do
 const LSP='formnote-'+LANG+'-';
 const storage=window.DTStorage&&typeof window.DTStorage.scope==='function'?window.DTStorage.scope(LSP):null;
 const unavailableText={ja:'この端末では設定を保存できません。',en:'Settings cannot be saved on this device.',es:'No se puede guardar la configuración en este dispositivo.'};
+const brokenSettingsText={ja:'保存した設定を読めなかったため、初めの状態で表示しています。',en:'The saved settings could not be read, so the default settings are shown.',es:'No se pudo leer la configuración guardada, así que se muestra la configuración inicial.'};
 function storageMessage(kind){return window.DTStorage.message(kind,LANG)}
 function notifyStorage(kind){const notice=$('#storageNotice');notice.textContent=storageMessage(kind);notice.hidden=false}
+function notifyStorageText(message){const notice=$('#storageNotice');notice.textContent=message;notice.hidden=false}
 function clearStorageNotice(){const notice=$('#storageNotice');notice.textContent='';notice.hidden=true}
 function readSetting(name,validate){
   if(!storage)return null;
@@ -822,7 +824,7 @@ function readSetting(name,validate){
   if(result.ok)return result.value;
   if(result.reason==='missing')return null;
   if(result.reason==='broken'&&typeof result.raw==='string'&&validate(result.raw))return result.raw;
-  notifyStorage(result.reason==='broken'?'broken':'unavailable');
+  if(result.reason==='broken')notifyStorageText(brokenSettingsText[LANG]);else notifyStorage('unavailable');
   return null;
 }
 if(!storage){const notice=$('#storageNotice');notice.textContent=unavailableText[LANG];notice.hidden=false}

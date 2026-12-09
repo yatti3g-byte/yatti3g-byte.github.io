@@ -452,12 +452,13 @@ $('refInput').addEventListener('change', async e => {
 
 // ---- 顔の特徴を端末に保存（希望した人だけ） ----
 const REF_KEY = 'shotfind-refs';
+const REMOVE_REFS_FAILED = '保存した顔の特徴を消せませんでした。ブラウザの閲覧データ（サイトデータ）を消すと削除できます。';
 // 保存・削除できたら true。失敗したときは画面で知らせて false（成功の知らせを出さない）
 function persistRefs() {
   const keep = $('keepRefs').checked;
   if (!storage) return false;
   if (!keep) {
-    if (!storage.remove(REF_KEY)) { status(storageMessage('removeFailed')); return false; }
+    if (!storage.remove(REF_KEY)) { status(REMOVE_REFS_FAILED); return false; }
     $('forgetRefs').hidden = true;
     return true;
   }
@@ -476,7 +477,7 @@ $('keepRefs').addEventListener('change', () => {
 });
 $('forgetRefs').addEventListener('click', () => {
   if (!storage) return;
-  if (!storage.remove(REF_KEY)) { status(storageMessage('removeFailed')); return; }
+  if (!storage.remove(REF_KEY)) { status(REMOVE_REFS_FAILED); return; }
   $('keepRefs').checked = false; $('forgetRefs').hidden = true;
   refs.forEach(r => { r.saved = false; });
   renderRefs();

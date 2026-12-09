@@ -5,9 +5,24 @@ import { startServer } from "./server.mjs";
 
 const ROOT = new URL("../../", import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1");
 const FORM_NOTES = [
-  { path: "/form-note/", lang: "ja", unavailable: "この端末では設定を保存できません。" },
-  { path: "/form-note-en/", lang: "en", unavailable: "Settings cannot be saved on this device." },
-  { path: "/form-note-es/", lang: "es", unavailable: "No se puede guardar la configuración en este dispositivo." }
+  {
+    path: "/form-note/",
+    lang: "ja",
+    unavailable: "この端末では設定を保存できません。",
+    broken: "保存した設定を読めなかったため、初めの状態で表示しています。"
+  },
+  {
+    path: "/form-note-en/",
+    lang: "en",
+    unavailable: "Settings cannot be saved on this device.",
+    broken: "The saved settings could not be read, so the default settings are shown."
+  },
+  {
+    path: "/form-note-es/",
+    lang: "es",
+    unavailable: "No se puede guardar la configuración en este dispositivo.",
+    broken: "No se pudo leer la configuración guardada, así que se muestra la configuración inicial."
+  }
 ];
 const PNG = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j7XcAAAAASUVORK5CYII=",
@@ -20,13 +35,20 @@ async function openPage(browser, origin, pathname, options) {
     viewport: { width: 375, height: 812 },
     serviceWorkers: "block"
   });
-  await context.addInitScript(({ seed, failPrefix, stubHuman }) => {
+  await context.addInitScript(({ seed, failPrefix, failRemovePrefix, stubHuman }) => {
     for (const [key, value] of Object.entries(seed || {})) localStorage.setItem(key, value);
     if (failPrefix) {
       const setItem = Storage.prototype.setItem;
       Storage.prototype.setItem = function (key, value) {
         if (String(key).startsWith(failPrefix)) throw new DOMException("Quota exceeded", "QuotaExceededError");
         return setItem.call(this, key, value);
+      };
+    }
+    if (failRemovePrefix) {
+      const removeItem = Storage.prototype.removeItem;
+      Storage.prototype.removeItem = function (key) {
+        if (String(key).startsWith(failRemovePrefix)) throw new DOMException("Removal failed", "InvalidStateError");
+        return removeItem.call(this, key);
       };
     }
     if (stubHuman) {
@@ -40,6 +62,7 @@ async function openPage(browser, origin, pathname, options) {
   }, {
     seed: config.seed || {},
     failPrefix: config.failPrefix || null,
+    failRemovePrefix: config.failRemovePrefix || null,
     stubHuman: !!config.stubHuman
   });
   if (config.missingStorage) {
@@ -115,10 +138,7 @@ test("ShotFind and FormNote use shared storage without losing existing settings"
         seed: { [prefix + "aikind"]: "unknown-setting" }
       });
       try {
-        assert.equal(await broken.page.locator("#storageNotice").innerText(), await broken.page.evaluate(
-          lang => window.DTStorage.message("broken", lang),
-          form.lang
-        ));
+        assert.equal(await broken.page.locator("#storageNotice").innerText(), form.broken);
         assert.equal(await broken.page.evaluate(key => localStorage.getItem(key), prefix + "aikind"), "unknown-setting");
         assert.deepEqual(broken.errors, [], `${form.path} raised an error when reading broken settings`);
         scenarios++;
@@ -179,6 +199,29 @@ test("ShotFind and FormNote use shared storage without losing existing settings"
       await closePage(brokenRefs);
     }
 
+    const failedFaceRemoval = await openPage(browser, origin, "/ShotFind/", {
+      seed: {
+        [refKey]: JSON.stringify([{ emb: [0.1, 0.2, 0.3], thumb }]),
+        "shotfind-tour": "1"
+      },
+      failRemovePrefix: "shotfind-",
+      stubHuman: true
+    });
+    try {
+      await failedFaceRemoval.page.locator("#forgetRefs").click();
+      assert.equal(await failedFaceRemoval.page.locator("#status").innerText(),
+        "保存した顔の特徴を消せませんでした。ブラウザの閲覧データ（サイトデータ）を消すと削除できます。");
+      assert.equal(await failedFaceRemoval.page.locator("#keepRefs").isChecked(), true);
+      assert.equal(await failedFaceRemoval.page.locator("#forgetRefs").isHidden(), false);
+      assert.equal(await failedFaceRemoval.page.locator("#refs .ref").count(), 1);
+      assert.equal(await failedFaceRemoval.page.evaluate(key => localStorage.getItem(key), refKey),
+        JSON.stringify([{ emb: [0.1, 0.2, 0.3], thumb }]));
+      assert.deepEqual(failedFaceRemoval.errors, [], "ShotFind raised an error when face removal failed");
+      scenarios++;
+    } finally {
+      await closePage(failedFaceRemoval);
+    }
+
     const failedFaceSave = await openPage(browser, origin, "/ShotFind/", {
       failPrefix: "shotfind-",
       stubHuman: true
@@ -228,6 +271,6 @@ test("ShotFind and FormNote use shared storage without losing existing settings"
     await new Promise(resolve => server.close(resolve));
   }
 
-  assert.equal(scenarios, FORM_NOTES.length * 4 + 4);
+  assert.equal(scenarios, FORM_NOTES.length * 4 + 5);
   console.log(`Storage migration browser scenarios: ${scenarios}, no data loss or unexpected page errors.`);
 });
