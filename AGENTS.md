@@ -1,3 +1,4 @@
 変更の前に `CLAUDE.md` と `DUGOUTTOOLS.md` を読み、それに従ってください。
+PR を出す前に `tools/check` で `npm run check` を通してください（GitHub Actions の check も同じ確認です）。
 PR に §9 の確認結果を書いてください。
 未実施があるときはマージしないでください。

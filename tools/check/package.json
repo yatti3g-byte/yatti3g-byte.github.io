@@ -1,0 +1,12 @@
+{
+  "name": "dugouttools-check",
+  "private": true,
+  "description": "DugoutTools のリリース前の確認（DUGOUTTOOLS.md §9）を自動で行う",
+  "type": "module",
+  "scripts": {
+    "check": "node check.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}
