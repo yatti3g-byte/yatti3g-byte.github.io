@@ -1,0 +1,87 @@
+{
+  "$comment": "確認の例外。どれも理由（reason）を必ず書く。直ったら消す。allow：check（確認の種類）と page／file／view／match（メッセージに含まれる文字）で、当てはまる失敗・警告を除く。contrastExclude：コントラストを測らない部品（CSS セレクタ）。",
+  "allow": [
+    {
+      "check": "storage-key",
+      "file": "TapScore/index.html",
+      "match": "\"team-scorebook-games",
+      "reason": "§6 の移し替え：TapScore の前の名前のときの保存キー。読んで tapscore-games-v1 に移し、消す（書けなかったときだけ旧キーを使い続ける）"
+    },
+    {
+      "check": "storage-key",
+      "file": "TapScore/index.html",
+      "match": "\"scorebook-roster-v2\"",
+      "reason": "§6 の移し替え：前の版の名簿のキー。読んで tapscore-clubs-v1 に移し、消す"
+    },
+    {
+      "check": "storage-key",
+      "file": "form-note/index.html",
+      "match": "\"fn_",
+      "reason": "§6 の移し替え：FormNote の前の版のキー（fn_… / fn_en_… / fn_es-419_…）。読んで formnote-<lang>- に移し、消す"
+    },
+    {
+      "check": "storage-key",
+      "file": "form-note-en/index.html",
+      "match": "\"fn_",
+      "reason": "§6 の移し替え：FormNote の前の版のキー（fn_… / fn_en_… / fn_es-419_…）。読んで formnote-<lang>- に移し、消す"
+    },
+    {
+      "check": "storage-key",
+      "file": "form-note-es/index.html",
+      "match": "\"fn_",
+      "reason": "§6 の移し替え：FormNote の前の版のキー（fn_… / fn_en_… / fn_es-419_…）。読んで formnote-<lang>- に移し、消す"
+    },
+    {
+      "check": "storage-run",
+      "page": "/TapScore/",
+      "match": "\"team-scorebook-games",
+      "reason": "§6 の移し替え：TapScore の前の名前のときの保存キー。読んで tapscore-games-v1 に移し、消す（書けなかったときだけ旧キーを使い続ける）"
+    },
+    {
+      "check": "storage-run",
+      "page": "/TapScore/",
+      "match": "\"scorebook-roster-v2\"",
+      "reason": "§6 の移し替え：前の版の名簿のキー。読んで tapscore-clubs-v1 に移し、消す"
+    },
+    {
+      "check": "storage-run",
+      "page": "/form-note/",
+      "match": "\"fn_",
+      "reason": "§6 の移し替え：FormNote の前の版のキー（fn_… / fn_en_… / fn_es-419_…）。読んで formnote-<lang>- に移し、消す"
+    },
+    {
+      "check": "storage-run",
+      "page": "/form-note-en/",
+      "match": "\"fn_",
+      "reason": "§6 の移し替え：FormNote の前の版のキー（fn_… / fn_en_… / fn_es-419_…）。読んで formnote-<lang>- に移し、消す"
+    },
+    {
+      "check": "storage-run",
+      "page": "/form-note-es/",
+      "match": "\"fn_",
+      "reason": "§6 の移し替え：FormNote の前の版のキー（fn_… / fn_en_… / fn_es-419_…）。読んで formnote-<lang>- に移し、消す"
+    }
+  ],
+  "contrastExclude": [
+    {
+      "selector": ".linebtn",
+      "reason": "§4 の例外：LINE の緑のボタン（#06c755 に白文字）"
+    },
+    {
+      "selector": ".tcard",
+      "reason": "§4 の例外：チュートリアルのカード（地 #2f7d4f 固定・文字 #fff）"
+    },
+    {
+      "selector": "#tutcard",
+      "reason": "§4 の例外：チュートリアルのカード（地 #2f7d4f 固定・文字 #fff）"
+    },
+    {
+      "selector": "#tutbn",
+      "reason": "§4 の例外：チュートリアルのカード（地 #2f7d4f 固定・文字 #fff）"
+    },
+    {
+      "selector": ".tour-bub",
+      "reason": "§4 の例外：チュートリアルのカード（地 #2f7d4f 固定・文字 #fff）"
+    }
+  ]
+}

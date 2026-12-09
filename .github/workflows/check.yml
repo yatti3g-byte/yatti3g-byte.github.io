@@ -1,0 +1,36 @@
+# リリース前の確認（DUGOUTTOOLS.md §9）を自動で行う。くわしくは tools/check/README.md
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: tools/check
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/check/package-lock.json
+      - name: Playwright（Chromium）を入れる
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: リリース前の確認（結果はこのジョブのまとめに出る）
+        run: npm run check

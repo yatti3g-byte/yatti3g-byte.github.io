@@ -11,6 +11,7 @@
 - 頼まれたアプリのフォルダだけを変える。`DUGOUTTOOLS.md`・`CLAUDE.md`・`shared/` は頼まれたときだけ変える
 - sw.js のあるアプリは、中身を変えたら `CACHE` の版を上げる（§8）
 - §10 の項目を直したら、その行を消す（同じPRで）
+- PR を出す前に `tools/check` で `npm run check` を通す（GitHub Actions の check も同じ確認。失敗があるときはマージしない）
 - PRの説明に、変えたこと・§9 リリース前の確認の結果を書く
 - 直下の index.html（ポータル）を触るときは PORTAL.md も読む
 
