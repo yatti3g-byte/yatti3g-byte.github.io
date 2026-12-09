@@ -12,35 +12,23 @@
 <style>
     /* 色は DUGOUTTOOLS.md §4 のトークン。--tsb-* はこのアプリだけの色（暗い画面の値つき） */
     :root {
-
-
-
       --warn-border: #d4a72c;
       --radius: 12px;
       --shadow: 0 2px 8px rgba(31, 35, 40, 0.08);
       --tsb-star: #9a6700; --tsb-reason: #7c4a03; --tsb-accent-line: #a7d7b0;
       --tsb-info-bg: #f0f9ff; --tsb-info-line: #bae6fd; --tsb-info-text: #0369a1;
-
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-
-
-
         --shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
         --tsb-star: #f0c21a; --tsb-reason: #e3b341; --tsb-accent-line: #3d6b4e;
         --tsb-info-bg: #15262f; --tsb-info-line: #2c4a5a; --tsb-info-text: #7cc4ef;
-
       }
     }
     :root[data-theme="dark"] {
-
-
-
       --shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
       --tsb-star: #f0c21a; --tsb-reason: #e3b341; --tsb-accent-line: #3d6b4e;
       --tsb-info-bg: #15262f; --tsb-info-line: #2c4a5a; --tsb-info-text: #7cc4ef;
-
     }
 
     * {

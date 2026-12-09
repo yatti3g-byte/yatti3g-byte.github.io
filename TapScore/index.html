@@ -27,30 +27,18 @@
 /* Brand: same palette, type and components as the スコアブック読み取り app (warm off-white page, white cards,
    green primary, system Japanese sans). Ball/strike/out lamps keep baseball's own green/yellow/red. */
 :root{
-
   --board:var(--surface); --board-ink:var(--ink); --board-dim:var(--muted);
   --grass:#5a9a6c; --grass-in:#6aaa7b; --dirt:#cfae7e;
-
-
   --font-display:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
   --font-body:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
-
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-
     --grass:#2f6444; --grass-in:#38724f; --dirt:#927851;
-
-
-
   }
 }
 :root[data-theme="dark"]{
-
   --grass:#2f6444; --grass-in:#38724f; --dirt:#927851;
-
-
-
 }
 *{box-sizing:border-box}
 html,body{margin:0}
