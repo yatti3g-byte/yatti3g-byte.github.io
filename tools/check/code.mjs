@@ -32,16 +32,17 @@ export function readPrefixes(root) {
   const siblings = {}; // 同じアプリのほかの言語の接頭辞
   const all = new Set();
   for (const r of rows) {
-    const c = r.split("|").map(s => s.trim());
-    // | id | 名前 | 塁 | URL | 言語 | 保存キー接頭辞 | sw |
-    const folders = (c[4].match(/\/[^/\s]+\//g) || []).map(s => s.slice(1, -1));
-    const langs = c[5].split(/\s+/).filter(Boolean);
-    const raw = (c[6].match(/`([^`]+)`/) || [])[1];
-    if (!raw) continue;
+    // 行は「| id | 名前 | 塁 | URL | 言語 | 保存キー接頭辞 | sw |」。両端の | の外側の空の欄を落として、名前で取り出す
+    const [id, name, , url, lang, prefix] = r.split("|").slice(1, -1).map(s => s.trim());
+    const folders = (url.match(/\/[^/\s]+\//g) || []).map(s => s.slice(1, -1));
+    const langs = lang.split(/\s+/).filter(Boolean);
+    const raw = (prefix.match(/`([^`]+)`/) || [])[1];
+    // 読み取りをまちがえたまま、保存キーの確認が素通りにならないよう、欠けていたら止める
+    if (!folders.length || !langs.length || !raw) throw new Error(`DUGOUTTOOLS.md §2：${id} の行から URL・言語・保存キー接頭辞を読めません：${r}`);
     if (raw.includes("<lang>")) {
       // 言語版：URL の列と言語の列を、同じ順番で1対1に対応させる（/form-note/ → ja、/form-note-en/ → en …）
       // 英語のページがスペイン語のキーを使う、といった取り違えも失敗にするため
-      if (folders.length !== langs.length) throw new Error(`DUGOUTTOOLS.md §2：${c[2]} の URL（${folders.length}個）と言語（${langs.length}個）の数が合いません`);
+      if (folders.length !== langs.length) throw new Error(`DUGOUTTOOLS.md §2：${name} の URL（${folders.length}個）と言語（${langs.length}個）の数が合いません`);
       const family = langs.map(l => raw.replace("<lang>", l));
       folders.forEach((f, i) => { byFolder[f] = [family[i]]; siblings[f] = family.filter((_, j) => j !== i); all.add(family[i]); });
     } else {
@@ -49,6 +50,7 @@ export function readPrefixes(root) {
       for (const f of folders) byFolder[f] = [raw];
     }
   }
+  if (!rows.length || !all.size) throw new Error("DUGOUTTOOLS.md §2 のアプリ台帳を読めません（表の形が変わった？）");
   return { byFolder, siblings, all: [...all] };
 }
 
