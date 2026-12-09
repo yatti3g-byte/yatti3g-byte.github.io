@@ -1314,11 +1314,18 @@
     (function () {
       "use strict";
 
-      const storage = window.DTStorage.scope("tapscorebook_");
+      let storage = null;
+      let storageUnavailable = false;
+      if (window.DTStorage && typeof window.DTStorage.scope === "function") {
+        storage = window.DTStorage.scope("tapscorebook_");
+      } else {
+        storageUnavailable = true;
+      }
       const memoryStore = Object.create(null);
       let storageBroken = false;
 
       function readSafeJson(key, validator, fallback) {
+        if (!storage) return fallback;
         const result = storage.read(key, { validate: validator });
         if (result.ok) {
           memoryStore[key] = result.value;
@@ -1333,6 +1340,10 @@
 
       // 保存できたら true。できなかったら false（呼び出し側が画面で知らせる。§6）
       function writeSafeJson(key, value) {
+        if (!storage) {
+          memoryStore[key] = value;
+          return true;
+        }
         const saved = storage.write(key, value);
         if (saved) memoryStore[key] = value;
         return saved;
@@ -1834,7 +1845,9 @@
         toastTimer = setTimeout(function () { toastEl.hidden = true; }, 8000);
       }
       if (storageBroken) {
-        showToast(window.DTStorage.message("broken", "ja"));
+        showToast("保存した設定を読めなかったため、初めの状態で表示しています。");
+      } else if (storageUnavailable) {
+        showToast("この端末では設定を保存できません。");
       }
       document.getElementById("toastClose").addEventListener("click", function () {
         clearTimeout(toastTimer);

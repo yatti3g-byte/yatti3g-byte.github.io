@@ -136,3 +136,13 @@ test("message provides Japanese, English, and Spanish text", function () {
   assert.equal(typeof api.message("unknown", "unknown"), "string");
   assert.equal(api.message({ toString: function () { throw new Error("invalid kind"); } }, { toString: function () { throw new Error("invalid language"); } }), api.message("unavailable", "ja"));
 });
+
+test("TapScorebook keeps working without the shared storage module", function () {
+  const __filename = fileURLToPath(import.meta.url);
+  const html = fs.readFileSync(path.join(path.dirname(__filename), "..", "..", "TapScorebook", "index.html"), "utf8");
+  assert.match(html, /if \(window\.DTStorage && typeof window\.DTStorage\.scope === "function"\)/);
+  assert.match(html, /storageUnavailable = true/);
+  assert.match(html, /この端末では設定を保存できません。/);
+  assert.match(html, /保存した設定を読めなかったため、初めの状態で表示しています。/);
+  assert.doesNotMatch(html, /showToast\(window\.DTStorage\.message\("broken", "ja"\)\)/);
+});
