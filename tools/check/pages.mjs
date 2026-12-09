@@ -23,20 +23,69 @@ export function pagesFromSitemap(root) {
   return [...new Set(urls)].map(u => ({ url: u, path: new URL(u).pathname }));
 }
 
+// §5 の <head> の値（ある・なしは別に見る）。失敗の文を返す
+const LOCALE = { ja: "ja_JP", en: "en_US", es: "es_419" }; // §5 は ja_JP。en・es は今の言語版のページの値
+export function headValues(r, pg, prefixes) {
+  const out = [];
+  const h = r.head;
+  const isHelp = /\/help\.html$/.test(pg.path);
+  const wantType = isHelp ? "article" : "website";
+  if (h["og:type"] && h["og:type"] !== wantType) out.push(`og:type が ${h["og:type"]}（${isHelp ? "使い方ページ" : "このページ"}は ${wantType}）`);
+  if (h.charset && h.charset.toLowerCase() !== "utf-8") out.push(`charset が ${h.charset}（utf-8 にする）`);
+  // viewport：width=device-width と initial-scale=1 があればよい（動画アプリの viewport-fit=cover などは足してよい）
+  if (h.viewport) {
+    const v = h.viewport.replace(/\s+/g, "").split(",");
+    if (!v.includes("width=device-width") || !v.includes("initial-scale=1")) out.push(`viewport が「${h.viewport}」（width=device-width, initial-scale=1 を入れる）`);
+    if (v.some(x => /^(user-scalable=no|maximum-scale=1(\.0)?)$/.test(x))) out.push(`viewport が拡大を止めている：${h.viewport}`);
+  }
+  if (h["og:image:width"] && h["og:image:width"] !== "1200") out.push(`og:image:width が ${h["og:image:width"]}（1200）`);
+  if (h["og:image:height"] && h["og:image:height"] !== "630") out.push(`og:image:height が ${h["og:image:height"]}（630）`);
+  if (h["twitter:card"] && h["twitter:card"] !== "summary_large_image") out.push(`twitter:card が ${h["twitter:card"]}（summary_large_image）`);
+  const base = (r.lang || "").split("-")[0];
+  if (!r.lang) out.push("<html> に lang がない");
+  else if (h["og:locale"] && LOCALE[base] && h["og:locale"] !== LOCALE[base]) out.push(`og:locale が ${h["og:locale"]}（lang="${r.lang}" のページは ${LOCALE[base]}）`);
+  // 言語版のあるアプリ：canonical の後の hreflang（ja・en・es・x-default）が、各言語の同じページを指す
+  const folder = pg.path.split("/")[1] || "";
+  const group = prefixes.langFolders[folder];
+  if (group) {
+    const file = pg.path.slice(folder.length + 2);
+    const want = Object.fromEntries(Object.entries(group).map(([l, f]) => [l, `${SITE}/${f}/${file}`]));
+    want["x-default"] = want.ja;
+    for (const [l, href] of Object.entries(want)) {
+      const got = r.alternates.filter(a => a.hreflang === l);
+      if (!got.length) out.push(`hreflang="${l}" の alternate がない（${href}）`);
+      else if (got.some(a => a.href !== href)) out.push(`hreflang="${l}" の alternate が ${got.map(a => a.href).join("・")}（正：${href}）`);
+    }
+    for (const a of r.alternates) if (!(a.hreflang in want)) out.push(`余分な hreflang="${a.hreflang}"`);
+  }
+  return out;
+}
+
 // ページの中で動かす：head・フッター・はみ出し・コントラスト・押す所・リンク
 function inPage({ contrastExclude }) {
   const q = s => document.querySelector(s);
   const attr = (s, a) => (q(s) && q(s).getAttribute(a) || "").trim();
   const head = {
+    charset: q("meta[charset]") ? q("meta[charset]").getAttribute("charset").trim() : "",
+    viewport: attr('meta[name="viewport"]', "content"),
     title: (document.title || "").trim(),
+    "theme-color": attr('meta[name="theme-color"]', "content"),
     description: attr('meta[name="description"]', "content"),
     "og:title": attr('meta[property="og:title"]', "content"),
     "og:description": attr('meta[property="og:description"]', "content"),
     "og:url": attr('meta[property="og:url"]', "content"),
+    "og:type": attr('meta[property="og:type"]', "content"),
     "og:image": attr('meta[property="og:image"]', "content"),
+    "og:image:width": attr('meta[property="og:image:width"]', "content"),
+    "og:image:height": attr('meta[property="og:image:height"]', "content"),
+    "og:locale": attr('meta[property="og:locale"]', "content"),
+    "twitter:card": attr('meta[name="twitter:card"]', "content"),
     canonical: attr('link[rel="canonical"]', "href"),
     favicon: attr('link[rel~="icon"]', "href"),
+    "apple-touch-icon": attr('link[rel="apple-touch-icon"]', "href"),
   };
+  const lang = (document.documentElement.getAttribute("lang") || "").trim();
+  const alternates = [...document.querySelectorAll('link[rel="alternate"][hreflang]')].map(l => ({ hreflang: l.getAttribute("hreflang"), href: l.getAttribute("href") }));
   const ds = document.getElementById("dt-series");
   const footer = { exists: !!ds, filled: !!ds && ds.children.length > 0 };
   const de = document.documentElement;
@@ -134,13 +183,14 @@ function inPage({ contrastExclude }) {
 
   const links = [...document.querySelectorAll("a[href]")].map(a => a.href);
   const keys = [...(window.__dtKeys || [])];
-  return { head, footer, overflow, contrast, cstat, tap, links, keys };
+  return { head, lang, alternates, footer, overflow, contrast, cstat, tap, links, keys };
 }
 
 export async function checkPages(browser, { origin, root, pages, allow, prefixes }) {
   const findings = [];
   const add = (check, level, page, view, msg) => findings.push({ check, level, page, view, msg });
   const linkTargets = new Map(); // URL → 最初に見つけたページ
+  const imageTargets = new Map(); // og:image → ページ
   for (const pg of pages) {
     for (const v of VIEWS) {
       const ctx = await browser.newContext({ viewport: { width: v.w, height: v.h }, colorScheme: v.scheme, serviceWorkers: "block" });
@@ -183,6 +233,8 @@ export async function checkPages(browser, { origin, root, pages, allow, prefixes
           for (const [k, val] of Object.entries(r.head)) if (!val) add("head", "fail", pg.path, "", `${k} がない`);
           if (r.head["og:url"] && r.head["og:url"] !== pg.url) add("head", "fail", pg.path, "", `og:url が自分の URL とちがう：${r.head["og:url"]}（正：${pg.url}）`);
           if (r.head.canonical && r.head.canonical !== pg.url) add("head", "fail", pg.path, "", `canonical が自分の URL とちがう：${r.head.canonical}（正：${pg.url}）`);
+          for (const f of headValues(r, pg, prefixes)) add("head", "fail", pg.path, "", f);
+          if (r.head["og:image"]) imageTargets.set(r.head["og:image"], pg.path);
           if (pg.path !== "/") {
             if (!r.footer.exists) add("footer", "fail", pg.path, "", "共通フッター（#dt-series）がない");
             else if (!r.footer.filled) add("footer", "fail", pg.path, "", "共通フッター（#dt-series）が空（/shared/series.js が描いていない）");
@@ -197,6 +249,15 @@ export async function checkPages(browser, { origin, root, pages, allow, prefixes
       }
       await ctx.close();
     }
+  }
+
+  // ---- og:image の画像があるか ----
+  for (const [img, from] of imageTargets) {
+    let u;
+    try { u = new URL(img); } catch { add("head", "fail", from, "", `og:image が URL ではない：${img}`); continue; }
+    if (u.origin !== SITE) { add("head", "fail", from, "", `og:image がこのサイトの画像ではない：${img}`); continue; }
+    const res = await fetch(origin + u.pathname);
+    if (res.status !== 200) add("head", "fail", from, "", `og:image の画像がない（${res.status}）：${img}`);
   }
 
   // ---- サイト内リンク ----

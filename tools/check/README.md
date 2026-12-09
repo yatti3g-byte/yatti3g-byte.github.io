@@ -21,7 +21,7 @@ npm run check -- --no-pages           # コードの確認だけ（ブラウザ�
 
 | 種類 | 失敗にする | 警告にする |
 |---|---|---|
-| ページ | 読み込み時のコンソールのエラー・ページのエラー／横へのはみ出し（scrollWidth ＞ 画面の幅）／サイト内のリンク先が 200 でない／`<head>` の必須項目（title・description・og:title・og:description・og:url・og:image・canonical・favicon）がない、og:url と canonical が sitemap の自分の URL とちがう／共通フッター（`#dt-series`）がない・空（ポータル以外）／文字と地のコントラストが基準未満（4.5:1、24px 以上の太字は 3:1）／実行時に使われた保存キーが §2 の接頭辞で始まらない | 押す所が 44px 未満（文の中のリンクは除く）／外部（CDN など）につながらなかった |
+| ページ | 読み込み時のコンソールのエラー・ページのエラー／横へのはみ出し（scrollWidth ＞ 画面の幅）／サイト内のリンク先が 200 でない／`<head>` の項目（下の表）がない・値がちがう／共通フッター（`#dt-series`）がない・空（ポータル以外）／文字と地のコントラストが基準未満（4.5:1、24px 以上の太字は 3:1）／実行時に使われた保存キーが §2 の接頭辞で始まらない | 押す所が 44px 未満（文の中のリンクは除く）／外部（CDN など）につながらなかった |
 | コード | 外部のスクリプトに integrity・crossorigin がない／アクセス解析・広告のドメイン／日付を `toISOString()` から作っている（`split('T')[0]`・`slice(0,10)` など）／保存キーの文字列が §2 の接頭辞で始まらない | `localStorage.getItem`・`setItem`・`JSON.parse` が try の中にない |
 
 - コントラストは、押せない状態の部品と §4 の例外（LINE の緑のボタン、チュートリアルのカード）を除きます。地が画像・グラデーションの文字は測れないので、件数だけ「参考」に出します。
@@ -29,6 +29,30 @@ npm run check -- --no-pages           # コードの確認だけ（ブラウザ�
 - 言語版のあるアプリ（FormNote）は、URL の列と言語の列を同じ順番で1対1に対応させます（`/form-note/`＝`formnote-ja-`、`/form-note-en/`＝`formnote-en-`、`/form-note-es/`＝`formnote-es-`）。ほかの言語のキーを使うと失敗です。ただし、コードの中でページの言語によって切りかえる式（`'formnote-' + LANG + '-'`）は、式からはどの言語になるか決められないので、自分の言語の候補があればよしとし、実際に使われたキーを実行時の確認で1対1に見ます。
 - 同じドメインの別のリポジトリ（`/ThinkTrace/` など）へのリンクは、公開中のページを見ます。
 - 外部につながらない環境（手元の制限など）では、CDN の読み込みの失敗を警告にします。GitHub Actions ではつながるので、本当の失敗は失敗になります。
+
+### `<head>` の確認（DUGOUTTOOLS.md §5）
+
+どれも、ないときと値がちがうときに失敗にします。
+
+| 項目 | 確かめる値 |
+|---|---|
+| `<html lang>` | あること |
+| `meta charset` | utf-8 |
+| `meta viewport` | `width=device-width` と `initial-scale=1` を含む（`viewport-fit=cover` などは足してよい）。`user-scalable=no`・`maximum-scale=1` で拡大を止めていない |
+| `title`・`meta description` | あること |
+| `meta theme-color` | あること |
+| `og:type` | 使い方ページ（`help.html`）は `article`、ほかのページは `website` |
+| `og:title`・`og:description` | あること |
+| `og:url`・`link rel="canonical"` | sitemap に書いた自分の URL と同じ |
+| `og:image` | このサイトの画像の URL で、その画像があること（200） |
+| `og:image:width`・`og:image:height` | 1200・630 |
+| `og:locale` | `lang` に合わせる：ja → `ja_JP`、en → `en_US`、es → `es_419` |
+| `twitter:card` | `summary_large_image` |
+| `link rel="icon"`（favicon）・`link rel="apple-touch-icon"` | あること |
+| `link rel="alternate" hreflang`（言語版のあるアプリだけ） | ja・en・es・x-default の4つが、各言語の同じページを指す（x-default は ja）。余分な hreflang がない |
+
+- 言語版のあるアプリと、言語ごとのフォルダは、§2 の表（URL の列と言語の列を同じ順番で対応）から読みます。
+- `<head>` の中の**順番**は見ていません。
 
 ## 例外（allow.json）
 
