@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "check": "node check.mjs",
-    "test": "node --test storage.v1.test.js"
+    "test": "node run-tests.mjs"
   },
   "devDependencies": {
     "playwright": "1.63.0"

@@ -736,6 +736,7 @@
     </div>
   </div>
 
+  <script src="/shared/datetime.v1.js"></script>
   <script>
     // =========================================================================
     // 1. 意図的練習ドリル図鑑データベース（段階1〜3＋コーチ基準＋選手声かけ）
@@ -1349,6 +1350,17 @@
     // =========================================================================
     // 端末の現地時刻の日付（YYYY-MM-DD）。toISOString は UTC なので、日本の 0:00〜8:59 は前の日になってしまう
     function todayLocal(d = new Date()) {
+      if (window.DTDateTime && typeof window.DTDateTime.todayLocal === 'function') {
+        if (d && d instanceof Date) {
+          if (typeof window.DTDateTime.toLocalDateString === 'function') {
+            return window.DTDateTime.toLocalDateString(d) || fallbackTodayLocal(d);
+          }
+        }
+        return window.DTDateTime.todayLocal() || fallbackTodayLocal(d);
+      }
+      return fallbackTodayLocal(d);
+    }
+    function fallbackTodayLocal(d = new Date()) {
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
     let appState = {
@@ -1743,10 +1755,18 @@
     // タイムテーブル計算
     // 開始時刻（分）。前後が無ければ、ローテは開始時刻から始まる（前の版と同じ）
     function startMinutes() {
+      if (window.DTDateTime && typeof window.DTDateTime.parseHHMM === 'function') {
+        const parsed = window.DTDateTime.parseHHMM(appState.startTime || '09:30');
+        if (parsed !== null) return parsed;
+      }
       const [hStr, mStr] = (appState.startTime || '09:30').split(':');
       return parseInt(hStr, 10) * 60 + parseInt(mStr, 10);
     }
     function fmtMins(m) {
+      if (window.DTDateTime && typeof window.DTDateTime.formatHHMM === 'function') {
+        const formatted = window.DTDateTime.formatHHMM(m);
+        if (formatted) return formatted;
+      }
       return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
     }
 
@@ -1756,15 +1776,11 @@
 
       const slots = [];
       for (let i = 0; i < appState.stationCount; i++) {
-        const startH = String(Math.floor(currentMins / 60)).padStart(2, '0');
-        const startM = String(currentMins % 60).padStart(2, '0');
         const endMins = currentMins + perMin;
-        const endH = String(Math.floor(endMins / 60)).padStart(2, '0');
-        const endM = String(endMins % 60).padStart(2, '0');
         slots.push({
           round: i + 1,
-          start: `${startH}:${startM}`,
-          end: `${endH}:${endM}`,
+          start: fmtMins(currentMins),
+          end: fmtMins(endMins),
           duration: perMin
         });
         currentMins = endMins;
