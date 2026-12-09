@@ -1,0 +1,27 @@
+import { spawnSync } from "node:child_process";
+
+const timezones = ["Asia/Tokyo", "UTC", "America/Los_Angeles"];
+
+for (const timezone of timezones) {
+  const result = spawnSync(process.execPath, [
+    "--test",
+    "datetime.v1.test.js",
+    "storage.v1.test.js"
+  ], {
+    cwd: process.cwd(),
+    env: { ...process.env, TZ: timezone },
+    stdio: "inherit"
+  });
+  if (result.status !== 0) process.exit(result.status || 1);
+}
+
+const browser = spawnSync(process.execPath, [
+  "--test",
+  "datetime.browser.test.js"
+], {
+  cwd: process.cwd(),
+  env: { ...process.env, TZ: "Asia/Tokyo" },
+  stdio: "inherit"
+});
+
+if (browser.status !== 0) process.exit(browser.status || 1);
