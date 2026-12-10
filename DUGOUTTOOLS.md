@@ -176,7 +176,7 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.a
 
 ## 10. 現状の差分（触るときに直す。直したら行を消す）
 - TapScore・CoachSync・PitchCount の保存処理を `shared/storage.v1.js` に置きかえる（アプリを触るときに対応）
-- CoachSync 以外の日付・時刻の置きかえ（候補：TapScoreの今日・表示期間、ほかのアプリの現地日付計算）
+- CoachSync 以外の日付・時刻の置きかえ（候補：ほかのアプリの現地日付計算）
 
 ## 11. 未決（実装しない）
 - 画像のない共有用ページを作るか

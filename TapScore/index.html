@@ -23,6 +23,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="/shared/tokens.v1.css">
+<script src="/shared/datetime.v1.js"></script>
 <script src="/shared/storage.v1.js"></script>
 <style>
 /* Brand: same palette, type and components as the スコアブック読み取り app (warm off-white page, white cards,
@@ -789,9 +790,21 @@ const LEGACY_BAK=LEGACY_LS+'.bak';
 const localStorageScope=window.DTStorage&&typeof window.DTStorage.scope==='function'?window.DTStorage.scope('tapscore-'):null;
 const SAMPLE_SEED=[3,7];
 const STORY_SEED=6973;
+const DT=window.DTDateTime;
 
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2600);}
-function today(){const d=new Date();const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+function localYmd(d){const shared=DT&&typeof DT.toLocalDateString==='function'?DT.toLocalDateString(d):'';return shared||d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function today(){const shared=DT&&typeof DT.todayLocal==='function'?DT.todayLocal():'';return shared||localYmd(new Date());}
+function addLocalDays(value,n){const shared=DT&&typeof DT.addDays==='function'?DT.addDays(value,n):'';if(shared)return shared;
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(value||'');if(!m)return '';
+  const d=new Date(+m[1],+m[2]-1,+m[3]);if(d.getFullYear()!==+m[1]||d.getMonth()!==+m[2]-1||d.getDate()!==+m[3])return '';
+  d.setDate(d.getDate()+n);return localYmd(d);}
+function localDateFromYmd(value){const shared=DT&&typeof DT.parseLocalDate==='function'?DT.parseLocalDate(value):null;if(shared)return shared;
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(value||'');if(!m)return null;
+  const d=new Date(+m[1],+m[2]-1,+m[3]);return d.getFullYear()===+m[1]&&d.getMonth()===+m[2]-1&&d.getDate()===+m[3]?d:null;}
+function localDaysBetween(from,to){const shared=DT&&typeof DT.daysBetween==='function'?DT.daysBetween(from,to):null;if(typeof shared==='number')return shared;
+  const a=/^(\d{4})-(\d{2})-(\d{2})$/.exec(from||''),b=/^(\d{4})-(\d{2})-(\d{2})$/.exec(to||'');if(!a||!b)return null;
+  return Math.round((Date.UTC(+b[1],+b[2]-1,+b[3])-Date.UTC(+a[1],+a[2]-1,+a[3]))/86400000);}
 function fmtDate(s){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?m[1]+'年'+(+m[2])+'月'+(+m[3])+'日':'';}
 // The memo line is hidden when it only repeats the two team names (the line below already shows them).
 function gameMemo(g){const n=String(g.name||'').trim(),t=g.teams||[];return (n&&t[0]&&t[1]&&n.indexOf(t[0])>=0&&n.indexOf(t[1])>=0)?'':n;}
@@ -957,7 +970,7 @@ async function openAnyFile(f){if(!f)return;let t='';try{t=await f.text();}catch(
   // それ以外は名簿（CSV）として
   ui.gid=null;ui.view='roster';ui.rd=null;render();readRosterFile(f);}
 function backupNote(){if(!ui.local)return '';const t=lastBackup(),n=unbacked();
-  const d=t?Math.floor((Date.now()-t)/864e5):-1;
+  const d=t?localDaysBetween(ymd(t),today()):-1;
   if(!n&&t)return '<p class="bknote ok">控えファイル：'+(d<=0?'今日':d+'日前')+'に作成（そのあとの変更はありません）</p>';
   if(!n)return '';
   return '<div class="bknote warn"><b>'+(t?'控えファイルを作った日（'+(d<=0?'今日':d+'日前')+'）のあと、'+n+'試合の記録が変わっています。':'まだ控えファイルがありません（'+n+'試合）。')+'</b>記録はこのスマホに自動で保存されています。スマホをなくしたときのために、控えファイルを作っておきましょう。<button class="btn primary" data-act="backup">控えファイルを作る</button></div>';}
@@ -1182,7 +1195,7 @@ function makeSample(done,o){o=o||{};
     if(Object.keys(d.r).length)e.r=d.r;g.ev.push(e);
   }
   const tid=sampleTeam();if(tid){g.rt=[tid,''];stampGame(g);}
-  if(done)g.date=o.date||(()=>{const d=new Date(Date.now()-7*864e5);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');})();
+  if(done)g.date=o.date||addLocalDays(today(),-7);
   if(o.story)g.story=true;
   const id=newId();games[id]=g;if(o.quiet){save(id);return id;}ui.gid=id;ui.tab='score';ui.redo=[];ui.luDraft=null;ui.mode='idle';save(id);
 }
@@ -1192,8 +1205,8 @@ function makeSample(done,o){o=o||{};
    追い込まれてからの空振り・三振が減り、1打席で投げさせる球が増える（結果だけでは見えない「中身の伸び」）。 */
 const STORY={n:8,from:4,seed:STORY_SEED,goal:'追い込まれたら、バットを短く持ってコンパクトに振る',
   opp:['サンプルホークス','サンプルイーグルス','サンプルホークス','サンプルライオンズ','サンプルイーグルス','サンプルホークス','サンプルライオンズ','サンプルイーグルス']};
-const ymdOf=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-function storyDates(){const out=[],t=new Date();t.setHours(0,0,0,0);for(let i=0;i<STORY.n;i++){const d=new Date(t.getTime()-((STORY.n-1-i)*7+3)*864e5);out.push(d);}return out;}
+const ymdOf=localYmd;
+function storyDates(){const out=[],t=today();for(let i=0;i<STORY.n;i++){const value=addLocalDays(t,-((STORY.n-1-i)*7+3)),d=localDateFromYmd(value);if(d)out.push(d);}return out;}
 function storyBat(after){return S=>{const two=S.s>=2;
   return after?{p:two?[['B',28],['C',3],['S',10],['F',36],['X',23]]:[['B',36],['C',22],['S',8],['F',8],['X',26]],r:[['1B',20],['2B',6],['GO',32],['FO',32],['LO',10]]}
               :{p:two?[['B',18],['C',4],['S',48],['F',10],['X',20]]:[['B',30],['C',18],['S',18],['F',10],['X',24]],r:[['1B',20],['2B',4],['GO',38],['FO',30],['LO',8]]};};}
@@ -1204,7 +1217,7 @@ function ensureStory(){
     for(let i=0;i<STORY.n;i++)makeSample(true,{seed:STORY.seed+i*7919,date:ymdOf(D[i]),opp:STORY.opp[i],name:'サンプル 第'+(i+1)+'戦',bat:storyBat(i>=STORY.from),story:true,quiet:true});
     // 5試合目の日から課題に取り組む
     const L=normClubs({clubs:clubsOut(CLUBS)}),c=L.find(x=>x.sample),pl=c&&c.teams[0].players.find(x=>x.name==='大西');
-    if(pl&&!pl.goal){pl.goal=STORY.goal;pl.gupd=D[STORY.from].getTime();saveRoster(L);}}
+    if(pl&&!pl.goal){pl.goal=STORY.goal;pl.gupd=localDateFromYmd(ymdOf(D[STORY.from])).getTime();saveRoster(L);}}
   return storyPid();}
 // 課題の前と後（打席の中身）。カルテの冒頭に、数字で一言
 function storyInsight(pid){const f=findPlayer(pid);if(!f||!f.p.gupd)return '';const from=ymd(f.p.gupd),A=playerPAs(pid),pre=A.filter(a=>a.date<from),post=A.filter(a=>a.date>=from);
@@ -1460,7 +1473,7 @@ function rosterCSV(R){
   (R.opponents||[]).forEach(o=>rows.push([OPP_MARK,'',o,'']));
   return '﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
 }
-function rosterFileName(c){const d=new Date();return '名簿_'+(c.clubName||'チーム')+'_'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'.csv';}
+function rosterFileName(c){return '名簿_'+(c.clubName||'チーム')+'_'+today().replace(/-/g,'')+'.csv';}
 function parseCSV(text){
   const rows=[];let row=[],cell='',q=false;
   for(let i=0;i<text.length;i++){const c=text[i];
@@ -2764,7 +2777,7 @@ document.addEventListener('focusout',()=>{if(ui.needRender)setTimeout(()=>{if(ui
 
 
 // 課題の期間（古い順）：これまでの課題＋今の課題。日付は YYYY-MM-DD（試合の日付と比べる）
-const ymd=ms=>{const d=new Date(ms);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+const ymd=ms=>localYmd(new Date(ms));
 const md=s=>{const m=/^\d{4}-(\d{2})-(\d{2})$/.exec(s||'');return m?(+m[1])+'/'+(+m[2]):'';};
 function goalPeriods(p){const L=(p.goalLog||[]).slice().sort((a,b)=>a.from-b.from).map(x=>({text:x.text,from:ymd(x.from),to:ymd(x.to),cur:false}));
   if(p.goal)L.push({text:p.goal,from:ymd(p.gupd||Date.now()),to:'',cur:true});return L.map((x,i)=>Object.assign(x,{n:i+1}));}
@@ -2844,7 +2857,7 @@ function splitLine(list){const ab=list.filter(a=>a.kind!=='BB'&&a.kind!=='SAC').
   return {打席:list.length,打数:ab,安打:h,打率:ab?(h/ab).toFixed(3).replace(/^0/,''):null,三振:list.filter(a=>a.kind==='K').length,四死球:list.filter(a=>a.kind==='BB').length,長打:list.filter(a=>a.xbh).length,打点:list.reduce((x,a)=>x+a.rbi,0),
     出塁率:(()=>{const bb=list.filter(a=>a.kind==='BB').length,sf=list.filter(a=>a.sf).length,d=ab+bb+sf;return d?((h+bb)/d).toFixed(3).replace(/^0/,''):null;})()};}
 function playerSplits(pid){const f=findPlayer(pid);if(!f)return null;const A=playerPAs(pid),P=A.filter(a=>a.pitched);
-  const gd=f.p.goal&&f.p.gupd?new Date(f.p.gupd):null,gs=gd?gd.getFullYear()+'-'+String(gd.getMonth()+1).padStart(2,'0')+'-'+String(gd.getDate()).padStart(2,'0'):'';
+  const gs=f.p.goal&&f.p.gupd?ymd(f.p.gupd):'';
   const gids=[...new Set(A.map(a=>a.gid))],recent=new Set(gids.slice(0,5));
   const o={全打席:splitLine(A),
     直近5試合:splitLine(A.filter(a=>recent.has(a.gid))),それより前:splitLine(A.filter(a=>!recent.has(a.gid))),
