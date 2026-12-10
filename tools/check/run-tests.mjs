@@ -20,7 +20,8 @@ const browser = spawnSync(process.execPath, [
   "datetime.browser.test.js",
   "pitchcount.datetime.browser.test.js",
   "storage-migration.browser.test.js",
-  "tapscore.storage.browser.test.js"
+  "tapscore.storage.browser.test.js",
+  "tapscore.datetime.browser.test.js"
 ], {
   cwd: process.cwd(),
   env: { ...process.env, TZ: "Asia/Tokyo" },
