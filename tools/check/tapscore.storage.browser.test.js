@@ -60,7 +60,7 @@ async function openPage(browser, url, options = {}) {
     viewport: { width: 375, height: 812 },
     serviceWorkers: "block"
   });
-  await context.addInitScript(({ seed, failKey, failOnceKey }) => {
+  await context.addInitScript(({ seed, failKey, failOnceKey, failRemoveKey }) => {
     Date.now = () => 1796896800000;
     Math.random = () => 0.123456789;
     for (const [key, value] of Object.entries(seed || {})) localStorage.setItem(key, value);
@@ -82,10 +82,18 @@ async function openPage(browser, url, options = {}) {
         return originalSetItem.call(this, key, value);
       };
     }
+    if (failRemoveKey) {
+      const originalRemoveItem = Storage.prototype.removeItem;
+      Storage.prototype.removeItem = function (key) {
+        if (key === failRemoveKey) throw new DOMException("Removal failed", "InvalidStateError");
+        return originalRemoveItem.call(this, key);
+      };
+    }
   }, {
     seed: options.seed || {},
     failKey: options.failKey || null,
-    failOnceKey: options.failOnceKey || null
+    failOnceKey: options.failOnceKey || null,
+    failRemoveKey: options.failRemoveKey || null
   });
   if (options.missingModule) {
     await context.route("**/shared/storage.v1.js", route => route.fulfill({
@@ -369,6 +377,23 @@ test("TapScore storage migration matches main for real operations and recovery c
     });
     scenarios++;
 
+    await runPair(browser, urls, {
+      seed: {
+        [GAME_KEY]: JSON.stringify(game()),
+        "team-scorebook-games.bak": legacyBackup
+      },
+      failRemoveKey: "team-scorebook-games.bak"
+    }, async page => {
+      await page.locator('[data-act="open"]').first().click();
+      await page.locator('[data-act="pitch"][data-k="B"]').click();
+      await page.locator(".banner").filter({
+        hasText: "以前の記録を新しい保存先へ移せませんでした"
+      }).waitFor();
+      assert.equal(await page.evaluate(() => localStorage.getItem("team-scorebook-games.bak")), legacyBackup);
+      return snapshot(page);
+    });
+    scenarios++;
+
     const legacyGames = JSON.stringify(game("legacy-game", "Legacy game", 3));
     await runPair(browser, urls, { seed: { "team-scorebook-games": legacyGames } }, async page => {
       await page.waitForFunction(key => localStorage.getItem(key) !== null, GAME_KEY);
@@ -412,7 +437,7 @@ test("TapScore storage migration matches main for real operations and recovery c
     }, snapshot);
     scenarios++;
 
-    assert.equal(scenarios, 15, "unexpected comparison scenario count");
+    assert.equal(scenarios, 16, "unexpected comparison scenario count");
     console.log(`TapScore: ${scenarios} paired scenarios; storage, screen, and screenshot differences: 0.`);
   } finally {
     await browser.close();

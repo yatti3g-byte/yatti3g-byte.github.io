@@ -908,7 +908,7 @@ function saveLocal(){
     retryN=0;setSave('ok');
     const now=Date.now();if(now-(ui.bakAt||0)>5*60000){try{if(!writeStoredJson(BAK,{at:now,games}))throw new Error('backup');ui.bakAt=now;
       // The old backup key is outside the TapScore namespace and is removed only after the new copy verifies.
-      if(BAK!==LEGACY_BAK)removeRawKey(LEGACY_BAK);}catch(e){if(BAK!==LEGACY_BAK)ui.migrationFailed=true;}}
+      if(BAK!==LEGACY_BAK&&!removeRawKey(LEGACY_BAK))ui.migrationFailed=true;}catch(e){if(BAK!==LEGACY_BAK)ui.migrationFailed=true;}}
     return true;
   }catch(e){setSave('error');retryLater();return false;}
 }
