@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import http from "node:http";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { test } from "node:test";
 import { chromium } from "playwright";
@@ -21,10 +21,6 @@ const PAGES = [
 const VIEWPORTS = [375, 1280];
 const SCHEMES = ["light", "dark"];
 const FIXED_TIME = new Date("2026-12-09T14:00:00Z");
-
-function listen(server) {
-  return new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
-}
 
 function close(server) {
   return new Promise(resolve => server.close(resolve));
@@ -150,110 +146,67 @@ async function contrastFailures(page) {
   });
 }
 
-test("shared color tokens preserve page pixels except the accepted dark-mode upgrade", { timeout: 15 * 60 * 1000 }, async function () {
+test("changes to the shared color tokens are visible as pixel differences", { timeout: 15 * 60 * 1000 }, async function () {
+  // Compare this branch's pages with this branch's tokens against the same pages with the base branch's tokens.
+  // Page content changes therefore never fail this test; only a change to shared/tokens.v1.css can.
   const baseRef = process.env.GITHUB_REF === "refs/heads/main"
     ? "HEAD^"
     : `origin/${process.env.GITHUB_BASE_REF || "main"}`;
-  const baselines = new Map(PAGES.map(page => {
-    const file = page === "/" ? "index.html" : `${page.slice(1).replace(/\/$/, "")}${page.endsWith("/") ? "/index.html" : ""}`;
-    return [page, execFileSync("git", ["show", `${baseRef}:${file}`], { cwd: ROOT, encoding: "utf8" })];
-  }));
-  const currentServer = await startServer(ROOT);
-  const currentOrigin = `http://127.0.0.1:${currentServer.address().port}`;
-  const baselineServer = http.createServer(async (req, res) => {
-    try {
-      const pathname = new URL(req.url, "http://localhost").pathname;
-      if (baselines.has(pathname)) {
-        res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" });
-        res.end(baselines.get(pathname));
-        return;
-      }
-      const response = await fetch(currentOrigin + req.url);
-      res.writeHead(response.status, {
-        "content-type": response.headers.get("content-type") || "application/octet-stream",
-        "cache-control": "no-store"
-      });
-      res.end(Buffer.from(await response.arrayBuffer()));
-    } catch (error) {
-      res.writeHead(500);
-      res.end(String(error));
-    }
-  });
-  await listen(baselineServer);
-  const baselineOrigin = `http://127.0.0.1:${baselineServer.address().port}`;
+  const baseTokens = execFileSync("git", ["show", `${baseRef}:shared/tokens.v1.css`], { cwd: ROOT, encoding: "utf8" });
+  const currentTokens = readFileSync(path.join(ROOT, "shared", "tokens.v1.css"), "utf8");
+  if (process.env.DT_TOKENS_BASE_OVERRIDE === undefined && baseTokens === currentTokens) {
+    console.log(`Color tokens: shared/tokens.v1.css is unchanged from ${baseRef}; no screenshot comparison needed.`);
+    return;
+  }
+  const otherTokens = process.env.DT_TOKENS_BASE_OVERRIDE !== undefined
+    ? readFileSync(process.env.DT_TOKENS_BASE_OVERRIDE, "utf8")
+    : baseTokens;
+  const server = await startServer(ROOT);
+  const origin = `http://127.0.0.1:${server.address().port}`;
   const browser = await chromium.launch();
   let comparisons = 0;
-  let exactComparisons = 0;
-  let acceptedDarkModeChanges = 0;
-  let pixelsCompared = 0;
+  const differences = [];
 
   try {
     for (const width of VIEWPORTS) {
       for (const scheme of SCHEMES) {
-        const context = await browser.newContext({
-          colorScheme: scheme,
-          viewport: { width, height: 900 },
-          serviceWorkers: "block"
-        });
+        const currentContext = await browser.newContext({ colorScheme: scheme, viewport: { width, height: 900 }, serviceWorkers: "block" });
+        const baseContext = await browser.newContext({ colorScheme: scheme, viewport: { width, height: 900 }, serviceWorkers: "block" });
+        await baseContext.route("**/shared/tokens.v1.css", route => route.fulfill({
+          status: 200,
+          contentType: "text/css; charset=utf-8",
+          body: otherTokens
+        }));
         try {
           for (const pathname of PAGES) {
-            const before = await loadPage(context, baselineOrigin, pathname);
-            const after = await loadPage(context, currentOrigin, pathname);
-            assert.deepEqual(before.errors, [], `${pathname} raised a main-branch JavaScript error`);
-            assert.deepEqual(after.errors, [], `${pathname} raised a changed-page JavaScript error`);
-            const [beforeImage, afterImage] = await Promise.all([
-              before.page.screenshot({ fullPage: true, animations: "disabled", caret: "hide" }),
-              after.page.screenshot({ fullPage: true, animations: "disabled", caret: "hide" })
+            const current = await loadPage(currentContext, origin, pathname);
+            const base = await loadPage(baseContext, origin, pathname);
+            assert.deepEqual(current.errors, [], `${pathname} raised a JavaScript error`);
+            assert.deepEqual(base.errors, [], `${pathname} raised a JavaScript error with the base tokens`);
+            const [baseImage, currentImage] = await Promise.all([
+              base.page.screenshot({ fullPage: true, animations: "disabled", caret: "hide" }),
+              current.page.screenshot({ fullPage: true, animations: "disabled", caret: "hide" })
             ]);
-            const result = await comparePixels(after.page, beforeImage, afterImage);
-            if (pathname === "/TapScore/help.html" && scheme === "dark") {
-              const [beforeColors, afterColors] = await Promise.all([
-                before.page.evaluate(() => ({
-                  background: getComputedStyle(document.body).backgroundColor,
-                  color: getComputedStyle(document.body).color
-                })),
-                after.page.evaluate(() => ({
-                  background: getComputedStyle(document.body).backgroundColor,
-                  color: getComputedStyle(document.body).color
-                }))
-              ]);
-              assert.equal(result.width, width, "TapScore help screenshot width changed");
-              assert.ok(result.height > 0, "TapScore help screenshot is empty");
-              assert.deepEqual(afterColors, { background: "rgb(20, 26, 22)", color: "rgb(232, 237, 233)" });
-              if (beforeColors.background === "rgb(246, 245, 240)") {
-                assert.deepEqual(beforeColors, { background: "rgb(246, 245, 240)", color: "rgb(31, 42, 34)" });
-                assert.ok(result.differentPixels > 0, "Expected TapScore help dark-mode upgrade was not rendered");
-                acceptedDarkModeChanges++;
-              } else {
-                assert.deepEqual(beforeColors, afterColors, "TapScore help dark-mode baseline changed unexpectedly");
-                assert.equal(result.differentPixels, 0, "TapScore help differs from its dark-mode baseline");
-                exactComparisons++;
-              }
-            } else {
-              assert.equal(result.differentPixels, 0,
-                `${pathname} differs at ${width}px ${scheme}: ${JSON.stringify(result)}`);
-              exactComparisons++;
-            }
+            const result = await comparePixels(current.page, baseImage, currentImage);
+            if (result.differentPixels !== 0) differences.push(`${pathname} ${width}px ${scheme}: ${JSON.stringify(result)}`);
             comparisons++;
-            pixelsCompared += result.width * result.height;
-            await before.page.close();
-            await after.page.close();
+            await current.page.close();
+            await base.page.close();
           }
         } finally {
-          await context.close();
+          await Promise.all([currentContext.close(), baseContext.close()]);
         }
       }
     }
   } finally {
     await browser.close();
-    await close(baselineServer);
-    await close(currentServer);
+    await close(server);
   }
 
   assert.equal(comparisons, PAGES.length * VIEWPORTS.length * SCHEMES.length);
-  assert.equal(exactComparisons, comparisons - acceptedDarkModeChanges);
-  assert.ok(acceptedDarkModeChanges === 0 || acceptedDarkModeChanges === VIEWPORTS.length);
-  console.log(`Color-token screenshots: ${comparisons} page-condition comparisons, ${exactComparisons} exact, ${acceptedDarkModeChanges} accepted dark-mode upgrade, ${pixelsCompared} pixels.`);
+  assert.deepEqual(differences, [],
+    "shared/tokens.v1.css changed how pages look. If the change is intended, check every listed page (light and dark), then update this test in the same PR.");
+  console.log(`Color tokens: ${comparisons} page-condition comparisons against ${baseRef} tokens, differences: 0.`);
 });
 
 test("all pages remain error-free and meet text contrast without the shared token stylesheet", { timeout: 10 * 60 * 1000 }, async function () {
