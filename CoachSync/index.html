@@ -3128,8 +3128,13 @@
     async function sendAiQuestion() {
       const text = document.getElementById('ai-text').value;
       const done = document.getElementById('ai-done');
-      // 共有はコピーの完了を待たず、ボタンを押したその流れの中で始める
-      // （コピーを待つと iPhone の Safari で共有の画面が開かないことがある）
+      // コピーを先に始め（await しない）、そのすぐあとに共有を始める
+      // （TapScore・PitchCount と同じ順。共有を先に呼ぶと、ブラウザの
+      // 「ボタンを押した直後」の扱いを使い切り、iPhone の Safari で
+      // コピーが失敗することがある。共有はコピーの完了を待たない）
+      const copiedPromise = (window.DTShare && typeof window.DTShare.copy === 'function')
+        ? window.DTShare.copy(text)
+        : copyPlain(text);
       let shareResult;
       if (window.DTShare && typeof window.DTShare.share === 'function') {
         shareResult = window.DTShare.share({ title: 'CoachSync：練習計画の相談', text });
@@ -3144,9 +3149,6 @@
       } else {
         shareResult = Promise.resolve('unsupported');
       }
-      const copiedPromise = (window.DTShare && typeof window.DTShare.copy === 'function')
-        ? window.DTShare.copy(text)
-        : copyPlain(text);
       const result = await shareResult;
       const copied = await copiedPromise;
       done.hidden = false;
