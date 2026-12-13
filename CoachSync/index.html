@@ -10,6 +10,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="coachsync.css">
   <link rel="stylesheet" href="/shared/tokens.v1.css">
+  <script src="/shared/share.v1.js"></script>
 <style>
     /* 本体の幅（DUGOUTTOOLS.md §4：PC でも max 540px） */
     .cs-wrap{max-width:540px}
@@ -3113,6 +3114,7 @@
     }
     function closeAiModal() { document.getElementById('ai-modal').classList.add('hidden'); }
     // クリップボードにコピー（使えなければ選択してコピー）。成功したら true
+    // shared/share.v1.js が読み込めないときの予備（今までのコピー処理）
     async function copyPlain(text) {
       try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; } } catch (e) {}
       const ta = document.createElement('textarea');
@@ -3125,15 +3127,33 @@
     }
     async function sendAiQuestion() {
       const text = document.getElementById('ai-text').value;
-      const copied = await copyPlain(text);
       const done = document.getElementById('ai-done');
-      if (navigator.share) {
-        try { await navigator.share({ title: 'CoachSync：練習計画の相談', text }); } catch (e) { /* 閉じたときも、コピーは済んでいる */ }
+      // 共有はコピーの完了を待たず、ボタンを押したその流れの中で始める
+      // （コピーを待つと iPhone の Safari で共有の画面が開かないことがある）
+      let shareResult;
+      if (window.DTShare && typeof window.DTShare.share === 'function') {
+        shareResult = window.DTShare.share({ title: 'CoachSync：練習計画の相談', text });
+      } else if (navigator.share) {
+        // shared/share.v1.js が読み込めないときの予備（今までの共有処理）
+        try {
+          shareResult = navigator.share({ title: 'CoachSync：練習計画の相談', text })
+            .then(() => 'shared', (e) => (e && e.name === 'AbortError' ? 'cancelled' : 'failed'));
+        } catch (e) {
+          shareResult = Promise.resolve(e && e.name === 'AbortError' ? 'cancelled' : 'failed');
+        }
+      } else {
+        shareResult = Promise.resolve('unsupported');
       }
+      const copiedPromise = (window.DTShare && typeof window.DTShare.copy === 'function')
+        ? window.DTShare.copy(text)
+        : copyPlain(text);
+      const result = await shareResult;
+      const copied = await copiedPromise;
       done.hidden = false;
       done.textContent = copied
-        ? (navigator.share
+        ? ((result === 'shared' || result === 'cancelled')
           ? '質問文をコピーしました。共有の画面でAIアプリを選ぶか、AIアプリを開いて貼り付けて送ってください。'
+          // 共有がない端末と、共有が開けなかった（failed）ときは同じ文
           : '質問文をコピーしました。AIアプリ（チャット）を開いて、入力欄に貼り付けて送ってください。')
         : 'コピーできませんでした。上の質問文を長押し（PCはドラッグ）して選び、コピーしてください。';
       showToast(copied ? '質問文をコピーしました' : 'コピーできませんでした。質問文を選んでコピーしてください', !copied);

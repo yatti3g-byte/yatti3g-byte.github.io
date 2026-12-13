@@ -25,6 +25,7 @@
 {"@context":"https://schema.org","@type":"WebApplication","name":"PitchCount","alternateName":"少年野球の球数カウンター","url":"https://yatti3g-byte.github.io/PitchCount/","applicationCategory":"SportsApplication","operatingSystem":"Web","inLanguage":"ja","description":"少年野球の投手の球数を数え、団体の球数制限に合わせて残りの球数と次に投げられる日を計算する無料のWebアプリ。","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"isPartOf":{"@type":"CreativeWorkSeries","name":"DugoutTools"}}
 </script>
 <link rel="stylesheet" href="/shared/tokens.v1.css">
+<script src="/shared/share.v1.js"></script>
 <style>
 /* VOICE: a quiet bench tool, same family as TapScore / FormNote / ShotFind.
    IDEA: the manager's pitch-count card: one big counter, a board of who can pitch today.
@@ -501,6 +502,7 @@ function consultHTML(){
   return h;
 }
 function cqRefresh(){save();if(ui.cqEdited==null){const t=$('#cq-text');if(t)t.value=cqText();}}
+// shared/share.v1.js が読み込めないときの予備（今までのコピー処理）
 async function copyText(t){
   try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(t);return true;}}catch(e){}
   try{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);
@@ -508,10 +510,16 @@ async function copyText(t){
 function cqSend(){
   const o=cq();if(o.q==='free'&&!String(o.free||'').trim()&&ui.cqEdited==null){toast('相談したいことを書いてください');return;}
   if(o.q!=='free'&&!o.games.length){toast('予定の試合を入れてください');return;}
-  const ta=$('#cq-text'),t=ta?ta.value:cqText(),cp=copyText(t),say=m=>{ui.cqMsg=m;const e=$('.consult .aimsg');if(e)e.textContent=m;};
+  const ta=$('#cq-text'),t=ta?ta.value:cqText(),cp=(window.DTShare&&typeof window.DTShare.copy==='function')?window.DTShare.copy(t):copyText(t),say=m=>{ui.cqMsg=m;const e=$('.consult .aimsg');if(e)e.textContent=m;};
   const inFrame=window.self!==window.top;
   // TapScore と同じ：共有画面（AIアプリを選ぶ）だけ。共有画面がない環境ではコピーして貼ってもらう
+  // iframe の中では共有しない（今までどおり）。共有はボタンを押したその流れの中で始める
   if(!inFrame&&navigator.share){
+    if(window.DTShare&&typeof window.DTShare.share==='function'){window.DTShare.share({text:t}).then(async r=>{
+      if(r==='shared')say((await cp)?'質問文はコピー済みです。AIアプリに文章が入っていないときは、貼り付けてください。':'');
+      else if(r==='cancelled')say((await cp)?'質問文をコピーしました。':'');
+      else say((await cp)?'質問文をコピーしました。AIアプリに貼り付けてください。':'質問文を長押しでコピーして、AIアプリに貼り付けてください。');});return;}
+    // shared/share.v1.js が読み込めないときの予備（今までの共有処理）
     navigator.share({text:t}).then(async()=>say((await cp)?'質問文はコピー済みです。AIアプリに文章が入っていないときは、貼り付けてください。':''),
       async e=>{if(e&&e.name==='AbortError'){say((await cp)?'質問文をコピーしました。':'');return;}say((await cp)?'質問文をコピーしました。AIアプリに貼り付けてください。':'質問文を長押しでコピーして、AIアプリに貼り付けてください。');});return;}
   cp.then(ok=>say(ok?'質問文をコピーしました。AIアプリ（ChatGPT・Claudeなど）に貼り付けてください。':'質問文を選んでコピーし、AIアプリに貼り付けてください。'));

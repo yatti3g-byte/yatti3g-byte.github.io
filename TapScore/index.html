@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="/shared/tokens.v1.css">
 <script src="/shared/datetime.v1.js"></script>
 <script src="/shared/storage.v1.js"></script>
+<script src="/shared/share.v1.js"></script>
 <style>
 /* Brand: same palette, type and components as the スコアブック読み取り app (warm off-white page, white cards,
    green primary, system Japanese sans). Ball/strike/out lamps keep baseball's own green/yellow/red. */
@@ -2652,9 +2653,16 @@ const acts={
   'p-sq'(el){ui.pv.sq=el.dataset.v;ui.trBi=ui.trPi=null;render();},
   cq(el){const f=$('#cq-free');if(f)ui.cq.free=f.value;ui.cq.q=el.dataset.v;ui.cq.edited=null;ui.cqMsg='';render();if(el.dataset.v==='free'){const t=$('#cq-free');if(t)t.focus();}},
   'cq-send'(){const f=$('#cq-free');if(f){ui.cq.free=f.value;if(ui.cqBuild&&ui.cq.edited==null)ui.cqText=ui.cqBuild();}if(ui.cq.q==='free'&&!String(ui.cq.free||'').trim()){toast('相談したいことを書いてください');return;}
-    const ta=$('#cq-text'),t=ta?ta.value:(ui.cqText||''),cp=copyText(t),say=m=>{ui.cqMsg=m;const e=$('.consult .aimsg');if(e)e.textContent=m;};
+    const ta=$('#cq-text'),t=ta?ta.value:(ui.cqText||''),cp=(window.DTShare&&typeof window.DTShare.copy==='function')?window.DTShare.copy(t):copyText(t),say=m=>{ui.cqMsg=m;const e=$('.consult .aimsg');if(e)e.textContent=m;};
     const canSend=!!navigator.share&&!(window.claude&&window.claude.use)&&matchMedia('(pointer:coarse)').matches;
-    if(canSend){navigator.share({text:t}).then(async()=>say((await cp)?'質問文はコピー済みです。AIアプリに文章が入っていないときは、貼り付けてください。':''),
+    if(canSend){
+      // 共有はボタンを押したその流れの中で始める（コピーの完了を待たない）
+      if(window.DTShare&&typeof window.DTShare.share==='function'){window.DTShare.share({text:t}).then(async r=>{
+        if(r==='shared')say((await cp)?'質問文はコピー済みです。AIアプリに文章が入っていないときは、貼り付けてください。':'');
+        else if(r==='cancelled')say((await cp)?'質問文をコピーしました。':'');
+        else say((await cp)?'質問文をコピーしました。AIアプリに貼り付けてください。':'質問文を長押しでコピーして、AIアプリに貼り付けてください。');});return;}
+      // shared/share.v1.js が読み込めないときの予備（今までの共有処理）
+      navigator.share({text:t}).then(async()=>say((await cp)?'質問文はコピー済みです。AIアプリに文章が入っていないときは、貼り付けてください。':''),
         async e=>{if(e&&e.name==='AbortError'){say((await cp)?'質問文をコピーしました。':'');return;}say((await cp)?'質問文をコピーしました。AIアプリに貼り付けてください。':'質問文を長押しでコピーして、AIアプリに貼り付けてください。');});return;}
     // パソコン：文章が入った状態でChatGPTを開く（長い文章も渡せる「#?q=」の形）
     const w=window.open('https://chatgpt.com/#?q='+encodeURIComponent(t),'_blank');if(w){try{w.opener=null;}catch(e){}}
@@ -3199,6 +3207,7 @@ function teamConsultText(teamId,o){
 function teamConsultHTML(teamId){if(!teamLines(teamId).length)return '';
   return consultBox('team',teamId,TQ,o=>teamConsultText(teamId,o),'質問とこのチームの全試合の記録（試合ごとの結果・回ごとの得失点・場面別の打撃・選手ごと・投手ごと）をまとめた相談用の文章を作ります。',
     '渡すのは、このチームの試合の記録と、チーム名・相手チーム名です。打席ごとの細かい経過は入れず、集計だけを渡します。','例：後攻の試合で負けが多いのはなぜ？');}
+// shared/share.v1.js が読み込めないときの予備（今までのコピー処理）
 async function copyText(t){
   try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(t);return true;}}catch(e){}
   try{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);
