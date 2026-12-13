@@ -49,7 +49,11 @@
     { name: 'TapScorebook', path: '/TapScorebook/', langs: ['ja'],
       ja: '迷ったプレーの記号と書き方を、場面から引けるガイド',
       en: 'Look up how to mark tricky plays in a scorebook, by situation',
-      es: 'Busca cómo anotar jugadas difíciles en el scorebook, por situación' }
+      es: 'Busca cómo anotar jugadas difíciles en el scorebook, por situación' },
+    { name: 'BaseballDecode', path: '/BaseballDecode/', langs: ['ja'],
+      ja: '指導の言葉を、体の動きと練習に訳す野球用語辞典',
+      en: 'Turns coaching phrases into body movements and drills',
+      es: 'Traduce las frases de los entrenadores a movimientos y ejercicios' }
   ];
 
   // §1 の文言

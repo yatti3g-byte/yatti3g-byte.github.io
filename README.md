@@ -8,7 +8,9 @@
 
 ---
 
-## 収録アプリ一覧（全8アプリ）
+## 収録アプリ一覧（全9アプリ）
+
+※FormNoteの日本語・英語・スペイン語版を別々に数えた数です。DUGOUTTOOLS.md §2の台帳では7アプリです。
 
 | アプリ名 | ジャンル | 対象 | 概要 | 公開URL | ディレクトリ |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -20,6 +22,7 @@
 | **FormNote Español** | フォーム分析 | スペイン語圏ユーザー | スペイン語でフォーム比較・確認を支援 | https://yatti3g-byte.github.io/form-note-es/ | `form-note-es/` |
 | **ShotFind** | 写真検索 | 保護者 | チーム写真から子どもの写真を素早く探す | https://yatti3g-byte.github.io/ShotFind/ | `ShotFind/` |
 | **CoachSync** | 練習計画 | 指導者 | 練習メニュー・時間配分・グループ編成を整理 | https://yatti3g-byte.github.io/CoachSync/ | `CoachSync/` |
+| **BaseballDecode** | 用語辞典 | 選手・保護者・指導者 | 指導の言葉を、体の動き・図・今日やる練習に訳す | https://yatti3g-byte.github.io/BaseballDecode/ | `BaseballDecode/` |
 
 ---
 

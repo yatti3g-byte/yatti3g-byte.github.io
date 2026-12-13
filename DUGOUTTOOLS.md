@@ -1,4 +1,4 @@
-# DugoutTools 共通仕様 v40（2026-12-13）
+# DugoutTools 共通仕様 v41（2026-12-13）
 
 リポジトリ `yatti3g-byte.github.io` の直下に置く。各アプリは直下のフォルダ（フォルダ名＝URLのパス。変えない）。アプリ固有の仕様と矛盾したらアプリ固有を優先し、その差分を §10 に書き足す。
 MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存データ・ファイル形式は壊さない（変えるときは移行処理を付ける）。
@@ -26,6 +26,7 @@ MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存�
 | shotfind | ShotFind | 本塁 | /ShotFind/ | ja | `shotfind-` | なし |
 | coachsync | CoachSync | なし | /CoachSync/ | ja | `coachsync_` | なし |
 | tapscorebook | TapScorebook | なし | /TapScorebook/ | ja | `tapscorebook_` | なし |
+| baseballdecode | BaseballDecode | なし | /BaseballDecode/ | ja | `baseballdecode-` | なし |
 
 一言説明（全ページ同じ文。MUST）：
 | 名前 | ja | 短い形（狭い場所だけ） | en | es |
@@ -36,6 +37,7 @@ MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存�
 | ShotFind | チームの試合写真から、わが子の写真を探す | わが子の写真探し | Find photos of your child in team game photos | Encuentra las fotos de tu hijo entre las fotos del equipo |
 | CoachSync | 同時に進める練習メニューを組み立てる | 練習メニュー作り | Plan practice drills that run at the same time | Organiza ejercicios de práctica que se hacen al mismo tiempo |
 | TapScorebook | 迷ったプレーの記号と書き方を、場面から引けるガイド | スコアの書き方 | Look up how to mark tricky plays in a scorebook, by situation | Busca cómo anotar jugadas difíciles en el scorebook, por situación |
+| BaseballDecode | 指導の言葉を、体の動きと練習に訳す野球用語辞典 | 野球用語の翻訳 | Turns coaching phrases into body movements and drills | Traduce las frases de los entrenadores a movimientos y ejercicios |
 - en/es のページで日本語だけのアプリには「(Japanese only)」「(solo en japonés)」を添える。en/es の文はネイティブ未確認
 - 一覧では表示中のアプリ自身を太字・リンクなしにする
 - 対象外：ScoreScan（claude.ai 内のみで動くため一覧に入れない）
@@ -177,6 +179,7 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.a
 ## 10. 現状の差分（触るときに直す。直したら行を消す）
 - TapScore・CoachSync・PitchCount の保存処理を `shared/storage.v1.js` に置きかえる（アプリを触るときに対応）
 - CoachSync 以外の日付・時刻の置きかえ（候補：ほかのアプリの現地日付計算）
+- BaseballDecode のカード本文は辞典としての文体（常体・長文）で、§9の「です・ます。短く」と差がある（触るときに少しずつ合わせる）
 
 ## 11. 未決（実装しない）
 - 画像のない共有用ページを作るか
