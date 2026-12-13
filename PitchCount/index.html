@@ -642,7 +642,12 @@ document.addEventListener('click',async e=>{
   else if(a==='finish'){const L=D.live;
     confirmSheet('試合終了にしますか？（記録は履歴に残ります）','試合終了',()=>{const t=gameText(L);D.live=null;save();ui.view='board';ui.date=L.date;render();if(D.outings.some(o=>o.sid===L.id))shareSheet(t);});}
   else if(a==='shareBoard')shareSheet(boardText(ui.date));
-  else if(a==='copy'){try{await navigator.clipboard.writeText(ui.sheet.text);toast('コピーしました');}catch(_){const t=$('#sheet textarea');t.select();toast('文字を選びました。長押しでコピーしてください');}}
+  else if(a==='copy'){const t=$('#sheet textarea');
+    if(window.DTShare&&typeof window.DTShare.copy==='function'){
+      // コピーできなかったときは、シートの文字を選んだまま残す（長押しでコピーできるように）
+      const ok=await window.DTShare.copy(ui.sheet.text,{fallbackElement:t});
+      toast(ok?'コピーしました':'文字を選びました。長押しでコピーしてください');
+    }else{try{await navigator.clipboard.writeText(ui.sheet.text);toast('コピーしました');}catch(_){t.select();toast('文字を選びました。長押しでコピーしてください');}}}
   else if(a==='close')closeSheet();
   else if(a==='yes'){const f=ui.sheet&&ui.sheet.fn;closeSheet();f&&f();}
   else if(a==='editp'){const p=pl(id);ui.sheet={pid:id};
@@ -661,9 +666,17 @@ document.addEventListener('click',async e=>{
   else if(a==='delo'){const oid=ui.sheet.oid;confirmSheet('この登板を削除しますか？','削除する',()=>{const o=D.outings.find(x=>x.id===oid);D.outings=D.outings.filter(x=>x.id!==oid);if(D.live&&o)D.live.hist=D.live.hist.filter(x=>x!==o.pid||o.sid!==D.live.id);save();render();},true);}
   else if(a==='export'){const txt=JSON.stringify({app:'PitchCount',v:1,at:Date.now(),data:D}),name='pitchcount-'+today()+'.json';
     // スマホ：TapScore と同じく共有画面（Googleドライブ・iCloud・LINEのKeepなど）へ送る
-    if(window.self===window.top&&navigator.canShare&&matchMedia('(pointer:coarse)').matches){try{const f=new File([txt],name,{type:'application/json'});
-      if(navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'PitchCountの控え'});toast('控えのファイルを送りました。ドライブやLINEのKeepなどに保存しておいてください');}
-        catch(e2){if(!(e2&&e2.name==='AbortError'))toast('送れませんでした。もう一度お試しください');}return;}}catch(_){}}
+    // iframe の中では共有しない・タッチ端末だけ共有（今までどおりの判定）
+    if(window.self===window.top&&matchMedia('(pointer:coarse)').matches){const f=new File([txt],name,{type:'application/json'});
+      if(window.DTShare&&typeof window.DTShare.share==='function'){
+        const r=await window.DTShare.share({files:[f],title:'PitchCountの控え'});
+        if(r==='shared'){toast('控えのファイルを送りました。ドライブやLINEのKeepなどに保存しておいてください');return;}
+        if(r==='cancelled')return;
+        if(r==='failed'){toast('送れませんでした。もう一度お試しください');return;}
+        // unsupported（共有がない・canShare が false）は今までどおりファイル保存に進む
+      }else if(navigator.canShare){try{
+        if(navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'PitchCountの控え'});toast('控えのファイルを送りました。ドライブやLINEのKeepなどに保存しておいてください');}
+          catch(e2){if(!(e2&&e2.name==='AbortError'))toast('送れませんでした。もう一度お試しください');}return;}}catch(_){}}}
     let ok=false;try{const u=URL.createObjectURL(new Blob([txt],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);ok=true;}catch(_){}
     ui.sheet={text:txt};sheet('<h3>控え</h3><p class="muted">'+(ok?'ファイルを保存しました。保存されないときは、下の文字をコピーしてメモなどに残してください。':'下の文字をコピーして、メモなどに残してください。')+'</p><textarea rows="5" readonly>'+esc(txt)+'</textarea><div class="row"><button class="btn" data-act="copy">コピー</button><button class="btn" data-act="close">閉じる</button></div>');}
   else if(a==='wipe')confirmSheet('すべての投手と記録を消しますか？元に戻せません。','すべて消す',()=>{D={v:1,rule:D.rule,custom:D.custom,players:[],outings:[],live:null};save();ui.view='board';render();},true);

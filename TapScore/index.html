@@ -954,9 +954,16 @@ function lastBackup(){const result=readStoredJson(BAKKEY);return result.ok?+resu
 function markBackup(){writeStoredJson(BAKKEY,Date.now());}
 async function saveBackup(){
   const name='tapscore-records-'+today()+'.json',blob=backupBlob();   // 日本語のファイル名は一部のスマホで化けるので英数字にする
-  if(!(window.claude&&window.claude.use)&&navigator.canShare){try{const f=new File([blob],name,{type:'application/json'});
-    if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'TapScoreの記録'});markBackup();toast('記録のファイルを送りました。ドライブやLINEのKeepなどに保存しておいてください');return true;}}
-    catch(e){if(e&&e.name==='AbortError')return false;}}
+  if(!(window.claude&&window.claude.use)){const f=new File([blob],name,{type:'application/json'});
+    if(window.DTShare&&typeof window.DTShare.share==='function'){
+      // 共有はボタンを押したその流れの中で始める。送れたときだけ「送った」扱いにする
+      const r=await window.DTShare.share({files:[f],title:'TapScoreの記録'});
+      if(r==='shared'){markBackup();toast('記録のファイルを送りました。ドライブやLINEのKeepなどに保存しておいてください');return true;}
+      if(r==='cancelled')return false;
+      // unsupported・failed は今までどおりファイル保存に進む
+    }else if(navigator.canShare){try{
+      if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'TapScoreの記録'});markBackup();toast('記録のファイルを送りました。ドライブやLINEのKeepなどに保存しておいてください');return true;}}
+      catch(e){if(e&&e.name==='AbortError')return false;}}}
   const r=await saveFile(blob,name);if(r){markBackup();toast('記録のファイルを保存しました');return true;}if(r===false)toast('保存できませんでした');return false;}
 // 最後のバックアップより後に、記録が変わった試合があるか
 function unbacked(){const t=lastBackup();return Object.keys(games).filter(id=>{const g=games[id];return g&&!g.sample&&(g.ev||[]).length&&(g.upd||0)>t;}).length;}
@@ -982,9 +989,14 @@ async function saveLegacyBackup(){
   catch(e){toast('以前の記録を読み込めませんでした');return false;}
   if(!oldGames||typeof oldGames!=='object'||Array.isArray(oldGames)){toast('以前の記録を控えファイルにできませんでした');return false;}
   const name='tapscore-previous-records-'+today()+'.json',blob=backupBlob(oldGames);
-  if(!(window.claude&&window.claude.use)&&navigator.canShare){try{const file=new File([blob],name,{type:'application/json'});
-    if(navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'TapScoreの以前の記録'});toast('以前の記録を送りました。ドライブなどに保存してください');return true;}}
-    catch(e){if(e&&e.name==='AbortError')return false;}}
+  if(!(window.claude&&window.claude.use)){const file=new File([blob],name,{type:'application/json'});
+    if(window.DTShare&&typeof window.DTShare.share==='function'){
+      const r=await window.DTShare.share({files:[file],title:'TapScoreの以前の記録'});
+      if(r==='shared'){toast('以前の記録を送りました。ドライブなどに保存してください');return true;}
+      if(r==='cancelled')return false;
+    }else if(navigator.canShare){try{
+      if(navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'TapScoreの以前の記録'});toast('以前の記録を送りました。ドライブなどに保存してください');return true;}}
+      catch(e){if(e&&e.name==='AbortError')return false;}}}
   const result=await saveFile(blob,name);
   if(result){toast('以前の記録を控えファイルに保存しました');return true;}
   if(result===false)toast('以前の記録を保存できませんでした');
@@ -2567,14 +2579,28 @@ const acts={
   async share(){const g=games[ui.gid];if(!g)return;
     const code=await pack({id:ui.gid,g:{tbd:g.tbd,name:g.name,date:g.date,inn:g.inn,mode:g.mode,rt:g.rt,sp:g.sp,teams:g.teams,lu:g.lu,ev:g.ev,created:g.created,upd:g.upd}});
     ui.shareUrl=location.href.split('#')[0]+'#g='+code;openSheet('share');},
-  line(){const g=games[ui.gid];if(!g)return;const t=lineText(g,ui.S||replay(g));copyText(t);
-    // LINEの「送信先を選ぶ」画面を、文が入った状態で開く（スマホのLINEアプリ）。開けなくてもコピー済み
+  line(){const g=games[ui.gid];if(!g)return;const t=lineText(g,ui.S||replay(g));
+    // コピーを先に始め（待たない）、LINEの「送信先を選ぶ」画面もすぐ開く
+    // （スマホのLINEアプリ。文が入った状態で開く）。知らせはコピーの結果で分ける
+    const cp=(window.DTShare&&typeof window.DTShare.copy==='function')?window.DTShare.copy(t):copyText(t);
     const w=window.open('https://line.me/R/share?text='+encodeURIComponent(t),'_blank');if(w){try{w.opener=null;}catch(e){}}
-    toast(w?'LINEを開きました（速報の文はコピー済み）':'速報の文をコピーしました。LINEに貼り付けてください');},
-  'share-send'(){const S=ui.S;try{navigator.share({title:S.teams[0]+' '+S.R[0]+' – '+S.R[1]+' '+S.teams[1],url:ui.shareUrl}).catch(()=>{});}catch(e){}},
+    cp.then(ok=>toast(ok
+      ?(w?'LINEを開きました（速報の文はコピー済み）':'速報の文をコピーしました。LINEに貼り付けてください')
+      :(w?'LINEを開きました。文が入っていないときは、速報の文を長押しでコピーして貼り付けてください'
+         :'速報の文をコピーできませんでした。もう一度お試しください')));},
+  'share-send'(){const S=ui.S;const data={title:S.teams[0]+' '+S.R[0]+' – '+S.R[1]+' '+S.teams[1],url:ui.shareUrl};
+    const failed=()=>toast((window.DTShare&&typeof window.DTShare.message==='function')
+      ?window.DTShare.message('shareFailed','ja'):'送れませんでした。もう一度お試しください。');
+    if(window.DTShare&&typeof window.DTShare.share==='function'){
+      window.DTShare.share(data).then(r=>{if(r==='failed'||r==='unsupported')failed();});
+    }else{try{navigator.share(data).catch(e=>{if(!(e&&e.name==='AbortError'))failed();});}catch(e){failed();}}},
   'share-copy'(){const t=$('#sh-url');const done=()=>toast('リンクをコピーしました');
-    try{navigator.clipboard.writeText(ui.shareUrl).then(done,()=>{t.focus();t.select();toast('リンクを長押ししてコピーしてください');});}
-    catch(e){t.focus();t.select();toast('リンクを長押ししてコピーしてください');}},
+    if(window.DTShare&&typeof window.DTShare.copy==='function'){
+      // コピーできなかったときは、リンクの欄を選んだまま残す（長押しでコピーできるように）
+      window.DTShare.copy(ui.shareUrl,{fallbackElement:t}).then(ok=>ok?done():toast('リンクを長押ししてコピーしてください'));
+    }else{
+      try{navigator.clipboard.writeText(ui.shareUrl).then(done,()=>{t.focus();t.select();toast('リンクを長押ししてコピーしてください');});}
+      catch(e){t.focus();t.select();toast('リンクを長押ししてコピーしてください');}}},
   async backup(){const r=await saveBackup();if(r)render();},
   async 'backup-legacy'(){await saveLegacyBackup();},
   'save-retry'(){if(ui.save==='ok'){toast('記録は保存されています');return;}retryN=0;if(ui.local)saveLocal();else Object.keys(games).forEach(id=>{if(dirty[id]&&!busy[id])flush(id);});toast(ui.save==='ok'?'保存しました':'まだ保存できていません');},
@@ -2584,7 +2610,12 @@ const acts={
     saveToast(await saveFile(blob,name),'HTMLを保存しました','保存できませんでした');},
   async img(){toast('画像を作っています…');try{await buildImage();openSheet('img');}catch(e){toast('画像を作れませんでした');}},
   async 'img-save'(){const r=await saveFile(ui.img.file,ui.img.name);if(r===false)toast('画像を長押しして保存してください');},
-  'img-share'(){try{navigator.share({files:[ui.img.file],title:'TapScore'}).catch(()=>{});}catch(e){}},
+  'img-share'(){const data={files:[ui.img.file],title:'TapScore'};
+    const failed=()=>toast((window.DTShare&&typeof window.DTShare.message==='function')
+      ?window.DTShare.message('shareFailed','ja'):'送れませんでした。もう一度お試しください。');
+    if(window.DTShare&&typeof window.DTShare.share==='function'){
+      window.DTShare.share(data).then(r=>{if(r==='failed'||r==='unsupported')failed();});
+    }else{try{navigator.share(data).catch(e=>{if(!(e&&e.name==='AbortError'))failed();});}catch(e){failed();}}},
   kd(){if(!canInput()||!kdOk(ui.S))return;const q=quickMode(games[ui.gid])&&!(ui.S.b+ui.S.s);pushEv(q?{t:'pa',k:'KD'}:{t:'pa',k:'KD',pk:'S'});},
   more(){openSheet('more');},
   'side-set'(el){const g=games[ui.gid];if(!g||(g.ev||[]).length)return;if(el.dataset.v==='1')swapSides(g);delete g.tbd;g.upd=Date.now();save(ui.gid);
