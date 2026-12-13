@@ -23,7 +23,7 @@ body{margin:0;font-family:var(--font);background:var(--paper);color:var(--ink);l
 h1,h2,h3,h4,p,ol,ul{margin:0;padding:0}
 ol,ul{list-style:none}
 button,input{font:inherit;color:inherit;margin:0}
-button{background:transparent;cursor:pointer;padding:0;text-align:inherit}
+button{background:transparent;cursor:pointer;padding:0;text-align:inherit;min-width:44px;min-height:44px}
 input[type="text"]{font-size:16px}
 svg{display:block}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -39,6 +39,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
 .bd-source{font-size:13px;color:var(--muted);margin-top:.5rem}
 .bd-mark{width:28px;height:28px;flex-shrink:0}
 .bd-series-name{display:block;font-size:12px;font-weight:600;color:rgba(255,255,255,.9);line-height:1.2}
+.bd-help-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;color:#fff;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .bd-foot{max-width:48rem;margin:0 auto;padding:0 1rem 2rem}
 .bd-foot .bd-data{font-size:13px;color:var(--muted);margin:0 0 1rem}
 /* 見た目の部品（もとは Tailwind の CDN。§6 により、使っている分だけをこのページに置く） */
@@ -347,6 +348,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
         </button>
       </div>
     </div>
+    <div class="max-w-3xl mx-auto px-4 pb-1 text-right"><a class="bd-help-link" href="./help.html">使い方・Q&amp;A</a></div>
 
     <!-- 粒度の階層レイヤー切り替え（L1 / L2 / L3 を混ぜない設計） -->
     <div class="bg-ground-dark border-t border-white/15">
@@ -729,6 +731,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
   </div>
 
   <script src="/shared/storage.v1.js"></script>
+  <script src="/shared/datetime.v1.js"></script>
   <script>
     /**
      * =========================================================================
@@ -1172,7 +1175,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
         drill: {
           name: 'ボーク回避「完全静止＆ステップ方向」チェック',
           steps: [
-            '走者ありを想定し、セットポジションで両手を合わせて「ピタッと1秒以上完全静止」する（グラブや指先をピクピク動かさない）。',
+            '走者ありを想定し、セットポジションで両手を合わせて完全に静止する。1秒は停止の感覚を身につけるための練習上の目安（規則上の秒数基準ではない）。',
             '一塁へ牽制するときは、軸足をプレートに触れたまま、前足を一塁方向へまっすぐ踏み出して送球する。プレートに触れたまま一塁や三塁へ投げるまねだけをするのはボーク。二塁へは、二塁方向へ踏み出せば投げるまねをしてもよい。',
             '投球の動きを始めたら、途中で止めたり牽制に切りかえたりせず、最後まで投げ切る。'
           ],
@@ -1182,7 +1185,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
         relatedIds: ['pit-006', 'tac-005', 'run-003'],
         diagramType: 'pit-balk',
         diagramCaption: '【ボークの重要チェック】①セットで両手を合わせ完全静止、②牽制は投げる塁へ踏み出す（一塁・三塁への偽投はNG）、③走者なしではボークなし。',
-        source: '出典：公認野球規則 6.02(a)（ボーク）・確認日 2026-12-13。大会によって独自の決まりがあることもあります。'
+        source: '出典：公認野球規則 5.07(a)(2)（セットポジション）・6.02(a)（ボーク）。規則は完全な停止を求めますが「1秒以上」という秒数は定めていません。1秒は練習上の目安です。確認日 2026-12-13。大会独自の決まりにも注意。'
       },
       {
         id: 'pit-008',
@@ -2338,6 +2341,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
       selectedSymptom: null,
       pinnedIds: [],
       checkedIds: [],
+      checkedDate: '',
       currentModalWordId: null
     };
 
@@ -2355,6 +2359,12 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
     const ROLES = ['すべて', '投手', '捕手', '一塁手', '二塁手', '三塁手', '遊撃手', '左翼手', '中堅手', '右翼手', '打者・走者・コーチャー'];
     const LAYERS = ['すべて', 'L1', 'L2', 'L3'];
     const isIdList = v => Array.isArray(v) && v.every(x => typeof x === 'string');
+    const isDailyCheckRecord = v => Boolean(v && typeof v === 'object' && !Array.isArray(v)
+      && typeof v.date === 'string' && /^\\d{4}-\\d{2}-\\d{2}$/.test(v.date) && isIdList(v.ids));
+    function getTodayLocal() {
+      const dateTime = window.DTDateTime;
+      return dateTime && typeof dateTime.todayLocal === 'function' ? dateTime.todayLocal() : '';
+    }
     let saveWarned = false;
 
     function loadFromStorage() {
@@ -2368,7 +2378,10 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
       };
       const known = id => WORDS_DATA.some(w => w.id === id);
       state.pinnedIds = read(STORAGE_KEYS.PINNED, isIdList, []).filter(known);
-      state.checkedIds = read(STORAGE_KEYS.CHECKED, isIdList, []).filter(known);
+      const savedChecks = read(STORAGE_KEYS.CHECKED, v => isIdList(v) || isDailyCheckRecord(v), null);
+      state.checkedDate = getTodayLocal();
+      state.checkedIds = isDailyCheckRecord(savedChecks) && state.checkedDate && savedChecks.date === state.checkedDate
+        ? savedChecks.ids.filter(known) : [];
       state.selectedRole = read(STORAGE_KEYS.ROLE, v => ROLES.includes(v), 'すべて');
       state.selectedLayer = read(STORAGE_KEYS.LAYER, v => LAYERS.includes(v), 'すべて');
     }
@@ -2376,7 +2389,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
     function saveToStorage() {
       if (!storage) return;
       const ok = storage.write(STORAGE_KEYS.PINNED, state.pinnedIds)
-        & storage.write(STORAGE_KEYS.CHECKED, state.checkedIds)
+        & (state.checkedDate ? storage.write(STORAGE_KEYS.CHECKED, { date: state.checkedDate, ids: state.checkedIds }) : true)
         & storage.write(STORAGE_KEYS.ROLE, state.selectedRole)
         & storage.write(STORAGE_KEYS.LAYER, state.selectedLayer);
       if (!ok && !saveWarned) {
@@ -2629,7 +2642,16 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
       });
     }
 
+    function syncTodayChecks() {
+      const today = getTodayLocal();
+      if (!today || today === state.checkedDate) return false;
+      state.checkedDate = today;
+      state.checkedIds = [];
+      return true;
+    }
+
     function renderCards() {
+      if (syncTodayChecks()) saveToStorage();
       const container = document.getElementById('cards-container');
       const emptyState = document.getElementById('empty-state');
       const statusText = document.getElementById('result-status-text');
@@ -2780,6 +2802,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
 
     function toggleCheck(id, event) {
       if (event) event.stopPropagation();
+      syncTodayChecks();
       const idx = state.checkedIds.indexOf(id);
       if (idx === -1) {
         state.checkedIds.push(id);
@@ -2795,6 +2818,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
     }
 
     function resetTodayChecks() {
+      syncTodayChecks();
       state.checkedIds = [];
       saveToStorage();
       renderCards();
@@ -3883,6 +3907,15 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
         </svg>
       `;
     }
+
+    // 日付が変わった後にタブへ戻ったときも、当日分の確認状態へ切り替える。
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && syncTodayChecks()) {
+        saveToStorage();
+        renderCards();
+        if (state.currentModalWordId) updateModalActionButtons(state.currentModalWordId);
+      }
+    });
 
     // アプリ起動
     window.addEventListener('DOMContentLoaded', initApp);
