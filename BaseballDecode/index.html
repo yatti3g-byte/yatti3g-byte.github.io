@@ -40,7 +40,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
 .bd-mark{width:28px;height:28px;flex-shrink:0}
 .bd-series-name{display:block;font-size:12px;font-weight:600;color:rgba(255,255,255,.9);line-height:1.2}
 .bd-help-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;color:#fff;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.bd-foot{max-width:48rem;margin:0 auto;padding:0 1rem 2rem}
+.bd-foot{max-width:540px;margin:0 auto;padding:0 1rem 2rem}
 .bd-foot .bd-data{font-size:13px;color:var(--muted);margin:0 0 1rem}
 /* 見た目の部品（もとは Tailwind の CDN。§6 により、使っている分だけをこのページに置く） */
 .-mr-2{margin-right:-0.5rem}
@@ -163,8 +163,8 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
 .list-decimal{list-style-type:decimal}
 .list-inside{list-style-position:inside}
 .max-h-48{max-height:12rem}
-.max-w-2xl{max-width:42rem}
-.max-w-3xl{max-width:48rem}
+.max-w-2xl{max-width:640px}
+.max-w-3xl{max-width:540px}
 .max-w-md{max-width:28rem}
 .mb-0\.5{margin-bottom:0.125rem}
 .mb-1{margin-bottom:0.25rem}
@@ -327,7 +327,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
 <body class="min-h-screen flex flex-col antialiased selection:bg-ground selection:text-white">
 
   <!-- ヘッダー -->
-  <header class="bg-ground text-white shadow-md sticky top-0 z-30">
+  <header class="bg-ground text-white shadow-md">
     <div class="max-w-3xl mx-auto px-4 py-3.5">
       <div class="flex items-center justify-between gap-2">
         <div>
@@ -409,22 +409,25 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
       </div>
     </div>
 
-    <!-- 3つの入口タブバー -->
-    <nav class="bg-ground-dark/65 border-t border-white/10">
+  </header>
+
+  <!-- 3つの入口タブバー（固定するのはここだけ） -->
+  <nav class="bg-ground text-white shadow-md sticky top-0 z-30" aria-label="表示の切り替え">
+      <div class="bg-ground-dark/65 border-t border-white/10">
       <div class="max-w-3xl mx-auto px-2 flex">
-        <button id="tab-all" onclick="switchTab('all')" class="flex-1 py-2.5 text-xs sm:text-sm font-bold text-center border-b-2 border-white text-white transition">
+        <button id="tab-all" role="tab" aria-selected="true" onclick="switchTab('all')" class="flex-1 py-2.5 text-xs sm:text-sm font-bold text-center border-b-2 border-white text-white transition">
           用語・戦術辞書
         </button>
-        <button id="tab-symptom" onclick="switchTab('symptom')" class="flex-1 py-2.5 text-xs sm:text-sm font-medium text-center border-b-2 border-transparent text-white/75 hover:text-white transition">
+        <button id="tab-symptom" role="tab" aria-selected="false" onclick="switchTab('symptom')" class="flex-1 py-2.5 text-xs sm:text-sm font-medium text-center border-b-2 border-transparent text-white/75 hover:text-white transition">
           悩み・場面から逆引き
         </button>
-        <button id="tab-pinned" onclick="switchTab('pinned')" class="flex-1 py-2.5 text-xs sm:text-sm font-medium text-center border-b-2 border-transparent text-white/75 hover:text-white transition flex items-center justify-center gap-1.5">
+        <button id="tab-pinned" role="tab" aria-selected="false" onclick="switchTab('pinned')" class="flex-1 py-2.5 text-xs sm:text-sm font-medium text-center border-b-2 border-transparent text-white/75 hover:text-white transition flex items-center justify-center gap-1.5">
           <span>見返すカード（マイ処方箋）</span>
           <span id="pin-count-badge" class="inline-flex items-center justify-center px-1.5 py-0.2 text-[11px] font-bold rounded-full bg-white text-ground">0</span>
         </button>
       </div>
-    </nav>
-  </header>
+      </div>
+  </nav>
 
   <!-- メインコンテンツエリア -->
   <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-4 pb-20">
@@ -487,7 +490,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
 
       <!-- 昔 vs 現代の理論 絞り込みトグル -->
       <div class="flex items-center justify-between bg-white/85 border border-dirt-dark rounded-xl px-3.5 py-2">
-        <label class="flex items-center gap-2 cursor-pointer select-none">
+        <label class="flex items-center gap-2 cursor-pointer select-none" style="min-height:44px">
           <input id="theory-only-checkbox" type="checkbox" onchange="toggleTheoryFilter(this.checked)" class="w-4 h-4 rounded text-ground focus:ring-ground accent-[#285C43]">
           <span class="text-xs font-bold text-ink">「昔の指導 vs 現代の理論」解説付きのみ表示</span>
         </label>
@@ -565,7 +568,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
   </div>
 
   <!-- 詳細「腹落ち」モーダル -->
-  <div id="detail-modal" class="hidden fixed inset-0 z-40 bg-black/55 backdrop-blur-[1px] overflow-y-auto">
+  <div id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="hidden fixed inset-0 z-40 bg-black/55 backdrop-blur-[1px] overflow-y-auto">
     <div class="min-h-screen px-3 py-6 sm:py-10 flex items-start justify-center" onclick="closeDetailModalOnBackdrop(event)">
       <article id="detail-card" class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden animate-slide-up border border-dirt-dark">
         <!-- モーダル上部ヘッダー -->
@@ -579,7 +582,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
             </div>
             <h2 id="modal-title" class="text-xl sm:text-2xl font-bold leading-snug">体がひらく</h2>
           </div>
-          <button onclick="closeDetailModal()" aria-label="閉じる" class="p-2 -mr-2 -mt-1 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition">
+          <button id="detail-close-btn" onclick="closeDetailModal()" aria-label="閉じる" class="p-2 -mr-2 -mt-1 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
             </svg>
@@ -709,11 +712,11 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
   </div>
 
   <!-- 400語ロードマップ進捗モーダル -->
-  <div id="progress-modal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-[1px] flex items-center justify-center p-4" onclick="if(event.target===this) closeProgressModal()">
+  <div id="progress-modal" role="dialog" aria-modal="true" aria-label="収録の予定" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-[1px] flex items-center justify-center p-4" onclick="if(event.target===this) closeProgressModal()">
     <div class="bg-white w-full max-w-md rounded-2xl p-5 shadow-2xl border border-dirt-dark animate-slide-up">
       <div class="flex items-center justify-between mb-3">
         <h3 class="text-base font-bold text-ink">収録の予定（部門ごとの目標）</h3>
-        <button onclick="closeProgressModal()" class="p-1.5 rounded-lg text-ink-muted hover:text-ink hover:bg-dirt">
+        <button id="progress-close-btn" onclick="closeProgressModal()" aria-label="閉じる" class="p-1.5 rounded-lg text-ink-muted hover:text-ink hover:bg-dirt">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
           </svg>
@@ -743,7 +746,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
      * =========================================================================
      */
     const WORDS_DATA = [
-      // ==================== 【打者】 7語 ====================
+      // ==================== 【打者】 8語 ====================
       {
         id: 'bat-001',
         layer: 'L3',
@@ -960,7 +963,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
         roles: ['打者・走者・コーチャー'],
         title: 'バレルゾーンとオンプレーン（長打を生む打球速度×角度の原理）',
         symptoms: ['強い打球なのに外野正面でアウトになる', '長打が打てない', '打ち上げようとしてポップフライになる'],
-        translation: '打球速度（約158km/h以上）と打球角度（26〜30度前後）が噛み合って長打確率が跳ね上がる「バレルゾーン」へ運ぶため、投球軌道（約7〜10度下向き）に対してバットをやや上向きに長く重ねる（オンプレーン）打ち方。',
+        translation: '成人のプロ野球のデータでは、打球速度（約158km/h以上）と打球角度（26〜30度前後）が噛み合うと長打確率が跳ね上がります（少年・中学ではこの数字そのものを目指しません）。その「バレルゾーン」の考え方へ運ぶため、投球軌道（約7〜10度下向き）に対してバットをやや上向きに長く重ねる（オンプレーン）打ち方。',
         why: [
           '【バット軌道と投球軌道を「線」で合わせる】上から叩きつけると点（1〜2cm）でしかボールと交差しないが、背骨の側屈（サイドベンド）とアーリー・バット・ターンで投球軌道と平行に入れると、ボールの後ろから長く押し込める。',
           '【腕ではなく「脇腹の傾き（側屈）」で角度を作る】腕だけで下からすくい上げるとヘッドが落ちてポップフライになるが、捕手側の脇腹を少し縮めて体幹のまま回転すれば、強いバックスピンのかかったライナー〜中弾道が生まれる。'
@@ -986,7 +989,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
         diagramCaption: '【バレルとオンプレーン】手首ですくい上げる（NG）のではなく、捕手側の側屈と早期ヘッドターンで投球軌道に長く重ね、26〜30度の強い打球を生む（OK）。'
       },
 
-      // ==================== 【投手】 9語 ====================
+      // ==================== 【投手】 10語 ====================
       {
         id: 'pit-001',
         layer: 'L3',
@@ -1234,7 +1237,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
         theoryCompare: {
           traditional: '「変化球はすべて低めへ鋭く縦に落とせ」「手首をひねって曲げろ」という指導が一般的でした。',
           modern: 'トラッキングデータ（ホークアイ等）の普及により、打者のスイング軌道と直交する「横変化（スイーパー）」と、回転効率を高めてホップさせる「高めの縦変化直球」の組み合わせが空振りを量産することが解明されました。',
-          verdict: 'まだ手首や肘が発達途上の小中学生は無理に大きく曲げようとせず、まずは「直球と同じ腕の振りで、低めを狙いすぎずゾーンの真ん中〜やや外角の高さへ投げる」ことから始めましょう。'
+          verdict: 'これは成人のプロ野球で使われる変化球の考え方です。まだ手首や肘が発達途上の小中学生は無理に大きく曲げようとせず、大会で変化球が禁止されている場合は投げず、まずは「直球と同じ腕の振りで、低めを狙いすぎずゾーンの真ん中〜やや外角の高さへ投げる」ことから始めましょう。'
         },
         misconception: '「大きく曲げよう」としてリリース時に手首をドアノブのようにひねると、肘の内側に強い負担がかかり、さらにリリースポイントがズレて抜ける原因になります。腕の振りはストレートと100%同じにします。',
         drill: {
@@ -1553,7 +1556,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
         theoryCompare: {
           traditional: '「どんな状況でも中腰で構えろ」「捕球したあとミットをストライクゾーンへグイッと動かすな（審判に嫌われる）」と教えられてきました。',
           modern: 'MLBやプロ野球では、捕球後にミットを動かすのではなく「ボールがミットに入る軌道そのものを下から上へ滑らかに運び、ゾーンの縁でピタッと止める（フレーミング）」と、走者なし時の「ワンニー構え」が標準技術となっています。',
-          verdict: '「ランナーなし・2ストライク前＝ワンニー構えでフレーミング重視」「ランナーあり・2ストライク後（ワンバウンド警戒）＝すぐ動ける中腰構え」と状況で使い分けます。'
+          verdict: '少年・中学では、まず中腰構えでワンバウンドや盗塁に対応できることが基本です。片膝構えは、走者がいない場面で指導者と相談して試す程度にし、「ランナーあり・2ストライク後（ワンバウンド警戒）＝すぐ動ける中腰構え」と状況で使い分けます。'
         },
         misconception: '捕球したあとにミットを無理やり真ん中へ大きく引っ張ると、審判に「ごまかそうとしている」と逆効果になります。動かすのは捕球の瞬間までで、捕った瞬間にその場で「ピタッと静止」させるのがコツです。',
         drill: {
@@ -1632,10 +1635,10 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
         roles: ['打者・走者・コーチャー'],
         title: 'リードの基準と帰塁の意識',
         symptoms: ['牽制で刺される', 'リードが大きく取れない', '一歩目が遅れる'],
-        translation: '一塁ベースから「大きく3歩〜3歩半（約3.5m）」離れ、いつでも二塁へスタートできると同時に、0.5秒以内に「ベースの後ろ側（ライト側）の角」へ頭または右手から戻れる重心を保つこと。',
+        translation: '一塁ベースから「大きく3歩〜3歩半（約3.5m）」離れ、いつでも二塁へスタートできると同時に、0.5秒以内に「ベースの後ろ側（ライト側）の角」へ足または右手から戻れる重心を保つこと。頭から滑りこむ帰塁を禁止している大会もあるので、基本は足・手での帰塁にします。',
         why: [
           '【心の余裕がリードを広げる】「牽制が来たら絶対に間に合う」という距離と姿勢を知っていれば、ビビらずに大きなリードが取れる。',
-          '【頭から戻る方が速い】立ったまま足で戻ろうとするとタッチをかわしにくいが、ベースの角へ低く滑り込めば野手のタッチをすり抜けられる。'
+          '【角を狙えばタッチをかわせる】ベースの真ん中へ戻ると野手のミットが待つ場所へ突っ込むことになるが、後ろ側の角へ低く戻ればタッチをかわしやすい。頭から滑りこむ帰塁は禁止している大会もあるので、チームの決まりを確認し、基本は足・手で戻ります。'
         ],
         misconception: '立ち上がったまま一塁ベースの真ん中に足で戻ろうとすると、ファーストのミットが待つ場所に真っ直ぐ突っ込むことになりタッチアウトになります。狙うのは常に「ベースの後ろ側（ライト側）の角」です。',
         drill: {
@@ -1730,8 +1733,8 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
           goal: '投手の「投げそうなリズム」と「牽制しそうな気配」を落ち着いて見分けられれば盗塁成功率が上がる。'
         },
         relatedIds: ['run-001', 'run-003', 'pit-006', 'pit-007'],
-        diagramType: 'run-read',
-        diagramCaption: '【走者の観察ポイント】一塁ベースと投手の両方を視界に入れ、投手のセットの静止時間・目線・足上げリズムを観察してリードとスタートを決める。'
+        diagramType: 'run-pickoff',
+        diagramCaption: '【牽制への備え】投手のセットの静止時間・目線・足上げリズムを観察し、牽制が来たらベースの後ろ側の角へ最短で帰塁できる姿勢でリードする。'
       },
       {
         id: 'run-007',
@@ -1999,7 +2002,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
         diagramCaption: '【状況別バックアップの切り替え】2アウトは一塁送球の後ろ（右翼・投手）へ集中。走者あり0〜1アウトはゲッツー送球や本塁送球の延長線上へ優先シフトする。'
       },
 
-      // ==================== 【実戦戦術】 10語 ====================
+      // ==================== 【実戦戦術】 11語 ====================
       {
         id: 'tac-001',
         layer: 'L2',
@@ -2174,16 +2177,16 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
         roles: ['投手', '捕手', '一塁手', '二塁手', '三塁手', '遊撃手', '左翼手', '中堅手', '右翼手'],
         title: 'サヨナラ・終盤1点勝負の守備シフトと前進判断',
         symptoms: ['終盤の1点差でサヨナラ負けが多い', '前進守備と定位置の切り替えが分からない', '外野がどこに守ればいいか迷う'],
-        translation: '試合終盤（8〜9回や延長）の同点・1点ビハインドで「1点もやれない場面」において、内野手・外野手・捕手が「どこまで前に出るか（前進守備・外野前進）」と「どこを捨てるか（ヒットゾーンを広げるリスク）」をチームで統一する戦術。',
+        translation: '試合終盤（最終回や延長。少年野球は6〜7回制が多いです）の同点・1点ビハインドで「1点もやれない場面」において、内野手・外野手・捕手が「どこまで前に出るか（前進守備・外野前進）」と「どこを捨てるか（ヒットゾーンを広げるリスク）」をチームで統一する戦術。',
         why: [
           '【1点入れば終わる場面では「アウト1つ」より「ホーム生還阻止」が優先】終盤の1アウト三塁や2アウト二塁では、1点取られた時点で試合終了やビハインドが広がるため、内野手は芝生付近まで前に出てホームで刺す態勢をとる。',
           '【リスクも必ず共有する】内野手が極端に前に出ると、頭を越す強いゴロがヒットになりやすく、外野手が前に出ると頭を越されてサヨナラ長打になる。だからこそ「この打者なら前進、この打者なら中間」とベンチ・捕手が指示を出す。'
         ],
         misconception: '「終盤だから常に全員ベタ前」にすると、強い打球が内野の頭を越えて一気にサヨナラ打になります。打者の打球の速さ・バント警戒度に合わせて「内野だけ前進」「外野は深め（または2アウト二塁なら外野も前進）」と場面ごとに使い分けます。',
         drill: {
-          name: '「9回裏 1アウト三塁・同点」チーム隊形シミュレーション',
+          name: '「最終回 1アウト三塁・同点」チーム隊形シミュレーション',
           steps: [
-            '全ポジションがグラウンドにつき、「9回裏・同点・1アウト三塁」の状況を声に出して確認する。',
+            '全ポジションがグラウンドにつき、「最終回・同点・1アウト三塁」の状況を声に出して確認する。',
             '捕手が内野へ「前進守備！ゴロならホーム！」と伝え、外野へ「深め（長打警戒）！」または「浅め（浅いフライでタッチアップ阻止）！」と指示を出す。',
             'ノックで「内野の頭を越える強いゴロ」「浅い外野フライ」「内野ゴロ」を打ち、全員の判断と送球を確認する。'
           ],
@@ -2211,7 +2214,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
           modern: '強豪校・プロでは「走者が二塁ベースを蹴る瞬間」に外野手の捕球体勢を見て結論を出し、本塁寄りのライン際から「走者が三塁の3〜4歩手前に来た時点でジェスチャーを確定させる」信号機システムが徹底されています。',
           verdict: '強いチームの3塁コーチャーは、三塁ベースではなく本塁寄りに立ち、「走者が三塁に来る前」にすべての判断とサインを出し終えています。'
         },
-        misconception: '「迷ったらとりあえず回せ（または止めろ）」ではなく、判断基準はシンプルに「①2アウトなら迷わず回す（ヒットが出る確率より送球が逸れる確率に賭ける）」「②0〜1アウトなら、外野手が捕球した瞬間に走者が三塁ベース手前ならストップ」が基本セオリーです。',
+        misconception: '「迷ったらとりあえず回せ（または止めろ）」ではなく、判断基準は「①2アウトなら、走者の速さと外野手の肩・送球の正確さを見て、回す判断を少し積極的にする（少年野球では送球が逸れることも多い一方、走者の走力差も大きいので、無理な突入はしません）」「②0〜1アウトなら、外野手が捕球した瞬間に走者が三塁ベース手前ならストップ」が基本です。',
         drill: {
           name: '3塁コーチャー「本塁寄り立ち位置＆2アウト・1アウト判断」ドリル',
           steps: [
@@ -2300,7 +2303,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
         theoryCompare: {
           traditional: '「1球ごとにコースと高さを散らせ」「変化球は最初から低いコースへ投げろ」と、球種ごとに狙う場所を変える配球が中心でした。',
           modern: '海外のデータ野球では、ボールの軌道解析により「球種を散らすこと」よりも「違う球種を途中まで同じ軌道（トンネル）に通すこと」の方が打者の空振り率を劇的に高めることが証明されています。',
-          verdict: '変化球を投げるときに「曲げよう」としてリリースポイント（高さや横幅）が変わるとトンネルから外れて打者にバレます。すべての球種を「同じ窓（リリースポイント）」から同じ軌道へ投げ出す意識を持ちましょう。'
+          verdict: 'これは成人のデータ野球から生まれた考え方です。少年・中学では球種を増やすことより、ストレートを同じ腕の振りで投げ分けることが先です。変化球を投げる場合も「曲げよう」としてリリースポイント（高さや横幅）が変わると打者にバレるので、すべての球種を「同じ窓（リリースポイント）」から同じ軌道へ投げ出す意識を持ちましょう。大会で変化球が禁止されている場合は投げません。'
         },
         misconception: '低めのワンバウンドになる変化球を最初から地面に向かって投げると、リリースした瞬間に軌道が低すぎて打者に「変化球だ」とすぐ見極められます。変化球も「最初はストライクゾーンのストレートと同じ高さ」へ投げ出し、トンネルを抜けてから曲がり落ちるのが理想です。',
         drill: {
@@ -2354,8 +2357,39 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
       renderCards();
     }
 
-    // 保存：/shared/storage.v1.js（DUGOUTTOOLS.md §6）。部品がないときは、このページの中だけで動く
-    const storage = (window.DTStorage && typeof window.DTStorage.scope === 'function') ? window.DTStorage.scope('baseballdecode-') : null;
+    // 保存：/shared/storage.v1.js（DUGOUTTOOLS.md §6）。部品が読み込めないときは
+    // localStorage を直接使う予備処理で、今までどおり保存できるようにする
+    function fallbackStorage() {
+      const ls = () => { try { return window.localStorage || null; } catch (e) { return null; } };
+      return {
+        read(key, options) {
+          const store = ls();
+          if (!store) return { ok: false, reason: 'unavailable', raw: null };
+          let raw;
+          try { raw = store.getItem(key); } catch (e) { return { ok: false, reason: 'unavailable', raw: null }; }
+          if (raw === null) return { ok: false, reason: 'missing', raw: null };
+          try {
+            const value = JSON.parse(raw);
+            if (options && typeof options.validate === 'function' && !options.validate(value)) {
+              return { ok: false, reason: 'broken', raw };
+            }
+            return { ok: true, value };
+          } catch (e) { return { ok: false, reason: 'broken', raw }; }
+        },
+        write(key, value) {
+          const store = ls();
+          if (!store) return false;
+          try {
+            const text = JSON.stringify(value);
+            if (typeof text !== 'string') return false;
+            store.setItem(key, text);
+            return store.getItem(key) === text;
+          } catch (e) { return false; }
+        }
+      };
+    }
+    const storage = (window.DTStorage && typeof window.DTStorage.scope === 'function')
+      ? window.DTStorage.scope('baseballdecode-') : fallbackStorage();
     const ROLES = ['すべて', '投手', '捕手', '一塁手', '二塁手', '三塁手', '遊撃手', '左翼手', '中堅手', '右翼手', '打者・走者・コーチャー'];
     const LAYERS = ['すべて', 'L1', 'L2', 'L3'];
     const isIdList = v => Array.isArray(v) && v.every(x => typeof x === 'string');
@@ -2363,16 +2397,29 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
       && typeof v.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v.date) && isIdList(v.ids));
     function getTodayLocal() {
       const dateTime = window.DTDateTime;
-      return dateTime && typeof dateTime.todayLocal === 'function' ? dateTime.todayLocal() : '';
+      if (dateTime && typeof dateTime.todayLocal === 'function') {
+        const today = dateTime.todayLocal();
+        if (today) return today;
+      }
+      // 部品が読み込めないときの予備：端末の現地日付（YYYY-MM-DD）
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      return now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
     }
     let saveWarned = false;
 
     function loadFromStorage() {
-      if (!storage) { showToast('この端末では保存できません。閉じると見返すカードは消えます。'); return; }
       const read = (key, validate, fallback) => {
         const r = storage.read(key, { validate });
         if (r.ok) return r.value;
-        if (r.reason === 'broken') showToast('保存した内容を読めなかったため、初めの状態で表示しています。');
+        if (r.reason === 'broken') {
+          // 読めなかった保存内容は消さず、別のキーに残してから初めの状態で表示する
+          if (typeof r.raw === 'string') {
+            const kept = storage.read(key + '-broken', {});
+            if (!kept.ok) storage.write(key + '-broken', r.raw);
+          }
+          showToast('保存した内容を読めなかったため、初めの状態で表示しています。元の内容は消さずに残しています。');
+        }
         if (r.reason === 'unavailable') showToast('この端末では保存できません。閉じると見返すカードは消えます。');
         return fallback;
       };
@@ -2387,7 +2434,6 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
     }
 
     function saveToStorage() {
-      if (!storage) return;
       const ok = storage.write(STORAGE_KEYS.PINNED, state.pinnedIds)
         & (state.checkedDate ? storage.write(STORAGE_KEYS.CHECKED, { date: state.checkedDate, ids: state.checkedIds }) : true)
         & storage.write(STORAGE_KEYS.ROLE, state.selectedRole)
@@ -2396,6 +2442,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
         saveWarned = true;
         showToast('この端末に保存できませんでした。閉じると見返すカードは消えます。');
       }
+      if (ok) saveWarned = false; // 直ったら、次に失敗したときまた知らせる
     }
 
     /**
@@ -2417,6 +2464,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
 
     function syncLayerUI() {
       document.querySelectorAll('.layer-pill').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.layer === state.selectedLayer));
         if (btn.dataset.layer === state.selectedLayer) {
           btn.className = 'layer-pill shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-ground shadow-sm transition';
         } else {
@@ -2446,6 +2494,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
 
     function syncRoleUI() {
       document.querySelectorAll('.role-pill').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.role === state.selectedRole));
         if (btn.dataset.role === state.selectedRole) {
           btn.className = 'role-pill shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-400 text-ink shadow-sm transition';
         } else {
@@ -2464,7 +2513,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
         activeParts.push(state.selectedRole);
       }
 
-      if (activeParts.length > 0) {
+      if (activeParts.length > 0 && state.activeTab !== 'pinned') {
         banner.classList.remove('hidden');
         label.textContent = activeParts.join(' × ');
       } else {
@@ -2483,6 +2532,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
       ['all', 'symptom', 'pinned'].forEach(t => {
         const tabBtn = document.getElementById(`tab-${t}`);
         const panel = document.getElementById(`panel-${t}`);
+        tabBtn.setAttribute('aria-selected', String(t === tabName));
         if (t === tabName) {
           tabBtn.classList.add('border-white', 'text-white', 'font-bold');
           tabBtn.classList.remove('border-transparent', 'text-white/75', 'font-medium');
@@ -2494,12 +2544,14 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
         }
       });
 
+      syncRoleUI();
       renderCards();
     }
 
     function setCategory(cat) {
       state.selectedCategory = cat;
       document.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.cat === cat));
         if (btn.dataset.cat === cat) {
           btn.className = 'cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-ground text-white shadow-sm transition';
         } else {
@@ -2589,7 +2641,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
           ? 'bg-ground text-white border-ground shadow-sm font-bold'
           : 'bg-dirt/70 text-ink border-dirt-dark hover:border-ground font-medium';
         return `
-          <button onclick="selectSymptom('${sym}')" class="px-3 py-1.5 rounded-lg text-xs border transition active:scale-95 ${baseClass}">
+          <button onclick="selectSymptom('${sym}')" aria-pressed="${isSelected}" class="px-3 py-1.5 rounded-lg text-xs border transition active:scale-95 ${baseClass}">
             ${sym}
           </button>
         `;
@@ -2603,15 +2655,19 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
      */
     function getFilteredWords() {
       return WORDS_DATA.filter(word => {
-        // 粒度レイヤーフィルター（L1 / L2 / L3）
-        if (state.selectedLayer && state.selectedLayer !== 'すべて') {
-          if (word.layer !== state.selectedLayer) return false;
-        }
+        // 見返すタブでは、保存したカードが絞り込みで隠れないよう
+        // レイヤー・ポジションの絞り込みはかけない
+        if (state.activeTab !== 'pinned') {
+          // 粒度レイヤーフィルター（L1 / L2 / L3）
+          if (state.selectedLayer && state.selectedLayer !== 'すべて') {
+            if (word.layer !== state.selectedLayer) return false;
+          }
 
-        // 自分のポジション・役割フィルター
-        if (state.selectedRole && state.selectedRole !== 'すべて') {
-          const wordRoles = word.roles || [];
-          if (!wordRoles.includes(state.selectedRole)) return false;
+          // 自分のポジション・役割フィルター
+          if (state.selectedRole && state.selectedRole !== 'すべて') {
+            const wordRoles = word.roles || [];
+            if (!wordRoles.includes(state.selectedRole)) return false;
+          }
         }
 
         if (state.activeTab === 'pinned') {
@@ -2710,7 +2766,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
                 >
                   ${isChecked ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>' : ''}
                 </button>
-                <div class="flex-1 min-w-0 cursor-pointer" onclick="openDetailModal('${word.id}')">
+                <div class="flex-1 min-w-0 cursor-pointer" tabindex="0" role="button" aria-label="「${word.title}」の詳細を開く" onclick="openDetailModal('${word.id}')" onkeydown="cardKeydown(event, '${word.id}')">
                   <div class="flex items-center gap-1.5 mb-1 flex-wrap">
                     <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${layerInfo.style}">${layerInfo.short}</span>
                     <span class="text-[11px] font-bold px-2 py-0.5 rounded ${catColor}">${word.category}</span>
@@ -2735,7 +2791,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
         }
 
         return `
-          <article onclick="openDetailModal('${word.id}')" class="bg-white rounded-xl p-4 border border-dirt-dark shadow-sm hover:border-ground/60 hover:shadow-md transition cursor-pointer active:scale-[0.99]">
+          <article tabindex="0" aria-label="「${word.title}」の詳細を開く" onclick="openDetailModal('${word.id}')" onkeydown="cardKeydown(event, '${word.id}')" class="bg-white rounded-xl p-4 border border-dirt-dark shadow-sm hover:border-ground/60 hover:shadow-md transition cursor-pointer active:scale-[0.99]">
             <div class="flex items-start justify-between gap-2 mb-2">
               <div class="space-y-1">
                 <div class="flex items-center gap-1.5 flex-wrap">
@@ -2774,6 +2830,15 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
           </article>
         `;
       }).join('');
+    }
+
+    // カードはキーボードでも開ける（Enter / Space）。中のボタン操作は邪魔しない
+    function cardKeydown(event, wordId) {
+      if (event.target !== event.currentTarget) return;
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openDetailModal(wordId);
+      }
     }
 
     function getCategoryBadgeStyle(category) {
@@ -2874,9 +2939,21 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
      * 詳細「腹落ち」モーダル制御
      * =========================================================================
      */
+    let lastFocusedElement = null;
+    function rememberFocus() {
+      if (document.activeElement && document.activeElement !== document.body) {
+        lastFocusedElement = document.activeElement;
+      }
+    }
+    function restoreFocus() {
+      if (lastFocusedElement && document.contains(lastFocusedElement)) lastFocusedElement.focus();
+      lastFocusedElement = null;
+    }
+
     function openDetailModal(wordId) {
       const word = WORDS_DATA.find(w => w.id === wordId);
       if (!word) return;
+      if (document.getElementById('detail-modal').classList.contains('hidden')) rememberFocus();
 
       state.currentModalWordId = wordId;
 
@@ -2946,6 +3023,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
       modal.classList.remove('hidden');
       modal.scrollTop = 0;
       document.body.style.overflow = 'hidden';
+      document.getElementById('detail-close-btn').focus();
     }
 
     function updateModalActionButtons(wordId) {
@@ -2983,6 +3061,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
       document.getElementById('detail-modal').classList.add('hidden');
       document.body.style.overflow = '';
       state.currentModalWordId = null;
+      restoreFocus();
     }
 
     function closeDetailModalOnBackdrop(event) {
@@ -3021,12 +3100,25 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
         `;
       }).join('');
 
+      rememberFocus();
       document.getElementById('progress-modal').classList.remove('hidden');
+      document.getElementById('progress-close-btn').focus();
     }
 
     function closeProgressModal() {
       document.getElementById('progress-modal').classList.add('hidden');
+      restoreFocus();
     }
+
+    // Esc でモーダルを閉じる
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape') return;
+      if (!document.getElementById('progress-modal').classList.contains('hidden')) {
+        closeProgressModal();
+      } else if (!document.getElementById('detail-modal').classList.contains('hidden')) {
+        closeDetailModal();
+      }
+    });
 
     /**
      * =========================================================================
@@ -3314,7 +3406,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
             <!-- 右枠：実戦の鉄則 -->
             <rect x="224" y="42" width="152" height="24" rx="5" fill="#285C43"/>
             <text x="300" y="58" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="bold">実戦で守る3つの鉄則</text>
-            <text x="300" y="82" text-anchor="middle" fill="#22252A" font-size="9.5" font-weight="bold">1. 両手を合わせ1秒完全静止</text>
+            <text x="300" y="82" text-anchor="middle" fill="#22252A" font-size="9.5" font-weight="bold">1. 両手を合わせ完全静止（1秒は目安）</text>
             <text x="300" y="100" text-anchor="middle" fill="#22252A" font-size="9.5" font-weight="bold">2. 牽制は投げる塁へ踏み出す</text>
             <text x="300" y="118" text-anchor="middle" fill="#1E4E8C" font-size="9.5" font-weight="bold">3. 走者なしではボークなし</text>
             <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">静止と踏み出し方向を徹底</text>
