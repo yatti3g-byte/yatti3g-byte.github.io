@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="coachsync.css">
   <link rel="stylesheet" href="/shared/tokens.v1.css">
   <script src="/shared/share.v1.js"></script>
+  <script src="/shared/qr.v1.js"></script>
 <style>
     /* 本体の幅（DUGOUTTOOLS.md §4：PC でも max 540px） */
     .cs-wrap{max-width:540px}
@@ -2531,7 +2532,7 @@
     // A4の下の帯：アプリ名・URL・QRコード（DUGOUTTOOLS.md §7 の共有画像の帯と同じ作り。外部サービスは使わない）
     const APP_URL = 'https://yatti3g-byte.github.io/CoachSync/';
     function qrSvg(text, px) {
-      const q = qrMatrix(text);
+      const q = (window.DTQR && typeof window.DTQR.matrix === 'function') ? window.DTQR.matrix(text) : qrMatrix(text); // shared/qr.v1.js が読み込めないときは今の qrMatrix（予備）
       if (!q) return '';
       const n = q.length, Z = 4, W = n + Z * 2; // まわりに4マスの余白（読み取りに必要）
       let d = '';

@@ -7,7 +7,8 @@ for (const timezone of timezones) {
     "--test",
     "datetime.v1.test.js",
     "storage.v1.test.js",
-    "share.v1.test.js"
+    "share.v1.test.js",
+    "qr.v1.test.js"
   ], {
     cwd: process.cwd(),
     env: { ...process.env, TZ: timezone },
@@ -25,7 +26,8 @@ const browser = spawnSync(process.execPath, [
   "tapscore.datetime.browser.test.js",
   "share-apps.browser.test.js",
   "ai-consult-share.browser.test.js",
-  "share-rest.browser.test.js"
+  "share-rest.browser.test.js",
+  "qr.browser.test.js"
 ], {
   cwd: process.cwd(),
   env: { ...process.env, TZ: "Asia/Tokyo" },
