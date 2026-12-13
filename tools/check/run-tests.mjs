@@ -6,7 +6,8 @@ for (const timezone of timezones) {
   const result = spawnSync(process.execPath, [
     "--test",
     "datetime.v1.test.js",
-    "storage.v1.test.js"
+    "storage.v1.test.js",
+    "share.v1.test.js"
   ], {
     cwd: process.cwd(),
     env: { ...process.env, TZ: timezone },

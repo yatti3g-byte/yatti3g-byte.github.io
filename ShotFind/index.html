@@ -26,6 +26,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="/shared/tokens.v1.css">
 <script src="/shared/storage.v1.js"></script>
+<script src="/shared/share.v1.js"></script>
 <style>
 /* VOICE: 試合後のベンチ横で親が使う、落ち着いた道具。TapScore / FormNote と同じ家族。
    NAME: ShotFind（ショットファインド）。DugoutToolsシリーズ（TapScore・PitchCount・FormNote）。
@@ -800,7 +801,22 @@ $('share').addEventListener('click', async () => {
   if (sampleMode) { status('これはチュートリアルのサンプルです。'); return; }
   const files = photos.filter(isSel).map(p => p.file);
   if (!files.length) { status('送る写真が選ばれていません。'); return; }
+  const shareFailed = () => status(window.DTShare && typeof window.DTShare.message === 'function'
+    ? window.DTShare.message('shareFailed', 'ja')
+    : '送れませんでした。もう一度お試しください。');
   try {
+    if (window.DTShare && typeof window.DTShare.share === 'function') {
+      const result = await window.DTShare.share({ files });
+      if (result === 'shared' || result === 'cancelled') return;
+      if (result === 'unsupported') {
+        status('この端末では直接送れないため、保存します。保存した写真をLINEから送ってください。');
+        saveFiles(files);
+        return;
+      }
+      shareFailed();
+      return;
+    }
+    // shared/share.v1.js が読み込めないときの予備（今までの共有処理）
     if (navigator.canShare && navigator.canShare({ files })) {
       await navigator.share({ files });
       return;
@@ -808,7 +824,7 @@ $('share').addEventListener('click', async () => {
     status('この端末では直接送れないため、保存します。保存した写真をLINEから送ってください。');
     saveFiles(files);
   } catch (err) {
-    if (err.name !== 'AbortError') status('送れませんでした：' + err.message);
+    if (!err || err.name !== 'AbortError') shareFailed();
   }
 });
 

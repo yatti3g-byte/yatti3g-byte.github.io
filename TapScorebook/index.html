@@ -1299,6 +1299,7 @@
   </div>
 
   <script src="/shared/storage.v1.js"></script>
+  <script src="/shared/share.v1.js"></script>
   <script>
     (function () {
       "use strict";
@@ -2195,6 +2196,7 @@
         return true;
       }
 
+      // shared/share.v1.js が読み込めないときの予備（今までのコピー処理）
       function copyText(text) {
         if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
           return navigator.clipboard.writeText(text);
@@ -2221,18 +2223,44 @@
         const url = PAGE_URL + "#" + play.id;
         const all = play.title + "\n" + url;
         modalShareMsgEl.textContent = "";
-        const fallback = function () {
-          copyText(all).then(function () {
-            modalShareMsgEl.textContent = "リンクをコピーしました。LINEなどに貼り付けて送れます。";
-          }, function () {
-            modalShareMsgEl.textContent = "コピーできませんでした。下の文を長押ししてコピーしてください。";
-            const box = document.createElement("span");
-            box.className = "share-text";
-            box.textContent = all;
-            modalShareMsgEl.appendChild(box);
-          });
+        const showCopied = function () {
+          modalShareMsgEl.textContent = "リンクをコピーしました。LINEなどに貼り付けて送れます。";
         };
-        if (navigator.share) {
+        const showCopyFailed = function (box) {
+          modalShareMsgEl.textContent = "コピーできませんでした。下の文を長押ししてコピーしてください。";
+          modalShareMsgEl.appendChild(box);
+        };
+        const fallback = function () {
+          const box = document.createElement("span");
+          box.className = "share-text";
+          box.textContent = all;
+          if (window.DTShare && typeof window.DTShare.copy === "function") {
+            // 失敗したときに長押しでコピーできるよう、文の箱を先に置いて選ばせる
+            // （成功するまでは見せない。成功・失敗の知らせは今までと同じ）
+            box.style.display = "none";
+            modalShareMsgEl.appendChild(box);
+            window.DTShare.copy(all, { fallbackElement: box }).then(function (ok) {
+              if (ok) {
+                showCopied();
+              } else {
+                box.style.display = "";
+                modalShareMsgEl.insertBefore(
+                  document.createTextNode("コピーできませんでした。下の文を長押ししてコピーしてください。"), box);
+              }
+            }, function () {
+              box.style.display = "";
+              showCopyFailed(box);
+            });
+          } else {
+            copyText(all).then(showCopied, function () { showCopyFailed(box); });
+          }
+        };
+        if (window.DTShare && typeof window.DTShare.share === "function") {
+          window.DTShare.share({ title: play.title, url: url }).then(function (result) {
+            if (result === "shared" || result === "cancelled") return;
+            fallback();
+          }, fallback);
+        } else if (navigator.share) {
           navigator.share({ title: play.title, url: url }).catch(function (e) {
             if (e && e.name === "AbortError") return;
             fallback();
