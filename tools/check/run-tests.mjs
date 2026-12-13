@@ -8,7 +8,8 @@ for (const timezone of timezones) {
     "datetime.v1.test.js",
     "storage.v1.test.js",
     "share.v1.test.js",
-    "qr.v1.test.js"
+    "qr.v1.test.js",
+    "knowledge.v1.test.js"
   ], {
     cwd: process.cwd(),
     env: { ...process.env, TZ: timezone },

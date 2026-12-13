@@ -53,7 +53,11 @@ export function readPrefixes(root) {
     }
   }
   if (!rows.length || !all.size) throw new Error("DUGOUTTOOLS.md §2 のアプリ台帳を読めません（表の形が変わった？）");
-  return { byFolder, siblings, langFolders, all: [...all] };
+  // アプリ間ブリッジ用の共通接頭辞（§6。どのアプリのページでも使ってよい）
+  const sec6 = (md.split(/^## 6\./m)[1] || "").split(/^## 7\./m)[0];
+  const common = [...sec6.matchAll(/共通接頭辞は\s*`([^`]+)`/g)].map(m => m[1]);
+  for (const p of common) all.add(p);
+  return { byFolder, siblings, langFolders, common, all: [...all] };
 }
 
 // ---- JS の読み取り（文字列・コメント・正規表現を飛ばして、try の範囲を求める） ----
@@ -219,12 +223,12 @@ export function keyOk(head, prefixes, partial = false) {
 export function checkCode(root) {
   const findings = [];
   const add = (check, level, file, line, msg) => findings.push({ check, level, file, line, msg });
-  const { byFolder, siblings, all } = readPrefixes(root);
+  const { byFolder, siblings, common, all } = readPrefixes(root);
   const files = listFiles(root);
   for (const file of files) {
     const text = fs.readFileSync(path.join(root, file), "utf8");
     const folder = file.includes("/") ? file.split("/")[0] : "";
-    const prefixes = byFolder[folder] || all;
+    const prefixes = byFolder[folder] ? [...byFolder[folder], ...common] : all;
     const others = siblings[folder] || [];
 
     // 外部のスクリプトには integrity（SRI）を付ける（§6）

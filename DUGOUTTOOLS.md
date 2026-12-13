@@ -1,4 +1,4 @@
-# DugoutTools 共通仕様 v41（2026-12-13）
+# DugoutTools 共通仕様 v42（2026-12-13）
 
 リポジトリ `yatti3g-byte.github.io` の直下に置く。各アプリは直下のフォルダ（フォルダ名＝URLのパス。変えない）。アプリ固有の仕様と矛盾したらアプリ固有を優先し、その差分を §10 に書き足す。
 MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存データ・ファイル形式は壊さない（変えるときは移行処理を付ける）。
@@ -128,6 +128,7 @@ note 記事（使い方ページ・ポータルからリンクする。別タブ
   - es：「Dónde se procesa」「Qué se guarda en este dispositivo」「Cuándo se conecta a internet」
 - 保存（MUST）：全アプリが同じドメイン（yatti3g-byte.github.io）なので、localStorage・Cache Storage・IndexedDB は全アプリで共有される
   - キーは必ず §2 の接頭辞で始める。言語版があるアプリは言語も入れる（`formnote-es-aikind`）
+  - アプリ間ブリッジ（あるアプリから別のアプリへ受け渡す一時データ）用の共通接頭辞は `dugout-`。どのアプリのページでも使ってよい。ブリッジは `shared/knowledge.v1.js`（DTKnowledge）が扱い、キー `dugout-bridge-v1` に置いて30分で期限切れにする（期限切れ・壊れた形は読んだときに消す）。用語・ドリルの共通データは `shared/knowledge/` に置き、各アプリは id で参照する（説明文をコピーしない。使い方は `shared/knowledge/README.md`）
   - CoachSync・TapScorebook は既存の保存データを壊さないため、接頭辞の区切りが `_`（`coachsync_saved_plans_v1`）。新しいキーも同じ区切りにする
   - 汎用の名前（`settings`、`data` など）は禁止
   - 選択肢を保存するときは、表示文ではなく固定の値（`value="bat"`）を保存する。読めない値なら既定値に戻す
