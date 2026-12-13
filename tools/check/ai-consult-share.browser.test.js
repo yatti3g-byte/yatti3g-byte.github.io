@@ -3,8 +3,10 @@
 // FormNote 32件・CoachSync 11件）を、変更後の挙動そのものを確かめるテストとして残す。
 // 場面：共有できた／閉じた／共有が失敗した／共有がない端末／コピーが失敗した／
 // 部品なし。TapScore はタッチ端末とパソコン、PitchCount は iframe の中も含む。
-// CoachSync は、コピーを先に始め（await しない）そのすぐあとに共有を始める順と、
-// 共有が失敗したときの文（共有がない端末と同じ文）を確かめる。
+// 共有する場面では、navigator.clipboard.writeText の実際の呼び出しが
+// navigator.share より先であることを window.__calls.order で確かめる
+// （TapScore・PitchCount・FormNote 3言語・CoachSync、部品あり・なしの両方）。
+// CoachSync はあわせて、共有が失敗したときの文（共有がない端末と同じ文）を確かめる。
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { chromium } from "playwright";
@@ -193,21 +195,6 @@ async function runCoachSync(browser, origin, scenario, partAbsent) {
     await page.locator(".cs-hai").click();
     await page.locator("#ai-text").waitFor({ state: "visible" });
     await page.locator("#ai-text").fill(QUESTION);
-    // コピーと共有の「開始」の順を記録する。DTShare.copy は clipboard への
-    // 書き込み自体は microtask で始めるため、navigator.clipboard.writeText の
-    // 実呼び出し順ではなく、DTShare.copy / copyPlain の呼び出し開始と
-    // DTShare.share / navigator.share の開始の順で確かめる。
-    await page.evaluate(() => {
-      if (window.DTShare) {
-        const copy = window.DTShare.copy;
-        const share = window.DTShare.share;
-        window.DTShare.copy = (...args) => { window.__calls.order.push("copy-start"); return copy(...args); };
-        window.DTShare.share = (...args) => { window.__calls.order.push("share-start"); return share(...args); };
-      } else if (typeof copyPlain === "function") {
-        const copy = copyPlain;
-        window.copyPlain = (...args) => { window.__calls.order.push("copy-start"); return copy(...args); };
-      }
-    });
     await page.locator(".cs-ai-send").click();
     await page.waitForTimeout(550);
     const result = await page.evaluate(() => ({
@@ -277,6 +264,15 @@ test("AI相談の送信が DTShare と予備処理の両方で今までどおり
     // どの場面でも、質問文のコピーは1回試みる
     assert.deepEqual(r.calls.clipboard, [QUESTION], label);
   };
+  // 共有する場面では、クリップボードへの書きこみが共有より先に始まること
+  // （DTShare.copy / share の呼び出し開始ではなく、実際の呼び出し順で比べる）
+  const checkClipboardBeforeShare = (r, label) => {
+    const order = r.calls.order;
+    const clipboardAt = order.indexOf("clipboard");
+    const shareAt = order.indexOf("share");
+    assert.ok(clipboardAt >= 0 && shareAt > clipboardAt,
+      `${label}: clipboard が share より先に呼ばれていない (${order})`);
+  };
   try {
     // TapScore タッチ端末（部品あり）8件
     for (const [name, sc, shareCalls, openCalls, msg] of [
@@ -293,6 +289,7 @@ test("AI相談の送信が DTShare と予備処理の両方で今までどおり
       const r = await runTapScore(browser, origin, sc, false, { touch: true });
       checkCommon(r, label, false);
       assert.deepEqual(r.calls.share, shareCalls ? [{ text: QUESTION }] : [], label);
+      if (shareCalls) checkClipboardBeforeShare(r, label);
       assert.deepEqual(r.calls.open, openCalls ? [CHATGPT_URL] : [], label);
       assert.equal(r.msg, msg, label);
     }
@@ -320,6 +317,7 @@ test("AI相談の送信が DTShare と予備処理の両方で今までどおり
       const r = await runTapScore(browser, origin, sc, true, opts);
       checkCommon(r, label, true);
       assert.deepEqual(r.calls.share, shareCalls ? [{ text: QUESTION }] : [], label);
+      if (shareCalls) checkClipboardBeforeShare(r, label);
       assert.deepEqual(r.calls.open, openCalls ? [CHATGPT_URL] : [], label);
       assert.equal(r.msg, msg, label);
     }
@@ -338,6 +336,7 @@ test("AI相談の送信が DTShare と予備処理の両方で今までどおり
       const r = await runPitchCount(browser, origin, sc, false);
       checkCommon(r, label, false);
       assert.deepEqual(r.calls.share, shareCalls ? [{ text: QUESTION }] : [], label);
+      if (shareCalls) checkClipboardBeforeShare(r, label);
       assert.equal(r.msg, msg, label);
     }
     // PitchCount iframe の中（部品あり）2件：共有しない
@@ -361,6 +360,7 @@ test("AI相談の送信が DTShare と予備処理の両方で今までどおり
       const r = await runPitchCount(browser, origin, sc, true, opts);
       checkCommon(r, label, true);
       assert.deepEqual(r.calls.share, shareCalls ? [{ text: QUESTION }] : [], label);
+      if (shareCalls) checkClipboardBeforeShare(r, label);
       assert.equal(r.msg, msg, label);
     }
 
@@ -385,6 +385,7 @@ test("AI相談の送信が DTShare と予備処理の両方で今までどおり
         assert.deepEqual(r.calls.share, shareCalls
           ? [{ text: QUESTION, files: [{ name: "form-note.png", size: 3, type: "image/png" }] }]
           : [], label);
+        if (shareCalls) checkClipboardBeforeShare(r, label);
         assert.equal(r.msg, msg, label);
         if (sc.clipboard === "fail") {
           // コピーできなかったときは #aitext が選ばれたまま残る（長押しでコピーできる）
@@ -405,22 +406,12 @@ test("AI相談の送信が DTShare と予備処理の両方で今までどおり
       checkCommon(r, label, true);
       assert.deepEqual(r.calls.share,
         [{ text: QUESTION, files: [{ name: "form-note.png", size: 3, type: "image/png" }] }], label);
+      checkClipboardBeforeShare(r, label);
       assert.equal(r.msg, msg, label);
     }
 
     // CoachSync（部品あり）7件＋コピー待ち1件、部品なし3件 = 11件
-    // コピーを先に始め、そのすぐあとに共有を始める順を、開始の記録で確かめる
-    const checkCoachOrder = (r, label, shareExpected) => {
-      const order = r.calls.order;
-      const copyStart = order.indexOf("copy-start");
-      assert.ok(copyStart >= 0, `${label}: コピーが開始されていない (${order})`);
-      if (shareExpected) {
-        const shareStart = order.indexOf("share-start") >= 0
-          ? order.indexOf("share-start") : order.indexOf("share");
-        assert.ok(shareStart > copyStart,
-          `${label}: コピーが共有より先に呼ばれていない (${order})`);
-      }
-    };
+    // コピーを先に始め、そのすぐあとに共有を始める順を、実際の呼び出し順で確かめる
     for (const [name, sc, msg, toast] of [
       ["共有できた", ok, COACH_MSG_SHARED, "質問文をコピーしました"],
       ["閉じた", abort, COACH_MSG_SHARED, "質問文をコピーしました"],
@@ -438,8 +429,7 @@ test("AI相談の送信が DTShare と予備処理の両方で今までどおり
         ? [] : [{ title: "CoachSync：練習計画の相談", text: QUESTION }], label);
       assert.equal(r.msg, msg, label);
       assert.equal(r.toast, toast, label);
-      // 部品ありでは DTShare.share の開始が記録される（共有がない端末でも呼ばれる）
-      checkCoachOrder(r, label, true);
+      if (sc.share !== "none") checkClipboardBeforeShare(r, label);
     }
     // コピーが終わらない間も共有が始まる（共有はコピーの完了を待たない）
     {
@@ -448,7 +438,7 @@ test("AI相談の送信が DTShare と予備処理の両方で今までどおり
       checkCommon(r, label, false);
       assert.deepEqual(r.calls.share, [{ title: "CoachSync：練習計画の相談", text: QUESTION }], label);
       assert.equal(r.msg, null, label);
-      checkCoachOrder(r, label, true);
+      checkClipboardBeforeShare(r, label);
     }
     for (const [name, sc, msg] of [
       ["共有できた", ok, COACH_MSG_SHARED],
@@ -461,8 +451,8 @@ test("AI相談の送信が DTShare と予備処理の両方で今までどおり
       assert.deepEqual(r.calls.share, sc.share === "none"
         ? [] : [{ title: "CoachSync：練習計画の相談", text: QUESTION }], label);
       assert.equal(r.msg, msg, label);
-      // 部品なしの予備でも、コピー（copyPlain）を先に始めてから共有する
-      checkCoachOrder(r, label, sc.share !== "none");
+      // 部品なしの予備でも、クリップボードへの書きこみが共有より先に始まる
+      if (sc.share !== "none") checkClipboardBeforeShare(r, label);
     }
 
     assert.equal(scenes, 70, "比べる場面の数が70件でない");

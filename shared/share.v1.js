@@ -109,10 +109,13 @@
       var nav = getNavigator();
       var clipboard = nav && root.isSecureContext ? nav.clipboard : null;
       if (clipboard && typeof clipboard.writeText === "function") {
-        return Promise.resolve()
-          .then(function () { return clipboard.writeText(value); })
-          .then(function () { return finish(true); })
-          .catch(function () { return finish(copyWithTextarea(value)); });
+        // copy が呼ばれたその場で書きこみを始める（アプリが copy のすぐあとに
+        // share を呼んだとき、書きこみが navigator.share より先に始まるように）
+        var p;
+        try { p = clipboard.writeText(value); } catch (e) { p = Promise.reject(e); }
+        return Promise.resolve(p).then(
+          function () { return finish(true); },
+          function () { return finish(copyWithTextarea(value)); });
       }
     } catch (e) {
       // clipboard に触れない環境では textarea の方法へ進む

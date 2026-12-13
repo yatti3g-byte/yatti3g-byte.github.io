@@ -72,6 +72,28 @@ test("copy uses clipboard.writeText in a secure context", async function () {
   assert.equal(created.created.length, 0);
 });
 
+test("copy calls clipboard.writeText synchronously, without waiting for a microtask", async function () {
+  const written = [];
+  const created = createApi({
+    navigator: { clipboard: { writeText: function (text) { written.push(text); return Promise.resolve(); } } }
+  });
+  const result = created.api.copy("text");
+  // await も microtask も待たず、その場で呼ばれていること
+  // （アプリが copy のすぐあとに share を呼んだとき、書きこみが先に始まるように）
+  assert.deepEqual(written, ["text"]);
+  assert.equal(await result, true);
+});
+
+test("copy falls back to a textarea when clipboard.writeText throws synchronously", async function () {
+  const created = createApi({
+    navigator: { clipboard: { writeText: function () { throw new Error("denied"); } } }
+  });
+  assert.equal(await created.api.copy("text"), true);
+  assert.equal(created.created.length, 1);
+  assert.equal(created.created[0].value, "text");
+  assert.equal(created.body.children.length, 0);
+});
+
 test("copy falls back to a hidden textarea when the context is not secure", async function () {
   const written = [];
   const created = createApi({
