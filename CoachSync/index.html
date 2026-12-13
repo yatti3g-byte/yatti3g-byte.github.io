@@ -3162,19 +3162,25 @@
     }
 
     function copyTextFallback(text) {
+      const done = (ok) => showToast(ok
+        ? 'LINE用の文をコピーしました。LINEのトークに貼り付けて送ってください'
+        : 'コピーに失敗しました。ブラウザの権限をご確認ください', !ok);
+      if (window.DTShare && typeof window.DTShare.copy === 'function') {
+        window.DTShare.copy(text).then(done);
+        return;
+      }
+      // shared/share.v1.js が読み込めないときの予備（今までのコピー処理。
+      // execCommand の結果を見て、できなかったときは失敗の文を出す）
       const textarea = document.createElement('textarea');
       textarea.value = text;
       textarea.style.position = 'fixed';
       textarea.style.opacity = '0';
       document.body.appendChild(textarea);
       textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast('LINE用の文をコピーしました。LINEのトークに貼り付けて送ってください');
-      } catch (err) {
-        showToast('コピーに失敗しました。ブラウザの権限をご確認ください', true);
-      }
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
       document.body.removeChild(textarea);
+      done(ok);
     }
 
     // =========================================================================

@@ -74,6 +74,7 @@ label.chk{display:inline-flex;align-items:center;gap:6px;min-height:44px}
 #snapbox img{max-width:100%;max-height:52vh;object-fit:contain;flex:0 0 auto}
 #snapbox.ai img{max-height:30vh}
 #snapbox .hint{margin:0;font-size:13px;color:#cfd8d3}
+#snapmsg{font-size:13px;color:#ffd23f}
 .seg{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
 .seg label{color:#fff;font-size:14px}
 #aipanel{display:flex;flex-direction:column;gap:6px;width:100%;max-width:520px}
@@ -206,6 +207,7 @@ body{display:block;padding:6px}
   <img id="snapimg" alt="Still image">
   <p class="hint" id="snaphint">Press and hold the image to save it.</p>
   <div class="row" style="justify-content:center"><button class="btn pri" id="snapshare" hidden>Share</button><button class="btn" id="snapclose">Close</button></div>
+  <div id="snapmsg" role="status"></div>
   <div id="aipanel" hidden>
     <p class="ai-warn" role="note">Players with shoulder or elbow pain or discomfort should not consult AI or throw.</p>
     <div class="row" style="justify-content:center"><select id="aikind"><option value="bat">Batting</option><option value="pitch">Pitching</option></select><input id="aictx" type="text" maxlength="80" placeholder="Age, bats/throws, what to work on"></div>
@@ -795,12 +797,22 @@ function prepShare(v){
     if(navigator.canShare({files:[f]})){v.file=f;if(view[mode]===v){shareFile=f;syncShare()}}
   },'image/png');
 }
-$('#snapshare').onclick=async()=>{
+$('#snapshare').onclick=()=>{
   if(!shareFile)return;
   const u=/^https?:$/.test(location.protocol)?(location.origin+location.pathname).replace(/index\.html$/,''):'';
-  try{await navigator.share({files:[shareFile],title:APP_NAME,text:u?APP_NAME+'\n'+u:APP_NAME})}catch(e){}
+  const data={files:[shareFile],title:APP_NAME,text:u?APP_NAME+'\n'+u:APP_NAME};
+  const m=$('#snapmsg');m.textContent='';
+  // 共有が開けなかったときは黙らず知らせる（閉じただけのときは何も出さない）
+  const failed=()=>{m.textContent=(window.DTShare&&typeof window.DTShare.message==='function')
+    ?window.DTShare.message('shareFailed','en'):'Could not send. Please try again.';};
+  if(window.DTShare&&typeof window.DTShare.share==='function'){
+    window.DTShare.share(data).then(r=>{if(r==='failed'||r==='unsupported')failed();});
+  }else{
+    // shared/share.v1.js が読み込めないときの予備（今までの共有処理＋失敗の知らせ）
+    try{navigator.share(data).catch(e=>{if(!(e&&e.name==='AbortError'))failed();});}catch(e){failed();}
+  }
 };
-$('#snapclose').onclick=()=>$('#snapbox').hidden=true;
+$('#snapclose').onclick=()=>{$('#snapbox').hidden=true;$('#snapmsg').textContent='';};
 
 function layout(){
   const box=$('#panes');if(!compare)return;
