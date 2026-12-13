@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="/shared/tokens.v1.css">
 <script src="/shared/storage.v1.js"></script>
 <script src="/shared/share.v1.js"></script>
+<script src="/shared/qr.v1.js"></script>
 <style>
 :root{
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);}
@@ -770,7 +771,7 @@ function withCredit(o){
   if(/^https?:$/.test(location.protocol))full=(location.origin+location.pathname).replace(/index\.html$/,'');
   const u=full.replace(/^https?:\/\//,''),pad=Math.round(bh*0.16),font='"Hiragino Sans","Noto Sans JP",system-ui,sans-serif';
   let textMax=o.width-pad*2;
-  const q=full?qrMatrix(full):null;
+  const q=full?((window.DTQR&&typeof window.DTQR.matrix==='function')?window.DTQR.matrix(full):qrMatrix(full)):null; // shared/qr.v1.js が読み込めないときは今の qrMatrix（予備）
   if(q){
     const n=q.length,m=Math.max(2,Math.floor(bh*0.9/(n+6))),side=m*(n+6);
     const qx=o.width-pad-side,qy=o.height+Math.round((bh-side)/2);

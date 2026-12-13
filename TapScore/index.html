@@ -26,6 +26,7 @@
 <script src="/shared/datetime.v1.js"></script>
 <script src="/shared/storage.v1.js"></script>
 <script src="/shared/share.v1.js"></script>
+<script src="/shared/qr.v1.js"></script>
 <style>
 /* Brand: same palette, type and components as the スコアブック読み取り app (warm off-white page, white cards,
    green primary, system Japanese sans). Ball/strike/out lamps keep baseball's own green/yellow/red. */
@@ -2127,7 +2128,7 @@ function withCredit(o){
   x.fillStyle='#14201c';x.fillRect(0,o.height,c.width,bh);
   const full=APP_URL,u=full.replace(/^https?:\/\//,''),pad=Math.round(bh*0.16),font='"Hiragino Sans","Noto Sans JP",system-ui,sans-serif';
   let textMax=o.width-pad*2;
-  const q=qrMatrix(full);
+  const q=(window.DTQR&&typeof window.DTQR.matrix==='function')?window.DTQR.matrix(full):qrMatrix(full); // shared/qr.v1.js が読み込めないときは今の qrMatrix（予備）
   if(q){
     const n=q.length,m=Math.max(2,Math.floor(bh*0.9/(n+6))),side=m*(n+6);
     const qx=o.width-pad-side,qy=o.height+Math.round((bh-side)/2);
