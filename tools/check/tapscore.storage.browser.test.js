@@ -111,6 +111,19 @@ async function openPage(browser, url, options = {}) {
   return { context, page, errors };
 }
 
+// 画像を撮る前に、フォントの読み込みと描画の完了を待つ（比較のゆれを減らす）
+async function settleForScreenshot(page) {
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  });
+}
+
+async function screenshotMain(page) {
+  await settleForScreenshot(page);
+  return (await page.locator("#main").screenshot({ animations: "disabled", caret: "hide" })).toString("base64");
+}
+
 async function snapshot(page) {
   const rawStorage = await page.evaluate(() => Object.fromEntries(
     Object.keys(localStorage).sort()
@@ -123,7 +136,7 @@ async function snapshot(page) {
   }));
   const screen = await page.locator("#main").innerText();
   const toast = await page.locator("#toast").innerText();
-  const screenshot = (await page.locator("#main").screenshot({ animations: "disabled", caret: "hide" })).toString("base64");
+  const screenshot = await screenshotMain(page);
   return { storage, screen, toast, screenshot };
 }
 
@@ -147,6 +160,17 @@ function normalizeTimes(value) {
   ]));
 }
 
+// 結果の中の screenshot（snapshot 直下、または exportBackup の page の中）を探す
+function screenshotHolder(value) {
+  if (!value || typeof value !== "object") return null;
+  if (typeof value.screenshot === "string") return value;
+  for (const item of Object.values(value)) {
+    const holder = screenshotHolder(item);
+    if (holder) return holder;
+  }
+  return null;
+}
+
 async function runPair(browser, urls, options, action) {
   const before = await openPage(browser, urls.before, options);
   const after = await openPage(browser, urls.after, options);
@@ -155,6 +179,13 @@ async function runPair(browser, urls, options, action) {
       action(before.page),
       action(after.page)
     ]);
+    // 画像だけが違うときは、1回だけ撮り直して比べ直す（それでも違えば下の比較で失敗にする）
+    const expectedShot = screenshotHolder(expected);
+    const actualShot = screenshotHolder(actual);
+    if (expectedShot && actualShot && expectedShot.screenshot !== actualShot.screenshot) {
+      expectedShot.screenshot = await screenshotMain(before.page);
+      actualShot.screenshot = await screenshotMain(after.page);
+    }
     assert.deepEqual(normalizeTimes(actual), normalizeTimes(expected));
     assert.deepEqual(after.errors, [], "changed version raised a JavaScript error");
     return expected;

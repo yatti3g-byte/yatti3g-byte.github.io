@@ -25,6 +25,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="/shared/tokens.v1.css">
 <script src="/shared/storage.v1.js"></script>
+<script src="/shared/share.v1.js"></script>
 <style>
 :root{
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);}
@@ -635,16 +636,26 @@ function aiRefresh(){
 }
 $('#aikind').onchange=$('#aipair').onchange=$('#aictx').oninput=aiRefresh;
 $('#aitext').oninput=()=>{aiEdited=true};
+// shared/share.v1.js が読み込めないときの予備（今までのコピー処理）
 async function copyText(t){
   try{await navigator.clipboard.writeText(t);return true}catch(e){}
   try{const a=$('#aitext');a.focus();a.select();const ok=document.execCommand('copy');a.setSelectionRange(0,0);return ok}catch(e){return false}
 }
 $('#aisend').onclick=async()=>{
   const t=$('#aitext').value,m=$('#aimsg');
-  const cp=copyText(t);
+  // コピーできなかったときは #aitext を選んだまま残す（長押しでコピーできるように）
+  const cp=(window.DTShare&&typeof window.DTShare.copy==='function')?window.DTShare.copy(t,{fallbackElement:$('#aitext')}):copyText(t);
   if(shareFile){
-    try{await navigator.share({files:[shareFile],text:t});m.textContent=(await cp)?'La pregunta está copiada. Pégala junto con la imagen en tu app de IA.':'';return}
-    catch(e){if(e&&e.name==='AbortError'){m.textContent=(await cp)?'La pregunta está copiada.':'';return}}
+    // 画像があるときだけ共有する。共有はボタンを押したその流れの中で始める（コピーの完了を待たない）
+    if(window.DTShare&&typeof window.DTShare.share==='function'){
+      const r=await window.DTShare.share({files:[shareFile],text:t});
+      if(r==='shared'){m.textContent=(await cp)?'La pregunta está copiada. Pégala junto con la imagen en tu app de IA.':'';return}
+      if(r==='cancelled'){m.textContent=(await cp)?'La pregunta está copiada.':'';return}
+    }else{
+      // shared/share.v1.js が読み込めないときの予備（今までの共有処理）
+      try{await navigator.share({files:[shareFile],text:t});m.textContent=(await cp)?'La pregunta está copiada. Pégala junto con la imagen en tu app de IA.':'';return}
+      catch(e){if(e&&e.name==='AbortError'){m.textContent=(await cp)?'La pregunta está copiada.':'';return}}
+    }
   }
   m.textContent=(await cp)?'La pregunta está copiada. Mantén pulsada la imagen de arriba para guardarla y pega la imagen y la pregunta en tu app de IA.':'Mantén pulsada la pregunta para copiarla, mantén pulsada la imagen de arriba para guardarla y pega ambas en tu app de IA.';
 };
