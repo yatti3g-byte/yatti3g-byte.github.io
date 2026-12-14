@@ -3242,6 +3242,7 @@
     //   # のうしろはサーバーへ送られない。localStorage は使わない（新しい保存キーを作らない）
     // =========================================================================
     let bdPending = null; // 確認の画面に出しているドリル（足すか決めるまで）
+    let bdPendingTarget = null; // 足す先（今の画面の班、またはポジション別の班）
     let bdReturnFocus = null;
     function bdFitForCat(cat) {
       const c = String(cat || '');
@@ -3249,6 +3250,27 @@
       if (/内野/.test(c)) return 'infield';
       if (/外野/.test(c)) return 'outfield';
       return null;
+    }
+    // fit・arm が正しい値ならそれを使い、ない・正しくないときはカテゴリでの判定に戻る
+    // （fit・arm のない古いリンクも受けつける）
+    function bdFitForItem(it) {
+      if (FIT_KEYS.includes(it.fit)) return it.fit === 'all' ? null : it.fit;
+      return bdFitForCat(it.cat);
+    }
+    function bdArmForItem(it) {
+      return (it.arm === 1 || it.arm === 2) ? it.arm : bdArmLoad(it.cat);
+    }
+    // 足す先の候補：今の画面の班（ポジション別なら posGroups、レベル別なら levelGroups）。
+    // 今の画面に班がない（ローテーションなど）ときは posGroups の班から選ばせ、
+    // posGroups が空のときだけ班を1つ作る。今ある班は上書きしない
+    function bdTarget() {
+      if (isPos() && groups().length) {
+        return { layout: appState.layout, groups: groups(), create: false, switchToPosition: false };
+      }
+      if (appState.posGroups.length) {
+        return { layout: 'position', groups: appState.posGroups, create: false, switchToPosition: true };
+      }
+      return { layout: 'position', groups: appState.posGroups, create: true, switchToPosition: true };
     }
     function parseBdHash() {
       const hash = location.hash || '';
@@ -3267,7 +3289,10 @@
         const goal = typeof it.goal === 'string' ? it.goal : '';
         // id の形（bat-001 の形）でない・name が空・長すぎるものは捨てる
         if (!BD_TERM_ID.test(id) || !name.trim() || name.length > 60 || goal.length > 300) continue;
-        items.push({ id, name, cat, goal });
+        const out = { id, name, cat, goal };
+        if (FIT_KEYS.includes(it.fit)) out.fit = it.fit;
+        if (it.arm === 1 || it.arm === 2) out.arm = it.arm;
+        items.push(out);
       }
       return items.length ? items : null;
     }
@@ -3277,6 +3302,7 @@
     }
     function openBdModal(items) {
       bdPending = items;
+      bdPendingTarget = bdTarget();
       bdReturnFocus = document.activeElement;
       const list = document.getElementById('bd-list');
       list.textContent = '';
@@ -3293,7 +3319,7 @@
         }
         list.appendChild(li);
       });
-      const gs = isPos() ? groups() : [];
+      const gs = bdPendingTarget.groups;
       const wrap = document.getElementById('bd-group-wrap');
       const sel = document.getElementById('bd-group');
       const note = document.getElementById('bd-note');
@@ -3306,11 +3332,13 @@
           opt.textContent = groupName(g, i) + `（ドリル${g.drills.length}件）`;
           sel.appendChild(opt);
         });
-        // 初めに選ぶ班：1件目のカテゴリに向く班。合う班がなければ1つ目の班
-        const fit = bdFitForCat(items[0].cat);
+        // 初めに選ぶ班：1件目の向いている組（なければカテゴリ）に合う班。合う班がなければ1つ目の班
+        const fit = bdFitForItem(items[0]);
         const idx = fit ? gs.findIndex(g => g.fit === fit) : -1;
         sel.value = String(idx >= 0 ? idx : 0);
-        note.textContent = '選んだ班の練習メニューに足します。1つの班は最大6件までです。';
+        note.textContent = bdPendingTarget.switchToPosition
+          ? 'ポジション別の画面に切りかえて足します。選んだ班の練習メニューに足します。1つの班は最大6件までです。'
+          : '選んだ班の練習メニューに足します。1つの班は最大6件までです。';
       } else {
         wrap.hidden = true;
         note.textContent = '今は班（組）のない方式です。「この班に足す」を押すと、ポジション別の班を1つ作って足します。';
@@ -3321,6 +3349,7 @@
     function closeBdModal() {
       document.getElementById('bd-modal').classList.add('hidden');
       bdPending = null;
+      bdPendingTarget = null;
       if (bdReturnFocus && bdReturnFocus.focus) bdReturnFocus.focus();
       bdReturnFocus = null;
     }
@@ -3328,24 +3357,27 @@
       return normalizeEntry({
         drillId: 'baseballdecode', customDrillName: it.name, category: it.cat,
         coachFocus: it.goal, coachNg: '', buddyWatch: '', buddyVoice: '',
-        armLoad: bdArmLoad(it.cat), staminaLoad: 1, minutes: 10, step: 1, termId: it.id
+        armLoad: bdArmForItem(it), staminaLoad: 1, minutes: 10, step: 1, termId: it.id
       });
     }
     function addBdDrills() {
       const items = bdPending;
       if (!items || !items.length) { closeBdModal(); return; }
+      // 確認の画面で選ばせた班に足す。今ある班は上書きしない
+      // （appState.posGroups / levelGroups を新しい配列で置きかえず、足すときは push だけ）
+      const target = bdPendingTarget || bdTarget();
       let gi;
-      if (isPos() && groups().length) {
-        gi = clampInt(document.getElementById('bd-group').value, 0, groups().length - 1, 0);
-      } else {
-        // 班がないモード・班が0のときは、班を1つ作ってから足す
-        const fit = bdFitForCat(items[0].cat) || 'all';
+      if (target.create) {
+        // posGroups が空のときだけ、班を1つ作ってから足す
+        const fit = bdFitForItem(items[0]) || 'all';
         const name = fit === 'battery' ? 'バッテリー組' : fit === 'infield' ? '内野組' : fit === 'outfield' ? '外野組' : '組1';
-        appState.layout = 'position';
-        appState.posGroups = [{ name, fit, coachName: '', areaId: FIELD_AREAS[0].id, drills: [] }];
-        gi = 0;
+        appState.posGroups.push({ name, fit, coachName: '', areaId: FIELD_AREAS[0].id, drills: [] });
+        gi = appState.posGroups.length - 1;
+      } else {
+        gi = clampInt(document.getElementById('bd-group').value, 0, target.groups.length - 1, 0);
       }
-      const g = groups()[gi];
+      if (target.switchToPosition) appState.layout = 'position';
+      const g = target.groups[gi];
       const room = Math.max(0, MAX_GROUP_DRILLS - g.drills.length);
       const add = items.slice(0, room).map(bdEntry).filter(Boolean);
       g.drills.push(...add);

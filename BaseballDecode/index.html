@@ -3115,13 +3115,33 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
     });
 
     // CoachSyncへドリルを渡す（#のうしろに載せるのでサーバーへ送られない。§6）
-    // 渡すのは用語id・ドリル名・カテゴリ・goalだけ。保存内容は入れない
+    // 渡すのは用語id・ドリル名・カテゴリ・goal・向いている組・肩ひじの負担だけ。保存内容は入れない
+    function coachSyncFit(word) {
+      const groups = { '投手': 'battery', '捕手': 'battery',
+        '一塁手': 'infield', '二塁手': 'infield', '三塁手': 'infield', '遊撃手': 'infield',
+        '左翼手': 'outfield', '中堅手': 'outfield', '右翼手': 'outfield' };
+      const fits = new Set();
+      for (const role of (Array.isArray(word.roles) ? word.roles : [])) {
+        // 打者・走者・コーチャーなど、組に当てはまらない役割が混ざるものは全員向け
+        if (!groups[role]) return 'all';
+        fits.add(groups[role]);
+      }
+      return fits.size === 1 ? [...fits][0] : 'all';
+    }
+    function coachSyncArm(word) {
+      const roles = Array.isArray(word.roles) ? word.roles : [];
+      if (roles.includes('投手') || roles.includes('捕手')) return 2;
+      const text = [word.drill.name].concat(Array.isArray(word.drill.steps) ? word.drill.steps : []).join('\n');
+      return /送球|スロー|投げ|牽制/.test(text) ? 2 : 1;
+    }
     function coachSyncItem(word) {
       return {
         id: word.id,
         name: String(word.drill.name || '').slice(0, 60),
         cat: String(word.category || ''),
-        goal: String(word.drill.goal || '').slice(0, 300)
+        goal: String(word.drill.goal || '').slice(0, 300),
+        fit: coachSyncFit(word),
+        arm: coachSyncArm(word)
       };
     }
     function openCoachSyncWithDrills(words) {
