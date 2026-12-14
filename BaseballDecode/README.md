@@ -101,9 +101,8 @@ node --test baseballdecode-words.browser.test.js baseballdecode-split.browser.te
 - `baseballdecode-words.browser.test.js`：必須項目・id の重なり・`relatedIds` の実在・
 痛みの語がないこと・規則語の出典・すべての語の詳細と図（描けない種類は失敗）・
 安全の文・直接URL・カード共有を確かめます。
-- `baseballdecode-split.browser.test.js`：分ける前の main と中身が同じことの確認です。
-**語や図を意図して変えると、このテストの期待値（ハッシュ）も作り直す必要があります。**
-ファイル冒頭の説明を見てください。
+- `baseballdecode-split.browser.test.js`：`data/` のファイルや `diagrams.js` を
+読めなくしたときの、知らせと本文の表示を確かめます。
 - `baseballdecode.browser.test.js`：当日チェックの日付の切り替わりを確かめます。
 - `bd-coachsync.browser.test.js`：CoachSync へドリルを渡す動きを確かめます。
 
