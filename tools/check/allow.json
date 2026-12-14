@@ -1,5 +1,5 @@
 {
-  "$comment": "確認の例外。どれも理由（reason）を必ず書く。直ったら消す。allow：check（確認の種類）と page／file／view／match（メッセージに含まれる文字）で、当てはまる失敗・警告を除く。contrastExclude：コントラストを測らない部品（CSS セレクタ）。",
+  "$comment": "確認の例外。どれも理由（reason）を必ず書く。直ったら消す。allow：check（確認の種類）と page／file／view／match（メッセージに含まれる文字）で、当てはまる失敗・警告を除く。contrastExclude：コントラストを測らない部品（CSS セレクタ）。baseballdecodeSourceAllow：BaseballDecode の規則にかかわる語で、出典（source）の確認待ちの id。",
   "allow": [
     {
       "check": "storage-key",
@@ -62,6 +62,7 @@
       "reason": "§6 の移し替え：FormNote の前の版のキー（fn_… / fn_en_… / fn_es-419_…）。読んで formnote-<lang>- に移し、消す"
     }
   ],
+  "baseballdecodeSourceAllow": [],
   "contrastExclude": [
     {
       "selector": ".linebtn",

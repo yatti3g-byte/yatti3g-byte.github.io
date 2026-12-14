@@ -8,6 +8,7 @@
 <meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="/shared/tokens.v1.css">
+<script src="/shared/share.v1.js"></script>
 <style>
 /* 色は DUGOUTTOOLS.md §4 のトークン（/shared/tokens.v1.css）。--bd-* はこのアプリだけの色（暗い画面の値つき） */
 :root{--bd-ground:#256b42;--bd-ground-dark:#1b4f33;--bd-dirt:var(--paper);--bd-ink-bg:#22252a;
@@ -697,6 +698,15 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
             </button>
             <button id="modal-check-btn" onclick="toggleCheckFromModal()" class="py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition border">
             </button>
+          </div>
+
+          <!-- このカードを送る（共有・コピーは shared/share.v1.js。§7） -->
+          <div>
+            <button id="modal-share-btn" onclick="shareCurrentCard()" class="w-full py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition border bg-white text-ground border-ground hover:bg-ground-light" style="min-height:48px">このカードを送る</button>
+            <div id="modal-share-note" class="hidden" style="margin-top:.5rem">
+              <p id="modal-share-msg" role="status" style="font-size:13px;font-weight:700;color:var(--ink);line-height:1.6"></p>
+              <textarea id="modal-share-url" readonly rows="2" aria-label="このカードのURL" class="hidden" style="width:100%;margin-top:.375rem;padding:.5rem .625rem;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.5;word-break:break-all"></textarea>
+            </div>
           </div>
 
           <!-- 関連ワード（内部リンク網） -->
@@ -2140,6 +2150,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
           goal: 'サインが出た瞬間に、投手とベースカバー役が呼吸を合わせて正確な送球・タッチができれば実戦で使える牽制になる。'
         },
         relatedIds: ['pit-006', 'pit-007', 'tac-002', 'run-003', 'run-006'],
+        source: '出典：公認野球規則 6.02(a)(2)（一塁・三塁への偽投）・(3)（牽制する塁へ踏み出さない牽制）。二塁への偽投は認められます。確認日 2026-12-14。大会独自の決まりにも注意。',
         diagramType: 'tac-pickoff-play',
         diagramCaption: '【実戦の牽制連動】サイン共有→走者の癖・リード幅を観察→ベースカバー役が先回りして入り、胸の高さへ正確な送球でタッチする。'
       },
@@ -2285,6 +2296,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
           goal: 'ボールが一塁側にある時は我慢し、二塁側へ投げられた瞬間に迷わずスタートしてホームインできれば完璧。'
         },
         relatedIds: ['run-008', 'tac-002', 'run-003'],
+        source: '出典：公認野球規則 5.08(a) とその例外（第3アウトがフォースアウト等の場合は得点にならない）。このカードの場面はフォースでないタッチアウトのため、ホームに先に触れれば得点になります。確認日 2026-12-14。大会独自の決まりにも注意。',
         diagramType: 'tac-1st3rd-rundown',
         diagramCaption: '【一・三塁挟殺時の三塁走者】ボールが「二塁ベース側へ投げられた瞬間」かつ「野手が三塁に背中を向けた瞬間」に本塁突入！一塁側へボールが戻った時は我慢する。'
       },
@@ -2355,6 +2367,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
       updateCounters();
       renderSymptomChips();
       renderCards();
+      openDetailFromHash();
     }
 
     // 保存：/shared/storage.v1.js（DUGOUTTOOLS.md §6）。部品が読み込めないときは
@@ -2956,6 +2969,8 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
       if (document.getElementById('detail-modal').classList.contains('hidden')) rememberFocus();
 
       state.currentModalWordId = wordId;
+      hideShareNote();
+      setHashForWord(wordId);
 
       const layerInfo = getLayerBadgeInfo(word.layer);
       document.getElementById('modal-layer').textContent = layerInfo.short;
@@ -3057,11 +3072,128 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
       if (state.currentModalWordId) toggleCheck(state.currentModalWordId);
     }
 
-    function closeDetailModal() {
+    function closeDetailModal(options) {
       document.getElementById('detail-modal').classList.add('hidden');
       document.body.style.overflow = '';
       state.currentModalWordId = null;
+      hideShareNote();
+      // 閉じたら # を消す（「戻る」の履歴は増やさない）。
+      // hashchange で知らない id になったときは、その # をそのまま残す
+      if (!options || !options.keepHash) clearHash();
       restoreFocus();
+    }
+
+    // 語を直接開くURL（/BaseballDecode/#bat-001）。
+    // カードを開いたら URL を #<id> にし、閉じたら # を消す。
+    // どちらも history.replaceState で、「戻る」の履歴は増やさない
+    function setHashForWord(wordId) {
+      try { history.replaceState(null, '', '#' + wordId); } catch (e) {}
+    }
+    function clearHash() {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    }
+    function wordIdFromHash() {
+      try {
+        const id = decodeURIComponent(location.hash.replace(/^#/, ''));
+        return WORDS_DATA.some(w => w.id === id) ? id : null;
+      } catch (e) { return null; }
+    }
+    function openDetailFromHash() {
+      const id = wordIdFromHash();
+      if (id && id !== state.currentModalWordId) openDetailModal(id);
+    }
+    window.addEventListener('hashchange', function () {
+      const id = wordIdFromHash();
+      if (id) {
+        if (id !== state.currentModalWordId) openDetailModal(id);
+      } else if (state.currentModalWordId) {
+        // # が消えた・知らない id になったら詳細を閉じて一覧を出す
+        closeDetailModal({ keepHash: true });
+      }
+    });
+
+    // このカードを送る（§7：利用者の保存内容は入れない）。
+    // コピーを先に始めてから、待たずに共有する（AI相談と同じ順）
+    function hideShareNote() {
+      const note = document.getElementById('modal-share-note');
+      if (note) note.classList.add('hidden');
+      const urlBox = document.getElementById('modal-share-url');
+      if (urlBox) urlBox.classList.add('hidden');
+    }
+    function showShareNote(message, url) {
+      const note = document.getElementById('modal-share-note');
+      const msg = document.getElementById('modal-share-msg');
+      const urlBox = document.getElementById('modal-share-url');
+      msg.textContent = message;
+      if (url) {
+        urlBox.value = url;
+        urlBox.classList.remove('hidden');
+      } else {
+        urlBox.classList.add('hidden');
+      }
+      note.classList.remove('hidden');
+      if (url) {
+        // 長押しでコピーできるよう、URL を選んだままにする
+        try { urlBox.focus(); urlBox.select(); } catch (e) {}
+      }
+    }
+    // shared/share.v1.js が読み込めないときの予備（今までのコピー処理）。
+    // 呼ばれたその場で書きこみを始める（共有より先になるように）
+    function copyPlain(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).then(() => true, () => copyWithTextarea(text));
+        }
+      } catch (e) {}
+      return Promise.resolve(copyWithTextarea(text));
+    }
+    function copyWithTextarea(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    async function shareCurrentCard() {
+      const word = WORDS_DATA.find(w => w.id === state.currentModalWordId);
+      if (!word) return;
+      const url = 'https://yatti3g-byte.github.io/BaseballDecode/#' + word.id;
+      const headline = 'BaseballDecode：「' + word.title + '」の意味と練習';
+      const text = headline + '\n' + url;
+      hideShareNote();
+      const copiedPromise = (window.DTShare && typeof window.DTShare.copy === 'function')
+        ? window.DTShare.copy(text)
+        : copyPlain(text);
+      let sharePromise;
+      if (window.DTShare && typeof window.DTShare.share === 'function') {
+        // 共有の画面で URL が2回入らないよう、text には URL を入れない
+        sharePromise = window.DTShare.share({ title: 'BaseballDecode', text: headline, url });
+      } else if (navigator.share) {
+        // shared/share.v1.js が読み込めないときの予備（今までの共有処理）
+        try {
+          sharePromise = navigator.share({ title: 'BaseballDecode', text: headline, url })
+            .then(() => 'shared', (e) => (e && e.name === 'AbortError' ? 'cancelled' : 'failed'));
+        } catch (e) {
+          sharePromise = Promise.resolve(e && e.name === 'AbortError' ? 'cancelled' : 'failed');
+        }
+      } else {
+        sharePromise = Promise.resolve('unsupported');
+      }
+      const result = await sharePromise;
+      if (result === 'shared' || result === 'cancelled') return;
+      // 共有がない端末・送れなかったときは、コピーの結果で知らせる
+      const copied = await copiedPromise;
+      if (copied) {
+        showShareNote('リンクをコピーしました');
+      } else {
+        showShareNote('リンクをコピーできませんでした。URLを長押ししてコピーしてください', url);
+      }
     }
 
     function closeDetailModalOnBackdrop(event) {
@@ -4014,7 +4146,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
   </script>
   <footer class="bd-foot">
     <p class="bd-data">※見返すカード・完了の印・絞り込みは、この端末のブラウザに保存し、外部のサーバーへは送りません。保存できなかったときは、画面でお知らせします。</p>
-    <div id="dt-series" data-version="1.0"></div>
+    <div id="dt-series" data-version="1.1"></div>
   </footer>
   <script src="/shared/series.js" defer></script>
 </body>
