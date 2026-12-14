@@ -243,7 +243,7 @@ test("BD pitcher drill counts as medium load in display, print, share and AI tex
       await page.waitForTimeout(200);
 
       // 表示：BaseballDecodeよりリンクと肩肘負荷●●○、注意の文
-      const link = page.locator('#pos-board a[href="/BaseballDecode/#pit-001"]');
+      const link = page.locator('#pos-board a.cs-bd-src[href="/BaseballDecode/#pit-001"]');
       assert.equal(await link.count(), 1, "BaseballDecodeよりリンクがありません");
       assert.equal(await link.innerText(), "BaseballDecodeより");
       assert.equal(await link.getAttribute("target"), "_blank");

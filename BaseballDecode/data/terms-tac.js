@@ -2,6 +2,7 @@
 window.BD_TERMS = (window.BD_TERMS || []).concat([
       {
         id: 'tac-001',
+        links: { tapscorebook: ['sacrifice-bunt'] },
         layer: 'L2',
         category: '実戦戦術',
         roles: ['捕手', '投手', '一塁手', '二塁手', '三塁手', '遊撃手'],
@@ -29,6 +30,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'tac-002',
+        links: { tapscorebook: ['stolen-base'] },
         layer: 'L2',
         category: '実戦戦術',
         roles: ['捕手', '投手', '一塁手', '二塁手', '三塁手', '遊撃手'],
@@ -143,6 +145,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'tac-006',
+        links: { tapscorebook: ['sacrifice-bunt'] },
         layer: 'L2',
         category: '実戦戦術',
         roles: ['捕手', '投手', '一塁手', '三塁手', '打者・走者・コーチャー'],

@@ -56,6 +56,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'run-003',
+        links: { tapscorebook: ['stolen-base'] },
         layer: 'L2',
         category: '走塁',
         roles: ['打者・走者・コーチャー'],
@@ -83,6 +84,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'run-004',
+        links: { tapscorebook: ['sacrifice-fly'] },
         layer: 'L2',
         category: '走塁',
         roles: ['打者・走者・コーチャー'],
@@ -196,6 +198,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'run-008',
+        links: { tapscorebook: ['runner-out-on-base'] },
         layer: 'L1',
         category: '走塁',
         roles: ['打者・走者・コーチャー'],

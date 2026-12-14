@@ -67,6 +67,21 @@ id: 'bat-009',
 | `source` | 規則にかかわる語の出典。下の決まりを守る |
 | `diagramType` | 図の種類。**なくてもよい**（あとから足せる）。あるときは `diagramCaption` も書く |
 | `diagramCaption` | 図の説明文 |
+| `links` | ほかのアプリへのリンク。下の書き方を見る |
+
+## links の書き方
+
+ほかのアプリの決まった場所へリンクするときだけ書きます。今あるのは TapScorebook のプレーへのリンクです。
+
+```js
+links: { tapscorebook: ['sacrifice-bunt'] },
+```
+
+- `tapscorebook` の配列には TapScorebook のプレーの id（例：`sacrifice-bunt`）を書きます。
+詳細に「スコアの書き方（TapScorebook）」とプレー名のリンクが出ます。プレー名は `index.html` の
+`TAP_SCOREBOOK_PLAY_NAMES` に、TapScorebook の詳細の見出しと同じ文で書いてください。
+- TapScorebook のプレーの id も、公開したら変えない・消さない決まりです（DUGOUTTOOLS.md §2）。
+- リンクがない語には `links` を書かないでください（欄が出ません）。
 
 ## 安全と出典の決まり
 
@@ -95,7 +110,7 @@ id: 'bat-009',
 ```sh
 cd tools/check
 npm run check
-node --test baseballdecode-words.browser.test.js baseballdecode-split.browser.test.js baseballdecode.browser.test.js bd-coachsync.browser.test.js
+node --test baseballdecode-words.browser.test.js baseballdecode-split.browser.test.js baseballdecode.browser.test.js bd-coachsync.browser.test.js cross-links.browser.test.js
 ```
 
 - `baseballdecode-words.browser.test.js`：必須項目・id の重なり・`relatedIds` の実在・
@@ -105,6 +120,7 @@ node --test baseballdecode-words.browser.test.js baseballdecode-split.browser.te
 読めなくしたときの、知らせと本文の表示を確かめます。
 - `baseballdecode.browser.test.js`：当日チェックの日付の切り替わりを確かめます。
 - `bd-coachsync.browser.test.js`：CoachSync へドリルを渡す動きを確かめます。
+- `cross-links.browser.test.js`：ほかのアプリとの相互リンク（対応表どおりか、リンク先が実在するか）を確かめます。
 
 あわせて、375px幅と暗い画面で一覧と詳細を目で見て、横にはみ出さないことと
 コンソールにエラーがないことを確かめてください（DUGOUTTOOLS.md §9）。

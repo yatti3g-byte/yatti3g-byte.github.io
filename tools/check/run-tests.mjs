@@ -31,7 +31,8 @@ const browser = spawnSync(process.execPath, [
   "baseballdecode.browser.test.js",
   "baseballdecode-words.browser.test.js",
   "baseballdecode-split.browser.test.js",
-  "bd-coachsync.browser.test.js"
+  "bd-coachsync.browser.test.js",
+  "cross-links.browser.test.js"
 ], {
   cwd: process.cwd(),
   env: { ...process.env, TZ: "Asia/Tokyo" },

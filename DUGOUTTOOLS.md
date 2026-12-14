@@ -1,4 +1,4 @@
-# DugoutTools 共通仕様 v42（2026-12-14）
+# DugoutTools 共通仕様 v43（2026-12-14）
 
 リポジトリ `yatti3g-byte.github.io` の直下に置く。各アプリは直下のフォルダ（フォルダ名＝URLのパス。変えない）。アプリ固有の仕様と矛盾したらアプリ固有を優先し、その差分を §10 に書き足す。
 MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存データ・ファイル形式は壊さない（変えるときは移行処理を付ける）。
@@ -28,7 +28,7 @@ MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存�
 | tapscorebook | TapScorebook | なし | /TapScorebook/ | ja | `tapscorebook_` | なし |
 | baseballdecode | BaseballDecode | なし | /BaseballDecode/ | ja | `baseballdecode-` | なし |
 
-BaseballDecode の用語 id（bat-001 など）は公開したら変えない・消さない（ほかのアプリやURLから参照するため）
+BaseballDecode の用語 id（bat-001 など）は公開したら変えない・消さない（ほかのアプリやURLから参照するため）。TapScorebook のプレーの id も同じ（公開したら変えない・消さない）
 
 一言説明（全ページ同じ文。MUST）：
 | 名前 | ja | 短い形（狭い場所だけ） | en | es |

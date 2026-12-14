@@ -61,6 +61,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'pos-003',
+        links: { tapscorebook: ['double-play'] },
         layer: 'L2',
         category: '守備位置',
         roles: ['二塁手', '遊撃手', '一塁手', '三塁手'],

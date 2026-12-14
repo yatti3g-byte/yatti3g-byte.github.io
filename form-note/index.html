@@ -79,6 +79,7 @@ label.chk{display:inline-flex;align-items:center;gap:6px;min-height:44px}
 .seg{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
 .seg label{color:#fff;font-size:14px}
 #aipanel{display:flex;flex-direction:column;gap:6px;width:100%;max-width:520px}
+.bd-links{margin:0;font-size:14px;line-height:1.6;text-align:left}.bd-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;margin:2px 4px 2px 0;border:1px solid var(--line);border-radius:99px;color:var(--accent-text);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 #aipanel .ai-warn{margin:0;padding:8px 10px;border-radius:8px;background:var(--wn);color:var(--ink);font-size:14px;line-height:1.5;text-align:left}
 #aipanel input,#aipanel select,#aipanel textarea,.seg select{font:inherit;font-size:14px;padding:6px;border-radius:8px;border:1px solid #6a7a73;background:#fff;color:#14201c;max-width:100%}
 #aipanel input{flex:1;min-width:0}
@@ -199,7 +200,7 @@ body{display:block;padding:6px}
 </div>
 <div id="foot">
   <section class="about" id="about"><h2>FormNoteについて</h2><h3>こんな場面で</h3><p>少年野球・中学野球の練習や試合の合間に、スマホで撮ったスイングや投球の動画をその場で見返せます。ベンチでも自宅でも、「前より良くなったか」「お手本の選手とどこが違うか」を、同じ瞬間にそろえた2つの動画で確かめられます。たとえば、練習試合のスイングと先週のスイングを並べる、投球フォームをお手本の動画と見比べる、といった使い方がおすすめです。保護者のかたが、わが子のフォームを記録して成長を振り返る用途にも向いています。</p><h3>できること</h3><p>コマ送り、角度の測定、2画面の比較。比べた画像と質問文を、ChatGPTやClaudeなどのAIアプリに渡して、フォームの相談もできます。くわしい手順は<a href="help.html" target="_blank" rel="noopener">使い方</a>をご覧ください。</p><h3>よくある質問</h3><p><b>無料ですか？</b>　無料で、登録もインストールも要りません。<br><b>動画は送られますか？</b>　動画は端末の中だけで処理し、外には送りません。<br><b>どんな動画が使えますか？</b>　スマホで撮った横向き・縦向きの動画です。撮影したfpsは、設定で合わせます。</p></section>
-  <div id="dt-series" data-version="1.0"></div>
+  <div id="dt-series" data-version="1.1"></div>
 </div>
 
 <div id="tutmask" hidden></div><div id="tutcard" hidden role="dialog" aria-live="polite"></div>
@@ -212,6 +213,7 @@ body{display:block;padding:6px}
   <div id="aipanel" hidden>
     <p class="ai-warn" role="note">肩やひじに痛み・違和感がある選手は、AIに相談せず、投げさせないでください。</p>
     <div class="row" style="justify-content:center"><select id="aikind"><option value="bat">打者（スイング）</option><option value="pitch">投手（投球）</option></select><input id="aictx" type="text" maxlength="80" placeholder="年齢・左右・悩み"></div>
+    <p class="bd-links" id="bdlinks"></p>
     <select id="aipair" hidden><option value="">A・Bの関係：指定しない</option><option value="self">どちらも自分（日付や調子の比較）</option><option value="AM">Aが自分・Bがお手本</option><option value="MA">Aがお手本・Bが自分</option></select>
     <textarea id="aitext" rows="6" aria-label="AIへの質問文"></textarea>
     <button class="btn pri" id="aisend">質問文をコピーして、AIアプリに送る</button>
@@ -623,6 +625,8 @@ function aiPrompt(){
   return '野球の'+kind+'のフォームを見てください。\n\n【前提】\n'+ctx+'\n'+(aiPair?rel+'\n':'')+'\n【画像の見方】\n'+look+'\n\n【見てほしい点（候補）】\n'+pts+'\n・これは候補です。画像から実際に見える範囲だけで判断し、悩みに関係しそうなものを優先してください。体重のかかり方、回転の速さ、接地の正確なタイミングなどは、静止画では判断が難しいので、その限界を書いてください。'+hint+'\n・隠れている、小さい、角度的に判断できない項目は、推測せず「判断できない」と書いてください。\n\n【お願い】\n0. まず、各場面で見えていること（体の向き、足の位置、腕・手・'+(bat?'バット':'ボールとグラブ')+'の位置）を1行ずつ書いてください。\n'+cmp+'\n2. 良い点（2〜3個）\n3. 気になる点（2〜3個）。それぞれ、どの場面のどこでそう見えるか（番号と体の部位）を根拠として書いてください。\n4. 改善ドリル（家やグラウンドでできるものを最大3つ。やり方・回数の目安・注意点。原因がはっきりしないときは、無理にドリルを出さず、先に確認すべきことを書いてください）\n5. 次に撮るときのアドバイス（カメラの位置・角度・高さ・撮影速度（fps）・撮るタイミング）\n\n【守ってほしいこと】\n・静止画だけの判断なので、断定せず「見える範囲では」「〜の可能性があります」と書く\n・【前提】に年齢や学年の記載があれば、その年代の成長段階や体力に合わせて助言し、ケガの予防を最優先にする（記載がなければ、年齢は決めつけない）。プロの基準を押し付けない\n・痛みや違和感があるときは無理をせず、医師や指導者に相談するよう伝える\n・観察した事実、そこからの解釈、改善の提案を、分けて書く\n・【前提】に悩みがあれば、その改善につながるかを最優先の基準にする。静止画では、ボールの結果（ミートや打球の質、制球など）までは評価できない\n・無理に改善点を探さず、良い動きは維持するよう助言する\n・画像だけでは分からないことは、何が足りないかを書く\n・専門用語には短い説明を付ける';
 }
 let aiEdited=false;
+const BD_LINKS={bat:[["bat-001","体がひらく"],["bat-002","前に突っ込む"],["bat-003","手打ちになる"],["bat-004","トップを作る"]],pitch:[["pit-001","肘が下がる"],["pit-002","開きが早い（投球）"],["pit-003","体重が後ろに残る（突っ立って投げる）"],["pit-004","腕を振れ"]]};
+function bdLinks(){const l=BD_LINKS[$('#aikind').value]||[];$('#bdlinks').innerHTML='よくある課題（BaseballDecodeで意味と練習を見る）：'+l.map(x=>'<a href="/BaseballDecode/#'+x[0]+'">'+x[1]+'</a>').join('')}
 function aiFill(){
   $('#aipair').hidden=!aiPair;
   const k=readSetting('aikind',v=>v==='bat'||v==='pitch');
@@ -631,12 +635,12 @@ function aiFill(){
   if(q!==null){$('#aipair').value=q;if($('#aipair').selectedIndex<0)$('#aipair').selectedIndex=0}
   if(k==='bat'||k==='pitch')$('#aikind').value=k;
   if(c!==null&&!$('#aictx').value)$('#aictx').value=c;
-  aiEdited=false;$('#aitext').value=aiPrompt();
+  aiEdited=false;$('#aitext').value=aiPrompt();bdLinks();
 }
 function aiRefresh(){
   const saved=storage&&storage.write(LSP+'aikind',$('#aikind').value)&&storage.write(LSP+'aictx',$('#aictx').value)&&storage.write(LSP+'aipair',$('#aipair').value);
   if(storage&&!saved)notifyStorage('saveFailed');else if(saved)clearStorageNotice();
-  if(!aiEdited)$('#aitext').value=aiPrompt();
+  if(!aiEdited)$('#aitext').value=aiPrompt();bdLinks();
 }
 $('#aikind').onchange=$('#aipair').onchange=$('#aictx').oninput=aiRefresh;
 $('#aitext').oninput=()=>{aiEdited=true};

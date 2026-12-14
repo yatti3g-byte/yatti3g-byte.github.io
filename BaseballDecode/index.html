@@ -38,6 +38,8 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .bd-safety{background:var(--bd-ngbg);border:1px solid var(--bd-ng);color:var(--ink);border-radius:12px;padding:.75rem .875rem;font-size:14px;line-height:1.6;font-weight:700}
 .bd-source{font-size:13px;color:var(--muted);margin-top:.5rem}
+.bd-cross-links{font-size:14px;line-height:1.6;color:var(--ink)}
+.bd-cross-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;margin:2px 4px 2px 0;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--accent-text);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .bd-mark{width:28px;height:28px;flex-shrink:0}
 .bd-series-name{display:block;font-size:12px;font-weight:600;color:rgba(255,255,255,.9);line-height:1.2}
 .bd-help-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;color:#fff;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
@@ -513,6 +515,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
         </div>
         <p class="text-xs text-ink-sub mb-3">「キャッチャーの前進タイミングは？」「内野のカバーはどこに入る？」「ボークが怖い」など、実戦の悩み・場面から逆引きできます。</p>
         <p class="bd-safety mb-3" role="note">肩やひじに痛み・違和感がある選手は、フォームの練習をせず、投げるのをやめて医療機関で診てもらってください。</p>
+        <p class="bd-cross-links mb-3"><a href="/PitchCount/">投球数を記録する（PitchCount）</a></p>
         <div id="symptom-chips-container" class="flex flex-wrap gap-1.5">
           <!-- JSで自動生成 -->
         </div>
@@ -606,6 +609,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
           </div>
 
           <p id="modal-safety" class="bd-safety hidden" role="note">肩やひじに痛み・違和感がある選手は、フォームの練習をせず、投げるのをやめて医療機関で診てもらってください。</p>
+          <p id="modal-pitchcount-link" class="bd-cross-links hidden"><a href="/PitchCount/">投球数を記録する（PitchCount）</a></p>
 
           <!-- ① 【翻訳】物理的定義 -->
           <section class="bg-ground-light/75 border-l-4 border-ground rounded-r-xl p-4">
@@ -715,6 +719,11 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
               <textarea id="modal-share-url" readonly rows="2" aria-label="このカードのURL" class="hidden" style="width:100%;margin-top:.375rem;padding:.5rem .625rem;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.5;word-break:break-all"></textarea>
             </div>
           </div>
+
+          <section id="modal-cross-links" class="hidden space-y-2">
+            <p id="modal-tapscorebook-links" class="bd-cross-links hidden"></p>
+            <p id="modal-formnote-link" class="bd-cross-links hidden"><a href="/form-note/">フォームを撮って比べる（FormNote）</a></p>
+          </section>
 
           <!-- 関連ワード（内部リンク網） -->
           <section class="pt-3 border-t border-dirt-dark">
@@ -1411,6 +1420,16 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
       lastFocusedElement = null;
     }
 
+    // TapScorebook のプレー名（TapScorebook の詳細の見出しと同じ文）
+    const TAP_SCOREBOOK_PLAY_NAMES = {
+          "sacrifice-bunt": "送りバント（犠打）",
+          "sacrifice-fly": "犠牲フライ",
+          "double-play": "ダブルプレー（併殺）",
+          "stolen-base": "盗塁",
+          "wp-vs-pb": "暴投（WP）・捕逸（PB）",
+          "runner-out-on-base": "牽制アウト・盗塁失敗"
+    };
+
     function openDetailModal(wordId) {
       const word = WORDS_DATA.find(w => w.id === wordId);
       if (!word) return;
@@ -1462,7 +1481,18 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
 
       document.getElementById('modal-why').innerHTML = word.why.map(line => `<p>${line}</p>`).join('');
       document.getElementById('modal-misconception').textContent = word.misconception;
-      document.getElementById('modal-safety').classList.toggle('hidden', !(word.category === '投手' && word.layer !== 'L2'));
+      const showSafety = word.category === '投手' && word.layer !== 'L2';
+      document.getElementById('modal-safety').classList.toggle('hidden', !showSafety);
+      document.getElementById('modal-pitchcount-link').classList.toggle('hidden', !showSafety);
+      const tsbIds = (word.links && Array.isArray(word.links.tapscorebook)) ? word.links.tapscorebook : [];
+      const tsbEl = document.getElementById('modal-tapscorebook-links');
+      tsbEl.innerHTML = tsbIds.length
+        ? 'スコアの書き方（TapScorebook）：' + tsbIds.map(id => `<a href="/TapScorebook/#${id}">${TAP_SCOREBOOK_PLAY_NAMES[id] || id}</a>`).join('')
+        : '';
+      tsbEl.classList.toggle('hidden', !tsbIds.length);
+      const showFormNote = (word.category === '打者' || word.category === '投手') && word.layer === 'L3';
+      document.getElementById('modal-formnote-link').classList.toggle('hidden', !showFormNote);
+      document.getElementById('modal-cross-links').classList.toggle('hidden', !tsbIds.length && !showFormNote);
       const sourceEl = document.getElementById('modal-source');
       sourceEl.textContent = word.source || '';
       sourceEl.classList.toggle('hidden', !word.source);
@@ -1774,7 +1804,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
   </script>
   <footer class="bd-foot">
     <p class="bd-data">※見返すカード・完了の印・絞り込みは、この端末のブラウザに保存し、外部のサーバーへは送りません。保存できなかったときは、画面でお知らせします。</p>
-    <div id="dt-series" data-version="1.3"></div>
+    <div id="dt-series" data-version="1.4"></div>
   </footer>
   <script src="/shared/series.js" defer></script>
 </body>
