@@ -130,7 +130,9 @@ test("BaseballDecode words data is complete and consistent", async function () {
         assert.ok(!allowIds.has(entry.id), "allow.json の出典例外が重なっています: " + entry.id);
         allowIds.add(entry.id);
       }
-      const ruleWords = words.filter((w) => RULE_WORDS.some((k) => w.body.includes(k)));
+      // 「不規則」の「規則」は規則の話ではないので除いてから判定する
+      const ruleWords = words.filter((w) =>
+        RULE_WORDS.some((k) => w.body.split("不規則").join("").includes(k)));
       const ruleIds = new Set(ruleWords.map((w) => w.id));
       for (const id of allowIds) {
         assert.ok(ruleIds.has(id),

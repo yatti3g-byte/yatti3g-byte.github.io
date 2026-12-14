@@ -62,20 +62,7 @@
       "reason": "§6 の移し替え：FormNote の前の版のキー（fn_… / fn_en_… / fn_es-419_…）。読んで formnote-<lang>- に移し、消す"
     }
   ],
-  "baseballdecodeSourceAllow": [
-    {
-      "id": "fld-005",
-      "reason": "出典の確認待ち（作者が確認する）"
-    },
-    {
-      "id": "tac-005",
-      "reason": "出典の確認待ち（作者が確認する）"
-    },
-    {
-      "id": "tac-010",
-      "reason": "出典の確認待ち（作者が確認する）"
-    }
-  ],
+  "baseballdecodeSourceAllow": [],
   "contrastExclude": [
     {
       "selector": ".linebtn",
