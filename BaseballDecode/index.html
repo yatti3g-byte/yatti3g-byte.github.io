@@ -3162,18 +3162,20 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
       const word = WORDS_DATA.find(w => w.id === state.currentModalWordId);
       if (!word) return;
       const url = 'https://yatti3g-byte.github.io/BaseballDecode/#' + word.id;
-      const text = 'BaseballDecode：「' + word.title + '」の意味と練習\n' + url;
+      const headline = 'BaseballDecode：「' + word.title + '」の意味と練習';
+      const text = headline + '\n' + url;
       hideShareNote();
       const copiedPromise = (window.DTShare && typeof window.DTShare.copy === 'function')
         ? window.DTShare.copy(text)
         : copyPlain(text);
       let sharePromise;
       if (window.DTShare && typeof window.DTShare.share === 'function') {
-        sharePromise = window.DTShare.share({ title: 'BaseballDecode', text, url });
+        // 共有の画面で URL が2回入らないよう、text には URL を入れない
+        sharePromise = window.DTShare.share({ title: 'BaseballDecode', text: headline, url });
       } else if (navigator.share) {
         // shared/share.v1.js が読み込めないときの予備（今までの共有処理）
         try {
-          sharePromise = navigator.share({ title: 'BaseballDecode', text, url })
+          sharePromise = navigator.share({ title: 'BaseballDecode', text: headline, url })
             .then(() => 'shared', (e) => (e && e.name === 'AbortError' ? 'cancelled' : 'failed'));
         } catch (e) {
           sharePromise = Promise.resolve(e && e.name === 'AbortError' ? 'cancelled' : 'failed');

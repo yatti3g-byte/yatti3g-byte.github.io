@@ -294,14 +294,19 @@ async function shareScenario(browser, origin, scene) {
     await page.waitForTimeout(300);
 
     const url = "https://yatti3g-byte.github.io/BaseballDecode/#bat-001";
-    const text = "BaseballDecode：「体がひらく」の意味と練習\n" + url;
+    const headline = "BaseballDecode：「体がひらく」の意味と練習";
+    const text = headline + "\n" + url;
     const calls = await page.evaluate(() => window.__calls);
     assert.deepEqual(calls.copied, [text], scene.name + "：コピーした文が違います");
+    assert.ok(calls.copied[0].includes(url),
+      scene.name + "：コピーした文に URL が含まれていません");
     if (scene.shareMode === "unsupported") {
       assert.deepEqual(calls.shared, [], scene.name + "：共有がないのに share が呼ばれています");
     } else {
-      assert.deepEqual(calls.shared, [{ title: "BaseballDecode", text, url }],
+      assert.deepEqual(calls.shared, [{ title: "BaseballDecode", text: headline, url }],
         scene.name + "：共有に渡した中身が違います");
+      assert.ok(!calls.shared[0].text.includes(url),
+        scene.name + "：共有に渡した text に URL が含まれています");
       assert.ok(calls.order.indexOf("clipboard") !== -1
         && calls.order.indexOf("clipboard") < calls.order.indexOf("share"),
         scene.name + "：コピーが共有より先に呼ばれていません: " + calls.order.join(","));
