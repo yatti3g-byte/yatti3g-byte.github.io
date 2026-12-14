@@ -1026,6 +1026,8 @@
       text-align: left;
     }
 
+    .cross-links { margin-top: 12px; font-size: 14px; line-height: 1.6; color: var(--ink); }
+    .cross-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; margin: 2px 4px 2px 0; border: 1px solid var(--line); border-radius: 99px; color: var(--accent-text, var(--accent)); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
     .modal-actions {
       display: flex;
       flex-direction: column;
@@ -1234,6 +1236,11 @@
           <div id="modalReason" style="font-size:14px;"></div>
           <div id="modalGlossaryBox" class="glossary-box"></div>
         </div>
+      </div>
+
+      <div class="section-box cross-links" id="modalBdLinksBox" hidden>
+        <span class="section-label">関係する言葉（BaseballDecode）</span>
+        <div id="modalBdLinks"></div>
       </div>
 
       <div class="modal-actions">
@@ -2056,6 +2063,16 @@
         modalAltStyleEl.textContent = "別の目安（" + STYLE_NAMES[altStyle] + "）：" + play.symbols[altStyle];
       }
 
+      // BaseballDecode の語へのリンク（対応表のものだけ）
+      const BD_TERM_LINKS = {
+        "sacrifice-bunt": [["tac-001", "バントシフト（チャージとベースカバー）"], ["tac-006", "スクイズとバントエンドランの攻防"]],
+        "sacrifice-fly": [["run-004", "打球判断とタッチアップの基準"]],
+        "double-play": [["pos-003", "ゲッツーシフト（併殺体勢）の深さと距離感"], ["fld-008", "内野手の連動（カバー・バックアップ・ゲッツーピボット）"]],
+        "stolen-base": [["run-003", "リードの基準と帰塁の意識"], ["tac-002", "ランナー一・三塁の守備戦術（重盗対策）"]],
+        "wp-vs-pb": [["fld-007", "キャッチャーのブロッキングと二塁送球の体勢"]],
+        "runner-out-on-base": [["run-008", "ランナーで挟まれた時（ランダウンプレー）の考え方"]],
+      };
+
       function openModal(id) {
         const play = PLAYS.find(function (p) { return p.id === id; });
         if (!play) return;
@@ -2064,6 +2081,11 @@
         state.activeModalId = id;
         modalCatEl.textContent = play.catLabel;
         modalTitleEl.textContent = play.name;
+        const bdLinks = BD_TERM_LINKS[play.id] || [];
+        document.getElementById("modalBdLinksBox").hidden = !bdLinks.length;
+        document.getElementById("modalBdLinks").innerHTML = bdLinks.map(function (link) {
+          return '<a href="/BaseballDecode/#' + link[0] + '">' + esc(link[1]) + "</a>";
+        }).join("");
 
         // 何が起きたか → 具体例
         modalWhatHappenedEl.textContent = play.plainSummary || play.title;
@@ -2425,7 +2447,7 @@
   </section>
   <div class="dugout-footer">
     <p>※表示設定・お気に入りはこの端末のブラウザに保存し、外部のサーバーへは送りません。保存できなかったときは、画面でお知らせします。</p>
-    <div id="dt-series" data-version="1.4"></div>
+    <div id="dt-series" data-version="1.5"></div>
   </div>
 <script src="/shared/series.js" defer></script>
 </body>

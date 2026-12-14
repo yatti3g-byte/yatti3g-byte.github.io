@@ -107,6 +107,8 @@
     .cs-bd-list span{display:block;font-size:12px;color:var(--muted);line-height:1.5;word-break:break-word}
     .cs-bd-note{margin:0 0 12px;font-size:13px;line-height:1.6;color:var(--ink)}
     .cs-bd-src{font-size:12px;font-weight:700;color:var(--accent-text)}
+    .cs-cross-links{margin-top:8px;font-size:13px;line-height:1.6;color:var(--ink)}
+    .cs-cross-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;margin:2px 4px 2px 0;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--accent-text);font-weight:700;text-decoration:underline;text-underline-offset:3px}
     .cs-flow-box{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:16px}
     .cs-flow-box h3{font-size:14px;font-weight:800;margin:0;color:var(--ink)}
     .cs-flow-note{font-size:12px;line-height:1.5;color:var(--muted);margin:2px 0 0}
@@ -627,7 +629,7 @@
     </section>
 
     <p class="cs-data" style="margin:24px 0 0;font-size:13px;line-height:1.6;color:var(--muted);text-align:center">保存したプランは、この端末のブラウザ（localStorage）にだけ残ります。外に出るのは、「LINE用の文をコピー」でコピーした文を自分で貼ったときと、印刷したときだけです。手順やよくある質問は<a href="help.html" style="color:var(--accent-text)">使い方ページ</a>にまとめています。</p>
-    <div id="dt-series" data-version="1.11"></div>
+    <div id="dt-series" data-version="1.12"></div>
   </main>
 
   <datalist id="pre-candidates"><option value="ウォームアップ"></option><option value="ランニング"></option><option value="キャッチボール"></option><option value="シートノック"></option><option value="グラウンド整備"></option></datalist>
@@ -2129,6 +2131,32 @@
       }
     }
 
+    // BaseballDecode の語へのリンク（対応表のものだけ。印刷・画像・共有文・AI相談文には入れない）
+    const BD_TERM_LINKS = {
+      grounder_transfer: [['fld-003', '足を使って捕れ（ステップして投げろ）'], ['fld-002', 'グラブを立てろ']],
+      relay_play: [['fld-006', '中継プレー（カットマン）の「切る・通す」'], ['tac-009', '中継（カットマン）の一直線システムと「切る・通す」']],
+      tee_batting_center: [['bat-001', '体がひらく'], ['bat-005', '上から叩け vs フライボール・レベル軌道']],
+      continuous_tee: [['bat-003', '手打ちになる']],
+      bunt_control: [['tac-006', 'スクイズとバントエンドランの攻防']],
+      quick_throw_accuracy: [['fld-003', '足を使って捕れ（ステップして投げろ）']],
+      lead_steal_reaction: [['run-003', 'リードの基準と帰塁の意識'], ['run-001', '一歩目を切れ']],
+      baserunning_turn: [['run-002', '膨らんで回る（ベースを小さく回れ）']],
+      bullpen_pitch: [['pit-003', '体重が後ろに残る（突っ立って投げる）'], ['pit-001', '肘が下がる']],
+      catcher_blocking: [['fld-007', 'キャッチャーのブロッキングと二塁送球の体勢'], ['fld-010', '捕手のフレーミングと片膝構え（ワンニー）の使い分け']],
+      pitcher_pickoff_fielding: [['tac-005', '実戦的な牽制（サイン共有・走者の癖・二塁牽制）'], ['pit-007', 'ボークのルールと実戦で気をつけるべきポイント']],
+      ball_around_infield: [['fld-008', '内野手の連動（カバー・バックアップ・ゲッツーピボット）']],
+      rundown: [['run-008', 'ランナーで挟まれた時（ランダウンプレー）の考え方'], ['tac-010', '一・三塁で一塁走者が挟まれた時の「三塁走者の判断ポイント」']],
+      bunt_defense: [['tac-001', 'バントシフト（チャージとベースカバー）']],
+      cushion_ball: [['tac-009', '中継（カットマン）の一直線システムと「切る・通す」']],
+      catcher_throw_second: [['fld-007', 'キャッチャーのブロッキングと二塁送球の体勢']],
+      first_base_run: [['run-007', '1塁コーチャーの判断基準（駆け抜けか二塁狙いか）']],
+    };
+    function bdTermLinksHtml(drillId) {
+      const links = BD_TERM_LINKS[drillId] || [];
+      if (!links.length) return '';
+      return `<p class="cs-cross-links">ポイントをBaseballDecodeで見る：${links.map(([id, name]) => `<a href="/BaseballDecode/#${id}">${escapeHtml(name)}</a>`).join('')}</p>`;
+    }
+
     // ステーション設計ボード描画
     function renderStations() {
       const grid = document.getElementById('stations-grid');
@@ -2234,6 +2262,7 @@
                 </div>
               </div>
 
+              ${bdTermLinksHtml(st.drillId)}
               <!-- 選手同士の声かけミッション（バディ・チェック） -->
               <div class="rounded-xl bg-accent2 border border-line p-3 space-y-2 mt-auto">
                 <div class="flex items-center justify-between">
@@ -2418,6 +2447,7 @@
               <label class="cs-lab cs-lab-ng">見逃さないNG例<textarea class="cs-in cs-ta" rows="2" oninput="updateEntryField(${gi}, ${i}, 'coachNg', this.value)">${escapeHtml(e.coachNg)}</textarea></label>
               <label class="cs-lab">観察するポイント（選手どうし）<textarea class="cs-in cs-ta" rows="2" oninput="updateEntryField(${gi}, ${i}, 'buddyWatch', this.value)">${escapeHtml(e.buddyWatch)}</textarea></label>
               <label class="cs-lab">声かけワード例<input class="cs-in cs-full" value="${escapeHtml(e.buddyVoice)}" oninput="updateEntryField(${gi}, ${i}, 'buddyVoice', this.value)" /></label>
+              ${isBdEntry(e) ? '' : bdTermLinksHtml(e.drillId)}
             </details>
           </li>`;
         }).join('');
