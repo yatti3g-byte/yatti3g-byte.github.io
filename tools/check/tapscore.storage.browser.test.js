@@ -160,6 +160,76 @@ function normalizeTimes(value) {
   ]));
 }
 
+// 画像比較の許容範囲。同じ画面でも描画のゆれで、ごく少数のピクセルが
+// 各チャンネル1階調だけ違うことがある（観測例：48ピクセル・最大1階調）。
+// その約4倍までを許容し、それを超えるピクセル数・階調差は失敗にする。
+// 文字の欠け・色の変化・レイアウトのずれは、ふつう1階調を超える差になる。
+// 画面の文字（screen）と保存内容は今までどおり完全一致で比べる。
+const SCREENSHOT_MAX_DIFFERENT_PIXELS = 200;
+const SCREENSHOT_MAX_CHANNEL_DIFF = 1;
+
+// 2枚の PNG（base64）をピクセル単位で比べ、違うピクセル数と最大の階調差を返す
+// （tokens.browser.test.js の comparePixels と同じ作法）
+async function compareScreenshots(page, first, second) {
+  if (first === second) return { differentPixels: 0, maxChannelDiff: 0, firstDifference: null };
+  return page.evaluate(async ({ first, second }) => {
+    async function pixels(base64) {
+      const image = new Image();
+      image.src = `data:image/png;base64,${base64}`;
+      await image.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = image.naturalWidth;
+      canvas.height = image.naturalHeight;
+      const context = canvas.getContext("2d", { willReadFrequently: true });
+      context.drawImage(image, 0, 0);
+      return { width: canvas.width, height: canvas.height, data: context.getImageData(0, 0, canvas.width, canvas.height).data };
+    }
+
+    const a = await pixels(first);
+    const b = await pixels(second);
+    if (a.width !== b.width || a.height !== b.height) {
+      return {
+        widthA: a.width, heightA: a.height, widthB: b.width, heightB: b.height,
+        differentPixels: -1, maxChannelDiff: null, firstDifference: null
+      };
+    }
+    let differentPixels = 0;
+    let maxChannelDiff = 0;
+    let firstDifference = null;
+    for (let i = 0; i < a.data.length; i += 4) {
+      const diff = Math.max(
+        Math.abs(a.data[i] - b.data[i]),
+        Math.abs(a.data[i + 1] - b.data[i + 1]),
+        Math.abs(a.data[i + 2] - b.data[i + 2]),
+        Math.abs(a.data[i + 3] - b.data[i + 3])
+      );
+      if (diff > 0) {
+        differentPixels++;
+        if (diff > maxChannelDiff) maxChannelDiff = diff;
+        if (firstDifference === null) firstDifference = { x: (i / 4) % a.width, y: Math.floor(i / 4 / a.width) };
+      }
+    }
+    return { width: a.width, height: a.height, differentPixels, maxChannelDiff, firstDifference };
+  }, { first, second });
+}
+
+function screenshotWithinTolerance(diff) {
+  return diff.differentPixels >= 0
+    && diff.differentPixels <= SCREENSHOT_MAX_DIFFERENT_PIXELS
+    && diff.maxChannelDiff <= SCREENSHOT_MAX_CHANNEL_DIFF;
+}
+
+function screenshotDiffMessage(diff) {
+  const size = diff.differentPixels < 0
+    ? `size ${diff.widthA}x${diff.heightA} vs ${diff.widthB}x${diff.heightB}`
+    : `size ${diff.width}x${diff.height}`;
+  const first = diff.firstDifference
+    ? `, first difference at (${diff.firstDifference.x}, ${diff.firstDifference.y})`
+    : "";
+  return `screenshot differs: differentPixels=${diff.differentPixels}, maxChannelDiff=${diff.maxChannelDiff}, ${size}${first} `
+    + `(allowed: differentPixels <= ${SCREENSHOT_MAX_DIFFERENT_PIXELS} and maxChannelDiff <= ${SCREENSHOT_MAX_CHANNEL_DIFF})`;
+}
+
 // 結果の中の screenshot（snapshot 直下、または exportBackup の page の中）を探す
 function screenshotHolder(value) {
   if (!value || typeof value !== "object") return null;
@@ -179,12 +249,24 @@ async function runPair(browser, urls, options, action) {
       action(before.page),
       action(after.page)
     ]);
-    // 画像だけが違うときは、1回だけ撮り直して比べ直す（それでも違えば下の比較で失敗にする）
+    // 画像はピクセル単位で比べ、描画のゆれの範囲（上の許容範囲）だけを許す。
+    // 許容を超えたときは、1回だけ撮り直して比べ直す（それでも超えれば失敗にする）
     const expectedShot = screenshotHolder(expected);
     const actualShot = screenshotHolder(actual);
-    if (expectedShot && actualShot && expectedShot.screenshot !== actualShot.screenshot) {
-      expectedShot.screenshot = await screenshotMain(before.page);
-      actualShot.screenshot = await screenshotMain(after.page);
+    if (expectedShot && actualShot) {
+      let diff = await compareScreenshots(before.page, expectedShot.screenshot, actualShot.screenshot);
+      if (!screenshotWithinTolerance(diff)) {
+        expectedShot.screenshot = await screenshotMain(before.page);
+        actualShot.screenshot = await screenshotMain(after.page);
+        diff = await compareScreenshots(before.page, expectedShot.screenshot, actualShot.screenshot);
+      }
+      if (diff.differentPixels > 0) {
+        console.log(`TapScore screenshot: ${screenshotDiffMessage(diff)}`);
+      }
+      assert.ok(screenshotWithinTolerance(diff), screenshotDiffMessage(diff));
+      // 画像は上で比べたので、残り（保存内容・画面の文字など）は完全一致で比べる
+      expectedShot.screenshot = "<screenshot compared separately>";
+      actualShot.screenshot = "<screenshot compared separately>";
     }
     assert.deepEqual(normalizeTimes(actual), normalizeTimes(expected));
     assert.deepEqual(after.errors, [], "changed version raised a JavaScript error");
@@ -474,5 +556,52 @@ test("TapScore storage migration matches main for real operations and recovery c
     await browser.close();
     await close(baselineServer);
     await close(currentServer);
+  }
+});
+
+// 画像比較の許容範囲そのものの確認：ゆれの範囲は通り、本当の差は落ちること
+test("screenshot comparison tolerates rendering noise but rejects real differences", { timeout: 60 * 1000 }, async function () {
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    // 100x100 の単色画像を作り、先頭から count ピクセルだけ赤を delta 階調ずらした PNG を返す
+    const makePng = (count, delta, width = 100) => page.evaluate(({ count, delta, width }) => {
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = 100;
+      const context = canvas.getContext("2d");
+      context.fillStyle = "rgb(100, 100, 100)";
+      context.fillRect(0, 0, width, 100);
+      if (count > 0) {
+        const image = context.getImageData(0, 0, width, 100);
+        for (let i = 0; i < count; i++) image.data[i * 4] += delta;
+        context.putImageData(image, 0, 0);
+      }
+      return canvas.toDataURL("image/png").split(",")[1];
+    }, { count, delta, width });
+
+    const base = await makePng(0, 0);
+    const cases = [
+      // [名前, 変えたピクセル数, 階調差, 幅, 許容するか]
+      ["identical", 0, 0, 100, true],
+      ["observed noise (48 pixels, 1 level)", 48, 1, 100, true],
+      ["at the pixel limit (200 pixels, 1 level)", 200, 1, 100, true],
+      ["over the pixel limit (201 pixels, 1 level)", 201, 1, 100, false],
+      ["over the level limit (1 pixel, 2 levels)", 1, 2, 100, false],
+      ["real difference (48 pixels, 40 levels)", 48, 40, 100, false],
+      ["different size", 0, 0, 101, false]
+    ];
+    for (const [name, count, delta, width, allowed] of cases) {
+      const diff = await compareScreenshots(page, base, await makePng(count, delta, width));
+      assert.equal(screenshotWithinTolerance(diff), allowed,
+        `${name}: ${screenshotDiffMessage(diff)}`);
+      if (count > 0 && width === 100) {
+        assert.equal(diff.differentPixels, count, `${name}: ${screenshotDiffMessage(diff)}`);
+        assert.equal(diff.maxChannelDiff, delta, `${name}: ${screenshotDiffMessage(diff)}`);
+      }
+    }
+    console.log(`Screenshot comparison: ${cases.length} synthetic cases; noise tolerated, real differences rejected.`);
+  } finally {
+    await browser.close();
   }
 });
