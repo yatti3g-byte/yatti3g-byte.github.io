@@ -1,6 +1,6 @@
 // BaseballDecode の用語データの自動点検と、語を直接開くURL・カード共有の確認。
 // - WORDS_DATA の必須項目・id の重なり・relatedIds・痛みへの案内・規則語の出典
-// - すべての語の詳細が開き、図の欄が空でないこと、投手の安全の文
+// - すべての語の詳細が開くこと、図がある語は図の中身があり、図がない語は図の欄が出ないこと、投手の安全の文
 // - #<id> で開くこと、知らない id でエラーにならないこと
 // - 「このカードを送る」の文・URL・呼び出し順（コピーが共有より先）
 import assert from "node:assert/strict";
@@ -154,7 +154,7 @@ test("BaseballDecode words data is complete and consistent", async function () {
   }
 });
 
-test("BaseballDecode every word detail opens with a diagram and safety note", async function () {
+test("BaseballDecode every word detail opens with a diagram or no diagram section, and safety note", async function () {
   const server = await startServer(ROOT);
   const origin = "http://127.0.0.1:" + server.address().port;
   const browser = await chromium.launch();
@@ -164,19 +164,27 @@ test("BaseballDecode every word detail opens with a diagram and safety note", as
       await page.goto(origin + "/BaseballDecode/");
       await page.waitForTimeout(300);
 
-      // c. すべての語の詳細がエラーなく開き、図の欄が空でない
+      // c. すべての語の詳細がエラーなく開く。diagramType がある語は図の中に
+      //    線・図形・文字があり、描けない種類なら失敗（書きまちがいを見つける）。
+      //    diagramType がない語は図の欄が出ない
       // d. category が「投手」で layer が L2 でない語は安全の文が見えている
       const results = await page.evaluate((safetyText) => WORDS_DATA.map((w) => {
         openDetailModal(w.id);
         const modal = document.getElementById("detail-modal");
+        const section = document.getElementById("modal-diagram-section");
         const diagram = document.getElementById("modal-diagram");
         const svg = diagram.querySelector("svg");
         const safety = document.getElementById("modal-safety");
         return {
           id: w.id, category: w.category, layer: w.layer,
+          diagramType: w.diagramType || null,
+          drawable: Array.isArray(window.BD_DIAGRAM_TYPES)
+            && window.BD_DIAGRAM_TYPES.includes(w.diagramType),
           open: !modal.classList.contains("hidden"),
           title: document.getElementById("modal-title").textContent,
           expectedTitle: "「" + w.title + "」",
+          sectionVisible: !section.classList.contains("hidden")
+            && section.getBoundingClientRect().height > 0,
           shapes: svg ? svg.querySelectorAll("line,path,circle,rect,ellipse,polygon,text").length : 0,
           safetyVisible: !safety.classList.contains("hidden")
             && safety.textContent.includes(safetyText)
@@ -187,12 +195,48 @@ test("BaseballDecode every word detail opens with a diagram and safety note", as
       for (const r of results) {
         assert.ok(r.open, r.id + "：詳細が開きません");
         assert.equal(r.title, r.expectedTitle, r.id + "：詳細の題名が違います");
-        assert.ok(r.shapes > 0, r.id + "：図の欄が空です");
+        if (r.diagramType) {
+          assert.ok(r.drawable,
+            r.id + "：diagramType「" + r.diagramType + "」は描けない種類です（書きまちがい）");
+          assert.ok(r.sectionVisible, r.id + "：図の欄が出ていません");
+          assert.ok(r.shapes > 0, r.id + "：図の欄が空です");
+        } else {
+          assert.ok(!r.sectionVisible, r.id + "：図がないのに図の欄が出ています");
+        }
         assert.equal(r.hash, "#" + r.id, r.id + "：URL が #<id> になっていません");
         if (r.category === "投手" && r.layer !== "L2") {
           assert.ok(r.safetyVisible, r.id + "：痛みのときの安全の文が見えていません");
         }
       }
+
+      // diagramType を外した語を作ると、図の欄が出ず本文は出る
+      const noDiagram = await page.evaluate(() => {
+        const w = WORDS_DATA[0];
+        const savedType = w.diagramType;
+        const savedCaption = w.diagramCaption;
+        delete w.diagramType;
+        delete w.diagramCaption;
+        try {
+          openDetailModal(w.id);
+          const section = document.getElementById("modal-diagram-section");
+          return {
+            sectionVisible: !section.classList.contains("hidden")
+              && section.getBoundingClientRect().height > 0,
+            translation: document.getElementById("modal-translation").textContent,
+            expectedTranslation: w.translation,
+            drillName: document.getElementById("modal-drill-name").textContent,
+            expectedDrillName: w.drill.name
+          };
+        } finally {
+          w.diagramType = savedType;
+          w.diagramCaption = savedCaption;
+        }
+      });
+      assert.ok(!noDiagram.sectionVisible, "diagramType がない語で図の欄が出ています");
+      assert.equal(noDiagram.translation, noDiagram.expectedTranslation,
+        "diagramType がない語で本文が出ていません");
+      assert.equal(noDiagram.drillName, noDiagram.expectedDrillName,
+        "diagramType がない語でドリルが出ていません");
       await page.evaluate(() => closeDetailModal());
       assert.equal(await page.evaluate(() => location.hash), "", "閉じたら # が消えていません");
 

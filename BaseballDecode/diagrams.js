@@ -1,0 +1,897 @@
+// BaseballDecode の図（SVG）の処理。generateDiagramSVG と generateDiamondDiagram。
+    /**
+     * =========================================================================
+     * カスタムSVG図解ジェネレーター（全32語対応：NG/OK比較図 ＆ ダイヤモンド俯瞰図）
+     * =========================================================================
+     */
+    function generateDiagramSVG(type) {
+      // ダイヤモンド俯瞰図（守備位置・実戦戦術・守備連動・コーチャー・挟殺用）
+      const diamondDiagrams = [
+        'pos-base', 'pos-halfway', 'pos-dp', 'pos-outfield', 'pos-catcher-forward', 'pos-nohold', 'pos-backup-matrix',
+        'tac-bunt', 'tac-1st3rd', 'tac-hitandrun', 'tac-pickoff-play', 'tac-3bcoach', 'tac-relay', 'tac-1st3rd-rundown',
+        'fld-infield-link', 'run-1bcoach', 'run-rundown'
+      ];
+
+      if (diamondDiagrams.includes(type)) {
+        return generateDiamondDiagram(type);
+      }
+
+      // 左右2分割比較図（NG vs OK）
+      const headerLabels = `
+        <rect x="8" y="8" width="184" height="164" rx="8" fill="#FDF2F2" stroke="#F5C6C6" stroke-width="1"/>
+        <rect x="208" y="8" width="184" height="164" rx="8" fill="#EBF3EE" stroke="#B7D7C5" stroke-width="1"/>
+        <rect x="16" y="14" width="44" height="18" rx="4" fill="#C93B3B"/>
+        <text x="38" y="27" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="bold">NG例</text>
+        <rect x="216" y="14" width="44" height="18" rx="4" fill="#285C43"/>
+        <text x="238" y="27" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="bold">OK例</text>
+      `;
+
+      let inner = '';
+
+      switch (type) {
+        case 'bat-open':
+          inner = `
+            <text x="100" y="26" text-anchor="middle" fill="#5A606A" font-size="9">▲ 投手方向</text>
+            <text x="300" y="26" text-anchor="middle" fill="#5A606A" font-size="9">▲ 投手方向</text>
+            <ellipse cx="100" cy="100" rx="34" ry="14" fill="#FFFFFF" stroke="#C93B3B" stroke-width="2.5" transform="rotate(-20 100 100)"/>
+            <circle cx="100" cy="100" r="10" fill="#22252A"/>
+            <line x1="100" y1="100" x2="100" y2="52" stroke="#C93B3B" stroke-width="3" marker-end="url(#arrow-ng)"/>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">胸が先に投手へ向く</text>
+            <ellipse cx="300" cy="100" rx="14" ry="34" fill="#FFFFFF" stroke="#285C43" stroke-width="2.5"/>
+            <circle cx="300" cy="100" r="10" fill="#22252A"/>
+            <line x1="300" y1="100" x2="252" y2="100" stroke="#285C43" stroke-width="3"/>
+            <polygon points="252,96 244,100 252,104" fill="#285C43"/>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">胸とおへそが横向き</text>
+          `;
+          break;
+
+        case 'bat-lunge':
+          inner = `
+            <line x1="20" y1="142" x2="180" y2="142" stroke="#88909C" stroke-width="1.5"/>
+            <line x1="220" y1="142" x2="380" y2="142" stroke="#88909C" stroke-width="1.5"/>
+            <line x1="130" y1="142" x2="100" y2="100" stroke="#22252A" stroke-width="3"/>
+            <line x1="65" y1="142" x2="100" y2="100" stroke="#22252A" stroke-width="3"/>
+            <line x1="100" y1="100" x2="72" y2="62" stroke="#C93B3B" stroke-width="3.5"/>
+            <circle cx="68" cy="52" r="9" fill="#C93B3B"/>
+            <line x1="65" y1="40" x2="65" y2="142" stroke="#C93B3B" stroke-dasharray="3 2" stroke-width="1.5"/>
+            <text x="100" y="160" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">頭が前足の上まで移動</text>
+            <line x1="335" y1="142" x2="300" y2="100" stroke="#22252A" stroke-width="3"/>
+            <line x1="265" y1="142" x2="300" y2="100" stroke="#22252A" stroke-width="3"/>
+            <line x1="300" y1="100" x2="300" y2="62" stroke="#285C43" stroke-width="3.5"/>
+            <circle cx="300" cy="52" r="9" fill="#285C43"/>
+            <line x1="300" y1="40" x2="300" y2="142" stroke="#285C43" stroke-dasharray="3 2" stroke-width="1.5"/>
+            <text x="300" y="160" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">頭が両足の真ん中に残る</text>
+          `;
+          break;
+
+        case 'bat-arms':
+          inner = `
+            <rect x="35" y="55" width="130" height="26" rx="5" fill="#FFFFFF" stroke="#C93B3B" stroke-width="1.5"/>
+            <text x="100" y="72" text-anchor="middle" fill="#C93B3B" font-size="11" font-weight="bold">① 腕・手首が先に動く</text>
+            <text x="100" y="96" text-anchor="middle" fill="#5A606A" font-size="11">↓</text>
+            <rect x="35" y="104" width="130" height="26" rx="5" fill="#FFFFFF" stroke="#88909C" stroke-width="1"/>
+            <text x="100" y="121" text-anchor="middle" fill="#5A606A" font-size="11">② 骨盤が後から回る</text>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">手先だけで力が伝わらない</text>
+            <rect x="235" y="48" width="130" height="24" rx="5" fill="#285C43"/>
+            <text x="300" y="64" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="bold">① 骨盤（ベルト）が回る</text>
+            <text x="300" y="85" text-anchor="middle" fill="#285C43" font-size="10">↓</text>
+            <rect x="235" y="89" width="130" height="24" rx="5" fill="#FFFFFF" stroke="#285C43" stroke-width="1.5"/>
+            <text x="300" y="105" text-anchor="middle" fill="#285C43" font-size="11" font-weight="bold">② 胸・肩が回る</text>
+            <text x="300" y="125" text-anchor="middle" fill="#285C43" font-size="10">↓</text>
+            <text x="300" y="140" text-anchor="middle" fill="#22252A" font-size="11" font-weight="bold">③ 最後に腕・バットが出る</text>
+            <text x="300" y="158" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">ムチのように加速する</text>
+          `;
+          break;
+
+        case 'bat-top':
+          inner = `
+            <line x1="20" y1="142" x2="180" y2="142" stroke="#88909C" stroke-width="1.5"/>
+            <line x1="220" y1="142" x2="380" y2="142" stroke="#88909C" stroke-width="1.5"/>
+            <circle cx="100" cy="54" r="9" fill="#22252A"/>
+            <line x1="100" y1="64" x2="100" y2="104" stroke="#22252A" stroke-width="3"/>
+            <line x1="100" y1="104" x2="70" y2="142" stroke="#22252A" stroke-width="3"/>
+            <line x1="100" y1="104" x2="128" y2="142" stroke="#22252A" stroke-width="3"/>
+            <circle cx="88" cy="84" r="6" fill="#C93B3B"/>
+            <line x1="88" y1="84" x2="72" y2="52" stroke="#C93B3B" stroke-width="3"/>
+            <text x="100" y="160" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">足と同時に手も前へ出る</text>
+            <circle cx="300" cy="54" r="9" fill="#22252A"/>
+            <line x1="300" y1="64" x2="300" y2="104" stroke="#22252A" stroke-width="3"/>
+            <line x1="300" y1="104" x2="270" y2="142" stroke="#22252A" stroke-width="3"/>
+            <line x1="300" y1="104" x2="328" y2="142" stroke="#22252A" stroke-width="3"/>
+            <circle cx="326" cy="64" r="6" fill="#285C43"/>
+            <line x1="326" y1="64" x2="338" y2="34" stroke="#285C43" stroke-width="3"/>
+            <line x1="280" y1="68" x2="326" y2="64" stroke="#285C43" stroke-dasharray="3 2" stroke-width="1.5"/>
+            <text x="300" y="160" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">後ろ肩の高さにグリップが残る</text>
+          `;
+          break;
+
+        case 'bat-plane':
+          inner = `
+            <!-- NG: ダウンスイング（点で交差） -->
+            <line x1="30" y1="68" x2="165" y2="96" stroke="#22252A" stroke-width="2.5" stroke-dasharray="4 2"/>
+            <text x="55" y="62" fill="#5A606A" font-size="9">投球軌道</text>
+            <line x1="145" y1="45" x2="55" y2="132" stroke="#C93B3B" stroke-width="3.5"/>
+            <circle cx="102" cy="83" r="6" fill="#C93B3B"/>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">「点」でしか合わずゴロかフライ</text>
+            <!-- OK: オンプレーン（線で重なる） -->
+            <line x1="230" y1="68" x2="365" y2="96" stroke="#22252A" stroke-width="2.5" stroke-dasharray="4 2"/>
+            <text x="255" y="62" fill="#5A606A" font-size="9">投球軌道</text>
+            <line x1="362" y1="104" x2="232" y2="76" stroke="#285C43" stroke-width="4.5" stroke-linecap="round"/>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">投球と「線」で重なり強いライナー</text>
+          `;
+          break;
+
+        case 'bat-weightshift':
+          inner = `
+            <line x1="20" y1="142" x2="180" y2="142" stroke="#88909C" stroke-width="1.5"/>
+            <line x1="220" y1="142" x2="380" y2="142" stroke="#88909C" stroke-width="1.5"/>
+            <!-- NG: 後ろに残ったまま腰が回らない -->
+            <line x1="132" y1="142" x2="122" y2="96" stroke="#C93B3B" stroke-width="3.5"/>
+            <line x1="65" y1="142" x2="122" y2="96" stroke="#22252A" stroke-width="2.5"/>
+            <line x1="122" y1="96" x2="130" y2="58" stroke="#C93B3B" stroke-width="3.5"/>
+            <circle cx="132" cy="48" r="9" fill="#C93B3B"/>
+            <text x="100" y="160" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">後ろに反り返り回転が弱い</text>
+            <!-- OK: 前脚を壁にして地面を蹴り返す -->
+            <line x1="268" y1="142" x2="276" y2="96" stroke="#285C43" stroke-width="4"/>
+            <line x1="340" y1="142" x2="276" y2="96" stroke="#22252A" stroke-width="2.5"/>
+            <line x1="276" y1="96" x2="288" y2="58" stroke="#285C43" stroke-width="3.5"/>
+            <circle cx="290" cy="48" r="9" fill="#285C43"/>
+            <line x1="268" y1="138" x2="268" y2="112" stroke="#285C43" stroke-width="2"/>
+            <polygon points="264,114 268,106 272,114" fill="#285C43"/>
+            <text x="300" y="160" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">前脚を壁にして高速回転</text>
+          `;
+          break;
+
+        case 'bat-spray':
+          inner = `
+            <!-- 左枠：打点の位置比較 -->
+            <rect x="85" y="110" width="30" height="20" fill="#FFFFFF" stroke="#22252A" stroke-width="2"/>
+            <text x="100" y="124" text-anchor="middle" fill="#22252A" font-size="9" font-weight="bold">HOME</text>
+            <circle cx="78" cy="72" r="7" fill="#285C43"/>
+            <text x="78" y="60" text-anchor="middle" fill="#285C43" font-size="9" font-weight="bold">内角＝前</text>
+            <line x1="78" y1="72" x2="40" y2="38" stroke="#285C43" stroke-width="2.5"/>
+            <circle cx="122" cy="96" r="7" fill="#1E4E8C"/>
+            <text x="142" y="98" text-anchor="start" fill="#1E4E8C" font-size="9" font-weight="bold">外角＝深</text>
+            <line x1="122" y1="96" x2="158" y2="42" stroke="#1E4E8C" stroke-width="2.5"/>
+            <text x="100" y="156" text-anchor="middle" fill="#22252A" font-size="10" font-weight="bold">コースで打点の奥行きを変える</text>
+            <!-- 右枠：逆方向打球の鉄則 -->
+            <rect x="235" y="54" width="130" height="28" rx="6" fill="#FFFFFF" stroke="#285C43" stroke-width="1.5"/>
+            <text x="300" y="72" text-anchor="middle" fill="#285C43" font-size="11" font-weight="bold">スイングの強さは100%</text>
+            <text x="300" y="96" text-anchor="middle" fill="#285C43" font-size="11">＋</text>
+            <rect x="235" y="102" width="130" height="28" rx="6" fill="#285C43"/>
+            <text x="300" y="120" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="bold">呼び込む時間だけ靴1足分長く</text>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">当てにいかず強いライナーを運ぶ</text>
+          `;
+          break;
+
+        case 'pit-elbow':
+          inner = `
+            <circle cx="110" cy="54" r="9" fill="#22252A"/>
+            <line x1="110" y1="64" x2="110" y2="115" stroke="#22252A" stroke-width="3"/>
+            <line x1="82" y1="74" x2="138" y2="74" stroke="#88909C" stroke-dasharray="3 2" stroke-width="1.5"/>
+            <line x1="82" y1="74" x2="52" y2="96" stroke="#C93B3B" stroke-width="3.5"/>
+            <circle cx="52" cy="96" r="5" fill="#C93B3B"/>
+            <line x1="52" y1="96" x2="45" y2="66" stroke="#C93B3B" stroke-width="3"/>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">両肩の線より肘が下がる</text>
+            <circle cx="310" cy="54" r="9" fill="#22252A"/>
+            <line x1="310" y1="64" x2="310" y2="115" stroke="#22252A" stroke-width="3"/>
+            <line x1="250" y1="64" x2="340" y2="82" stroke="#285C43" stroke-dasharray="3 2" stroke-width="1.5"/>
+            <line x1="282" y1="70" x2="252" y2="64" stroke="#285C43" stroke-width="3.5"/>
+            <circle cx="252" cy="64" r="5" fill="#285C43"/>
+            <line x1="252" y1="64" x2="246" y2="38" stroke="#285C43" stroke-width="3"/>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">両肩と肘が一直線に並ぶ</text>
+          `;
+          break;
+
+        case 'pit-open':
+          inner = `
+            <text x="100" y="26" text-anchor="middle" fill="#5A606A" font-size="9">▲ 捕手方向</text>
+            <text x="300" y="26" text-anchor="middle" fill="#5A606A" font-size="9">▲ 捕手方向</text>
+            <ellipse cx="100" cy="96" rx="34" ry="14" fill="#FFFFFF" stroke="#C93B3B" stroke-width="2.5"/>
+            <circle cx="100" cy="96" r="9" fill="#22252A"/>
+            <line x1="100" y1="96" x2="100" y2="54" stroke="#C93B3B" stroke-width="3"/>
+            <polygon points="96,54 100,46 104,54" fill="#C93B3B"/>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">着地前に胸が捕手を向く</text>
+            <ellipse cx="300" cy="96" rx="14" ry="34" fill="#FFFFFF" stroke="#285C43" stroke-width="2.5"/>
+            <circle cx="300" cy="96" r="9" fill="#22252A"/>
+            <line x1="300" y1="96" x2="342" y2="96" stroke="#285C43" stroke-width="3"/>
+            <polygon points="342,92 350,96 342,100" fill="#285C43"/>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">着地まで胸は横向き我慢</text>
+          `;
+          break;
+
+        case 'pit-weight':
+          inner = `
+            <line x1="20" y1="142" x2="180" y2="142" stroke="#88909C" stroke-width="1.5"/>
+            <line x1="220" y1="142" x2="380" y2="142" stroke="#88909C" stroke-width="1.5"/>
+            <line x1="130" y1="142" x2="120" y2="96" stroke="#C93B3B" stroke-width="3.5"/>
+            <line x1="65" y1="142" x2="120" y2="96" stroke="#22252A" stroke-width="2.5"/>
+            <line x1="120" y1="96" x2="126" y2="60" stroke="#C93B3B" stroke-width="3.5"/>
+            <circle cx="128" cy="50" r="9" fill="#C93B3B"/>
+            <text x="100" y="160" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">後ろ足に体重が残る手投げ</text>
+            <line x1="268" y1="142" x2="275" y2="96" stroke="#285C43" stroke-width="3.5"/>
+            <line x1="345" y1="130" x2="275" y2="96" stroke="#22252A" stroke-width="2.5"/>
+            <line x1="275" y1="96" x2="265" y2="60" stroke="#285C43" stroke-width="3.5"/>
+            <circle cx="263" cy="50" r="9" fill="#285C43"/>
+            <text x="300" y="160" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">前足の真上に頭が移動</text>
+          `;
+          break;
+
+        case 'pit-armwhip':
+          inner = `
+            <line x1="20" y1="142" x2="180" y2="142" stroke="#88909C" stroke-width="1.5"/>
+            <line x1="220" y1="142" x2="380" y2="142" stroke="#88909C" stroke-width="1.5"/>
+            <circle cx="95" cy="55" r="9" fill="#22252A"/>
+            <line x1="95" y1="65" x2="95" y2="105" stroke="#22252A" stroke-width="3"/>
+            <line x1="95" y1="105" x2="72" y2="142" stroke="#22252A" stroke-width="3"/>
+            <line x1="95" y1="105" x2="122" y2="142" stroke="#22252A" stroke-width="3"/>
+            <path d="M 118 52 Q 80 48 68 74" fill="none" stroke="#C93B3B" stroke-width="3"/>
+            <line x1="62" y1="68" x2="74" y2="80" stroke="#C93B3B" stroke-width="3"/>
+            <text x="100" y="160" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">リリースでブレーキがかかる</text>
+            <circle cx="285" cy="64" r="9" fill="#22252A"/>
+            <line x1="292" y1="72" x2="305" y2="108" stroke="#22252A" stroke-width="3"/>
+            <line x1="305" y1="108" x2="275" y2="142" stroke="#22252A" stroke-width="3"/>
+            <path d="M 325 52 Q 260 55 262 128" fill="none" stroke="#285C43" stroke-width="3"/>
+            <circle cx="262" cy="128" r="4" fill="#285C43"/>
+            <text x="300" y="160" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">前膝の外側まで大きく振り抜く</text>
+          `;
+          break;
+
+        case 'pit-hipfirst':
+          inner = `
+            <line x1="20" y1="142" x2="180" y2="142" stroke="#88909C" stroke-width="1.5"/>
+            <line x1="220" y1="142" x2="380" y2="142" stroke="#88909C" stroke-width="1.5"/>
+            <!-- NG: 頭から先に突っ込む -->
+            <line x1="125" y1="142" x2="115" y2="98" stroke="#22252A" stroke-width="3"/>
+            <line x1="115" y1="98" x2="82" y2="62" stroke="#C93B3B" stroke-width="3.5"/>
+            <circle cx="75" cy="54" r="9" fill="#C93B3B"/>
+            <text x="100" y="160" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">頭から突っ込み手投げになる</text>
+            <!-- OK: お尻から横滑り -->
+            <line x1="335" y1="142" x2="302" y2="98" stroke="#285C43" stroke-width="3.5"/>
+            <line x1="302" y1="98" x2="315" y2="58" stroke="#285C43" stroke-width="3.5"/>
+            <circle cx="318" cy="48" r="9" fill="#285C43"/>
+            <line x1="296" y1="98" x2="255" y2="98" stroke="#285C43" stroke-width="3"/>
+            <polygon points="255,94 247,98 255,102" fill="#285C43"/>
+            <text x="300" y="160" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">お尻から捕手側へ平行移動</text>
+          `;
+          break;
+
+        case 'pit-quick':
+          inner = `
+            <line x1="20" y1="142" x2="180" y2="142" stroke="#88909C" stroke-width="1.5"/>
+            <line x1="220" y1="142" x2="380" y2="142" stroke="#88909C" stroke-width="1.5"/>
+            <!-- NG: 足を大きく上げて1.5秒かかる -->
+            <path d="M 120 142 Q 95 65 65 142" fill="none" stroke="#C93B3B" stroke-width="2.5" stroke-dasharray="3 2"/>
+            <text x="100" y="82" text-anchor="middle" fill="#C93B3B" font-size="11" font-weight="bold">1.5秒（遅い）</text>
+            <text x="100" y="160" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">大回りで走者に余裕を与える</text>
+            <!-- OK: 低く真っ直ぐスライド＋間合い変化 -->
+            <line x1="335" y1="132" x2="258" y2="132" stroke="#285C43" stroke-width="3.5"/>
+            <polygon points="258,128 250,132 258,136" fill="#285C43"/>
+            <text x="300" y="82" text-anchor="middle" fill="#285C43" font-size="11" font-weight="bold">1.15〜1.2秒</text>
+            <text x="300" y="102" text-anchor="middle" fill="#1E4E8C" font-size="9" font-weight="bold">＋ 1秒 / 3秒 / 牽制で間合い変化</text>
+            <text x="300" y="160" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">低く滑り出しリズムを変える</text>
+          `;
+          break;
+
+        case 'pit-balk':
+          inner = `
+            <!-- 左枠：ボークになりやすいNG -->
+            <rect x="24" y="42" width="152" height="24" rx="5" fill="#C93B3B"/>
+            <text x="100" y="58" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="bold">ボークになるNG動作</text>
+            <text x="100" y="82" text-anchor="middle" fill="#C93B3B" font-size="9.5" font-weight="bold">・セットで静止せずに動く</text>
+            <text x="100" y="100" text-anchor="middle" fill="#C93B3B" font-size="9.5" font-weight="bold">・一塁・三塁への偽投</text>
+            <text x="100" y="118" text-anchor="middle" fill="#C93B3B" font-size="9.5" font-weight="bold">・牽制で違う方向へ踏み出す</text>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">走者ありで全走者1進塁</text>
+            <!-- 右枠：実戦の鉄則 -->
+            <rect x="224" y="42" width="152" height="24" rx="5" fill="#285C43"/>
+            <text x="300" y="58" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="bold">実戦で守る3つの鉄則</text>
+            <text x="300" y="82" text-anchor="middle" fill="#22252A" font-size="9.5" font-weight="bold">1. 両手を合わせ完全静止（1秒は目安）</text>
+            <text x="300" y="100" text-anchor="middle" fill="#22252A" font-size="9.5" font-weight="bold">2. 牽制は投げる塁へ踏み出す</text>
+            <text x="300" y="118" text-anchor="middle" fill="#1E4E8C" font-size="9.5" font-weight="bold">3. 走者なしではボークなし</text>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">静止と踏み出し方向を徹底</text>
+          `;
+          break;
+
+        case 'fld-catcher-block':
+          inner = `
+            <line x1="20" y1="140" x2="180" y2="140" stroke="#88909C" stroke-width="1.5"/>
+            <line x1="220" y1="140" x2="380" y2="140" stroke="#88909C" stroke-width="1.5"/>
+            <!-- NG: グラブだけで掬い後ろへ逸らす -->
+            <path d="M 45 100 L 95 138 L 155 75" fill="none" stroke="#C93B3B" stroke-width="2" stroke-dasharray="3 2"/>
+            <circle cx="95" cy="136" r="6" fill="#C93B3B"/>
+            <text x="100" y="160" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">掬い損ねて後ろへ後逸</text>
+            <!-- OK: 両膝を落として体の正面で壁を作り前に落とす -->
+            <circle cx="295" cy="68" r="8" fill="#22252A"/>
+            <line x1="295" y1="76" x2="295" y2="112" stroke="#285C43" stroke-width="4"/>
+            <line x1="295" y1="112" x2="275" y2="140" stroke="#285C43" stroke-width="4"/>
+            <circle cx="268" cy="136" r="5" fill="#1E4E8C"/>
+            <text x="300" y="160" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">両膝を閉じ目の前に落とす</text>
+          `;
+          break;
+
+        case 'fld-hiphinge':
+          inner = `
+            <line x1="20" y1="140" x2="180" y2="140" stroke="#88909C" stroke-width="1.5"/>
+            <line x1="220" y1="140" x2="380" y2="140" stroke="#88909C" stroke-width="1.5"/>
+            <!-- NG: 膝が前に出て背中が丸まる -->
+            <line x1="95" y1="140" x2="72" y2="108" stroke="#C93B3B" stroke-width="3.5"/>
+            <line x1="72" y1="108" x2="106" y2="86" stroke="#C93B3B" stroke-width="3.5"/>
+            <path d="M 106 86 Q 108 62 92 52" fill="none" stroke="#C93B3B" stroke-width="3.5"/>
+            <circle cx="88" cy="44" r="8" fill="#C93B3B"/>
+            <line x1="72" y1="95" x2="72" y2="140" stroke="#C93B3B" stroke-dasharray="3 2" stroke-width="1.5"/>
+            <text x="100" y="158" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">膝が前に出て一歩目が遅れる</text>
+            <!-- OK: お尻を後ろへ引き股関節を折る -->
+            <line x1="292" y1="140" x2="288" y2="106" stroke="#285C43" stroke-width="3.5"/>
+            <line x1="288" y1="106" x2="328" y2="88" stroke="#285C43" stroke-width="3.5"/>
+            <line x1="328" y1="88" x2="294" y2="54" stroke="#285C43" stroke-width="3.5"/>
+            <circle cx="288" cy="45" r="8" fill="#285C43"/>
+            <line x1="332" y1="88" x2="356" y2="88" stroke="#1E4E8C" stroke-width="2.5"/>
+            <polygon points="354,84 362,88 354,92" fill="#1E4E8C"/>
+            <text x="300" y="158" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">お尻を引いて股関節で前傾</text>
+          `;
+          break;
+
+        case 'fld-glove':
+          inner = `
+            <line x1="20" y1="138" x2="180" y2="138" stroke="#88909C" stroke-width="1.5"/>
+            <line x1="220" y1="138" x2="380" y2="138" stroke="#88909C" stroke-width="1.5"/>
+            <circle cx="65" cy="128" r="7" fill="#22252A"/>
+            <line x1="75" y1="128" x2="96" y2="128" stroke="#C93B3B" stroke-width="2" marker-end="url(#arrow-ng)"/>
+            <path d="M 105 134 L 142 126" stroke="#C93B3B" stroke-width="6" stroke-linecap="round"/>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">面が上向きで手前に弾く</text>
+            <circle cx="265" cy="128" r="7" fill="#22252A"/>
+            <line x1="275" y1="128" x2="296" y2="128" stroke="#285C43" stroke-width="2"/>
+            <path d="M 312 136 L 316 96" stroke="#285C43" stroke-width="6" stroke-linecap="round"/>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">面が打球に正対し壁になる</text>
+          `;
+          break;
+
+        case 'fld-footwork':
+          inner = `
+            <rect x="68" y="88" width="16" height="28" rx="4" fill="#C93B3B"/>
+            <rect x="112" y="88" width="16" height="28" rx="4" fill="#C93B3B"/>
+            <text x="98" y="74" text-anchor="middle" fill="#C93B3B" font-size="11" font-weight="bold">両足ストップ</text>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">捕ってからゼロ発進で遅い</text>
+            <rect x="255" y="102" width="15" height="26" rx="4" fill="#285C43" transform="rotate(-25 262 115)"/>
+            <rect x="295" y="76" width="15" height="26" rx="4" fill="#285C43" transform="rotate(-35 302 89)"/>
+            <path d="M 270 110 Q 290 95 335 65" fill="none" stroke="#285C43" stroke-width="2.5" stroke-dasharray="4 2"/>
+            <polygon points="333,61 342,60 338,68" fill="#285C43"/>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">一塁方向へ流れながら捕球</text>
+          `;
+          break;
+
+        case 'fld-backhand':
+          inner = `
+            <!-- NG: 大回りして正面に入ろうとして間に合わない -->
+            <line x1="145" y1="45" x2="145" y2="140" stroke="#22252A" stroke-width="2" stroke-dasharray="3 2"/>
+            <circle cx="80" cy="95" r="8" fill="#C93B3B"/>
+            <path d="M 80 95 Q 115 118 145 115" fill="none" stroke="#C93B3B" stroke-width="2.5"/>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">回り込む間に打球が通過</text>
+            <!-- OK: 最短斜めラインで逆シングル -->
+            <line x1="345" y1="45" x2="345" y2="140" stroke="#22252A" stroke-width="2" stroke-dasharray="3 2"/>
+            <circle cx="280" cy="80" r="8" fill="#285C43"/>
+            <line x1="286" y1="84" x2="342" y2="105" stroke="#285C43" stroke-width="3"/>
+            <circle cx="345" cy="106" r="5" fill="#285C43"/>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">最短斜めルートで逆シングル捕球</text>
+          `;
+          break;
+
+        case 'fld-hop':
+          inner = `
+            <line x1="18" y1="132" x2="182" y2="132" stroke="#88909C" stroke-width="1.5"/>
+            <line x1="218" y1="132" x2="382" y2="132" stroke="#88909C" stroke-width="1.5"/>
+            <!-- NG: ハーフバウンド（腰の高さの跳ね上がり途中） -->
+            <path d="M 30 90 L 85 132 Q 115 80 155 95" fill="none" stroke="#22252A" stroke-width="2"/>
+            <circle cx="110" cy="102" r="7" fill="#C93B3B"/>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">跳ね上がり途中（ハーフ）で弾く</text>
+            <!-- OK: ショートバウンド（接地直後） -->
+            <path d="M 230 90 L 285 132 Q 315 80 355 95" fill="none" stroke="#22252A" stroke-width="2"/>
+            <circle cx="288" cy="126" r="6" fill="#285C43"/>
+            <circle cx="352" cy="94" r="6" fill="#285C43"/>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">接地直後か落ち際で捕球</text>
+          `;
+          break;
+
+        case 'fld-cutoff':
+          inner = `
+            <!-- 左枠：NG 一直線からズレている・声なし -->
+            <circle cx="100" cy="42" r="7" fill="#22252A"/>
+            <text x="100" y="32" text-anchor="middle" fill="#5A606A" font-size="8">外野</text>
+            <line x1="100" y1="48" x2="100" y2="132" stroke="#88909C" stroke-dasharray="3 2" stroke-width="1.5"/>
+            <circle cx="72" cy="88" r="8" fill="#C93B3B"/>
+            <text x="48" y="91" fill="#C93B3B" font-size="8" font-weight="bold">ズレている</text>
+            <rect x="92" y="130" width="16" height="12" fill="#22252A"/>
+            <text x="100" y="158" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">ライン外＋指示なしで悪送球</text>
+            <!-- 右枠：OK 一直線上＋捕手の指示 -->
+            <circle cx="300" cy="42" r="7" fill="#22252A"/>
+            <line x1="300" y1="48" x2="300" y2="132" stroke="#285C43" stroke-width="2.5"/>
+            <circle cx="300" cy="88" r="8" fill="#285C43"/>
+            <text x="342" y="85" text-anchor="middle" fill="#285C43" font-size="8" font-weight="bold">「カット！」or</text>
+            <text x="342" y="96" text-anchor="middle" fill="#285C43" font-size="8" font-weight="bold">「そのまま！」</text>
+            <rect x="292" y="130" width="16" height="12" fill="#285C43"/>
+            <text x="300" y="158" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">一直線上に入り声で判断</text>
+          `;
+          break;
+
+        case 'run-firststep':
+          inner = `
+            <circle cx="85" cy="95" r="10" fill="#C93B3B"/>
+            <path d="M 85 95 L 55 95 L 145 95" fill="none" stroke="#C93B3B" stroke-width="2.5"/>
+            <text x="65" y="82" text-anchor="middle" fill="#C93B3B" font-size="9" font-weight="bold">←反動ロス</text>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">一度逆へ揺れて0.2秒遅れる</text>
+            <circle cx="255" cy="95" r="10" fill="#285C43"/>
+            <line x1="255" y1="95" x2="355" y2="95" stroke="#285C43" stroke-width="3.5"/>
+            <polygon points="355,90 365,95 355,100" fill="#285C43"/>
+            <text x="305" y="80" text-anchor="middle" fill="#285C43" font-size="9" font-weight="bold">クロスで一気に加速→</text>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">予備動作ゼロで進行方向へ</text>
+          `;
+          break;
+
+        case 'run-turn':
+          inner = `
+            <rect x="92" y="75" width="16" height="16" fill="#FFFFFF" stroke="#22252A" stroke-width="2" transform="rotate(45 100 83)"/>
+            <path d="M 100 140 L 100 83 Q 100 45 155 68 L 45 68" fill="none" stroke="#C93B3B" stroke-width="2.5"/>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">直前で曲がり外へ大きく膨らむ</text>
+            <rect x="292" y="75" width="16" height="16" fill="#FFFFFF" stroke="#22252A" stroke-width="2" transform="rotate(45 300 83)"/>
+            <path d="M 300 140 Q 332 105 294 83 L 240 60" fill="none" stroke="#285C43" stroke-width="3"/>
+            <circle cx="294" cy="83" r="3.5" fill="#285C43"/>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">手前から膨らみ内角を蹴る</text>
+          `;
+          break;
+
+        case 'run-pickoff':
+          inner = `
+            <rect x="42" y="82" width="18" height="18" fill="#FFFFFF" stroke="#22252A" stroke-width="2"/>
+            <circle cx="135" cy="91" r="9" fill="#C93B3B"/>
+            <line x1="125" y1="91" x2="65" y2="91" stroke="#C93B3B" stroke-width="2.5"/>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">野手のミット正面へ突っ込む</text>
+            <rect x="242" y="82" width="18" height="18" fill="#FFFFFF" stroke="#22252A" stroke-width="2"/>
+            <circle cx="335" cy="91" r="9" fill="#285C43"/>
+            <path d="M 326 95 Q 290 115 256 102" fill="none" stroke="#285C43" stroke-width="3"/>
+            <circle cx="256" cy="100" r="3.5" fill="#285C43"/>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">ベースの後ろ側の角へ最短帰塁</text>
+          `;
+          break;
+
+        case 'run-read':
+          inner = `
+            <circle cx="65" cy="92" r="9" fill="#C93B3B"/>
+            <line x1="76" y1="92" x2="155" y2="92" stroke="#C93B3B" stroke-width="2.5" stroke-dasharray="4 2"/>
+            <text x="115" y="78" text-anchor="middle" fill="#C93B3B" font-size="9" font-weight="bold">確認せず暴走→ライナー併殺</text>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">角度を見る前に飛び出す</text>
+            <circle cx="242" cy="92" r="9" fill="#285C43"/>
+            <line x1="252" y1="92" x2="282" y2="92" stroke="#285C43" stroke-width="3"/>
+            <rect x="282" y="82" width="34" height="20" rx="4" fill="#285C43"/>
+            <text x="299" y="95" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="bold">2歩待機</text>
+            <line x1="316" y1="86" x2="362" y2="66" stroke="#285C43" stroke-width="2"/>
+            <text x="348" y="60" text-anchor="middle" fill="#285C43" font-size="8" font-weight="bold">ゴロ→GO</text>
+            <line x1="316" y1="98" x2="362" y2="118" stroke="#5A606A" stroke-width="2"/>
+            <text x="348" y="130" text-anchor="middle" fill="#5A606A" font-size="8" font-weight="bold">ライナー→戻</text>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">第2リードで0.5秒見極める</text>
+          `;
+          break;
+
+        case 'run-coach':
+          inner = `
+            <!-- NG: ベースを回ってから減速して迷う -->
+            <rect x="92" y="82" width="16" height="16" fill="#FFFFFF" stroke="#22252A" stroke-width="2" transform="rotate(45 100 90)"/>
+            <path d="M 100 140 L 100 90 L 70 72" fill="none" stroke="#C93B3B" stroke-width="2.5"/>
+            <text x="68" y="62" text-anchor="middle" fill="#C93B3B" font-size="9" font-weight="bold">回ってから迷い減速</text>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">途中で止まるとタッチアウト</text>
+            <!-- OK: 3歩手前でコーチャー確認 -->
+            <rect x="292" y="82" width="16" height="16" fill="#FFFFFF" stroke="#22252A" stroke-width="2" transform="rotate(45 300 90)"/>
+            <circle cx="315" cy="116" r="5" fill="#1E4E8C"/>
+            <text x="352" y="119" text-anchor="middle" fill="#1E4E8C" font-size="8" font-weight="bold">3歩手前で確認</text>
+            <path d="M 300 140 Q 325 110 295 90 L 245 65" fill="none" stroke="#285C43" stroke-width="3"/>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">減速せず二塁突入か帰塁を決定</text>
+          `;
+          break;
+
+        case 'tac-count':
+          inner = `
+            <!-- 左枠：打者有利カウント -->
+            <rect x="26" y="42" width="148" height="24" rx="5" fill="#285C43"/>
+            <text x="100" y="58" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="bold">打者有利 (2-0 / 3-1)</text>
+            <text x="100" y="86" text-anchor="middle" fill="#22252A" font-size="11" font-weight="bold">甘い直球の確率UP</text>
+            <text x="100" y="106" text-anchor="middle" fill="#285C43" font-size="10">→ 1点狙いで100%フルスイング</text>
+            <text x="100" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">長打を狙える絶好のチャンス</text>
+            <!-- 右枠：投手有利カウント -->
+            <rect x="226" y="42" width="148" height="24" rx="5" fill="#1E4E8C"/>
+            <text x="300" y="58" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="bold">投手有利 (0-2 / 1-2)</text>
+            <text x="300" y="86" text-anchor="middle" fill="#22252A" font-size="11" font-weight="bold">低め・外角の釣り球が増加</text>
+            <text x="300" y="106" text-anchor="middle" fill="#1E4E8C" font-size="10">→ 指1本短く持ち逆方向意識</text>
+            <text x="300" y="156" text-anchor="middle" fill="#1E4E8C" font-size="10" font-weight="bold">2ストライク後は対応型へ切替</text>
+          `;
+          break;
+
+        case 'fld-wholebody':
+          inner = `
+            <!-- 左枠：末端を直接動かして崩れる -->
+            <rect x="24" y="44" width="152" height="24" rx="5" fill="#C93B3B"/>
+            <text x="100" y="60" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="bold">末端（手・腕・バット）先行</text>
+            <text x="100" y="86" text-anchor="middle" fill="#C93B3B" font-size="9.5" font-weight="bold">・体幹より先に腕が走り出す</text>
+            <text x="100" y="105" text-anchor="middle" fill="#C93B3B" font-size="9.5" font-weight="bold">・力みでリリースや軌道が乱れる</text>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">全体のバランスが崩れやすい</text>
+            <!-- 右枠：体全体の連動 → 結果として末端 -->
+            <rect x="224" y="44" width="152" height="24" rx="5" fill="#285C43"/>
+            <text x="300" y="60" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="bold">体幹・股関節の連鎖 → 末端</text>
+            <text x="300" y="86" text-anchor="middle" fill="#22252A" font-size="9.5" font-weight="bold">1. 重心移動・足運び・股関節</text>
+            <text x="300" y="105" text-anchor="middle" fill="#22252A" font-size="9.5" font-weight="bold">2. 骨盤→胸郭の順送り回旋</text>
+            <text x="300" y="124" text-anchor="middle" fill="#285C43" font-size="9.5" font-weight="bold">3. 結果として腕・バット・捕球</text>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">バランスが整い再現性UP</text>
+          `;
+          break;
+
+        case 'bat-barrel':
+          inner = `
+            <!-- NG: 手首ですくい上げてポップフライ -->
+            <line x1="25" y1="74" x2="165" y2="96" stroke="#22252A" stroke-width="2" stroke-dasharray="3 2"/>
+            <path d="M 145 122 Q 105 128 65 55" fill="none" stroke="#C93B3B" stroke-width="3.5"/>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">手首ですくい上げフライアウト</text>
+            <!-- OK: 側屈と早期ヘッドターンでオンプレーン -->
+            <line x1="225" y1="74" x2="365" y2="96" stroke="#22252A" stroke-width="2" stroke-dasharray="3 2"/>
+            <line x1="360" y1="102" x2="232" y2="78" stroke="#285C43" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="295" y1="90" x2="358" y2="56" stroke="#1E4E8C" stroke-width="2.5"/>
+            <polygon points="355,53 364,53 359,60" fill="#1E4E8C"/>
+            <text x="342" y="48" text-anchor="middle" fill="#1E4E8C" font-size="8.5" font-weight="bold">26〜30度バレル</text>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">投球軌道と重ね強いライナー</text>
+          `;
+          break;
+
+        case 'pit-shortarm':
+          inner = `
+            <!-- NG: 背中側へ大回り -->
+            <circle cx="95" cy="64" r="9" fill="#22252A"/>
+            <path d="M 95 85 C 155 135 165 65 118 48" fill="none" stroke="#C93B3B" stroke-width="3" stroke-dasharray="3 2"/>
+            <text x="142" y="114" text-anchor="middle" fill="#C93B3B" font-size="8.5" font-weight="bold">大回りで遅れる</text>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">着地に間に合わず肘が下がる</text>
+            <!-- OK: コンパクトな円 -->
+            <circle cx="295" cy="64" r="9" fill="#22252A"/>
+            <path d="M 295 85 Q 325 78 312 52" fill="none" stroke="#285C43" stroke-width="3.5"/>
+            <circle cx="312" cy="52" r="5" fill="#285C43"/>
+            <text x="345" y="75" text-anchor="middle" fill="#285C43" font-size="8.5" font-weight="bold">小さな半径</text>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">体幹回旋と連動し球持ちUP</text>
+          `;
+          break;
+
+        case 'pit-sweeper':
+          inner = `
+            <!-- NG: 手首をひねり斜め下に落ちてバット軌道と合う -->
+            <path d="M 45 62 Q 105 68 155 112" fill="none" stroke="#C93B3B" stroke-width="3"/>
+            <line x1="115" y1="118" x2="165" y2="92" stroke="#22252A" stroke-width="2.5" stroke-dasharray="3 2"/>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">手首をひねり軌道が合ってしまう</text>
+            <!-- OK: ストレート同軌道から横へ大きく滑る -->
+            <path d="M 235 80 Q 300 80 368 82" fill="none" stroke="#88909C" stroke-width="2" stroke-dasharray="3 2"/>
+            <path d="M 235 80 Q 295 80 365 116" fill="none" stroke="#285C43" stroke-width="3.5"/>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">同軌道から横へ滑らせ芯を外す</text>
+          `;
+          break;
+
+        case 'fld-framing':
+          inner = `
+            <!-- NG: 上から掴んでミットが下に流れる -->
+            <circle cx="100" cy="76" r="7" fill="#22252A"/>
+            <path d="M 100 76 L 100 118" stroke="#C93B3B" stroke-width="3"/>
+            <polygon points="96,116 100,124 104,116" fill="#C93B3B"/>
+            <rect x="74" y="64" width="52" height="44" fill="none" stroke="#88909C" stroke-dasharray="3 2" stroke-width="1.5"/>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">上から掴みゾーン外へ流れる</text>
+            <!-- OK: 下からすくい上げてゾーン内でピタッと止める -->
+            <rect x="274" y="64" width="52" height="44" fill="none" stroke="#285C43" stroke-dasharray="3 2" stroke-width="1.5"/>
+            <circle cx="300" cy="100" r="7" fill="#285C43"/>
+            <path d="M 300 124 L 300 104" stroke="#285C43" stroke-width="3"/>
+            <polygon points="296,106 300,98 304,106" fill="#285C43"/>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">下からすくいゾーン内で静止</text>
+          `;
+          break;
+
+        case 'tac-tunneling':
+          inner = `
+            <!-- NG: リリース直後から軌道がバラバラ -->
+            <line x1="35" y1="74" x2="165" y2="74" stroke="#88909C" stroke-width="2" stroke-dasharray="3 2"/>
+            <path d="M 35 88 Q 100 105 165 135" fill="none" stroke="#C93B3B" stroke-width="3"/>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">最初から軌道が違い見極められる</text>
+            <!-- OK: トンネル地点まで同軌道→手前で枝分かれ -->
+            <line x1="238" y1="86" x2="368" y2="82" stroke="#88909C" stroke-width="2" stroke-dasharray="3 2"/>
+            <rect x="294" y="72" width="14" height="26" rx="4" fill="none" stroke="#1E4E8C" stroke-width="2"/>
+            <path d="M 238 86 L 301 84 Q 338 92 368 130" fill="none" stroke="#285C43" stroke-width="3.5"/>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">決断地点まで同軌道→手前で分岐</text>
+          `;
+          break;
+
+        case 'pit-rotation-terms':
+          return `
+            <svg viewBox="0 0 400 178" class="w-full h-auto max-h-48 block mx-auto" role="img" aria-label="内旋・外旋・回内・回外の図解">
+              <rect x="8" y="8" width="184" height="164" rx="8" fill="#EDF4FC" stroke="#B6D0EE" stroke-width="1"/>
+              <rect x="208" y="8" width="184" height="164" rx="8" fill="#EBF3EE" stroke="#B7D7C5" stroke-width="1"/>
+              <rect x="16" y="14" width="118" height="18" rx="4" fill="#1E4E8C"/>
+              <text x="75" y="27" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="bold">① 肩・股関節（根元）</text>
+              <rect x="216" y="14" width="118" height="18" rx="4" fill="#285C43"/>
+              <text x="275" y="27" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="bold">② 前腕・肘から先（先端）</text>
+
+              <!-- 左枠：外旋・内旋 -->
+              <circle cx="100" cy="88" r="24" fill="#FFFFFF" stroke="#1E4E8C" stroke-width="2"/>
+              <text x="100" y="92" text-anchor="middle" fill="#22252A" font-size="9" font-weight="bold">肩・股関節</text>
+              <path d="M 70 72 Q 55 88 70 104" fill="none" stroke="#1E4E8C" stroke-width="2.5"/>
+              <polygon points="67,106 74,107 72,100" fill="#1E4E8C"/>
+              <text x="42" y="86" text-anchor="middle" fill="#1E4E8C" font-size="9.5" font-weight="bold">外旋</text>
+              <text x="42" y="98" text-anchor="middle" fill="#525863" font-size="8">(外向き)</text>
+
+              <path d="M 130 72 Q 145 88 130 104" fill="none" stroke="#C93B3B" stroke-width="2.5"/>
+              <polygon points="133,106 126,107 128,100" fill="#C93B3B"/>
+              <text x="158" y="86" text-anchor="middle" fill="#C93B3B" font-size="9.5" font-weight="bold">内旋</text>
+              <text x="158" y="98" text-anchor="middle" fill="#525863" font-size="8">(内向き)</text>
+              <text x="100" y="142" text-anchor="middle" fill="#22252A" font-size="9" font-weight="bold">最大外旋＝投球の「しなり」</text>
+              <text x="100" y="156" text-anchor="middle" fill="#1E4E8C" font-size="9" font-weight="bold">股関節の内旋＝骨盤の回転</text>
+
+              <!-- 右枠：回外・回内 -->
+              <rect x="226" y="50" width="148" height="36" rx="6" fill="#FFFFFF" stroke="#285C43" stroke-width="1.5"/>
+              <text x="300" y="66" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">回外（かいがい）＝ 手のひら上</text>
+              <text x="300" y="79" text-anchor="middle" fill="#525863" font-size="8.5">お椀でスープをすくう向き</text>
+
+              <rect x="226" y="94" width="148" height="36" rx="6" fill="#285C43"/>
+              <text x="300" y="110" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="bold">回内（かいない）＝ 手のひら下</text>
+              <text x="300" y="123" text-anchor="middle" fill="#EBF3EE" font-size="8.5">ドアノブを内へ回す（プロネーション）</text>
+
+              <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="9.5" font-weight="bold">リリース後の自然な回内が肘を守る</text>
+            </svg>
+          `;
+      }
+
+      return `
+        <svg viewBox="0 0 400 178" class="w-full h-auto max-h-48 block mx-auto" role="img" aria-label="動作の比較図解">
+          <defs>
+            <marker id="arrow-ng" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" fill="#C93B3B" />
+            </marker>
+          </defs>
+          ${headerLabels}
+          ${inner}
+        </svg>
+      `;
+    }
+
+    /**
+     * ダイヤモンド俯瞰SVGジェネレーター（守備位置・戦術・連携・コーチャー・挟殺用）
+     */
+    function generateDiamondDiagram(type) {
+      // 共通の球場ベース（ホーム:200,158 / 一塁:272,102 / 二塁:200,52 / 三塁:128,102 / マウンド:200,104）
+      const fieldBase = `
+        <rect x="4" y="4" width="392" height="170" rx="10" fill="#EBF3EE" stroke="#B7D7C5" stroke-width="1"/>
+        <!-- 外野芝生・内野ダート -->
+        <path d="M 48 64 Q 200 -6 352 64 L 200 162 Z" fill="#D5E8DC"/>
+        <polygon points="200,158 278,98 200,44 122,98" fill="#EFE7D6" stroke="#D7CBB3" stroke-width="1.5"/>
+        <!-- ファウルライン -->
+        <line x1="200" y1="158" x2="364" y2="32" stroke="#FFFFFF" stroke-width="1.5"/>
+        <line x1="200" y1="158" x2="36" y2="32" stroke="#FFFFFF" stroke-width="1.5"/>
+        <!-- マウンド・各ベース -->
+        <circle cx="200" cy="104" r="7" fill="#D7CBB3" stroke="#FFFFFF" stroke-width="1"/>
+        <polygon points="200,162 195,157 195,152 205,152 205,157" fill="#FFFFFF" stroke="#22252A" stroke-width="1"/>
+        <rect x="268" y="98" width="9" height="9" fill="#FFFFFF" stroke="#22252A" stroke-width="1" transform="rotate(45 272.5 102.5)"/>
+        <rect x="195.5" y="47.5" width="9" height="9" fill="#FFFFFF" stroke="#22252A" stroke-width="1" transform="rotate(45 200 52)"/>
+        <rect x="123" y="98" width="9" height="9" fill="#FFFFFF" stroke="#22252A" stroke-width="1" transform="rotate(45 127.5 102.5)"/>
+      `;
+
+      const player = (x, y, label, color = '#285C43') => `
+        <circle cx="${x}" cy="${y}" r="8" fill="${color}" stroke="#FFFFFF" stroke-width="1.5"/>
+        <text x="${x}" y="${y + 3}" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="bold">${label}</text>
+      `;
+
+      const badge = (x, y, text, bg = '#22252A') => `
+        <rect x="${x - 54}" y="${y - 9}" width="108" height="17" rx="4" fill="${bg}"/>
+        <text x="${x}" y="${y + 3}" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="bold">${text}</text>
+      `;
+
+      let overlay = '';
+
+      switch (type) {
+        case 'pos-base':
+          overlay = `
+            ${player(200, 104, '投')} ${player(200, 168, '捕')}
+            ${player(262, 82, '一')} ${player(234, 58, '二')} ${player(166, 58, '遊')} ${player(138, 82, '三')}
+            ${player(112, 34, '左')} ${player(200, 22, '中')} ${player(288, 34, '右')}
+            <line x1="216" y1="58" x2="252" y2="58" stroke="#1E4E8C" stroke-width="2"/>
+            <polygon points="216,55 210,58 216,61" fill="#1E4E8C"/>
+            <polygon points="252,55 258,58 252,61" fill="#1E4E8C"/>
+            ${badge(200, 134, '球速・打者傾向で左右前後2歩調整', '#1E4E8C')}
+          `;
+          break;
+
+        case 'pos-halfway':
+          overlay = `
+            ${player(118, 96, 'R3', '#B86B11')}
+            ${player(200, 104, '投')} ${player(200, 168, '捕')}
+            ${player(254, 94, '一', '#1E4E8C')} ${player(226, 74, '二', '#1E4E8C')} ${player(174, 74, '遊', '#1E4E8C')} ${player(146, 94, '三', '#1E4E8C')}
+            <line x1="200" y1="104" x2="200" y2="150" stroke="#C93B3B" stroke-width="2" stroke-dasharray="3 2"/>
+            ${badge(318, 146, '1アウト3塁：中間守備', '#1E4E8C')}
+            ${badge(318, 164, '正面強打→本塁／左右→一塁', '#285C43')}
+          `;
+          break;
+
+        case 'pos-dp':
+          overlay = `
+            ${player(278, 94, 'R1', '#B86B11')}
+            ${player(200, 104, '投')} ${player(262, 84, '一')} ${player(138, 84, '三')}
+            ${player(224, 64, '二', '#1E4E8C')} ${player(176, 64, '遊', '#1E4E8C')}
+            <path d="M 224 64 L 204 54" stroke="#285C43" stroke-width="2" stroke-dasharray="2 2"/>
+            <path d="M 176 64 L 196 54" stroke="#285C43" stroke-width="2" stroke-dasharray="2 2"/>
+            <line x1="200" y1="52" x2="268" y2="98" stroke="#285C43" stroke-width="2"/>
+            ${badge(200, 134, '二遊間が前2歩・二塁寄り2歩へ絞る', '#285C43')}
+          `;
+          break;
+
+        case 'pos-outfield':
+          overlay = `
+            ${player(105, 26, '左', '#1E4E8C')} ${player(200, 16, '中', '#1E4E8C')} ${player(295, 26, '右', '#1E4E8C')}
+            ${player(124, 46, '前', '#C93B3B')} ${player(200, 38, '前', '#C93B3B')} ${player(276, 46, '前', '#C93B3B')}
+            <line x1="200" y1="18" x2="200" y2="34" stroke="#C93B3B" stroke-width="2"/>
+            ${badge(86, 150, '通常：深め(長打阻止)', '#1E4E8C')}
+            ${badge(314, 150, '終盤1点勝負：前進守備', '#C93B3B')}
+          `;
+          break;
+
+        case 'pos-catcher-forward':
+          overlay = `
+            ${player(116, 104, 'R3', '#B86B11')}
+            <line x1="124" y1="110" x2="190" y2="154" stroke="#B86B11" stroke-width="2.5" stroke-dasharray="3 2"/>
+            ${player(200, 146, '捕', '#C93B3B')}
+            ${player(252, 108, '一')} ${player(148, 108, '三')} ${player(200, 104, '投')}
+            ${badge(304, 154, '捕手が半歩〜1歩前へ前進', '#C93B3B')}
+          `;
+          break;
+
+        case 'pos-nohold':
+          overlay = `
+            ${player(278, 94, 'R1', '#B86B11')}
+            ${player(270, 96, '付', '#858D99')}
+            ${player(254, 72, '一', '#1E4E8C')}
+            <line x1="268" y1="92" x2="256" y2="78" stroke="#1E4E8C" stroke-width="2" stroke-dasharray="2 2"/>
+            ${player(226, 62, '二')} ${player(170, 62, '遊')} ${player(138, 82, '三')}
+            ${badge(200, 134, '2アウト・強打者はベースを離れヒット阻止', '#1E4E8C')}
+          `;
+          break;
+
+        case 'pos-backup-matrix':
+          overlay = `
+            ${player(168, 62, '遊')} ${player(270, 98, '一')}
+            <line x1="176" y1="66" x2="266" y2="98" stroke="#285C43" stroke-width="2.5"/>
+            <line x1="274" y1="102" x2="322" y2="122" stroke="#C93B3B" stroke-width="2" stroke-dasharray="3 2"/>
+            ${player(318, 118, '右', '#C93B3B')}
+            ${player(236, 126, '投', '#1E4E8C')}
+            <path d="M 204 104 L 234 124" stroke="#1E4E8C" stroke-width="2"/>
+            ${badge(200, 146, '送球の延長線上(10〜15m後ろ)へ走る', '#C93B3B')}
+          `;
+          break;
+
+        case 'tac-bunt':
+          overlay = `
+            ${player(278, 94, 'R1', '#B86B11')}
+            ${player(252, 112, '一', '#C93B3B')} ${player(148, 112, '三', '#C93B3B')} ${player(200, 118, '投', '#C93B3B')}
+            ${player(268, 96, '二', '#1E4E8C')} ${player(202, 54, '遊', '#1E4E8C')}
+            <path d="M 234 62 L 266 92" stroke="#1E4E8C" stroke-width="2" stroke-dasharray="2 2"/>
+            <path d="M 168 62 L 198 54" stroke="#1E4E8C" stroke-width="2" stroke-dasharray="2 2"/>
+            ${badge(200, 146, '一・三・投が前進／二→一塁、遊→二塁カバー', '#285C43')}
+          `;
+          break;
+
+        case 'tac-1st3rd':
+          overlay = `
+            ${player(278, 94, 'R1', '#B86B11')} ${player(118, 96, 'R3', '#B86B11')}
+            <line x1="272" y1="90" x2="210" y2="56" stroke="#B86B11" stroke-width="2" stroke-dasharray="3 2"/>
+            ${player(200, 166, '捕', '#C93B3B')} ${player(196, 74, '遊', '#1E4E8C')}
+            <line x1="200" y1="158" x2="196" y2="82" stroke="#C93B3B" stroke-width="2.5"/>
+            <line x1="192" y1="78" x2="134" y2="100" stroke="#1E4E8C" stroke-width="2" stroke-dasharray="3 2"/>
+            ${badge(304, 154, '二塁手前カット or 偽投でR3牽制', '#C93B3B')}
+          `;
+          break;
+
+        case 'tac-hitandrun':
+          overlay = `
+            ${player(278, 94, 'R1', '#B86B11')}
+            <line x1="272" y1="90" x2="208" y2="55" stroke="#B86B11" stroke-width="2.5"/>
+            ${player(204, 54, '二', '#858D99')}
+            <path d="M 236 62 L 208 54" stroke="#858D99" stroke-width="2" stroke-dasharray="2 2"/>
+            <line x1="200" y1="152" x2="262" y2="62" stroke="#285C43" stroke-width="3"/>
+            <polygon points="258,61 266,57 264,66" fill="#285C43"/>
+            ${badge(292, 154, '二塁手が動き空いた一二塁間へゴロ', '#285C43')}
+          `;
+          break;
+
+        case 'tac-pickoff-play':
+          overlay = `
+            ${player(286, 86, 'R1', '#B86B11')}
+            ${player(200, 104, '投', '#1E4E8C')} ${player(270, 98, '一', '#285C43')}
+            <line x1="208" y1="103" x2="262" y2="99" stroke="#1E4E8C" stroke-width="2.5"/>
+            <path d="M 282 90 L 274 98" stroke="#B86B11" stroke-width="2"/>
+            ${badge(200, 146, 'サイン共有→ベースカバー先回り→胸へ送球', '#1E4E8C')}
+          `;
+          break;
+
+        case 'tac-3bcoach':
+          overlay = `
+            ${player(196, 52, 'R', '#B86B11')}
+            <line x1="190" y1="56" x2="132" y2="98" stroke="#B86B11" stroke-width="2.5"/>
+            ${player(138, 128, 'コ', '#285C43')}
+            <line x1="142" y1="122" x2="194" y2="58" stroke="#285C43" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <line x1="144" y1="122" x2="278" y2="34" stroke="#285C43" stroke-width="1.5" stroke-dasharray="3 2"/>
+            ${player(282, 30, '右', '#1E4E8C')}
+            ${badge(284, 154, '本塁寄りに立ち走者と外野を同一視界へ', '#285C43')}
+          `;
+          break;
+
+        case 'tac-relay':
+          overlay = `
+            ${player(292, 26, '右', '#1E4E8C')}
+            ${player(238, 86, '二', '#285C43')}
+            ${player(200, 166, '捕', '#C93B3B')}
+            <line x1="288" y1="32" x2="241" y2="80" stroke="#1E4E8C" stroke-width="2.5"/>
+            <line x1="234" y1="92" x2="202" y2="154" stroke="#285C43" stroke-width="2.5"/>
+            ${badge(102, 154, '外野・中継・ベースが一直線', '#285C43')}
+          `;
+          break;
+
+        case 'tac-1st3rd-rundown':
+          overlay = `
+            ${player(246, 76, 'R1', '#B86B11')}
+            ${player(268, 96, '一', '#858D99')} ${player(206, 54, '二', '#1E4E8C')}
+            <line x1="262" y1="92" x2="212" y2="58" stroke="#1E4E8C" stroke-width="2.5"/>
+            ${player(124, 114, 'R3', '#C93B3B')}
+            <line x1="130" y1="118" x2="192" y2="156" stroke="#C93B3B" stroke-width="3"/>
+            <polygon points="189,158 197,159 194,152" fill="#C93B3B"/>
+            ${badge(296, 154, '二塁側へ投げた瞬間にR3突入！', '#C93B3B')}
+          `;
+          break;
+
+        case 'fld-infield-link':
+          overlay = `
+            ${player(168, 62, '遊', '#285C43')} ${player(204, 54, '二', '#1E4E8C')} ${player(270, 98, '一', '#1E4E8C')}
+            ${player(316, 116, '右', '#C93B3B')} ${player(236, 126, '投', '#1E4E8C')}
+            <line x1="176" y1="66" x2="264" y2="96" stroke="#285C43" stroke-width="2.5"/>
+            ${badge(200, 148, '捕球＋ベースカバー＋バックアップ同時連動', '#285C43')}
+          `;
+          break;
+
+        case 'run-1bcoach':
+          overlay = `
+            ${player(242, 124, '打', '#B86B11')}
+            ${player(278, 126, 'コ', '#285C43')}
+            <path d="M 246 120 Q 286 102 268 96 L 214 58" fill="none" stroke="#285C43" stroke-width="2.5"/>
+            ${badge(114, 154, '一塁3〜4歩手前で駆け抜け/二塁狙いを確定', '#285C43')}
+          `;
+          break;
+
+        case 'run-rundown':
+          overlay = `
+            ${player(238, 76, '走', '#C93B3B')}
+            ${player(268, 96, '守', '#1E4E8C')} ${player(204, 54, '守', '#1E4E8C')}
+            <line x1="216" y1="62" x2="256" y2="88" stroke="#C93B3B" stroke-width="2.5"/>
+            <polygon points="218,59 210,58 214,65" fill="#C93B3B"/>
+            <polygon points="254,91 262,92 258,85" fill="#C93B3B"/>
+            ${badge(200, 146, 'ボールが離れた瞬間に切り返し3往復以上粘る', '#C93B3B')}
+          `;
+          break;
+      }
+
+      return `
+        <svg viewBox="0 0 400 178" class="w-full h-auto max-h-48 block mx-auto" role="img" aria-label="ダイヤモンド配置・戦術図解">
+          ${fieldBase}
+          ${overlay}
+        </svg>
+      `;
+    }
+
+// 描ける図の種類（diagramType の書きまちがいをテストで見つけるため）
+window.BD_DIAGRAM_TYPES = [
+  'bat-open', 'bat-lunge', 'bat-arms', 'bat-top',
+  'bat-plane', 'bat-weightshift', 'bat-spray', 'pit-elbow',
+  'pit-open', 'pit-weight', 'pit-armwhip', 'pit-hipfirst',
+  'pit-quick', 'pit-balk', 'fld-catcher-block', 'fld-hiphinge',
+  'fld-glove', 'fld-footwork', 'fld-backhand', 'fld-hop',
+  'fld-cutoff', 'run-firststep', 'run-turn', 'run-pickoff',
+  'run-read', 'run-coach', 'tac-count', 'fld-wholebody',
+  'bat-barrel', 'pit-shortarm', 'pit-sweeper', 'fld-framing',
+  'tac-tunneling', 'pit-rotation-terms', 'pos-base', 'pos-halfway',
+  'pos-dp', 'pos-outfield', 'pos-catcher-forward', 'pos-nohold',
+  'pos-backup-matrix', 'tac-bunt', 'tac-1st3rd', 'tac-hitandrun',
+  'tac-pickoff-play', 'tac-3bcoach', 'tac-relay', 'tac-1st3rd-rundown',
+  'fld-infield-link', 'run-1bcoach', 'run-rundown'
+];

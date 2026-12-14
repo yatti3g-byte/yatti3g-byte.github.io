@@ -1,0 +1,111 @@
+# BaseballDecode の語の足し方
+
+用語データは部門ごとのファイルに分かれています。図の処理は `diagrams.js` です。
+共通の決まりはリポジトリ直下の `DUGOUTTOOLS.md`（特に §2・§5・§6・§9）を見てください。
+
+## どのファイルに足すか
+
+id の接頭辞に合わせたファイルの、配列の末尾に1語ぶんの項目を足します。
+
+| 接頭辞 | 部門（category） | ファイル |
+|---|---|---|
+| `bat` | 打者 | `data/terms-bat.js` |
+| `pit` | 投手 | `data/terms-pit.js` |
+| `fld` | 守備 | `data/terms-fld.js` |
+| `run` | 走塁 | `data/terms-run.js` |
+| `pos` | 守備位置 | `data/terms-pos.js` |
+| `tac` | 実戦戦術 | `data/terms-tac.js` |
+
+各ファイルは次の形です。新しいファイルを作るときは、`index.html` の読みこみと
+並べ直し（`BD_TERM_PREFIXES`）にも足してください。
+
+```js
+window.BD_TERMS = (window.BD_TERMS || []).concat([
+{
+id: 'bat-009',
+// …
+}
+]);
+```
+
+一覧の並びは、部門の順（bat → pit → fld → run → pos → tac）に id の番号順です。
+ファイルの中で置く場所は並びに影響しませんが、番号順に置いてください。
+
+## id の決まり
+
+- 形は `<接頭辞>-<3桁の番号>`（例：`bat-001`）。番号はその部門で使われていない次の番号にします。
+- **公開したら id を変えない・消さない**（ほかのアプリやURL `#bat-001` から参照するため。DUGOUTTOOLS.md §2）。
+語をやめるときも id は残し、内容の扱いを別途決めてください。
+
+## 項目の一覧
+
+### 必須
+
+| 項目 | 中身 |
+|---|---|
+| `id` | 上の決まりの id。ほかの語と重ならないこと |
+| `layer` | `'L1'`（原理・原則）／`'L2'`（状況・戦術）／`'L3'`（個別技術・フォーム／球種） |
+| `category` | `'打者'`／`'投手'`／`'守備'`／`'走塁'`／`'守備位置'`／`'実戦戦術'` |
+| `roles` | 関係する役割の配列。`'投手'`・`'捕手'`・`'一塁手'`・`'二塁手'`・`'三塁手'`・`'遊撃手'`・`'左翼手'`・`'中堅手'`・`'右翼手'`・`'打者・走者・コーチャー'` から選ぶ |
+| `title` | 指導の言葉そのもの |
+| `symptoms` | 悩み・場面の配列（1つ以上）。**「痛い」「痛み」を含めない**（痛みから練習に案内しないため） |
+| `translation` | ①体の動きへの言いかえ |
+| `why` | ③の文の配列 |
+| `misconception` | よくある勘違い |
+| `drill` | 処方箋ドリル。下の4項目を持つ |
+| `drill.name` | ドリル名 |
+| `drill.steps` | 手順の配列（1つ以上） |
+| `drill.reps` | 回数・セット数 |
+| `drill.goal` | できているかの目安 |
+| `relatedIds` | 関連する語の id の配列。すべて実在する id にすること（空でもよい） |
+
+### 任意
+
+| 項目 | 中身 |
+|---|---|
+| `theoryCompare` | ④。`traditional`・`modern`・`verdict` の3項目。あると詳細の番号が1つずれる |
+| `source` | 規則にかかわる語の出典。下の決まりを守る |
+| `diagramType` | 図の種類。**なくてもよい**（あとから足せる）。あるときは `diagramCaption` も書く |
+| `diagramCaption` | 図の説明文 |
+
+## 安全と出典の決まり
+
+- 投手の語（`category: '投手'` で `layer` が `L2` でない語）の詳細には、
+「肩やひじに痛み・違和感がある選手は、フォームの練習をせず、投げるのをやめて
+医療機関で診てもらってください。」が自動で出ます。本文に同じ文を書く必要はありません。
+痛みのある選手に練習を勧める書き方はしないでください。
+- 規則にかかわる語（本文に「ボーク」「インフィールドフライ」「タイムプレー」「規則」を
+含む語。「不規則」は除く）には、`source` に出典と確認日を書きます。
+例：`出典：公認野球規則 6.02(a)(2)・(3)。確認日 2026-12-14。大会独自の決まりにも注意。`
+出典が確かめられないときは自分で作らず、`tools/check/allow.json` の
+`baseballdecodeSourceAllow` に id と理由「出典の確認待ち（作者が確認する）」を書いてください。
+
+## 図について
+
+- 図はなくても出せます。`diagramType` がない語は、詳細で「②」の欄が出ません。
+- 図を足すときは、`diagrams.js` の `generateDiagramSVG`（左右2分割の比較図）か
+`generateDiamondDiagram`（ダイヤモンド俯瞰図）に種類を足し、
+`window.BD_DIAGRAM_TYPES` の一覧にも同じ名前を足してください。
+一覧にない名前を `diagramType` に書くと、テストで失敗します（書きまちがい検出のため）。
+
+## 足したら確かめること
+
+`tools/check` で次を実行します（`npm run test` 全体でも同じテストが動きます）。
+
+```sh
+cd tools/check
+npm run check
+node --test baseballdecode-words.browser.test.js baseballdecode-split.browser.test.js baseballdecode.browser.test.js bd-coachsync.browser.test.js
+```
+
+- `baseballdecode-words.browser.test.js`：必須項目・id の重なり・`relatedIds` の実在・
+痛みの語がないこと・規則語の出典・すべての語の詳細と図（描けない種類は失敗）・
+安全の文・直接URL・カード共有を確かめます。
+- `baseballdecode-split.browser.test.js`：分ける前の main と中身が同じことの確認です。
+**語や図を意図して変えると、このテストの期待値（ハッシュ）も作り直す必要があります。**
+ファイル冒頭の説明を見てください。
+- `baseballdecode.browser.test.js`：当日チェックの日付の切り替わりを確かめます。
+- `bd-coachsync.browser.test.js`：CoachSync へドリルを渡す動きを確かめます。
+
+あわせて、375px幅と暗い画面で一覧と詳細を目で見て、横にはみ出さないことと
+コンソールにエラーがないことを確かめてください（DUGOUTTOOLS.md §9）。
