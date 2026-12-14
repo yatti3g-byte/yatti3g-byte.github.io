@@ -101,6 +101,12 @@
     .cs-ai-done{margin:0;font-size:13px;line-height:1.5;color:var(--accent-text);background:var(--accent2);border-radius:10px;padding:8px 10px}
     .cs-ai-send{margin-top:10px;min-height:48px;border-radius:10px;border:0;background:var(--accent);color:var(--accent-ink);font-size:15px;font-weight:800;cursor:pointer}
     [hidden]{display:none!important}
+    .cs-bd-list{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:8px}
+    .cs-bd-list li{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:8px 12px}
+    .cs-bd-list b{display:block;font-size:15px;color:var(--ink);line-height:1.45;word-break:break-word}
+    .cs-bd-list span{display:block;font-size:12px;color:var(--muted);line-height:1.5;word-break:break-word}
+    .cs-bd-note{margin:0 0 12px;font-size:13px;line-height:1.6;color:var(--ink)}
+    .cs-bd-src{font-size:12px;font-weight:700;color:var(--accent-text)}
     .cs-flow-box{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:16px}
     .cs-flow-box h3{font-size:14px;font-weight:800;margin:0;color:var(--ink)}
     .cs-flow-note{font-size:12px;line-height:1.5;color:var(--muted);margin:2px 0 0}
@@ -621,7 +627,7 @@
     </section>
 
     <p class="cs-data" style="margin:24px 0 0;font-size:13px;line-height:1.6;color:var(--muted);text-align:center">保存したプランは、この端末のブラウザ（localStorage）にだけ残ります。外に出るのは、「LINE用の文をコピー」でコピーした文を自分で貼ったときと、印刷したときだけです。手順やよくある質問は<a href="help.html" style="color:var(--accent-text)">使い方ページ</a>にまとめています。</p>
-    <div id="dt-series" data-version="1.10"></div>
+    <div id="dt-series" data-version="1.11"></div>
   </main>
 
   <datalist id="pre-candidates"><option value="ウォームアップ"></option><option value="ランニング"></option><option value="キャッチボール"></option><option value="シートノック"></option><option value="グラウンド整備"></option></datalist>
@@ -712,6 +718,22 @@
       <div class="flex flex-wrap items-center justify-end gap-2">
         <button id="confirm-cancel" type="button" onclick="closeConfirm(false)" class="min-h-[44px] px-4 rounded-lg border border-line bg-surface text-ink text-sm font-bold hover:bg-paper">やめる</button>
         <button id="confirm-ok" type="button" onclick="closeConfirm(true)" class="min-h-[44px] px-4 rounded-lg bg-hit text-on-color text-sm font-bold"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BaseballDecodeから届いたドリルの確認の画面（1.11） -->
+  <div id="bd-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="bd-title">
+    <div class="bg-surface rounded-2xl max-w-md w-full p-5 shadow-2xl border border-line max-h-[85vh] overflow-y-auto">
+      <h3 id="bd-title" class="text-base font-extrabold text-ink mb-2">BaseballDecodeから届いたドリル</h3>
+      <ul id="bd-list" class="cs-bd-list"></ul>
+      <p id="bd-note" class="cs-bd-note"></p>
+      <label id="bd-group-wrap" class="cs-lab">足す班
+        <select id="bd-group" class="cs-in cs-full" aria-label="足す班"></select>
+      </label>
+      <div class="flex flex-wrap items-center justify-end gap-2" style="margin-top:12px">
+        <button id="bd-cancel" type="button" onclick="closeBdModal()" class="min-h-[44px] px-4 rounded-lg border border-line bg-surface text-ink text-sm font-bold hover:bg-paper">足さない</button>
+        <button id="bd-ok" type="button" onclick="addBdDrills()" class="min-h-[44px] px-4 rounded-lg bg-accent text-accent-ink text-sm font-bold">この班に足す</button>
       </div>
     </div>
   </div>
@@ -1428,9 +1450,9 @@
       let k = null;
       for (const x of list) {
         const d = drillById(x.drillId);
-        if (!d) continue;
-        if (d.pitcherWarn) return 'pitcher';
-        if (d.armLoad >= 2) k = 'arm';
+        if (d && d.pitcherWarn) return 'pitcher';
+        // BaseballDecodeのドリル（図鑑に無い）も、負担の値で判定する
+        if ((d ? d.armLoad : x.armLoad) >= 2) k = 'arm';
       }
       return k;
     }
@@ -1476,8 +1498,26 @@
         drills: [createDrillEntry('tee_batting_center', 1, 25), createDrillEntry('first_base_run', 1, 20)] };
     }
     // 保存データ・入力から来た値を使える形にそろえる。読めないものは捨て、組が2つ未満なら「ローテーション」で開く
+    const BD_TERM_ID = /^[a-z]+-[0-9]+$/;
+    function isBdEntry(e) { return !!e && e.drillId === 'baseballdecode'; }
+    function bdArmLoad(cat) { return /投手|捕手/.test(String(cat || '')) ? 2 : 1; }
     function normalizeEntry(e) {
       if (!e || typeof e !== 'object') return null;
+      const str0 = (v, max) => (typeof v === 'string' ? v : '').slice(0, max);
+      if (isBdEntry(e)) {
+        // BaseballDecodeから足したドリル（1.11）。図鑑に無いので、持っている文をそのまま使う
+        const name = str0(e.customDrillName, 60);
+        if (!name.trim()) return null;
+        const out = { drillId: 'baseballdecode', customDrillName: name,
+          category: str0(e.category, 30), step: 1,
+          coachFocus: str0(e.coachFocus, 300), coachNg: str0(e.coachNg, 300),
+          buddyWatch: str0(e.buddyWatch, 300), buddyVoice: str0(e.buddyVoice, 300),
+          armLoad: clampInt(e.armLoad, 0, 3, bdArmLoad(e.category)),
+          staminaLoad: clampInt(e.staminaLoad, 0, 3, 1),
+          minutes: clampInt(e.minutes, 0, 120, 10) };
+        if (typeof e.termId === 'string' && BD_TERM_ID.test(e.termId)) out.termId = e.termId;
+        return out;
+      }
       const d = drillById(e.drillId);
       if (!d) return null;
       const step = [1, 2, 3].includes(Number(e.step)) ? Number(e.step) : 1;
@@ -1492,7 +1532,8 @@
       let groups = Array.isArray(list)
         ? list.filter(g => g && typeof g === 'object').slice(0, MAX_GROUPS).map(normalizeGroup)
         : [];
-      return groups.length < MIN_GROUPS ? [] : groups;
+      // 組が1つだけのプラン（BaseballDecodeから足したとき）も、そのまま読む
+      return groups;
     }
     function normalizeGroup(g, i) {
       return {
@@ -1693,7 +1734,12 @@
       document.getElementById('reflection-note').value = appState.reflectionNote;
       document.getElementById('gather-before').value = appState.gatherBefore;
       document.getElementById('gather-after').value = appState.gatherAfter;
-      document.getElementById('group-count').value = String(Math.max(MIN_GROUPS, groups().length || 3));
+      const gc = document.getElementById('group-count');
+      // BaseballDecodeから班を1つ作ったときだけ「1組」を出す（ふだんは2〜4組）
+      let one = gc.querySelector('option[value="1"]');
+      if (groups().length === 1 && !one) { one = document.createElement('option'); one.value = '1'; one.textContent = '1組'; gc.prepend(one); }
+      if (groups().length !== 1 && one) one.remove();
+      gc.value = String(groups().length || 3);
       renderPreDrillInputs();
 
       document.querySelectorAll('.rating-btn').forEach(btn => {
@@ -2292,8 +2338,8 @@
       v = ['position', 'level'].includes(v) ? v : 'rotation';
       if (appState.layout === v) return;
       appState.layout = v;
-      if (v === 'position' && appState.posGroups.length < MIN_GROUPS) appState.posGroups = defaultPosGroups();
-      if (v === 'level' && appState.levelGroups.length < MIN_GROUPS) appState.levelGroups = defaultLevelGroups();
+      if (v === 'position' && appState.posGroups.length === 0) appState.posGroups = defaultPosGroups();
+      if (v === 'level' && appState.levelGroups.length === 0) appState.levelGroups = defaultLevelGroups();
       openEntries.clear();
       syncInputsFromState();
       renderAll();
@@ -2301,7 +2347,7 @@
     }
 
     function changeGroupCount() {
-      const n = clampInt(document.getElementById('group-count').value, MIN_GROUPS, MAX_GROUPS, 3);
+      const n = clampInt(document.getElementById('group-count').value, groups().length === 1 ? 1 : MIN_GROUPS, MAX_GROUPS, 3);
       const list = groups().slice();
       const spare = appState.spare[isLevel() ? 'level' : 'position'];
       while (list.length > n) { const i = list.length - 1; spare[i] = list.pop(); }
@@ -2350,8 +2396,12 @@
           const no = `${gname}の${i + 1}番目`;
           return `<li class="cs-entry">
             <div class="cs-entry-top"><span class="cs-entry-no">${i + 1}</span><span class="cs-entry-time" id="gt-${gi}-${i}"></span></div>
-            <select class="cs-in cs-full" aria-label="${no}のドリル" onchange="changeGroupDrill(${gi}, ${i}, this.value)">${isLevel() ? categoryOptions(e.drillId) : drillOptionsFor(g.fit, e.drillId)}</select>
-            <p class="cs-fit">向いている組：${fitsLabel(d)}　肩肘負荷 ${'●'.repeat(e.armLoad)}${'○'.repeat(3 - e.armLoad)}</p>
+            ${isBdEntry(e)
+              ? `<p class="cs-bd-name" style="margin:0;font-size:15px;font-weight:800;color:var(--ink);line-height:1.45;word-break:break-word">${escapeHtml(e.customDrillName)}</p>`
+              : `<select class="cs-in cs-full" aria-label="${no}のドリル" onchange="changeGroupDrill(${gi}, ${i}, this.value)">${isLevel() ? categoryOptions(e.drillId) : drillOptionsFor(g.fit, e.drillId)}</select>`}
+            <p class="cs-fit">${isBdEntry(e)
+              ? (e.termId ? `<a class="cs-bd-src" href="/BaseballDecode/#${e.termId}" target="_blank" rel="noopener">BaseballDecodeより</a>` : '<span class="cs-bd-src">BaseballDecodeより</span>')
+              : `向いている組：${fitsLabel(d)}`}　肩肘負荷 ${'●'.repeat(e.armLoad)}${'○'.repeat(3 - e.armLoad)}</p>
             ${needsPitcherWarn([e]) ? `<p class="cs-warn">⚠️ ${PITCHER_WARN}</p>` : ''}
             <div class="cs-entry-ctl">
               <input type="number" inputmode="numeric" class="cs-in cs-min" min="0" max="120" step="1" value="${e.minutes}" aria-label="${no}の分数（分）" oninput="updateEntryMinutes(${gi}, ${i}, this.value)" /><span class="cs-unit">分</span>
@@ -2361,8 +2411,8 @@
               <button type="button" class="cs-del" aria-label="${no}（${escapeHtml(e.customDrillName)}）を外す" onclick="removeGroupDrill(${gi}, ${i})">✕</button>
             </div>
             <details class="cs-det" ${openEntries.has(key) ? 'open' : ''} ontoggle="toggleEntry('${key}', this.open)">
-              <summary><span class="cs-step-tag">${STEP_TITLES[e.step - 1]}</span>指導ポイント・声かけ</summary>
-              <div class="cs-seg cs-seg3" role="group" aria-label="${no}の段階">${[1, 2, 3].map(n => `<button type="button" aria-pressed="${e.step === n}" onclick="changeGroupStep(${gi}, ${i}, ${n})">${STEP_TITLES[n - 1]}</button>`).join('')}</div>
+              <summary><span class="cs-step-tag">${isBdEntry(e) ? 'BaseballDecode' : STEP_TITLES[e.step - 1]}</span>指導ポイント・声かけ</summary>
+              ${isBdEntry(e) ? '' : `<div class="cs-seg cs-seg3" role="group" aria-label="${no}の段階">${[1, 2, 3].map(n => `<button type="button" aria-pressed="${e.step === n}" onclick="changeGroupStep(${gi}, ${i}, ${n})">${STEP_TITLES[n - 1]}</button>`).join('')}</div>`}
               <label class="cs-lab">メニュー名<input class="cs-in cs-full" maxlength="60" value="${escapeHtml(e.customDrillName)}" oninput="updateEntryField(${gi}, ${i}, 'customDrillName', this.value)" /></label>
               <label class="cs-lab">コーチ陣の統一指導ポイント<textarea class="cs-in cs-ta" rows="3" oninput="updateEntryField(${gi}, ${i}, 'coachFocus', this.value)">${escapeHtml(e.coachFocus)}</textarea></label>
               <label class="cs-lab cs-lab-ng">見逃さないNG例<textarea class="cs-in cs-ta" rows="2" oninput="updateEntryField(${gi}, ${i}, 'coachNg', this.value)">${escapeHtml(e.coachNg)}</textarea></label>
@@ -2805,10 +2855,10 @@
               ${needsPitcherWarn(g.drills) ? `<p class="cs-warn">⚠️ ${PITCHER_WARN}</p>` : ''}
               ${g.drills.length ? g.drills.map((e, i) => `
                 <div class="bg-paper p-2 rounded-lg border border-line">
-                  <div class="font-black text-ink">${t.items[i].start}〜${t.items[i].end}　${escapeHtml(e.customDrillName)}（段階${e.step}・${t.items[i].minutes}分）</div>
-                  <p class="font-semibold text-ink leading-snug">■ ${escapeHtml(e.coachFocus)}</p>
-                  <p class="text-[11px] text-hit font-bold">× NG例：${escapeHtml(e.coachNg)}</p>
-                  <p class="text-ink leading-snug">🗣️ ${escapeHtml(e.buddyWatch)} → <strong class="text-accent-text">${escapeHtml(e.buddyVoice)}</strong></p>
+                  <div class="font-black text-ink">${t.items[i].start}〜${t.items[i].end}　${escapeHtml(e.customDrillName)}（${isBdEntry(e) ? 'BaseballDecodeより・' : `段階${e.step}・`}${t.items[i].minutes}分）</div>
+                  ${e.coachFocus ? `<p class="font-semibold text-ink leading-snug">■ ${escapeHtml(e.coachFocus)}</p>` : ''}
+                  ${e.coachNg ? `<p class="text-[11px] text-hit font-bold">× NG例：${escapeHtml(e.coachNg)}</p>` : ''}
+                  ${e.buddyWatch || e.buddyVoice ? `<p class="text-ink leading-snug">🗣️ ${escapeHtml(e.buddyWatch)} → <strong class="text-accent-text">${escapeHtml(e.buddyVoice)}</strong></p>` : ''}
                 </div>`).join('') : '<p class="text-muted">ドリルがありません</p>'}
             </div>
           </div>`;
@@ -2933,10 +2983,10 @@
         lines.push(`【${groupName(g, gi)} 担当：${g.coachName}】`);
         lines.push(`📍場所：${area ? area.name : ''}`);
         g.drills.forEach((e, i) => {
-          lines.push(`・${t.items[i].start}〜${t.items[i].end} ${e.customDrillName}（段階${e.step}・${t.items[i].minutes}分）`);
-          lines.push(`　👀コーチ統一基準：${e.coachFocus}`);
-          lines.push(`　⚠️NG例：${e.coachNg}`);
-          lines.push(`　🗣️選手の声かけ：${e.buddyWatch} → ${e.buddyVoice}`);
+          lines.push(`・${t.items[i].start}〜${t.items[i].end} ${e.customDrillName}（${isBdEntry(e) ? 'BaseballDecodeより・' : `段階${e.step}・`}${t.items[i].minutes}分）`);
+          if (e.coachFocus) lines.push(`　👀コーチ統一基準：${e.coachFocus}`);
+          if (e.coachNg) lines.push(`　⚠️NG例：${e.coachNg}`);
+          if (e.buddyWatch || e.buddyVoice) lines.push(`　🗣️選手の声かけ：${e.buddyWatch} → ${e.buddyVoice}`);
         });
         if (!g.drills.length) lines.push('・ドリルなし');
         lines.push(`${t.over > 0 ? '⚠️' : '⏱'} ${groupSumText(t)}`);
@@ -3033,7 +3083,9 @@
           const t = ts[gi];
           L.push(`　【${groupName(g, gi)}】コーチ：${coach(g.coachName)}／エリア：${area(g.areaId)}`);
           g.drills.forEach((e, i) => {
-            L.push(`　　${t.items[i].start}〜${t.items[i].end} ${e.customDrillName}（段階${e.step}・${t.items[i].minutes}分・肩肘負荷${e.armLoad}・運動量${e.staminaLoad}）`);
+            L.push(isBdEntry(e)
+              ? `　　${t.items[i].start}〜${t.items[i].end} BaseballDecodeの練習：${e.customDrillName}（肩・ひじの負担：${e.armLoad >= 2 ? '中' : '低'}）（${t.items[i].minutes}分・運動量${e.staminaLoad}）`
+              : `　　${t.items[i].start}〜${t.items[i].end} ${e.customDrillName}（段階${e.step}・${t.items[i].minutes}分・肩肘負荷${e.armLoad}・運動量${e.staminaLoad}）`);
             const cue = aiCueText(e);
             if (cue) L.push(`　　　${cue}`);
           });
@@ -3183,6 +3235,131 @@
       document.body.removeChild(textarea);
       done(ok);
     }
+
+    // =========================================================================
+    // BaseballDecodeから届いたドリル（1.11）
+    //   /CoachSync/#bd=<encodeURIComponentしたJSON> で受け取る。
+    //   # のうしろはサーバーへ送られない。localStorage は使わない（新しい保存キーを作らない）
+    // =========================================================================
+    let bdPending = null; // 確認の画面に出しているドリル（足すか決めるまで）
+    let bdReturnFocus = null;
+    function bdFitForCat(cat) {
+      const c = String(cat || '');
+      if (/投手|捕手|バッテリー/.test(c)) return 'battery';
+      if (/内野/.test(c)) return 'infield';
+      if (/外野/.test(c)) return 'outfield';
+      return null;
+    }
+    function parseBdHash() {
+      const hash = location.hash || '';
+      if (!hash.startsWith('#bd=')) return null;
+      // 読んだら #bd= を消す（読み直しても2回足されないように）
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      let data;
+      try { data = JSON.parse(decodeURIComponent(hash.slice(4))); } catch (e) { return null; }
+      if (!data || typeof data !== 'object' || data.v !== 1 || !Array.isArray(data.items)) return null;
+      const items = [];
+      for (const it of data.items.slice(0, 6)) {
+        if (!it || typeof it !== 'object') continue;
+        const id = typeof it.id === 'string' ? it.id : '';
+        const name = typeof it.name === 'string' ? it.name : '';
+        const cat = typeof it.cat === 'string' ? it.cat.slice(0, 30) : '';
+        const goal = typeof it.goal === 'string' ? it.goal : '';
+        // id の形（bat-001 の形）でない・name が空・長すぎるものは捨てる
+        if (!BD_TERM_ID.test(id) || !name.trim() || name.length > 60 || goal.length > 300) continue;
+        items.push({ id, name, cat, goal });
+      }
+      return items.length ? items : null;
+    }
+    function checkBdHash() {
+      const items = parseBdHash();
+      if (items) openBdModal(items);
+    }
+    function openBdModal(items) {
+      bdPending = items;
+      bdReturnFocus = document.activeElement;
+      const list = document.getElementById('bd-list');
+      list.textContent = '';
+      items.forEach(it => {
+        const li = document.createElement('li');
+        const b = document.createElement('b');
+        b.textContent = it.name;
+        li.appendChild(b);
+        const sub = [it.cat, it.goal].filter(Boolean).join('／');
+        if (sub) {
+          const span = document.createElement('span');
+          span.textContent = sub;
+          li.appendChild(span);
+        }
+        list.appendChild(li);
+      });
+      const gs = isPos() ? groups() : [];
+      const wrap = document.getElementById('bd-group-wrap');
+      const sel = document.getElementById('bd-group');
+      const note = document.getElementById('bd-note');
+      sel.textContent = '';
+      if (gs.length) {
+        wrap.hidden = false;
+        gs.forEach((g, i) => {
+          const opt = document.createElement('option');
+          opt.value = String(i);
+          opt.textContent = groupName(g, i) + `（ドリル${g.drills.length}件）`;
+          sel.appendChild(opt);
+        });
+        // 初めに選ぶ班：1件目のカテゴリに向く班。合う班がなければ1つ目の班
+        const fit = bdFitForCat(items[0].cat);
+        const idx = fit ? gs.findIndex(g => g.fit === fit) : -1;
+        sel.value = String(idx >= 0 ? idx : 0);
+        note.textContent = '選んだ班の練習メニューに足します。1つの班は最大6件までです。';
+      } else {
+        wrap.hidden = true;
+        note.textContent = '今は班（組）のない方式です。「この班に足す」を押すと、ポジション別の班を1つ作って足します。';
+      }
+      document.getElementById('bd-modal').classList.remove('hidden');
+      (gs.length ? sel : document.getElementById('bd-ok')).focus();
+    }
+    function closeBdModal() {
+      document.getElementById('bd-modal').classList.add('hidden');
+      bdPending = null;
+      if (bdReturnFocus && bdReturnFocus.focus) bdReturnFocus.focus();
+      bdReturnFocus = null;
+    }
+    function bdEntry(it) {
+      return normalizeEntry({
+        drillId: 'baseballdecode', customDrillName: it.name, category: it.cat,
+        coachFocus: it.goal, coachNg: '', buddyWatch: '', buddyVoice: '',
+        armLoad: bdArmLoad(it.cat), staminaLoad: 1, minutes: 10, step: 1, termId: it.id
+      });
+    }
+    function addBdDrills() {
+      const items = bdPending;
+      if (!items || !items.length) { closeBdModal(); return; }
+      let gi;
+      if (isPos() && groups().length) {
+        gi = clampInt(document.getElementById('bd-group').value, 0, groups().length - 1, 0);
+      } else {
+        // 班がないモード・班が0のときは、班を1つ作ってから足す
+        const fit = bdFitForCat(items[0].cat) || 'all';
+        const name = fit === 'battery' ? 'バッテリー組' : fit === 'infield' ? '内野組' : fit === 'outfield' ? '外野組' : '組1';
+        appState.layout = 'position';
+        appState.posGroups = [{ name, fit, coachName: '', areaId: FIELD_AREAS[0].id, drills: [] }];
+        gi = 0;
+      }
+      const g = groups()[gi];
+      const room = Math.max(0, MAX_GROUP_DRILLS - g.drills.length);
+      const add = items.slice(0, room).map(bdEntry).filter(Boolean);
+      g.drills.push(...add);
+      const dropped = items.length - add.length;
+      closeBdModal();
+      syncInputsFromState();
+      renderAll();
+      if (dropped > 0) {
+        showToast(`班がいっぱいのため、${dropped}件は入れませんでした`, true);
+      } else {
+        showToast(`${groupName(g, gi)}にBaseballDecodeのドリルを${add.length}件足しました`);
+      }
+    }
+    window.addEventListener('hashchange', checkBdHash);
 
     // =========================================================================
     // 5. ローカルストレージ保存＆履歴機能
@@ -3510,6 +3687,7 @@
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape' && !document.getElementById('confirm-modal').classList.contains('hidden')) closeConfirm(false);
       else if (e.key === 'Escape' && !document.getElementById('sample-modal').classList.contains('hidden')) closeSampleModal();
+      else if (e.key === 'Escape' && !document.getElementById('bd-modal').classList.contains('hidden')) closeBdModal();
       else if (e.key === 'Escape' && !document.getElementById('ai-modal').classList.contains('hidden')) closeAiModal();
     });
     function closeConfirm(run) {
@@ -3561,6 +3739,7 @@
     // 初期化実行
     window.addEventListener('DOMContentLoaded', () => {
       loadSamplePreset(true);
+      checkBdHash();
       updateStorageBanner();
       updateStartSample();
       syncHeadHeight();

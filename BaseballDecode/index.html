@@ -531,6 +531,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
             完了をリセット
           </button>
         </div>
+        <button id="pinned-coachsync-btn" onclick="sendPinnedToCoachSync()" class="w-full mt-3 py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition border bg-white text-ground border-ground hover:bg-ground-light" style="min-height:48px">見返すカードのドリルを練習メニューに入れる</button>
       </div>
     </section>
 
@@ -689,6 +690,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
                   <span id="modal-drill-goal" class="text-ink font-medium"></span>
                 </div>
               </div>
+              <button id="modal-coachsync-btn" onclick="sendDrillToCoachSync()" class="w-full py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition border bg-white text-ground border-ground hover:bg-ground-light" style="min-height:48px">練習メニューに入れる（CoachSync）</button>
             </div>
           </section>
 
@@ -3112,6 +3114,41 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
       }
     });
 
+    // CoachSyncへドリルを渡す（#のうしろに載せるのでサーバーへ送られない。§6）
+    // 渡すのは用語id・ドリル名・カテゴリ・goalだけ。保存内容は入れない
+    function coachSyncItem(word) {
+      return {
+        id: word.id,
+        name: String(word.drill.name || '').slice(0, 60),
+        cat: String(word.category || ''),
+        goal: String(word.drill.goal || '').slice(0, 300)
+      };
+    }
+    function openCoachSyncWithDrills(words) {
+      const data = { v: 1, items: words.slice(0, 6).map(coachSyncItem) };
+      location.href = '/CoachSync/#bd=' + encodeURIComponent(JSON.stringify(data));
+    }
+    function sendDrillToCoachSync() {
+      const word = WORDS_DATA.find(w => w.id === state.currentModalWordId);
+      if (!word || !word.drill) return;
+      openCoachSyncWithDrills([word]);
+    }
+    function sendPinnedToCoachSync() {
+      // 表示の順（見返すタブで並んでいる順）に、ドリルのあるカードを最大6件
+      const words = (state.activeTab === 'pinned' ? getFilteredWords() : WORDS_DATA.filter(w => state.pinnedIds.includes(w.id)))
+        .filter(w => w.drill && w.drill.name);
+      if (!words.length) {
+        showToast('見返すカードがありません。カードを開いて「見返す」を押してください');
+        return;
+      }
+      if (words.length > 6) {
+        showToast('先頭の6件を入れます');
+        setTimeout(() => openCoachSyncWithDrills(words), 900);
+        return;
+      }
+      openCoachSyncWithDrills(words);
+    }
+
     // このカードを送る（§7：利用者の保存内容は入れない）。
     // コピーを先に始めてから、待たずに共有する（AI相談と同じ順）
     function hideShareNote() {
@@ -4146,7 +4183,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
   </script>
   <footer class="bd-foot">
     <p class="bd-data">※見返すカード・完了の印・絞り込みは、この端末のブラウザに保存し、外部のサーバーへは送りません。保存できなかったときは、画面でお知らせします。</p>
-    <div id="dt-series" data-version="1.1"></div>
+    <div id="dt-series" data-version="1.2"></div>
   </footer>
   <script src="/shared/series.js" defer></script>
 </body>
