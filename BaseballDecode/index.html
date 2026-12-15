@@ -346,7 +346,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
         <button onclick="openProgressModal()" class="shrink-0 text-right bg-ground-dark/80 hover:bg-ground-dark border border-white/20 rounded-xl px-3 py-1.5 transition active:scale-95">
           <div class="text-[10px] text-white/75 font-medium">バイブル収録数</div>
           <div class="text-sm font-bold tabular-nums leading-tight">
-            <span id="total-count-badge">54</span><span class="text-xs font-normal text-white/80">語</span>
+            <span id="total-count-badge">56</span><span class="text-xs font-normal text-white/80">語</span>
           </div>
         </button>
       </div>
@@ -469,7 +469,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
       <!-- ジャンル切り替えピル（6部門） -->
       <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
         <button onclick="setCategory('すべて')" data-cat="すべて" class="cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-ground text-white shadow-sm transition">
-          すべて (<span id="cat-count-all">54</span>)
+          すべて (<span id="cat-count-all">56</span>)
         </button>
         <button onclick="setCategory('打者')" data-cat="打者" class="cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-white text-ink-sub border border-dirt-dark hover:border-ground transition">
           打者 (<span id="cat-count-bat">8</span>)
@@ -484,7 +484,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
           走塁 (<span id="cat-count-run">8</span>)
         </button>
         <button onclick="setCategory('守備位置')" data-cat="守備位置" class="cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-white text-ink-sub border border-dirt-dark hover:border-ground transition">
-          守備位置 (<span id="cat-count-pos">7</span>)
+          守備位置 (<span id="cat-count-pos">9</span>)
         </button>
         <button onclick="setCategory('実戦戦術')" data-cat="実戦戦術" class="cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-white text-ink-sub border border-dirt-dark hover:border-ground transition">
           実戦戦術 (<span id="cat-count-tac">11</span>)
@@ -497,7 +497,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
           <input id="theory-only-checkbox" type="checkbox" onchange="toggleTheoryFilter(this.checked)" class="w-4 h-4 rounded text-ground focus:ring-ground accent-[#285C43]">
           <span class="text-xs font-bold text-ink">「昔の指導 vs 現代の理論」解説付きのみ表示</span>
         </label>
-        <span id="theory-count-label" class="text-[11px] font-bold text-alert-modern bg-alert-modernbg px-2 py-0.5 rounded-full">0語</span>
+        <span id="theory-count-label" class="text-[11px] font-bold text-alert-modern bg-alert-modernbg px-2 py-0.5 rounded-full">21語</span>
       </div>
     </section>
 
@@ -1123,48 +1123,59 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
      * カード一覧のフィルタリングとレンダリング
      * =========================================================================
      */
+    function matchesLayerAndRole(word) {
+      // 粒度レイヤーフィルター（L1 / L2 / L3）
+      if (state.selectedLayer && state.selectedLayer !== 'すべて') {
+        if (word.layer !== state.selectedLayer) return false;
+      }
+
+      // 自分のポジション・役割フィルター
+      if (state.selectedRole && state.selectedRole !== 'すべて') {
+        const wordRoles = word.roles || [];
+        if (!wordRoles.includes(state.selectedRole)) return false;
+      }
+      return true;
+    }
+
+    function matchesSearch(word) {
+      if (!state.searchQuery) return true;
+      const q = state.searchQuery.toLowerCase();
+      const matchTitle = word.title.toLowerCase().includes(q);
+      const matchTrans = word.translation.toLowerCase().includes(q);
+      const matchSym = word.symptoms.some(s => s.toLowerCase().includes(q));
+      const matchDrill = word.drill.name.toLowerCase().includes(q);
+      const matchCat = word.category.toLowerCase().includes(q);
+      const matchRoles = (word.roles || []).some(r => r.toLowerCase().includes(q));
+      return matchTitle || matchTrans || matchSym || matchDrill || matchCat || matchRoles;
+    }
+
+    // 辞書タブの絞り込み。部門・理論の候補数を出すときは、数える対象の
+    // 絞り込みだけを外して「その条件を選ぶと何語出るか」を数える
+    function matchesDictionaryFilters(word, options) {
+      const opts = options || {};
+      if (!matchesLayerAndRole(word)) return false;
+      if (opts.includeCategory !== false
+        && state.selectedCategory !== 'すべて' && word.category !== state.selectedCategory) {
+        return false;
+      }
+      if (opts.includeTheory !== false && state.onlyTheoryCompare && !word.theoryCompare) {
+        return false;
+      }
+      return matchesSearch(word);
+    }
+
     function getFilteredWords() {
       return WORDS_DATA.filter(word => {
-        // 見返すタブでは、保存したカードが絞り込みで隠れないよう
-        // レイヤー・ポジションの絞り込みはかけない
-        if (state.activeTab !== 'pinned') {
-          // 粒度レイヤーフィルター（L1 / L2 / L3）
-          if (state.selectedLayer && state.selectedLayer !== 'すべて') {
-            if (word.layer !== state.selectedLayer) return false;
-          }
-
-          // 自分のポジション・役割フィルター
-          if (state.selectedRole && state.selectedRole !== 'すべて') {
-            const wordRoles = word.roles || [];
-            if (!wordRoles.includes(state.selectedRole)) return false;
-          }
-        }
-
         if (state.activeTab === 'pinned') {
-          if (!state.pinnedIds.includes(word.id)) return false;
-        } else if (state.activeTab === 'symptom') {
-          if (state.selectedSymptom && !word.symptoms.includes(state.selectedSymptom)) {
-            return false;
-          }
-        } else {
-          if (state.selectedCategory !== 'すべて' && word.category !== state.selectedCategory) {
-            return false;
-          }
-          if (state.onlyTheoryCompare && !word.theoryCompare) {
-            return false;
-          }
-          if (state.searchQuery) {
-            const q = state.searchQuery.toLowerCase();
-            const matchTitle = word.title.toLowerCase().includes(q);
-            const matchTrans = word.translation.toLowerCase().includes(q);
-            const matchSym = word.symptoms.some(s => s.toLowerCase().includes(q));
-            const matchDrill = word.drill.name.toLowerCase().includes(q);
-            const matchCat = word.category.toLowerCase().includes(q);
-            const matchRoles = (word.roles || []).some(r => r.toLowerCase().includes(q));
-            if (!matchTitle && !matchTrans && !matchSym && !matchDrill && !matchCat && !matchRoles) return false;
-          }
+          // 見返すタブでは、保存したカードが絞り込みで隠れないよう
+          // レイヤー・ポジションの絞り込みはかけない
+          return state.pinnedIds.includes(word.id);
         }
-        return true;
+        if (!matchesLayerAndRole(word)) return false;
+        if (state.activeTab === 'symptom') {
+          return !state.selectedSymptom || word.symptoms.includes(state.selectedSymptom);
+        }
+        return matchesDictionaryFilters(word);
       });
     }
 
@@ -1178,6 +1189,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
 
     function renderCards() {
       if (syncTodayChecks()) saveToStorage();
+      updateCounters();
       const container = document.getElementById('cards-container');
       const emptyState = document.getElementById('empty-state');
       const statusText = document.getElementById('result-status-text');
@@ -1382,14 +1394,22 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
       const total = WORDS_DATA.length;
       document.getElementById('total-count-badge').textContent = total;
       document.getElementById('pin-count-badge').textContent = state.pinnedIds.length;
-      document.getElementById('cat-count-all').textContent = total;
-      document.getElementById('cat-count-bat').textContent = WORDS_DATA.filter(w => w.category === '打者').length;
-      document.getElementById('cat-count-pit').textContent = WORDS_DATA.filter(w => w.category === '投手').length;
-      document.getElementById('cat-count-fld').textContent = WORDS_DATA.filter(w => w.category === '守備').length;
-      document.getElementById('cat-count-run').textContent = WORDS_DATA.filter(w => w.category === '走塁').length;
-      document.getElementById('cat-count-pos').textContent = WORDS_DATA.filter(w => w.category === '守備位置').length;
-      document.getElementById('cat-count-tac').textContent = WORDS_DATA.filter(w => w.category === '実戦戦術').length;
-      document.getElementById('theory-count-label').textContent = `${WORDS_DATA.filter(w => Boolean(w.theoryCompare)).length}語`;
+      // 部門ボタンの数字は、部門以外の絞り込み（レイヤー・ポジション・
+      // 検索・理論トグル）をかけた状態で、その部門を選ぶと何語出るか。
+      // 部門を押してもほかの部門の候補数は変わらない
+      const categoryBase = WORDS_DATA.filter(w =>
+        matchesDictionaryFilters(w, { includeCategory: false }));
+      document.getElementById('cat-count-all').textContent = categoryBase.length;
+      document.getElementById('cat-count-bat').textContent = categoryBase.filter(w => w.category === '打者').length;
+      document.getElementById('cat-count-pit').textContent = categoryBase.filter(w => w.category === '投手').length;
+      document.getElementById('cat-count-fld').textContent = categoryBase.filter(w => w.category === '守備').length;
+      document.getElementById('cat-count-run').textContent = categoryBase.filter(w => w.category === '走塁').length;
+      document.getElementById('cat-count-pos').textContent = categoryBase.filter(w => w.category === '守備位置').length;
+      document.getElementById('cat-count-tac').textContent = categoryBase.filter(w => w.category === '実戦戦術').length;
+      // 理論トグルの数字も同じ考えで、理論以外の絞り込みを反映した候補数
+      const theoryCount = WORDS_DATA.filter(w =>
+        matchesDictionaryFilters(w, { includeTheory: false }) && Boolean(w.theoryCompare)).length;
+      document.getElementById('theory-count-label').textContent = `${theoryCount}語`;
     }
 
     let toastTimer = null;
@@ -1804,7 +1824,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
   </script>
   <footer class="bd-foot">
     <p class="bd-data">※見返すカード・完了の印・絞り込みは、この端末のブラウザに保存し、外部のサーバーへは送りません。保存できなかったときは、画面でお知らせします。</p>
-    <div id="dt-series" data-version="1.4"></div>
+    <div id="dt-series" data-version="1.5"></div>
   </footer>
   <script src="/shared/series.js" defer></script>
 </body>
