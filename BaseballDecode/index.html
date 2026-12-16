@@ -1224,16 +1224,25 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
       return true;
     }
 
+    // 検索の対象は、題名・翻訳・悩み・部門・役割に加えて、カード本文の文字
+    // （理由・よくある勘違い・理論比較・ドリルの手順と目安・図の説明・出典）。
+    // 関連する語の題名や id など、その語自身の本文でないものは対象にしない
+    function searchText(word) {
+      const theory = word.theoryCompare || {};
+      const drill = word.drill || {};
+      return [
+        word.title, word.translation, word.category,
+        ...(word.symptoms || []), ...(word.roles || []),
+        ...(word.why || []), word.misconception,
+        theory.traditional, theory.modern, theory.verdict,
+        drill.name, ...(drill.steps || []), drill.reps, drill.goal,
+        word.diagramCaption, word.source
+      ].filter(text => typeof text === 'string').join('\n').toLowerCase();
+    }
+
     function matchesSearch(word) {
       if (!state.searchQuery) return true;
-      const q = state.searchQuery.toLowerCase();
-      const matchTitle = word.title.toLowerCase().includes(q);
-      const matchTrans = word.translation.toLowerCase().includes(q);
-      const matchSym = word.symptoms.some(s => s.toLowerCase().includes(q));
-      const matchDrill = word.drill.name.toLowerCase().includes(q);
-      const matchCat = word.category.toLowerCase().includes(q);
-      const matchRoles = (word.roles || []).some(r => r.toLowerCase().includes(q));
-      return matchTitle || matchTrans || matchSym || matchDrill || matchCat || matchRoles;
+      return searchText(word).includes(state.searchQuery.toLowerCase());
     }
 
     // 辞書タブの絞り込み。部門・理論の候補数を出すときは、数える対象の
@@ -1911,7 +1920,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
   </script>
   <footer class="bd-foot">
     <p class="bd-data">※見返すカード・完了の印・絞り込みは、この端末のブラウザに保存し、外部のサーバーへは送りません。保存できなかったときは、画面でお知らせします。</p>
-    <div id="dt-series" data-version="1.8"></div>
+    <div id="dt-series" data-version="1.9"></div>
   </footer>
   <script src="/shared/series.js" defer></script>
 </body>

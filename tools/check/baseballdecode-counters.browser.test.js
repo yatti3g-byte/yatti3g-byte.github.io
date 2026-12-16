@@ -24,8 +24,9 @@ const CATEGORIES = [
 function matchesSearch(word, query) {
   if (!query) return true;
   const q = query.toLowerCase();
+  // 題名・翻訳・悩み・部門・役割に加えて、カード本文の文字も対象
   return [word.title, word.translation, word.drillName, word.category,
-    ...word.symptoms, ...word.roles]
+    ...word.symptoms, ...word.roles, ...word.bodyTexts]
     .some((text) => text.toLowerCase().includes(q));
 }
 
@@ -102,6 +103,11 @@ test("BaseballDecode category and theory counts follow the other filters", async
         symptoms: w.symptoms,
         translation: w.translation,
         drillName: w.drill.name,
+        bodyTexts: [...w.why, w.misconception,
+          ...(w.theoryCompare ? [w.theoryCompare.traditional,
+            w.theoryCompare.modern, w.theoryCompare.verdict] : []),
+          ...w.drill.steps, w.drill.reps, w.drill.goal,
+          w.diagramCaption, w.source].filter((text) => typeof text === "string"),
         hasTheory: Boolean(w.theoryCompare)
       })));
       const filters = {

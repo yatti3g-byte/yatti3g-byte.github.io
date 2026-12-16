@@ -1,0 +1,105 @@
+// BaseballDecode の検索対象の確認。
+// 題名・翻訳・悩み・部門・役割だけでなく、カード本文の文字
+// （理由・よくある勘違い・理論比較・ドリルの手順と目安・図の説明・出典）でも
+// 探せることと、部門ボタンの候補数が検索を反映することを確かめる。
+// 期待値は語のデータから数えるので、語を足してもそのまま使える。
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { chromium } from "playwright";
+import { startServer } from "./server.mjs";
+
+const ROOT = new URL("../../", import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1");
+
+// 検索の対象になる文字（その語自身の本文。関連する語の題名や id は入れない）
+function searchText(word) {
+  const theory = word.theoryCompare || {};
+  return [
+    word.title, word.translation, word.category,
+    ...word.symptoms, ...word.roles,
+    ...word.why, word.misconception,
+    theory.traditional, theory.modern, theory.verdict,
+    word.drill.name, ...word.drill.steps, word.drill.reps, word.drill.goal,
+    word.diagramCaption, word.source
+  ].filter((text) => typeof text === "string").join("\n").toLowerCase();
+}
+
+// 以前の対象（題名・翻訳・悩み・ドリル名・部門・役割）だけの文字
+function oldSearchText(word) {
+  return [word.title, word.translation, word.category,
+    ...word.symptoms, ...word.roles, word.drill.name]
+    .join("\n").toLowerCase();
+}
+
+test("BaseballDecode search also matches card body text", async function () {
+  const server = await startServer(ROOT);
+  const origin = "http://127.0.0.1:" + server.address().port;
+  const browser = await chromium.launch();
+  try {
+    const context = await browser.newContext({
+      viewport: { width: 375, height: 812 },
+      reducedMotion: "reduce",
+      timezoneId: "Asia/Tokyo",
+      colorScheme: "dark"
+    });
+    const errors = [];
+    context.on("page", (page) => page.on("pageerror", (e) => errors.push(e.message)));
+    await context.route("**/*", async (route) => {
+      const url = route.request().url();
+      if (url.startsWith(origin) || url.startsWith("data:") || url.startsWith("blob:")) {
+        return route.continue();
+      }
+      return route.abort();
+    });
+    const page = await context.newPage();
+    try {
+      await page.goto(origin + "/BaseballDecode/");
+      await page.waitForTimeout(300);
+      assert.deepEqual(errors, []);
+
+      const words = await page.evaluate(() => WORDS_DATA);
+      const cardTitles = async () => {
+        const labels = await page.locator("#cards-container article")
+          .evaluateAll((els) => els.map((el) => el.getAttribute("aria-label")));
+        return labels.map((label) => label.replace(/^「/, "").replace(/」の詳細を開く$/, ""));
+      };
+
+      // 既存の検索語と、本文でしか見つからない検索語の両方を比べる
+      const queries = ["前進守備", "バント守備", "本塁優先", "股関節から", "公認野球規則", "併殺"];
+      for (const query of queries) {
+        const expected = words
+          .filter((w) => searchText(w).includes(query.toLowerCase()))
+          .map((w) => w.title);
+        assert.ok(expected.length > 0, "検索「" + query + "」の期待値が0件です");
+        await page.locator("#search-input").fill(query);
+        await page.waitForTimeout(100);
+        assert.deepEqual(await cardTitles(), expected,
+          "検索「" + query + "」の結果が違います");
+        // 部門ボタンの「すべて」の候補数も検索を反映する
+        assert.equal(
+          Number(await page.locator("#cat-count-all").innerText()), expected.length,
+          "検索「" + query + "」で候補数が検索を反映していません");
+      }
+
+      // 「本塁優先」は以前の対象にはなく、本文（理由・手順）で見つかる例
+      assert.ok(!words.some((w) => oldSearchText(w).includes("本塁優先")),
+        "「本塁優先」が以前の検索対象に含まれています（例の前提が変わっています）");
+      await page.locator("#search-input").fill("本塁優先");
+      await page.waitForTimeout(100);
+      assert.ok((await cardTitles()).some((title) => title.includes("前進守備の指示")),
+        "本文の言葉「本塁優先」で pos-008 が見つかりません");
+
+      // 検索を消すと全語に戻る
+      await page.locator("#search-input").fill("");
+      await page.waitForTimeout(100);
+      assert.equal((await cardTitles()).length, words.length,
+        "検索を消しても全語に戻りません");
+
+      assert.deepEqual(errors, []);
+    } finally {
+      await context.close();
+    }
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});
