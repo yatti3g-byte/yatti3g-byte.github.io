@@ -346,7 +346,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
         <button onclick="openProgressModal()" class="shrink-0 text-right bg-ground-dark/80 hover:bg-ground-dark border border-white/20 rounded-xl px-3 py-1.5 transition active:scale-95">
           <div class="text-[10px] text-white/75 font-medium">バイブル収録数</div>
           <div class="text-sm font-bold tabular-nums leading-tight">
-            <span id="total-count-badge">63</span><span class="text-xs font-normal text-white/80">語</span>
+            <span id="total-count-badge">74</span><span class="text-xs font-normal text-white/80">語</span>
           </div>
         </button>
       </div>
@@ -466,16 +466,16 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
       <!-- ジャンル切り替えピル（6部門） -->
       <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
         <button onclick="setCategory('すべて')" data-cat="すべて" class="cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-ground text-white shadow-sm transition">
-          すべて (<span id="cat-count-all">63</span>)
+          すべて (<span id="cat-count-all">74</span>)
         </button>
         <button onclick="setCategory('打者')" data-cat="打者" class="cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-white text-ink-sub border border-dirt-dark hover:border-ground transition">
-          打者 (<span id="cat-count-bat">9</span>)
+          打者 (<span id="cat-count-bat">11</span>)
         </button>
         <button onclick="setCategory('投手')" data-cat="投手" class="cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-white text-ink-sub border border-dirt-dark hover:border-ground transition">
-          投手 (<span id="cat-count-pit">10</span>)
+          投手 (<span id="cat-count-pit">15</span>)
         </button>
         <button onclick="setCategory('守備')" data-cat="守備" class="cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-white text-ink-sub border border-dirt-dark hover:border-ground transition">
-          守備 (<span id="cat-count-fld">10</span>)
+          守備 (<span id="cat-count-fld">14</span>)
         </button>
         <button onclick="setCategory('走塁')" data-cat="走塁" class="cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-white text-ink-sub border border-dirt-dark hover:border-ground transition">
           走塁 (<span id="cat-count-run">8</span>)
@@ -494,7 +494,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
           <input id="theory-only-checkbox" type="checkbox" onchange="toggleTheoryFilter(this.checked)" class="w-4 h-4 rounded text-ground focus:ring-ground accent-[#285C43]">
           <span class="text-xs font-bold text-ink">「昔の指導 vs 現代の理論」解説付きのみ表示</span>
         </label>
-        <span id="theory-count-label" class="text-[11px] font-bold text-alert-modern bg-alert-modernbg px-2 py-0.5 rounded-full">21語</span>
+        <span id="theory-count-label" class="text-[11px] font-bold text-alert-modern bg-alert-modernbg px-2 py-0.5 rounded-full">28語</span>
       </div>
     </section>
 
@@ -1920,7 +1920,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
   </script>
   <footer class="bd-foot">
     <p class="bd-data">※見返すカード・完了の印・絞り込みは、この端末のブラウザに保存し、外部のサーバーへは送りません。保存できなかったときは、画面でお知らせします。</p>
-    <div id="dt-series" data-version="1.9"></div>
+    <div id="dt-series" data-version="1.10"></div>
   </footer>
   <script src="/shared/series.js" defer></script>
 </body>
