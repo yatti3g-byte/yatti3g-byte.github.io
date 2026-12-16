@@ -372,7 +372,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
       </div>
     </div>
 
-    <!-- 自分のポジション・役割（全9ポジション＋攻撃役へ細分化） -->
+    <!-- 自分のポジション（全9ポジション。打者・走者の語は全ポジションで出す） -->
     <div class="bg-ground-dark/90 border-t border-white/10">
       <div class="max-w-3xl mx-auto px-4 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
         <span class="shrink-0 text-[11px] font-bold text-amber-300">ポジション：</span>
@@ -405,9 +405,6 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
         </button>
         <button onclick="setRoleFilter('右翼手')" data-role="右翼手" class="role-pill shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white/10 text-white hover:bg-white/20 transition">
           右翼
-        </button>
-        <button onclick="setRoleFilter('打者・走者・コーチャー')" data-role="打者・走者・コーチャー" class="role-pill shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white/10 text-white hover:bg-white/20 transition">
-          打者・走者・コーチャー
         </button>
       </div>
     </div>
@@ -519,6 +516,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
         <div id="symptom-chips-container" class="flex flex-wrap gap-1.5">
           <!-- JSで自動生成 -->
         </div>
+        <button id="symptom-toggle-btn" onclick="toggleSymptomChips()" aria-expanded="false" aria-controls="symptom-chips-container" class="mt-3 w-full px-3 py-2 rounded-lg text-xs font-bold text-ground bg-dirt/70 border border-dirt-dark hover:border-ground transition">すべての悩み・場面を見る</button>
       </div>
     </section>
 
@@ -539,7 +537,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
     </section>
 
     <!-- 結果件数・ステータスバー -->
-    <div class="flex items-center justify-between text-xs text-ink-sub mb-2.5 px-1">
+    <div id="result-status-bar" class="flex items-center justify-between text-xs text-ink-sub mb-2.5 px-1">
       <span id="result-status-text"></span>
       <span class="text-[11px] text-ink-muted">タップで「図解・新旧比較・処方箋」を開く</span>
     </div>
@@ -749,7 +747,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
         </button>
       </div>
       <p class="text-xs text-ink-sub leading-relaxed mb-4">
-        BaseballDecodeは打者・投手・守備・走塁・守備位置・実戦戦術の6部門を体系化しています。粒度レイヤー（L1/L2/L3）と全9ポジション＋攻撃役の絞り込みに対応しています。
+        BaseballDecodeは打者・投手・守備・走塁・守備位置・実戦戦術の6部門を体系化しています。粒度レイヤー（L1/L2/L3）と全9ポジションの絞り込みに対応しています。
       </p>
       <div id="progress-bars-container" class="space-y-3 mb-4">
       </div>
@@ -800,10 +798,11 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
       activeTab: 'all',          // 'all' | 'symptom' | 'pinned'
       selectedCategory: 'すべて', // 'すべて' | '打者' | '投手' | '守備' | '走塁' | '守備位置' | '実戦戦術'
       selectedLayer: 'すべて',    // 'すべて' | 'L1' | 'L2' | 'L3'
-      selectedRole: 'すべて',     // 'すべて' | '投手' | '捕手' | '一塁手' | '二塁手' | '三塁手' | '遊撃手' | '左翼手' | '中堅手' | '右翼手' | '打者・走者・コーチャー'
+      selectedRole: 'すべて',     // 'すべて' | '投手' | '捕手' | '一塁手' | '二塁手' | '三塁手' | '遊撃手' | '左翼手' | '中堅手' | '右翼手'
       searchQuery: '',
       onlyTheoryCompare: false,
       selectedSymptom: null,
+      symptomChipsExpanded: false,
       pinnedIds: [],
       checkedIds: [],
       checkedDate: '',
@@ -860,7 +859,10 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
     }
     const storage = (window.DTStorage && typeof window.DTStorage.scope === 'function')
       ? window.DTStorage.scope('baseballdecode-') : fallbackStorage();
-    const ROLES = ['すべて', '投手', '捕手', '一塁手', '二塁手', '三塁手', '遊撃手', '左翼手', '中堅手', '右翼手', '打者・走者・コーチャー'];
+    const ROLES = ['すべて', '投手', '捕手', '一塁手', '二塁手', '三塁手', '遊撃手', '左翼手', '中堅手', '右翼手'];
+    // 全員が打者・走者になるため、この役割の語はどのポジションで絞っても出す。
+    // 絞り込みの選択肢からは外したが、語の roles の値としては残る
+    const COMMON_ROLE = '打者・走者・コーチャー';
     const LAYERS = ['すべて', 'L1', 'L2', 'L3'];
     const isIdList = v => Array.isArray(v) && v.every(x => typeof x === 'string');
     const isDailyCheckRecord = v => Boolean(v && typeof v === 'object' && !Array.isArray(v)
@@ -899,7 +901,11 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
       state.checkedDate = getTodayLocal();
       state.checkedIds = isDailyCheckRecord(savedChecks) && state.checkedDate && savedChecks.date === state.checkedDate
         ? savedChecks.ids.filter(known) : [];
-      state.selectedRole = read(STORAGE_KEYS.ROLE, v => ROLES.includes(v), 'すべて');
+      // 前の版で「打者・走者・コーチャー」を保存していた場合は「すべて」に戻す
+      // （読めない保存内容として扱わず、ほかの保存内容にも触らない）
+      const savedRole = read(STORAGE_KEYS.ROLE,
+        v => ROLES.includes(v) || v === COMMON_ROLE, 'すべて');
+      state.selectedRole = savedRole === COMMON_ROLE ? 'すべて' : savedRole;
       state.selectedLayer = read(STORAGE_KEYS.LAYER, v => LAYERS.includes(v), 'すべて');
     }
 
@@ -1055,9 +1061,27 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
     }
 
     function selectSymptom(symptom) {
-      state.selectedSymptom = (state.selectedSymptom === symptom) ? null : symptom;
+      const willSelect = Boolean(symptom) && state.selectedSymptom !== symptom;
+      state.selectedSymptom = willSelect ? symptom : null;
       renderSymptomChips();
       renderCards();
+      // 選んだときだけ、絞られたカード一覧の先頭へ移動する（解除では動かさない）
+      if (willSelect) scrollToCards();
+    }
+
+    function toggleSymptomChips() {
+      state.symptomChipsExpanded = !state.symptomChipsExpanded;
+      renderSymptomChips();
+    }
+
+    // カード一覧の先頭（件数の行）が、固定のタブバーの下に隠れない位置へ移る
+    function scrollToCards() {
+      const target = document.getElementById('result-status-bar');
+      if (!target) return;
+      const nav = document.querySelector('nav[aria-label="表示の切り替え"]');
+      const navHeight = nav ? nav.getBoundingClientRect().height : 0;
+      const top = target.getBoundingClientRect().top + window.scrollY - navHeight - 8;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
     }
 
     function resetAllFilters() {
@@ -1067,6 +1091,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
       state.searchQuery = '';
       state.onlyTheoryCompare = false;
       state.selectedSymptom = null;
+      state.symptomChipsExpanded = false;
       saveToStorage();
       syncLayerUI();
       syncRoleUI();
@@ -1089,9 +1114,49 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
      * 悩み・場面チップの自動抽出と描画
      * =========================================================================
      */
+    // 折りたたんだときに先に出す悩みの数
+    const SYMPTOM_CHIP_PREVIEW_COUNT = 12;
+    const SYMPTOM_CATEGORIES = ['打者', '投手', '守備', '走塁', '守備位置', '実戦戦術'];
+
+    // 代表の悩みは、部門の順（打者→投手→守備→走塁→守備位置→実戦戦術）に
+    // 1件ずつ巡回し、各部門の語の並び順で重複しないものを先頭から取る
+    // （今は各部門2件ずつの計12件。語が増えても同じ決まりで決まる）
+    function previewSymptoms() {
+      const queues = SYMPTOM_CATEGORIES.map(category => {
+        const seen = new Set();
+        const queue = [];
+        WORDS_DATA.forEach(item => {
+          if (item.category !== category) return;
+          item.symptoms.forEach(sym => {
+            if (!seen.has(sym)) { seen.add(sym); queue.push(sym); }
+          });
+        });
+        return queue;
+      });
+      const picked = [];
+      const positions = queues.map(() => 0);
+      while (picked.length < SYMPTOM_CHIP_PREVIEW_COUNT) {
+        let progressed = false;
+        queues.forEach((queue, i) => {
+          if (picked.length >= SYMPTOM_CHIP_PREVIEW_COUNT) return;
+          while (positions[i] < queue.length && picked.includes(queue[positions[i]])) {
+            positions[i] += 1;
+          }
+          if (positions[i] < queue.length) {
+            picked.push(queue[positions[i]]);
+            positions[i] += 1;
+            progressed = true;
+          }
+        });
+        if (!progressed) break;
+      }
+      return picked;
+    }
+
     function renderSymptomChips() {
       const container = document.getElementById('symptom-chips-container');
       const resetBtn = document.getElementById('reset-symptom-btn');
+      const toggleBtn = document.getElementById('symptom-toggle-btn');
 
       const symptomSet = new Set();
       WORDS_DATA.forEach(item => {
@@ -1105,13 +1170,33 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
         resetBtn.classList.add('hidden');
       }
 
-      container.innerHTML = symptoms.map(sym => {
+      // 折りたたんでいるときは代表だけ出し、選択中の悩みは末尾に足して常に見せる
+      let visible = symptoms;
+      if (!state.symptomChipsExpanded && symptoms.length > SYMPTOM_CHIP_PREVIEW_COUNT) {
+        visible = previewSymptoms();
+        if (state.selectedSymptom && !visible.includes(state.selectedSymptom)) {
+          visible = visible.concat(state.selectedSymptom);
+        }
+      }
+      if (toggleBtn) {
+        if (symptoms.length <= SYMPTOM_CHIP_PREVIEW_COUNT) {
+          toggleBtn.classList.add('hidden');
+        } else {
+          toggleBtn.classList.remove('hidden');
+          toggleBtn.setAttribute('aria-expanded', String(state.symptomChipsExpanded));
+          toggleBtn.textContent = state.symptomChipsExpanded
+            ? '悩み・場面を閉じる'
+            : `すべての悩み・場面を見る（${symptoms.length}件）`;
+        }
+      }
+
+      container.innerHTML = visible.map(sym => {
         const isSelected = state.selectedSymptom === sym;
         const baseClass = isSelected
           ? 'bg-ground text-white border-ground shadow-sm font-bold'
           : 'bg-dirt/70 text-ink border-dirt-dark hover:border-ground font-medium';
         return `
-          <button onclick="selectSymptom('${sym}')" aria-pressed="${isSelected}" class="px-3 py-1.5 rounded-lg text-xs border transition active:scale-95 ${baseClass}">
+          <button onclick="selectSymptom('${sym}')" aria-pressed="${isSelected}" class="symptom-chip px-3 py-1.5 rounded-lg text-xs border transition active:scale-95 ${baseClass}">
             ${sym}
           </button>
         `;
@@ -1129,10 +1214,12 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
         if (word.layer !== state.selectedLayer) return false;
       }
 
-      // 自分のポジション・役割フィルター
+      // 自分のポジションのフィルター。全員が打者・走者になるため、
+      // 打者・走者・コーチャーの語はどのポジションでも出す
       if (state.selectedRole && state.selectedRole !== 'すべて') {
         const wordRoles = word.roles || [];
-        if (!wordRoles.includes(state.selectedRole)) return false;
+        if (!wordRoles.includes(state.selectedRole)
+          && !wordRoles.includes(COMMON_ROLE)) return false;
       }
       return true;
     }
@@ -1824,7 +1911,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
   </script>
   <footer class="bd-foot">
     <p class="bd-data">※見返すカード・完了の印・絞り込みは、この端末のブラウザに保存し、外部のサーバーへは送りません。保存できなかったときは、画面でお知らせします。</p>
-    <div id="dt-series" data-version="1.7"></div>
+    <div id="dt-series" data-version="1.8"></div>
   </footer>
   <script src="/shared/series.js" defer></script>
 </body>

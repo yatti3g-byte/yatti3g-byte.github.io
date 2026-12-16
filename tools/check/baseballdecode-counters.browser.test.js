@@ -3,6 +3,8 @@
 // 部門以外の絞り込み（レイヤー・ポジション・検索・理論）を反映する。
 // 部門を押してもほかの部門の候補数は変わらず、リセットで元に戻る。
 // あわせて「前進守備」「バント守備」の検索で該当する語が見つかることを確かめる。
+// ポジションで絞ったときは、全員が打者・走者になるため、
+// roles に「打者・走者・コーチャー」が含まれる語はどのポジションでも候補に入る。
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { chromium } from "playwright";
@@ -32,7 +34,8 @@ function matchesSearch(word, query) {
 function expectedCounts(words, filters) {
   const base = words.filter((w) =>
     (filters.layer === "すべて" || w.layer === filters.layer)
-    && (filters.role === "すべて" || w.roles.includes(filters.role))
+    && (filters.role === "すべて" || w.roles.includes(filters.role)
+      || w.roles.includes("打者・走者・コーチャー"))
     && (!filters.theory || w.hasTheory)
     && matchesSearch(w, filters.query));
   const counts = {};
@@ -43,7 +46,8 @@ function expectedCounts(words, filters) {
   }
   counts.theory = words.filter((w) =>
     (filters.layer === "すべて" || w.layer === filters.layer)
-    && (filters.role === "すべて" || w.roles.includes(filters.role))
+    && (filters.role === "すべて" || w.roles.includes(filters.role)
+      || w.roles.includes("打者・走者・コーチャー"))
     && (filters.category === "すべて" || w.category === filters.category)
     && matchesSearch(w, filters.query)
     && w.hasTheory).length;
