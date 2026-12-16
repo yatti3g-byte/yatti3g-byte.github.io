@@ -14,7 +14,8 @@
  *
  * 紹介ボタン（DUGOUTTOOLS.md §7）：アプリの名前・一言説明・公開URLだけを送る。
  * 記録・写真・名前など、利用者のデータは入れない。
- * navigator.share が使えない端末では、文をクリップボードにコピーする。
+ * 共有・コピーは /shared/share.v1.js（DTShare）を使う。読みこめないときは
+ * 従来処理で動く（navigator.share が使えない端末では、文をクリップボードにコピーする）。
  *
  * - 言語は <html lang> で決める（en… → 英語、es… → スペイン語、それ以外 → 日本語）
  * - 表示中のアプリは、URLのフォルダ名で見分けて、太字・リンクなしにする
@@ -147,6 +148,7 @@
     return { label: TEXT.ja.shareSeries, title: 'DugoutTools', text: TEXT.ja.lead, url: SITE + '/' };
   }
 
+  // shared/share.v1.js が読み込めないときの予備（今までのコピー処理）
   function copyText(s) {
     if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
       return navigator.clipboard.writeText(s);
@@ -178,17 +180,37 @@
     };
     say('');
     var fallback = function () {
-      copyText(all).then(function () { say(T.copied); }, function () { say(T.copyFail, true); });
+      if (window.DTShare && typeof window.DTShare.copy === 'function') {
+        window.DTShare.copy(all).then(function (ok) {
+          if (ok) say(T.copied); else say(T.copyFail, true);
+        });
+      } else {
+        copyText(all).then(function () { say(T.copied); }, function () { say(T.copyFail, true); });
+      }
     };
+    // 共有が使えない端末では、ボタンを押した流れの中でコピーを始める
+    if (!navigator.share) { fallback(); return; }
+    // 共有はボタンを押した流れの中で始める（await の前に呼ぶ）。
     // 共有の画面では、本文（text）とURL（url）を分けて渡す（URLが2回入らないように）
-    if (navigator.share) {
-      navigator.share({ title: info.title, text: info.text, url: info.url }).catch(function (e) {
-        if (e && e.name === 'AbortError') return;   // 利用者が閉じただけ
-        fallback();
-      });
+    var sharePromise;
+    if (window.DTShare && typeof window.DTShare.share === 'function') {
+      sharePromise = window.DTShare.share({ title: info.title, text: info.text, url: info.url });
+    } else if (navigator.share) {
+      // shared/share.v1.js が読み込めないときの予備（今までの共有処理）
+      try {
+        sharePromise = navigator.share({ title: info.title, text: info.text, url: info.url }).then(
+          function () { return 'shared'; },
+          function (e) { return e && e.name === 'AbortError' ? 'cancelled' : 'failed'; });
+      } catch (e) {
+        sharePromise = Promise.resolve(e && e.name === 'AbortError' ? 'cancelled' : 'failed');
+      }
     } else {
-      fallback();
+      sharePromise = Promise.resolve('unsupported');
     }
+    sharePromise.then(function (result) {
+      if (result === 'shared' || result === 'cancelled') return;   // 送れた／利用者が閉じただけ
+      fallback();   // 共有なし・共有の失敗はコピーに回す
+    });
   }
 
   function html(el) {
