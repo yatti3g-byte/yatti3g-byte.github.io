@@ -5,6 +5,9 @@
 // ポジションの選択肢に「打者・走者・コーチャー」はなく、
 // その役割の語はどのポジションで絞っても出る（全員が打者・走者になるため）。
 // 前の版でその役割を保存していた場合は「すべて」に戻り、ほかの保存は残る。
+// ポジションと話の大きさは「絞り込み」の中にあり、ふだんは閉じている。選んだ条件は
+// 外せるチップで見え、×で外せる。「悩みから探す」には絞り込みをかけないので、
+// 絞り込み中でも、どの悩みを選んでも1語以上出る。
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { chromium } from "playwright";
@@ -110,7 +113,8 @@ test("BaseballDecode symptom chips fold, keep the selection visible, and scroll 
       assert.ok(status.includes(outside), "選んだ悩みでカードが絞られていません");
 
       // 選択解除ではスクロールしない
-      await page.evaluate(() => window.scrollTo(0, 300));
+      // （解除ボタンが画面に見えたままの位置。見えないと押すときに画面が動くため）
+      await page.evaluate(() => window.scrollTo(0, 100));
       const beforeReset = await page.evaluate(() => window.scrollY);
       await page.locator("#reset-symptom-btn").click();
       await page.waitForTimeout(100);
@@ -169,6 +173,8 @@ test("BaseballDecode position filter has no batter role and always shows common-
       assert.ok(commonOnly.length > 0, "打者・走者だけの語がありません");
 
       // どのポジションで絞っても、打者・走者だけの語が出て、件数が合う
+      // （ポジションは「絞り込み」の中）
+      await page.locator("#filter-toggle-btn").click();
       for (const role of ROLES.slice(1)) {
         await page.locator(`.role-pill[data-role="${role}"]`).click();
         await page.waitForTimeout(50);
@@ -218,6 +224,71 @@ test("BaseballDecode position filter has no batter role and always shows common-
       assert.equal(broken, null, "読めなかった保存内容として残されています");
     } finally {
       await saved.context.close();
+    }
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});
+
+test("BaseballDecode filters sit in a closed panel, show removable chips, and never empty the symptom tab", async function () {
+  const server = await startServer(ROOT);
+  const origin = "http://127.0.0.1:" + server.address().port;
+  const browser = await chromium.launch();
+  try {
+    const { context, page, errors } = await newPage(browser, origin);
+    try {
+      assert.deepEqual(errors, []);
+      // ふだんは閉じている
+      assert.ok(!(await page.locator("#filter-panel").isVisible()), "絞り込みの欄が最初から開いています");
+      assert.equal(await page.locator("#filter-toggle-btn").getAttribute("aria-expanded"), "false");
+      assert.equal(await page.locator("#active-filters button").count(), 0);
+
+      // 開いて、投手・個別の技術・昔と今を選ぶ
+      await page.locator("#filter-toggle-btn").click();
+      assert.equal(await page.locator("#filter-toggle-btn").getAttribute("aria-expanded"), "true");
+      await page.locator('.role-pill[data-role="投手"]').click();
+      await page.locator('.layer-pill[data-layer="L3"]').click();
+      await page.locator("#theory-only-checkbox").check();
+      await page.locator("#filter-toggle-btn").click();
+      assert.ok(!(await page.locator("#filter-panel").isVisible()), "絞り込みの欄が閉じません");
+      const chips = await page.locator("#active-filters button").allInnerTexts();
+      assert.equal(chips.length, 3, "選んだ条件のチップが3つ出ていません");
+      assert.equal(await page.locator("#filter-active-count").innerText(), "3");
+      for (const b of await page.locator("#active-filters button").all()) {
+        assert.ok((await b.boundingBox()).height >= 44, "外すチップの高さが44px未満です");
+      }
+
+      // 悩みから探す：絞り込み中でも、どの悩みを選んでも1語以上出る
+      await page.locator("#tab-symptom").click();
+      const result = await page.evaluate(() => {
+        const all = [...new Set(WORDS_DATA.flatMap((w) => w.symptoms))];
+        const empty = [];
+        for (const sym of all) {
+          selectSymptom(sym);
+          if (document.querySelectorAll("#cards-container [aria-label]").length === 0) empty.push(sym);
+          selectSymptom(null);
+        }
+        return { total: all.length, empty };
+      });
+      assert.ok(result.total > 0);
+      assert.deepEqual(result.empty, [], "絞り込み中に0件になる悩みがあります");
+
+      // 言葉から探すに戻り、チップの×で1つずつ外せる
+      await page.locator("#tab-all").click();
+      await page.locator("#active-filters button").first().click();
+      assert.equal(await page.locator("#active-filters button").count(), 2);
+      assert.equal(await page.locator('.role-pill[data-role="すべて"]').getAttribute("aria-pressed"), "true");
+      await page.locator("#active-filters button").first().click();
+      await page.locator("#active-filters button").first().click();
+      assert.equal(await page.locator("#active-filters button").count(), 0);
+      assert.ok(!(await page.locator("#filter-active-count").isVisible()), "数字が消えていません");
+      assert.equal(await page.evaluate(() => WORDS_DATA.length),
+        Number((await page.locator("#result-status-text").innerText()).match(/\d+/)[0]),
+        "すべて外したのに全語が出ていません");
+      assert.deepEqual(errors, []);
+    } finally {
+      await context.close();
     }
   } finally {
     await browser.close();

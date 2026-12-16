@@ -103,6 +103,9 @@ test("BaseballDecode words data is complete and consistent", async function () {
         assert.ok(typeof w.title === "string" && w.title, w.id + "：title がありません");
         assert.ok(Array.isArray(w.symptoms) && w.symptoms.length > 0, w.id + "：symptoms がありません");
         assert.ok(typeof w.translation === "string" && w.translation, w.id + "：translation がありません");
+        // 詳細のいちばん上（ひとことで）には、ほかの語への案内や言いわけを書かない（note に書く）
+        assert.ok(!/見てください|別の話|に絞ります|も参考/.test(w.translation),
+          w.id + "：translation にほかの語への案内があります（note に移してください）");
         assert.ok(w.drill && typeof w.drill.name === "string" && w.drill.name, w.id + "：drill.name がありません");
         assert.ok(Array.isArray(w.drill.steps) && w.drill.steps.length > 0, w.id + "：drill.steps がありません");
         assert.ok(typeof w.drill.reps === "string" && w.drill.reps, w.id + "：drill.reps がありません");

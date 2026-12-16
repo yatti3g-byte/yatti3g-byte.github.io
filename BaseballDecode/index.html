@@ -28,7 +28,7 @@ button{background:transparent;cursor:pointer;padding:0;text-align:inherit;min-wi
 input[type="text"]{font-size:16px}
 svg{display:block}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
+.bd-on-green:focus-visible{outline-color:#fff}
 #modal-diagram{background:#fff!important}
 .bg-amber-400.text-ink,.bg-amber-300.text-ink{color:#22252a}
 .no-scrollbar::-webkit-scrollbar{display:none}
@@ -40,9 +40,52 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
 .bd-source{font-size:13px;color:var(--muted);margin-top:.5rem}
 .bd-cross-links{font-size:14px;line-height:1.6;color:var(--ink)}
 .bd-cross-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;margin:2px 4px 2px 0;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--accent-text);font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.bd-mark{width:28px;height:28px;flex-shrink:0}
-.bd-series-name{display:block;font-size:12px;font-weight:600;color:rgba(255,255,255,.9);line-height:1.2}
-.bd-help-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;color:#fff;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.bd-mark{width:36px;height:36px;flex-shrink:0}
+.bd-series-name{display:block;font-size:12px;font-weight:600;color:var(--muted);line-height:1.2}
+.bd-help-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;color:var(--accent-text);font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+/* ヘッダー：1段の軽い帯 */
+.bd-head{background:var(--surface);border-bottom:1px solid var(--line)}
+.bd-head-in{max-width:48rem;margin:0 auto;padding:.5rem 1rem 0;display:flex;align-items:center;gap:.625rem}
+.bd-head-name{flex:1;min-width:0}
+.bd-head-name h1{font-size:20px;font-weight:700;line-height:1.2;letter-spacing:-.01em;color:var(--ink)}
+.bd-head-count{display:inline-flex;align-items:center;justify-content:center;padding:0 .5rem;font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.bd-head-lead{max-width:48rem;margin:0 auto;padding:.125rem 1rem .625rem;font-size:13px;color:var(--muted)}
+/* タブ（固定） */
+.bd-tabs{position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--line)}
+.bd-tabs-in{max-width:48rem;margin:0 auto;display:flex;padding:0 .5rem}
+.bd-tab{flex:1;display:flex;align-items:center;justify-content:center;gap:.375rem;padding:.625rem .25rem;font-size:14px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;text-align:center}
+.bd-tab[aria-selected="true"]{color:var(--accent-text);font-weight:700;border-bottom-color:var(--accent)}
+.bd-tab-badge{display:inline-flex;align-items:center;justify-content:center;min-width:1.25rem;padding:0 .375rem;border-radius:99px;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:700;line-height:1.5}
+/* 言葉から探す：検索・分野・絞り込み */
+.bd-panel{display:flex;flex-direction:column;gap:.625rem;margin-bottom:1rem}
+.bd-panel.hidden{display:none!important}
+.bd-chiprow{display:flex;gap:.375rem;overflow-x:auto;padding-bottom:2px}
+.bd-chipwrap{display:flex;flex-wrap:wrap;gap:.375rem}
+.bd-chip{flex-shrink:0;display:inline-flex;align-items:center;gap:.25rem;padding:0 .875rem;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13px;font-weight:600;white-space:nowrap}
+.bd-chip[aria-pressed="true"]{background:var(--accent2);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent-text);font-weight:700}
+.bd-chip-n{font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.bd-chip[aria-pressed="true"] .bd-chip-n{color:var(--accent-text)}
+.bd-filterbar{display:flex;align-items:center;gap:.5rem;min-width:0}
+.bd-filter-btn{flex-shrink:0;display:inline-flex;align-items:center;gap:.375rem;padding:0 .75rem;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13px;font-weight:700}
+.bd-filter-btn[aria-expanded="true"]{border-color:var(--accent);color:var(--accent-text)}
+.bd-active{display:flex;gap:.375rem;overflow-x:auto;min-width:0}
+.bd-active-chip{flex-shrink:0;display:inline-flex;align-items:center;gap:.375rem;padding:0 .75rem;border-radius:99px;background:var(--accent2);color:var(--accent-text);font-size:13px;font-weight:700;white-space:nowrap}
+.bd-filter-panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.75rem;display:flex;flex-direction:column;gap:.75rem}
+.bd-filter-label{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:.375rem}
+.bd-filter-label span{font-weight:400;color:var(--muted)}
+.bd-filter-check{display:flex;align-items:center;gap:.5rem;min-height:44px;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
+.bd-filter-check > span:nth-child(2){flex:1}
+/* カード（一覧） */
+.bd-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.875rem 1rem;cursor:pointer}
+.bd-card:hover{border-color:var(--accent)}
+.bd-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.5rem}
+.bd-card-title{font-size:17px;font-weight:700;line-height:1.45;color:var(--ink);padding-top:.5rem}
+.bd-pin{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;gap:.25rem;padding:0 .5rem;border-radius:10px;font-size:12px;font-weight:700;color:var(--muted)}
+.bd-pin[aria-pressed="true"]{color:var(--accent-text);background:var(--accent2)}
+.bd-card-tr{margin-top:.25rem;font-size:14px;line-height:1.65;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bd-card-meta{margin-top:.5rem;display:flex;flex-wrap:wrap;gap:.25rem .75rem;font-size:12px;color:var(--muted)}
+.bd-card-meta span+span::before{content:"·";margin-right:.75rem}
+#modal-related button>span:first-child{white-space:nowrap}
 .bd-foot{max-width:540px;margin:0 auto;padding:0 1rem 2rem}
 .bd-foot .bd-data{font-size:13px;color:var(--muted);margin:0 0 1rem}
 /* 見た目の部品（もとは Tailwind の CDN。§6 により、使っている分だけをこのページに置く） */
@@ -329,123 +372,33 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-ground selection:text-white">
 
-  <!-- ヘッダー -->
-  <header class="bg-ground text-white shadow-md">
-    <div class="max-w-3xl mx-auto px-4 py-3.5">
-      <div class="flex items-center justify-between gap-2">
-        <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <svg class="bd-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#2f7d4f"/><rect fill="#fff" x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)"/><rect fill="#fff" x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)"/><rect fill="#fff" x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)"/><path fill="#1f2a22" d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z"/></svg>
-            <h1 class="text-lg sm:text-xl font-bold tracking-tight">BaseballDecode<span class="bd-series-name">DugoutTools</span></h1>
-            <span class="text-xs font-semibold text-white/90">野球用語の翻訳バイブル</span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-400 text-ink">階層分離・全9ポジション・戦術対応</span>
-          </div>
-          <p class="text-xs text-white/85 mt-0.5 leading-snug">「結局、何をすればうまくなるんかい」に答える技術・戦術・ルール翻訳事典</p>
-        </div>
-        <!-- 400語ロードマップ進捗バッジ -->
-        <button onclick="openProgressModal()" class="shrink-0 text-right bg-ground-dark/80 hover:bg-ground-dark border border-white/20 rounded-xl px-3 py-1.5 transition active:scale-95">
-          <div class="text-[10px] text-white/75 font-medium">バイブル収録数</div>
-          <div class="text-sm font-bold tabular-nums leading-tight">
-            <span id="total-count-badge">74</span><span class="text-xs font-normal text-white/80">語</span>
-          </div>
-        </button>
+  <!-- ヘッダー（軽く1段。絞り込みは辞書の欄に置く） -->
+  <header class="bd-head">
+    <div class="bd-head-in">
+      <svg class="bd-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#2f7d4f"/><rect fill="#fff" x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)"/><rect fill="#fff" x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)"/><rect fill="#fff" x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)"/><path fill="#1f2a22" d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z"/></svg>
+      <div class="bd-head-name">
+        <h1>BaseballDecode<span class="bd-series-name">DugoutTools</span></h1>
       </div>
+      <button type="button" class="bd-head-count" onclick="openProgressModal()" aria-label="収録の予定を見る"><span id="total-count-badge">74</span>語</button>
+      <a class="bd-help-link" href="./help.html">使い方</a>
     </div>
-    <div class="max-w-3xl mx-auto px-4 pb-1 text-right"><a class="bd-help-link" href="./help.html">使い方・Q&amp;A</a></div>
-
-    <!-- 粒度の階層レイヤー切り替え（L1 / L2 / L3 を混ぜない設計） -->
-    <div class="bg-ground-dark border-t border-white/15">
-      <div class="max-w-3xl mx-auto px-4 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-        <span class="shrink-0 text-[11px] font-bold text-white/80 mr-1">粒度レイヤー：</span>
-        <button onclick="setLayerFilter('すべて')" data-layer="すべて" class="layer-pill shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-ground shadow-sm transition">
-          全レイヤー
-        </button>
-        <button onclick="setLayerFilter('L1')" data-layer="L1" class="layer-pill shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white/10 text-white hover:bg-white/20 transition">
-          L1：原理・原則
-        </button>
-        <button onclick="setLayerFilter('L2')" data-layer="L2" class="layer-pill shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white/10 text-white hover:bg-white/20 transition">
-          L2：状況・戦術プロトコル
-        </button>
-        <button onclick="setLayerFilter('L3')" data-layer="L3" class="layer-pill shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white/10 text-white hover:bg-white/20 transition">
-          L3：個別技術・フォーム／球種
-        </button>
-      </div>
-    </div>
-
-    <!-- 自分のポジション（全9ポジション。打者・走者の語は全ポジションで出す） -->
-    <div class="bg-ground-dark/90 border-t border-white/10">
-      <div class="max-w-3xl mx-auto px-4 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-        <span class="shrink-0 text-[11px] font-bold text-amber-300">ポジション：</span>
-        <button onclick="setRoleFilter('すべて')" data-role="すべて" class="role-pill shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-400 text-ink shadow-sm transition">
-          すべて
-        </button>
-        <button onclick="setRoleFilter('投手')" data-role="投手" class="role-pill shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white/10 text-white hover:bg-white/20 transition">
-          投手
-        </button>
-        <button onclick="setRoleFilter('捕手')" data-role="捕手" class="role-pill shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white/10 text-white hover:bg-white/20 transition">
-          捕手
-        </button>
-        <button onclick="setRoleFilter('一塁手')" data-role="一塁手" class="role-pill shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white/10 text-white hover:bg-white/20 transition">
-          一塁
-        </button>
-        <button onclick="setRoleFilter('二塁手')" data-role="二塁手" class="role-pill shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white/10 text-white hover:bg-white/20 transition">
-          二塁
-        </button>
-        <button onclick="setRoleFilter('三塁手')" data-role="三塁手" class="role-pill shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white/10 text-white hover:bg-white/20 transition">
-          三塁
-        </button>
-        <button onclick="setRoleFilter('遊撃手')" data-role="遊撃手" class="role-pill shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white/10 text-white hover:bg-white/20 transition">
-          遊撃
-        </button>
-        <button onclick="setRoleFilter('左翼手')" data-role="左翼手" class="role-pill shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white/10 text-white hover:bg-white/20 transition">
-          左翼
-        </button>
-        <button onclick="setRoleFilter('中堅手')" data-role="中堅手" class="role-pill shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white/10 text-white hover:bg-white/20 transition">
-          中堅
-        </button>
-        <button onclick="setRoleFilter('右翼手')" data-role="右翼手" class="role-pill shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white/10 text-white hover:bg-white/20 transition">
-          右翼
-        </button>
-      </div>
-    </div>
-
+    <p class="bd-head-lead">指導の言葉を、体の動きと練習に訳す野球用語辞典</p>
   </header>
 
   <!-- 3つの入口タブバー（固定するのはここだけ） -->
-  <nav class="bg-ground text-white shadow-md sticky top-0 z-30" aria-label="表示の切り替え">
-      <div class="bg-ground-dark/65 border-t border-white/10">
-      <div class="max-w-3xl mx-auto px-2 flex">
-        <button id="tab-all" role="tab" aria-selected="true" onclick="switchTab('all')" class="flex-1 py-2.5 text-xs sm:text-sm font-bold text-center border-b-2 border-white text-white transition">
-          用語・戦術辞書
-        </button>
-        <button id="tab-symptom" role="tab" aria-selected="false" onclick="switchTab('symptom')" class="flex-1 py-2.5 text-xs sm:text-sm font-medium text-center border-b-2 border-transparent text-white/75 hover:text-white transition">
-          悩み・場面から逆引き
-        </button>
-        <button id="tab-pinned" role="tab" aria-selected="false" onclick="switchTab('pinned')" class="flex-1 py-2.5 text-xs sm:text-sm font-medium text-center border-b-2 border-transparent text-white/75 hover:text-white transition flex items-center justify-center gap-1.5">
-          <span>見返すカード（マイ処方箋）</span>
-          <span id="pin-count-badge" class="inline-flex items-center justify-center px-1.5 py-0.2 text-[11px] font-bold rounded-full bg-white text-ground">0</span>
-        </button>
-      </div>
-      </div>
+  <nav class="bd-tabs" aria-label="表示の切り替え">
+    <div class="bd-tabs-in" role="tablist">
+      <button id="tab-all" role="tab" aria-selected="true" onclick="switchTab('all')" class="bd-tab">言葉から探す</button>
+      <button id="tab-symptom" role="tab" aria-selected="false" onclick="switchTab('symptom')" class="bd-tab">悩みから探す</button>
+      <button id="tab-pinned" role="tab" aria-selected="false" onclick="switchTab('pinned')" class="bd-tab">見返す<span id="pin-count-badge" class="bd-tab-badge">0</span></button>
+    </div>
   </nav>
 
   <!-- メインコンテンツエリア -->
   <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-4 pb-20">
 
-    <!-- アクティブな役割・見返すカード通知バナー（絞り込み中のみ表示） -->
-    <div id="active-role-banner" class="hidden mb-3 bg-white border border-ground/30 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-sm">
-      <div class="text-xs text-ink flex items-center gap-1.5 flex-wrap">
-        <span class="font-bold text-ground">【絞り込み表示中】</span>
-        <span id="active-role-label" class="font-bold bg-ground-light text-ground px-2 py-0.5 rounded-md"></span>
-        <span class="text-ink-sub">に関係するカードを優先表示しています。</span>
-      </div>
-      <button onclick="resetLayerAndRole()" class="shrink-0 text-[11px] font-bold text-ink-sub hover:text-ink bg-dirt px-2.5 py-1 rounded-lg transition">
-        解除
-      </button>
-    </div>
-
-    <!-- ① タブ1: 用語・戦術辞書フィルター -->
-    <section id="panel-all" class="space-y-3 mb-4">
+    <!-- ① タブ1: 言葉から探す -->
+    <section id="panel-all" class="bd-panel">
       <!-- 検索ボックス -->
       <div class="relative">
         <svg class="w-4 h-4 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -454,7 +407,8 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
         <input
           id="search-input"
           type="text"
-          placeholder="言葉・戦術・ルールで検索（例：挟まれた、一・三塁、バックアップ、ボーク）"
+          placeholder="言葉で検索（例：腰を落とせ、バックアップ）"
+          aria-label="言葉で検索"
           oninput="handleSearch(this.value)"
           class="w-full bg-white border border-dirt-dark rounded-xl pl-10 pr-16 py-3 text-sm text-ink placeholder-ink-muted shadow-sm focus:outline-none focus:ring-2 focus:ring-ground focus:border-transparent"
         >
@@ -463,54 +417,68 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
         </button>
       </div>
 
-      <!-- ジャンル切り替えピル（6部門） -->
-      <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
-        <button onclick="setCategory('すべて')" data-cat="すべて" class="cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-ground text-white shadow-sm transition">
-          すべて (<span id="cat-count-all">74</span>)
-        </button>
-        <button onclick="setCategory('打者')" data-cat="打者" class="cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-white text-ink-sub border border-dirt-dark hover:border-ground transition">
-          打者 (<span id="cat-count-bat">11</span>)
-        </button>
-        <button onclick="setCategory('投手')" data-cat="投手" class="cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-white text-ink-sub border border-dirt-dark hover:border-ground transition">
-          投手 (<span id="cat-count-pit">15</span>)
-        </button>
-        <button onclick="setCategory('守備')" data-cat="守備" class="cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-white text-ink-sub border border-dirt-dark hover:border-ground transition">
-          守備 (<span id="cat-count-fld">14</span>)
-        </button>
-        <button onclick="setCategory('走塁')" data-cat="走塁" class="cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-white text-ink-sub border border-dirt-dark hover:border-ground transition">
-          走塁 (<span id="cat-count-run">8</span>)
-        </button>
-        <button onclick="setCategory('守備位置')" data-cat="守備位置" class="cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-white text-ink-sub border border-dirt-dark hover:border-ground transition">
-          守備位置 (<span id="cat-count-pos">13</span>)
-        </button>
-        <button onclick="setCategory('実戦戦術')" data-cat="実戦戦術" class="cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-white text-ink-sub border border-dirt-dark hover:border-ground transition">
-          実戦戦術 (<span id="cat-count-tac">13</span>)
-        </button>
+      <!-- 分野（6部門）。表示名は CATEGORY_LABELS、data-cat は語の category の値 -->
+      <div class="bd-chiprow no-scrollbar" role="group" aria-label="分野">
+        <button onclick="setCategory('すべて')" data-cat="すべて" class="cat-pill bd-chip">すべて <span id="cat-count-all" class="bd-chip-n">74</span></button>
+        <button onclick="setCategory('打者')" data-cat="打者" class="cat-pill bd-chip">打撃 <span id="cat-count-bat" class="bd-chip-n">11</span></button>
+        <button onclick="setCategory('投手')" data-cat="投手" class="cat-pill bd-chip">投球 <span id="cat-count-pit" class="bd-chip-n">15</span></button>
+        <button onclick="setCategory('守備')" data-cat="守備" class="cat-pill bd-chip">守備 <span id="cat-count-fld" class="bd-chip-n">14</span></button>
+        <button onclick="setCategory('走塁')" data-cat="走塁" class="cat-pill bd-chip">走塁 <span id="cat-count-run" class="bd-chip-n">8</span></button>
+        <button onclick="setCategory('守備位置')" data-cat="守備位置" class="cat-pill bd-chip">守備位置 <span id="cat-count-pos" class="bd-chip-n">13</span></button>
+        <button onclick="setCategory('実戦戦術')" data-cat="実戦戦術" class="cat-pill bd-chip">戦術 <span id="cat-count-tac" class="bd-chip-n">13</span></button>
       </div>
 
-      <!-- 昔 vs 現代の理論 絞り込みトグル -->
-      <div class="flex items-center justify-between bg-white/85 border border-dirt-dark rounded-xl px-3.5 py-2">
-        <label class="flex items-center gap-2 cursor-pointer select-none" style="min-height:44px">
-          <input id="theory-only-checkbox" type="checkbox" onchange="toggleTheoryFilter(this.checked)" class="w-4 h-4 rounded text-ground focus:ring-ground accent-[#285C43]">
-          <span class="text-xs font-bold text-ink">「昔の指導 vs 現代の理論」解説付きのみ表示</span>
+      <!-- そのほかの絞り込み（自分のポジション・レイヤー・昔と今）。ふだんは閉じておく -->
+      <div class="bd-filterbar">
+        <button id="filter-toggle-btn" type="button" onclick="toggleFilterPanel()" aria-expanded="false" aria-controls="filter-panel" class="bd-filter-btn">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h18M6 12h12M10 19h4"/></svg>
+          <span>絞り込み</span><span id="filter-active-count" class="bd-tab-badge hidden">0</span>
+        </button>
+        <div id="active-filters" class="bd-active no-scrollbar"></div>
+      </div>
+      <div id="filter-panel" class="bd-filter-panel hidden">
+        <div class="bd-filter-group" role="group" aria-labelledby="role-filter-label">
+          <p id="role-filter-label" class="bd-filter-label">自分のポジション<span>（打撃・走塁の語はどのポジションでも出ます）</span></p>
+          <div class="bd-chipwrap">
+            <button onclick="setRoleFilter('すべて')" data-role="すべて" class="role-pill bd-chip">すべて</button>
+            <button onclick="setRoleFilter('投手')" data-role="投手" class="role-pill bd-chip">投手</button>
+            <button onclick="setRoleFilter('捕手')" data-role="捕手" class="role-pill bd-chip">捕手</button>
+            <button onclick="setRoleFilter('一塁手')" data-role="一塁手" class="role-pill bd-chip">一塁</button>
+            <button onclick="setRoleFilter('二塁手')" data-role="二塁手" class="role-pill bd-chip">二塁</button>
+            <button onclick="setRoleFilter('三塁手')" data-role="三塁手" class="role-pill bd-chip">三塁</button>
+            <button onclick="setRoleFilter('遊撃手')" data-role="遊撃手" class="role-pill bd-chip">遊撃</button>
+            <button onclick="setRoleFilter('左翼手')" data-role="左翼手" class="role-pill bd-chip">左翼</button>
+            <button onclick="setRoleFilter('中堅手')" data-role="中堅手" class="role-pill bd-chip">中堅</button>
+            <button onclick="setRoleFilter('右翼手')" data-role="右翼手" class="role-pill bd-chip">右翼</button>
+          </div>
+        </div>
+        <div class="bd-filter-group" role="group" aria-labelledby="layer-filter-label">
+          <p id="layer-filter-label" class="bd-filter-label">話の大きさ</p>
+          <div class="bd-chipwrap">
+            <button onclick="setLayerFilter('すべて')" data-layer="すべて" class="layer-pill bd-chip">すべて</button>
+            <button onclick="setLayerFilter('L1')" data-layer="L1" class="layer-pill bd-chip">原理・原則</button>
+            <button onclick="setLayerFilter('L2')" data-layer="L2" class="layer-pill bd-chip">場面・戦術</button>
+            <button onclick="setLayerFilter('L3')" data-layer="L3" class="layer-pill bd-chip">個別の技術</button>
+          </div>
+        </div>
+        <label class="bd-filter-check">
+          <input id="theory-only-checkbox" type="checkbox" onchange="toggleTheoryFilter(this.checked)" class="w-4 h-4 accent-[#285C43]">
+          <span>昔と今の考え方の比較があるカードだけ</span>
+          <span id="theory-count-label" class="bd-chip-n">28語</span>
         </label>
-        <span id="theory-count-label" class="text-[11px] font-bold text-alert-modern bg-alert-modernbg px-2 py-0.5 rounded-full">28語</span>
       </div>
     </section>
 
-    <!-- ② タブ2: 悩み・場面から逆引き -->
+    <!-- ② タブ2: 悩みから探す（辞書の絞り込みはかけない。どの悩みを選んでも1語以上出る） -->
     <section id="panel-symptom" class="hidden space-y-3 mb-4">
       <div class="bg-white rounded-xl p-4 border border-dirt-dark shadow-sm">
         <div class="flex items-center justify-between mb-2">
-          <h2 class="text-sm font-bold text-ink flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-ground"></span>
-            今の悩み・試合の場面をタップ
-          </h2>
+          <h2 class="text-sm font-bold text-ink">困っていること・試合の場面を選ぶ</h2>
           <button id="reset-symptom-btn" onclick="selectSymptom(null)" class="hidden text-xs font-bold text-ground underline">
             選択解除
           </button>
         </div>
-        <p class="text-xs text-ink-sub mb-3">「キャッチャーの前進タイミングは？」「内野のカバーはどこに入る？」「ボークが怖い」など、実戦の悩み・場面から逆引きできます。</p>
+        <p class="text-xs text-ink-sub mb-3">選ぶと、関係するカードが下に出ます。ここでは「言葉から探す」の絞り込みはかかりません。</p>
         <p class="bd-safety mb-3" role="note">肩やひじに痛み・違和感がある選手は、フォームの練習をせず、投げるのをやめて医療機関で診てもらってください。</p>
         <p class="bd-cross-links mb-3"><a href="/PitchCount/">投球数を記録する（PitchCount）</a></p>
         <div id="symptom-chips-container" class="flex flex-wrap gap-1.5">
@@ -520,13 +488,13 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
       </div>
     </section>
 
-    <!-- ③ タブ3: 見返すカード（マイ処方箋） -->
+    <!-- ③ タブ3: 見返すカード -->
     <section id="panel-pinned" class="hidden space-y-3 mb-4">
       <div class="bg-white rounded-xl p-4 border border-dirt-dark shadow-sm">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-bold text-ink">いつでも見返せるカード（マイ処方箋）</h2>
-            <p class="text-xs text-ink-sub mt-0.5">試合前や自主練前に「見返す」ボタンで保存したカードがここに残ります（端末内に自動保存）。</p>
+            <h2 class="text-sm font-bold text-ink">見返すカード</h2>
+            <p class="text-xs text-ink-sub mt-0.5">「見返す」で保存したカードです。この端末に保存されます。</p>
           </div>
           <button id="reset-checks-btn" onclick="resetTodayChecks()" class="hidden shrink-0 text-xs font-bold text-ink-sub hover:text-ink bg-dirt px-2.5 py-1.5 rounded-lg transition">
             完了をリセット
@@ -537,9 +505,8 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
     </section>
 
     <!-- 結果件数・ステータスバー -->
-    <div id="result-status-bar" class="flex items-center justify-between text-xs text-ink-sub mb-2.5 px-1">
+    <div id="result-status-bar" class="text-xs text-ink-sub mb-2.5 px-1">
       <span id="result-status-text"></span>
-      <span class="text-[11px] text-ink-muted">タップで「図解・新旧比較・処方箋」を開く</span>
     </div>
 
     <!-- 用語データを読みこめなかったときの知らせ -->
@@ -600,26 +567,19 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
         <!-- モーダル本文 -->
         <div class="p-5 space-y-5">
 
-          <!-- 該当する症状・場面タグ -->
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="text-[11px] font-bold text-ink-muted mr-1">関連する悩み・場面：</span>
-            <div id="modal-symptoms" class="flex flex-wrap gap-1.5"></div>
-          </div>
-
           <p id="modal-safety" class="bd-safety hidden" role="note">肩やひじに痛み・違和感がある選手は、フォームの練習をせず、投げるのをやめて医療機関で診てもらってください。</p>
           <p id="modal-pitchcount-link" class="bd-cross-links hidden"><a href="/PitchCount/">投球数を記録する（PitchCount）</a></p>
 
-          <!-- ① 【翻訳】物理的定義 -->
+          <!-- ひとことで（体の動きへの言いかえ。ほかの語への案内は下の「あわせて読む」） -->
           <section class="bg-ground-light/75 border-l-4 border-ground rounded-r-xl p-4">
-            <div class="text-xs font-bold text-ground tracking-wide mb-1">①【翻訳】どこが・どこに対して？</div>
+            <div class="text-xs font-bold text-ground tracking-wide mb-1">ひとことで</div>
             <p id="modal-translation" class="text-base sm:text-lg font-bold text-ink leading-relaxed"></p>
           </section>
 
           <!-- ② 【図解】OK vs NG / ダイヤモンド配置図 -->
           <section id="modal-diagram-section" class="border border-dirt-dark rounded-xl p-4 bg-dirt/40">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold text-ink">②【図解】位置関係と動きのイメージ</span>
-              <span class="text-[11px] text-ink-muted">NG vs OK ／ 配置・軌道</span>
+            <div class="mb-2">
+              <span class="text-xs font-bold text-ink">図で見る</span>
             </div>
             <div id="modal-diagram" class="w-full bg-white rounded-lg border border-dirt-dark p-2 overflow-hidden">
               <!-- カスタムSVG挿入 -->
@@ -630,8 +590,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
           <!-- ③ 【理由】なぜ重要か・何がマズいか -->
           <section class="space-y-2">
             <h3 class="text-xs font-bold text-alert-ng flex items-center gap-1.5">
-              <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-alert-ngbg text-alert-ng text-[10px]">!</span>
-              ③【理由】なぜ重要なのか・何が起きるか
+              なぜ大事か
             </h3>
             <div id="modal-why" class="bg-alert-ngbg/60 border border-alert-ng/20 rounded-xl p-3.5 text-sm text-ink leading-relaxed space-y-1.5">
             </div>
@@ -641,22 +600,21 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
           <!-- ④ 【昔 vs 現代の理論】指導の変遷と使い分け（該当項目で表示） -->
           <section id="modal-theory-section" class="hidden space-y-2">
             <h3 class="text-xs font-bold text-alert-modern flex items-center gap-1.5">
-              <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-alert-modernbg text-alert-modern text-[10px]">対</span>
-              ④【昔 vs 現代の理論】時代による考え方の違いと使い分け
+              昔と今の考え方
             </h3>
             <div class="border border-alert-modern/25 rounded-xl overflow-hidden bg-alert-modernbg/40">
               <div class="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-alert-modern/20">
                 <div class="p-3.5">
-                  <div class="text-[11px] font-bold text-ink-sub mb-1">昔の指導・従来セオリー</div>
+                  <div class="text-[11px] font-bold text-ink-sub mb-1">昔の指導</div>
                   <p id="modal-theory-trad" class="text-xs sm:text-sm text-ink leading-relaxed"></p>
                 </div>
                 <div class="p-3.5 bg-white/75">
-                  <div class="text-[11px] font-bold text-alert-modern mb-1">現代の視点・バイオメカニクス</div>
+                  <div class="text-[11px] font-bold text-alert-modern mb-1">今の考え方</div>
                   <p id="modal-theory-mod" class="text-xs sm:text-sm text-ink leading-relaxed"></p>
                 </div>
               </div>
               <div class="bg-alert-modern/10 px-3.5 py-2.5 border-t border-alert-modern/20">
-                <span class="text-[11px] font-bold text-alert-modern">【結論・使い分け】</span>
+                <span class="text-[11px] font-bold text-alert-modern">まとめ：</span>
                 <span id="modal-theory-verdict" class="text-xs text-ink font-medium leading-relaxed"></span>
               </div>
             </div>
@@ -665,8 +623,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
           <!-- ⑤ 【注意】よくある勘違い -->
           <section class="space-y-2">
             <h3 class="text-xs font-bold text-alert-warn flex items-center gap-1.5">
-              <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-alert-warnbg text-alert-warn text-[10px]">▲</span>
-              <span id="modal-misconception-heading">④【注意】真面目な人ほどハマる勘違い</span>
+              <span id="modal-misconception-heading">よくある勘違い</span>
             </h3>
             <div id="modal-misconception" class="bg-alert-warnbg/70 border border-alert-warn/25 rounded-xl p-3.5 text-sm text-ink leading-relaxed">
             </div>
@@ -674,26 +631,24 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
 
           <!-- ⑥ 【処方箋ドリル・実戦チェック】今日やるべき1つのアクション -->
           <section class="border-2 border-ground rounded-xl overflow-hidden shadow-sm">
-            <div class="bg-ground text-white px-4 py-2.5 flex items-center justify-between">
-              <span id="modal-drill-heading" class="text-xs font-bold tracking-wide">⑤【処方箋ドリル】今日やるべき1つの練習</span>
-              <span class="text-[10px] bg-white/20 px-2 py-0.5 rounded font-bold">「意識しろ」禁止</span>
+            <div class="bg-ground text-white px-4 py-2.5">
+              <span id="modal-drill-heading" class="text-xs font-bold tracking-wide">今日やる練習</span>
             </div>
             <div class="p-4 bg-white space-y-3">
               <div>
-                <div class="text-[11px] font-bold text-ground">処方メニュー・実戦アクション</div>
                 <h4 id="modal-drill-name" class="text-base sm:text-lg font-bold text-ink mt-0.5"></h4>
               </div>
               <div class="bg-dirt/60 rounded-lg p-3 space-y-2">
-                <div class="text-xs font-bold text-ink">やり方・確認手順</div>
+                <div class="text-xs font-bold text-ink">やり方</div>
                 <ol id="modal-drill-steps" class="list-decimal list-inside text-sm text-ink space-y-1.5 leading-relaxed"></ol>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                 <div class="bg-ground-light rounded-lg p-2.5">
-                  <span class="font-bold text-ground block mb-0.5">目安の回数・タイミング</span>
+                  <span class="font-bold text-ground block mb-0.5">回数</span>
                   <span id="modal-drill-reps" class="text-ink font-medium"></span>
                 </div>
                 <div class="bg-ground-light rounded-lg p-2.5">
-                  <span class="font-bold text-ground block mb-0.5">成功のサイン（腹落ち基準）</span>
+                  <span class="font-bold text-ground block mb-0.5">できたかの目安</span>
                   <span id="modal-drill-goal" class="text-ink font-medium"></span>
                 </div>
               </div>
@@ -723,10 +678,15 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
             <p id="modal-formnote-link" class="bd-cross-links hidden"><a href="/form-note/">フォームを撮って比べる（FormNote）</a></p>
           </section>
 
-          <!-- 関連ワード（内部リンク網） -->
-          <section class="pt-3 border-t border-dirt-dark">
-            <div class="text-xs font-bold text-ink-sub mb-2">つながっている関連ワード・戦術（原因と連携の連鎖）</div>
+          <!-- あわせて読む（ほかの語への案内・関連する語・この語につながる悩み） -->
+          <section class="pt-3 border-t border-dirt-dark space-y-2">
+            <div class="text-xs font-bold text-ink-sub">あわせて読む</div>
+            <p id="modal-note" class="hidden text-xs text-ink-sub leading-relaxed"></p>
             <div id="modal-related" class="flex flex-wrap gap-2">
+            </div>
+            <div class="pt-1">
+              <div class="text-[11px] font-bold text-ink-muted mb-1">この語につながる悩み・場面</div>
+              <div id="modal-symptoms" class="flex flex-wrap gap-1.5"></div>
             </div>
           </section>
 
@@ -747,12 +707,12 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
         </button>
       </div>
       <p class="text-xs text-ink-sub leading-relaxed mb-4">
-        BaseballDecodeは打者・投手・守備・走塁・守備位置・実戦戦術の6部門を体系化しています。粒度レイヤー（L1/L2/L3）と全9ポジションの絞り込みに対応しています。
+        BaseballDecodeは、打撃・投球・守備・走塁・守備位置・戦術の6つの分野に分けています。「絞り込み」で、自分のポジションと話の大きさ（原理・原則／場面・戦術／個別の技術）でも絞れます。
       </p>
       <div id="progress-bars-container" class="space-y-3 mb-4">
       </div>
       <div class="bg-dirt/70 rounded-xl p-3 text-xs text-ink-sub leading-relaxed">
-        ※ 粒度レイヤー（L1/L2/L3）・ポジションの絞り込みと「見返すカード」は、この端末のブラウザに保存し、外部のサーバーへは送りません。
+        ※ 絞り込み（ポジション・話の大きさ）と「見返すカード」は、この端末のブラウザに保存し、外部のサーバーへは送りません。
       </div>
     </div>
   </div>
@@ -820,6 +780,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
       loadFromStorage();
       syncLayerUI();
       syncRoleUI();
+      setCategory(state.selectedCategory);
       updateCounters();
       renderSymptomChips();
       renderCards();
@@ -864,6 +825,11 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
     // 絞り込みの選択肢からは外したが、語の roles の値としては残る
     const COMMON_ROLE = '打者・走者・コーチャー';
     const LAYERS = ['すべて', 'L1', 'L2', 'L3'];
+    // 画面に出す名前。保存や語のデータには左の値（category・role・layer）を使う
+    const CATEGORY_LABELS = { '打者': '打撃', '投手': '投球', '守備': '守備', '走塁': '走塁', '守備位置': '守備位置', '実戦戦術': '戦術' };
+    const ROLE_LABELS = { '投手': '投手', '捕手': '捕手', '一塁手': '一塁', '二塁手': '二塁', '三塁手': '三塁', '遊撃手': '遊撃', '左翼手': '左翼', '中堅手': '中堅', '右翼手': '右翼' };
+    const LAYER_LABELS = { L1: '原理・原則', L2: '場面・戦術', L3: '個別の技術' };
+    const categoryLabel = c => CATEGORY_LABELS[c] || c;
     const isIdList = v => Array.isArray(v) && v.every(x => typeof x === 'string');
     const isDailyCheckRecord = v => Boolean(v && typeof v === 'object' && !Array.isArray(v)
       && typeof v.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v.date) && isIdList(v.ids));
@@ -932,20 +898,11 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
       syncLayerUI();
       syncRoleUI();
       renderCards();
-      if (layer !== 'すべて') {
-        const layerNames = { L1: 'L1：原理・原則', L2: 'L2：状況・戦術プロトコル', L3: 'L3：個別技術・フォーム／球種' };
-        showToast(`粒度レイヤー「${layerNames[layer]}」を表示中`);
-      }
     }
 
     function syncLayerUI() {
       document.querySelectorAll('.layer-pill').forEach(btn => {
         btn.setAttribute('aria-pressed', String(btn.dataset.layer === state.selectedLayer));
-        if (btn.dataset.layer === state.selectedLayer) {
-          btn.className = 'layer-pill shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-ground shadow-sm transition';
-        } else {
-          btn.className = 'layer-pill shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white/10 text-white hover:bg-white/20 transition';
-        }
       });
     }
 
@@ -954,47 +911,57 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
       saveToStorage();
       syncRoleUI();
       renderCards();
-      if (role !== 'すべて') {
-        showToast(`「${role}」に関係するカードを絞り込みました`);
-      }
     }
 
-    function resetLayerAndRole() {
-      state.selectedLayer = 'すべて';
-      state.selectedRole = 'すべて';
-      saveToStorage();
-      syncLayerUI();
-      syncRoleUI();
-      renderCards();
-    }
-
+    // 「言葉から探す」の絞り込み（ポジション・話の大きさ・昔と今）を、
+    // 絞り込みボタンの数字と、外せるチップの列に出す
     function syncRoleUI() {
       document.querySelectorAll('.role-pill').forEach(btn => {
         btn.setAttribute('aria-pressed', String(btn.dataset.role === state.selectedRole));
-        if (btn.dataset.role === state.selectedRole) {
-          btn.className = 'role-pill shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-400 text-ink shadow-sm transition';
-        } else {
-          btn.className = 'role-pill shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white/10 text-white hover:bg-white/20 transition';
-        }
       });
+      renderActiveFilters();
+    }
 
-      const banner = document.getElementById('active-role-banner');
-      const label = document.getElementById('active-role-label');
-      const activeParts = [];
-      if (state.selectedLayer !== 'すべて') {
-        const layerLabels = { L1: 'L1：原理・原則', L2: 'L2：状況・戦術', L3: 'L3：個別技術・球種' };
-        activeParts.push(layerLabels[state.selectedLayer]);
-      }
+    function activeFilterItems() {
+      const items = [];
       if (state.selectedRole !== 'すべて') {
-        activeParts.push(state.selectedRole);
+        items.push({ label: ROLE_LABELS[state.selectedRole] || state.selectedRole, clear: "setRoleFilter('すべて')" });
       }
+      if (state.selectedLayer !== 'すべて') {
+        items.push({ label: LAYER_LABELS[state.selectedLayer], clear: "setLayerFilter('すべて')" });
+      }
+      if (state.onlyTheoryCompare) {
+        items.push({ label: '昔と今の比較あり', clear: 'clearTheoryFilter()' });
+      }
+      return items;
+    }
 
-      if (activeParts.length > 0 && state.activeTab !== 'pinned') {
-        banner.classList.remove('hidden');
-        label.textContent = activeParts.join(' × ');
-      } else {
-        banner.classList.add('hidden');
+    function renderActiveFilters() {
+      const items = activeFilterItems();
+      const box = document.getElementById('active-filters');
+      const badge = document.getElementById('filter-active-count');
+      if (badge) {
+        badge.textContent = String(items.length);
+        badge.classList.toggle('hidden', items.length === 0);
       }
+      if (!box) return;
+      box.innerHTML = items.map(item =>
+        `<button type="button" class="bd-active-chip" onclick="${item.clear}" aria-label="${item.label}の絞り込みを外す">${item.label}<span aria-hidden="true">×</span></button>`
+      ).join('');
+    }
+
+    function toggleFilterPanel(open) {
+      const panel = document.getElementById('filter-panel');
+      const btn = document.getElementById('filter-toggle-btn');
+      const willOpen = typeof open === 'boolean' ? open : panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !willOpen);
+      btn.setAttribute('aria-expanded', String(willOpen));
+    }
+
+    function clearTheoryFilter() {
+      const chk = document.getElementById('theory-only-checkbox');
+      if (chk) chk.checked = false;
+      toggleTheoryFilter(false);
     }
 
     /**
@@ -1009,15 +976,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
         const tabBtn = document.getElementById(`tab-${t}`);
         const panel = document.getElementById(`panel-${t}`);
         tabBtn.setAttribute('aria-selected', String(t === tabName));
-        if (t === tabName) {
-          tabBtn.classList.add('border-white', 'text-white', 'font-bold');
-          tabBtn.classList.remove('border-transparent', 'text-white/75', 'font-medium');
-          panel.classList.remove('hidden');
-        } else {
-          tabBtn.classList.remove('border-white', 'text-white', 'font-bold');
-          tabBtn.classList.add('border-transparent', 'text-white/75', 'font-medium');
-          panel.classList.add('hidden');
-        }
+        panel.classList.toggle('hidden', t !== tabName);
       });
 
       syncRoleUI();
@@ -1028,17 +987,13 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
       state.selectedCategory = cat;
       document.querySelectorAll('.cat-pill').forEach(btn => {
         btn.setAttribute('aria-pressed', String(btn.dataset.cat === cat));
-        if (btn.dataset.cat === cat) {
-          btn.className = 'cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-ground text-white shadow-sm transition';
-        } else {
-          btn.className = 'cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-white text-ink-sub border border-dirt-dark hover:border-ground transition';
-        }
       });
       renderCards();
     }
 
     function toggleTheoryFilter(checked) {
       state.onlyTheoryCompare = checked;
+      renderActiveFilters();
       renderCards();
     }
 
@@ -1267,10 +1222,12 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
           // レイヤー・ポジションの絞り込みはかけない
           return state.pinnedIds.includes(word.id);
         }
-        if (!matchesLayerAndRole(word)) return false;
         if (state.activeTab === 'symptom') {
+          // 悩みから探すときは、言葉から探す側の絞り込みをかけない
+          // （悩みの一覧は全語から作るので、どの悩みを選んでも1語以上出る）
           return !state.selectedSymptom || word.symptoms.includes(state.selectedSymptom);
         }
+        if (!matchesLayerAndRole(word)) return false;
         return matchesDictionaryFilters(word);
       });
     }
@@ -1326,12 +1283,12 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
       container.innerHTML = filtered.map(word => {
         const isPinned = state.pinnedIds.includes(word.id);
         const isChecked = state.checkedIds.includes(word.id);
-        const catColor = getCategoryBadgeStyle(word.category);
         const layerInfo = getLayerBadgeInfo(word.layer);
         const hasTheory = Boolean(word.theoryCompare);
-        const rolesHtml = (word.roles || []).slice(0, 3).map(r =>
-          `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-ground-light text-ground border border-ground/20">${r}</span>`
-        ).join('') + ((word.roles || []).length > 3 ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-dirt text-ink-sub">+${word.roles.length - 3}</span>` : '');
+        // カードの小さな情報の行：分野・話の大きさ・昔と今（ポジションは出さない）
+        const metaHtml = [categoryLabel(word.category), layerInfo.short]
+          .concat(hasTheory ? ['昔と今の比較あり'] : [])
+          .map(t => `<span>${t}</span>`).join('');
 
         if (state.activeTab === 'pinned') {
           return `
@@ -1346,10 +1303,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
                 </button>
                 <div class="flex-1 min-w-0 cursor-pointer" tabindex="0" role="button" aria-label="「${word.title}」の詳細を開く" onclick="openDetailModal('${word.id}')" onkeydown="cardKeydown(event, '${word.id}')">
                   <div class="flex items-center gap-1.5 mb-1 flex-wrap">
-                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${layerInfo.style}">${layerInfo.short}</span>
-                    <span class="text-[11px] font-bold px-2 py-0.5 rounded ${catColor}">${word.category}</span>
-                    ${rolesHtml}
-                    <span class="text-xs font-bold text-ink-sub">${word.title}</span>
+                    <span class="text-xs font-bold text-ink-sub">「${word.title}」</span>
                     ${isChecked ? '<span class="text-[10px] font-bold text-ground bg-ground-light px-1.5 py-0.5 rounded">確認完了</span>' : ''}
                   </div>
                   <h3 class="text-base font-bold text-ink ${isChecked ? 'line-through text-ink-muted' : ''}">${word.drill.name}</h3>
@@ -1369,42 +1323,23 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
         }
 
         return `
-          <article tabindex="0" aria-label="「${word.title}」の詳細を開く" onclick="openDetailModal('${word.id}')" onkeydown="cardKeydown(event, '${word.id}')" class="bg-white rounded-xl p-4 border border-dirt-dark shadow-sm hover:border-ground/60 hover:shadow-md transition cursor-pointer active:scale-[0.99]">
-            <div class="flex items-start justify-between gap-2 mb-2">
-              <div class="space-y-1">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${layerInfo.style}">${layerInfo.short}</span>
-                  <span class="text-[11px] font-bold px-2 py-0.5 rounded ${catColor}">${word.category}</span>
-                  ${rolesHtml}
-                  ${hasTheory ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-alert-modernbg text-alert-modern border border-alert-modern/20">昔 vs 現代</span>' : ''}
-                </div>
-                <h3 class="text-base sm:text-lg font-bold text-ink">「${word.title}」</h3>
-              </div>
+          <article tabindex="0" aria-label="「${word.title}」の詳細を開く" onclick="openDetailModal('${word.id}')" onkeydown="cardKeydown(event, '${word.id}')" class="bd-card">
+            <div class="bd-card-top">
+              <h3 class="bd-card-title">「${word.title}」</h3>
               <button
                 onclick="togglePin('${word.id}', event)"
-                aria-label="いつでも見返せるように保存"
-                class="shrink-0 px-2.5 py-1.5 rounded-lg border text-[11px] font-bold flex items-center gap-1 transition ${isPinned ? 'bg-ground text-white border-ground shadow-sm' : 'bg-dirt/60 border-dirt-dark text-ink-sub hover:text-ink hover:border-ground'}"
+                aria-label="${isPinned ? '見返すカードから外す' : '見返すカードに保存'}"
+                aria-pressed="${isPinned}"
+                class="bd-pin"
               >
-                <svg class="w-3.5 h-3.5 ${isPinned ? 'fill-current' : 'fill-none stroke-current'}" stroke-width="2" viewBox="0 0 24 24">
+                <svg class="w-4 h-4 ${isPinned ? 'fill-current' : 'fill-none stroke-current'}" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2z"/>
                 </svg>
-                <span>${isPinned ? '見返す済' : '見返す'}</span>
+                <span>${isPinned ? '保存中' : '見返す'}</span>
               </button>
             </div>
-
-            <p class="text-xs sm:text-sm text-ink leading-relaxed bg-dirt/55 rounded-lg p-2.5 border-l-3 border-ground">
-              <span class="font-bold text-ground">訳：</span>${word.translation}
-            </p>
-
-            <div class="mt-3 flex items-center justify-between gap-2 text-xs">
-              <div class="flex flex-wrap gap-1">
-                ${word.symptoms.slice(0, 2).map(s => `<span class="text-[11px] text-ink-sub bg-dirt px-2 py-0.5 rounded-md">#${s}</span>`).join('')}
-              </div>
-              <span class="shrink-0 font-bold text-ground flex items-center gap-0.5">
-                図解・解説を見る
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
-              </span>
-            </div>
+            <p class="bd-card-tr">${word.translation}</p>
+            <div class="bd-card-meta">${metaHtml}</div>
           </article>
         `;
       }).join('');
@@ -1419,27 +1354,15 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
       }
     }
 
-    function getCategoryBadgeStyle(category) {
-      switch (category) {
-        case '打者': return 'bg-[#E8F1EC] text-[#22543D]';
-        case '投手': return 'bg-[#EBF0F7] text-[#23487A]';
-        case '守備': return 'bg-[#F5EFE6] text-[#7A4B1E]';
-        case '走塁': return 'bg-[#F3EBF5] text-[#5B2C6F]';
-        case '守備位置': return 'bg-[#E6F4F1] text-[#0F5257]';
-        case '実戦戦術': return 'bg-[#FCEEEB] text-[#8A2C17]';
-        default: return 'bg-dirt text-ink';
-      }
-    }
-
     function getLayerBadgeInfo(layer) {
       switch (layer) {
         case 'L1':
-          return { short: 'L1：原理・原則', style: 'bg-amber-100 text-amber-900 border border-amber-300' };
+          return { short: '原理・原則', style: 'bg-amber-100 text-amber-900 border border-amber-300' };
         case 'L2':
-          return { short: 'L2：状況・戦術', style: 'bg-sky-100 text-sky-900 border border-sky-300' };
+          return { short: '場面・戦術', style: 'bg-sky-100 text-sky-900 border border-sky-300' };
         case 'L3':
         default:
-          return { short: 'L3：個別技術', style: 'bg-stone-100 text-stone-700 border border-stone-300' };
+          return { short: '個別の技術', style: 'bg-stone-100 text-stone-700 border border-stone-300' };
       }
     }
 
@@ -1557,7 +1480,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
 
       const layerInfo = getLayerBadgeInfo(word.layer);
       document.getElementById('modal-layer').textContent = layerInfo.short;
-      document.getElementById('modal-category').textContent = word.category;
+      document.getElementById('modal-category').textContent = categoryLabel(word.category);
       document.getElementById('modal-id-badge').textContent = `#${word.id.toUpperCase()}`;
       document.getElementById('modal-title').textContent = `「${word.title}」`;
       document.getElementById('modal-translation').textContent = word.translation;
@@ -1565,8 +1488,6 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
       // 昔 vs 現代バッジ＆セクション制御
       const theoryBadge = document.getElementById('modal-theory-badge');
       const theorySection = document.getElementById('modal-theory-section');
-      const miscHeading = document.getElementById('modal-misconception-heading');
-      const drillHeading = document.getElementById('modal-drill-heading');
 
       if (word.theoryCompare) {
         theoryBadge.classList.remove('hidden');
@@ -1574,18 +1495,19 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
         document.getElementById('modal-theory-trad').textContent = word.theoryCompare.traditional;
         document.getElementById('modal-theory-mod').textContent = word.theoryCompare.modern;
         document.getElementById('modal-theory-verdict').textContent = word.theoryCompare.verdict;
-        miscHeading.textContent = '⑤【注意】真面目な人ほどハマる勘違い';
-        drillHeading.textContent = '⑥【処方箋ドリル・実戦チェック】今日やるべき1つの行動';
+
       } else {
         theoryBadge.classList.add('hidden');
         theorySection.classList.add('hidden');
-        miscHeading.textContent = '④【注意】真面目な人ほどハマる勘違い';
-        drillHeading.textContent = '⑤【処方箋ドリル・実戦チェック】今日やるべき1つの行動';
+
       }
 
       document.getElementById('modal-symptoms').innerHTML = word.symptoms.map(s =>
         `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-dirt text-ink-sub">${s}</span>`
       ).join('');
+      const noteEl = document.getElementById('modal-note');
+      noteEl.textContent = word.note || '';
+      noteEl.classList.toggle('hidden', !word.note);
 
       // 図がない語・描けない種類・図の処理が読めないときは、図の欄を丸ごと出さない
       const canDraw = typeof generateDiagramSVG === 'function'
@@ -1626,7 +1548,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
         if (!relWord) return '';
         return `
           <button onclick="openDetailModal('${relWord.id}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-dirt hover:bg-ground-light text-xs font-bold text-ink border border-dirt-dark transition">
-            <span class="text-[10px] text-ground">${relWord.category}</span>
+            <span class="text-[10px] text-ground">${categoryLabel(relWord.category)}</span>
             <span>「${relWord.title}」</span>
             <span class="text-ink-muted">→</span>
           </button>
@@ -1861,11 +1783,11 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
      */
     function openProgressModal() {
       const categories = [
-        { name: '打者編', key: '打者', target: 100 },
-        { name: '投手編', key: '投手', target: 100 },
-        { name: '守備編', key: '守備', target: 80 },
-        { name: '走塁編', key: '走塁', target: 60 },
-        { name: '守備位置＆実戦戦術編', keys: ['守備位置', '実戦戦術'], target: 60 }
+        { name: '打撃', key: '打者', target: 100 },
+        { name: '投球', key: '投手', target: 100 },
+        { name: '守備', key: '守備', target: 80 },
+        { name: '走塁', key: '走塁', target: 60 },
+        { name: '守備位置・戦術', keys: ['守備位置', '実戦戦術'], target: 60 }
       ];
       const container = document.getElementById('progress-bars-container');
       container.innerHTML = categories.map(cat => {
@@ -1920,7 +1842,7 @@ header :focus-visible,.bd-on-green:focus-visible{outline-color:#fff}
   </script>
   <footer class="bd-foot">
     <p class="bd-data">※見返すカード・完了の印・絞り込みは、この端末のブラウザに保存し、外部のサーバーへは送りません。保存できなかったときは、画面でお知らせします。</p>
-    <div id="dt-series" data-version="1.10"></div>
+    <div id="dt-series" data-version="1.11"></div>
   </footer>
   <script src="/shared/series.js" defer></script>
 </body>

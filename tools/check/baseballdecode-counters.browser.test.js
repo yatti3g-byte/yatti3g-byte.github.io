@@ -121,7 +121,8 @@ test("BaseballDecode category and theory counts follow the other filters", async
       // 初期表示：全体の内訳と収録総数
       await check("初期表示");
 
-      // ポジションで絞ると数字が変わる
+      // ポジションで絞ると数字が変わる（ポジションとレイヤーは「絞り込み」の中）
+      await page.locator("#filter-toggle-btn").click();
       await page.locator('.role-pill[data-role="捕手"]').click();
       await page.waitForTimeout(100);
       filters.role = "捕手";
