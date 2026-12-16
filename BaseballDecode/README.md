@@ -110,7 +110,7 @@ links: { tapscorebook: ['sacrifice-bunt'] },
 ```sh
 cd tools/check
 npm run check
-node --test baseballdecode-words.browser.test.js baseballdecode-counters.browser.test.js baseballdecode-split.browser.test.js baseballdecode.browser.test.js bd-coachsync.browser.test.js cross-links.browser.test.js
+node --test baseballdecode-words.browser.test.js baseballdecode-counters.browser.test.js baseballdecode-search.browser.test.js baseballdecode-split.browser.test.js baseballdecode.browser.test.js bd-coachsync.browser.test.js cross-links.browser.test.js
 ```
 
 - `baseballdecode-words.browser.test.js`：必須項目・id の重なり・`relatedIds` の実在・
@@ -118,6 +118,8 @@ node --test baseballdecode-words.browser.test.js baseballdecode-counters.browser
 安全の文・直接URL・カード共有を確かめます。
 - `baseballdecode-counters.browser.test.js`：部門ボタンと理論トグルの候補数が
 絞り込みを反映することと、「前進守備」「バント守備」の検索を確かめます。
+- `baseballdecode-search.browser.test.js`：検索が題名だけでなくカード本文
+（理由・よくある勘違い・理論比較・ドリルの手順と目安・図の説明・出典）にも当たることを確かめます。
 - `baseballdecode-split.browser.test.js`：`data/` のファイルや `diagrams.js` を
 読めなくしたときの、知らせと本文の表示を確かめます。
 - `baseballdecode.browser.test.js`：当日チェックの日付の切り替わりを確かめます。
