@@ -379,7 +379,7 @@ svg{display:block}
       <div class="bd-head-name">
         <h1>BaseballDecode<span class="bd-series-name">DugoutTools</span></h1>
       </div>
-      <button type="button" class="bd-head-count" onclick="openProgressModal()" aria-label="収録の予定を見る"><span id="total-count-badge">74</span>語</button>
+      <button type="button" class="bd-head-count" onclick="openProgressModal()" aria-label="収録の予定を見る"><span id="total-count-badge">90</span>語</button>
       <a class="bd-help-link" href="./help.html">使い方</a>
     </div>
     <p class="bd-head-lead">指導の言葉を、体の動きと練習に訳す野球用語辞典</p>
@@ -419,13 +419,13 @@ svg{display:block}
 
       <!-- 分野（6部門）。表示名は CATEGORY_LABELS、data-cat は語の category の値 -->
       <div class="bd-chiprow no-scrollbar" role="group" aria-label="分野">
-        <button onclick="setCategory('すべて')" data-cat="すべて" class="cat-pill bd-chip">すべて <span id="cat-count-all" class="bd-chip-n">74</span></button>
-        <button onclick="setCategory('打者')" data-cat="打者" class="cat-pill bd-chip">打撃 <span id="cat-count-bat" class="bd-chip-n">11</span></button>
-        <button onclick="setCategory('投手')" data-cat="投手" class="cat-pill bd-chip">投球 <span id="cat-count-pit" class="bd-chip-n">15</span></button>
-        <button onclick="setCategory('守備')" data-cat="守備" class="cat-pill bd-chip">守備 <span id="cat-count-fld" class="bd-chip-n">14</span></button>
+        <button onclick="setCategory('すべて')" data-cat="すべて" class="cat-pill bd-chip">すべて <span id="cat-count-all" class="bd-chip-n">90</span></button>
+        <button onclick="setCategory('打者')" data-cat="打者" class="cat-pill bd-chip">打撃 <span id="cat-count-bat" class="bd-chip-n">12</span></button>
+        <button onclick="setCategory('投手')" data-cat="投手" class="cat-pill bd-chip">投球 <span id="cat-count-pit" class="bd-chip-n">21</span></button>
+        <button onclick="setCategory('守備')" data-cat="守備" class="cat-pill bd-chip">守備 <span id="cat-count-fld" class="bd-chip-n">18</span></button>
         <button onclick="setCategory('走塁')" data-cat="走塁" class="cat-pill bd-chip">走塁 <span id="cat-count-run" class="bd-chip-n">8</span></button>
-        <button onclick="setCategory('守備位置')" data-cat="守備位置" class="cat-pill bd-chip">守備位置 <span id="cat-count-pos" class="bd-chip-n">13</span></button>
-        <button onclick="setCategory('実戦戦術')" data-cat="実戦戦術" class="cat-pill bd-chip">戦術 <span id="cat-count-tac" class="bd-chip-n">13</span></button>
+        <button onclick="setCategory('守備位置')" data-cat="守備位置" class="cat-pill bd-chip">守備位置 <span id="cat-count-pos" class="bd-chip-n">17</span></button>
+        <button onclick="setCategory('実戦戦術')" data-cat="実戦戦術" class="cat-pill bd-chip">戦術 <span id="cat-count-tac" class="bd-chip-n">14</span></button>
       </div>
 
       <!-- そのほかの絞り込み（自分のポジション・レイヤー・昔と今）。ふだんは閉じておく -->
@@ -464,7 +464,7 @@ svg{display:block}
         <label class="bd-filter-check">
           <input id="theory-only-checkbox" type="checkbox" onchange="toggleTheoryFilter(this.checked)" class="w-4 h-4 accent-[#285C43]">
           <span>昔と今の考え方の比較があるカードだけ</span>
-          <span id="theory-count-label" class="bd-chip-n">28語</span>
+          <span id="theory-count-label" class="bd-chip-n">34語</span>
         </label>
       </div>
     </section>
@@ -1842,7 +1842,7 @@ svg{display:block}
   </script>
   <footer class="bd-foot">
     <p class="bd-data">※見返すカード・完了の印・絞り込みは、この端末のブラウザに保存し、外部のサーバーへは送りません。保存できなかったときは、画面でお知らせします。</p>
-    <div id="dt-series" data-version="1.12"></div>
+    <div id="dt-series" data-version="1.13"></div>
   </footer>
   <script src="/shared/series.js" defer></script>
 </body>
