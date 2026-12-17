@@ -527,7 +527,7 @@ svg{display:block}
         </svg>
       </div>
       <p id="empty-state-title" class="text-sm font-bold text-ink">該当する用語が見つかりませんでした</p>
-      <p id="empty-state-desc" class="text-xs text-ink-sub mt-1">別のキーワードで検索するか、カテゴリーを「すべて」に戻してください。</p>
+      <p id="empty-state-desc" class="text-xs text-ink-sub mt-1">別の言葉で検索するか、分野と絞り込みを「すべて」に戻してください。</p>
       <button onclick="resetAllFilters()" class="mt-4 inline-flex items-center px-4 py-2 rounded-xl bg-ground text-white text-xs font-bold shadow-sm hover:bg-ground-dark transition">
         すべての用語を表示する
       </button>
@@ -629,7 +629,7 @@ svg{display:block}
             </div>
           </section>
 
-          <!-- ⑥ 【処方箋ドリル・実戦チェック】今日やるべき1つのアクション -->
+          <!-- 今日やる練習 -->
           <section class="border-2 border-ground rounded-xl overflow-hidden shadow-sm">
             <div class="bg-ground text-white px-4 py-2.5">
               <span id="modal-drill-heading" class="text-xs font-bold tracking-wide">今日やる練習</span>
@@ -656,7 +656,7 @@ svg{display:block}
             </div>
           </section>
 
-          <!-- アクションボタン：見返す（ピン留め） & 今日の完了 -->
+          <!-- アクションボタン：見返す & 今日の確認 -->
           <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
             <button id="modal-pin-btn" onclick="togglePinFromModal()" class="flex-1 py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition shadow-sm border">
             </button>
@@ -1179,14 +1179,14 @@ svg{display:block}
       return true;
     }
 
-    // 検索の対象は、題名・翻訳・悩み・部門・役割に加えて、カード本文の文字
+    // 検索の対象は、題名・翻訳・悩み・部門（データの値と画面の表示名）・役割に加えて、カード本文の文字
     // （理由・よくある勘違い・理論比較・ドリルの手順と目安・図の説明・出典）。
     // 関連する語の題名や id など、その語自身の本文でないものは対象にしない
     function searchText(word) {
       const theory = word.theoryCompare || {};
       const drill = word.drill || {};
       return [
-        word.title, word.translation, word.category,
+        word.title, word.translation, word.category, categoryLabel(word.category),
         ...(word.symptoms || []), ...(word.roles || []),
         ...(word.why || []), word.misconception,
         theory.traditional, theory.modern, theory.verdict,
@@ -1259,7 +1259,7 @@ svg{display:block}
         }
       } else if (state.activeTab === 'symptom') {
         statusText.textContent = state.selectedSymptom
-          ? `「${state.selectedSymptom}」の原因と処方箋：${filtered.length} 語`
+          ? `「${state.selectedSymptom}」に関係する語：${filtered.length} 語`
           : `すべての悩み・場面に対応：${filtered.length} 語`;
       } else {
         statusText.textContent = `${filtered.length} 語を表示中`;
@@ -1270,10 +1270,10 @@ svg{display:block}
         emptyState.classList.remove('hidden');
         if (state.activeTab === 'pinned') {
           document.getElementById('empty-state-title').textContent = '「見返すカード」はまだ登録されていません';
-          document.getElementById('empty-state-desc').textContent = '気になる用語や戦術を開いて「見返す（ピン留め）」を押すと、いつでも見返せるリストに保存されます。';
+          document.getElementById('empty-state-desc').textContent = 'カードの「見返す」を押すと、ここに保存されます。';
         } else {
           document.getElementById('empty-state-title').textContent = '該当するカードが見つかりませんでした';
-          document.getElementById('empty-state-desc').textContent = '別のキーワードで検索するか、役割・カテゴリーの絞り込みをリセットしてください。';
+          document.getElementById('empty-state-desc').textContent = '別の言葉で検索するか、分野と絞り込みを「すべて」に戻してください。';
         }
         return;
       }

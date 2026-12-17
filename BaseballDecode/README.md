@@ -98,7 +98,7 @@ links: { tapscorebook: ['sacrifice-bunt'] },
 
 ## 図について
 
-- 図はなくても出せます。`diagramType` がない語は、詳細で「②」の欄が出ません。
+- 図はなくても出せます。`diagramType` がない語は、詳細で「図で見る」の欄が出ません。
 - 図を足すときは、`diagrams.js` の `generateDiagramSVG`（左右2分割の比較図）か
 `generateDiamondDiagram`（ダイヤモンド俯瞰図）に種類を足し、
 `window.BD_DIAGRAM_TYPES` の一覧にも同じ名前を足してください。

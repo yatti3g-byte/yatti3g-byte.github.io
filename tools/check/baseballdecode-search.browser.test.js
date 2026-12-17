@@ -10,11 +10,15 @@ import { startServer } from "./server.mjs";
 
 const ROOT = new URL("../../", import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1");
 
+// 分野の画面の表示名（index.html の CATEGORY_LABELS と同じ）。表示名でも検索で当たる
+const CATEGORY_LABELS = { "打者": "打撃", "投手": "投球", "守備": "守備", "走塁": "走塁",
+  "守備位置": "守備位置", "実戦戦術": "戦術" };
+
 // 検索の対象になる文字（その語自身の本文。関連する語の題名や id は入れない）
 function searchText(word) {
   const theory = word.theoryCompare || {};
   return [
-    word.title, word.translation, word.category,
+    word.title, word.translation, word.category, CATEGORY_LABELS[word.category],
     ...word.symptoms, ...word.roles,
     ...word.why, word.misconception,
     theory.traditional, theory.modern, theory.verdict,
@@ -63,8 +67,18 @@ test("BaseballDecode search also matches card body text", async function () {
         return labels.map((label) => label.replace(/^「/, "").replace(/」の詳細を開く$/, ""));
       };
 
+      // 分野の表示名で検索すると、その分野の語はすべて出る
+      for (const [cat, label] of Object.entries(CATEGORY_LABELS)) {
+        await page.locator("#search-input").fill(label);
+        await page.waitForTimeout(100);
+        const shown = new Set(await cardTitles());
+        const missing = words.filter((w) => w.category === cat && !shown.has(w.title)).map((w) => w.title);
+        assert.deepEqual(missing, [], "検索「" + label + "」で分野の語が出ていません");
+      }
+
       // 既存の検索語と、本文でしか見つからない検索語の両方を比べる
-      const queries = ["前進守備", "バント守備", "本塁優先", "股関節から", "公認野球規則", "併殺"];
+      const queries = ["前進守備", "バント守備", "本塁優先", "股関節から", "公認野球規則", "併殺",
+        "打撃", "投球", "戦術"];
       for (const query of queries) {
         const expected = words
           .filter((w) => searchText(w).includes(query.toLowerCase()))
