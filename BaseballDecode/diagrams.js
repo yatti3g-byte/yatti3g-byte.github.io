@@ -676,10 +676,18 @@
         <text x="${x}" y="${y + 3}" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="bold">${label}</text>
       `;
 
-      const badge = (x, y, text, bg = '#22252A') => `
-        <rect x="${x - 54}" y="${y - 9}" width="108" height="17" rx="4" fill="${bg}"/>
-        <text x="${x}" y="${y + 3}" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="bold">${text}</text>
+      // 文字の帯。幅は文字数に合わせる（全角は約8.5px、半角は約5.5pxと見て
+      // 左右に8pxずつ余白、最小108px）。図の外へはみ出すときは中心を内側へずらす
+      const badge = (x, y, text, bg = '#22252A') => {
+        let textWidth = 0;
+        for (const ch of text) textWidth += ch.codePointAt(0) > 0xFF ? 8.5 : 5.5;
+        const width = Math.max(108, Math.ceil(textWidth) + 16);
+        const cx = Math.min(Math.max(x, width / 2 + 2), 398 - width / 2);
+        return `
+        <rect class="bd-badge" x="${cx - width / 2}" y="${y - 9}" width="${width}" height="17" rx="4" fill="${bg}"/>
+        <text class="bd-badge-text" x="${cx}" y="${y + 3}" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="bold">${text}</text>
       `;
+      };
 
       let overlay = '';
 
