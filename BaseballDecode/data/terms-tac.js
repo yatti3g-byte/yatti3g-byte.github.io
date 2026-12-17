@@ -194,9 +194,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
           reps: '6本',
           goal: '緊迫した場面でも全員が「なぜそこに立っているか」を理解し、迷いなくプレーできれば勝率が上がる。'
         },
-        relatedIds: ['pos-002', 'pos-004', 'pos-005', 'fld-008'],
-        diagramType: 'pos-halfway',
-        diagramCaption: '【終盤1点勝負の隊形】1アウト三塁は内野が前、2アウト二塁は内野が定位置で外野が前に寄ります。'
+        relatedIds: ['pos-002', 'pos-004', 'pos-005', 'fld-008']
       },
       {
         id: 'tac-008',
