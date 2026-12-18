@@ -290,7 +290,9 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
           reps: '場面カード 8枚',
           goal: '合図と走者の動きを見て、三塁手と遊撃手が連動して位置を決められれば合格です。'
         },
-        relatedIds: ['tac-005', 'pos-006', 'fld-008', 'run-003']
+        relatedIds: ['tac-005', 'pos-006', 'fld-008', 'run-003'],
+        diagramType: 'pos-third-pickoff',
+        diagramCaption: '三塁手は、牽制の合図がないときは三遊間寄りの定位置で打球に備え、合図が出たときだけ三塁ベースへ入ります。三塁走者はファウル側にリードを取ります。'
       },
       {
         id: 'pos-011',
@@ -319,7 +321,9 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
           reps: '場面カード 8枚',
           goal: '打球と送球先を見て、左翼手が迷わずカバー先を決められれば合格です。'
         },
-        relatedIds: ['pos-007', 'pos-004', 'fld-008', 'tac-009']
+        relatedIds: ['pos-007', 'pos-004', 'fld-008', 'tac-009'],
+        diagramType: 'pos-left-backup',
+        diagramCaption: '三塁へ送球が来る場面では、左翼手が三塁の後ろ、送球の延長線上へ走ります。送球が逸れても止めれば、走者の本塁生還を防げます。'
       },
       {
         id: 'pos-012',
@@ -348,7 +352,9 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
           reps: '場面カード 8枚',
           goal: '場面を見て一塁手が役を決め、直線上に立って捕手の声に反応できれば合格です。'
         },
-        relatedIds: ['fld-006', 'tac-009', 'pos-009', 'fld-008']
+        relatedIds: ['fld-006', 'tac-009', 'pos-009', 'fld-008'],
+        diagramType: 'pos-first-cutoff',
+        diagramCaption: '右翼手から本塁への返球線上に一塁手が入り、切る・通すは捕手の声に従います。空いた一塁には二塁手が入ります。'
       },
       {
         id: 'pos-013',
@@ -377,7 +383,9 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
           reps: '場面カード 8枚',
           goal: '打球と走者を見て、遊撃手が迷わずカバー先を決められれば合格です。'
         },
-        relatedIds: ['fld-008', 'pos-003', 'tac-009', 'tac-001']
+        relatedIds: ['fld-008', 'pos-003', 'tac-009', 'tac-001'],
+        diagramType: 'pos-short-cover',
+        diagramCaption: '左翼手から三塁への返球線上に遊撃手が入ります。切る・通すは、三塁手や捕手の声に従います。'
       },
       {
         id: 'pos-014',
@@ -406,7 +414,9 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
           reps: '場面カード 8枚',
           goal: '打球と走者を見て、二塁手が迷わずカバー先を決められれば合格です。'
         },
-        relatedIds: ['pos-013', 'fld-008', 'pos-003', 'pos-012', 'tac-001']
+        relatedIds: ['pos-013', 'fld-008', 'pos-003', 'pos-012', 'tac-001'],
+        diagramType: 'pos-second-cover',
+        diagramCaption: '三塁側のゴロを遊撃手が追う場面では、二塁手が二塁ベースへ入ります。どちらが入るかは声を出して伝えます。'
       },
       {
         id: 'pos-015',
@@ -435,7 +445,9 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
           reps: '場面カード 8枚',
           goal: '打球と送球先を見て、右翼手が迷わずカバー先を決められれば合格です。'
         },
-        relatedIds: ['pos-007', 'pos-011', 'pos-004', 'fld-008', 'tac-009']
+        relatedIds: ['pos-007', 'pos-011', 'pos-004', 'fld-008', 'tac-009'],
+        diagramType: 'pos-right-backup',
+        diagramCaption: '内野から一塁へ送球が来る場面では、右翼手が一塁の後ろ、送球の延長線上へ走ります。アウトカウントに関係なく毎回行います。'
       },
       {
         id: 'pos-016',
@@ -464,7 +476,9 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
           reps: '場面カード 8枚',
           goal: '打球と送球先を見て、中堅手が迷わずカバー先と担当を決められれば合格です。'
         },
-        relatedIds: ['pos-004', 'pos-011', 'pos-015', 'pos-007', 'tac-009']
+        relatedIds: ['pos-004', 'pos-011', 'pos-015', 'pos-007', 'tac-009'],
+        diagramType: 'pos-center-backup',
+        diagramCaption: '捕手から二塁へ送球が来る場面では、中堅手が二塁の後ろ、送球の延長線上へ寄ります。送球が逸れても止めれば、走者の三塁進塁を防げます。'
       },
       {
         id: 'pos-017',
@@ -493,6 +507,8 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
           reps: '歩きと軽い走りで 6回',
           goal: '打球と同時に走り出し、走りながら送球を受けてベースの内側の角を踏み、内野側へ抜けられれば合格です。'
         },
-        relatedIds: ['fld-008', 'pos-015', 'pos-007', 'pos-006']
+        relatedIds: ['fld-008', 'pos-015', 'pos-007', 'pos-006'],
+        diagramType: 'pos-pitcher-first-cover',
+        diagramCaption: '投手は一塁線の本塁寄りへ向かい、最後は線に沿って走ってベースの内側の角を踏み、内野側へ抜けます。一塁手は打球を追います。'
       }
 ]);

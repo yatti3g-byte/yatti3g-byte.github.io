@@ -104,6 +104,17 @@ links: { tapscorebook: ['sacrifice-bunt'] },
 `window.BD_DIAGRAM_TYPES` の一覧にも同じ名前を足してください。
 一覧にない名前を `diagramType` に書くと、テストで失敗します（書きまちがい検出のため）。
 
+### 図の言葉の決まり（新しい図）
+
+将来の多言語化のため、新しい図は次の決まりに従います（今ある図は対象外です）。
+
+- 図の中の言葉は、`diagrams.js` の対応表 `DIAGRAM_LABELS` に置き、関数 `L(key)` で取ります。
+今は日本語（`ja`）だけを使います。表にない key を使うと key がそのまま出て、
+`window.BD_DIAGRAM_MISSING_LABELS` に記録され、テストで失敗します。
+- 図の中の文字は、選手の記号（`L('P')`、`L('SS')`、`L('R3')` など）と、
+帯（badge）の短い言葉（全角12文字以内）だけにします。図の中に日本語を直接書きません。
+- 説明は図の中に書かず、語の `diagramCaption` に書きます。
+
 ## 足したら確かめること
 
 `tools/check` で次を実行します（`npm run test` 全体でも同じテストが動きます）。

@@ -1,4 +1,37 @@
 // BaseballDecode の図（SVG）の処理。generateDiagramSVG と generateDiamondDiagram。
+
+    // 図の中の言葉の対応表（将来の多言語化のため）。
+    // 新しい図の中の文字は、選手の記号と帯の短い言葉（全角12文字以内）だけにし、
+    // すべて L(key) から取る。図の中に日本語を直接書かない。
+    // 説明は図の中に書かず、語の diagramCaption に書く。
+    const DIAGRAM_LABELS = {
+      ja: {
+        P: '投', C: '捕', '1B': '一', '2B': '二', '3B': '三', SS: '遊',
+        LF: '左', CF: '中', RF: '右', R1: 'R1', R2: 'R2', R3: 'R3',
+        'badge.posThirdPickoff': '合図のときだけ入る',
+        'badge.posLeftBackup': '三塁送球の後ろへ',
+        'badge.posFirstCutoff': '右翼と本塁を結ぶ線上',
+        'badge.posShortCover': '左翼と三塁を結ぶ線上',
+        'badge.posSecondCover': '三塁側のゴロは二塁へ',
+        'badge.posRightBackup': '一塁送球の後ろへ',
+        'badge.posCenterBackup': '二塁送球の後ろへ',
+        'badge.posPitcherFirstCover': '線の手前から線に沿って'
+      }
+    };
+
+    // 対応表にない key を使ったら、key をそのまま出し、ここに記録する
+    // （テストで、言葉が表にそろっていることを確かめるため）
+    window.BD_DIAGRAM_MISSING_LABELS = [];
+
+    function L(key) {
+      const labels = DIAGRAM_LABELS.ja;
+      if (Object.prototype.hasOwnProperty.call(labels, key)) return labels[key];
+      if (!window.BD_DIAGRAM_MISSING_LABELS.includes(key)) {
+        window.BD_DIAGRAM_MISSING_LABELS.push(key);
+      }
+      return key;
+    }
+
     /**
      * =========================================================================
      * カスタムSVG図解ジェネレーター（全32語対応：NG/OK比較図 ＆ ダイヤモンド俯瞰図）
@@ -8,6 +41,8 @@
       // ダイヤモンド俯瞰図（守備位置・実戦戦術・守備連動・コーチャー・挟殺用）
       const diamondDiagrams = [
         'pos-base', 'pos-halfway', 'pos-dp', 'pos-outfield', 'pos-catcher-forward', 'pos-nohold', 'pos-backup-matrix',
+        'pos-third-pickoff', 'pos-left-backup', 'pos-first-cutoff', 'pos-short-cover',
+        'pos-second-cover', 'pos-right-backup', 'pos-center-backup', 'pos-pitcher-first-cover',
         'tac-bunt', 'tac-1st3rd', 'tac-hitandrun', 'tac-pickoff-play', 'tac-3bcoach', 'tac-relay', 'tac-1st3rd-rundown',
         'fld-infield-link', 'run-1bcoach', 'run-rundown'
       ];
@@ -689,6 +724,21 @@
       `;
       };
 
+      // 送球（実線＋矢印）と、走る道（点線＋矢印）
+      const arrow = (x1, y1, x2, y2, color, dashed) => {
+        const angle = Math.atan2(y2 - y1, x2 - x1);
+        const backX = x2 - Math.cos(angle) * 9;
+        const backY = y2 - Math.sin(angle) * 9;
+        const sideX = Math.cos(angle + Math.PI / 2) * 4;
+        const sideY = Math.sin(angle + Math.PI / 2) * 4;
+        return `
+        <line x1="${x1}" y1="${y1}" x2="${backX.toFixed(1)}" y2="${backY.toFixed(1)}" stroke="${color}" stroke-width="2.5"${dashed ? ' stroke-dasharray="4 3"' : ''}/>
+        <polygon points="${x2},${y2} ${(backX + sideX).toFixed(1)},${(backY + sideY).toFixed(1)} ${(backX - sideX).toFixed(1)},${(backY - sideY).toFixed(1)}" fill="${color}"/>
+      `;
+      };
+      const throwLine = (x1, y1, x2, y2, color = '#285C43') => arrow(x1, y1, x2, y2, color, false);
+      const runLine = (x1, y1, x2, y2, color = '#1E4E8C') => arrow(x1, y1, x2, y2, color, true);
+
       let overlay = '';
 
       switch (type) {
@@ -877,6 +927,99 @@
             ${badge(200, 146, 'ボールが離れた瞬間に切り返し3往復以上粘る', '#C93B3B')}
           `;
           break;
+
+        // ここから下の図は、図の言葉の決まりに従い、文字はすべて L(key) から取る
+        case 'pos-third-pickoff':
+          overlay = `
+            ${player(112, 116, L('R3'), '#B86B11')}
+            ${player(200, 104, L('P'))} ${player(174, 62, L('SS'))}
+            ${runLine(144, 86, 134, 96)}
+            ${player(150, 82, L('3B'), '#1E4E8C')}
+            ${badge(200, 140, L('badge.posThirdPickoff'), '#1E4E8C')}
+          `;
+          break;
+
+        case 'pos-left-backup':
+          overlay = `
+            ${throwLine(164, 66, 134, 96)}
+            <line x1="128" y1="102" x2="90" y2="138" stroke="#C93B3B" stroke-width="2" stroke-dasharray="4 3"/>
+            <path d="M 112 42 Q 82 88 86 128" fill="none" stroke="#1E4E8C" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <polygon points="86,138 81,129 91,129" fill="#1E4E8C"/>
+            ${player(170, 62, L('SS'))} ${player(140, 94, L('3B'))}
+            ${player(86, 146, L('LF'), '#1E4E8C')}
+            ${badge(292, 154, L('badge.posLeftBackup'), '#1E4E8C')}
+          `;
+          break;
+
+        case 'pos-first-cutoff':
+          overlay = `
+            ${throwLine(292, 40, 206, 152)}
+            ${player(298, 32, L('RF'))}
+            ${player(247, 98, L('1B'), '#1E4E8C')}
+            ${player(268, 90, L('2B'), '#1E4E8C')}
+            ${player(200, 166, L('C'), '#C93B3B')}
+            ${badge(102, 154, L('badge.posFirstCutoff'), '#1E4E8C')}
+          `;
+          break;
+
+        case 'pos-short-cover':
+          overlay = `
+            ${throwLine(114, 42, 126, 94)}
+            ${runLine(158, 60, 132, 68)}
+            ${player(112, 34, L('LF'))}
+            ${player(121, 71, L('SS'), '#1E4E8C')}
+            ${player(140, 96, L('3B'))}
+            ${badge(292, 154, L('badge.posShortCover'), '#1E4E8C')}
+          `;
+          break;
+
+        case 'pos-second-cover':
+          overlay = `
+            <circle cx="136" cy="86" r="4" fill="#FFFFFF" stroke="#22252A" stroke-width="1.5"/>
+            ${runLine(158, 72, 144, 82, '#C93B3B')}
+            ${runLine(234, 62, 212, 55)}
+            ${player(166, 64, L('SS'), '#C93B3B')}
+            ${player(242, 64, L('2B'), '#1E4E8C')}
+            ${player(138, 108, L('3B'))}
+            ${badge(200, 140, L('badge.posSecondCover'), '#1E4E8C')}
+          `;
+          break;
+
+        case 'pos-right-backup':
+          overlay = `
+            ${throwLine(176, 66, 262, 98)}
+            <line x1="272" y1="102" x2="312" y2="118" stroke="#C93B3B" stroke-width="2" stroke-dasharray="4 3"/>
+            <path d="M 288 42 Q 322 76 320 112" fill="none" stroke="#1E4E8C" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <polygon points="319,122 314,113 324,113" fill="#1E4E8C"/>
+            ${player(168, 62, L('SS'))} ${player(262, 92, L('1B'))}
+            ${player(318, 130, L('RF'), '#1E4E8C')}
+            ${badge(102, 154, L('badge.posRightBackup'), '#1E4E8C')}
+          `;
+          break;
+
+        case 'pos-center-backup':
+          overlay = `
+            ${throwLine(200, 156, 200, 62)}
+            <line x1="200" y1="52" x2="200" y2="30" stroke="#C93B3B" stroke-width="2" stroke-dasharray="4 3"/>
+            ${runLine(236, 34, 211, 23)}
+            ${player(200, 166, L('C'), '#C93B3B')}
+            ${player(216, 56, L('2B'))}
+            ${player(200, 20, L('CF'), '#1E4E8C')}
+            ${badge(292, 154, L('badge.posCenterBackup'), '#1E4E8C')}
+          `;
+          break;
+
+        case 'pos-pitcher-first-cover':
+          overlay = `
+            <circle cx="264" cy="60" r="4" fill="#FFFFFF" stroke="#22252A" stroke-width="1.5"/>
+            ${runLine(252, 70, 260, 64, '#285C43')}
+            <path d="M 206 110 Q 234 124 254 116 L 269 104 L 261 92" fill="none" stroke="#1E4E8C" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <polygon points="259,88 256,97 265,96" fill="#1E4E8C"/>
+            ${player(200, 104, L('P'), '#1E4E8C')}
+            ${player(246, 76, L('1B'))}
+            ${badge(102, 154, L('badge.posPitcherFirstCover'), '#1E4E8C')}
+          `;
+          break;
       }
 
       return `
@@ -901,5 +1044,7 @@ window.BD_DIAGRAM_TYPES = [
   'pos-dp', 'pos-outfield', 'pos-catcher-forward', 'pos-nohold',
   'pos-backup-matrix', 'tac-bunt', 'tac-1st3rd', 'tac-hitandrun',
   'tac-pickoff-play', 'tac-3bcoach', 'tac-relay', 'tac-1st3rd-rundown',
-  'fld-infield-link', 'run-1bcoach', 'run-rundown'
+  'fld-infield-link', 'run-1bcoach', 'run-rundown',
+  'pos-third-pickoff', 'pos-left-backup', 'pos-first-cutoff', 'pos-short-cover',
+  'pos-second-cover', 'pos-right-backup', 'pos-center-backup', 'pos-pitcher-first-cover'
 ];
