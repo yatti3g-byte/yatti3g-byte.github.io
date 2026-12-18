@@ -75,3 +75,54 @@ test("BaseballDecode diagram badge text fits inside its band", async function ()
     server.close();
   }
 });
+
+test("BaseballDecode diagram labels all come from the label table", async function () {
+  const server = await startServer(ROOT);
+  const origin = "http://127.0.0.1:" + server.address().port;
+  const browser = await chromium.launch();
+  try {
+    const context = await browser.newContext({
+      viewport: { width: 375, height: 812 },
+      reducedMotion: "reduce",
+      timezoneId: "Asia/Tokyo"
+    });
+    const errors = [];
+    context.on("page", (page) => page.on("pageerror", (e) => errors.push(e.message)));
+    await context.route("**/*", async (route) => {
+      const url = route.request().url();
+      if (url.startsWith(origin) || url.startsWith("data:") || url.startsWith("blob:")) {
+        return route.continue();
+      }
+      return route.abort();
+    });
+    const page = await context.newPage();
+    try {
+      await page.goto(origin + "/BaseballDecode/");
+      await page.waitForTimeout(300);
+      const result = await page.evaluate(() => {
+        const host = document.createElement("div");
+        document.body.appendChild(host);
+        let drawn = 0;
+        for (const type of window.BD_DIAGRAM_TYPES) {
+          host.innerHTML = generateDiagramSVG(type);
+          if (host.querySelector("svg")) drawn++;
+        }
+        host.remove();
+        return {
+          drawn,
+          total: window.BD_DIAGRAM_TYPES.length,
+          missing: window.BD_DIAGRAM_MISSING_LABELS
+        };
+      });
+      assert.equal(result.drawn, result.total, "描けない図の種類があります");
+      assert.deepEqual(result.missing, [],
+        "対応表にない図の言葉があります: " + result.missing.join(", "));
+      assert.deepEqual(errors, [], "ページでエラーが出ています");
+    } finally {
+      await context.close();
+    }
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});
