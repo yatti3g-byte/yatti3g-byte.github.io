@@ -297,7 +297,11 @@ test("BaseballDecode terms link back only where the table says", async function 
           : [], w.id + " の PitchCount リンク");
       }
       // 悩みの画面の安全の文の下にも PitchCount リンク
-      await page.evaluate(() => { closeDetailModal(); switchTab("symptom"); });
+      await page.evaluate(() => closeDetailModal());
+      // 閉じる操作は積んだ履歴の分だけ戻るため、閉じ終わるまで待つ
+      await page.waitForFunction(() => location.hash === ""
+        && document.getElementById("detail-modal").classList.contains("hidden"));
+      await page.evaluate(() => switchTab("symptom"));
       await page.waitForTimeout(100);
       const symptom = page.locator("#panel-symptom .bd-cross-links a");
       assert.equal(await symptom.count(), 1);
