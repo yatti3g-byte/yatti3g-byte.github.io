@@ -241,6 +241,9 @@ test("BaseballDecode every word detail opens with a diagram or no diagram sectio
       assert.equal(noDiagram.drillName, noDiagram.expectedDrillName,
         "diagramType がない語でドリルが出ていません");
       await page.evaluate(() => closeDetailModal());
+      // 閉じる操作は積んだ履歴の分だけ戻るため、# が消えるまで待つ
+      await page.waitForFunction(() => location.hash === ""
+        && document.getElementById("detail-modal").classList.contains("hidden"));
       assert.equal(await page.evaluate(() => location.hash), "", "閉じたら # が消えていません");
 
       // d. 悩み・場面の画面にも安全の文がある
@@ -287,7 +290,8 @@ test("BaseballDecode opens a word directly from the URL hash", async function ()
       assert.match(await page.evaluate(() => location.hash), /^#[a-z]+-\d+$/,
         "カードを開いても URL が #<id> になっていません");
       await page.keyboard.press("Escape");
-      await page.waitForTimeout(100);
+      await page.waitForFunction(() => location.hash === ""
+        && document.getElementById("detail-modal").classList.contains("hidden"));
       assert.equal(await page.evaluate(() => location.hash), "", "Esc で閉じたら # が消えていません");
 
       // 開いたまま hashchange でも開く・閉じる

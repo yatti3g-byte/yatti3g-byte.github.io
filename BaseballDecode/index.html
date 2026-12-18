@@ -1469,14 +1469,22 @@ svg{display:block}
           "runner-out-on-base": "牽制アウト・盗塁失敗"
     };
 
-    function openDetailModal(wordId) {
+    function openDetailModal(wordId, options) {
       const word = WORDS_DATA.find(w => w.id === wordId);
       if (!word) return;
-      if (document.getElementById('detail-modal').classList.contains('hidden')) rememberFocus();
+      const modalWasHidden = document.getElementById('detail-modal').classList.contains('hidden');
+      if (modalWasHidden) rememberFocus();
+
+      // カードを開く・関連語へ移るときは履歴を1つ積み、ブラウザの「戻る」で
+      // 前の画面・前のカードに戻れるようにする。履歴の移動（戻る・進む）や
+      // #<id> の直接表示で開くときは積まない（options.history === 'none'）
+      if ((!options || options.history !== 'none')
+        && (modalWasHidden || state.currentModalWordId !== wordId)) {
+        pushDetailHistory(wordId);
+      }
 
       state.currentModalWordId = wordId;
       hideShareNote();
-      setHashForWord(wordId);
 
       const layerInfo = getLayerBadgeInfo(word.layer);
       document.getElementById('modal-layer').textContent = layerInfo.short;
@@ -1593,25 +1601,77 @@ svg{display:block}
       if (state.currentModalWordId) toggleCheck(state.currentModalWordId);
     }
 
-    function closeDetailModal(options) {
+    // 詳細だけを閉じる（URLと履歴は触らない）
+    function hideDetailModal() {
       document.getElementById('detail-modal').classList.add('hidden');
       document.body.style.overflow = '';
       state.currentModalWordId = null;
       hideShareNote();
-      // 閉じたら # を消す（「戻る」の履歴は増やさない）。
-      // hashchange で知らない id になったときは、その # をそのまま残す
-      if (!options || !options.keepHash) clearHash();
       restoreFocus();
     }
 
-    // 語を直接開くURL（/BaseballDecode/#bat-001）。
-    // カードを開いたら URL を #<id> にし、閉じたら # を消す。
-    // どちらも history.replaceState で、「戻る」の履歴は増やさない
-    function setHashForWord(wordId) {
-      try { history.replaceState(null, '', '#' + wordId); } catch (e) {}
+    function closeDetailModal(options) {
+      // hashchange で知らない id になったときは、その # をそのまま残して閉じる
+      if (options && options.keepHash) {
+        hideDetailModal();
+        return;
+      }
+      if (detailHistoryDepth > 0) {
+        // 開くときに積んだ履歴の分だけ戻って閉じる。閉じたあとの「戻る」で
+        // 詳細が開き直したり、開閉のたびに履歴がたまったりしない。
+        // 画面が閉じるのは、戻り先で popstate を受けたとき
+        detailClosePending = true;
+        try {
+          history.go(-detailHistoryDepth);
+          // 戻れなかったとき（履歴が打ち切られている等）は、その場で閉じる予備
+          setTimeout(function () {
+            if (!detailClosePending) return;
+            detailClosePending = false;
+            detailHistoryDepth = 0;
+            hideDetailModal();
+            replaceDetailHistory(null, 0, location.pathname + location.search);
+          }, 500);
+          return;
+        } catch (e) {
+          detailClosePending = false;
+        }
+      }
+      // #<id> で直接開いたカードなど、積んだ履歴がないときは # を消して閉じる。
+      // このあとの「戻る」は前のページへ戻る
+      hideDetailModal();
+      detailHistoryDepth = 0;
+      replaceDetailHistory(null, 0, location.pathname + location.search);
     }
-    function clearHash() {
-      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+
+    // 語を直接開くURL（/BaseballDecode/#bat-001）と、ブラウザの「戻る」。
+    // カードを開く・関連語へ移るときは history.pushState で履歴を1つ積み、
+    // 「戻る」で前の画面・前のカードへ、「進む」で開き直す。
+    // 履歴の各項目には、開いた画面から何段積んだか（depth）を付けておき、
+    // 閉じるボタン・Esc・背景タップでは積んだ分だけ戻って閉じる
+    let detailHistoryDepth = 0;
+    let detailClosePending = false;
+    let detailTraversalHref = null;
+    function detailHistoryState(wordId, depth) {
+      return { bdDetail: true, id: wordId || null, depth: depth };
+    }
+    function replaceDetailHistory(wordId, depth, url) {
+      try { history.replaceState(detailHistoryState(wordId, depth), '', url); } catch (e) {}
+    }
+    // ブラウザの履歴には上限（50件ほど）があり、積みすぎると閉じるときに
+    // 戻り先が範囲外になる。40段まで積み、それ以上は今の項目を付けかえる
+    const DETAIL_HISTORY_MAX_DEPTH = 40;
+    function pushDetailHistory(wordId) {
+      if (detailHistoryDepth >= DETAIL_HISTORY_MAX_DEPTH) {
+        replaceDetailHistory(wordId, detailHistoryDepth, '#' + wordId);
+        return;
+      }
+      try {
+        history.pushState(detailHistoryState(wordId, detailHistoryDepth + 1), '', '#' + wordId);
+        detailHistoryDepth += 1;
+      } catch (e) {
+        // 履歴を積めない環境では、今までどおり URL の # だけを付けかえる
+        replaceDetailHistory(wordId, detailHistoryDepth, '#' + wordId);
+      }
     }
     function wordIdFromHash() {
       try {
@@ -1621,16 +1681,57 @@ svg{display:block}
     }
     function openDetailFromHash() {
       const id = wordIdFromHash();
-      if (id && id !== state.currentModalWordId) openDetailModal(id);
+      // 最初の画面（#<id> の直接表示を含む）は depth 0。
+      // 直接表示で「戻る」を押すと、前のページへ戻る今までの挙動のまま
+      detailHistoryDepth = 0;
+      replaceDetailHistory(id, 0, location.pathname + location.search + location.hash);
+      if (id && id !== state.currentModalWordId) openDetailModal(id, { history: 'none' });
     }
-    window.addEventListener('hashchange', function () {
+    // 履歴の移動（戻る・進む）と、手で # を付けかえたときに、URLに合わせて開閉する
+    function syncDetailFromHistory(isTraversal, eventState) {
       const id = wordIdFromHash();
+      if (detailClosePending) {
+        // 閉じる操作で積んだ分だけ戻ったところ。直接表示の #<id> に戻った
+        // ときは # を消し、このあとの「戻る」が前のページへ戻るようにする
+        detailClosePending = false;
+        detailHistoryDepth = 0;
+        if (id) replaceDetailHistory(null, 0, location.pathname + location.search);
+        hideDetailModal();
+        return;
+      }
+      if (isTraversal) {
+        detailHistoryDepth = (eventState && eventState.bdDetail)
+          ? (eventState.depth || 0)
+          : (id ? Math.max(detailHistoryDepth, 1) : 0);
+      } else {
+        // 手で # を付けかえると履歴が1つ増えるので、段数を付けておく
+        detailHistoryDepth = id
+          ? Math.min(detailHistoryDepth + 1, DETAIL_HISTORY_MAX_DEPTH) : 0;
+        replaceDetailHistory(id, detailHistoryDepth,
+          location.pathname + location.search + location.hash);
+      }
       if (id) {
-        if (id !== state.currentModalWordId) openDetailModal(id);
+        if (id !== state.currentModalWordId
+          || document.getElementById('detail-modal').classList.contains('hidden')) {
+          openDetailModal(id, { history: 'none' });
+        }
       } else if (state.currentModalWordId) {
         // # が消えた・知らない id になったら詳細を閉じて一覧を出す
-        closeDetailModal({ keepHash: true });
+        hideDetailModal();
       }
+    }
+    window.addEventListener('popstate', function (event) {
+      detailTraversalHref = location.href;
+      syncDetailFromHistory(true, event.state);
+    });
+    window.addEventListener('hashchange', function () {
+      // 履歴の移動では popstate のあとに hashchange も来るので、二重に処理しない
+      if (detailTraversalHref === location.href) {
+        detailTraversalHref = null;
+        return;
+      }
+      detailTraversalHref = null;
+      syncDetailFromHistory(false, null);
     });
 
     // CoachSyncへドリルを渡す（#のうしろに載せるのでサーバーへ送られない。§6）
@@ -1842,7 +1943,7 @@ svg{display:block}
   </script>
   <footer class="bd-foot">
     <p class="bd-data">※見返すカード・完了の印・絞り込みは、この端末のブラウザに保存し、外部のサーバーへは送りません。保存できなかったときは、画面でお知らせします。</p>
-    <div id="dt-series" data-version="1.13"></div>
+    <div id="dt-series" data-version="1.14"></div>
   </footer>
   <script src="/shared/series.js" defer></script>
 </body>
