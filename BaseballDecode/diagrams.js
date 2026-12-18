@@ -8,6 +8,11 @@
       ja: {
         P: '投', C: '捕', '1B': '一', '2B': '二', '3B': '三', SS: '遊',
         LF: '左', CF: '中', RF: '右', R1: 'R1', R2: 'R2', R3: 'R3',
+        'label.ng': 'NG例', 'label.ok': 'OK例',
+        'text.pitSidearmNg': '体を傾けたまま腕だけ横',
+        'text.pitSidearmOk': '上体を起こし肩の線のまま',
+        'text.pitPlateNg': '踏み出しが線からずれる',
+        'text.pitPlateOk': '捕手へ向かう線に踏み出す',
         'badge.posThirdPickoff': '合図のときだけ入る',
         'badge.posLeftBackup': '三塁送球の後ろへ',
         'badge.posFirstCutoff': '右翼と本塁を結ぶ線上',
@@ -18,6 +23,9 @@
         'badge.posPitcherFirstCover': '線の手前から線に沿って'
       }
     };
+
+    // 対応表は外からも読めるようにする（テストで言葉の一致を確かめるため）
+    window.BD_DIAGRAM_LABELS = DIAGRAM_LABELS;
 
     // 対応表にない key を使ったら、key をそのまま出し、ここに記録する
     // （テストで、言葉が表にそろっていることを確かめるため）
@@ -56,9 +64,9 @@
         <rect x="8" y="8" width="184" height="164" rx="8" fill="#FDF2F2" stroke="#F5C6C6" stroke-width="1"/>
         <rect x="208" y="8" width="184" height="164" rx="8" fill="#EBF3EE" stroke="#B7D7C5" stroke-width="1"/>
         <rect x="16" y="14" width="44" height="18" rx="4" fill="#C93B3B"/>
-        <text x="38" y="27" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="bold">NG例</text>
+        <text x="38" y="27" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="bold">${L('label.ng')}</text>
         <rect x="216" y="14" width="44" height="18" rx="4" fill="#285C43"/>
-        <text x="238" y="27" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="bold">OK例</text>
+        <text x="238" y="27" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="bold">${L('label.ok')}</text>
       `;
 
       let inner = '';
@@ -633,6 +641,64 @@
           `;
           break;
 
+        // ここから下の比べる図は、図の言葉の決まりに従い、文字はすべて L(key) から取る
+        case 'pit-sidearm-tilt':
+          inner = `
+            <line x1="20" y1="142" x2="180" y2="142" stroke="#88909C" stroke-width="1.5"/>
+            <line x1="220" y1="142" x2="380" y2="142" stroke="#88909C" stroke-width="1.5"/>
+            <!-- NG: 体幹をグラブ側へ傾けたまま腕だけ横へ出し、肘が両肩の線より下がる -->
+            <line x1="68" y1="142" x2="92" y2="110" stroke="#22252A" stroke-width="3"/>
+            <line x1="118" y1="142" x2="92" y2="110" stroke="#22252A" stroke-width="3"/>
+            <line x1="92" y1="110" x2="116" y2="62" stroke="#C93B3B" stroke-width="4"/>
+            <circle cx="121" cy="53" r="9" fill="#22252A"/>
+            <line x1="40" y1="47" x2="132" y2="75" stroke="#88909C" stroke-dasharray="3 2" stroke-width="1.5"/>
+            <line x1="102" y1="66" x2="60" y2="86" stroke="#C93B3B" stroke-width="3.5"/>
+            <circle cx="60" cy="86" r="5" fill="#C93B3B"/>
+            <line x1="60" y1="86" x2="54" y2="60" stroke="#C93B3B" stroke-width="3"/>
+            <circle cx="53" cy="55" r="5" fill="#FFFFFF" stroke="#C93B3B" stroke-width="1.5"/>
+            <line x1="128" y1="74" x2="144" y2="98" stroke="#22252A" stroke-width="3"/>
+            <circle cx="146" cy="102" r="7" fill="#B86B11"/>
+            <text x="100" y="160" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.pitSidearmNg')}</text>
+            <!-- OK: 上体を起こして体幹の傾きが小さく、肘と腕が両肩の線の延長にある -->
+            <line x1="276" y1="142" x2="300" y2="110" stroke="#22252A" stroke-width="3"/>
+            <line x1="326" y1="142" x2="300" y2="110" stroke="#22252A" stroke-width="3"/>
+            <line x1="300" y1="110" x2="302" y2="62" stroke="#285C43" stroke-width="4"/>
+            <circle cx="303" cy="53" r="9" fill="#22252A"/>
+            <line x1="238" y1="65" x2="320" y2="70" stroke="#88909C" stroke-dasharray="3 2" stroke-width="1.5"/>
+            <line x1="288" y1="68" x2="248" y2="66" stroke="#285C43" stroke-width="3.5"/>
+            <circle cx="248" cy="66" r="5" fill="#285C43"/>
+            <line x1="248" y1="66" x2="244" y2="46" stroke="#285C43" stroke-width="3"/>
+            <circle cx="243" cy="41" r="5" fill="#FFFFFF" stroke="#285C43" stroke-width="1.5"/>
+            <line x1="316" y1="70" x2="332" y2="94" stroke="#22252A" stroke-width="3"/>
+            <circle cx="334" cy="98" r="7" fill="#B86B11"/>
+            <text x="300" y="160" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.pitSidearmOk')}</text>
+          `;
+          break;
+
+        case 'pit-plate-step':
+          inner = `
+            <!-- NG: 前足が、軸足から捕手へ向かう線から横へずれて着く -->
+            <ellipse cx="100" cy="126" rx="72" ry="20" fill="#EFE7D6" stroke="#D7CBB3" stroke-width="1.5"/>
+            <polygon points="88,38 112,38 112,48 100,58 88,48" fill="#FFFFFF" stroke="#22252A" stroke-width="1.5"/>
+            <line x1="122" y1="118" x2="100" y2="60" stroke="#1E4E8C" stroke-width="2" stroke-dasharray="4 3"/>
+            <polygon points="100,56 95,66 105,65" fill="#1E4E8C"/>
+            <line x1="88" y1="88" x2="110" y2="88" stroke="#C93B3B" stroke-width="2" stroke-dasharray="3 2"/>
+            <ellipse cx="80" cy="88" rx="7" ry="12" fill="#C93B3B" transform="rotate(-21 80 88)"/>
+            <rect x="54" y="128" width="92" height="8" rx="2" fill="#FFFFFF" stroke="#22252A" stroke-width="1.5"/>
+            <ellipse cx="122" cy="128" rx="13" ry="6" fill="#22252A"/>
+            <text x="100" y="160" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.pitPlateNg')}</text>
+            <!-- OK: 前足が、軸足から捕手へ向かう線の上に着く -->
+            <ellipse cx="300" cy="126" rx="72" ry="20" fill="#EFE7D6" stroke="#D7CBB3" stroke-width="1.5"/>
+            <polygon points="288,38 312,38 312,48 300,58 288,48" fill="#FFFFFF" stroke="#22252A" stroke-width="1.5"/>
+            <line x1="322" y1="118" x2="300" y2="60" stroke="#1E4E8C" stroke-width="2" stroke-dasharray="4 3"/>
+            <polygon points="300,56 295,66 305,65" fill="#1E4E8C"/>
+            <ellipse cx="311" cy="88" rx="7" ry="12" fill="#285C43" transform="rotate(-21 311 88)"/>
+            <rect x="254" y="128" width="92" height="8" rx="2" fill="#FFFFFF" stroke="#22252A" stroke-width="1.5"/>
+            <ellipse cx="322" cy="128" rx="13" ry="6" fill="#22252A"/>
+            <text x="300" y="160" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.pitPlateOk')}</text>
+          `;
+          break;
+
         case 'pit-rotation-terms':
           return `
             <svg viewBox="0 0 400 178" class="w-full h-auto max-h-48 block mx-auto" role="img" aria-label="内旋・外旋・回内・回外の図解">
@@ -1046,5 +1112,13 @@ window.BD_DIAGRAM_TYPES = [
   'tac-pickoff-play', 'tac-3bcoach', 'tac-relay', 'tac-1st3rd-rundown',
   'fld-infield-link', 'run-1bcoach', 'run-rundown',
   'pos-third-pickoff', 'pos-left-backup', 'pos-first-cutoff', 'pos-short-cover',
-  'pos-second-cover', 'pos-right-backup', 'pos-center-backup', 'pos-pitcher-first-cover'
+  'pos-second-cover', 'pos-right-backup', 'pos-center-backup', 'pos-pitcher-first-cover',
+  'pit-sidearm-tilt', 'pit-plate-step'
+];
+
+// 図の言葉の決まりに従う図の一覧（文字はすべて対応表 DIAGRAM_LABELS から取る）
+window.BD_DIAGRAM_LABELED_TYPES = [
+  'pos-third-pickoff', 'pos-left-backup', 'pos-first-cutoff', 'pos-short-cover',
+  'pos-second-cover', 'pos-right-backup', 'pos-center-backup', 'pos-pitcher-first-cover',
+  'pit-sidearm-tilt', 'pit-plate-step'
 ];
