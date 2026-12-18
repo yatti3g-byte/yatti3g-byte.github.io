@@ -126,3 +126,70 @@ test("BaseballDecode diagram labels all come from the label table", async functi
     server.close();
   }
 });
+
+test("BaseballDecode labeled diagram text all comes from the label table", async function () {
+  const server = await startServer(ROOT);
+  const origin = "http://127.0.0.1:" + server.address().port;
+  const browser = await chromium.launch();
+  try {
+    const context = await browser.newContext({
+      viewport: { width: 375, height: 812 },
+      reducedMotion: "reduce",
+      timezoneId: "Asia/Tokyo"
+    });
+    const errors = [];
+    context.on("page", (page) => page.on("pageerror", (e) => errors.push(e.message)));
+    await context.route("**/*", async (route) => {
+      const url = route.request().url();
+      if (url.startsWith(origin) || url.startsWith("data:") || url.startsWith("blob:")) {
+        return route.continue();
+      }
+      return route.abort();
+    });
+    const page = await context.newPage();
+    try {
+      await page.goto(origin + "/BaseballDecode/");
+      await page.waitForTimeout(300);
+      const result = await page.evaluate(() => {
+        const host = document.createElement("div");
+        document.body.appendChild(host);
+        const values = new Set(Object.values(window.BD_DIAGRAM_LABELS.ja));
+        const problems = [];
+        let textCount = 0;
+        for (const type of window.BD_DIAGRAM_LABELED_TYPES) {
+          if (!window.BD_DIAGRAM_TYPES.includes(type)) {
+            problems.push(type + ": BD_DIAGRAM_TYPES にありません");
+            continue;
+          }
+          host.innerHTML = generateDiagramSVG(type);
+          if (!host.querySelector("svg")) {
+            problems.push(type + ": 図を描けませんでした");
+            continue;
+          }
+          host.querySelectorAll("text").forEach((el) => {
+            textCount++;
+            if (!values.has(el.textContent)) {
+              problems.push(type + "「" + el.textContent + "」: 対応表にない文字です");
+            }
+          });
+        }
+        host.remove();
+        return {
+          labeled: window.BD_DIAGRAM_LABELED_TYPES.length,
+          textCount,
+          problems
+        };
+      });
+      assert.ok(result.labeled > 0, "決まりに従う図の一覧が空です");
+      assert.ok(result.textCount > 0, "決まりに従う図に文字が見つかりませんでした");
+      assert.deepEqual(result.problems, [],
+        "図の文字が対応表と合っていません");
+      assert.deepEqual(errors, [], "ページでエラーが出ています");
+    } finally {
+      await context.close();
+    }
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});

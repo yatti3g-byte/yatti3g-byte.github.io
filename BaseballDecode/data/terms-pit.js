@@ -612,7 +612,9 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
           reps: 'シャドー 5回 ＋ 近距離スロー 5球',
           goal: '腕だけを横に倒さず、上体を起こして体幹の傾きを小さくし、回転に合わせて投げられれば合格です。'
         },
-        relatedIds: ['pit-001', 'pit-010', 'pit-005', 'pit-013']
+        relatedIds: ['pit-001', 'pit-010', 'pit-005', 'pit-013'],
+        diagramType: 'pit-sidearm-tilt',
+        diagramCaption: '捕手の側から見た図です。左は体幹をグラブ側へ傾けたまま腕だけを横へ出して肘が両肩を結ぶ線より下がり、右は上体を起こして体幹の傾きを小さくし、肘と腕が両肩を結ぶ線の延長にあります。'
       },
       {
         id: 'pit-021',
@@ -646,6 +648,8 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
           reps: 'シャドー 5回 ＋ 近距離スロー 5球',
           goal: '毎回同じ位置を踏み、踏み出しの向きをそろえられれば合格です。'
         },
-        relatedIds: ['pit-007', 'pit-005', 'pit-002', 'pit-006']
+        relatedIds: ['pit-007', 'pit-005', 'pit-002', 'pit-006'],
+        diagramType: 'pit-plate-step',
+        diagramCaption: '上から見た図で、軸足はプレートの真ん中でなくてもかまいません。どの位置を踏んでも、その位置から捕手へ向かう線の上に前足が着くように踏み出します。'
       }
 ]);
