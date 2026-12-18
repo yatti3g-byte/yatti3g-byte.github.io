@@ -26,7 +26,7 @@
         'text.pitSlider': '手元で横に滑る',
         'text.pitChangeup': '同じ振りで遅く落ちる',
         'text.pitFork': '手元で急に落ちる',
-        'text.pitShuuto': '打者の手元へ動く',
+        'text.pitShuuto': '腕の側へ動く',
         'text.pitCutter': '直球に近く小さく曲がる'
       }
     };
@@ -93,7 +93,7 @@
           <circle cx="${endX}" cy="${endY}" r="9" fill="#FFFFFF" stroke="#C93B3B" stroke-width="2"/>
           <path d="M ${endX - 5} ${endY - 6} Q ${endX} ${endY} ${endX - 5} ${endY + 6}" fill="none" stroke="#C93B3B" stroke-width="1.5"/>
           <path d="M ${endX + 5} ${endY - 6} Q ${endX} ${endY} ${endX + 5} ${endY + 6}" fill="none" stroke="#C93B3B" stroke-width="1.5"/>
-          <text x="200" y="166" text-anchor="middle" fill="#1E4E8C" font-size="11" font-weight="bold">${L(labelKey)}</text>
+          <text x="200" y="169" text-anchor="middle" fill="#1E4E8C" font-size="11" font-weight="bold">${L(labelKey)}</text>
         </svg>
       `;
 
