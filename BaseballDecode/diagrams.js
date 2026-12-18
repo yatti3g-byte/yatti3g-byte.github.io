@@ -20,7 +20,14 @@
         'badge.posSecondCover': '三塁側のゴロは二塁へ',
         'badge.posRightBackup': '一塁送球の後ろへ',
         'badge.posCenterBackup': '二塁送球の後ろへ',
-        'badge.posPitcherFirstCover': '線の手前から線に沿って'
+        'badge.posPitcherFirstCover': '線の手前から線に沿って',
+        'text.straight': '直球',
+        'text.pitCurve': '大きく落ちて曲がる',
+        'text.pitSlider': '手元で横に滑る',
+        'text.pitChangeup': '同じ振りで遅く落ちる',
+        'text.pitFork': '手元で急に落ちる',
+        'text.pitShuuto': '打者の手元へ動く',
+        'text.pitCutter': '直球に近く小さく曲がる'
       }
     };
 
@@ -70,6 +77,25 @@
       `;
 
       let inner = '';
+
+      // 変化球の軌道図（捕手の側から見る。点線は直球、実線はその球種）
+      const pitchPathDiagram = (labelKey, path, endX, endY) => `
+        <svg viewBox="0 0 400 178" class="w-full h-auto max-h-48 block mx-auto" role="img" aria-label="${L(labelKey)}">
+          <rect x="8" y="8" width="384" height="164" rx="8" fill="#EBF3EE" stroke="#B7D7C5" stroke-width="1"/>
+          <line x1="24" y1="26" x2="54" y2="26" stroke="#88909C" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <text x="60" y="30" fill="#5A606A" font-size="10" font-weight="bold">${L('text.straight')}</text>
+          <rect x="155" y="38" width="90" height="88" fill="#FFFFFF" fill-opacity="0.55" stroke="#88909C" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <polygon points="188,140 212,140 212,148 200,156 188,148" fill="#FFFFFF" stroke="#22252A" stroke-width="1.5"/>
+          <path d="M 178 42 L 198 88" fill="none" stroke="#88909C" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <circle cx="198" cy="88" r="7" fill="none" stroke="#88909C" stroke-width="2"/>
+          <path d="${path}" fill="none" stroke="#1E4E8C" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="178" cy="42" r="4" fill="#FFFFFF" stroke="#22252A" stroke-width="1.5"/>
+          <circle cx="${endX}" cy="${endY}" r="9" fill="#FFFFFF" stroke="#C93B3B" stroke-width="2"/>
+          <path d="M ${endX - 5} ${endY - 6} Q ${endX} ${endY} ${endX - 5} ${endY + 6}" fill="none" stroke="#C93B3B" stroke-width="1.5"/>
+          <path d="M ${endX + 5} ${endY - 6} Q ${endX} ${endY} ${endX + 5} ${endY + 6}" fill="none" stroke="#C93B3B" stroke-width="1.5"/>
+          <text x="200" y="166" text-anchor="middle" fill="#1E4E8C" font-size="11" font-weight="bold">${L(labelKey)}</text>
+        </svg>
+      `;
 
       switch (type) {
         case 'bat-open':
@@ -699,6 +725,30 @@
           `;
           break;
 
+        case 'pit-curve-path':
+          return pitchPathDiagram('text.pitCurve',
+            'M 178 42 C 205 58, 235 88, 248 124', 248, 124);
+
+        case 'pit-slider-path':
+          return pitchPathDiagram('text.pitSlider',
+            'M 178 42 C 195 58, 218 72, 242 104', 242, 104);
+
+        case 'pit-changeup-path':
+          return pitchPathDiagram('text.pitChangeup',
+            'M 178 42 C 190 70, 198 98, 202 124', 202, 124);
+
+        case 'pit-fork-path':
+          return pitchPathDiagram('text.pitFork',
+            'M 178 42 C 190 62, 198 84, 204 130', 204, 130);
+
+        case 'pit-shuuto-path':
+          return pitchPathDiagram('text.pitShuuto',
+            'M 178 42 C 174 62, 162 84, 152 104', 152, 104);
+
+        case 'pit-cutter-path':
+          return pitchPathDiagram('text.pitCutter',
+            'M 178 42 C 198 58, 218 74, 232 90', 232, 90);
+
         case 'pit-rotation-terms':
           return `
             <svg viewBox="0 0 400 178" class="w-full h-auto max-h-48 block mx-auto" role="img" aria-label="内旋・外旋・回内・回外の図解">
@@ -1113,12 +1163,16 @@ window.BD_DIAGRAM_TYPES = [
   'fld-infield-link', 'run-1bcoach', 'run-rundown',
   'pos-third-pickoff', 'pos-left-backup', 'pos-first-cutoff', 'pos-short-cover',
   'pos-second-cover', 'pos-right-backup', 'pos-center-backup', 'pos-pitcher-first-cover',
-  'pit-sidearm-tilt', 'pit-plate-step'
+  'pit-sidearm-tilt', 'pit-plate-step',
+  'pit-curve-path', 'pit-slider-path', 'pit-changeup-path',
+  'pit-fork-path', 'pit-shuuto-path', 'pit-cutter-path'
 ];
 
 // 図の言葉の決まりに従う図の一覧（文字はすべて対応表 DIAGRAM_LABELS から取る）
 window.BD_DIAGRAM_LABELED_TYPES = [
   'pos-third-pickoff', 'pos-left-backup', 'pos-first-cutoff', 'pos-short-cover',
   'pos-second-cover', 'pos-right-backup', 'pos-center-backup', 'pos-pitcher-first-cover',
-  'pit-sidearm-tilt', 'pit-plate-step'
+  'pit-sidearm-tilt', 'pit-plate-step',
+  'pit-curve-path', 'pit-slider-path', 'pit-changeup-path',
+  'pit-fork-path', 'pit-shuuto-path', 'pit-cutter-path'
 ];
