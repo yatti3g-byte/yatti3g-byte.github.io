@@ -27,7 +27,13 @@
         'text.pitChangeup': '同じ振りで遅く落ちる',
         'text.pitFork': '手元で急に落ちる',
         'text.pitShuuto': '腕の側へ動く',
-        'text.pitCutter': '直球に近く小さく曲がる'
+        'text.pitCutter': '直球に近く小さく曲がる',
+        'badge.posR2Infield': '定位置で打球を止める',
+        'badge.posOutfieldFlyInfield': '三塁手が本塁への中継',
+        'badge.posR2OutfieldThrow': '捕手の声で切る・通す',
+        'badge.tacBasesLoaded': '序盤は確実なアウト',
+        'badge.tacBuntR1Roles': '捕る人と入る人を決める',
+        'badge.tac1st3rdThrow': '投げる前に決めておく'
       }
     };
 
@@ -58,6 +64,8 @@
         'pos-base', 'pos-halfway', 'pos-dp', 'pos-outfield', 'pos-catcher-forward', 'pos-nohold', 'pos-backup-matrix',
         'pos-third-pickoff', 'pos-left-backup', 'pos-first-cutoff', 'pos-short-cover',
         'pos-second-cover', 'pos-right-backup', 'pos-center-backup', 'pos-pitcher-first-cover',
+        'pos-r2-infield', 'pos-outfield-fly-infield', 'pos-r2-outfield-throw',
+        'tac-bases-loaded', 'tac-bunt-r1-roles', 'tac-1st3rd-throw',
         'tac-bunt', 'tac-1st3rd', 'tac-hitandrun', 'tac-pickoff-play', 'tac-3bcoach', 'tac-relay', 'tac-1st3rd-rundown',
         'fld-infield-link', 'run-1bcoach', 'run-rundown'
       ];
@@ -1136,6 +1144,96 @@
             ${badge(102, 154, L('badge.posPitcherFirstCover'), '#1E4E8C')}
           `;
           break;
+
+        case 'pos-r2-infield':
+          overlay = `
+            <circle cx="152" cy="88" r="4" fill="#FFFFFF" stroke="#22252A" stroke-width="1.5"/>
+            ${runLine(160, 72, 154, 82, '#285C43')}
+            ${throwLine(174, 70, 246, 80)}
+            ${player(186, 46, L('R2'), '#B86B11')}
+            ${player(138, 82, L('3B'))} ${player(166, 64, L('SS'), '#285C43')}
+            ${player(234, 64, L('2B'))} ${player(254, 82, L('1B'))}
+            ${player(200, 104, L('P'))} ${player(200, 166, L('C'))}
+            ${badge(292, 154, L('badge.posR2Infield'), '#1E4E8C')}
+          `;
+          break;
+
+        case 'pos-outfield-fly-infield':
+          overlay = `
+            <circle cx="166" cy="20" r="4" fill="#FFFFFF" stroke="#22252A" stroke-width="1.5"/>
+            ${throwLine(158, 38, 172, 84)}
+            ${throwLine(180, 100, 197, 156)}
+            ${runLine(126, 120, 158, 142, '#B86B11')}
+            ${player(152, 30, L('CF'), '#1E4E8C')}
+            ${player(118, 116, L('R3'), '#B86B11')}
+            ${player(176, 92, L('3B'), '#1E4E8C')} ${player(138, 96, L('SS'), '#1E4E8C')}
+            ${player(212, 56, L('2B'))} ${player(262, 92, L('1B'))}
+            ${player(224, 138, L('P'))}
+            ${player(200, 166, L('C'), '#C93B3B')}
+            ${badge(292, 154, L('badge.posOutfieldFlyInfield'), '#1E4E8C')}
+          `;
+          break;
+
+        case 'pos-r2-outfield-throw':
+          overlay = `
+            <circle cx="282" cy="52" r="4" fill="#FFFFFF" stroke="#22252A" stroke-width="1.5"/>
+            ${throwLine(294, 42, 255, 90)}
+            ${throwLine(240, 104, 206, 156)}
+            ${runLine(142, 90, 184, 148, '#B86B11')}
+            ${player(302, 34, L('RF'), '#1E4E8C')}
+            ${player(150, 82, L('R2'), '#B86B11')}
+            ${player(138, 102, L('3B'))} ${player(170, 62, L('SS'))}
+            ${player(247, 98, L('1B'), '#1E4E8C')}
+            ${player(200, 166, L('C'), '#C93B3B')}
+            ${badge(102, 154, L('badge.posR2OutfieldThrow'), '#1E4E8C')}
+          `;
+          break;
+
+        case 'tac-bases-loaded':
+          overlay = `
+            ${throwLine(180, 80, 196, 154)}
+            ${player(278, 94, L('R1'), '#B86B11')}
+            ${player(214, 44, L('R2'), '#B86B11')}
+            ${player(118, 96, L('R3'), '#B86B11')}
+            ${player(146, 94, L('3B'))} ${player(174, 74, L('SS'), '#1E4E8C')}
+            ${player(226, 74, L('2B'))} ${player(254, 94, L('1B'))}
+            ${player(200, 104, L('P'))} ${player(200, 166, L('C'), '#C93B3B')}
+            ${badge(292, 154, L('badge.tacBasesLoaded'), '#1E4E8C')}
+          `;
+          break;
+
+        case 'tac-bunt-r1-roles':
+          overlay = `
+            <circle cx="176" cy="132" r="4" fill="#FFFFFF" stroke="#22252A" stroke-width="1.5"/>
+            ${runLine(152, 116, 168, 126, '#C93B3B')}
+            ${runLine(196, 120, 184, 128, '#C93B3B')}
+            ${runLine(248, 116, 232, 126, '#C93B3B')}
+            ${player(286, 82, L('R1'), '#B86B11')}
+            ${player(148, 112, L('3B'), '#C93B3B')}
+            ${player(200, 116, L('P'), '#C93B3B')}
+            ${player(252, 112, L('1B'), '#C93B3B')}
+            ${player(210, 60, L('SS'), '#1E4E8C')}
+            ${player(266, 94, L('2B'), '#1E4E8C')}
+            ${player(200, 166, L('C'))}
+            ${badge(102, 154, L('badge.tacBuntR1Roles'), '#1E4E8C')}
+          `;
+          break;
+
+        case 'tac-1st3rd-throw':
+          overlay = `
+            ${throwLine(200, 156, 197, 84)}
+            ${runLine(254, 72, 216, 56, '#B86B11')}
+            ${runLine(126, 104, 152, 126, '#B86B11')}
+            ${player(246, 76, L('R1'), '#B86B11')}
+            ${player(118, 96, L('R3'), '#B86B11')}
+            ${player(142, 92, L('3B'))}
+            ${player(196, 74, L('SS'), '#1E4E8C')}
+            ${player(218, 58, L('2B'))}
+            ${player(200, 166, L('C'), '#C93B3B')}
+            ${badge(292, 154, L('badge.tac1st3rdThrow'), '#1E4E8C')}
+          `;
+          break;
+
       }
 
       return `
@@ -1163,6 +1261,8 @@ window.BD_DIAGRAM_TYPES = [
   'fld-infield-link', 'run-1bcoach', 'run-rundown',
   'pos-third-pickoff', 'pos-left-backup', 'pos-first-cutoff', 'pos-short-cover',
   'pos-second-cover', 'pos-right-backup', 'pos-center-backup', 'pos-pitcher-first-cover',
+  'pos-r2-infield', 'pos-outfield-fly-infield', 'pos-r2-outfield-throw',
+  'tac-bases-loaded', 'tac-bunt-r1-roles', 'tac-1st3rd-throw',
   'pit-sidearm-tilt', 'pit-plate-step',
   'pit-curve-path', 'pit-slider-path', 'pit-changeup-path',
   'pit-fork-path', 'pit-shuuto-path', 'pit-cutter-path'
@@ -1172,6 +1272,8 @@ window.BD_DIAGRAM_TYPES = [
 window.BD_DIAGRAM_LABELED_TYPES = [
   'pos-third-pickoff', 'pos-left-backup', 'pos-first-cutoff', 'pos-short-cover',
   'pos-second-cover', 'pos-right-backup', 'pos-center-backup', 'pos-pitcher-first-cover',
+  'pos-r2-infield', 'pos-outfield-fly-infield', 'pos-r2-outfield-throw',
+  'tac-bases-loaded', 'tac-bunt-r1-roles', 'tac-1st3rd-throw',
   'pit-sidearm-tilt', 'pit-plate-step',
   'pit-curve-path', 'pit-slider-path', 'pit-changeup-path',
   'pit-fork-path', 'pit-shuuto-path', 'pit-cutter-path'
