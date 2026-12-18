@@ -29,7 +29,7 @@
         'text.pitShuuto': '腕の側へ動く',
         'text.pitCutter': '直球に近く小さく曲がる',
         'badge.posR2Infield': '定位置で打球を止める',
-        'badge.posOutfieldFlyInfield': '捕る人以外は次へ備える',
+        'badge.posOutfieldFlyInfield': '三塁手が本塁への中継',
         'badge.posR2OutfieldThrow': '捕手の声で切る・通す',
         'badge.tacBasesLoaded': '序盤は確実なアウト',
         'badge.tacBuntR1Roles': '捕る人と入る人を決める',
@@ -1160,14 +1160,15 @@
 
         case 'pos-outfield-fly-infield':
           overlay = `
-            <circle cx="214" cy="20" r="4" fill="#FFFFFF" stroke="#22252A" stroke-width="1.5"/>
-            ${throwLine(194, 38, 176, 64)}
-            ${throwLine(162, 78, 196, 156)}
-            ${runLine(126, 104, 154, 128, '#B86B11')}
-            ${player(200, 30, L('CF'), '#1E4E8C')}
-            ${player(118, 96, L('R3'), '#B86B11')}
-            ${player(138, 96, L('3B'))} ${player(168, 72, L('SS'), '#1E4E8C')}
-            ${player(230, 62, L('2B'))} ${player(262, 92, L('1B'))}
+            <circle cx="166" cy="20" r="4" fill="#FFFFFF" stroke="#22252A" stroke-width="1.5"/>
+            ${throwLine(158, 38, 172, 84)}
+            ${throwLine(180, 100, 197, 156)}
+            ${runLine(126, 120, 158, 142, '#B86B11')}
+            ${player(152, 30, L('CF'), '#1E4E8C')}
+            ${player(118, 116, L('R3'), '#B86B11')}
+            ${player(176, 92, L('3B'), '#1E4E8C')} ${player(138, 96, L('SS'), '#1E4E8C')}
+            ${player(212, 56, L('2B'))} ${player(262, 92, L('1B'))}
+            ${player(224, 138, L('P'))}
             ${player(200, 166, L('C'), '#C93B3B')}
             ${badge(292, 154, L('badge.posOutfieldFlyInfield'), '#1E4E8C')}
           `;
