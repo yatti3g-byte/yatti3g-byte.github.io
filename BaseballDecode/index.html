@@ -381,18 +381,18 @@ svg{display:block}
       <div class="bd-head-name">
         <h1>BaseballDecode<span class="bd-series-name">DugoutTools</span></h1>
       </div>
-      <button type="button" class="bd-head-count" onclick="openProgressModal()" aria-label="収録の予定を見る"><span id="total-count-badge">118</span>語</button>
-      <a class="bd-help-link" href="./help.html">使い方</a>
+      <button type="button" class="bd-head-count" onclick="openProgressModal()" aria-label="収録の予定を見る" data-i18n-aria="header.progressAria"><span id="total-count-badge">118</span><span data-i18n="header.wordUnit">語</span></button>
+      <a class="bd-help-link" href="./help.html" data-i18n="header.help">使い方</a>
     </div>
-    <p class="bd-head-lead">指導の言葉を、体の動きと練習に訳す野球用語辞典</p>
+    <p class="bd-head-lead" data-i18n="header.lead">指導の言葉を、体の動きと練習に訳す野球用語辞典</p>
   </header>
 
   <!-- 3つの入口タブバー（固定するのはここだけ） -->
-  <nav class="bd-tabs" aria-label="表示の切り替え">
+  <nav class="bd-tabs" aria-label="表示の切り替え" data-i18n-aria="tabs.navAria">
     <div class="bd-tabs-in" role="tablist">
-      <button id="tab-all" role="tab" aria-selected="true" onclick="switchTab('all')" class="bd-tab">言葉から探す</button>
-      <button id="tab-symptom" role="tab" aria-selected="false" onclick="switchTab('symptom')" class="bd-tab">悩みから探す</button>
-      <button id="tab-pinned" role="tab" aria-selected="false" onclick="switchTab('pinned')" class="bd-tab">見返す<span id="pin-count-badge" class="bd-tab-badge">0</span></button>
+      <button id="tab-all" role="tab" aria-selected="true" onclick="switchTab('all')" class="bd-tab" data-i18n="tabs.all">言葉から探す</button>
+      <button id="tab-symptom" role="tab" aria-selected="false" onclick="switchTab('symptom')" class="bd-tab" data-i18n="tabs.symptom">悩みから探す</button>
+      <button id="tab-pinned" role="tab" aria-selected="false" onclick="switchTab('pinned')" class="bd-tab"><span data-i18n="tabs.pinned">見返す</span><span id="pin-count-badge" class="bd-tab-badge">0</span></button>
     </div>
   </nav>
 
@@ -409,67 +409,67 @@ svg{display:block}
         <input
           id="search-input"
           type="text"
-          placeholder="言葉で検索（例：腰を落とせ、バックアップ）"
-          aria-label="言葉で検索"
+          placeholder="言葉で検索（例：腰を落とせ、バックアップ）" data-i18n-placeholder="search.placeholder"
+          aria-label="言葉で検索" data-i18n-aria="search.aria"
           oninput="handleSearch(this.value)"
           class="w-full bg-white border border-dirt-dark rounded-xl pl-10 pr-16 py-3 text-sm text-ink placeholder-ink-muted shadow-sm focus:outline-none focus:ring-2 focus:ring-ground focus:border-transparent"
         >
-        <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs text-ink-muted hover:text-ink bg-dirt px-2 py-1 rounded-md">
+        <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs text-ink-muted hover:text-ink bg-dirt px-2 py-1 rounded-md" data-i18n="search.clear">
           クリア
         </button>
       </div>
 
       <!-- 分野（6部門）。表示名は CATEGORY_LABELS、data-cat は語の category の値 -->
-      <div class="bd-chiprow no-scrollbar" role="group" aria-label="分野">
-        <button onclick="setCategory('all')" data-cat="all" class="cat-pill bd-chip">すべて <span id="cat-count-all" class="bd-chip-n">118</span></button>
-        <button onclick="setCategory('bat')" data-cat="bat" class="cat-pill bd-chip">打撃 <span id="cat-count-bat" class="bd-chip-n">16</span></button>
-        <button onclick="setCategory('pit')" data-cat="pit" class="cat-pill bd-chip">投球 <span id="cat-count-pit" class="bd-chip-n">32</span></button>
-        <button onclick="setCategory('fld')" data-cat="fld" class="cat-pill bd-chip">守備 <span id="cat-count-fld" class="bd-chip-n">21</span></button>
-        <button onclick="setCategory('run')" data-cat="run" class="cat-pill bd-chip">走塁 <span id="cat-count-run" class="bd-chip-n">10</span></button>
-        <button onclick="setCategory('pos')" data-cat="pos" class="cat-pill bd-chip">守備位置 <span id="cat-count-pos" class="bd-chip-n">22</span></button>
-        <button onclick="setCategory('tac')" data-cat="tac" class="cat-pill bd-chip">戦術 <span id="cat-count-tac" class="bd-chip-n">17</span></button>
+      <div class="bd-chiprow no-scrollbar" role="group" aria-label="分野" data-i18n-aria="filter.categoryAria">
+        <button onclick="setCategory('all')" data-cat="all" class="cat-pill bd-chip"><span data-i18n="common.all">すべて</span> <span id="cat-count-all" class="bd-chip-n">118</span></button>
+        <button onclick="setCategory('bat')" data-cat="bat" class="cat-pill bd-chip"><span data-i18n="category.bat">打撃</span> <span id="cat-count-bat" class="bd-chip-n">16</span></button>
+        <button onclick="setCategory('pit')" data-cat="pit" class="cat-pill bd-chip"><span data-i18n="category.pit">投球</span> <span id="cat-count-pit" class="bd-chip-n">32</span></button>
+        <button onclick="setCategory('fld')" data-cat="fld" class="cat-pill bd-chip"><span data-i18n="category.fld">守備</span> <span id="cat-count-fld" class="bd-chip-n">21</span></button>
+        <button onclick="setCategory('run')" data-cat="run" class="cat-pill bd-chip"><span data-i18n="category.run">走塁</span> <span id="cat-count-run" class="bd-chip-n">10</span></button>
+        <button onclick="setCategory('pos')" data-cat="pos" class="cat-pill bd-chip"><span data-i18n="category.pos">守備位置</span> <span id="cat-count-pos" class="bd-chip-n">22</span></button>
+        <button onclick="setCategory('tac')" data-cat="tac" class="cat-pill bd-chip"><span data-i18n="category.tac">戦術</span> <span id="cat-count-tac" class="bd-chip-n">17</span></button>
       </div>
 
       <!-- そのほかの絞り込み（自分のポジション・レイヤー・昔と今）。ふだんは閉じておく -->
       <div class="bd-filterbar">
         <button id="filter-toggle-btn" type="button" onclick="toggleFilterPanel()" aria-expanded="false" aria-controls="filter-panel" class="bd-filter-btn">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h18M6 12h12M10 19h4"/></svg>
-          <span>絞り込み</span><span id="filter-active-count" class="bd-tab-badge hidden">0</span>
+          <span data-i18n="filter.toggle">絞り込み</span><span id="filter-active-count" class="bd-tab-badge hidden">0</span>
         </button>
         <div id="active-filters" class="bd-active no-scrollbar"></div>
-        <div class="bd-sort" role="group" aria-label="並び順">
-          <button type="button" onclick="setSortOrder('new')" data-sort="new" class="sort-pill bd-chip" aria-pressed="true">新しい順</button>
-          <button type="button" onclick="setSortOrder('category')" data-sort="category" class="sort-pill bd-chip" aria-pressed="false">分野順</button>
+        <div class="bd-sort" role="group" aria-label="並び順" data-i18n-aria="filter.sortAria">
+          <button type="button" onclick="setSortOrder('new')" data-sort="new" class="sort-pill bd-chip" aria-pressed="true" data-i18n="filter.sortNew">新しい順</button>
+          <button type="button" onclick="setSortOrder('category')" data-sort="category" class="sort-pill bd-chip" aria-pressed="false" data-i18n="filter.sortCategory">分野順</button>
         </div>
       </div>
       <div id="filter-panel" class="bd-filter-panel hidden">
         <div class="bd-filter-group" role="group" aria-labelledby="role-filter-label">
-          <p id="role-filter-label" class="bd-filter-label">自分のポジション<span>（打撃・走塁の語はどのポジションでも出ます）</span></p>
+          <p id="role-filter-label" class="bd-filter-label"><span data-i18n="filter.roleLabel">自分のポジション</span><span data-i18n="filter.roleNote">（打撃・走塁の語はどのポジションでも出ます）</span></p>
           <div class="bd-chipwrap">
-            <button onclick="setRoleFilter('all')" data-role="all" class="role-pill bd-chip">すべて</button>
-            <button onclick="setRoleFilter('pitcher')" data-role="pitcher" class="role-pill bd-chip">投手</button>
-            <button onclick="setRoleFilter('catcher')" data-role="catcher" class="role-pill bd-chip">捕手</button>
-            <button onclick="setRoleFilter('first')" data-role="first" class="role-pill bd-chip">一塁</button>
-            <button onclick="setRoleFilter('second')" data-role="second" class="role-pill bd-chip">二塁</button>
-            <button onclick="setRoleFilter('third')" data-role="third" class="role-pill bd-chip">三塁</button>
-            <button onclick="setRoleFilter('short')" data-role="short" class="role-pill bd-chip">遊撃</button>
-            <button onclick="setRoleFilter('left')" data-role="left" class="role-pill bd-chip">左翼</button>
-            <button onclick="setRoleFilter('center')" data-role="center" class="role-pill bd-chip">中堅</button>
-            <button onclick="setRoleFilter('right')" data-role="right" class="role-pill bd-chip">右翼</button>
+            <button onclick="setRoleFilter('all')" data-role="all" class="role-pill bd-chip" data-i18n="common.all">すべて</button>
+            <button onclick="setRoleFilter('pitcher')" data-role="pitcher" class="role-pill bd-chip" data-i18n="role.pitcher">投手</button>
+            <button onclick="setRoleFilter('catcher')" data-role="catcher" class="role-pill bd-chip" data-i18n="role.catcher">捕手</button>
+            <button onclick="setRoleFilter('first')" data-role="first" class="role-pill bd-chip" data-i18n="role.first">一塁</button>
+            <button onclick="setRoleFilter('second')" data-role="second" class="role-pill bd-chip" data-i18n="role.second">二塁</button>
+            <button onclick="setRoleFilter('third')" data-role="third" class="role-pill bd-chip" data-i18n="role.third">三塁</button>
+            <button onclick="setRoleFilter('short')" data-role="short" class="role-pill bd-chip" data-i18n="role.short">遊撃</button>
+            <button onclick="setRoleFilter('left')" data-role="left" class="role-pill bd-chip" data-i18n="role.left">左翼</button>
+            <button onclick="setRoleFilter('center')" data-role="center" class="role-pill bd-chip" data-i18n="role.center">中堅</button>
+            <button onclick="setRoleFilter('right')" data-role="right" class="role-pill bd-chip" data-i18n="role.right">右翼</button>
           </div>
         </div>
         <div class="bd-filter-group" role="group" aria-labelledby="layer-filter-label">
-          <p id="layer-filter-label" class="bd-filter-label">話の大きさ</p>
+          <p id="layer-filter-label" class="bd-filter-label" data-i18n="filter.layerLabel">話の大きさ</p>
           <div class="bd-chipwrap">
-            <button onclick="setLayerFilter('すべて')" data-layer="すべて" class="layer-pill bd-chip">すべて</button>
-            <button onclick="setLayerFilter('L1')" data-layer="L1" class="layer-pill bd-chip">原理・原則</button>
-            <button onclick="setLayerFilter('L2')" data-layer="L2" class="layer-pill bd-chip">場面・戦術</button>
-            <button onclick="setLayerFilter('L3')" data-layer="L3" class="layer-pill bd-chip">個別の技術</button>
+            <button onclick="setLayerFilter('all')" data-layer="all" class="layer-pill bd-chip" data-i18n="common.all">すべて</button>
+            <button onclick="setLayerFilter('L1')" data-layer="L1" class="layer-pill bd-chip" data-i18n="layer.L1">原理・原則</button>
+            <button onclick="setLayerFilter('L2')" data-layer="L2" class="layer-pill bd-chip" data-i18n="layer.L2">場面・戦術</button>
+            <button onclick="setLayerFilter('L3')" data-layer="L3" class="layer-pill bd-chip" data-i18n="layer.L3">個別の技術</button>
           </div>
         </div>
         <label class="bd-filter-check">
           <input id="theory-only-checkbox" type="checkbox" onchange="toggleTheoryFilter(this.checked)" class="w-4 h-4 accent-[#285C43]">
-          <span>昔と今の考え方の比較があるカードだけ</span>
+          <span data-i18n="filter.theoryOnly">昔と今の考え方の比較があるカードだけ</span>
           <span id="theory-count-label" class="bd-chip-n">34語</span>
         </label>
       </div>
@@ -479,18 +479,18 @@ svg{display:block}
     <section id="panel-symptom" class="hidden space-y-3 mb-4">
       <div class="bg-white rounded-xl p-4 border border-dirt-dark shadow-sm">
         <div class="flex items-center justify-between mb-2">
-          <h2 class="text-sm font-bold text-ink">困っていること・試合の場面を選ぶ</h2>
-          <button id="reset-symptom-btn" onclick="selectSymptom(null)" class="hidden text-xs font-bold text-ground underline">
+          <h2 class="text-sm font-bold text-ink" data-i18n="symptom.heading">困っていること・試合の場面を選ぶ</h2>
+          <button id="reset-symptom-btn" onclick="selectSymptom(null)" class="hidden text-xs font-bold text-ground underline" data-i18n="symptom.reset">
             選択解除
           </button>
         </div>
-        <p class="text-xs text-ink-sub mb-3">選ぶと、関係するカードが下に出ます。ここでは「言葉から探す」の絞り込みはかかりません。</p>
-        <p class="bd-safety mb-3" role="note">肩やひじに痛み・違和感がある選手は、フォームの練習をせず、投げるのをやめて医療機関で診てもらってください。</p>
-        <p class="bd-cross-links mb-3"><a href="/PitchCount/">投球数を記録する（PitchCount）</a></p>
+        <p class="text-xs text-ink-sub mb-3" data-i18n="symptom.lead">選ぶと、関係するカードが下に出ます。ここでは「言葉から探す」の絞り込みはかかりません。</p>
+        <p class="bd-safety mb-3" role="note" data-i18n="common.safety">肩やひじに痛み・違和感がある選手は、フォームの練習をせず、投げるのをやめて医療機関で診てもらってください。</p>
+        <p class="bd-cross-links mb-3"><a href="/PitchCount/" data-i18n="common.pitchCountLink">投球数を記録する（PitchCount）</a></p>
         <div id="symptom-chips-container" class="flex flex-wrap gap-1.5">
           <!-- JSで自動生成 -->
         </div>
-        <button id="symptom-toggle-btn" onclick="toggleSymptomChips()" aria-expanded="false" aria-controls="symptom-chips-container" class="mt-3 w-full px-3 py-2 rounded-lg text-xs font-bold text-ground bg-dirt/70 border border-dirt-dark hover:border-ground transition">すべての悩み・場面を見る</button>
+        <button id="symptom-toggle-btn" onclick="toggleSymptomChips()" aria-expanded="false" aria-controls="symptom-chips-container" class="mt-3 w-full px-3 py-2 rounded-lg text-xs font-bold text-ground bg-dirt/70 border border-dirt-dark hover:border-ground transition" data-i18n="symptom.toggleOpen">すべての悩み・場面を見る</button>
       </div>
     </section>
 
@@ -499,14 +499,14 @@ svg{display:block}
       <div class="bg-white rounded-xl p-4 border border-dirt-dark shadow-sm">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-bold text-ink">見返すカード</h2>
-            <p class="text-xs text-ink-sub mt-0.5">「見返す」で保存したカードです。この端末に保存されます。</p>
+            <h2 class="text-sm font-bold text-ink" data-i18n="pinned.heading">見返すカード</h2>
+            <p class="text-xs text-ink-sub mt-0.5" data-i18n="pinned.lead">「見返す」で保存したカードです。この端末に保存されます。</p>
           </div>
-          <button id="reset-checks-btn" onclick="resetTodayChecks()" class="hidden shrink-0 text-xs font-bold text-ink-sub hover:text-ink bg-dirt px-2.5 py-1.5 rounded-lg transition">
+          <button id="reset-checks-btn" onclick="resetTodayChecks()" class="hidden shrink-0 text-xs font-bold text-ink-sub hover:text-ink bg-dirt px-2.5 py-1.5 rounded-lg transition" data-i18n="pinned.resetChecks">
             完了をリセット
           </button>
         </div>
-        <button id="pinned-coachsync-btn" onclick="sendPinnedToCoachSync()" class="w-full mt-3 py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition border bg-white text-ground border-ground hover:bg-ground-light" style="min-height:48px">見返すカードのドリルを練習メニューに入れる</button>
+        <button id="pinned-coachsync-btn" onclick="sendPinnedToCoachSync()" class="w-full mt-3 py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition border bg-white text-ground border-ground hover:bg-ground-light" style="min-height:48px" data-i18n="pinned.coachSync">見返すカードのドリルを練習メニューに入れる</button>
       </div>
     </section>
 
@@ -517,7 +517,7 @@ svg{display:block}
 
     <!-- 用語データを読みこめなかったときの知らせ -->
     <div id="bd-load-error" class="hidden bg-white rounded-xl p-8 text-center border border-dirt-dark shadow-sm" role="alert">
-      <p class="text-sm font-bold text-ink">用語のデータを読みこめませんでした。通信のよい所でページを読み直してください。</p>
+      <p class="text-sm font-bold text-ink" data-i18n="loadError">用語のデータを読みこめませんでした。通信のよい所でページを読み直してください。</p>
     </div>
 
     <!-- カード一覧コンテナ -->
@@ -532,9 +532,9 @@ svg{display:block}
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
         </svg>
       </div>
-      <p id="empty-state-title" class="text-sm font-bold text-ink">該当する用語が見つかりませんでした</p>
-      <p id="empty-state-desc" class="text-xs text-ink-sub mt-1">別の言葉で検索するか、分野と絞り込みを「すべて」に戻してください。</p>
-      <button onclick="resetAllFilters()" class="mt-4 inline-flex items-center px-4 py-2 rounded-xl bg-ground text-white text-xs font-bold shadow-sm hover:bg-ground-dark transition">
+      <p id="empty-state-title" class="text-sm font-bold text-ink" data-i18n="empty.titleInitial">該当する用語が見つかりませんでした</p>
+      <p id="empty-state-desc" class="text-xs text-ink-sub mt-1" data-i18n="empty.desc">別の言葉で検索するか、分野と絞り込みを「すべて」に戻してください。</p>
+      <button onclick="resetAllFilters()" class="mt-4 inline-flex items-center px-4 py-2 rounded-xl bg-ground text-white text-xs font-bold shadow-sm hover:bg-ground-dark transition" data-i18n="empty.showAll">
         すべての用語を表示する
       </button>
     </div>
@@ -543,7 +543,7 @@ svg{display:block}
 
   <!-- トースト通知 -->
   <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200" style="max-width:calc(100% - 2rem);width:max-content">
-    <div id="toast-message" class="bg-ink text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-lg">
+    <div id="toast-message" class="bg-ink text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-lg" data-i18n="toast.saved">
       保存しました
     </div>
   </div>
@@ -559,11 +559,11 @@ svg{display:block}
               <span id="modal-layer" class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-400 text-ink">L3：個別技術</span>
               <span id="modal-category" class="text-[11px] font-bold px-2 py-0.5 rounded bg-white/20 text-white">打者</span>
               <span id="modal-id-badge" class="text-[11px] text-white/75 font-mono">#BAT-001</span>
-              <span id="modal-theory-badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded bg-amber-300 text-ink">昔 vs 現代の理論あり</span>
+              <span id="modal-theory-badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded bg-amber-300 text-ink" data-i18n="modal.theoryBadge">昔 vs 現代の理論あり</span>
             </div>
             <h2 id="modal-title" class="text-xl sm:text-2xl font-bold leading-snug">体がひらく</h2>
           </div>
-          <button id="detail-close-btn" onclick="closeDetailModal()" aria-label="閉じる" class="p-2 -mr-2 -mt-1 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition">
+          <button id="detail-close-btn" onclick="closeDetailModal()" aria-label="閉じる" data-i18n-aria="common.closeAria" class="p-2 -mr-2 -mt-1 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
             </svg>
@@ -573,19 +573,19 @@ svg{display:block}
         <!-- モーダル本文 -->
         <div class="p-5 space-y-5">
 
-          <p id="modal-safety" class="bd-safety hidden" role="note">肩やひじに痛み・違和感がある選手は、フォームの練習をせず、投げるのをやめて医療機関で診てもらってください。</p>
-          <p id="modal-pitchcount-link" class="bd-cross-links hidden"><a href="/PitchCount/">投球数を記録する（PitchCount）</a></p>
+          <p id="modal-safety" class="bd-safety hidden" role="note" data-i18n="common.safety">肩やひじに痛み・違和感がある選手は、フォームの練習をせず、投げるのをやめて医療機関で診てもらってください。</p>
+          <p id="modal-pitchcount-link" class="bd-cross-links hidden"><a href="/PitchCount/" data-i18n="common.pitchCountLink">投球数を記録する（PitchCount）</a></p>
 
           <!-- ひとことで（体の動きへの言いかえ。ほかの語への案内は下の「あわせて読む」） -->
           <section class="bg-ground-light/75 border-l-4 border-ground rounded-r-xl p-4">
-            <div class="text-xs font-bold text-ground tracking-wide mb-1">ひとことで</div>
+            <div class="text-xs font-bold text-ground tracking-wide mb-1" data-i18n="modal.translationHeading">ひとことで</div>
             <p id="modal-translation" class="text-base sm:text-lg font-bold text-ink leading-relaxed"></p>
           </section>
 
           <!-- ② 【図解】OK vs NG / ダイヤモンド配置図 -->
           <section id="modal-diagram-section" class="border border-dirt-dark rounded-xl p-4 bg-dirt/40">
             <div class="mb-2">
-              <span class="text-xs font-bold text-ink">図で見る</span>
+              <span class="text-xs font-bold text-ink" data-i18n="modal.diagramHeading">図で見る</span>
             </div>
             <div id="modal-diagram" class="w-full bg-white rounded-lg border border-dirt-dark p-2 overflow-hidden">
               <!-- カスタムSVG挿入 -->
@@ -596,7 +596,7 @@ svg{display:block}
 
           <!-- ③ 【理由】なぜ重要か・何がマズいか -->
           <section class="space-y-2">
-            <h3 class="text-xs font-bold text-alert-ng flex items-center gap-1.5">
+            <h3 class="text-xs font-bold text-alert-ng flex items-center gap-1.5" data-i18n="modal.whyHeading">
               なぜ大事か
             </h3>
             <div id="modal-why" class="bg-alert-ngbg/60 border border-alert-ng/20 rounded-xl p-3.5 text-sm text-ink leading-relaxed space-y-1.5">
@@ -606,22 +606,22 @@ svg{display:block}
 
           <!-- ④ 【昔 vs 現代の理論】指導の変遷と使い分け（該当項目で表示） -->
           <section id="modal-theory-section" class="hidden space-y-2">
-            <h3 class="text-xs font-bold text-alert-modern flex items-center gap-1.5">
+            <h3 class="text-xs font-bold text-alert-modern flex items-center gap-1.5" data-i18n="modal.theoryHeading">
               昔と今の考え方
             </h3>
             <div class="border border-alert-modern/25 rounded-xl overflow-hidden bg-alert-modernbg/40">
               <div class="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-alert-modern/20">
                 <div class="p-3.5">
-                  <div class="text-[11px] font-bold text-ink-sub mb-1">昔の指導</div>
+                  <div class="text-[11px] font-bold text-ink-sub mb-1" data-i18n="modal.theoryTraditional">昔の指導</div>
                   <p id="modal-theory-trad" class="text-xs sm:text-sm text-ink leading-relaxed"></p>
                 </div>
                 <div class="p-3.5 bg-white/75">
-                  <div class="text-[11px] font-bold text-alert-modern mb-1">今の考え方</div>
+                  <div class="text-[11px] font-bold text-alert-modern mb-1" data-i18n="modal.theoryModern">今の考え方</div>
                   <p id="modal-theory-mod" class="text-xs sm:text-sm text-ink leading-relaxed"></p>
                 </div>
               </div>
               <div class="bg-alert-modern/10 px-3.5 py-2.5 border-t border-alert-modern/20">
-                <span class="text-[11px] font-bold text-alert-modern">まとめ：</span>
+                <span class="text-[11px] font-bold text-alert-modern" data-i18n="modal.theoryVerdictLabel">まとめ：</span>
                 <span id="modal-theory-verdict" class="text-xs text-ink font-medium leading-relaxed"></span>
               </div>
             </div>
@@ -630,7 +630,7 @@ svg{display:block}
           <!-- ⑤ 【注意】よくある勘違い -->
           <section class="space-y-2">
             <h3 class="text-xs font-bold text-alert-warn flex items-center gap-1.5">
-              <span id="modal-misconception-heading">よくある勘違い</span>
+              <span id="modal-misconception-heading" data-i18n="modal.misconceptionHeading">よくある勘違い</span>
             </h3>
             <div id="modal-misconception" class="bg-alert-warnbg/70 border border-alert-warn/25 rounded-xl p-3.5 text-sm text-ink leading-relaxed">
             </div>
@@ -639,27 +639,27 @@ svg{display:block}
           <!-- 今日やる練習 -->
           <section class="border-2 border-ground rounded-xl overflow-hidden shadow-sm">
             <div class="bg-ground text-white px-4 py-2.5">
-              <span id="modal-drill-heading" class="text-xs font-bold tracking-wide">今日やる練習</span>
+              <span id="modal-drill-heading" class="text-xs font-bold tracking-wide" data-i18n="modal.drillHeading">今日やる練習</span>
             </div>
             <div class="p-4 bg-white space-y-3">
               <div>
                 <h4 id="modal-drill-name" class="text-base sm:text-lg font-bold text-ink mt-0.5"></h4>
               </div>
               <div class="bg-dirt/60 rounded-lg p-3 space-y-2">
-                <div class="text-xs font-bold text-ink">やり方</div>
+                <div class="text-xs font-bold text-ink" data-i18n="modal.drillStepsHeading">やり方</div>
                 <ol id="modal-drill-steps" class="list-decimal list-inside text-sm text-ink space-y-1.5 leading-relaxed"></ol>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                 <div class="bg-ground-light rounded-lg p-2.5">
-                  <span class="font-bold text-ground block mb-0.5">回数</span>
+                  <span class="font-bold text-ground block mb-0.5" data-i18n="modal.drillRepsLabel">回数</span>
                   <span id="modal-drill-reps" class="text-ink font-medium"></span>
                 </div>
                 <div class="bg-ground-light rounded-lg p-2.5">
-                  <span class="font-bold text-ground block mb-0.5">できたかの目安</span>
+                  <span class="font-bold text-ground block mb-0.5" data-i18n="modal.drillGoalLabel">できたかの目安</span>
                   <span id="modal-drill-goal" class="text-ink font-medium"></span>
                 </div>
               </div>
-              <button id="modal-coachsync-btn" onclick="sendDrillToCoachSync()" class="w-full py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition border bg-white text-ground border-ground hover:bg-ground-light" style="min-height:48px">練習メニューに入れる（CoachSync）</button>
+              <button id="modal-coachsync-btn" onclick="sendDrillToCoachSync()" class="w-full py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition border bg-white text-ground border-ground hover:bg-ground-light" style="min-height:48px" data-i18n="modal.coachSyncButton">練習メニューに入れる（CoachSync）</button>
             </div>
           </section>
 
@@ -673,26 +673,26 @@ svg{display:block}
 
           <!-- このカードを送る（共有・コピーは shared/share.v1.js。§7） -->
           <div>
-            <button id="modal-share-btn" onclick="shareCurrentCard()" class="w-full py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition border bg-white text-ground border-ground hover:bg-ground-light" style="min-height:48px">このカードを送る</button>
+            <button id="modal-share-btn" onclick="shareCurrentCard()" class="w-full py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition border bg-white text-ground border-ground hover:bg-ground-light" style="min-height:48px" data-i18n="modal.shareButton">このカードを送る</button>
             <div id="modal-share-note" class="hidden" style="margin-top:.5rem">
               <p id="modal-share-msg" role="status" style="font-size:13px;font-weight:700;color:var(--ink);line-height:1.6"></p>
-              <textarea id="modal-share-url" readonly rows="2" aria-label="このカードのURL" class="hidden" style="width:100%;margin-top:.375rem;padding:.5rem .625rem;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.5;word-break:break-all"></textarea>
+              <textarea id="modal-share-url" readonly rows="2" aria-label="このカードのURL" data-i18n-aria="modal.shareUrlAria" class="hidden" style="width:100%;margin-top:.375rem;padding:.5rem .625rem;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.5;word-break:break-all"></textarea>
             </div>
           </div>
 
           <section id="modal-cross-links" class="hidden space-y-2">
             <p id="modal-tapscorebook-links" class="bd-cross-links hidden"></p>
-            <p id="modal-formnote-link" class="bd-cross-links hidden"><a href="/form-note/">フォームを撮って比べる（FormNote）</a></p>
+            <p id="modal-formnote-link" class="bd-cross-links hidden"><a href="/form-note/" data-i18n="modal.formNoteLink">フォームを撮って比べる（FormNote）</a></p>
           </section>
 
           <!-- あわせて読む（ほかの語への案内・関連する語・この語につながる悩み） -->
           <section class="pt-3 border-t border-dirt-dark space-y-2">
-            <div class="text-xs font-bold text-ink-sub">あわせて読む</div>
+            <div class="text-xs font-bold text-ink-sub" data-i18n="modal.relatedHeading">あわせて読む</div>
             <p id="modal-note" class="hidden text-xs text-ink-sub leading-relaxed"></p>
             <div id="modal-related" class="flex flex-wrap gap-2">
             </div>
             <div class="pt-1">
-              <div class="text-[11px] font-bold text-ink-muted mb-1">この語につながる悩み・場面</div>
+              <div class="text-[11px] font-bold text-ink-muted mb-1" data-i18n="modal.symptomsHeading">この語につながる悩み・場面</div>
               <div id="modal-symptoms" class="flex flex-wrap gap-1.5"></div>
             </div>
           </section>
@@ -703,22 +703,22 @@ svg{display:block}
   </div>
 
   <!-- 400語ロードマップ進捗モーダル -->
-  <div id="progress-modal" role="dialog" aria-modal="true" aria-label="収録の予定" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-[1px] flex items-center justify-center p-4" onclick="if(event.target===this) closeProgressModal()">
+  <div id="progress-modal" role="dialog" aria-modal="true" aria-label="収録の予定" data-i18n-aria="progress.aria" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-[1px] flex items-center justify-center p-4" onclick="if(event.target===this) closeProgressModal()">
     <div class="bg-white w-full max-w-md rounded-2xl p-5 shadow-2xl border border-dirt-dark animate-slide-up">
       <div class="flex items-center justify-between mb-3">
-        <h3 class="text-base font-bold text-ink">収録の予定（部門ごとの目標）</h3>
-        <button id="progress-close-btn" onclick="closeProgressModal()" aria-label="閉じる" class="p-1.5 rounded-lg text-ink-muted hover:text-ink hover:bg-dirt">
+        <h3 class="text-base font-bold text-ink" data-i18n="progress.heading">収録の予定（部門ごとの目標）</h3>
+        <button id="progress-close-btn" onclick="closeProgressModal()" aria-label="閉じる" data-i18n-aria="common.closeAria" class="p-1.5 rounded-lg text-ink-muted hover:text-ink hover:bg-dirt">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
           </svg>
         </button>
       </div>
-      <p class="text-xs text-ink-sub leading-relaxed mb-4">
+      <p class="text-xs text-ink-sub leading-relaxed mb-4" data-i18n="progress.lead">
         BaseballDecodeは、打撃・投球・守備・走塁・守備位置・戦術の6つの分野に分けています。「絞り込み」で、自分のポジションと話の大きさ（原理・原則／場面・戦術／個別の技術）でも絞れます。
       </p>
       <div id="progress-bars-container" class="space-y-3 mb-4">
       </div>
-      <div class="bg-dirt/70 rounded-xl p-3 text-xs text-ink-sub leading-relaxed">
+      <div class="bg-dirt/70 rounded-xl p-3 text-xs text-ink-sub leading-relaxed" data-i18n="progress.note">
         ※ 絞り込み（ポジション・話の大きさ）と「見返すカード」は、この端末のブラウザに保存し、外部のサーバーへは送りません。
       </div>
     </div>
@@ -749,6 +749,177 @@ svg{display:block}
     const BD_DATA_OK = BD_TERM_PREFIXES.every(pref =>
       WORDS_DATA.some(w => String(w.id).startsWith(pref + '-')));
 
+    // 画面の文言は対応表から取る（多言語化の土台。DUGOUTTOOLS.md §13）。
+    // 今は ja だけを使う。静的なHTMLの文言は data-i18n（aria-label は
+    // data-i18n-aria、placeholder は data-i18n-placeholder）で指定し、
+    // 起動時に表の値で上書きする。HTMLには日本語を残すので、
+    // JavaScriptが動かなくても日本語の文言は消えない。
+    // {count} のような部分は、呼ぶ側で値を入れる
+    const UI_STRINGS = {
+      ja: {
+        'common.all': 'すべて',
+        'common.closeAria': '閉じる',
+        'common.safety': '肩やひじに痛み・違和感がある選手は、フォームの練習をせず、投げるのをやめて医療機関で診てもらってください。',
+        'common.pitchCountLink': '投球数を記録する（PitchCount）',
+        'common.quotedTitle': '「{title}」',
+        'header.progressAria': '収録の予定を見る',
+        'header.wordUnit': '語',
+        'header.help': '使い方',
+        'header.lead': '指導の言葉を、体の動きと練習に訳す野球用語辞典',
+        'tabs.navAria': '表示の切り替え',
+        'tabs.all': '言葉から探す',
+        'tabs.symptom': '悩みから探す',
+        'tabs.pinned': '見返す',
+        'search.placeholder': '言葉で検索（例：腰を落とせ、バックアップ）',
+        'search.aria': '言葉で検索',
+        'search.clear': 'クリア',
+        'filter.categoryAria': '分野',
+        'category.bat': '打撃',
+        'category.pit': '投球',
+        'category.fld': '守備',
+        'category.run': '走塁',
+        'category.pos': '守備位置',
+        'category.tac': '戦術',
+        'filter.toggle': '絞り込み',
+        'filter.sortAria': '並び順',
+        'filter.sortNew': '新しい順',
+        'filter.sortCategory': '分野順',
+        'filter.roleLabel': '自分のポジション',
+        'filter.roleNote': '（打撃・走塁の語はどのポジションでも出ます）',
+        'role.pitcher': '投手',
+        'role.catcher': '捕手',
+        'role.first': '一塁',
+        'role.second': '二塁',
+        'role.third': '三塁',
+        'role.short': '遊撃',
+        'role.left': '左翼',
+        'role.center': '中堅',
+        'role.right': '右翼',
+        'filter.layerLabel': '話の大きさ',
+        'layer.L1': '原理・原則',
+        'layer.L2': '場面・戦術',
+        'layer.L3': '個別の技術',
+        'filter.theoryOnly': '昔と今の考え方の比較があるカードだけ',
+        'filter.theoryCount': '{count}語',
+        'filter.theoryChip': '昔と今の比較あり',
+        'filter.removeAria': '{label}の絞り込みを外す',
+        'symptom.heading': '困っていること・試合の場面を選ぶ',
+        'symptom.reset': '選択解除',
+        'symptom.lead': '選ぶと、関係するカードが下に出ます。ここでは「言葉から探す」の絞り込みはかかりません。',
+        'symptom.toggleOpen': 'すべての悩み・場面を見る',
+        'symptom.toggleOpenCount': 'すべての悩み・場面を見る（{count}件）',
+        'symptom.toggleClose': '悩み・場面を閉じる',
+        'pinned.heading': '見返すカード',
+        'pinned.lead': '「見返す」で保存したカードです。この端末に保存されます。',
+        'pinned.resetChecks': '完了をリセット',
+        'pinned.coachSync': '見返すカードのドリルを練習メニューに入れる',
+        'loadError': '用語のデータを読みこめませんでした。通信のよい所でページを読み直してください。',
+        'empty.titleInitial': '該当する用語が見つかりませんでした',
+        'empty.title': '該当するカードが見つかりませんでした',
+        'empty.desc': '別の言葉で検索するか、分野と絞り込みを「すべて」に戻してください。',
+        'empty.showAll': 'すべての用語を表示する',
+        'empty.pinnedTitle': '「見返すカード」はまだ登録されていません',
+        'empty.pinnedDesc': 'カードの「見返す」を押すと、ここに保存されます。',
+        'status.pinned': '見返すカード：{count} 語',
+        'status.symptomSelected': '「{symptom}」に関係する語：{count} 語',
+        'status.symptomAll': 'すべての悩み・場面に対応：{count} 語',
+        'status.showing': '{count} 語を表示中',
+        'card.new': '新',
+        'card.checkAria': '今日の自主練・確認完了チェック',
+        'card.openAria': '「{title}」の詳細を開く',
+        'card.checkedBadge': '確認完了',
+        'card.unpinTitle': '見返すリストから外す',
+        'card.saved': '保存中',
+        'card.pin': '見返す',
+        'card.unpinAria': '見返すカードから外す',
+        'card.pinAria': '見返すカードに保存',
+        'card.drillSummary': '{reps} ｜ {goal}',
+        'toast.saved': '保存しました',
+        'toast.storageBroken': '保存した内容を読めなかったため、初めの状態で表示しています。元の内容は消さずに残しています。',
+        'toast.storageUnavailable': 'この端末では保存できません。閉じると見返すカードは消えます。',
+        'toast.storageSaveFailed': 'この端末に保存できませんでした。閉じると見返すカードは消えます。',
+        'toast.checkDone': '今日の確認・自主練を完了にしました！',
+        'toast.checksReset': '完了チェックをリセットしました',
+        'toast.pinned': '「見返すカード」に保存しました！',
+        'toast.unpinned': '「見返すカード」から外しました',
+        'toast.coachSyncEmpty': '見返すカードがありません。カードを開いて「見返す」を押してください',
+        'toast.coachSyncFirst6': '先頭の6件を入れます',
+        'modal.theoryBadge': '昔 vs 現代の理論あり',
+        'modal.translationHeading': 'ひとことで',
+        'modal.diagramHeading': '図で見る',
+        'modal.whyHeading': 'なぜ大事か',
+        'modal.theoryHeading': '昔と今の考え方',
+        'modal.theoryTraditional': '昔の指導',
+        'modal.theoryModern': '今の考え方',
+        'modal.theoryVerdictLabel': 'まとめ：',
+        'modal.misconceptionHeading': 'よくある勘違い',
+        'modal.drillHeading': '今日やる練習',
+        'modal.drillStepsHeading': 'やり方',
+        'modal.drillRepsLabel': '回数',
+        'modal.drillGoalLabel': 'できたかの目安',
+        'modal.coachSyncButton': '練習メニューに入れる（CoachSync）',
+        'modal.shareButton': 'このカードを送る',
+        'modal.shareUrlAria': 'このカードのURL',
+        'modal.formNoteLink': 'フォームを撮って比べる（FormNote）',
+        'modal.relatedHeading': 'あわせて読む',
+        'modal.symptomsHeading': 'この語につながる悩み・場面',
+        'modal.tapScorebookPrefix': 'スコアの書き方（TapScorebook）：',
+        'modal.pinSavedButton': '「見返すカード」に保存済み',
+        'modal.pinSaveButton': 'いつでも見返せるように保存',
+        'modal.checkDoneButton': '自主練・確認済',
+        'modal.checkButton': '今日の確認完了',
+        'play.sacrificeBunt': '送りバント（犠打）',
+        'play.sacrificeFly': '犠牲フライ',
+        'play.doublePlay': 'ダブルプレー（併殺）',
+        'play.stolenBase': '盗塁',
+        'play.wpVsPb': '暴投（WP）・捕逸（PB）',
+        'play.runnerOutOnBase': '牽制アウト・盗塁失敗',
+        'share.headline': 'BaseballDecode：「{title}」の意味と練習',
+        'share.copied': 'リンクをコピーしました',
+        'share.copyFailed': 'リンクをコピーできませんでした。URLを長押ししてコピーしてください',
+        'progress.aria': '収録の予定',
+        'progress.heading': '収録の予定（部門ごとの目標）',
+        'progress.lead': 'BaseballDecodeは、打撃・投球・守備・走塁・守備位置・戦術の6つの分野に分けています。「絞り込み」で、自分のポジションと話の大きさ（原理・原則／場面・戦術／個別の技術）でも絞れます。',
+        'progress.note': '※ 絞り込み（ポジション・話の大きさ）と「見返すカード」は、この端末のブラウザに保存し、外部のサーバーへは送りません。',
+        'progress.posTac': '守備位置・戦術',
+        'progress.count': '{count} / {target}語',
+        'footer.dataNote': '※見返すカード・完了の印・絞り込みは、この端末のブラウザに保存し、外部のサーバーへは送りません。保存できなかったときは、画面でお知らせします。'
+      }
+    };
+    const UI_LANG = 'ja';
+    // 対応表にない key を使ったら記録する（図の BD_DIAGRAM_MISSING_LABELS と
+    // 同じ考え方。テストで空であることを確かめる）。画面には key をそのまま出す
+    window.BD_UI_MISSING_STRINGS = [];
+    window.BD_UI_STRINGS = UI_STRINGS;
+    function t(key, vars) {
+      const table = UI_STRINGS[UI_LANG] || {};
+      let text = table[key];
+      if (typeof text !== 'string') {
+        if (!window.BD_UI_MISSING_STRINGS.includes(key)) {
+          window.BD_UI_MISSING_STRINGS.push(key);
+        }
+        return key;
+      }
+      if (vars) {
+        for (const name of Object.keys(vars)) {
+          text = text.split('{' + name + '}').join(String(vars[name]));
+        }
+      }
+      return text;
+    }
+    // 静的なHTMLの文言を対応表の値で上書きする（日本語ページでは同じ文字になる）
+    function applyStaticStrings() {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.textContent = t(el.getAttribute('data-i18n'));
+      });
+      document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+        el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+      });
+    }
+
     /**
      * =========================================================================
      * アプリ状態管理 (LocalStorage連携・粒度レイヤー＆全9ポジション対応)
@@ -765,7 +936,7 @@ svg{display:block}
     let state = {
       activeTab: 'all',          // 'all' | 'symptom' | 'pinned'
       selectedCategory: 'all',    // 'all' | 'bat' | 'pit' | 'fld' | 'run' | 'pos' | 'tac'（部門のコード）
-      selectedLayer: 'すべて',    // 'すべて' | 'L1' | 'L2' | 'L3'
+      selectedLayer: 'all',      // 'all' | 'L1' | 'L2' | 'L3'
       selectedRole: 'all',        // 'all' | 'pitcher' | 'catcher' | 'first' | 'second' | 'third' | 'short' | 'left' | 'center' | 'right'（役割のコード）
       searchQuery: '',
       sortOrder: 'new',          // 'new'（新しい順） | 'category'（分野順）
@@ -779,6 +950,7 @@ svg{display:block}
     };
 
     function initApp() {
+      applyStaticStrings();
       if (!BD_DATA_OK) {
         // 語が0件、または部門のファイルが読めていないときは、空の一覧を出さず知らせを出す
         document.getElementById('bd-load-error').classList.remove('hidden');
@@ -830,18 +1002,18 @@ svg{display:block}
     }
     const storage = (window.DTStorage && typeof window.DTStorage.scope === 'function')
       ? window.DTStorage.scope('baseballdecode-') : fallbackStorage();
-    // category・roles は多言語化の土台としてコードで持つ（表示名は下の対応表から取る）。
-    // 絞り込みの「すべて」もコード（'all'）で持つ。レイヤーの「すべて」は今のまま
+    // category・roles は多言語化の土台としてコードで持つ（表示名は文言の対応表から取る）。
+    // 絞り込みの「すべて」もコード（'all'）で持つ（部門・役割・レイヤーとも）
     const ALL = 'all';
     const ROLES = [ALL, 'pitcher', 'catcher', 'first', 'second', 'third', 'short', 'left', 'center', 'right'];
     // 全員が打者・走者になるため、この役割の語はどのポジションで絞っても出す。
     // 絞り込みの選択肢からは外したが、語の roles の値としては残る
     const COMMON_ROLE = 'batter';
-    const LAYERS = ['すべて', 'L1', 'L2', 'L3'];
+    const LAYERS = [ALL, 'L1', 'L2', 'L3'];
     const SORT_ORDERS = ['new', 'category'];
-    // 画面に出す名前。保存や語のデータには左のコード（category・role・layer）を使う
-    const CATEGORY_LABELS = { bat: '打撃', pit: '投球', fld: '守備', run: '走塁', pos: '守備位置', tac: '戦術' };
-    const ROLE_LABELS = { pitcher: '投手', catcher: '捕手', first: '一塁', second: '二塁', third: '三塁', short: '遊撃', left: '左翼', center: '中堅', right: '右翼' };
+    // 画面に出す名前は文言の対応表から取る。保存や語のデータにはコードを使う
+    const CATEGORY_LABELS = { bat: t('category.bat'), pit: t('category.pit'), fld: t('category.fld'), run: t('category.run'), pos: t('category.pos'), tac: t('category.tac') };
+    const ROLE_LABELS = { pitcher: t('role.pitcher'), catcher: t('role.catcher'), first: t('role.first'), second: t('role.second'), third: t('role.third'), short: t('role.short'), left: t('role.left'), center: t('role.center'), right: t('role.right') };
     // コード化の前の日本語名。検索で今までどおり日本語で当てるためと、
     // CoachSyncへ渡す cat（あちらの表示名）を今までどおりにするために使う
     const CATEGORY_NAMES = { bat: '打者', pit: '投手', fld: '守備', run: '走塁', pos: '守備位置', tac: '実戦戦術' };
@@ -849,7 +1021,9 @@ svg{display:block}
     // コード化の前の版で保存された役割（日本語）の読みかえ。
     // 「打者・走者・コーチャー」は絞り込みの選択肢にないため「すべて」に戻す
     const LEGACY_ROLE_VALUES = { 'すべて': ALL, '投手': 'pitcher', '捕手': 'catcher', '一塁手': 'first', '二塁手': 'second', '三塁手': 'third', '遊撃手': 'short', '左翼手': 'left', '中堅手': 'center', '右翼手': 'right', '打者・走者・コーチャー': ALL };
-    const LAYER_LABELS = { L1: '原理・原則', L2: '場面・戦術', L3: '個別の技術' };
+    const LAYER_LABELS = { L1: t('layer.L1'), L2: t('layer.L2'), L3: t('layer.L3') };
+    // コード化の前の版で保存されたレイヤーの「すべて」の読みかえ
+    const LEGACY_LAYER_VALUES = { 'すべて': ALL };
     const categoryLabel = c => CATEGORY_LABELS[c] || c;
     const isIdList = v => Array.isArray(v) && v.every(x => typeof x === 'string');
     const isDailyCheckRecord = v => Boolean(v && typeof v === 'object' && !Array.isArray(v)
@@ -877,9 +1051,9 @@ svg{display:block}
             const kept = storage.read(key + '-broken', {});
             if (!kept.ok) storage.write(key + '-broken', r.raw);
           }
-          showToast('保存した内容を読めなかったため、初めの状態で表示しています。元の内容は消さずに残しています。');
+          showToast(t('toast.storageBroken'));
         }
-        if (r.reason === 'unavailable') showToast('この端末では保存できません。閉じると見返すカードは消えます。');
+        if (r.reason === 'unavailable') showToast(t('toast.storageUnavailable'));
         return fallback;
       };
       const known = id => WORDS_DATA.some(w => w.id === id);
@@ -894,7 +1068,10 @@ svg{display:block}
         v => ROLES.includes(v)
           || Object.prototype.hasOwnProperty.call(LEGACY_ROLE_VALUES, v), ALL);
       state.selectedRole = LEGACY_ROLE_VALUES[savedRole] || savedRole;
-      state.selectedLayer = read(STORAGE_KEYS.LAYER, v => LAYERS.includes(v), 'すべて');
+      const savedLayer = read(STORAGE_KEYS.LAYER,
+        v => LAYERS.includes(v)
+          || Object.prototype.hasOwnProperty.call(LEGACY_LAYER_VALUES, v), ALL);
+      state.selectedLayer = LEGACY_LAYER_VALUES[savedLayer] || savedLayer;
       // 読めない並び順は「新しい順」に戻す（ほかの保存内容には触らない）
       state.sortOrder = read(STORAGE_KEYS.SORT, v => SORT_ORDERS.includes(v), 'new');
     }
@@ -907,7 +1084,7 @@ svg{display:block}
         & storage.write(STORAGE_KEYS.SORT, state.sortOrder);
       if (!ok && !saveWarned) {
         saveWarned = true;
-        showToast('この端末に保存できませんでした。閉じると見返すカードは消えます。');
+        showToast(t('toast.storageSaveFailed'));
       }
       if (ok) saveWarned = false; // 直ったら、次に失敗したときまた知らせる
     }
@@ -952,11 +1129,11 @@ svg{display:block}
       if (state.selectedRole !== ALL) {
         items.push({ label: ROLE_LABELS[state.selectedRole] || state.selectedRole, clear: "setRoleFilter('all')" });
       }
-      if (state.selectedLayer !== 'すべて') {
-        items.push({ label: LAYER_LABELS[state.selectedLayer], clear: "setLayerFilter('すべて')" });
+      if (state.selectedLayer !== ALL) {
+        items.push({ label: LAYER_LABELS[state.selectedLayer], clear: "setLayerFilter('all')" });
       }
       if (state.onlyTheoryCompare) {
-        items.push({ label: '昔と今の比較あり', clear: 'clearTheoryFilter()' });
+        items.push({ label: t('filter.theoryChip'), clear: 'clearTheoryFilter()' });
       }
       return items;
     }
@@ -971,7 +1148,7 @@ svg{display:block}
       }
       if (!box) return;
       box.innerHTML = items.map(item =>
-        `<button type="button" class="bd-active-chip" onclick="${item.clear}" aria-label="${item.label}の絞り込みを外す">${item.label}<span aria-hidden="true">×</span></button>`
+        `<button type="button" class="bd-active-chip" onclick="${item.clear}" aria-label="${t('filter.removeAria', { label: item.label })}">${item.label}<span aria-hidden="true">×</span></button>`
       ).join('');
     }
 
@@ -1073,7 +1250,7 @@ svg{display:block}
     function scrollToCards() {
       const target = document.getElementById('result-status-bar');
       if (!target) return;
-      const nav = document.querySelector('nav[aria-label="表示の切り替え"]');
+      const nav = document.querySelector('.bd-tabs');
       const navHeight = nav ? nav.getBoundingClientRect().height : 0;
       const top = target.getBoundingClientRect().top + window.scrollY - navHeight - 8;
       window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
@@ -1082,7 +1259,7 @@ svg{display:block}
     function resetAllFilters() {
       state.selectedCategory = ALL;
       state.selectedRole = ALL;
-      state.selectedLayer = 'すべて';
+      state.selectedLayer = ALL;
       state.searchQuery = '';
       state.onlyTheoryCompare = false;
       state.selectedSymptom = null;
@@ -1180,8 +1357,8 @@ svg{display:block}
           toggleBtn.classList.remove('hidden');
           toggleBtn.setAttribute('aria-expanded', String(state.symptomChipsExpanded));
           toggleBtn.textContent = state.symptomChipsExpanded
-            ? '悩み・場面を閉じる'
-            : `すべての悩み・場面を見る（${symptoms.length}件）`;
+            ? t('symptom.toggleClose')
+            : t('symptom.toggleOpenCount', { count: symptoms.length });
         }
       }
 
@@ -1205,7 +1382,7 @@ svg{display:block}
      */
     function matchesLayerAndRole(word) {
       // 粒度レイヤーフィルター（L1 / L2 / L3）
-      if (state.selectedLayer && state.selectedLayer !== 'すべて') {
+      if (state.selectedLayer && state.selectedLayer !== ALL) {
         if (word.layer !== state.selectedLayer) return false;
       }
 
@@ -1332,7 +1509,7 @@ svg{display:block}
       const filtered = getFilteredWords();
 
       if (state.activeTab === 'pinned') {
-        statusText.textContent = `見返すカード：${filtered.length} 語`;
+        statusText.textContent = t('status.pinned', { count: filtered.length });
         if (state.checkedIds.length > 0 && filtered.length > 0) {
           resetChecksBtn.classList.remove('hidden');
         } else {
@@ -1340,21 +1517,21 @@ svg{display:block}
         }
       } else if (state.activeTab === 'symptom') {
         statusText.textContent = state.selectedSymptom
-          ? `「${state.selectedSymptom}」に関係する語：${filtered.length} 語`
-          : `すべての悩み・場面に対応：${filtered.length} 語`;
+          ? t('status.symptomSelected', { symptom: state.selectedSymptom, count: filtered.length })
+          : t('status.symptomAll', { count: filtered.length });
       } else {
-        statusText.textContent = `${filtered.length} 語を表示中`;
+        statusText.textContent = t('status.showing', { count: filtered.length });
       }
 
       if (filtered.length === 0) {
         container.innerHTML = '';
         emptyState.classList.remove('hidden');
         if (state.activeTab === 'pinned') {
-          document.getElementById('empty-state-title').textContent = '「見返すカード」はまだ登録されていません';
-          document.getElementById('empty-state-desc').textContent = 'カードの「見返す」を押すと、ここに保存されます。';
+          document.getElementById('empty-state-title').textContent = t('empty.pinnedTitle');
+          document.getElementById('empty-state-desc').textContent = t('empty.pinnedDesc');
         } else {
-          document.getElementById('empty-state-title').textContent = '該当するカードが見つかりませんでした';
-          document.getElementById('empty-state-desc').textContent = '別の言葉で検索するか、分野と絞り込みを「すべて」に戻してください。';
+          document.getElementById('empty-state-title').textContent = t('empty.title');
+          document.getElementById('empty-state-desc').textContent = t('empty.desc');
         }
         return;
       }
@@ -1368,9 +1545,9 @@ svg{display:block}
         const hasTheory = Boolean(word.theoryCompare);
         // カードの小さな情報の行：分野・話の大きさ・新・昔と今（ポジションは出さない）
         const metaHtml = [categoryLabel(word.category), layerInfo.short]
-          .concat(isNewWord(word) ? ['新'] : [])
-          .concat(hasTheory ? ['昔と今の比較あり'] : [])
-          .map(t => t === '新' ? `<span class="bd-new">${t}</span>` : `<span>${t}</span>`).join('');
+          .concat(isNewWord(word) ? [t('card.new')] : [])
+          .concat(hasTheory ? [t('filter.theoryChip')] : [])
+          .map(text => text === t('card.new') ? `<span class="bd-new">${text}</span>` : `<span>${text}</span>`).join('');
 
         if (state.activeTab === 'pinned') {
           return `
@@ -1378,26 +1555,26 @@ svg{display:block}
               <div class="p-4 flex items-start gap-3">
                 <button
                   onclick="toggleCheck('${word.id}', event)"
-                  aria-label="今日の自主練・確認完了チェック"
+                  aria-label="${t('card.checkAria')}"
                   class="mt-0.5 shrink-0 w-7 h-7 rounded-lg border-2 flex items-center justify-center transition ${isChecked ? 'bg-ground border-ground text-white' : 'border-dirt-dark bg-white hover:border-ground'}"
                 >
                   ${isChecked ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>' : ''}
                 </button>
-                <div class="flex-1 min-w-0 cursor-pointer" tabindex="0" role="button" aria-label="「${word.title}」の詳細を開く" onclick="openDetailModal('${word.id}')" onkeydown="cardKeydown(event, '${word.id}')">
+                <div class="flex-1 min-w-0 cursor-pointer" tabindex="0" role="button" aria-label="${t('card.openAria', { title: word.title })}" onclick="openDetailModal('${word.id}')" onkeydown="cardKeydown(event, '${word.id}')">
                   <div class="flex items-center gap-1.5 mb-1 flex-wrap">
-                    <span class="text-xs font-bold text-ink-sub">「${word.title}」</span>
-                    ${isChecked ? '<span class="text-[10px] font-bold text-ground bg-ground-light px-1.5 py-0.5 rounded">確認完了</span>' : ''}
+                    <span class="text-xs font-bold text-ink-sub">${t('common.quotedTitle', { title: word.title })}</span>
+                    ${isChecked ? '<span class="text-[10px] font-bold text-ground bg-ground-light px-1.5 py-0.5 rounded">' + t('card.checkedBadge') + '</span>' : ''}
                   </div>
                   <h3 class="text-base font-bold text-ink ${isChecked ? 'line-through text-ink-muted' : ''}">${word.drill.name}</h3>
-                  <p class="text-xs text-ink-sub mt-1 line-clamp-2">${word.drill.reps} ｜ ${word.drill.goal}</p>
+                  <p class="text-xs text-ink-sub mt-1 line-clamp-2">${t('card.drillSummary', { reps: word.drill.reps, goal: word.drill.goal })}</p>
                 </div>
                 <button
                   onclick="togglePin('${word.id}', event)"
-                  title="見返すリストから外す"
+                  title="${t('card.unpinTitle')}"
                   class="shrink-0 px-2.5 py-1.5 rounded-lg text-[11px] font-bold text-ground bg-ground-light hover:bg-ground/20 transition flex items-center gap-1"
                 >
                   <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2z"/></svg>
-                  <span>保存中</span>
+                  <span>${t('card.saved')}</span>
                 </button>
               </div>
             </div>
@@ -1405,19 +1582,19 @@ svg{display:block}
         }
 
         return `
-          <article tabindex="0" aria-label="「${word.title}」の詳細を開く" onclick="openDetailModal('${word.id}')" onkeydown="cardKeydown(event, '${word.id}')" class="bd-card">
+          <article tabindex="0" aria-label="${t('card.openAria', { title: word.title })}" onclick="openDetailModal('${word.id}')" onkeydown="cardKeydown(event, '${word.id}')" class="bd-card">
             <div class="bd-card-top">
-              <h3 class="bd-card-title">「${word.title}」</h3>
+              <h3 class="bd-card-title">${t('common.quotedTitle', { title: word.title })}</h3>
               <button
                 onclick="togglePin('${word.id}', event)"
-                aria-label="${isPinned ? '見返すカードから外す' : '見返すカードに保存'}"
+                aria-label="${isPinned ? t('card.unpinAria') : t('card.pinAria')}"
                 aria-pressed="${isPinned}"
                 class="bd-pin"
               >
                 <svg class="w-4 h-4 ${isPinned ? 'fill-current' : 'fill-none stroke-current'}" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2z"/>
                 </svg>
-                <span>${isPinned ? '保存中' : '見返す'}</span>
+                <span>${isPinned ? t('card.saved') : t('card.pin')}</span>
               </button>
             </div>
             <p class="bd-card-tr">${word.translation}</p>
@@ -1439,12 +1616,12 @@ svg{display:block}
     function getLayerBadgeInfo(layer) {
       switch (layer) {
         case 'L1':
-          return { short: '原理・原則', style: 'bg-amber-100 text-amber-900 border border-amber-300' };
+          return { short: LAYER_LABELS.L1, style: 'bg-amber-100 text-amber-900 border border-amber-300' };
         case 'L2':
-          return { short: '場面・戦術', style: 'bg-sky-100 text-sky-900 border border-sky-300' };
+          return { short: LAYER_LABELS.L2, style: 'bg-sky-100 text-sky-900 border border-sky-300' };
         case 'L3':
         default:
-          return { short: '個別の技術', style: 'bg-stone-100 text-stone-700 border border-stone-300' };
+          return { short: LAYER_LABELS.L3, style: 'bg-stone-100 text-stone-700 border border-stone-300' };
       }
     }
 
@@ -1454,7 +1631,7 @@ svg{display:block}
       const idx = state.checkedIds.indexOf(id);
       if (idx === -1) {
         state.checkedIds.push(id);
-        showToast('今日の確認・自主練を完了にしました！');
+        showToast(t('toast.checkDone'));
       } else {
         state.checkedIds.splice(idx, 1);
       }
@@ -1470,7 +1647,7 @@ svg{display:block}
       state.checkedIds = [];
       saveToStorage();
       renderCards();
-      showToast('完了チェックをリセットしました');
+      showToast(t('toast.checksReset'));
     }
 
     function togglePin(id, event) {
@@ -1478,10 +1655,10 @@ svg{display:block}
       const idx = state.pinnedIds.indexOf(id);
       if (idx === -1) {
         state.pinnedIds.push(id);
-        showToast('「見返すカード」に保存しました！');
+        showToast(t('toast.pinned'));
       } else {
         state.pinnedIds.splice(idx, 1);
-        showToast('「見返すカード」から外しました');
+        showToast(t('toast.unpinned'));
       }
       saveToStorage();
       updateCounters();
@@ -1510,7 +1687,7 @@ svg{display:block}
       // 理論トグルの数字も同じ考えで、理論以外の絞り込みを反映した候補数
       const theoryCount = WORDS_DATA.filter(w =>
         matchesDictionaryFilters(w, { includeTheory: false }) && Boolean(w.theoryCompare)).length;
-      document.getElementById('theory-count-label').textContent = `${theoryCount}語`;
+      document.getElementById('theory-count-label').textContent = t('filter.theoryCount', { count: theoryCount });
     }
 
     let toastTimer = null;
@@ -1543,12 +1720,12 @@ svg{display:block}
 
     // TapScorebook のプレー名（TapScorebook の詳細の見出しと同じ文）
     const TAP_SCOREBOOK_PLAY_NAMES = {
-          "sacrifice-bunt": "送りバント（犠打）",
-          "sacrifice-fly": "犠牲フライ",
-          "double-play": "ダブルプレー（併殺）",
-          "stolen-base": "盗塁",
-          "wp-vs-pb": "暴投（WP）・捕逸（PB）",
-          "runner-out-on-base": "牽制アウト・盗塁失敗"
+          "sacrifice-bunt": t('play.sacrificeBunt'),
+          "sacrifice-fly": t('play.sacrificeFly'),
+          "double-play": t('play.doublePlay'),
+          "stolen-base": t('play.stolenBase'),
+          "wp-vs-pb": t('play.wpVsPb'),
+          "runner-out-on-base": t('play.runnerOutOnBase')
     };
 
     function openDetailModal(wordId, options) {
@@ -1572,7 +1749,7 @@ svg{display:block}
       document.getElementById('modal-layer').textContent = layerInfo.short;
       document.getElementById('modal-category').textContent = categoryLabel(word.category);
       document.getElementById('modal-id-badge').textContent = `#${word.id.toUpperCase()}`;
-      document.getElementById('modal-title').textContent = `「${word.title}」`;
+      document.getElementById('modal-title').textContent = t('common.quotedTitle', { title: word.title });
       document.getElementById('modal-translation').textContent = word.translation;
 
       // 昔 vs 現代バッジ＆セクション制御
@@ -1624,7 +1801,7 @@ svg{display:block}
       const tsbIds = (word.links && Array.isArray(word.links.tapscorebook)) ? word.links.tapscorebook : [];
       const tsbEl = document.getElementById('modal-tapscorebook-links');
       tsbEl.innerHTML = tsbIds.length
-        ? 'スコアの書き方（TapScorebook）：' + tsbIds.map(id => `<a href="/TapScorebook/#${id}">${TAP_SCOREBOOK_PLAY_NAMES[id] || id}</a>`).join('')
+        ? t('modal.tapScorebookPrefix') + tsbIds.map(id => `<a href="/TapScorebook/#${id}">${TAP_SCOREBOOK_PLAY_NAMES[id] || id}</a>`).join('')
         : '';
       tsbEl.classList.toggle('hidden', !tsbIds.length);
       const showFormNote = (word.category === 'bat' || word.category === 'pit') && word.layer === 'L3';
@@ -1648,7 +1825,7 @@ svg{display:block}
         return `
           <button onclick="openDetailModal('${relWord.id}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-dirt hover:bg-ground-light text-xs font-bold text-ink border border-dirt-dark transition">
             <span class="text-[10px] text-ground">${categoryLabel(relWord.category)}</span>
-            <span>「${relWord.title}」</span>
+            <span>${t('common.quotedTitle', { title: relWord.title })}</span>
             <span class="text-ink-muted">→</span>
           </button>
         `;
@@ -1668,19 +1845,19 @@ svg{display:block}
       const pinBtn = document.getElementById('modal-pin-btn');
       if (isPinned) {
         pinBtn.className = 'flex-1 py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition shadow-sm border bg-ground text-white border-ground';
-        pinBtn.innerHTML = `<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2z"/></svg> 「見返すカード」に保存済み`;
+        pinBtn.innerHTML = `<svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2z"/></svg> ${t('modal.pinSavedButton')}`;
       } else {
         pinBtn.className = 'flex-1 py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition shadow-sm border bg-white text-ground border-ground hover:bg-ground-light';
-        pinBtn.innerHTML = `<svg class="w-4 h-4 fill-none stroke-current" stroke-width="2" viewBox="0 0 24 24"><path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2z"/></svg> いつでも見返せるように保存`;
+        pinBtn.innerHTML = `<svg class="w-4 h-4 fill-none stroke-current" stroke-width="2" viewBox="0 0 24 24"><path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2z"/></svg> ${t('modal.pinSaveButton')}`;
       }
 
       const checkBtn = document.getElementById('modal-check-btn');
       if (isChecked) {
         checkBtn.className = 'py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-1.5 transition border bg-ground-light text-ground border-ground/40';
-        checkBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg> 自主練・確認済`;
+        checkBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg> ${t('modal.checkDoneButton')}`;
       } else {
         checkBtn.className = 'py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-1.5 transition border bg-dirt text-ink-sub border-dirt-dark hover:text-ink';
-        checkBtn.innerHTML = `今日の確認完了`;
+        checkBtn.innerHTML = t('modal.checkButton');
       }
     }
 
@@ -1869,11 +2046,11 @@ svg{display:block}
       const words = (state.activeTab === 'pinned' ? getFilteredWords() : WORDS_DATA.filter(w => state.pinnedIds.includes(w.id)))
         .filter(w => w.drill && w.drill.name);
       if (!words.length) {
-        showToast('見返すカードがありません。カードを開いて「見返す」を押してください');
+        showToast(t('toast.coachSyncEmpty'));
         return;
       }
       if (words.length > 6) {
-        showToast('先頭の6件を入れます');
+        showToast(t('toast.coachSyncFirst6'));
         setTimeout(() => openCoachSyncWithDrills(words), 900);
         return;
       }
@@ -1932,7 +2109,7 @@ svg{display:block}
       const word = WORDS_DATA.find(w => w.id === state.currentModalWordId);
       if (!word) return;
       const url = 'https://yatti3g-byte.github.io/BaseballDecode/#' + word.id;
-      const headline = 'BaseballDecode：「' + word.title + '」の意味と練習';
+      const headline = t('share.headline', { title: word.title });
       const text = headline + '\n' + url;
       hideShareNote();
       const copiedPromise = (window.DTShare && typeof window.DTShare.copy === 'function')
@@ -1958,9 +2135,9 @@ svg{display:block}
       // 共有がない端末・送れなかったときは、コピーの結果で知らせる
       const copied = await copiedPromise;
       if (copied) {
-        showShareNote('リンクをコピーしました');
+        showShareNote(t('share.copied'));
       } else {
-        showShareNote('リンクをコピーできませんでした。URLを長押ししてコピーしてください', url);
+        showShareNote(t('share.copyFailed'), url);
       }
     }
 
@@ -1975,11 +2152,11 @@ svg{display:block}
      */
     function openProgressModal() {
       const categories = [
-        { name: '打撃', key: 'bat', target: 100 },
-        { name: '投球', key: 'pit', target: 100 },
-        { name: '守備', key: 'fld', target: 80 },
-        { name: '走塁', key: 'run', target: 60 },
-        { name: '守備位置・戦術', keys: ['pos', 'tac'], target: 60 }
+        { name: categoryLabel('bat'), key: 'bat', target: 100 },
+        { name: categoryLabel('pit'), key: 'pit', target: 100 },
+        { name: categoryLabel('fld'), key: 'fld', target: 80 },
+        { name: categoryLabel('run'), key: 'run', target: 60 },
+        { name: t('progress.posTac'), keys: ['pos', 'tac'], target: 60 }
       ];
       const container = document.getElementById('progress-bars-container');
       container.innerHTML = categories.map(cat => {
@@ -1991,7 +2168,7 @@ svg{display:block}
           <div>
             <div class="flex justify-between text-xs font-bold mb-1">
               <span class="text-ink">${cat.name}</span>
-              <span class="text-ground tabular-nums">${count} / ${cat.target}語</span>
+              <span class="text-ground tabular-nums">${t('progress.count', { count: count, target: cat.target })}</span>
             </div>
             <div class="w-full h-2.5 bg-dirt rounded-full overflow-hidden">
               <div class="h-full bg-ground rounded-full" style="width: ${Math.max(5, pct)}%"></div>
@@ -2033,8 +2210,8 @@ svg{display:block}
     window.addEventListener('DOMContentLoaded', initApp);
   </script>
   <footer class="bd-foot">
-    <p class="bd-data">※見返すカード・完了の印・絞り込みは、この端末のブラウザに保存し、外部のサーバーへは送りません。保存できなかったときは、画面でお知らせします。</p>
-    <div id="dt-series" data-version="1.25"></div>
+    <p class="bd-data" data-i18n="footer.dataNote">※見返すカード・完了の印・絞り込みは、この端末のブラウザに保存し、外部のサーバーへは送りません。保存できなかったときは、画面でお知らせします。</p>
+    <div id="dt-series" data-version="1.26"></div>
   </footer>
   <script src="/shared/series.js" defer></script>
 </body>

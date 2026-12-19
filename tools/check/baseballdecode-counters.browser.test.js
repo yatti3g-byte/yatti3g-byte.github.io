@@ -42,7 +42,7 @@ function matchesSearch(word, query) {
 // （理論以外の絞り込みを反映）を、語のデータから独立に数える
 function expectedCounts(words, filters) {
   const base = words.filter((w) =>
-    (filters.layer === "すべて" || w.layer === filters.layer)
+    (filters.layer === "all" || w.layer === filters.layer)
     && (filters.role === "all" || w.roles.includes(filters.role)
       || w.roles.includes("batter"))
     && (!filters.theory || w.hasTheory)
@@ -54,7 +54,7 @@ function expectedCounts(words, filters) {
       : base.filter((w) => w.category === category).length;
   }
   counts.theory = words.filter((w) =>
-    (filters.layer === "すべて" || w.layer === filters.layer)
+    (filters.layer === "all" || w.layer === filters.layer)
     && (filters.role === "all" || w.roles.includes(filters.role)
       || w.roles.includes("batter"))
     && (filters.category === "all" || w.category === filters.category)
@@ -120,7 +120,7 @@ test("BaseballDecode category and theory counts follow the other filters", async
         hasTheory: Boolean(w.theoryCompare)
       })));
       const filters = {
-        layer: "すべて", role: "all", category: "all", theory: false, query: ""
+        layer: "all", role: "all", category: "all", theory: false, query: ""
       };
       const check = async (label) => {
         assert.deepEqual(await readCounts(page), expectedCounts(words, filters),
@@ -168,7 +168,7 @@ test("BaseballDecode category and theory counts follow the other filters", async
       // リセットで元に戻る（表示が0件のときのボタンを使う）
       await page.getByRole("button", { name: "すべての用語を表示する" }).click();
       await page.waitForTimeout(100);
-      filters.layer = "すべて";
+      filters.layer = "all";
       filters.role = "all";
       filters.category = "all";
       filters.theory = false;

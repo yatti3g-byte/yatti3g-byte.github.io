@@ -124,6 +124,17 @@ links: { tapscorebook: ['sacrifice-bunt'] },
 対応表は `window.BD_DIAGRAM_LABELS` として読めます。テストで、一覧の図の文字が
 すべて対応表の値と一致することを確かめます。
 
+## 画面の文言
+
+画面の文言は `index.html` の対応表 `UI_STRINGS`（今は `ja` だけ）から
+`t(key)` で取ります（多言語化の土台。DUGOUTTOOLS.md §13）。静的なHTMLの
+文言は `data-i18n`（aria-label は `data-i18n-aria`、placeholder は
+`data-i18n-placeholder`）で指定し、起動時に表の値で上書きします。
+HTMLには日本語を残すので、JavaScriptが動かなくても文言は消えません。
+表にない key を使うと key がそのまま出て、`window.BD_UI_MISSING_STRINGS` に
+記録され、テストで失敗します。絞り込みの「すべて」は部門・役割・レイヤーとも
+コード `'all'` で保存し、コード化の前の保存値は読みこみ時に読みかえます。
+
 ## 足したら確かめること
 
 `tools/check` で次を実行します（`npm run test` 全体でも同じテストが動きます）。

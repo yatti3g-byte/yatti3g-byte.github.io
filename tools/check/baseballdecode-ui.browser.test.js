@@ -503,3 +503,93 @@ test("BaseballDecode list sort toggles, is saved, and marks new words for 14 day
     server.close();
   }
 });
+
+test("BaseballDecode UI strings come from the table and legacy layer value is read as all", async function () {
+  const server = await startServer(ROOT);
+  const origin = "http://127.0.0.1:" + server.address().port;
+  const browser = await chromium.launch();
+  try {
+    // 画面の文言は対応表から取り、表にない key を使ったら記録される
+    const first = await newPage(browser, origin);
+    try {
+      assert.deepEqual(first.errors, []);
+      const check = await first.page.evaluate(() => {
+        const table = window.BD_UI_STRINGS && window.BD_UI_STRINGS.ja;
+        const keys = [...document.querySelectorAll(
+          "[data-i18n],[data-i18n-aria],[data-i18n-placeholder]")]
+          .flatMap((el) => ["data-i18n", "data-i18n-aria", "data-i18n-placeholder"]
+            .map((attr) => el.getAttribute(attr)).filter(Boolean));
+        return {
+          tableSize: table ? Object.keys(table).length : 0,
+          missingKeys: keys.filter((key) => !table || !(key in table)),
+          missing: window.BD_UI_MISSING_STRINGS.slice(),
+          tabAll: document.getElementById("tab-all").textContent,
+          searchPlaceholder: document.getElementById("search-input").placeholder
+        };
+      });
+      assert.ok(check.tableSize > 0, "画面文言の対応表がありません");
+      assert.deepEqual(check.missingKeys, [],
+        "対応表にない key が静的なHTMLにあります");
+      assert.deepEqual(check.missing, [],
+        "対応表にない key が使われています");
+      assert.equal(check.tabAll, "言葉から探す");
+      assert.equal(check.searchPlaceholder, "言葉で検索（例：腰を落とせ、バックアップ）");
+      // 表にない key は key をそのまま返し、記録に残る
+      const unknown = await first.page.evaluate(() => ({
+        text: t("__missing__"),
+        missing: window.BD_UI_MISSING_STRINGS.slice()
+      }));
+      assert.equal(unknown.text, "__missing__");
+      assert.deepEqual(unknown.missing, ["__missing__"]);
+      assert.deepEqual(first.errors, []);
+    } finally {
+      await first.context.close();
+    }
+
+    // コード化の前の版で保存されたレイヤーの「すべて」は 'all' に読みかえられ、
+    // 次に保存するとコードで保存される。ほかの保存は残る
+    const legacy = await newPage(browser, origin, () => {
+      localStorage.setItem("baseballdecode-pinned", JSON.stringify(["bat-001"]));
+      localStorage.setItem("baseballdecode-layer", JSON.stringify("すべて"));
+    });
+    try {
+      assert.deepEqual(legacy.errors, []);
+      assert.equal(
+        await legacy.page.locator('.layer-pill[data-layer="all"]')
+          .getAttribute("aria-pressed"),
+        "true", "旧いレイヤーの保存値が「すべて」に読みかえられていません");
+      assert.equal(await legacy.page.locator("#pin-count-badge").innerText(), "1",
+        "見返すカードの保存が残っていません");
+      assert.equal(await legacy.page.evaluate(() =>
+        localStorage.getItem("baseballdecode-layer-broken")), null,
+        "旧いレイヤーの保存値が読めない保存内容として扱われています");
+      await legacy.page.evaluate(() => saveToStorage());
+      assert.equal(await legacy.page.evaluate(() =>
+        localStorage.getItem("baseballdecode-layer")), JSON.stringify("all"),
+        "レイヤーがコードで保存されていません");
+    } finally {
+      await legacy.context.close();
+    }
+
+    // 読めないレイヤーの保存値は今までどおり初めの状態に戻り、
+    // 元の内容は broken キーに残る
+    const broken = await newPage(browser, origin, () => {
+      localStorage.setItem("baseballdecode-layer", JSON.stringify("なにこれ"));
+    });
+    try {
+      assert.deepEqual(broken.errors, []);
+      assert.equal(
+        await broken.page.locator('.layer-pill[data-layer="all"]')
+          .getAttribute("aria-pressed"),
+        "true", "読めないレイヤーの保存値で初めの状態に戻っていません");
+      assert.ok(await broken.page.evaluate(() =>
+        localStorage.getItem("baseballdecode-layer-broken")),
+        "読めなかった保存内容が broken キーに残っていません");
+    } finally {
+      await broken.context.close();
+    }
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});
