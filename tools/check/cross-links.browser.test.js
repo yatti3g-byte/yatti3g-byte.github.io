@@ -288,7 +288,7 @@ test("BaseballDecode terms link back only where the table says", async function 
         assert.deepEqual(w.tsb, expectedTap.map((playId) => ({
           href: "/TapScorebook/#" + playId, text: playNames[playId], target: null
         })), w.id + " の TapScorebook リンク");
-        const expectForm = (w.category === "打者" || w.category === "投手") && w.layer === "L3";
+        const expectForm = (w.category === "bat" || w.category === "pit") && w.layer === "L3";
         assert.deepEqual(w.form, expectForm
           ? [{ href: "/form-note/", text: "フォームを撮って比べる（FormNote）", target: null }]
           : [], w.id + " の FormNote リンク");
