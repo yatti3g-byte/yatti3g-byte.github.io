@@ -50,7 +50,134 @@
         'text.batBuntR1R2': '走者一・二塁→三塁側',
         'badge.runLead2b3b': '二塁は後ろ、三塁は外側',
         'text.runSlideNg': '手前で立ったまま止まる',
-        'text.runSlideOk': '早めに滑って届く'
+        'text.runSlideOk': '早めに滑って届く',
+        'aria.compare': '動作の比較図解',
+        'symbol.downArrow': '↓',
+        'text.batOpenDir': '▲ 投手方向',
+        'text.batOpenNg': '胸が先に投手へ向く',
+        'text.batOpenOk': '胸とおへそが横向き',
+        'text.batLungeNg': '頭が前足の上まで移動',
+        'text.batLungeOk': '頭が両足の真ん中に残る',
+        'text.batArmsNg1': '① 腕・手首が先に動く',
+        'text.batArmsNg2': '② 骨盤が後から回る',
+        'text.batArmsNg': '手先だけで力が伝わらない',
+        'text.batArmsOk1': '① 骨盤（ベルト）が回る',
+        'text.batArmsOk2': '② 胸・肩が回る',
+        'text.batArmsOk3': '③ 最後に腕・バットが出る',
+        'text.batArmsOk': 'ムチのように加速する',
+        'text.batTopNg': '足と同時に手も前へ出る',
+        'text.batTopOk': '後ろ肩の高さにグリップが残る',
+        'text.pitElbowNg': '両肩の線より肘が下がる',
+        'text.pitElbowOk': '両肩と肘が一直線に並ぶ',
+        'text.pitOpenDir': '▲ 捕手方向',
+        'text.pitOpenNg': '着地前に胸が捕手を向く',
+        'text.pitOpenOk': '着地まで胸は横向き我慢',
+        'text.pitArmwhipNg': 'リリースでブレーキがかかる',
+        'text.pitArmwhipOk': '前膝の外側まで大きく振り抜く',
+        'text.fldHiphingeNg': '膝が前に出て一歩目が遅れる',
+        'text.fldHiphingeOk': 'お尻を引いて股関節で前傾',
+        'text.fldGloveNg': '面が上向きで手前に弾く',
+        'text.fldGloveOk': '面が打球に正対し壁になる',
+        'text.fldFootworkNg1': '両足ストップ',
+        'text.fldFootworkNg': '捕ってからゼロ発進で遅い',
+        'text.fldFootworkOk': '一塁方向へ流れながら捕球',
+        'text.fldCutoffOf': '外野',
+        'text.fldCutoffOff': 'ズレている',
+        'text.fldCutoffNg': 'ライン外＋指示なしで悪送球',
+        'text.fldCutoffCall1': '「カット！」or',
+        'text.fldCutoffCall2': '「そのまま！」',
+        'text.fldCutoffOk': '一直線上に入り声で判断',
+        'text.runFirststepNg1': '←反動ロス',
+        'text.runFirststepNg': '一度逆へ揺れて0.2秒遅れる',
+        'text.runFirststepOk1': 'クロスで一気に加速→',
+        'text.runFirststepOk': '予備動作ゼロで進行方向へ'
+      },
+      en: {
+        P: '1', C: '2', '1B': '3', '2B': '4', '3B': '5', SS: '6',
+        LF: '7', CF: '8', RF: '9', R1: 'R1', R2: 'R2', R3: 'R3',
+        'legend.positions': '1 P · 2 C · 3 1B · 4 2B · 5 3B · 6 SS · 7 LF · 8 CF · 9 RF',
+        'legend.noSpin': 'No spin',
+        'label.ng': 'NG', 'label.ok': 'OK',
+        'text.pitSidearmNg': 'Arm only, body tilted',
+        'text.pitSidearmOk': 'Upright, shoulder line kept',
+        'text.pitPlateNg': 'Stride off the line',
+        'text.pitPlateOk': 'Stride on the line to catcher',
+        'badge.posThirdPickoff': 'Enter only on the sign',
+        'badge.posLeftBackup': 'Behind the throw to 3B',
+        'badge.posFirstCutoff': 'On the RF-to-home line',
+        'badge.posShortCover': 'On the LF-to-3B line',
+        'badge.posSecondCover': '3B-side grounder: cover 2B',
+        'badge.posRightBackup': 'Behind the throw to 1B',
+        'badge.posCenterBackup': 'Behind the throw to 2B',
+        'badge.posPitcherFirstCover': 'Along the line, from in front',
+        'text.straight': 'Fastball',
+        'text.pitCurve': 'Big drop and break',
+        'text.pitSlider': 'Slides sideways late',
+        'text.pitChangeup': 'Same arm, slower, drops',
+        'text.pitFork': 'Drops sharply late',
+        'text.pitShuuto': 'Moves to the arm side',
+        'text.pitCutter': 'Near a fastball, small break',
+        'text.pitOverhandNg': 'Arm up, body upright',
+        'text.pitOverhandOk': 'Tilt to glove side, shoulder line',
+        'text.pitUnderhandNg': 'Arm down, body upright',
+        'text.pitUnderhandOk': 'Tilt to arm side, release low',
+        'text.pitFastball': 'Straight, resists dropping',
+        'text.pitSinker': 'Sinks to the arm side',
+        'badge.posR2Infield': 'Stop it from your spot',
+        'badge.posOutfieldFlyInfield': '3B cuts off the throw home',
+        'badge.posR2OutfieldThrow': 'Cut or let go on the call',
+        'badge.tacBasesLoaded': 'Early: take the sure out',
+        'badge.tacBuntR1Roles': 'Decide who fields, who covers',
+        'badge.tac1st3rdThrow': 'Decide before the pitch',
+        'badge.posThirdCover': 'Cut off the throw home',
+        'badge.posCatcherBackup': 'Catcher backs up 1B too',
+        'text.fldFlyNg': 'Backing up facing in',
+        'text.fldFlyOk': 'Open up, run to the spot',
+        'text.batBuntR1': 'Runner on 1st: bunt to 1B side',
+        'text.batBuntR1R2': 'Runners 1st & 2nd: to 3B side',
+        'badge.runLead2b3b': '2B behind, 3B outside',
+        'text.runSlideNg': 'Stops standing, short of base',
+        'text.runSlideOk': 'Slide early and reach it',
+        'aria.compare': 'Movement comparison diagram',
+        'symbol.downArrow': '↓',
+        'text.batOpenDir': '▲ Pitcher',
+        'text.batOpenNg': 'Chest faces pitcher first',
+        'text.batOpenOk': 'Chest and hips stay sideways',
+        'text.batLungeNg': 'Head moves over front foot',
+        'text.batLungeOk': 'Head stays between feet',
+        'text.batArmsNg1': '1. Arms and wrists first',
+        'text.batArmsNg2': '2. Hips turn after',
+        'text.batArmsNg': 'Hands only: no power',
+        'text.batArmsOk1': '1. Hips (belt) turn',
+        'text.batArmsOk2': '2. Chest and shoulders turn',
+        'text.batArmsOk3': '3. Arms and bat come last',
+        'text.batArmsOk': 'Speeds up like a whip',
+        'text.batTopNg': 'Hands go forward with foot',
+        'text.batTopOk': 'Hands stay at back shoulder',
+        'text.pitElbowNg': 'Elbow below shoulder line',
+        'text.pitElbowOk': 'Shoulders and elbow in line',
+        'text.pitOpenDir': '▲ Catcher',
+        'text.pitOpenNg': 'Chest faces catcher early',
+        'text.pitOpenOk': 'Chest sideways until landing',
+        'text.pitArmwhipNg': 'Brakes at release',
+        'text.pitArmwhipOk': 'Finishes outside front knee',
+        'text.fldHiphingeNg': 'Knees forward, slow first step',
+        'text.fldHiphingeOk': 'Hips back, hinge forward',
+        'text.fldGloveNg': 'Face up: bounces in front',
+        'text.fldGloveOk': 'Face to ball, like a wall',
+        'text.fldFootworkNg1': 'Both feet stopped',
+        'text.fldFootworkNg': 'Starts from zero: too slow',
+        'text.fldFootworkOk': 'Catches moving toward 1B',
+        'text.fldCutoffOf': 'OF',
+        'text.fldCutoffOff': 'Off line',
+        'text.fldCutoffNg': 'Off line, no call: bad throw',
+        'text.fldCutoffCall1': '"Cut!" or',
+        'text.fldCutoffCall2': '"Let it go!"',
+        'text.fldCutoffOk': 'On line, decide by voice',
+        'text.runFirststepNg1': '← Rock back',
+        'text.runFirststepNg': 'Rocks back: 0.2 sec late',
+        'text.runFirststepOk1': 'Cross over and go →',
+        'text.runFirststepOk': 'No wind-up, straight ahead'
       }
     };
 
@@ -62,10 +189,15 @@
     window.BD_DIAGRAM_MISSING_LABELS = [];
 
     function L(key) {
-      const labels = DIAGRAM_LABELS.ja;
+      const lang = document.documentElement.lang === 'en' ? 'en' : 'ja';
+      const labels = DIAGRAM_LABELS[lang] || DIAGRAM_LABELS.ja;
       if (Object.prototype.hasOwnProperty.call(labels, key)) return labels[key];
       if (!window.BD_DIAGRAM_MISSING_LABELS.includes(key)) {
         window.BD_DIAGRAM_MISSING_LABELS.push(key);
+      }
+      // その言語の表にない言葉は、日本語の文を出す（記号のまま出さない）
+      if (Object.prototype.hasOwnProperty.call(DIAGRAM_LABELS.ja, key)) {
+        return DIAGRAM_LABELS.ja[key];
       }
       return key;
     }
@@ -127,17 +259,17 @@
       switch (type) {
         case 'bat-open':
           inner = `
-            <text x="100" y="26" text-anchor="middle" fill="#5A606A" font-size="9">▲ 投手方向</text>
-            <text x="300" y="26" text-anchor="middle" fill="#5A606A" font-size="9">▲ 投手方向</text>
+            <text x="100" y="26" text-anchor="middle" fill="#5A606A" font-size="9">${L('text.batOpenDir')}</text>
+            <text x="300" y="26" text-anchor="middle" fill="#5A606A" font-size="9">${L('text.batOpenDir')}</text>
             <ellipse cx="100" cy="100" rx="34" ry="14" fill="#FFFFFF" stroke="#C93B3B" stroke-width="2.5" transform="rotate(-20 100 100)"/>
             <circle cx="100" cy="100" r="10" fill="#22252A"/>
             <line x1="100" y1="100" x2="100" y2="52" stroke="#C93B3B" stroke-width="3" marker-end="url(#arrow-ng)"/>
-            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">胸が先に投手へ向く</text>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.batOpenNg')}</text>
             <ellipse cx="300" cy="100" rx="14" ry="34" fill="#FFFFFF" stroke="#285C43" stroke-width="2.5"/>
             <circle cx="300" cy="100" r="10" fill="#22252A"/>
             <line x1="300" y1="100" x2="252" y2="100" stroke="#285C43" stroke-width="3"/>
             <polygon points="252,96 244,100 252,104" fill="#285C43"/>
-            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">胸とおへそが横向き</text>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.batOpenOk')}</text>
           `;
           break;
 
@@ -150,32 +282,32 @@
             <line x1="100" y1="100" x2="72" y2="62" stroke="#C93B3B" stroke-width="3.5"/>
             <circle cx="68" cy="52" r="9" fill="#C93B3B"/>
             <line x1="65" y1="40" x2="65" y2="142" stroke="#C93B3B" stroke-dasharray="3 2" stroke-width="1.5"/>
-            <text x="100" y="160" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">頭が前足の上まで移動</text>
+            <text x="100" y="160" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.batLungeNg')}</text>
             <line x1="335" y1="142" x2="300" y2="100" stroke="#22252A" stroke-width="3"/>
             <line x1="265" y1="142" x2="300" y2="100" stroke="#22252A" stroke-width="3"/>
             <line x1="300" y1="100" x2="300" y2="62" stroke="#285C43" stroke-width="3.5"/>
             <circle cx="300" cy="52" r="9" fill="#285C43"/>
             <line x1="300" y1="40" x2="300" y2="142" stroke="#285C43" stroke-dasharray="3 2" stroke-width="1.5"/>
-            <text x="300" y="160" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">頭が両足の真ん中に残る</text>
+            <text x="300" y="160" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.batLungeOk')}</text>
           `;
           break;
 
         case 'bat-arms':
           inner = `
             <rect x="35" y="55" width="130" height="26" rx="5" fill="#FFFFFF" stroke="#C93B3B" stroke-width="1.5"/>
-            <text x="100" y="72" text-anchor="middle" fill="#C93B3B" font-size="11" font-weight="bold">① 腕・手首が先に動く</text>
-            <text x="100" y="96" text-anchor="middle" fill="#5A606A" font-size="11">↓</text>
+            <text x="100" y="72" text-anchor="middle" fill="#C93B3B" font-size="11" font-weight="bold">${L('text.batArmsNg1')}</text>
+            <text x="100" y="96" text-anchor="middle" fill="#5A606A" font-size="11">${L('symbol.downArrow')}</text>
             <rect x="35" y="104" width="130" height="26" rx="5" fill="#FFFFFF" stroke="#88909C" stroke-width="1"/>
-            <text x="100" y="121" text-anchor="middle" fill="#5A606A" font-size="11">② 骨盤が後から回る</text>
-            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">手先だけで力が伝わらない</text>
+            <text x="100" y="121" text-anchor="middle" fill="#5A606A" font-size="11">${L('text.batArmsNg2')}</text>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.batArmsNg')}</text>
             <rect x="235" y="48" width="130" height="24" rx="5" fill="#285C43"/>
-            <text x="300" y="64" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="bold">① 骨盤（ベルト）が回る</text>
-            <text x="300" y="85" text-anchor="middle" fill="#285C43" font-size="10">↓</text>
+            <text x="300" y="64" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="bold">${L('text.batArmsOk1')}</text>
+            <text x="300" y="85" text-anchor="middle" fill="#285C43" font-size="10">${L('symbol.downArrow')}</text>
             <rect x="235" y="89" width="130" height="24" rx="5" fill="#FFFFFF" stroke="#285C43" stroke-width="1.5"/>
-            <text x="300" y="105" text-anchor="middle" fill="#285C43" font-size="11" font-weight="bold">② 胸・肩が回る</text>
-            <text x="300" y="125" text-anchor="middle" fill="#285C43" font-size="10">↓</text>
-            <text x="300" y="140" text-anchor="middle" fill="#22252A" font-size="11" font-weight="bold">③ 最後に腕・バットが出る</text>
-            <text x="300" y="158" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">ムチのように加速する</text>
+            <text x="300" y="105" text-anchor="middle" fill="#285C43" font-size="11" font-weight="bold">${L('text.batArmsOk2')}</text>
+            <text x="300" y="125" text-anchor="middle" fill="#285C43" font-size="10">${L('symbol.downArrow')}</text>
+            <text x="300" y="140" text-anchor="middle" fill="#22252A" font-size="11" font-weight="bold">${L('text.batArmsOk3')}</text>
+            <text x="300" y="158" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.batArmsOk')}</text>
           `;
           break;
 
@@ -189,7 +321,7 @@
             <line x1="100" y1="104" x2="128" y2="142" stroke="#22252A" stroke-width="3"/>
             <circle cx="88" cy="84" r="6" fill="#C93B3B"/>
             <line x1="88" y1="84" x2="72" y2="52" stroke="#C93B3B" stroke-width="3"/>
-            <text x="100" y="160" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">足と同時に手も前へ出る</text>
+            <text x="100" y="160" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.batTopNg')}</text>
             <circle cx="300" cy="54" r="9" fill="#22252A"/>
             <line x1="300" y1="64" x2="300" y2="104" stroke="#22252A" stroke-width="3"/>
             <line x1="300" y1="104" x2="270" y2="142" stroke="#22252A" stroke-width="3"/>
@@ -197,7 +329,7 @@
             <circle cx="326" cy="64" r="6" fill="#285C43"/>
             <line x1="326" y1="64" x2="338" y2="34" stroke="#285C43" stroke-width="3"/>
             <line x1="280" y1="68" x2="326" y2="64" stroke="#285C43" stroke-dasharray="3 2" stroke-width="1.5"/>
-            <text x="300" y="160" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">後ろ肩の高さにグリップが残る</text>
+            <text x="300" y="160" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.batTopOk')}</text>
           `;
           break;
 
@@ -268,31 +400,31 @@
             <line x1="82" y1="74" x2="52" y2="96" stroke="#C93B3B" stroke-width="3.5"/>
             <circle cx="52" cy="96" r="5" fill="#C93B3B"/>
             <line x1="52" y1="96" x2="45" y2="66" stroke="#C93B3B" stroke-width="3"/>
-            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">両肩の線より肘が下がる</text>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.pitElbowNg')}</text>
             <circle cx="310" cy="54" r="9" fill="#22252A"/>
             <line x1="310" y1="64" x2="310" y2="115" stroke="#22252A" stroke-width="3"/>
             <line x1="250" y1="64" x2="340" y2="82" stroke="#285C43" stroke-dasharray="3 2" stroke-width="1.5"/>
             <line x1="282" y1="70" x2="252" y2="64" stroke="#285C43" stroke-width="3.5"/>
             <circle cx="252" cy="64" r="5" fill="#285C43"/>
             <line x1="252" y1="64" x2="246" y2="38" stroke="#285C43" stroke-width="3"/>
-            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">両肩と肘が一直線に並ぶ</text>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.pitElbowOk')}</text>
           `;
           break;
 
         case 'pit-open':
           inner = `
-            <text x="100" y="26" text-anchor="middle" fill="#5A606A" font-size="9">▲ 捕手方向</text>
-            <text x="300" y="26" text-anchor="middle" fill="#5A606A" font-size="9">▲ 捕手方向</text>
+            <text x="100" y="26" text-anchor="middle" fill="#5A606A" font-size="9">${L('text.pitOpenDir')}</text>
+            <text x="300" y="26" text-anchor="middle" fill="#5A606A" font-size="9">${L('text.pitOpenDir')}</text>
             <ellipse cx="100" cy="96" rx="34" ry="14" fill="#FFFFFF" stroke="#C93B3B" stroke-width="2.5"/>
             <circle cx="100" cy="96" r="9" fill="#22252A"/>
             <line x1="100" y1="96" x2="100" y2="54" stroke="#C93B3B" stroke-width="3"/>
             <polygon points="96,54 100,46 104,54" fill="#C93B3B"/>
-            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">着地前に胸が捕手を向く</text>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.pitOpenNg')}</text>
             <ellipse cx="300" cy="96" rx="14" ry="34" fill="#FFFFFF" stroke="#285C43" stroke-width="2.5"/>
             <circle cx="300" cy="96" r="9" fill="#22252A"/>
             <line x1="300" y1="96" x2="342" y2="96" stroke="#285C43" stroke-width="3"/>
             <polygon points="342,92 350,96 342,100" fill="#285C43"/>
-            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">着地まで胸は横向き我慢</text>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.pitOpenOk')}</text>
           `;
           break;
 
@@ -323,13 +455,13 @@
             <line x1="95" y1="105" x2="122" y2="142" stroke="#22252A" stroke-width="3"/>
             <path d="M 118 52 Q 80 48 68 74" fill="none" stroke="#C93B3B" stroke-width="3"/>
             <line x1="62" y1="68" x2="74" y2="80" stroke="#C93B3B" stroke-width="3"/>
-            <text x="100" y="160" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">リリースでブレーキがかかる</text>
+            <text x="100" y="160" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.pitArmwhipNg')}</text>
             <circle cx="285" cy="64" r="9" fill="#22252A"/>
             <line x1="292" y1="72" x2="305" y2="108" stroke="#22252A" stroke-width="3"/>
             <line x1="305" y1="108" x2="275" y2="142" stroke="#22252A" stroke-width="3"/>
             <path d="M 325 52 Q 260 55 262 128" fill="none" stroke="#285C43" stroke-width="3"/>
             <circle cx="262" cy="128" r="4" fill="#285C43"/>
-            <text x="300" y="160" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">前膝の外側まで大きく振り抜く</text>
+            <text x="300" y="160" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.pitArmwhipOk')}</text>
           `;
           break;
 
@@ -415,7 +547,7 @@
             <path d="M 106 86 Q 108 62 92 52" fill="none" stroke="#C93B3B" stroke-width="3.5"/>
             <circle cx="88" cy="44" r="8" fill="#C93B3B"/>
             <line x1="72" y1="95" x2="72" y2="140" stroke="#C93B3B" stroke-dasharray="3 2" stroke-width="1.5"/>
-            <text x="100" y="158" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">膝が前に出て一歩目が遅れる</text>
+            <text x="100" y="158" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.fldHiphingeNg')}</text>
             <!-- OK: お尻を後ろへ引き股関節を折る -->
             <line x1="292" y1="140" x2="288" y2="106" stroke="#285C43" stroke-width="3.5"/>
             <line x1="288" y1="106" x2="328" y2="88" stroke="#285C43" stroke-width="3.5"/>
@@ -423,7 +555,7 @@
             <circle cx="288" cy="45" r="8" fill="#285C43"/>
             <line x1="332" y1="88" x2="356" y2="88" stroke="#1E4E8C" stroke-width="2.5"/>
             <polygon points="354,84 362,88 354,92" fill="#1E4E8C"/>
-            <text x="300" y="158" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">お尻を引いて股関節で前傾</text>
+            <text x="300" y="158" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.fldHiphingeOk')}</text>
           `;
           break;
 
@@ -434,11 +566,11 @@
             <circle cx="65" cy="128" r="7" fill="#22252A"/>
             <line x1="75" y1="128" x2="96" y2="128" stroke="#C93B3B" stroke-width="2" marker-end="url(#arrow-ng)"/>
             <path d="M 105 134 L 142 126" stroke="#C93B3B" stroke-width="6" stroke-linecap="round"/>
-            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">面が上向きで手前に弾く</text>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.fldGloveNg')}</text>
             <circle cx="265" cy="128" r="7" fill="#22252A"/>
             <line x1="275" y1="128" x2="296" y2="128" stroke="#285C43" stroke-width="2"/>
             <path d="M 312 136 L 316 96" stroke="#285C43" stroke-width="6" stroke-linecap="round"/>
-            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">面が打球に正対し壁になる</text>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.fldGloveOk')}</text>
           `;
           break;
 
@@ -446,13 +578,13 @@
           inner = `
             <rect x="68" y="88" width="16" height="28" rx="4" fill="#C93B3B"/>
             <rect x="112" y="88" width="16" height="28" rx="4" fill="#C93B3B"/>
-            <text x="98" y="74" text-anchor="middle" fill="#C93B3B" font-size="11" font-weight="bold">両足ストップ</text>
-            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">捕ってからゼロ発進で遅い</text>
+            <text x="98" y="74" text-anchor="middle" fill="#C93B3B" font-size="11" font-weight="bold">${L('text.fldFootworkNg1')}</text>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.fldFootworkNg')}</text>
             <rect x="255" y="102" width="15" height="26" rx="4" fill="#285C43" transform="rotate(-25 262 115)"/>
             <rect x="295" y="76" width="15" height="26" rx="4" fill="#285C43" transform="rotate(-35 302 89)"/>
             <path d="M 270 110 Q 290 95 335 65" fill="none" stroke="#285C43" stroke-width="2.5" stroke-dasharray="4 2"/>
             <polygon points="333,61 342,60 338,68" fill="#285C43"/>
-            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">一塁方向へ流れながら捕球</text>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.fldFootworkOk')}</text>
           `;
           break;
 
@@ -492,20 +624,20 @@
           inner = `
             <!-- 左枠：NG 一直線からズレている・声なし -->
             <circle cx="100" cy="42" r="7" fill="#22252A"/>
-            <text x="100" y="32" text-anchor="middle" fill="#5A606A" font-size="8">外野</text>
+            <text x="100" y="32" text-anchor="middle" fill="#5A606A" font-size="8">${L('text.fldCutoffOf')}</text>
             <line x1="100" y1="48" x2="100" y2="132" stroke="#88909C" stroke-dasharray="3 2" stroke-width="1.5"/>
             <circle cx="72" cy="88" r="8" fill="#C93B3B"/>
-            <text x="48" y="91" fill="#C93B3B" font-size="8" font-weight="bold">ズレている</text>
+            <text x="48" y="91" fill="#C93B3B" font-size="8" font-weight="bold">${L('text.fldCutoffOff')}</text>
             <rect x="92" y="130" width="16" height="12" fill="#22252A"/>
-            <text x="100" y="158" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">ライン外＋指示なしで悪送球</text>
+            <text x="100" y="158" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.fldCutoffNg')}</text>
             <!-- 右枠：OK 一直線上＋捕手の指示 -->
             <circle cx="300" cy="42" r="7" fill="#22252A"/>
             <line x1="300" y1="48" x2="300" y2="132" stroke="#285C43" stroke-width="2.5"/>
             <circle cx="300" cy="88" r="8" fill="#285C43"/>
-            <text x="342" y="85" text-anchor="middle" fill="#285C43" font-size="8" font-weight="bold">「カット！」or</text>
-            <text x="342" y="96" text-anchor="middle" fill="#285C43" font-size="8" font-weight="bold">「そのまま！」</text>
+            <text x="342" y="85" text-anchor="middle" fill="#285C43" font-size="8" font-weight="bold">${L('text.fldCutoffCall1')}</text>
+            <text x="342" y="96" text-anchor="middle" fill="#285C43" font-size="8" font-weight="bold">${L('text.fldCutoffCall2')}</text>
             <rect x="292" y="130" width="16" height="12" fill="#285C43"/>
-            <text x="300" y="158" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">一直線上に入り声で判断</text>
+            <text x="300" y="158" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.fldCutoffOk')}</text>
           `;
           break;
 
@@ -513,13 +645,13 @@
           inner = `
             <circle cx="85" cy="95" r="10" fill="#C93B3B"/>
             <path d="M 85 95 L 55 95 L 145 95" fill="none" stroke="#C93B3B" stroke-width="2.5"/>
-            <text x="65" y="82" text-anchor="middle" fill="#C93B3B" font-size="9" font-weight="bold">←反動ロス</text>
-            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">一度逆へ揺れて0.2秒遅れる</text>
+            <text x="65" y="82" text-anchor="middle" fill="#C93B3B" font-size="9" font-weight="bold">${L('text.runFirststepNg1')}</text>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.runFirststepNg')}</text>
             <circle cx="255" cy="95" r="10" fill="#285C43"/>
             <line x1="255" y1="95" x2="355" y2="95" stroke="#285C43" stroke-width="3.5"/>
             <polygon points="355,90 365,95 355,100" fill="#285C43"/>
-            <text x="305" y="80" text-anchor="middle" fill="#285C43" font-size="9" font-weight="bold">クロスで一気に加速→</text>
-            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">予備動作ゼロで進行方向へ</text>
+            <text x="305" y="80" text-anchor="middle" fill="#285C43" font-size="9" font-weight="bold">${L('text.runFirststepOk1')}</text>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.runFirststepOk')}</text>
           `;
           break;
 
@@ -984,7 +1116,7 @@
       }
 
       return `
-        <svg viewBox="0 0 400 178" class="w-full h-auto max-h-48 block mx-auto" role="img" aria-label="動作の比較図解">
+        <svg viewBox="0 0 400 178" class="w-full h-auto max-h-48 block mx-auto" role="img" aria-label="${L('aria.compare')}">
           <defs>
             <marker id="arrow-ng" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
               <path d="M0,0 L6,3 L0,6 Z" fill="#C93B3B" />
@@ -1506,6 +1638,10 @@ window.BD_DIAGRAM_TYPES = [
 
 // 図の言葉の決まりに従う図の一覧（文字はすべて対応表 DIAGRAM_LABELS から取る）
 window.BD_DIAGRAM_LABELED_TYPES = [
+  'bat-open', 'bat-lunge', 'bat-arms', 'bat-top',
+  'pit-elbow', 'pit-open', 'pit-armwhip',
+  'fld-hiphinge', 'fld-glove', 'fld-footwork', 'fld-cutoff',
+  'run-firststep',
   'pos-third-pickoff', 'pos-left-backup', 'pos-first-cutoff', 'pos-short-cover',
   'pos-second-cover', 'pos-right-backup', 'pos-center-backup', 'pos-pitcher-first-cover',
   'pos-r2-infield', 'pos-outfield-fly-infield', 'pos-r2-outfield-throw',
