@@ -180,7 +180,7 @@ test("BaseballDecode category and theory counts follow the other filters", async
       filters.query = "前進守備";
       await check("検索「前進守備」");
       let cardsText = await page.locator("#cards-container").innerText();
-      assert.ok(cardsText.includes("前進守備の指示（捕手が内野を前に出す判断）"),
+      assert.ok(cardsText.includes("前進守備の指示（前に出す・出さない・中間の判断）"),
         "検索「前進守備」で pos-008 が見つかりません");
       assert.ok(cardsText.includes("内野が前進守備のときの外野"),
         "検索「前進守備」で pos-009 が見つかりません");
