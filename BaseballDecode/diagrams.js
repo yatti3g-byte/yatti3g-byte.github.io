@@ -1168,7 +1168,7 @@
             ${player(118, 116, L('R3'), '#B86B11')}
             ${player(176, 92, L('3B'), '#1E4E8C')} ${player(138, 96, L('SS'), '#1E4E8C')}
             ${player(212, 56, L('2B'))} ${player(262, 92, L('1B'))}
-            ${player(224, 138, L('P'))}
+            ${player(218, 166, L('P'))}
             ${player(200, 166, L('C'), '#C93B3B')}
             ${badge(292, 154, L('badge.posOutfieldFlyInfield'), '#1E4E8C')}
           `;
