@@ -56,12 +56,12 @@ async function scenario(browser, origin, partsAbsent) {
     await page.waitForTimeout(100);
     const cardsText = await page.locator("#cards-container").innerText();
     assert.ok(cardsText.includes("体がひらく"), label + "：保存済みカードが見えません");
-    assert.ok(!cardsText.includes("確認完了"), label + "：前日のチェックが残っています");
+    assert.ok(!cardsText.includes("今日確認済み"), label + "：前日のチェックが残っています");
     assert.equal(await page.locator("#pin-count-badge").innerText(), "1",
       label + "：保存済みカードの数が違います");
 
     // 今日のチェックを付ける
-    await page.locator('#cards-container button[aria-label="今日の自主練・確認完了チェック"]').click();
+    await page.locator('#cards-container button[aria-label="今日の確認"]').click();
     await page.waitForTimeout(100);
     let saved = await page.evaluate(() => ({
       pinned: JSON.parse(localStorage.getItem("baseballdecode-pinned")),
@@ -77,7 +77,7 @@ async function scenario(browser, origin, partsAbsent) {
     await page.waitForTimeout(100);
     const afterText = await page.locator("#cards-container").innerText();
     assert.ok(afterText.includes("体がひらく"), label + "：日付変更後に保存済みカードが消えています");
-    assert.ok(!afterText.includes("確認完了"), label + "：日付変更後にチェックが残っています");
+    assert.ok(!afterText.includes("今日確認済み"), label + "：日付変更後にチェックが残っています");
     saved = await page.evaluate(() => ({
       pinned: JSON.parse(localStorage.getItem("baseballdecode-pinned")),
       checked: JSON.parse(localStorage.getItem("baseballdecode-checked")),

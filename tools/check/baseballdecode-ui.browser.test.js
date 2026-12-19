@@ -523,6 +523,11 @@ test("BaseballDecode UI strings come from the table and legacy layer value is re
           tableSize: table ? Object.keys(table).length : 0,
           missingKeys: keys.filter((key) => !table || !(key in table)),
           missing: window.BD_UI_MISSING_STRINGS.slice(),
+          // そろえた言葉が元に戻らないよう、使わない言い方を確かめる
+          bannedWords: Object.entries(table || {})
+            .filter(([, value]) => ["ピン", "理論", "vs", "！", "完了"]
+              .some((word) => String(value).includes(word)))
+            .map(([key]) => key),
           tabAll: document.getElementById("tab-all").textContent,
           searchPlaceholder: document.getElementById("search-input").placeholder
         };
@@ -532,6 +537,8 @@ test("BaseballDecode UI strings come from the table and legacy layer value is re
         "対応表にない key が静的なHTMLにあります");
       assert.deepEqual(check.missing, [],
         "対応表にない key が使われています");
+      assert.deepEqual(check.bannedWords, [],
+        "画面の文言に使わない言い方が残っています");
       assert.equal(check.tabAll, "言葉から探す");
       assert.equal(check.searchPlaceholder, "言葉で検索（例：腰を落とせ、バックアップ）");
       // 表にない key は key をそのまま返し、記録に残る
