@@ -42,9 +42,10 @@ async function scenario(browser, origin, partsAbsent) {
     const label = partsAbsent ? "部品なし" : "部品あり";
     assert.deepEqual(errors, [], label + "でエラーがあります");
 
-    // 絞り込み（投手・L3）は残っている
+    // 絞り込み（投手・L3）は残っている。保存値はコード化の前の日本語名
+    // （"投手"）で、コードへ読みかえて表示される
     assert.equal(
-      await page.locator('.role-pill[data-role="投手"]').getAttribute("aria-pressed"),
+      await page.locator('.role-pill[data-role="pitcher"]').getAttribute("aria-pressed"),
       "true", label + "：ポジションの絞り込みが残っていません");
     assert.equal(
       await page.locator('.layer-pill[data-layer="L3"]').getAttribute("aria-pressed"),
@@ -85,7 +86,8 @@ async function scenario(browser, origin, partsAbsent) {
     assert.deepEqual(saved.pinned, ["bat-001"], label + "：保存済みカードが残っていません");
     assert.deepEqual(saved.checked, { date: "2026-12-14", ids: [] },
       label + "：日付変更後のチェックが空に戻っていません");
-    assert.equal(saved.role, "投手", label + "：絞り込みが残っていません");
+    // 保存し直すとコード（pitcher）で保存される
+    assert.equal(saved.role, "pitcher", label + "：絞り込みが残っていません");
     assert.deepEqual(errors, [], label + "でエラーがあります");
   } finally {
     await context.close();

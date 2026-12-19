@@ -4,7 +4,7 @@
 // 部門を押してもほかの部門の候補数は変わらず、リセットで元に戻る。
 // あわせて「前進守備」「バント守備」の検索で該当する語が見つかることを確かめる。
 // ポジションで絞ったときは、全員が打者・走者になるため、
-// roles に「打者・走者・コーチャー」が含まれる語はどのポジションでも候補に入る。
+// roles に batter（打者・走者・コーチャー）が含まれる語はどのポジションでも候補に入る。
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { chromium } from "playwright";
@@ -13,20 +13,28 @@ import { startServer } from "./server.mjs";
 const ROOT = new URL("../../", import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1");
 const CATEGORIES = [
   ["all", null],
-  ["bat", "打者"],
-  ["pit", "投手"],
-  ["fld", "守備"],
-  ["run", "走塁"],
-  ["pos", "守備位置"],
-  ["tac", "実戦戦術"]
+  ["bat", "bat"],
+  ["pit", "pit"],
+  ["fld", "fld"],
+  ["run", "run"],
+  ["pos", "pos"],
+  ["tac", "tac"]
 ];
+// 部門・役割の日本語名（検索の対象。index.html の CATEGORY_NAMES・ROLE_NAMES と同じ）
+const CATEGORY_NAMES = { bat: "打者", pit: "投手", fld: "守備", run: "走塁",
+  pos: "守備位置", tac: "実戦戦術" };
+const ROLE_NAMES = { pitcher: "投手", catcher: "捕手", first: "一塁手",
+  second: "二塁手", third: "三塁手", short: "遊撃手", left: "左翼手",
+  center: "中堅手", right: "右翼手", batter: "打者・走者・コーチャー" };
 
 function matchesSearch(word, query) {
   if (!query) return true;
   const q = query.toLowerCase();
   // 題名・翻訳・悩み・部門・役割に加えて、カード本文の文字も対象
-  return [word.title, word.translation, word.drillName, word.category,
-    ...word.symptoms, ...word.roles, ...word.bodyTexts]
+  return [word.title, word.translation, word.drillName,
+    CATEGORY_NAMES[word.category],
+    ...word.symptoms, ...word.roles.map((r) => ROLE_NAMES[r] || r),
+    ...word.bodyTexts]
     .some((text) => text.toLowerCase().includes(q));
 }
 
@@ -35,8 +43,8 @@ function matchesSearch(word, query) {
 function expectedCounts(words, filters) {
   const base = words.filter((w) =>
     (filters.layer === "すべて" || w.layer === filters.layer)
-    && (filters.role === "すべて" || w.roles.includes(filters.role)
-      || w.roles.includes("打者・走者・コーチャー"))
+    && (filters.role === "all" || w.roles.includes(filters.role)
+      || w.roles.includes("batter"))
     && (!filters.theory || w.hasTheory)
     && matchesSearch(w, filters.query));
   const counts = {};
@@ -47,9 +55,9 @@ function expectedCounts(words, filters) {
   }
   counts.theory = words.filter((w) =>
     (filters.layer === "すべて" || w.layer === filters.layer)
-    && (filters.role === "すべて" || w.roles.includes(filters.role)
-      || w.roles.includes("打者・走者・コーチャー"))
-    && (filters.category === "すべて" || w.category === filters.category)
+    && (filters.role === "all" || w.roles.includes(filters.role)
+      || w.roles.includes("batter"))
+    && (filters.category === "all" || w.category === filters.category)
     && matchesSearch(w, filters.query)
     && w.hasTheory).length;
   counts.total = words.length;
@@ -103,7 +111,7 @@ test("BaseballDecode category and theory counts follow the other filters", async
         symptoms: w.symptoms,
         translation: w.translation,
         drillName: w.drill.name,
-        bodyTexts: [{ "打者": "打撃", "投手": "投球", "実戦戦術": "戦術" }[w.category],
+        bodyTexts: [{ bat: "打撃", pit: "投球", tac: "戦術" }[w.category],
           ...w.why, w.misconception,
           ...(w.theoryCompare ? [w.theoryCompare.traditional,
             w.theoryCompare.modern, w.theoryCompare.verdict] : []),
@@ -112,7 +120,7 @@ test("BaseballDecode category and theory counts follow the other filters", async
         hasTheory: Boolean(w.theoryCompare)
       })));
       const filters = {
-        layer: "すべて", role: "すべて", category: "すべて", theory: false, query: ""
+        layer: "すべて", role: "all", category: "all", theory: false, query: ""
       };
       const check = async (label) => {
         assert.deepEqual(await readCounts(page), expectedCounts(words, filters),
@@ -124,9 +132,9 @@ test("BaseballDecode category and theory counts follow the other filters", async
 
       // ポジションで絞ると数字が変わる（ポジションとレイヤーは「絞り込み」の中）
       await page.locator("#filter-toggle-btn").click();
-      await page.locator('.role-pill[data-role="捕手"]').click();
+      await page.locator('.role-pill[data-role="catcher"]').click();
       await page.waitForTimeout(100);
-      filters.role = "捕手";
+      filters.role = "catcher";
       await check("ポジション「捕手」");
       assert.ok((await readCounts(page)).all < words.length,
         "ポジションで絞っても「すべて」の数字が変わっていません");
@@ -139,9 +147,9 @@ test("BaseballDecode category and theory counts follow the other filters", async
 
       // 部門を押しても、ほかの部門の候補数は変わらない（0にならない）
       const beforeCategory = await readCounts(page);
-      await page.locator('.cat-pill[data-cat="守備位置"]').click();
+      await page.locator('.cat-pill[data-cat="pos"]').click();
       await page.waitForTimeout(100);
-      filters.category = "守備位置";
+      filters.category = "pos";
       const afterCategory = await readCounts(page);
       for (const [key] of CATEGORIES) {
         assert.equal(afterCategory[key], beforeCategory[key],
@@ -161,8 +169,8 @@ test("BaseballDecode category and theory counts follow the other filters", async
       await page.getByRole("button", { name: "すべての用語を表示する" }).click();
       await page.waitForTimeout(100);
       filters.layer = "すべて";
-      filters.role = "すべて";
-      filters.category = "すべて";
+      filters.role = "all";
+      filters.category = "all";
       filters.theory = false;
       await check("リセット後");
 

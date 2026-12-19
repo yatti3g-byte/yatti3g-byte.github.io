@@ -217,7 +217,7 @@ test("BaseballDecode every word detail opens with a diagram or no diagram sectio
           assert.ok(!r.sectionVisible, r.id + "：図がないのに図の欄が出ています");
         }
         assert.equal(r.hash, "#" + r.id, r.id + "：URL が #<id> になっていません");
-        if (r.category === "投手" && r.layer !== "L2") {
+        if (r.category === "pit" && r.layer !== "L2") {
           assert.ok(r.safetyVisible, r.id + "：痛みのときの安全の文が見えていません");
         }
       }

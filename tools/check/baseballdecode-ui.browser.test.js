@@ -17,9 +17,9 @@ import { chromium } from "playwright";
 import { startServer } from "./server.mjs";
 
 const ROOT = new URL("../../", import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1");
-const COMMON_ROLE = "打者・走者・コーチャー";
-const ROLES = ["すべて", "投手", "捕手", "一塁手", "二塁手", "三塁手",
-  "遊撃手", "左翼手", "中堅手", "右翼手"];
+const COMMON_ROLE = "batter";
+const ROLES = ["all", "pitcher", "catcher", "first", "second", "third",
+  "short", "left", "center", "right"];
 
 async function newPage(browser, origin, init, beforeGoto) {
   const context = await browser.newContext({
@@ -211,7 +211,7 @@ test("BaseballDecode position filter has no batter role and always shows common-
     try {
       assert.deepEqual(saved.errors, []);
       assert.equal(
-        await saved.page.locator('.role-pill[data-role="すべて"]')
+        await saved.page.locator('.role-pill[data-role="all"]')
           .getAttribute("aria-pressed"),
         "true", "保存済みの打者・走者が「すべて」に戻っていません");
       assert.equal(
@@ -228,6 +228,46 @@ test("BaseballDecode position filter has no batter role and always shows common-
       assert.equal(broken, null, "読めなかった保存内容として残されています");
     } finally {
       await saved.context.close();
+    }
+
+    // コード化の前の版で保存された日本語の役割名は、コードへ読みかえる。
+    // 「すべて」も同じ。読めない値は今までどおり初めの状態に戻り、
+    // 元の内容は broken キーに残る
+    for (const [savedValue, wantRole] of [["投手", "pitcher"],
+      ["右翼手", "right"], ["すべて", "all"]]) {
+      const legacy = await newPage(browser, origin);
+      try {
+        await legacy.page.evaluate((v) =>
+          localStorage.setItem("baseballdecode-role", JSON.stringify(v)), savedValue);
+        await legacy.page.reload();
+        await legacy.page.waitForTimeout(300);
+        assert.deepEqual(legacy.errors, []);
+        assert.equal(
+          await legacy.page.locator(`.role-pill[data-role="${wantRole}"]`)
+            .getAttribute("aria-pressed"),
+          "true", "旧い保存値「" + savedValue + "」が読みかえられていません");
+        assert.equal(await legacy.page.evaluate(() =>
+          localStorage.getItem("baseballdecode-role-broken")), null,
+          "旧い保存値「" + savedValue + "」が読めない保存内容として扱われています");
+      } finally {
+        await legacy.context.close();
+      }
+    }
+    const brokenRole = await newPage(browser, origin);
+    try {
+      await brokenRole.page.evaluate(() =>
+        localStorage.setItem("baseballdecode-role", JSON.stringify("なにこれ")));
+      await brokenRole.page.reload();
+      await brokenRole.page.waitForTimeout(300);
+      assert.equal(
+        await brokenRole.page.locator('.role-pill[data-role="all"]')
+          .getAttribute("aria-pressed"),
+        "true", "読めない役割の保存値で初めの状態に戻っていません");
+      assert.ok(await brokenRole.page.evaluate(() =>
+        localStorage.getItem("baseballdecode-role-broken")),
+        "読めなかった保存内容が broken キーに残っていません");
+    } finally {
+      await brokenRole.context.close();
     }
   } finally {
     await browser.close();
@@ -251,7 +291,7 @@ test("BaseballDecode filters sit in a closed panel, show removable chips, and ne
       // 開いて、投手・個別の技術・昔と今を選ぶ
       await page.locator("#filter-toggle-btn").click();
       assert.equal(await page.locator("#filter-toggle-btn").getAttribute("aria-expanded"), "true");
-      await page.locator('.role-pill[data-role="投手"]').click();
+      await page.locator('.role-pill[data-role="pitcher"]').click();
       await page.locator('.layer-pill[data-layer="L3"]').click();
       await page.locator("#theory-only-checkbox").check();
       await page.locator("#filter-toggle-btn").click();
@@ -282,7 +322,7 @@ test("BaseballDecode filters sit in a closed panel, show removable chips, and ne
       await page.locator("#tab-all").click();
       await page.locator("#active-filters button").first().click();
       assert.equal(await page.locator("#active-filters button").count(), 2);
-      assert.equal(await page.locator('.role-pill[data-role="すべて"]').getAttribute("aria-pressed"), "true");
+      assert.equal(await page.locator('.role-pill[data-role="all"]').getAttribute("aria-pressed"), "true");
       await page.locator("#active-filters button").first().click();
       await page.locator("#active-filters button").first().click();
       assert.equal(await page.locator("#active-filters button").count(), 0);

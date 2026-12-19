@@ -421,13 +421,13 @@ svg{display:block}
 
       <!-- 分野（6部門）。表示名は CATEGORY_LABELS、data-cat は語の category の値 -->
       <div class="bd-chiprow no-scrollbar" role="group" aria-label="分野">
-        <button onclick="setCategory('すべて')" data-cat="すべて" class="cat-pill bd-chip">すべて <span id="cat-count-all" class="bd-chip-n">118</span></button>
-        <button onclick="setCategory('打者')" data-cat="打者" class="cat-pill bd-chip">打撃 <span id="cat-count-bat" class="bd-chip-n">16</span></button>
-        <button onclick="setCategory('投手')" data-cat="投手" class="cat-pill bd-chip">投球 <span id="cat-count-pit" class="bd-chip-n">32</span></button>
-        <button onclick="setCategory('守備')" data-cat="守備" class="cat-pill bd-chip">守備 <span id="cat-count-fld" class="bd-chip-n">21</span></button>
-        <button onclick="setCategory('走塁')" data-cat="走塁" class="cat-pill bd-chip">走塁 <span id="cat-count-run" class="bd-chip-n">10</span></button>
-        <button onclick="setCategory('守備位置')" data-cat="守備位置" class="cat-pill bd-chip">守備位置 <span id="cat-count-pos" class="bd-chip-n">22</span></button>
-        <button onclick="setCategory('実戦戦術')" data-cat="実戦戦術" class="cat-pill bd-chip">戦術 <span id="cat-count-tac" class="bd-chip-n">17</span></button>
+        <button onclick="setCategory('all')" data-cat="all" class="cat-pill bd-chip">すべて <span id="cat-count-all" class="bd-chip-n">118</span></button>
+        <button onclick="setCategory('bat')" data-cat="bat" class="cat-pill bd-chip">打撃 <span id="cat-count-bat" class="bd-chip-n">16</span></button>
+        <button onclick="setCategory('pit')" data-cat="pit" class="cat-pill bd-chip">投球 <span id="cat-count-pit" class="bd-chip-n">32</span></button>
+        <button onclick="setCategory('fld')" data-cat="fld" class="cat-pill bd-chip">守備 <span id="cat-count-fld" class="bd-chip-n">21</span></button>
+        <button onclick="setCategory('run')" data-cat="run" class="cat-pill bd-chip">走塁 <span id="cat-count-run" class="bd-chip-n">10</span></button>
+        <button onclick="setCategory('pos')" data-cat="pos" class="cat-pill bd-chip">守備位置 <span id="cat-count-pos" class="bd-chip-n">22</span></button>
+        <button onclick="setCategory('tac')" data-cat="tac" class="cat-pill bd-chip">戦術 <span id="cat-count-tac" class="bd-chip-n">17</span></button>
       </div>
 
       <!-- そのほかの絞り込み（自分のポジション・レイヤー・昔と今）。ふだんは閉じておく -->
@@ -446,16 +446,16 @@ svg{display:block}
         <div class="bd-filter-group" role="group" aria-labelledby="role-filter-label">
           <p id="role-filter-label" class="bd-filter-label">自分のポジション<span>（打撃・走塁の語はどのポジションでも出ます）</span></p>
           <div class="bd-chipwrap">
-            <button onclick="setRoleFilter('すべて')" data-role="すべて" class="role-pill bd-chip">すべて</button>
-            <button onclick="setRoleFilter('投手')" data-role="投手" class="role-pill bd-chip">投手</button>
-            <button onclick="setRoleFilter('捕手')" data-role="捕手" class="role-pill bd-chip">捕手</button>
-            <button onclick="setRoleFilter('一塁手')" data-role="一塁手" class="role-pill bd-chip">一塁</button>
-            <button onclick="setRoleFilter('二塁手')" data-role="二塁手" class="role-pill bd-chip">二塁</button>
-            <button onclick="setRoleFilter('三塁手')" data-role="三塁手" class="role-pill bd-chip">三塁</button>
-            <button onclick="setRoleFilter('遊撃手')" data-role="遊撃手" class="role-pill bd-chip">遊撃</button>
-            <button onclick="setRoleFilter('左翼手')" data-role="左翼手" class="role-pill bd-chip">左翼</button>
-            <button onclick="setRoleFilter('中堅手')" data-role="中堅手" class="role-pill bd-chip">中堅</button>
-            <button onclick="setRoleFilter('右翼手')" data-role="右翼手" class="role-pill bd-chip">右翼</button>
+            <button onclick="setRoleFilter('all')" data-role="all" class="role-pill bd-chip">すべて</button>
+            <button onclick="setRoleFilter('pitcher')" data-role="pitcher" class="role-pill bd-chip">投手</button>
+            <button onclick="setRoleFilter('catcher')" data-role="catcher" class="role-pill bd-chip">捕手</button>
+            <button onclick="setRoleFilter('first')" data-role="first" class="role-pill bd-chip">一塁</button>
+            <button onclick="setRoleFilter('second')" data-role="second" class="role-pill bd-chip">二塁</button>
+            <button onclick="setRoleFilter('third')" data-role="third" class="role-pill bd-chip">三塁</button>
+            <button onclick="setRoleFilter('short')" data-role="short" class="role-pill bd-chip">遊撃</button>
+            <button onclick="setRoleFilter('left')" data-role="left" class="role-pill bd-chip">左翼</button>
+            <button onclick="setRoleFilter('center')" data-role="center" class="role-pill bd-chip">中堅</button>
+            <button onclick="setRoleFilter('right')" data-role="right" class="role-pill bd-chip">右翼</button>
           </div>
         </div>
         <div class="bd-filter-group" role="group" aria-labelledby="layer-filter-label">
@@ -764,9 +764,9 @@ svg{display:block}
 
     let state = {
       activeTab: 'all',          // 'all' | 'symptom' | 'pinned'
-      selectedCategory: 'すべて', // 'すべて' | '打者' | '投手' | '守備' | '走塁' | '守備位置' | '実戦戦術'
+      selectedCategory: 'all',    // 'all' | 'bat' | 'pit' | 'fld' | 'run' | 'pos' | 'tac'（部門のコード）
       selectedLayer: 'すべて',    // 'すべて' | 'L1' | 'L2' | 'L3'
-      selectedRole: 'すべて',     // 'すべて' | '投手' | '捕手' | '一塁手' | '二塁手' | '三塁手' | '遊撃手' | '左翼手' | '中堅手' | '右翼手'
+      selectedRole: 'all',        // 'all' | 'pitcher' | 'catcher' | 'first' | 'second' | 'third' | 'short' | 'left' | 'center' | 'right'（役割のコード）
       searchQuery: '',
       sortOrder: 'new',          // 'new'（新しい順） | 'category'（分野順）
       onlyTheoryCompare: false,
@@ -830,15 +830,25 @@ svg{display:block}
     }
     const storage = (window.DTStorage && typeof window.DTStorage.scope === 'function')
       ? window.DTStorage.scope('baseballdecode-') : fallbackStorage();
-    const ROLES = ['すべて', '投手', '捕手', '一塁手', '二塁手', '三塁手', '遊撃手', '左翼手', '中堅手', '右翼手'];
+    // category・roles は多言語化の土台としてコードで持つ（表示名は下の対応表から取る）。
+    // 絞り込みの「すべて」もコード（'all'）で持つ。レイヤーの「すべて」は今のまま
+    const ALL = 'all';
+    const ROLES = [ALL, 'pitcher', 'catcher', 'first', 'second', 'third', 'short', 'left', 'center', 'right'];
     // 全員が打者・走者になるため、この役割の語はどのポジションで絞っても出す。
     // 絞り込みの選択肢からは外したが、語の roles の値としては残る
-    const COMMON_ROLE = '打者・走者・コーチャー';
+    const COMMON_ROLE = 'batter';
     const LAYERS = ['すべて', 'L1', 'L2', 'L3'];
     const SORT_ORDERS = ['new', 'category'];
-    // 画面に出す名前。保存や語のデータには左の値（category・role・layer）を使う
-    const CATEGORY_LABELS = { '打者': '打撃', '投手': '投球', '守備': '守備', '走塁': '走塁', '守備位置': '守備位置', '実戦戦術': '戦術' };
-    const ROLE_LABELS = { '投手': '投手', '捕手': '捕手', '一塁手': '一塁', '二塁手': '二塁', '三塁手': '三塁', '遊撃手': '遊撃', '左翼手': '左翼', '中堅手': '中堅', '右翼手': '右翼' };
+    // 画面に出す名前。保存や語のデータには左のコード（category・role・layer）を使う
+    const CATEGORY_LABELS = { bat: '打撃', pit: '投球', fld: '守備', run: '走塁', pos: '守備位置', tac: '戦術' };
+    const ROLE_LABELS = { pitcher: '投手', catcher: '捕手', first: '一塁', second: '二塁', third: '三塁', short: '遊撃', left: '左翼', center: '中堅', right: '右翼' };
+    // コード化の前の日本語名。検索で今までどおり日本語で当てるためと、
+    // CoachSyncへ渡す cat（あちらの表示名）を今までどおりにするために使う
+    const CATEGORY_NAMES = { bat: '打者', pit: '投手', fld: '守備', run: '走塁', pos: '守備位置', tac: '実戦戦術' };
+    const ROLE_NAMES = { pitcher: '投手', catcher: '捕手', first: '一塁手', second: '二塁手', third: '三塁手', short: '遊撃手', left: '左翼手', center: '中堅手', right: '右翼手', batter: '打者・走者・コーチャー' };
+    // コード化の前の版で保存された役割（日本語）の読みかえ。
+    // 「打者・走者・コーチャー」は絞り込みの選択肢にないため「すべて」に戻す
+    const LEGACY_ROLE_VALUES = { 'すべて': ALL, '投手': 'pitcher', '捕手': 'catcher', '一塁手': 'first', '二塁手': 'second', '三塁手': 'third', '遊撃手': 'short', '左翼手': 'left', '中堅手': 'center', '右翼手': 'right', '打者・走者・コーチャー': ALL };
     const LAYER_LABELS = { L1: '原理・原則', L2: '場面・戦術', L3: '個別の技術' };
     const categoryLabel = c => CATEGORY_LABELS[c] || c;
     const isIdList = v => Array.isArray(v) && v.every(x => typeof x === 'string');
@@ -878,11 +888,12 @@ svg{display:block}
       state.checkedDate = getTodayLocal();
       state.checkedIds = isDailyCheckRecord(savedChecks) && state.checkedDate && savedChecks.date === state.checkedDate
         ? savedChecks.ids.filter(known) : [];
-      // 前の版で「打者・走者・コーチャー」を保存していた場合は「すべて」に戻す
+      // コード化の前の版で保存された日本語の役割名は、コードへ読みかえる
       // （読めない保存内容として扱わず、ほかの保存内容にも触らない）
       const savedRole = read(STORAGE_KEYS.ROLE,
-        v => ROLES.includes(v) || v === COMMON_ROLE, 'すべて');
-      state.selectedRole = savedRole === COMMON_ROLE ? 'すべて' : savedRole;
+        v => ROLES.includes(v)
+          || Object.prototype.hasOwnProperty.call(LEGACY_ROLE_VALUES, v), ALL);
+      state.selectedRole = LEGACY_ROLE_VALUES[savedRole] || savedRole;
       state.selectedLayer = read(STORAGE_KEYS.LAYER, v => LAYERS.includes(v), 'すべて');
       // 読めない並び順は「新しい順」に戻す（ほかの保存内容には触らない）
       state.sortOrder = read(STORAGE_KEYS.SORT, v => SORT_ORDERS.includes(v), 'new');
@@ -938,8 +949,8 @@ svg{display:block}
 
     function activeFilterItems() {
       const items = [];
-      if (state.selectedRole !== 'すべて') {
-        items.push({ label: ROLE_LABELS[state.selectedRole] || state.selectedRole, clear: "setRoleFilter('すべて')" });
+      if (state.selectedRole !== ALL) {
+        items.push({ label: ROLE_LABELS[state.selectedRole] || state.selectedRole, clear: "setRoleFilter('all')" });
       }
       if (state.selectedLayer !== 'すべて') {
         items.push({ label: LAYER_LABELS[state.selectedLayer], clear: "setLayerFilter('すべて')" });
@@ -1069,8 +1080,8 @@ svg{display:block}
     }
 
     function resetAllFilters() {
-      state.selectedCategory = 'すべて';
-      state.selectedRole = 'すべて';
+      state.selectedCategory = ALL;
+      state.selectedRole = ALL;
       state.selectedLayer = 'すべて';
       state.searchQuery = '';
       state.onlyTheoryCompare = false;
@@ -1084,7 +1095,7 @@ svg{display:block}
       const chk = document.getElementById('theory-only-checkbox');
       if (chk) chk.checked = false;
       document.getElementById('clear-search-btn').classList.add('hidden');
-      setCategory('すべて');
+      setCategory(ALL);
       renderSymptomChips();
       if (state.activeTab === 'pinned') {
         switchTab('all');
@@ -1100,9 +1111,9 @@ svg{display:block}
      */
     // 折りたたんだときに先に出す悩みの数
     const SYMPTOM_CHIP_PREVIEW_COUNT = 12;
-    const SYMPTOM_CATEGORIES = ['打者', '投手', '守備', '走塁', '守備位置', '実戦戦術'];
+    const SYMPTOM_CATEGORIES = ['bat', 'pit', 'fld', 'run', 'pos', 'tac'];
 
-    // 代表の悩みは、部門の順（打者→投手→守備→走塁→守備位置→実戦戦術）に
+    // 代表の悩みは、部門の順（打撃→投球→守備→走塁→守備位置→戦術）に
     // 1件ずつ巡回し、各部門の語の並び順で重複しないものを先頭から取る
     // （今は各部門2件ずつの計12件。語が増えても同じ決まりで決まる）
     function previewSymptoms() {
@@ -1200,7 +1211,7 @@ svg{display:block}
 
       // 自分のポジションのフィルター。全員が打者・走者になるため、
       // 打者・走者・コーチャーの語はどのポジションでも出す
-      if (state.selectedRole && state.selectedRole !== 'すべて') {
+      if (state.selectedRole && state.selectedRole !== ALL) {
         const wordRoles = word.roles || [];
         if (!wordRoles.includes(state.selectedRole)
           && !wordRoles.includes(COMMON_ROLE)) return false;
@@ -1208,15 +1219,17 @@ svg{display:block}
       return true;
     }
 
-    // 検索の対象は、題名・翻訳・悩み・部門（データの値と画面の表示名）・役割に加えて、カード本文の文字
+    // 検索の対象は、題名・翻訳・悩み・部門（日本語名と画面の表示名）・役割（日本語名）に加えて、カード本文の文字
     // （理由・よくある勘違い・理論比較・ドリルの手順と目安・図の説明・出典）。
     // 関連する語の題名や id など、その語自身の本文でないものは対象にしない
     function searchText(word) {
       const theory = word.theoryCompare || {};
       const drill = word.drill || {};
       return [
-        word.title, word.translation, word.category, categoryLabel(word.category),
-        ...(word.symptoms || []), ...(word.roles || []),
+        word.title, word.translation,
+        CATEGORY_NAMES[word.category], categoryLabel(word.category),
+        ...(word.symptoms || []),
+        ...(word.roles || []).map(role => ROLE_NAMES[role] || role),
         ...(word.why || []), word.misconception,
         theory.traditional, theory.modern, theory.verdict,
         drill.name, ...(drill.steps || []), drill.reps, drill.goal,
@@ -1271,7 +1284,7 @@ svg{display:block}
       const opts = options || {};
       if (!matchesLayerAndRole(word)) return false;
       if (opts.includeCategory !== false
-        && state.selectedCategory !== 'すべて' && word.category !== state.selectedCategory) {
+        && state.selectedCategory !== ALL && word.category !== state.selectedCategory) {
         return false;
       }
       if (opts.includeTheory !== false && state.onlyTheoryCompare && !word.theoryCompare) {
@@ -1488,12 +1501,12 @@ svg{display:block}
       const categoryBase = WORDS_DATA.filter(w =>
         matchesDictionaryFilters(w, { includeCategory: false }));
       document.getElementById('cat-count-all').textContent = categoryBase.length;
-      document.getElementById('cat-count-bat').textContent = categoryBase.filter(w => w.category === '打者').length;
-      document.getElementById('cat-count-pit').textContent = categoryBase.filter(w => w.category === '投手').length;
-      document.getElementById('cat-count-fld').textContent = categoryBase.filter(w => w.category === '守備').length;
-      document.getElementById('cat-count-run').textContent = categoryBase.filter(w => w.category === '走塁').length;
-      document.getElementById('cat-count-pos').textContent = categoryBase.filter(w => w.category === '守備位置').length;
-      document.getElementById('cat-count-tac').textContent = categoryBase.filter(w => w.category === '実戦戦術').length;
+      document.getElementById('cat-count-bat').textContent = categoryBase.filter(w => w.category === 'bat').length;
+      document.getElementById('cat-count-pit').textContent = categoryBase.filter(w => w.category === 'pit').length;
+      document.getElementById('cat-count-fld').textContent = categoryBase.filter(w => w.category === 'fld').length;
+      document.getElementById('cat-count-run').textContent = categoryBase.filter(w => w.category === 'run').length;
+      document.getElementById('cat-count-pos').textContent = categoryBase.filter(w => w.category === 'pos').length;
+      document.getElementById('cat-count-tac').textContent = categoryBase.filter(w => w.category === 'tac').length;
       // 理論トグルの数字も同じ考えで、理論以外の絞り込みを反映した候補数
       const theoryCount = WORDS_DATA.filter(w =>
         matchesDictionaryFilters(w, { includeTheory: false }) && Boolean(w.theoryCompare)).length;
@@ -1605,7 +1618,7 @@ svg{display:block}
 
       document.getElementById('modal-why').innerHTML = word.why.map(line => `<p>${line}</p>`).join('');
       document.getElementById('modal-misconception').textContent = word.misconception;
-      const showSafety = word.category === '投手' && word.layer !== 'L2';
+      const showSafety = word.category === 'pit' && word.layer !== 'L2';
       document.getElementById('modal-safety').classList.toggle('hidden', !showSafety);
       document.getElementById('modal-pitchcount-link').classList.toggle('hidden', !showSafety);
       const tsbIds = (word.links && Array.isArray(word.links.tapscorebook)) ? word.links.tapscorebook : [];
@@ -1614,7 +1627,7 @@ svg{display:block}
         ? 'スコアの書き方（TapScorebook）：' + tsbIds.map(id => `<a href="/TapScorebook/#${id}">${TAP_SCOREBOOK_PLAY_NAMES[id] || id}</a>`).join('')
         : '';
       tsbEl.classList.toggle('hidden', !tsbIds.length);
-      const showFormNote = (word.category === '打者' || word.category === '投手') && word.layer === 'L3';
+      const showFormNote = (word.category === 'bat' || word.category === 'pit') && word.layer === 'L3';
       document.getElementById('modal-formnote-link').classList.toggle('hidden', !showFormNote);
       document.getElementById('modal-cross-links').classList.toggle('hidden', !tsbIds.length && !showFormNote);
       const sourceEl = document.getElementById('modal-source');
@@ -1815,12 +1828,12 @@ svg{display:block}
     // CoachSyncへドリルを渡す（#のうしろに載せるのでサーバーへ送られない。§6）
     // 渡すのは用語id・ドリル名・カテゴリ・goal・向いている組・肩ひじの負担だけ。保存内容は入れない
     function coachSyncFit(word) {
-      const groups = { '投手': 'battery', '捕手': 'battery',
-        '一塁手': 'infield', '二塁手': 'infield', '三塁手': 'infield', '遊撃手': 'infield',
-        '左翼手': 'outfield', '中堅手': 'outfield', '右翼手': 'outfield' };
+      const groups = { pitcher: 'battery', catcher: 'battery',
+        first: 'infield', second: 'infield', third: 'infield', short: 'infield',
+        left: 'outfield', center: 'outfield', right: 'outfield' };
       const fits = new Set();
       for (const role of (Array.isArray(word.roles) ? word.roles : [])) {
-        // 打者・走者・コーチャーなど、組に当てはまらない役割が混ざるものは全員向け
+        // batter など、組に当てはまらない役割が混ざるものは全員向け
         if (!groups[role]) return 'all';
         fits.add(groups[role]);
       }
@@ -1828,7 +1841,7 @@ svg{display:block}
     }
     function coachSyncArm(word) {
       const roles = Array.isArray(word.roles) ? word.roles : [];
-      if (roles.includes('投手') || roles.includes('捕手')) return 2;
+      if (roles.includes('pitcher') || roles.includes('catcher')) return 2;
       const text = [word.drill.name].concat(Array.isArray(word.drill.steps) ? word.drill.steps : []).join('\n');
       return /送球|スロー|投げ|牽制/.test(text) ? 2 : 1;
     }
@@ -1836,7 +1849,7 @@ svg{display:block}
       return {
         id: word.id,
         name: String(word.drill.name || '').slice(0, 60),
-        cat: String(word.category || ''),
+        cat: CATEGORY_NAMES[word.category] || String(word.category || ''),
         goal: String(word.drill.goal || '').slice(0, 300),
         fit: coachSyncFit(word),
         arm: coachSyncArm(word)
@@ -1962,11 +1975,11 @@ svg{display:block}
      */
     function openProgressModal() {
       const categories = [
-        { name: '打撃', key: '打者', target: 100 },
-        { name: '投球', key: '投手', target: 100 },
-        { name: '守備', key: '守備', target: 80 },
-        { name: '走塁', key: '走塁', target: 60 },
-        { name: '守備位置・戦術', keys: ['守備位置', '実戦戦術'], target: 60 }
+        { name: '打撃', key: 'bat', target: 100 },
+        { name: '投球', key: 'pit', target: 100 },
+        { name: '守備', key: 'fld', target: 80 },
+        { name: '走塁', key: 'run', target: 60 },
+        { name: '守備位置・戦術', keys: ['pos', 'tac'], target: 60 }
       ];
       const container = document.getElementById('progress-bars-container');
       container.innerHTML = categories.map(cat => {
@@ -2021,7 +2034,7 @@ svg{display:block}
   </script>
   <footer class="bd-foot">
     <p class="bd-data">※見返すカード・完了の印・絞り込みは、この端末のブラウザに保存し、外部のサーバーへは送りません。保存できなかったときは、画面でお知らせします。</p>
-    <div id="dt-series" data-version="1.23"></div>
+    <div id="dt-series" data-version="1.24"></div>
   </footer>
   <script src="/shared/series.js" defer></script>
 </body>

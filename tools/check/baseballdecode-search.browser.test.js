@@ -13,15 +13,23 @@ import { startServer } from "./server.mjs";
 const ROOT = new URL("../../", import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1");
 
 // 分野の画面の表示名（index.html の CATEGORY_LABELS と同じ）。表示名でも検索で当たる
-const CATEGORY_LABELS = { "打者": "打撃", "投手": "投球", "守備": "守備", "走塁": "走塁",
-  "守備位置": "守備位置", "実戦戦術": "戦術" };
+const CATEGORY_LABELS = { bat: "打撃", pit: "投球", fld: "守備", run: "走塁",
+  pos: "守備位置", tac: "戦術" };
+// 部門・役割の日本語名（index.html の CATEGORY_NAMES・ROLE_NAMES と同じ）。
+// コード化の前と同じく、日本語名でも検索で当たる
+const CATEGORY_NAMES = { bat: "打者", pit: "投手", fld: "守備", run: "走塁",
+  pos: "守備位置", tac: "実戦戦術" };
+const ROLE_NAMES = { pitcher: "投手", catcher: "捕手", first: "一塁手",
+  second: "二塁手", third: "三塁手", short: "遊撃手", left: "左翼手",
+  center: "中堅手", right: "右翼手", batter: "打者・走者・コーチャー" };
 
 // 検索の対象になる文字（その語自身の本文。関連する語の題名や id は入れない）
 function searchText(word) {
   const theory = word.theoryCompare || {};
   return [
-    word.title, word.translation, word.category, CATEGORY_LABELS[word.category],
-    ...word.symptoms, ...word.roles,
+    word.title, word.translation,
+    CATEGORY_NAMES[word.category], CATEGORY_LABELS[word.category],
+    ...word.symptoms, ...word.roles.map((r) => ROLE_NAMES[r] || r),
     ...word.why, word.misconception,
     theory.traditional, theory.modern, theory.verdict,
     word.drill.name, ...word.drill.steps, word.drill.reps, word.drill.goal,
@@ -56,8 +64,9 @@ function expectedSearchTitles(words, query, sortOrder) {
 
 // 以前の対象（題名・翻訳・悩み・ドリル名・部門・役割）だけの文字
 function oldSearchText(word) {
-  return [word.title, word.translation, word.category,
-    ...word.symptoms, ...word.roles, word.drill.name]
+  return [word.title, word.translation, CATEGORY_NAMES[word.category],
+    ...word.symptoms, ...word.roles.map((r) => ROLE_NAMES[r] || r),
+    word.drill.name]
     .join("\n").toLowerCase();
 }
 
@@ -105,7 +114,9 @@ test("BaseballDecode search also matches card body text", async function () {
 
       // 既存の検索語と、本文でしか見つからない検索語の両方を比べる
       const queries = ["前進守備", "バント守備", "本塁優先", "股関節から", "公認野球規則", "併殺",
-        "打撃", "投球", "戦術"];
+        "打撃", "投球", "戦術",
+        // コード化の前と同じく、部門・役割の日本語名でも当たる
+        "投手", "打者", "守備位置", "実戦戦術", "一塁手", "打者・走者・コーチャー"];
       let sawBothRanks = false;
       for (const query of queries) {
         const expected = expectedSearchTitles(words, query, "new");
