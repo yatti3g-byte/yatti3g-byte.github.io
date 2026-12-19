@@ -41,7 +41,11 @@
         'badge.posR2OutfieldThrow': '捕手の声で切る・通す',
         'badge.tacBasesLoaded': '序盤は確実なアウト',
         'badge.tacBuntR1Roles': '捕る人と入る人を決める',
-        'badge.tac1st3rdThrow': '投げる前に決めておく'
+        'badge.tac1st3rdThrow': '投げる前に決めておく',
+        'badge.posThirdCover': '本塁返球の中継に入る',
+        'badge.posCatcherBackup': '捕手も一塁の後ろへ',
+        'text.fldFlyNg': '後ろ向きに下がる',
+        'text.fldFlyOk': '体を開いて落下点へ'
       }
     };
 
@@ -73,6 +77,7 @@
         'pos-third-pickoff', 'pos-left-backup', 'pos-first-cutoff', 'pos-short-cover',
         'pos-second-cover', 'pos-right-backup', 'pos-center-backup', 'pos-pitcher-first-cover',
         'pos-r2-infield', 'pos-outfield-fly-infield', 'pos-r2-outfield-throw',
+        'pos-third-cover', 'pos-catcher-backup',
         'tac-bases-loaded', 'tac-bunt-r1-roles', 'tac-1st3rd-throw',
         'tac-bunt', 'tac-1st3rd', 'tac-hitandrun', 'tac-pickoff-play', 'tac-3bcoach', 'tac-relay', 'tac-1st3rd-rundown',
         'fld-infield-link', 'run-1bcoach', 'run-rundown'
@@ -846,6 +851,29 @@
           `;
           break;
 
+        case 'fld-outfield-fly':
+          inner = `
+            <!-- NG: 後ろ向きに下がり、落下点へ届かない（上から見た図） -->
+            <circle cx="100" cy="50" r="10" fill="none" stroke="#C93B3B" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <circle cx="100" cy="50" r="5" fill="#FFFFFF" stroke="#C93B3B" stroke-width="1.5"/>
+            <line x1="100" y1="113" x2="100" y2="80" stroke="#C93B3B" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <line x1="92" y1="64" x2="108" y2="80" stroke="#C93B3B" stroke-width="3"/>
+            <line x1="108" y1="64" x2="92" y2="80" stroke="#C93B3B" stroke-width="3"/>
+            <circle cx="100" cy="122" r="9" fill="#C93B3B" stroke="#FFFFFF" stroke-width="1.5"/>
+            <line x1="86" y1="122" x2="114" y2="122" stroke="#22252A" stroke-width="3"/>
+            <text x="100" y="160" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.fldFlyNg')}</text>
+            <!-- OK: 体を開く一歩目で向きを変え、落下点へまっすぐ走る -->
+            <circle cx="300" cy="50" r="10" fill="none" stroke="#285C43" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <circle cx="300" cy="50" r="5" fill="#FFFFFF" stroke="#285C43" stroke-width="1.5"/>
+            <path d="M 300 113 C 284 98, 290 68, 298 60" fill="none" stroke="#285C43" stroke-width="3.5" stroke-linecap="round"/>
+            <polygon points="300,54 293,64 304,64" fill="#285C43"/>
+            <circle cx="285" cy="117" r="4" fill="#285C43"/>
+            <circle cx="300" cy="122" r="9" fill="#285C43" stroke="#FFFFFF" stroke-width="1.5"/>
+            <line x1="292" y1="112" x2="308" y2="132" stroke="#22252A" stroke-width="3"/>
+            <text x="300" y="160" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.fldFlyOk')}</text>
+          `;
+          break;
+
         case 'pit-rotation-terms':
           return `
             <svg viewBox="0 0 400 178" class="w-full h-auto max-h-48 block mx-auto" role="img" aria-label="内旋・外旋・回内・回外の図解">
@@ -1323,6 +1351,37 @@
           `;
           break;
 
+        case 'pos-third-cover':
+          overlay = `
+            ${throwLine(118, 40, 162, 108)}
+            ${throwLine(170, 122, 197, 156)}
+            ${runLine(126, 120, 158, 142, '#B86B11')}
+            ${player(112, 34, L('LF'))}
+            ${player(118, 116, L('R3'), '#B86B11')}
+            ${player(166, 115, L('3B'), '#1E4E8C')} ${player(138, 96, L('SS'), '#1E4E8C')}
+            ${player(212, 56, L('2B'))} ${player(262, 92, L('1B'))}
+            ${player(218, 166, L('P'))}
+            ${player(200, 166, L('C'), '#C93B3B')}
+            ${badge(292, 154, L('badge.posThirdCover'), '#1E4E8C')}
+          `;
+          break;
+
+        case 'pos-catcher-backup':
+          overlay = `
+            ${throwLine(176, 66, 262, 98)}
+            <line x1="272" y1="102" x2="314" y2="115" stroke="#C93B3B" stroke-width="2" stroke-dasharray="4 3"/>
+            <path d="M 288 42 Q 322 70 322 104" fill="none" stroke="#1E4E8C" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <polygon points="321,114 316,105 326,105" fill="#1E4E8C"/>
+            <path d="M 208 160 Q 258 162 292 148" fill="none" stroke="#1E4E8C" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <polygon points="300,146 291,143 294,152" fill="#1E4E8C"/>
+            ${player(168, 62, L('SS'))} ${player(262, 92, L('1B'))}
+            ${player(200, 104, L('P'))}
+            ${player(322, 124, L('RF'), '#1E4E8C')}
+            ${player(308, 144, L('C'), '#1E4E8C')}
+            ${badge(102, 154, L('badge.posCatcherBackup'), '#1E4E8C')}
+          `;
+          break;
+
       }
 
       return `
@@ -1356,7 +1415,8 @@ window.BD_DIAGRAM_TYPES = [
   'pit-curve-path', 'pit-slider-path', 'pit-changeup-path',
   'pit-fork-path', 'pit-shuuto-path', 'pit-cutter-path',
   'pit-fastball-path', 'pit-sinker-path',
-  'pit-overhand-tilt', 'pit-underhand-tilt'
+  'pit-overhand-tilt', 'pit-underhand-tilt',
+  'pos-third-cover', 'pos-catcher-backup', 'fld-outfield-fly'
 ];
 
 // 図の言葉の決まりに従う図の一覧（文字はすべて対応表 DIAGRAM_LABELS から取る）
@@ -1369,5 +1429,6 @@ window.BD_DIAGRAM_LABELED_TYPES = [
   'pit-curve-path', 'pit-slider-path', 'pit-changeup-path',
   'pit-fork-path', 'pit-shuuto-path', 'pit-cutter-path',
   'pit-fastball-path', 'pit-sinker-path',
-  'pit-overhand-tilt', 'pit-underhand-tilt'
+  'pit-overhand-tilt', 'pit-underhand-tilt',
+  'pos-third-cover', 'pos-catcher-backup', 'fld-outfield-fly'
 ];
