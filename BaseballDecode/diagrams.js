@@ -9,6 +9,7 @@
         P: '1', C: '2', '1B': '3', '2B': '4', '3B': '5', SS: '6',
         LF: '7', CF: '8', RF: '9', R1: 'R1', R2: 'R2', R3: 'R3',
         'legend.positions': '1投 2捕 3一 4二 5三 6遊 7左 8中 9右',
+        'legend.noSpin': '回転なし',
         'label.ng': 'NG例', 'label.ok': 'OK例',
         'text.pitSidearmNg': '体を傾けたまま腕だけ横',
         'text.pitSidearmOk': '上体を起こし肩の線のまま',
@@ -29,6 +30,12 @@
         'text.pitFork': '手元で急に落ちる',
         'text.pitShuuto': '腕の側へ動く',
         'text.pitCutter': '直球に近く小さく曲がる',
+        'text.pitOverhandNg': '上体のまま腕だけ上げる',
+        'text.pitOverhandOk': 'グラブ側へ傾け肩の線で',
+        'text.pitUnderhandNg': '上体のまま腕だけ下げる',
+        'text.pitUnderhandOk': '投げる側へ傾け低く出す',
+        'text.pitFastball': 'まっすぐ伸びて落ちにくい',
+        'text.pitSinker': '腕の側へ沈む',
         'badge.posR2Infield': '定位置で打球を止める',
         'badge.posOutfieldFlyInfield': '三塁手が本塁への中継',
         'badge.posR2OutfieldThrow': '捕手の声で切る・通す',
@@ -87,16 +94,17 @@
 
       let inner = '';
 
-      // 変化球の軌道図（捕手の側から見る。点線は直球、実線はその球種）
-      const pitchPathDiagram = (labelKey, path, endX, endY) => `
+      // 変化球の軌道図（捕手の側から見る。点線は比べる線、実線はその球種）
+      const pitchPathDiagram = (labelKey, path, endX, endY, options = {}) => `
         <svg viewBox="0 0 400 178" class="w-full h-auto max-h-48 block mx-auto" role="img" aria-label="${L(labelKey)}">
           <rect x="8" y="8" width="384" height="164" rx="8" fill="#EBF3EE" stroke="#B7D7C5" stroke-width="1"/>
-          <line x1="24" y1="26" x2="54" y2="26" stroke="#88909C" stroke-width="2.5" stroke-dasharray="4 3"/>
-          <text x="60" y="30" fill="#5A606A" font-size="10" font-weight="bold">${L('text.straight')}</text>
+          ${options.hideLegend ? '' : `<line x1="24" y1="26" x2="54" y2="26" stroke="#88909C" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <text x="60" y="30" fill="#5A606A" font-size="10" font-weight="bold">${L('text.straight')}</text>`}
           <rect x="155" y="38" width="90" height="88" fill="#FFFFFF" fill-opacity="0.55" stroke="#88909C" stroke-width="1.5" stroke-dasharray="4 3"/>
           <polygon points="188,140 212,140 212,148 200,156 188,148" fill="#FFFFFF" stroke="#22252A" stroke-width="1.5"/>
-          <path d="M 178 42 L 198 88" fill="none" stroke="#88909C" stroke-width="2.5" stroke-dasharray="4 3"/>
-          <circle cx="198" cy="88" r="7" fill="none" stroke="#88909C" stroke-width="2"/>
+          <path d="${options.referencePath || 'M 178 42 L 198 88'}" fill="none" stroke="#88909C" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <circle cx="${options.referenceEndX || 198}" cy="${options.referenceEndY || 88}" r="7" fill="none" stroke="#88909C" stroke-width="2"/>${options.legendKey ? `
+          <text x="186" y="116" text-anchor="end" fill="#5A606A" font-size="10" font-weight="bold">${L(options.legendKey)}</text>` : ''}
           <path d="${path}" fill="none" stroke="#1E4E8C" stroke-width="3.5" stroke-linecap="round"/>
           <circle cx="178" cy="42" r="4" fill="#FFFFFF" stroke="#22252A" stroke-width="1.5"/>
           <circle cx="${endX}" cy="${endY}" r="9" fill="#FFFFFF" stroke="#C93B3B" stroke-width="2"/>
@@ -758,6 +766,86 @@
           return pitchPathDiagram('text.pitCutter',
             'M 178 42 C 198 58, 218 74, 232 90', 232, 90);
 
+        case 'pit-fastball-path':
+          return pitchPathDiagram('text.pitFastball',
+            'M 178 42 C 185 56, 192 70, 198 84', 198, 84, {
+              legendKey: 'legend.noSpin',
+              hideLegend: true,
+              referencePath: 'M 178 42 C 184 62, 192 82, 198 102',
+              referenceEndX: 198,
+              referenceEndY: 102
+            });
+
+        case 'pit-sinker-path':
+          return pitchPathDiagram('text.pitSinker',
+            'M 178 42 C 172 66, 164 96, 158 122', 158, 122);
+
+        case 'pit-overhand-tilt':
+          inner = `
+            <line x1="20" y1="142" x2="180" y2="142" stroke="#88909C" stroke-width="1.5"/>
+            <line x1="220" y1="142" x2="380" y2="142" stroke="#88909C" stroke-width="1.5"/>
+            <!-- NG: 上体を起こしたまま腕だけ真上へ上げ、肘が両肩の線より上へ出て肩がすくむ -->
+            <line x1="76" y1="142" x2="100" y2="110" stroke="#22252A" stroke-width="3"/>
+            <line x1="124" y1="142" x2="100" y2="110" stroke="#22252A" stroke-width="3"/>
+            <line x1="100" y1="110" x2="102" y2="62" stroke="#C93B3B" stroke-width="4"/>
+            <circle cx="103" cy="53" r="9" fill="#22252A"/>
+            <line x1="48" y1="64" x2="156" y2="64" stroke="#88909C" stroke-dasharray="3 2" stroke-width="1.5"/>
+            <line x1="88" y1="64" x2="74" y2="40" stroke="#C93B3B" stroke-width="3.5"/>
+            <circle cx="74" cy="40" r="5" fill="#C93B3B"/>
+            <line x1="74" y1="40" x2="70" y2="26" stroke="#C93B3B" stroke-width="3"/>
+            <circle cx="69" cy="21" r="5" fill="#FFFFFF" stroke="#C93B3B" stroke-width="1.5"/>
+            <line x1="116" y1="64" x2="132" y2="88" stroke="#22252A" stroke-width="3"/>
+            <circle cx="134" cy="92" r="7" fill="#B86B11"/>
+            <text x="100" y="160" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.pitOverhandNg')}</text>
+            <!-- OK: 体幹をグラブ側へ傾け、肘と腕が両肩の線の延長にある -->
+            <line x1="276" y1="142" x2="300" y2="110" stroke="#22252A" stroke-width="3"/>
+            <line x1="348" y1="142" x2="300" y2="110" stroke="#22252A" stroke-width="3"/>
+            <line x1="300" y1="110" x2="324" y2="64" stroke="#285C43" stroke-width="4"/>
+            <circle cx="329" cy="55" r="9" fill="#22252A"/>
+            <line x1="268" y1="34" x2="358" y2="82" stroke="#88909C" stroke-dasharray="3 2" stroke-width="1.5"/>
+            <line x1="310" y1="56" x2="276" y2="38" stroke="#285C43" stroke-width="3.5"/>
+            <circle cx="276" cy="38" r="5" fill="#285C43"/>
+            <line x1="276" y1="38" x2="270" y2="25" stroke="#285C43" stroke-width="3"/>
+            <circle cx="269" cy="20" r="5" fill="#FFFFFF" stroke="#285C43" stroke-width="1.5"/>
+            <line x1="338" y1="72" x2="354" y2="96" stroke="#22252A" stroke-width="3"/>
+            <circle cx="356" cy="100" r="7" fill="#B86B11"/>
+            <text x="300" y="160" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.pitOverhandOk')}</text>
+          `;
+          break;
+
+        case 'pit-underhand-tilt':
+          inner = `
+            <line x1="20" y1="142" x2="180" y2="142" stroke="#88909C" stroke-width="1.5"/>
+            <line x1="220" y1="142" x2="380" y2="142" stroke="#88909C" stroke-width="1.5"/>
+            <!-- NG: 上体を起こしたまま腕だけ下げ、肘が両肩の線より下がる -->
+            <line x1="76" y1="142" x2="100" y2="110" stroke="#22252A" stroke-width="3"/>
+            <line x1="124" y1="142" x2="100" y2="110" stroke="#22252A" stroke-width="3"/>
+            <line x1="100" y1="110" x2="102" y2="62" stroke="#C93B3B" stroke-width="4"/>
+            <circle cx="103" cy="53" r="9" fill="#22252A"/>
+            <line x1="48" y1="64" x2="156" y2="64" stroke="#88909C" stroke-dasharray="3 2" stroke-width="1.5"/>
+            <line x1="88" y1="64" x2="64" y2="88" stroke="#C93B3B" stroke-width="3.5"/>
+            <circle cx="64" cy="88" r="5" fill="#C93B3B"/>
+            <line x1="64" y1="88" x2="56" y2="108" stroke="#C93B3B" stroke-width="3"/>
+            <circle cx="55" cy="113" r="5" fill="#FFFFFF" stroke="#C93B3B" stroke-width="1.5"/>
+            <line x1="116" y1="64" x2="132" y2="88" stroke="#22252A" stroke-width="3"/>
+            <circle cx="134" cy="92" r="7" fill="#B86B11"/>
+            <text x="100" y="160" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.pitUnderhandNg')}</text>
+            <!-- OK: 上体を投げる腕の側へ傾けて投げる側の肩を下げ、低い位置から腕が出る -->
+            <line x1="268" y1="142" x2="300" y2="112" stroke="#22252A" stroke-width="3"/>
+            <line x1="330" y1="142" x2="300" y2="112" stroke="#22252A" stroke-width="3"/>
+            <line x1="300" y1="112" x2="282" y2="84" stroke="#285C43" stroke-width="4"/>
+            <circle cx="272" cy="74" r="9" fill="#22252A"/>
+            <line x1="240" y1="96" x2="344" y2="66" stroke="#88909C" stroke-dasharray="3 2" stroke-width="1.5"/>
+            <line x1="280" y1="86" x2="248" y2="94" stroke="#285C43" stroke-width="3.5"/>
+            <circle cx="248" cy="94" r="5" fill="#285C43"/>
+            <line x1="248" y1="94" x2="239" y2="112" stroke="#285C43" stroke-width="3"/>
+            <circle cx="238" cy="117" r="5" fill="#FFFFFF" stroke="#285C43" stroke-width="1.5"/>
+            <line x1="322" y1="72" x2="336" y2="94" stroke="#22252A" stroke-width="3"/>
+            <circle cx="338" cy="98" r="7" fill="#B86B11"/>
+            <text x="300" y="160" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.pitUnderhandOk')}</text>
+          `;
+          break;
+
         case 'pit-rotation-terms':
           return `
             <svg viewBox="0 0 400 178" class="w-full h-auto max-h-48 block mx-auto" role="img" aria-label="内旋・外旋・回内・回外の図解">
@@ -1266,7 +1354,9 @@ window.BD_DIAGRAM_TYPES = [
   'tac-bases-loaded', 'tac-bunt-r1-roles', 'tac-1st3rd-throw',
   'pit-sidearm-tilt', 'pit-plate-step',
   'pit-curve-path', 'pit-slider-path', 'pit-changeup-path',
-  'pit-fork-path', 'pit-shuuto-path', 'pit-cutter-path'
+  'pit-fork-path', 'pit-shuuto-path', 'pit-cutter-path',
+  'pit-fastball-path', 'pit-sinker-path',
+  'pit-overhand-tilt', 'pit-underhand-tilt'
 ];
 
 // 図の言葉の決まりに従う図の一覧（文字はすべて対応表 DIAGRAM_LABELS から取る）
@@ -1277,5 +1367,7 @@ window.BD_DIAGRAM_LABELED_TYPES = [
   'tac-bases-loaded', 'tac-bunt-r1-roles', 'tac-1st3rd-throw',
   'pit-sidearm-tilt', 'pit-plate-step',
   'pit-curve-path', 'pit-slider-path', 'pit-changeup-path',
-  'pit-fork-path', 'pit-shuuto-path', 'pit-cutter-path'
+  'pit-fork-path', 'pit-shuuto-path', 'pit-cutter-path',
+  'pit-fastball-path', 'pit-sinker-path',
+  'pit-overhand-tilt', 'pit-underhand-tilt'
 ];
