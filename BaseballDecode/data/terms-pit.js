@@ -2,6 +2,7 @@
 window.BD_TERMS = (window.BD_TERMS || []).concat([
       {
         id: 'pit-001',
+        added: '2026-12-13',
         layer: 'L3',
         category: '投手',
         roles: ['投手'],
@@ -34,6 +35,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'pit-002',
+        added: '2026-12-13',
         layer: 'L3',
         category: '投手',
         roles: ['投手'],
@@ -61,6 +63,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'pit-003',
+        added: '2026-12-13',
         layer: 'L3',
         category: '投手',
         roles: ['投手'],
@@ -88,6 +91,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'pit-004',
+        added: '2026-12-13',
         layer: 'L3',
         category: '投手',
         roles: ['投手'],
@@ -115,6 +119,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'pit-005',
+        added: '2026-12-13',
         layer: 'L1',
         category: '投手',
         roles: ['投手'],
@@ -147,6 +152,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'pit-006',
+        added: '2026-12-13',
         layer: 'L3',
         category: '投手',
         roles: ['投手', '捕手', '一塁手', '二塁手', '遊撃手', '打者・走者・コーチャー'],
@@ -174,6 +180,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'pit-007',
+        added: '2026-12-13',
         layer: 'L2',
         category: '投手',
         roles: ['投手', '捕手', '一塁手', '二塁手', '三塁手', '遊撃手', '打者・走者・コーチャー'],
@@ -202,6 +209,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'pit-008',
+        added: '2026-12-13',
         layer: 'L3',
         category: '投手',
         roles: ['投手'],
@@ -234,6 +242,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'pit-009',
+        added: '2026-12-13',
         layer: 'L3',
         category: '投手',
         roles: ['投手', '捕手'],
@@ -266,6 +275,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'pit-010',
+        added: '2026-12-13',
         layer: 'L1',
         category: '投手',
         roles: ['投手', '打者・走者・コーチャー', '捕手', '一塁手', '二塁手', '三塁手', '遊撃手', '左翼手', '中堅手', '右翼手'],
@@ -298,6 +308,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'pit-011',
+        added: '2026-12-16',
         layer: 'L1',
         category: '投手',
         roles: ['投手', '捕手', '打者・走者・コーチャー'],
@@ -327,6 +338,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'pit-012',
+        added: '2026-12-16',
         layer: 'L1',
         category: '投手',
         roles: ['投手', '捕手'],
@@ -356,6 +368,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'pit-013',
+        added: '2026-12-16',
         layer: 'L1',
         category: '投手',
         roles: ['投手', '捕手'],
@@ -390,6 +403,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'pit-014',
+        added: '2026-12-16',
         layer: 'L1',
         category: '投手',
         roles: ['投手', '捕手'],
@@ -423,6 +437,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'pit-015',
+        added: '2026-12-16',
         layer: 'L1',
         category: '投手',
         roles: ['投手', '捕手', '打者・走者・コーチャー'],
@@ -456,6 +471,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'pit-016',
+        added: '2026-12-17',
         layer: 'L1',
         category: '投手',
         roles: ['投手', '捕手', '一塁手', '二塁手', '三塁手', '遊撃手', '左翼手', '中堅手', '右翼手', '打者・走者・コーチャー'],
@@ -485,6 +501,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'pit-017',
+        added: '2026-12-17',
         layer: 'L1',
         category: '投手',
         roles: ['投手', '捕手'],
@@ -519,6 +536,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'pit-018',
+        added: '2026-12-17',
         layer: 'L1',
         category: '投手',
         roles: ['投手', '捕手'],
@@ -553,6 +571,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'pit-019',
+        added: '2026-12-17',
         layer: 'L1',
         category: '投手',
         roles: ['投手', '捕手', '打者・走者・コーチャー'],
@@ -582,6 +601,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'pit-020',
+        added: '2026-12-17',
         layer: 'L3',
         category: '投手',
         roles: ['投手', '捕手'],
@@ -618,6 +638,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'pit-021',
+        added: '2026-12-17',
         layer: 'L3',
         category: '投手',
         roles: ['投手', '捕手'],
@@ -654,6 +675,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'pit-022',
+        added: '2026-12-18',
         layer: 'L3',
         category: '投手',
         roles: ['投手', '捕手'],
@@ -685,6 +707,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'pit-023',
+        added: '2026-12-18',
         layer: 'L3',
         category: '投手',
         roles: ['投手', '捕手'],
@@ -716,6 +739,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'pit-024',
+        added: '2026-12-18',
         layer: 'L3',
         category: '投手',
         roles: ['投手', '捕手'],
@@ -747,6 +771,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'pit-025',
+        added: '2026-12-18',
         layer: 'L3',
         category: '投手',
         roles: ['投手', '捕手'],
@@ -778,6 +803,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'pit-026',
+        added: '2026-12-18',
         layer: 'L3',
         category: '投手',
         roles: ['投手', '捕手'],
@@ -809,6 +835,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'pit-027',
+        added: '2026-12-18',
         layer: 'L3',
         category: '投手',
         roles: ['投手', '捕手'],

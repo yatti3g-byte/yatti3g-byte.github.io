@@ -2,6 +2,8 @@
 // 題名・翻訳・悩み・部門・役割だけでなく、カード本文の文字
 // （理由・よくある勘違い・理論比較・ドリルの手順と目安・図の説明・出典）でも
 // 探せることと、部門ボタンの候補数が検索を反映することを確かめる。
+// 検索の並びは、題名か悩みに当たった語が先、本文だけに当たった語が後で、
+// それぞれの中は選んでいる並び順（最初は新しい順）のままであることも確かめる。
 // 期待値は語のデータから数えるので、語を足してもそのまま使える。
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -25,6 +27,31 @@ function searchText(word) {
     word.drill.name, ...word.drill.steps, word.drill.reps, word.drill.goal,
     word.diagramCaption, word.source
   ].filter((text) => typeof text === "string").join("\n").toLowerCase();
+}
+
+// 題名か悩みに当たった語（検索で先に出る）
+function titleOrSymptomHit(word, query) {
+  return [word.title, ...word.symptoms]
+    .some((text) => text.toLowerCase().includes(query.toLowerCase()));
+}
+
+// 検索結果の期待順。words は分野順（WORDS_DATA の並び）で渡す。
+// 題名・悩みの当たりが先、本文だけの当たりが後。それぞれの中は
+// sortOrder（'new' は added の新しい順、同じ日は分野順）のまま
+function expectedSearchTitles(words, query, sortOrder) {
+  return words
+    .map((word, index) => ({ word, index }))
+    .filter(({ word }) => searchText(word).includes(query.toLowerCase()))
+    .sort((a, b) => {
+      const rank = Number(!titleOrSymptomHit(a.word, query))
+        - Number(!titleOrSymptomHit(b.word, query));
+      if (rank !== 0) return rank;
+      if (sortOrder === "new" && a.word.added !== b.word.added) {
+        return a.word.added < b.word.added ? 1 : -1;
+      }
+      return a.index - b.index;
+    })
+    .map(({ word }) => word.title);
 }
 
 // 以前の対象（題名・翻訳・悩み・ドリル名・部門・役割）だけの文字
@@ -79,20 +106,50 @@ test("BaseballDecode search also matches card body text", async function () {
       // 既存の検索語と、本文でしか見つからない検索語の両方を比べる
       const queries = ["前進守備", "バント守備", "本塁優先", "股関節から", "公認野球規則", "併殺",
         "打撃", "投球", "戦術"];
+      let sawBothRanks = false;
       for (const query of queries) {
-        const expected = words
-          .filter((w) => searchText(w).includes(query.toLowerCase()))
-          .map((w) => w.title);
+        const expected = expectedSearchTitles(words, query, "new");
         assert.ok(expected.length > 0, "検索「" + query + "」の期待値が0件です");
         await page.locator("#search-input").fill(query);
         await page.waitForTimeout(100);
         assert.deepEqual(await cardTitles(), expected,
           "検索「" + query + "」の結果が違います");
+        // 題名・悩みに当たった語と本文だけに当たった語の両方がある検索では、
+        // 題名・悩みの当たりが必ず前に来る
+        const hits = words.filter((w) => searchText(w).includes(query.toLowerCase()));
+        if (hits.some((w) => titleOrSymptomHit(w, query))
+          && hits.some((w) => !titleOrSymptomHit(w, query))) {
+          sawBothRanks = true;
+          const shown = await cardTitles();
+          const firstBodyOnly = shown.findIndex((title) =>
+            !titleOrSymptomHit(words.find((w) => w.title === title), query));
+          assert.ok(firstBodyOnly > 0,
+            "検索「" + query + "」で題名・悩みに当たった語が先に出ていません");
+          assert.ok(shown.slice(firstBodyOnly).every((title) =>
+            !titleOrSymptomHit(words.find((w) => w.title === title), query)),
+            "検索「" + query + "」で本文だけに当たった語が前に混ざっています");
+        }
         // 部門ボタンの「すべて」の候補数も検索を反映する
         assert.equal(
           Number(await page.locator("#cat-count-all").innerText()), expected.length,
           "検索「" + query + "」で候補数が検索を反映していません");
       }
+
+      assert.ok(sawBothRanks,
+        "題名・悩みの当たりと本文だけの当たりの両方がある検索がありません（例の前提が変わっています）");
+
+      // 分野順に切りかえても、題名・悩みの当たりが先で、それぞれの中は分野順
+      await page.locator('.sort-pill[data-sort="category"]').click();
+      await page.waitForTimeout(100);
+      for (const query of queries) {
+        await page.locator("#search-input").fill(query);
+        await page.waitForTimeout(100);
+        assert.deepEqual(await cardTitles(),
+          expectedSearchTitles(words, query, "category"),
+          "分野順の検索「" + query + "」の結果が違います");
+      }
+      await page.locator('.sort-pill[data-sort="new"]').click();
+      await page.waitForTimeout(100);
 
       // 「本塁優先」は以前の対象にはなく、本文（理由・手順）で見つかる例
       assert.ok(!words.some((w) => oldSearchText(w).includes("本塁優先")),

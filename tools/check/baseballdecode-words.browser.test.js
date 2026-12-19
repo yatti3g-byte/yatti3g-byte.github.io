@@ -84,7 +84,7 @@ test("BaseballDecode words data is complete and consistent", async function () {
       assert.deepEqual(errors, []);
 
       const words = await page.evaluate(() => WORDS_DATA.map((w) => ({
-        id: w.id, layer: w.layer, category: w.category, roles: w.roles,
+        id: w.id, added: w.added, layer: w.layer, category: w.category, roles: w.roles,
         title: w.title, symptoms: w.symptoms, translation: w.translation,
         drill: w.drill, relatedIds: w.relatedIds, source: w.source || null,
         body: JSON.stringify(w)
@@ -97,6 +97,16 @@ test("BaseballDecode words data is complete and consistent", async function () {
         assert.ok(typeof w.id === "string" && w.id, "id がありません: " + JSON.stringify(w.title));
         assert.ok(!ids.has(w.id), "id が重なっています: " + w.id);
         ids.add(w.id);
+        // 足した日（added）は全語にあり、YYYY-MM-DD の形で実在する日付であること
+        // （一覧の「新しい順」と「新」の印に使う）
+        assert.ok(typeof w.added === "string" && /^\d{4}-\d{2}-\d{2}$/.test(w.added),
+          w.id + "：added が YYYY-MM-DD の形でありません: " + w.added);
+        const [addedYear, addedMonth, addedDay] = w.added.split("-").map(Number);
+        const addedDate = new Date(Date.UTC(addedYear, addedMonth - 1, addedDay));
+        assert.ok(addedDate.getUTCFullYear() === addedYear
+          && addedDate.getUTCMonth() === addedMonth - 1
+          && addedDate.getUTCDate() === addedDay,
+          w.id + "：added が実在する日付でありません: " + w.added);
         assert.ok(["L1", "L2", "L3"].includes(w.layer), w.id + "：layer が L1/L2/L3 でありません");
         assert.ok(typeof w.category === "string" && w.category, w.id + "：category がありません");
         assert.ok(Array.isArray(w.roles) && w.roles.length > 0, w.id + "：roles がありません");

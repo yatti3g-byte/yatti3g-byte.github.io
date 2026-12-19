@@ -2,6 +2,7 @@
 window.BD_TERMS = (window.BD_TERMS || []).concat([
       {
         id: 'tac-001',
+        added: '2026-12-13',
         links: { tapscorebook: ['sacrifice-bunt'] },
         layer: 'L2',
         category: '実戦戦術',
@@ -30,6 +31,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'tac-002',
+        added: '2026-12-13',
         links: { tapscorebook: ['stolen-base'] },
         layer: 'L2',
         category: '実戦戦術',
@@ -58,6 +60,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'tac-003',
+        added: '2026-12-13',
         layer: 'L2',
         category: '実戦戦術',
         roles: ['打者・走者・コーチャー', '二塁手', '遊撃手'],
@@ -85,6 +88,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'tac-004',
+        added: '2026-12-13',
         layer: 'L2',
         category: '実戦戦術',
         roles: ['打者・走者・コーチャー', '捕手', '投手'],
@@ -117,6 +121,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'tac-005',
+        added: '2026-12-13',
         layer: 'L2',
         category: '実戦戦術',
         roles: ['投手', '捕手', '一塁手', '二塁手', '遊撃手'],
@@ -145,6 +150,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'tac-006',
+        added: '2026-12-13',
         links: { tapscorebook: ['sacrifice-bunt'] },
         layer: 'L2',
         category: '実戦戦術',
@@ -173,6 +179,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'tac-007',
+        added: '2026-12-13',
         layer: 'L2',
         category: '実戦戦術',
         roles: ['投手', '捕手', '一塁手', '二塁手', '三塁手', '遊撃手', '左翼手', '中堅手', '右翼手'],
@@ -198,6 +205,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'tac-008',
+        added: '2026-12-13',
         layer: 'L2',
         category: '実戦戦術',
         roles: ['打者・走者・コーチャー'],
@@ -230,6 +238,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'tac-009',
+        added: '2026-12-13',
         layer: 'L2',
         category: '実戦戦術',
         roles: ['捕手', '一塁手', '二塁手', '三塁手', '遊撃手', '左翼手', '中堅手', '右翼手'],
@@ -262,6 +271,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'tac-010',
+        added: '2026-12-13',
         layer: 'L2',
         category: '実戦戦術',
         roles: ['打者・走者・コーチャー', '捕手', '一塁手', '二塁手', '三塁手', '遊撃手'],
@@ -290,6 +300,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'tac-011',
+        added: '2026-12-13',
         layer: 'L2',
         category: '実戦戦術',
         roles: ['投手', '捕手', '打者・走者・コーチャー'],
@@ -322,6 +333,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'tac-012',
+        added: '2026-12-15',
         layer: 'L1',
         category: '実戦戦術',
         roles: ['投手', '捕手', '一塁手', '二塁手', '三塁手', '遊撃手', '左翼手', '中堅手', '右翼手', '打者・走者・コーチャー'],
@@ -351,6 +363,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'tac-013',
+        added: '2026-12-15',
         layer: 'L1',
         category: '実戦戦術',
         roles: ['投手', '捕手', '一塁手', '二塁手', '三塁手', '遊撃手', '左翼手', '中堅手', '右翼手', '打者・走者・コーチャー'],
@@ -380,6 +393,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'tac-014',
+        added: '2026-12-17',
         layer: 'L2',
         category: '実戦戦術',
         roles: ['捕手', '一塁手', '二塁手', '三塁手', '遊撃手', '左翼手', '中堅手', '右翼手'],
@@ -410,6 +424,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       ,
       {
         id: 'tac-015',
+        added: '2026-12-18',
         layer: 'L2',
         category: '実戦戦術',
         roles: ['投手', '捕手', '一塁手', '二塁手', '三塁手', '遊撃手'],
@@ -442,6 +457,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'tac-016',
+        added: '2026-12-18',
         layer: 'L2',
         category: '実戦戦術',
         roles: ['投手', '捕手', '一塁手', '二塁手', '三塁手', '遊撃手'],
@@ -473,6 +489,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'tac-017',
+        added: '2026-12-18',
         layer: 'L2',
         category: '実戦戦術',
         roles: ['投手', '捕手', '一塁手', '二塁手', '三塁手', '遊撃手'],

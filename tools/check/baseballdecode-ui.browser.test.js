@@ -8,6 +8,9 @@
 // ポジションと話の大きさは「絞り込み」の中にあり、ふだんは閉じている。選んだ条件は
 // 外せるチップで見え、×で外せる。「悩みから探す」には絞り込みをかけないので、
 // 絞り込み中でも、どの悩みを選んでも1語以上出る。
+// 一覧の並び順は「新しい順」（最初）と「分野順」を切りかえられ、選んだ並び順は
+// 保存される。読めない保存値は「新しい順」に戻る。悩みから探す・見返すの並びは
+// 今のまま。足してから14日以内の語には一覧に「新」が出る（日付を固定して確かめる）。
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { chromium } from "playwright";
@@ -18,7 +21,7 @@ const COMMON_ROLE = "打者・走者・コーチャー";
 const ROLES = ["すべて", "投手", "捕手", "一塁手", "二塁手", "三塁手",
   "遊撃手", "左翼手", "中堅手", "右翼手"];
 
-async function newPage(browser, origin, init) {
+async function newPage(browser, origin, init, beforeGoto) {
   const context = await browser.newContext({
     viewport: { width: 375, height: 812 },
     reducedMotion: "reduce",
@@ -36,6 +39,7 @@ async function newPage(browser, origin, init) {
   });
   const page = await context.newPage();
   if (init) await page.addInitScript(init);
+  if (beforeGoto) await beforeGoto(page);
   await page.goto(origin + "/BaseballDecode/");
   await page.waitForTimeout(300);
   return { context, page, errors };
@@ -289,6 +293,170 @@ test("BaseballDecode filters sit in a closed panel, show removable chips, and ne
       assert.deepEqual(errors, []);
     } finally {
       await context.close();
+    }
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});
+
+test("BaseballDecode list sort toggles, is saved, and marks new words for 14 days", async function () {
+  const server = await startServer(ROOT);
+  const origin = "http://127.0.0.1:" + server.address().port;
+  const browser = await chromium.launch();
+  try {
+    const cardTitles = (page) => page.locator("#cards-container article")
+      .evaluateAll((els) => els.map((el) =>
+        el.getAttribute("aria-label").replace(/^「/, "").replace(/」の詳細を開く$/, "")));
+    // words は分野順（WORDS_DATA の並び）。新しい順は added の新しい順、同じ日は分野順
+    const newOrderTitles = (words) => words
+      .map((word, index) => ({ word, index }))
+      .sort((a, b) => (a.word.added === b.word.added
+        ? a.index - b.index
+        : (a.word.added < b.word.added ? 1 : -1)))
+      .map(({ word }) => word.title);
+
+    // 最初は新しい順。分野順に切りかえると保存され、読み直しても残る
+    const first = await newPage(browser, origin);
+    try {
+      assert.deepEqual(first.errors, []);
+      const words = await first.page.evaluate(() => WORDS_DATA.map((w) => ({
+        id: w.id, title: w.title, added: w.added
+      })));
+      for (const sort of ["new", "category"]) {
+        const btn = first.page.locator(`.sort-pill[data-sort="${sort}"]`);
+        assert.ok((await btn.boundingBox()).height >= 44,
+          "並び順ボタンのタップ領域が44px未満です: " + sort);
+      }
+      assert.equal(await first.page.locator('.sort-pill[data-sort="new"]')
+        .getAttribute("aria-pressed"), "true", "最初が新しい順になっていません");
+      assert.equal(await first.page.locator('.sort-pill[data-sort="category"]')
+        .getAttribute("aria-pressed"), "false");
+      assert.deepEqual(await cardTitles(first.page), newOrderTitles(words),
+        "新しい順の並びが違います");
+
+      await first.page.locator('.sort-pill[data-sort="category"]').click();
+      await first.page.waitForTimeout(100);
+      assert.equal(await first.page.locator('.sort-pill[data-sort="category"]')
+        .getAttribute("aria-pressed"), "true", "分野順に切りかわりません");
+      assert.deepEqual(await cardTitles(first.page), words.map((w) => w.title),
+        "分野順の並びが違います");
+      assert.equal(await first.page.evaluate(() =>
+        localStorage.getItem("baseballdecode-sort")), JSON.stringify("category"),
+        "選んだ並び順が保存されていません");
+
+      await first.page.reload();
+      await first.page.waitForTimeout(300);
+      assert.equal(await first.page.locator('.sort-pill[data-sort="category"]')
+        .getAttribute("aria-pressed"), "true", "読み直したら並び順が戻っています");
+      assert.deepEqual(await cardTitles(first.page), words.map((w) => w.title),
+        "読み直したら分野順の並びが変わっています");
+
+      // 悩みから探す・見返すの並びは、並び順の切りかえにかかわらず今のまま
+      const otherTabOrder = await first.page.evaluate(() => {
+        switchTab("symptom");
+        const symptom = getFilteredWords().map((w) => w.id);
+        switchTab("pinned");
+        const pinned = getFilteredWords().map((w) => w.id);
+        switchTab("all");
+        return { symptom, pinned };
+      });
+      assert.deepEqual(otherTabOrder.symptom, words.map((w) => w.id),
+        "悩みから探すの並びが変わっています");
+      assert.deepEqual(otherTabOrder.pinned, [], "見返すの並びの前提が違います");
+
+      await first.page.locator('.sort-pill[data-sort="new"]').click();
+      await first.page.waitForTimeout(100);
+      assert.deepEqual(await cardTitles(first.page), newOrderTitles(words),
+        "新しい順に戻りません");
+      assert.equal(await first.page.evaluate(() =>
+        localStorage.getItem("baseballdecode-sort")), JSON.stringify("new"),
+        "新しい順が保存されていません");
+      assert.deepEqual(first.errors, []);
+    } finally {
+      await first.context.close();
+    }
+
+    // 読めない保存値（知らない値・壊れたJSON）は「新しい順」に戻り、
+    // 見返すカードなどほかの保存は残る
+    for (const savedSort of [JSON.stringify("oldest"), "not-json"]) {
+      const page2 = await newPage(browser, origin, null, async (page) => {
+        await page.addInitScript((value) => {
+          localStorage.setItem("baseballdecode-pinned", JSON.stringify(["bat-001"]));
+          localStorage.setItem("baseballdecode-sort", value);
+        }, savedSort);
+      });
+      try {
+        assert.deepEqual(page2.errors, []);
+        assert.equal(await page2.page.locator('.sort-pill[data-sort="new"]')
+          .getAttribute("aria-pressed"), "true",
+          "読めない並び順が新しい順に戻っていません: " + savedSort);
+        assert.equal(await page2.page.locator("#pin-count-badge").innerText(), "1",
+          "見返すカードの保存が残っていません");
+      } finally {
+        await page2.context.close();
+      }
+    }
+
+    // 「新」の印は足してから14日以内だけに出る（日付を固定して確かめる）
+    const probe = await newPage(browser, origin);
+    let words;
+    try {
+      words = await probe.page.evaluate(() => WORDS_DATA.map((w) => ({
+        id: w.id, title: w.title, added: w.added
+      })));
+    } finally {
+      await probe.context.close();
+    }
+    const oldest = words.map((w) => w.added).sort()[0];
+    const addDays = (dateText, days) => {
+      const [y, m, d] = dateText.split("-").map(Number);
+      return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
+    };
+    const daysBetween = (from, to) => {
+      const parse = (t) => {
+        const [y, m, d] = t.split("-").map(Number);
+        return Date.UTC(y, m - 1, d);
+      };
+      return Math.round((parse(to) - parse(from)) / 86400000);
+    };
+    const metaByTitle = (page) => page.evaluate(() =>
+      [...document.querySelectorAll("#cards-container article")].map((el) => ({
+        title: el.getAttribute("aria-label").replace(/^「/, "").replace(/」の詳細を開く$/, ""),
+        meta: [...el.querySelectorAll(".bd-card-meta span")].map((s) => s.textContent)
+      })));
+    const assertNewMarks = async (page, today) => {
+      const byTitle = new Map(words.map((w) => [w.title, w]));
+      for (const card of await metaByTitle(page)) {
+        const word = byTitle.get(card.title);
+        const days = daysBetween(word.added, today);
+        assert.equal(card.meta.includes("新"), days >= 0 && days <= 14,
+          today + " に " + word.id + "（added " + word.added + "）の「新」の印が違います");
+      }
+    };
+    // 一番古い語がちょうど14日目になる日は「新」が出て、翌日は出ない
+    const day14 = addDays(oldest, 14);
+    const dated = await newPage(browser, origin, null, async (page) => {
+      await page.clock.install({ time: new Date(day14 + "T10:00:00+09:00") });
+    });
+    try {
+      assert.deepEqual(dated.errors, []);
+      await assertNewMarks(dated.page, day14);
+      await dated.page.clock.setFixedTime(
+        new Date(addDays(day14, 1) + "T10:00:00+09:00"));
+      await dated.page.evaluate(() => renderCards());
+      await dated.page.waitForTimeout(100);
+      await assertNewMarks(dated.page, addDays(day14, 1));
+      // 日付の部品がないときは印を出さない
+      await dated.page.evaluate(() => { delete window.DTDateTime; renderCards(); });
+      await dated.page.waitForTimeout(100);
+      for (const card of await metaByTitle(dated.page)) {
+        assert.ok(!card.meta.includes("新"),
+          "日付の部品がないのに「新」が出ています: " + card.title);
+      }
+      assert.deepEqual(dated.errors, []);
+    } finally {
+      await dated.context.close();
     }
   } finally {
     await browser.close();

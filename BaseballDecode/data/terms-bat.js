@@ -2,6 +2,7 @@
 window.BD_TERMS = (window.BD_TERMS || []).concat([
       {
         id: 'bat-001',
+        added: '2026-12-13',
         layer: 'L3',
         category: '打者',
         roles: ['打者・走者・コーチャー'],
@@ -34,6 +35,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'bat-002',
+        added: '2026-12-13',
         layer: 'L3',
         category: '打者',
         roles: ['打者・走者・コーチャー'],
@@ -61,6 +63,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'bat-003',
+        added: '2026-12-13',
         layer: 'L3',
         category: '打者',
         roles: ['打者・走者・コーチャー'],
@@ -88,6 +91,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'bat-004',
+        added: '2026-12-13',
         layer: 'L3',
         category: '打者',
         roles: ['打者・走者・コーチャー'],
@@ -115,6 +119,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'bat-005',
+        added: '2026-12-13',
         layer: 'L1',
         category: '打者',
         roles: ['打者・走者・コーチャー'],
@@ -147,6 +152,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'bat-006',
+        added: '2026-12-13',
         layer: 'L1',
         category: '打者',
         roles: ['打者・走者・コーチャー'],
@@ -179,6 +185,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'bat-007',
+        added: '2026-12-13',
         layer: 'L1',
         category: '打者',
         roles: ['打者・走者・コーチャー'],
@@ -211,6 +218,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'bat-008',
+        added: '2026-12-13',
         layer: 'L1',
         category: '打者',
         roles: ['打者・走者・コーチャー'],
@@ -243,6 +251,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'bat-009',
+        added: '2026-12-15',
         layer: 'L2',
         category: '打者',
         roles: ['打者・走者・コーチャー'],
@@ -272,6 +281,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'bat-010',
+        added: '2026-12-16',
         layer: 'L1',
         category: '打者',
         roles: ['打者・走者・コーチャー'],
@@ -301,6 +311,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'bat-011',
+        added: '2026-12-16',
         layer: 'L1',
         category: '打者',
         roles: ['打者・走者・コーチャー'],
@@ -335,6 +346,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'bat-012',
+        added: '2026-12-17',
         layer: 'L3',
         category: '打者',
         roles: ['打者・走者・コーチャー'],
