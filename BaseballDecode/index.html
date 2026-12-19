@@ -69,6 +69,7 @@ svg{display:block}
 .bd-filter-btn{flex-shrink:0;display:inline-flex;align-items:center;gap:.375rem;padding:0 .75rem;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13px;font-weight:700}
 .bd-filter-btn[aria-expanded="true"]{border-color:var(--accent);color:var(--accent-text)}
 .bd-active{display:flex;gap:.375rem;overflow-x:auto;min-width:0}
+.bd-sort{display:flex;gap:.375rem;margin-left:auto;flex-shrink:0}
 .bd-active-chip{flex-shrink:0;display:inline-flex;align-items:center;gap:.375rem;padding:0 .75rem;border-radius:99px;background:var(--accent2);color:var(--accent-text);font-size:13px;font-weight:700;white-space:nowrap}
 .bd-filter-panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.75rem;display:flex;flex-direction:column;gap:.75rem}
 .bd-filter-label{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:.375rem}
@@ -85,6 +86,7 @@ svg{display:block}
 .bd-card-tr{margin-top:.25rem;font-size:14px;line-height:1.65;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .bd-card-meta{margin-top:.5rem;display:flex;flex-wrap:wrap;gap:.25rem .75rem;font-size:12px;color:var(--muted)}
 .bd-card-meta span+span::before{content:"·";margin-right:.75rem}
+.bd-card-meta .bd-new{color:var(--accent-text);font-weight:700}
 #modal-related button>span:first-child{white-space:nowrap}
 .bd-foot{max-width:540px;margin:0 auto;padding:0 1rem 2rem}
 .bd-foot .bd-data{font-size:13px;color:var(--muted);margin:0 0 1rem}
@@ -435,6 +437,10 @@ svg{display:block}
           <span>絞り込み</span><span id="filter-active-count" class="bd-tab-badge hidden">0</span>
         </button>
         <div id="active-filters" class="bd-active no-scrollbar"></div>
+        <div class="bd-sort" role="group" aria-label="並び順">
+          <button type="button" onclick="setSortOrder('new')" data-sort="new" class="sort-pill bd-chip" aria-pressed="true">新しい順</button>
+          <button type="button" onclick="setSortOrder('category')" data-sort="category" class="sort-pill bd-chip" aria-pressed="false">分野順</button>
+        </div>
       </div>
       <div id="filter-panel" class="bd-filter-panel hidden">
         <div class="bd-filter-group" role="group" aria-labelledby="role-filter-label">
@@ -751,7 +757,8 @@ svg{display:block}
       PINNED: 'baseballdecode-pinned',
       CHECKED: 'baseballdecode-checked',
       ROLE: 'baseballdecode-role',
-      LAYER: 'baseballdecode-layer'
+      LAYER: 'baseballdecode-layer',
+      SORT: 'baseballdecode-sort'
     };
 
     let state = {
@@ -760,6 +767,7 @@ svg{display:block}
       selectedLayer: 'すべて',    // 'すべて' | 'L1' | 'L2' | 'L3'
       selectedRole: 'すべて',     // 'すべて' | '投手' | '捕手' | '一塁手' | '二塁手' | '三塁手' | '遊撃手' | '左翼手' | '中堅手' | '右翼手'
       searchQuery: '',
+      sortOrder: 'new',          // 'new'（新しい順） | 'category'（分野順）
       onlyTheoryCompare: false,
       selectedSymptom: null,
       symptomChipsExpanded: false,
@@ -780,6 +788,7 @@ svg{display:block}
       loadFromStorage();
       syncLayerUI();
       syncRoleUI();
+      syncSortUI();
       setCategory(state.selectedCategory);
       updateCounters();
       renderSymptomChips();
@@ -825,6 +834,7 @@ svg{display:block}
     // 絞り込みの選択肢からは外したが、語の roles の値としては残る
     const COMMON_ROLE = '打者・走者・コーチャー';
     const LAYERS = ['すべて', 'L1', 'L2', 'L3'];
+    const SORT_ORDERS = ['new', 'category'];
     // 画面に出す名前。保存や語のデータには左の値（category・role・layer）を使う
     const CATEGORY_LABELS = { '打者': '打撃', '投手': '投球', '守備': '守備', '走塁': '走塁', '守備位置': '守備位置', '実戦戦術': '戦術' };
     const ROLE_LABELS = { '投手': '投手', '捕手': '捕手', '一塁手': '一塁', '二塁手': '二塁', '三塁手': '三塁', '遊撃手': '遊撃', '左翼手': '左翼', '中堅手': '中堅', '右翼手': '右翼' };
@@ -873,13 +883,16 @@ svg{display:block}
         v => ROLES.includes(v) || v === COMMON_ROLE, 'すべて');
       state.selectedRole = savedRole === COMMON_ROLE ? 'すべて' : savedRole;
       state.selectedLayer = read(STORAGE_KEYS.LAYER, v => LAYERS.includes(v), 'すべて');
+      // 読めない並び順は「新しい順」に戻す（ほかの保存内容には触らない）
+      state.sortOrder = read(STORAGE_KEYS.SORT, v => SORT_ORDERS.includes(v), 'new');
     }
 
     function saveToStorage() {
       const ok = storage.write(STORAGE_KEYS.PINNED, state.pinnedIds)
         & (state.checkedDate ? storage.write(STORAGE_KEYS.CHECKED, { date: state.checkedDate, ids: state.checkedIds }) : true)
         & storage.write(STORAGE_KEYS.ROLE, state.selectedRole)
-        & storage.write(STORAGE_KEYS.LAYER, state.selectedLayer);
+        & storage.write(STORAGE_KEYS.LAYER, state.selectedLayer)
+        & storage.write(STORAGE_KEYS.SORT, state.sortOrder);
       if (!ok && !saveWarned) {
         saveWarned = true;
         showToast('この端末に保存できませんでした。閉じると見返すカードは消えます。');
@@ -989,6 +1002,21 @@ svg{display:block}
         btn.setAttribute('aria-pressed', String(btn.dataset.cat === cat));
       });
       renderCards();
+    }
+
+    // 一覧の並び順（「言葉から探す」だけ。悩みから探す・見返すは今のまま）
+    function setSortOrder(order) {
+      if (!SORT_ORDERS.includes(order)) return;
+      state.sortOrder = order;
+      saveToStorage();
+      syncSortUI();
+      renderCards();
+    }
+
+    function syncSortUI() {
+      document.querySelectorAll('.sort-pill').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.sort === state.sortOrder));
+      });
     }
 
     function toggleTheoryFilter(checked) {
@@ -1200,6 +1228,42 @@ svg{display:block}
       return searchText(word).includes(state.searchQuery.toLowerCase());
     }
 
+    // 検索で題名か悩みに当たった語を先に、本文だけに当たった語を後に並べる
+    function searchRank(word) {
+      const query = state.searchQuery.toLowerCase();
+      const hit = [word.title, ...(word.symptoms || [])]
+        .some(text => typeof text === 'string' && text.toLowerCase().includes(query));
+      return hit ? 0 : 1;
+    }
+
+    // 分野順は WORDS_DATA の並び（部門の順に id の番号順）。
+    // 新しい順は added の新しい順で、同じ日は分野順のままにする
+    const CATEGORY_ORDER = new Map(WORDS_DATA.map((word, index) => [word.id, index]));
+    function sortWords(words) {
+      return words.slice().sort((a, b) => {
+        if (state.searchQuery) {
+          const rank = searchRank(a) - searchRank(b);
+          if (rank !== 0) return rank;
+        }
+        if (state.sortOrder === 'new') {
+          const addedA = typeof a.added === 'string' ? a.added : '';
+          const addedB = typeof b.added === 'string' ? b.added : '';
+          if (addedA !== addedB) return addedA < addedB ? 1 : -1;
+        }
+        return CATEGORY_ORDER.get(a.id) - CATEGORY_ORDER.get(b.id);
+      });
+    }
+
+    // 足してから14日以内の語に「新」を出す。日付の計算は DTDateTime を使い、
+    // 部品が読み込めないときは印を出さない
+    function isNewWord(word) {
+      const dateTime = window.DTDateTime;
+      if (!dateTime || typeof dateTime.daysBetween !== 'function'
+        || typeof dateTime.todayLocal !== 'function') return false;
+      const days = dateTime.daysBetween(word.added, dateTime.todayLocal());
+      return days !== null && days >= 0 && days <= 14;
+    }
+
     // 辞書タブの絞り込み。部門・理論の候補数を出すときは、数える対象の
     // 絞り込みだけを外して「その条件を選ぶと何語出るか」を数える
     function matchesDictionaryFilters(word, options) {
@@ -1216,7 +1280,7 @@ svg{display:block}
     }
 
     function getFilteredWords() {
-      return WORDS_DATA.filter(word => {
+      const filtered = WORDS_DATA.filter(word => {
         if (state.activeTab === 'pinned') {
           // 見返すタブでは、保存したカードが絞り込みで隠れないよう
           // レイヤー・ポジションの絞り込みはかけない
@@ -1230,6 +1294,9 @@ svg{display:block}
         if (!matchesLayerAndRole(word)) return false;
         return matchesDictionaryFilters(word);
       });
+      // 並び順の切りかえと検索の優先は「言葉から探す」だけ。
+      // 悩みから探す・見返すは今までの並び（分野順）のまま
+      return state.activeTab === 'all' ? sortWords(filtered) : filtered;
     }
 
     function syncTodayChecks() {
@@ -1285,10 +1352,11 @@ svg{display:block}
         const isChecked = state.checkedIds.includes(word.id);
         const layerInfo = getLayerBadgeInfo(word.layer);
         const hasTheory = Boolean(word.theoryCompare);
-        // カードの小さな情報の行：分野・話の大きさ・昔と今（ポジションは出さない）
+        // カードの小さな情報の行：分野・話の大きさ・新・昔と今（ポジションは出さない）
         const metaHtml = [categoryLabel(word.category), layerInfo.short]
+          .concat(isNewWord(word) ? ['新'] : [])
           .concat(hasTheory ? ['昔と今の比較あり'] : [])
-          .map(t => `<span>${t}</span>`).join('');
+          .map(t => t === '新' ? `<span class="bd-new">${t}</span>` : `<span>${t}</span>`).join('');
 
         if (state.activeTab === 'pinned') {
           return `
@@ -1943,7 +2011,7 @@ svg{display:block}
   </script>
   <footer class="bd-foot">
     <p class="bd-data">※見返すカード・完了の印・絞り込みは、この端末のブラウザに保存し、外部のサーバーへは送りません。保存できなかったときは、画面でお知らせします。</p>
-    <div id="dt-series" data-version="1.18"></div>
+    <div id="dt-series" data-version="1.19"></div>
   </footer>
   <script src="/shared/series.js" defer></script>
 </body>

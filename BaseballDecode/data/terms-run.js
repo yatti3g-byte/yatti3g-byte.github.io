@@ -2,6 +2,7 @@
 window.BD_TERMS = (window.BD_TERMS || []).concat([
       {
         id: 'run-001',
+        added: '2026-12-13',
         layer: 'L3',
         category: '走塁',
         roles: ['打者・走者・コーチャー'],
@@ -29,6 +30,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'run-002',
+        added: '2026-12-13',
         layer: 'L3',
         category: '走塁',
         roles: ['打者・走者・コーチャー'],
@@ -56,6 +58,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'run-003',
+        added: '2026-12-13',
         links: { tapscorebook: ['stolen-base'] },
         layer: 'L2',
         category: '走塁',
@@ -84,6 +87,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'run-004',
+        added: '2026-12-13',
         links: { tapscorebook: ['sacrifice-fly'] },
         layer: 'L2',
         category: '走塁',
@@ -112,6 +116,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'run-005',
+        added: '2026-12-13',
         layer: 'L2',
         category: '走塁',
         roles: ['打者・走者・コーチャー'],
@@ -139,6 +144,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'run-006',
+        added: '2026-12-13',
         layer: 'L2',
         category: '走塁',
         roles: ['打者・走者・コーチャー'],
@@ -166,6 +172,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'run-007',
+        added: '2026-12-13',
         layer: 'L2',
         category: '走塁',
         roles: ['打者・走者・コーチャー'],
@@ -198,6 +205,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'run-008',
+        added: '2026-12-13',
         links: { tapscorebook: ['runner-out-on-base'] },
         layer: 'L1',
         category: '走塁',

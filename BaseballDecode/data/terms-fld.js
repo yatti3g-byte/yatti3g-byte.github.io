@@ -2,6 +2,7 @@
 window.BD_TERMS = (window.BD_TERMS || []).concat([
       {
         id: 'fld-001',
+        added: '2026-12-13',
         layer: 'L3',
         category: '守備',
         roles: ['捕手', '一塁手', '二塁手', '三塁手', '遊撃手'],
@@ -29,6 +30,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'fld-002',
+        added: '2026-12-13',
         layer: 'L3',
         category: '守備',
         roles: ['捕手', '一塁手', '二塁手', '三塁手', '遊撃手', '左翼手', '中堅手', '右翼手'],
@@ -56,6 +58,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'fld-003',
+        added: '2026-12-13',
         layer: 'L3',
         category: '守備',
         roles: ['一塁手', '二塁手', '三塁手', '遊撃手', '左翼手', '中堅手', '右翼手'],
@@ -83,6 +86,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'fld-004',
+        added: '2026-12-13',
         layer: 'L3',
         category: '守備',
         roles: ['一塁手', '二塁手', '三塁手', '遊撃手'],
@@ -115,6 +119,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'fld-005',
+        added: '2026-12-13',
         layer: 'L3',
         category: '守備',
         roles: ['捕手', '一塁手', '二塁手', '三塁手', '遊撃手'],
@@ -142,6 +147,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'fld-006',
+        added: '2026-12-13',
         layer: 'L2',
         category: '守備',
         roles: ['捕手', '一塁手', '二塁手', '三塁手', '遊撃手', '左翼手', '中堅手', '右翼手'],
@@ -169,6 +175,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'fld-007',
+        added: '2026-12-13',
         links: { tapscorebook: ['wp-vs-pb'] },
         layer: 'L3',
         category: '守備',
@@ -197,6 +204,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'fld-008',
+        added: '2026-12-13',
         links: { tapscorebook: ['double-play'] },
         layer: 'L2',
         category: '守備',
@@ -225,6 +233,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'fld-009',
+        added: '2026-12-13',
         layer: 'L1',
         category: '守備',
         roles: ['投手', '捕手', '一塁手', '二塁手', '三塁手', '遊撃手', '左翼手', '中堅手', '右翼手', '打者・走者・コーチャー'],
@@ -257,6 +266,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'fld-010',
+        added: '2026-12-13',
         layer: 'L3',
         category: '守備',
         roles: ['捕手'],
@@ -289,6 +299,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'fld-011',
+        added: '2026-12-16',
         layer: 'L1',
         category: '守備',
         roles: ['投手', '捕手', '一塁手', '二塁手', '三塁手', '遊撃手', '左翼手', '中堅手', '右翼手', '打者・走者・コーチャー'],
@@ -323,6 +334,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'fld-012',
+        added: '2026-12-16',
         layer: 'L1',
         category: '守備',
         roles: ['投手', '捕手', '一塁手', '二塁手', '三塁手', '遊撃手', '左翼手', '中堅手', '右翼手', '打者・走者・コーチャー'],
@@ -357,6 +369,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'fld-013',
+        added: '2026-12-16',
         layer: 'L1',
         category: '守備',
         roles: ['投手', '捕手', '一塁手', '二塁手', '三塁手', '遊撃手', '左翼手', '中堅手', '右翼手', '打者・走者・コーチャー'],
@@ -386,6 +399,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'fld-014',
+        added: '2026-12-16',
         layer: 'L1',
         category: '守備',
         roles: ['投手', '捕手', '一塁手', '二塁手', '三塁手', '遊撃手', '左翼手', '中堅手', '右翼手', '打者・走者・コーチャー'],
@@ -419,6 +433,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'fld-015',
+        added: '2026-12-17',
         layer: 'L1',
         category: '守備',
         roles: ['投手', '捕手', '一塁手', '二塁手', '三塁手', '遊撃手', '左翼手', '中堅手', '右翼手', '打者・走者・コーチャー'],
@@ -453,6 +468,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'fld-016',
+        added: '2026-12-17',
         layer: 'L3',
         category: '守備',
         roles: ['捕手', '一塁手', '二塁手', '三塁手', '遊撃手'],
@@ -482,6 +498,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'fld-017',
+        added: '2026-12-17',
         layer: 'L3',
         category: '守備',
         roles: ['一塁手', '二塁手', '三塁手', '遊撃手'],
@@ -511,6 +528,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       },
       {
         id: 'fld-018',
+        added: '2026-12-17',
         layer: 'L3',
         category: '守備',
         roles: ['捕手', '一塁手', '二塁手', '三塁手', '遊撃手', '左翼手', '中堅手', '右翼手'],
