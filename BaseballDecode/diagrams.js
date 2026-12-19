@@ -6,8 +6,9 @@
     // 説明は図の中に書かず、語の diagramCaption に書く。
     const DIAGRAM_LABELS = {
       ja: {
-        P: '投', C: '捕', '1B': '一', '2B': '二', '3B': '三', SS: '遊',
-        LF: '左', CF: '中', RF: '右', R1: 'R1', R2: 'R2', R3: 'R3',
+        P: '1', C: '2', '1B': '3', '2B': '4', '3B': '5', SS: '6',
+        LF: '7', CF: '8', RF: '9', R1: 'R1', R2: 'R2', R3: 'R3',
+        'legend.positions': '1投 2捕 3一 4二 5三 6遊 7左 8中 9右',
         'label.ng': 'NG例', 'label.ok': 'OK例',
         'text.pitSidearmNg': '体を傾けたまま腕だけ横',
         'text.pitSidearmOk': '上体を起こし肩の線のまま',
@@ -868,9 +869,9 @@
       switch (type) {
         case 'pos-base':
           overlay = `
-            ${player(200, 104, '投')} ${player(200, 168, '捕')}
-            ${player(262, 82, '一')} ${player(234, 58, '二')} ${player(166, 58, '遊')} ${player(138, 82, '三')}
-            ${player(112, 34, '左')} ${player(200, 22, '中')} ${player(288, 34, '右')}
+            ${player(200, 104, L('P'))} ${player(200, 168, L('C'))}
+            ${player(262, 82, L('1B'))} ${player(234, 58, L('2B'))} ${player(166, 58, L('SS'))} ${player(138, 82, L('3B'))}
+            ${player(112, 34, L('LF'))} ${player(200, 22, L('CF'))} ${player(288, 34, L('RF'))}
             <line x1="216" y1="58" x2="252" y2="58" stroke="#1E4E8C" stroke-width="2"/>
             <polygon points="216,55 210,58 216,61" fill="#1E4E8C"/>
             <polygon points="252,55 258,58 252,61" fill="#1E4E8C"/>
@@ -881,8 +882,8 @@
         case 'pos-halfway':
           overlay = `
             ${player(118, 96, 'R3', '#B86B11')}
-            ${player(200, 104, '投')} ${player(200, 168, '捕')}
-            ${player(254, 94, '一', '#1E4E8C')} ${player(226, 74, '二', '#1E4E8C')} ${player(174, 74, '遊', '#1E4E8C')} ${player(146, 94, '三', '#1E4E8C')}
+            ${player(200, 104, L('P'))} ${player(200, 168, L('C'))}
+            ${player(254, 94, L('1B'), '#1E4E8C')} ${player(226, 74, L('2B'), '#1E4E8C')} ${player(174, 74, L('SS'), '#1E4E8C')} ${player(146, 94, L('3B'), '#1E4E8C')}
             <line x1="200" y1="104" x2="200" y2="150" stroke="#C93B3B" stroke-width="2" stroke-dasharray="3 2"/>
             ${badge(318, 146, '1アウト3塁：中間守備', '#1E4E8C')}
             ${badge(318, 164, '正面強打→本塁／左右→一塁', '#285C43')}
@@ -892,8 +893,8 @@
         case 'pos-dp':
           overlay = `
             ${player(278, 94, 'R1', '#B86B11')}
-            ${player(200, 104, '投')} ${player(262, 84, '一')} ${player(138, 84, '三')}
-            ${player(224, 64, '二', '#1E4E8C')} ${player(176, 64, '遊', '#1E4E8C')}
+            ${player(200, 104, L('P'))} ${player(262, 84, L('1B'))} ${player(138, 84, L('3B'))}
+            ${player(224, 64, L('2B'), '#1E4E8C')} ${player(176, 64, L('SS'), '#1E4E8C')}
             <path d="M 224 64 L 204 54" stroke="#285C43" stroke-width="2" stroke-dasharray="2 2"/>
             <path d="M 176 64 L 196 54" stroke="#285C43" stroke-width="2" stroke-dasharray="2 2"/>
             <line x1="200" y1="52" x2="268" y2="98" stroke="#285C43" stroke-width="2"/>
@@ -903,7 +904,7 @@
 
         case 'pos-outfield':
           overlay = `
-            ${player(105, 26, '左', '#1E4E8C')} ${player(200, 16, '中', '#1E4E8C')} ${player(295, 26, '右', '#1E4E8C')}
+            ${player(105, 26, L('LF'), '#1E4E8C')} ${player(200, 16, L('CF'), '#1E4E8C')} ${player(295, 26, L('RF'), '#1E4E8C')}
             ${player(124, 46, '前', '#C93B3B')} ${player(200, 38, '前', '#C93B3B')} ${player(276, 46, '前', '#C93B3B')}
             <line x1="200" y1="18" x2="200" y2="34" stroke="#C93B3B" stroke-width="2"/>
             ${badge(86, 150, '通常：深め(長打阻止)', '#1E4E8C')}
@@ -915,8 +916,8 @@
           overlay = `
             ${player(116, 104, 'R3', '#B86B11')}
             <line x1="124" y1="110" x2="190" y2="154" stroke="#B86B11" stroke-width="2.5" stroke-dasharray="3 2"/>
-            ${player(200, 146, '捕', '#C93B3B')}
-            ${player(252, 108, '一')} ${player(148, 108, '三')} ${player(200, 104, '投')}
+            ${player(200, 146, L('C'), '#C93B3B')}
+            ${player(252, 108, L('1B'))} ${player(148, 108, L('3B'))} ${player(200, 104, L('P'))}
             ${badge(304, 154, '捕手が半歩〜1歩前へ前進', '#C93B3B')}
           `;
           break;
@@ -925,20 +926,20 @@
           overlay = `
             ${player(278, 94, 'R1', '#B86B11')}
             ${player(270, 96, '付', '#858D99')}
-            ${player(254, 72, '一', '#1E4E8C')}
+            ${player(254, 72, L('1B'), '#1E4E8C')}
             <line x1="268" y1="92" x2="256" y2="78" stroke="#1E4E8C" stroke-width="2" stroke-dasharray="2 2"/>
-            ${player(226, 62, '二')} ${player(170, 62, '遊')} ${player(138, 82, '三')}
+            ${player(226, 62, L('2B'))} ${player(170, 62, L('SS'))} ${player(138, 82, L('3B'))}
             ${badge(200, 134, '大差・足の遅い走者はベースを離れヒット阻止', '#1E4E8C')}
           `;
           break;
 
         case 'pos-backup-matrix':
           overlay = `
-            ${player(168, 62, '遊')} ${player(270, 98, '一')}
+            ${player(168, 62, L('SS'))} ${player(270, 98, L('1B'))}
             <line x1="176" y1="66" x2="266" y2="98" stroke="#285C43" stroke-width="2.5"/>
             <line x1="274" y1="102" x2="322" y2="122" stroke="#C93B3B" stroke-width="2" stroke-dasharray="3 2"/>
-            ${player(318, 118, '右', '#C93B3B')}
-            ${player(236, 126, '投', '#1E4E8C')}
+            ${player(318, 118, L('RF'), '#C93B3B')}
+            ${player(236, 126, L('P'), '#1E4E8C')}
             <path d="M 204 104 L 234 124" stroke="#1E4E8C" stroke-width="2"/>
             ${badge(200, 146, '送球の延長線上(10〜15m後ろ)へ走る', '#C93B3B')}
           `;
@@ -947,8 +948,8 @@
         case 'tac-bunt':
           overlay = `
             ${player(278, 94, 'R1', '#B86B11')}
-            ${player(252, 112, '一', '#C93B3B')} ${player(148, 112, '三', '#C93B3B')} ${player(200, 118, '投', '#C93B3B')}
-            ${player(268, 96, '二', '#1E4E8C')} ${player(202, 54, '遊', '#1E4E8C')}
+            ${player(252, 112, L('1B'), '#C93B3B')} ${player(148, 112, L('3B'), '#C93B3B')} ${player(200, 118, L('P'), '#C93B3B')}
+            ${player(268, 96, L('2B'), '#1E4E8C')} ${player(202, 54, L('SS'), '#1E4E8C')}
             <path d="M 234 62 L 266 92" stroke="#1E4E8C" stroke-width="2" stroke-dasharray="2 2"/>
             <path d="M 168 62 L 198 54" stroke="#1E4E8C" stroke-width="2" stroke-dasharray="2 2"/>
             ${badge(200, 146, '一・三・投が前進／二→一塁、遊→二塁カバー', '#285C43')}
@@ -959,7 +960,7 @@
           overlay = `
             ${player(278, 94, 'R1', '#B86B11')} ${player(118, 96, 'R3', '#B86B11')}
             <line x1="272" y1="90" x2="210" y2="56" stroke="#B86B11" stroke-width="2" stroke-dasharray="3 2"/>
-            ${player(200, 166, '捕', '#C93B3B')} ${player(196, 74, '遊', '#1E4E8C')}
+            ${player(200, 166, L('C'), '#C93B3B')} ${player(196, 74, L('SS'), '#1E4E8C')}
             <line x1="200" y1="158" x2="196" y2="82" stroke="#C93B3B" stroke-width="2.5"/>
             <line x1="192" y1="78" x2="134" y2="100" stroke="#1E4E8C" stroke-width="2" stroke-dasharray="3 2"/>
             ${badge(304, 154, '二塁手前カット or 偽投でR3牽制', '#C93B3B')}
@@ -970,7 +971,7 @@
           overlay = `
             ${player(278, 94, 'R1', '#B86B11')}
             <line x1="272" y1="90" x2="208" y2="55" stroke="#B86B11" stroke-width="2.5"/>
-            ${player(204, 54, '二', '#858D99')}
+            ${player(204, 54, L('2B'), '#858D99')}
             <path d="M 236 62 L 208 54" stroke="#858D99" stroke-width="2" stroke-dasharray="2 2"/>
             <line x1="200" y1="152" x2="262" y2="62" stroke="#285C43" stroke-width="3"/>
             <polygon points="258,61 266,57 264,66" fill="#285C43"/>
@@ -981,7 +982,7 @@
         case 'tac-pickoff-play':
           overlay = `
             ${player(286, 86, 'R1', '#B86B11')}
-            ${player(200, 104, '投', '#1E4E8C')} ${player(270, 98, '一', '#285C43')}
+            ${player(200, 104, L('P'), '#1E4E8C')} ${player(270, 98, L('1B'), '#285C43')}
             <line x1="208" y1="103" x2="262" y2="99" stroke="#1E4E8C" stroke-width="2.5"/>
             <path d="M 282 90 L 274 98" stroke="#B86B11" stroke-width="2"/>
             ${badge(200, 146, 'サイン共有→ベースカバー先回り→胸へ送球', '#1E4E8C')}
@@ -995,16 +996,16 @@
             ${player(138, 128, 'コ', '#285C43')}
             <line x1="142" y1="122" x2="194" y2="58" stroke="#285C43" stroke-width="1.5" stroke-dasharray="3 2"/>
             <line x1="144" y1="122" x2="278" y2="34" stroke="#285C43" stroke-width="1.5" stroke-dasharray="3 2"/>
-            ${player(282, 30, '右', '#1E4E8C')}
+            ${player(282, 30, L('RF'), '#1E4E8C')}
             ${badge(284, 154, '本塁寄りに立ち走者と外野を同一視界へ', '#285C43')}
           `;
           break;
 
         case 'tac-relay':
           overlay = `
-            ${player(292, 26, '右', '#1E4E8C')}
-            ${player(238, 86, '二', '#285C43')}
-            ${player(200, 166, '捕', '#C93B3B')}
+            ${player(292, 26, L('RF'), '#1E4E8C')}
+            ${player(238, 86, L('2B'), '#285C43')}
+            ${player(200, 166, L('C'), '#C93B3B')}
             <line x1="288" y1="32" x2="241" y2="80" stroke="#1E4E8C" stroke-width="2.5"/>
             <line x1="234" y1="92" x2="202" y2="154" stroke="#285C43" stroke-width="2.5"/>
             ${badge(102, 154, '外野・中継・ベースが一直線', '#285C43')}
@@ -1014,7 +1015,7 @@
         case 'tac-1st3rd-rundown':
           overlay = `
             ${player(246, 76, 'R1', '#B86B11')}
-            ${player(268, 96, '一', '#858D99')} ${player(206, 54, '二', '#1E4E8C')}
+            ${player(268, 96, L('1B'), '#858D99')} ${player(206, 54, L('2B'), '#1E4E8C')}
             <line x1="262" y1="92" x2="212" y2="58" stroke="#1E4E8C" stroke-width="2.5"/>
             ${player(124, 114, 'R3', '#C93B3B')}
             <line x1="130" y1="118" x2="192" y2="156" stroke="#C93B3B" stroke-width="3"/>
@@ -1025,8 +1026,8 @@
 
         case 'fld-infield-link':
           overlay = `
-            ${player(168, 62, '遊', '#285C43')} ${player(204, 54, '二', '#1E4E8C')} ${player(270, 98, '一', '#1E4E8C')}
-            ${player(316, 116, '右', '#C93B3B')} ${player(236, 126, '投', '#1E4E8C')}
+            ${player(168, 62, L('SS'), '#285C43')} ${player(204, 54, L('2B'), '#1E4E8C')} ${player(270, 98, L('1B'), '#1E4E8C')}
+            ${player(316, 116, L('RF'), '#C93B3B')} ${player(236, 126, L('P'), '#1E4E8C')}
             <line x1="176" y1="66" x2="264" y2="96" stroke="#285C43" stroke-width="2.5"/>
             ${badge(200, 148, '捕球＋ベースカバー＋バックアップ同時連動', '#285C43')}
           `;
