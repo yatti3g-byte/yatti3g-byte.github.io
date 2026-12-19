@@ -500,10 +500,10 @@ svg{display:block}
         <div class="flex items-center justify-between gap-2">
           <div>
             <h2 class="text-sm font-bold text-ink" data-i18n="pinned.heading">見返すカード</h2>
-            <p class="text-xs text-ink-sub mt-0.5" data-i18n="pinned.lead">「見返す」で保存したカードです。この端末に保存されます。</p>
+            <p class="text-xs text-ink-sub mt-0.5" data-i18n="pinned.lead">「見返す」で入れたカードです。この端末に保存されます。</p>
           </div>
           <button id="reset-checks-btn" onclick="resetTodayChecks()" class="hidden shrink-0 text-xs font-bold text-ink-sub hover:text-ink bg-dirt px-2.5 py-1.5 rounded-lg transition" data-i18n="pinned.resetChecks">
-            完了をリセット
+            今日の確認をすべて外す
           </button>
         </div>
         <button id="pinned-coachsync-btn" onclick="sendPinnedToCoachSync()" class="w-full mt-3 py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition border bg-white text-ground border-ground hover:bg-ground-light" style="min-height:48px" data-i18n="pinned.coachSync">見返すカードのドリルを練習メニューに入れる</button>
@@ -532,7 +532,7 @@ svg{display:block}
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
         </svg>
       </div>
-      <p id="empty-state-title" class="text-sm font-bold text-ink" data-i18n="empty.titleInitial">該当する用語が見つかりませんでした</p>
+      <p id="empty-state-title" class="text-sm font-bold text-ink" data-i18n="empty.title">該当するカードが見つかりませんでした</p>
       <p id="empty-state-desc" class="text-xs text-ink-sub mt-1" data-i18n="empty.desc">別の言葉で検索するか、分野と絞り込みを「すべて」に戻してください。</p>
       <button onclick="resetAllFilters()" class="mt-4 inline-flex items-center px-4 py-2 rounded-xl bg-ground text-white text-xs font-bold shadow-sm hover:bg-ground-dark transition" data-i18n="empty.showAll">
         すべての用語を表示する
@@ -559,7 +559,7 @@ svg{display:block}
               <span id="modal-layer" class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-400 text-ink">L3：個別技術</span>
               <span id="modal-category" class="text-[11px] font-bold px-2 py-0.5 rounded bg-white/20 text-white">打者</span>
               <span id="modal-id-badge" class="text-[11px] text-white/75 font-mono">#BAT-001</span>
-              <span id="modal-theory-badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded bg-amber-300 text-ink" data-i18n="modal.theoryBadge">昔 vs 現代の理論あり</span>
+              <span id="modal-theory-badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded bg-amber-300 text-ink" data-i18n="modal.theoryBadge">昔と今の比較あり</span>
             </div>
             <h2 id="modal-title" class="text-xl sm:text-2xl font-bold leading-snug">体がひらく</h2>
           </div>
@@ -719,7 +719,7 @@ svg{display:block}
       <div id="progress-bars-container" class="space-y-3 mb-4">
       </div>
       <div class="bg-dirt/70 rounded-xl p-3 text-xs text-ink-sub leading-relaxed" data-i18n="progress.note">
-        ※ 絞り込み（ポジション・話の大きさ）と「見返すカード」は、この端末のブラウザに保存し、外部のサーバーへは送りません。
+        ※ 絞り込み（ポジション・話の大きさ）と「見返すカード」「今日の確認の印」は、この端末のブラウザに保存し、外部のサーバーへは送りません。
       </div>
     </div>
   </div>
@@ -810,41 +810,40 @@ svg{display:block}
         'symptom.toggleOpenCount': 'すべての悩み・場面を見る（{count}件）',
         'symptom.toggleClose': '悩み・場面を閉じる',
         'pinned.heading': '見返すカード',
-        'pinned.lead': '「見返す」で保存したカードです。この端末に保存されます。',
-        'pinned.resetChecks': '完了をリセット',
+        'pinned.lead': '「見返す」で入れたカードです。この端末に保存されます。',
+        'pinned.resetChecks': '今日の確認をすべて外す',
         'pinned.coachSync': '見返すカードのドリルを練習メニューに入れる',
         'loadError': '用語のデータを読みこめませんでした。通信のよい所でページを読み直してください。',
-        'empty.titleInitial': '該当する用語が見つかりませんでした',
         'empty.title': '該当するカードが見つかりませんでした',
         'empty.desc': '別の言葉で検索するか、分野と絞り込みを「すべて」に戻してください。',
         'empty.showAll': 'すべての用語を表示する',
-        'empty.pinnedTitle': '「見返すカード」はまだ登録されていません',
-        'empty.pinnedDesc': 'カードの「見返す」を押すと、ここに保存されます。',
+        'empty.pinnedTitle': '見返すカードはまだありません',
+        'empty.pinnedDesc': 'カードの「見返す」を押すと、ここに入ります。',
         'status.pinned': '見返すカード：{count} 語',
         'status.symptomSelected': '「{symptom}」に関係する語：{count} 語',
         'status.symptomAll': 'すべての悩み・場面に対応：{count} 語',
         'status.showing': '{count} 語を表示中',
         'card.new': '新',
-        'card.checkAria': '今日の自主練・確認完了チェック',
+        'card.checkAria': '今日の確認',
         'card.openAria': '「{title}」の詳細を開く',
-        'card.checkedBadge': '確認完了',
-        'card.unpinTitle': '見返すリストから外す',
-        'card.saved': '保存中',
+        'card.checkedBadge': '今日確認済み',
+        'card.unpinTitle': '見返すカードから外す',
+        'card.saved': '入れ済み',
         'card.pin': '見返す',
         'card.unpinAria': '見返すカードから外す',
-        'card.pinAria': '見返すカードに保存',
+        'card.pinAria': '見返すカードに入れる',
         'card.drillSummary': '{reps} ｜ {goal}',
         'toast.saved': '保存しました',
         'toast.storageBroken': '保存した内容を読めなかったため、初めの状態で表示しています。元の内容は消さずに残しています。',
         'toast.storageUnavailable': 'この端末では保存できません。閉じると見返すカードは消えます。',
         'toast.storageSaveFailed': 'この端末に保存できませんでした。閉じると見返すカードは消えます。',
-        'toast.checkDone': '今日の確認・自主練を完了にしました！',
-        'toast.checksReset': '完了チェックをリセットしました',
-        'toast.pinned': '「見返すカード」に保存しました！',
-        'toast.unpinned': '「見返すカード」から外しました',
+        'toast.checkDone': '今日の確認をつけました',
+        'toast.checksReset': '今日の確認をすべて外しました',
+        'toast.pinned': '見返すカードに入れました',
+        'toast.unpinned': '見返すカードから外しました',
         'toast.coachSyncEmpty': '見返すカードがありません。カードを開いて「見返す」を押してください',
         'toast.coachSyncFirst6': '先頭の6件を入れます',
-        'modal.theoryBadge': '昔 vs 現代の理論あり',
+        'modal.theoryBadge': '昔と今の比較あり',
         'modal.translationHeading': 'ひとことで',
         'modal.diagramHeading': '図で見る',
         'modal.whyHeading': 'なぜ大事か',
@@ -864,10 +863,10 @@ svg{display:block}
         'modal.relatedHeading': 'あわせて読む',
         'modal.symptomsHeading': 'この語につながる悩み・場面',
         'modal.tapScorebookPrefix': 'スコアの書き方（TapScorebook）：',
-        'modal.pinSavedButton': '「見返すカード」に保存済み',
-        'modal.pinSaveButton': 'いつでも見返せるように保存',
-        'modal.checkDoneButton': '自主練・確認済',
-        'modal.checkButton': '今日の確認完了',
+        'modal.pinSavedButton': '見返すカードに入っています',
+        'modal.pinSaveButton': '見返すカードに入れる',
+        'modal.checkDoneButton': '今日は確認済み',
+        'modal.checkButton': '今日の確認をつける',
         'play.sacrificeBunt': '送りバント（犠打）',
         'play.sacrificeFly': '犠牲フライ',
         'play.doublePlay': 'ダブルプレー（併殺）',
@@ -880,10 +879,10 @@ svg{display:block}
         'progress.aria': '収録の予定',
         'progress.heading': '収録の予定（部門ごとの目標）',
         'progress.lead': 'BaseballDecodeは、打撃・投球・守備・走塁・守備位置・戦術の6つの分野に分けています。「絞り込み」で、自分のポジションと話の大きさ（原理・原則／場面・戦術／個別の技術）でも絞れます。',
-        'progress.note': '※ 絞り込み（ポジション・話の大きさ）と「見返すカード」は、この端末のブラウザに保存し、外部のサーバーへは送りません。',
+        'progress.note': '※ 絞り込み（ポジション・話の大きさ）と「見返すカード」「今日の確認の印」は、この端末のブラウザに保存し、外部のサーバーへは送りません。',
         'progress.posTac': '守備位置・戦術',
         'progress.count': '{count} / {target}語',
-        'footer.dataNote': '※見返すカード・完了の印・絞り込みは、この端末のブラウザに保存し、外部のサーバーへは送りません。保存できなかったときは、画面でお知らせします。'
+        'footer.dataNote': '※見返すカード・今日の確認の印・絞り込みは、この端末のブラウザに保存し、外部のサーバーへは送りません。保存できなかったときは、画面でお知らせします。'
       }
     };
     const UI_LANG = 'ja';
@@ -2210,8 +2209,8 @@ svg{display:block}
     window.addEventListener('DOMContentLoaded', initApp);
   </script>
   <footer class="bd-foot">
-    <p class="bd-data" data-i18n="footer.dataNote">※見返すカード・完了の印・絞り込みは、この端末のブラウザに保存し、外部のサーバーへは送りません。保存できなかったときは、画面でお知らせします。</p>
-    <div id="dt-series" data-version="1.26"></div>
+    <p class="bd-data" data-i18n="footer.dataNote">※見返すカード・今日の確認の印・絞り込みは、この端末のブラウザに保存し、外部のサーバーへは送りません。保存できなかったときは、画面でお知らせします。</p>
+    <div id="dt-series" data-version="1.27"></div>
   </footer>
   <script src="/shared/series.js" defer></script>
 </body>
