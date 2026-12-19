@@ -590,6 +590,7 @@ svg{display:block}
             <div id="modal-diagram" class="w-full bg-white rounded-lg border border-dirt-dark p-2 overflow-hidden">
               <!-- カスタムSVG挿入 -->
             </div>
+            <p id="modal-diagram-legend" class="hidden text-xs text-ink-sub mt-2 leading-relaxed"></p>
             <p id="modal-diagram-caption" class="text-xs text-ink-sub mt-2 leading-relaxed"></p>
           </section>
 
@@ -1590,7 +1591,16 @@ svg{display:block}
         && Array.isArray(window.BD_DIAGRAM_TYPES)
         && window.BD_DIAGRAM_TYPES.includes(word.diagramType);
       document.getElementById('modal-diagram-section').classList.toggle('hidden', !canDraw);
-      document.getElementById('modal-diagram').innerHTML = canDraw ? generateDiagramSVG(word.diagramType) : '';
+      const diagramEl = document.getElementById('modal-diagram');
+      diagramEl.innerHTML = canDraw ? generateDiagramSVG(word.diagramType) : '';
+      // 守備位置の番号（1〜9）が出る図では、図の下（説明の上）に凡例を出す
+      const legendEl = document.getElementById('modal-diagram-legend');
+      const legendText = (window.BD_DIAGRAM_LABELS && window.BD_DIAGRAM_LABELS.ja
+        && window.BD_DIAGRAM_LABELS.ja['legend.positions']) || '';
+      const hasPositionNumber = canDraw && [...diagramEl.querySelectorAll('text')]
+        .some(el => /^[1-9]$/.test(el.textContent));
+      legendEl.textContent = hasPositionNumber ? legendText : '';
+      legendEl.classList.toggle('hidden', !hasPositionNumber || !legendText);
       document.getElementById('modal-diagram-caption').textContent = canDraw ? (word.diagramCaption || '') : '';
 
       document.getElementById('modal-why').innerHTML = word.why.map(line => `<p>${line}</p>`).join('');
@@ -2011,7 +2021,7 @@ svg{display:block}
   </script>
   <footer class="bd-foot">
     <p class="bd-data">※見返すカード・完了の印・絞り込みは、この端末のブラウザに保存し、外部のサーバーへは送りません。保存できなかったときは、画面でお知らせします。</p>
-    <div id="dt-series" data-version="1.19"></div>
+    <div id="dt-series" data-version="1.20"></div>
   </footer>
   <script src="/shared/series.js" defer></script>
 </body>
