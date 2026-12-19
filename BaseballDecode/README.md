@@ -3,6 +3,15 @@
 用語データは部門ごとのファイルに分かれています。図の処理は `diagrams.js` です。
 共通の決まりはリポジトリ直下の `DUGOUTTOOLS.md`（特に §2・§5・§6・§9）を見てください。
 
+## ファイルの構成
+
+- `index.html`：入口ページ（日本語）。画面の骨組みと、読みこむファイルの指定だけを持ちます
+- `app.css`：このアプリだけの見た目の指定（`index.html` から読みこみます）
+- `app.js`：画面の文言の対応表、状態、絞り込み、描画、詳細、共有などのプログラム（`index.html` から読みこみます。言語は入口ページの `<html lang>` で決まります）
+- `data/terms-*.js`：用語データ（部門ごと）
+- `diagrams.js`：図の処理
+- `help.html`：使い方ページ
+
 ## どのファイルに足すか
 
 id の接頭辞に合わせたファイルの、配列の末尾に1語ぶんの項目を足します。
@@ -48,8 +57,8 @@ added: '2026-12-15',
 | `id` | 上の決まりの id。ほかの語と重ならないこと |
 | `added` | その語を足した日（`'YYYY-MM-DD'`）。**新しい語を足すときは必ず入れる**。一覧の「新しい順」と、14日以内の「新」の印に使う |
 | `layer` | `'L1'`（原理・原則）／`'L2'`（状況・戦術）／`'L3'`（個別技術・フォーム／球種） |
-| `category` | 部門のコード。`'bat'`（打撃）／`'pit'`（投球）／`'fld'`（守備）／`'run'`（走塁）／`'pos'`（守備位置）／`'tac'`（戦術）。id の接頭辞とそろえる。画面の表示名は `index.html` の `CATEGORY_LABELS` から取る |
-| `roles` | 関係する役割のコードの配列。`'pitcher'`（投手）・`'catcher'`（捕手）・`'first'`（一塁手）・`'second'`（二塁手）・`'third'`（三塁手）・`'short'`（遊撃手）・`'left'`（左翼手）・`'center'`（中堅手）・`'right'`（右翼手）・`'batter'`（打者・走者・コーチャー）から選ぶ。画面の表示名は `index.html` の `ROLE_LABELS` から取る |
+| `category` | 部門のコード。`'bat'`（打撃）／`'pit'`（投球）／`'fld'`（守備）／`'run'`（走塁）／`'pos'`（守備位置）／`'tac'`（戦術）。id の接頭辞とそろえる。画面の表示名は `app.js` の `CATEGORY_LABELS` から取る |
+| `roles` | 関係する役割のコードの配列。`'pitcher'`（投手）・`'catcher'`（捕手）・`'first'`（一塁手）・`'second'`（二塁手）・`'third'`（三塁手）・`'short'`（遊撃手）・`'left'`（左翼手）・`'center'`（中堅手）・`'right'`（右翼手）・`'batter'`（打者・走者・コーチャー）から選ぶ。画面の表示名は `app.js` の `ROLE_LABELS` から取る |
 | `title` | 指導の言葉そのもの |
 | `symptoms` | 悩み・場面の配列（1つ以上）。**「痛い」「痛み」を含めない**（痛みから練習に案内しないため） |
 | `translation` | 詳細のいちばん上「ひとことで」に出る、体の動きへの言いかえ。1〜3文。ほかの語への案内（「〜を見てください」「〜とは別の話です」）は書かず、`note` に書く |
@@ -82,7 +91,7 @@ links: { tapscorebook: ['sacrifice-bunt'] },
 ```
 
 - `tapscorebook` の配列には TapScorebook のプレーの id（例：`sacrifice-bunt`）を書きます。
-詳細に「スコアの書き方（TapScorebook）」とプレー名のリンクが出ます。プレー名は `index.html` の
+詳細に「スコアの書き方（TapScorebook）」とプレー名のリンクが出ます。プレー名は `app.js` の
 `TAP_SCOREBOOK_PLAY_NAMES` に、TapScorebook の詳細の見出しと同じ文で書いてください。
 - TapScorebook のプレーの id も、公開したら変えない・消さない決まりです（DUGOUTTOOLS.md §2）。
 - リンクがない語には `links` を書かないでください（欄が出ません）。
@@ -126,7 +135,7 @@ links: { tapscorebook: ['sacrifice-bunt'] },
 
 ## 画面の文言
 
-画面の文言は `index.html` の対応表 `UI_STRINGS`（今は `ja` だけ）から
+画面の文言は `app.js` の対応表 `UI_STRINGS`（今は `ja` だけ。言語は入口ページの `<html lang>` で決まり、表に無い言語は `ja` を使います）から
 `t(key)` で取ります（多言語化の土台。DUGOUTTOOLS.md §13）。静的なHTMLの
 文言は `data-i18n`（aria-label は `data-i18n-aria`、placeholder は
 `data-i18n-placeholder`）で指定し、起動時に表の値で上書きします。
