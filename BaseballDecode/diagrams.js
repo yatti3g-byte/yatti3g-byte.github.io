@@ -45,7 +45,12 @@
         'badge.posThirdCover': '本塁返球の中継に入る',
         'badge.posCatcherBackup': '捕手も一塁の後ろへ',
         'text.fldFlyNg': '後ろ向きに下がる',
-        'text.fldFlyOk': '体を開いて落下点へ'
+        'text.fldFlyOk': '体を開いて落下点へ',
+        'text.batBuntR1': '走者一塁→一塁側',
+        'text.batBuntR1R2': '走者一・二塁→三塁側',
+        'badge.runLead2b3b': '二塁は後ろ、三塁は外側',
+        'text.runSlideNg': '手前で立ったまま止まる',
+        'text.runSlideOk': '早めに滑って届く'
       }
     };
 
@@ -77,7 +82,7 @@
         'pos-third-pickoff', 'pos-left-backup', 'pos-first-cutoff', 'pos-short-cover',
         'pos-second-cover', 'pos-right-backup', 'pos-center-backup', 'pos-pitcher-first-cover',
         'pos-r2-infield', 'pos-outfield-fly-infield', 'pos-r2-outfield-throw',
-        'pos-third-cover', 'pos-catcher-backup',
+        'pos-third-cover', 'pos-catcher-backup', 'run-lead-2b3b',
         'tac-bases-loaded', 'tac-bunt-r1-roles', 'tac-1st3rd-throw',
         'tac-bunt', 'tac-1st3rd', 'tac-hitandrun', 'tac-pickoff-play', 'tac-3bcoach', 'tac-relay', 'tac-1st3rd-rundown',
         'fld-infield-link', 'run-1bcoach', 'run-rundown'
@@ -874,6 +879,71 @@
           `;
           break;
 
+        case 'bat-bunt-direction': {
+          // 内野を左右に並べ、転がす方向を矢印で示す（左：走者一塁、右：走者一・二塁）
+          const miniField = (cx, labelKey, arrowX, arrowY, runners) => `
+            <rect x="${cx - 92}" y="8" width="184" height="164" rx="8" fill="#EBF3EE" stroke="#B7D7C5" stroke-width="1"/>
+            <text x="${cx}" y="28" text-anchor="middle" fill="#22252A" font-size="11" font-weight="bold">${L(labelKey)}</text>
+            <polygon points="${cx},148 ${cx + 52},104 ${cx},60 ${cx - 52},104" fill="#EFE7D6" stroke="#D7CBB3" stroke-width="1.5"/>
+            <line x1="${cx}" y1="148" x2="${cx + 78}" y2="76" stroke="#FFFFFF" stroke-width="1.5"/>
+            <line x1="${cx}" y1="148" x2="${cx - 78}" y2="76" stroke="#FFFFFF" stroke-width="1.5"/>
+            <circle cx="${cx}" cy="108" r="6" fill="#D7CBB3" stroke="#FFFFFF" stroke-width="1"/>
+            <polygon points="${cx},152 ${cx - 5},147 ${cx - 5},142 ${cx + 5},142 ${cx + 5},147" fill="#FFFFFF" stroke="#22252A" stroke-width="1"/>
+            <rect x="${cx + 48}" y="100" width="8" height="8" fill="#FFFFFF" stroke="#22252A" stroke-width="1" transform="rotate(45 ${cx + 52} 104)"/>
+            <rect x="${cx - 4}" y="56" width="8" height="8" fill="#FFFFFF" stroke="#22252A" stroke-width="1" transform="rotate(45 ${cx} 60)"/>
+            <rect x="${cx - 56}" y="100" width="8" height="8" fill="#FFFFFF" stroke="#22252A" stroke-width="1" transform="rotate(45 ${cx - 52} 104)"/>
+            <line x1="${cx}" y1="140" x2="${arrowX}" y2="${arrowY}" stroke="#C93B3B" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="${arrowX}" cy="${arrowY}" r="4" fill="#FFFFFF" stroke="#C93B3B" stroke-width="1.5"/>
+            <circle cx="${cx}" cy="108" r="8" fill="#285C43" stroke="#FFFFFF" stroke-width="1.5"/>
+            <text x="${cx}" y="111" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="bold">${L('P')}</text>
+            <circle cx="${cx - 40}" cy="116" r="8" fill="#285C43" stroke="#FFFFFF" stroke-width="1.5"/>
+            <text x="${cx - 40}" y="119" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="bold">${L('3B')}</text>
+            <circle cx="${cx + 40}" cy="116" r="8" fill="#285C43" stroke="#FFFFFF" stroke-width="1.5"/>
+            <text x="${cx + 40}" y="119" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="bold">${L('1B')}</text>
+            ${runners}
+          `;
+          const runner = (x, y, key) => `
+            <circle cx="${x}" cy="${y}" r="8" fill="#B86B11" stroke="#FFFFFF" stroke-width="1.5"/>
+            <text x="${x}" y="${y + 3}" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="bold">${L(key)}</text>
+          `;
+          return `
+            <svg viewBox="0 0 400 178" class="w-full h-auto max-h-48 block mx-auto" role="img" aria-label="${L('text.batBuntR1')}">
+              ${miniField(100, 'text.batBuntR1', 124, 128, runner(140, 88, 'R1'))}
+              ${miniField(300, 'text.batBuntR1R2', 276, 128, runner(340, 88, 'R1') + runner(278, 72, 'R2'))}
+            </svg>
+          `;
+        }
+
+        case 'run-slide':
+          inner = `
+            <!-- NG: ベースの手前で立ったまま止まる（横から見た図） -->
+            <line x1="16" y1="140" x2="184" y2="140" stroke="#88909C" stroke-width="2"/>
+            <rect x="148" y="132" width="18" height="8" fill="#FFFFFF" stroke="#22252A" stroke-width="1.5"/>
+            <circle cx="104" cy="70" r="9" fill="#22252A"/>
+            <line x1="104" y1="79" x2="104" y2="112" stroke="#C93B3B" stroke-width="4"/>
+            <line x1="104" y1="112" x2="94" y2="140" stroke="#C93B3B" stroke-width="3.5"/>
+            <line x1="104" y1="112" x2="116" y2="140" stroke="#C93B3B" stroke-width="3.5"/>
+            <line x1="104" y1="88" x2="88" y2="104" stroke="#22252A" stroke-width="3"/>
+            <line x1="104" y1="88" x2="122" y2="100" stroke="#22252A" stroke-width="3"/>
+            <line x1="124" y1="122" x2="144" y2="122" stroke="#C93B3B" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <line x1="128" y1="114" x2="144" y2="130" stroke="#C93B3B" stroke-width="3"/>
+            <line x1="144" y1="114" x2="128" y2="130" stroke="#C93B3B" stroke-width="3"/>
+            <text x="100" y="160" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.runSlideNg')}</text>
+            <!-- OK: 早めに滑り始め、片足を曲げてお尻で滑ってベースへ届く -->
+            <line x1="216" y1="140" x2="384" y2="140" stroke="#88909C" stroke-width="2"/>
+            <rect x="348" y="132" width="18" height="8" fill="#FFFFFF" stroke="#22252A" stroke-width="1.5"/>
+            <path d="M 238 132 Q 292 140 344 138" fill="none" stroke="#285C43" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <circle cx="272" cy="92" r="9" fill="#22252A"/>
+            <line x1="278" y1="100" x2="302" y2="126" stroke="#285C43" stroke-width="4"/>
+            <line x1="302" y1="126" x2="346" y2="136" stroke="#285C43" stroke-width="3.5"/>
+            <line x1="302" y1="126" x2="316" y2="112" stroke="#285C43" stroke-width="3.5"/>
+            <line x1="316" y1="112" x2="330" y2="128" stroke="#285C43" stroke-width="3.5"/>
+            <line x1="284" y1="106" x2="264" y2="88" stroke="#22252A" stroke-width="3"/>
+            <line x1="284" y1="106" x2="300" y2="86" stroke="#22252A" stroke-width="3"/>
+            <text x="300" y="160" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.runSlideOk')}</text>
+          `;
+          break;
+
         case 'pit-rotation-terms':
           return `
             <svg viewBox="0 0 400 178" class="w-full h-auto max-h-48 block mx-auto" role="img" aria-label="内旋・外旋・回内・回外の図解">
@@ -1382,6 +1452,20 @@
           `;
           break;
 
+        case 'run-lead-2b3b':
+          overlay = `
+            <line x1="200" y1="52" x2="171" y2="62" stroke="#B86B11" stroke-width="2" stroke-dasharray="4 3"/>
+            <line x1="128" y1="102" x2="138" y2="126" stroke="#B86B11" stroke-width="2" stroke-dasharray="4 3"/>
+            ${player(171, 62, L('R2'), '#B86B11')}
+            ${player(138, 126, L('R3'), '#B86B11')}
+            ${player(200, 104, L('P'))}
+            ${player(122, 88, L('3B'))} ${player(174, 80, L('SS'))}
+            ${player(228, 62, L('2B'))} ${player(262, 92, L('1B'))}
+            ${player(200, 166, L('C'), '#C93B3B')}
+            ${badge(292, 154, L('badge.runLead2b3b'), '#1E4E8C')}
+          `;
+          break;
+
       }
 
       return `
@@ -1416,7 +1500,8 @@ window.BD_DIAGRAM_TYPES = [
   'pit-fork-path', 'pit-shuuto-path', 'pit-cutter-path',
   'pit-fastball-path', 'pit-sinker-path',
   'pit-overhand-tilt', 'pit-underhand-tilt',
-  'pos-third-cover', 'pos-catcher-backup', 'fld-outfield-fly'
+  'pos-third-cover', 'pos-catcher-backup', 'fld-outfield-fly',
+  'bat-bunt-direction', 'run-lead-2b3b', 'run-slide'
 ];
 
 // 図の言葉の決まりに従う図の一覧（文字はすべて対応表 DIAGRAM_LABELS から取る）
@@ -1430,5 +1515,6 @@ window.BD_DIAGRAM_LABELED_TYPES = [
   'pit-fork-path', 'pit-shuuto-path', 'pit-cutter-path',
   'pit-fastball-path', 'pit-sinker-path',
   'pit-overhand-tilt', 'pit-underhand-tilt',
-  'pos-third-cover', 'pos-catcher-backup', 'fld-outfield-fly'
+  'pos-third-cover', 'pos-catcher-backup', 'fld-outfield-fly',
+  'bat-bunt-direction', 'run-lead-2b3b', 'run-slide'
 ];
