@@ -1190,7 +1190,7 @@
         case 'tac-relay':
           overlay = `
             ${player(292, 26, L('RF'), '#1E4E8C')}
-            ${player(238, 86, L('2B'), '#285C43')}
+            ${player(238, 86, L('1B'), '#285C43')}
             ${player(200, 166, L('C'), '#C93B3B')}
             <line x1="288" y1="32" x2="241" y2="80" stroke="#1E4E8C" stroke-width="2.5"/>
             <line x1="234" y1="92" x2="202" y2="154" stroke="#285C43" stroke-width="2.5"/>
