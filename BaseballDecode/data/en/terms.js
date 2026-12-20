@@ -1255,7 +1255,7 @@ window.BD_TERMS_EN = {
     title: 'When the third baseman need not cover for a pickoff (Sanrui kensei ni hairanakute yoi toki sado ga besu ni tsukanai handan)',
     symptoms: ['You do not know when the third baseman need not cover third base for a pickoff', 'When the third baseman holds third base, grounders go through the third-base side', 'On the pickoff sign, you do not know who covers the base'],
     translation: 'With a runner on third base, the third baseman does not hold the base for a pickoff on every pitch. With no pickoff sign, the third baseman stays in the standard spot for the batted ball, and moves to the base only when the sign comes.',
-    note: '',
+    note: 'For shared signs and throws in pickoff plays in general, see \"Pickoff plays that work: shared signs and the runner’s habits\".',
     why: [
       '[When you need not cover] With no pickoff sign, the third baseman plays away from the base and guards grounders through the third-base side. The runner on third base is close to home and seldom takes a big lead, so holding the base on every pitch opens the hole and widens the hit zone.',
       '[When you must cover] Move to the base when the pickoff sign comes, when the runner’s lead grows, or when you must stop the runner, as on a squeeze or double steal. Use the sign decided with the pitcher and catcher, set up on the infield side of the base (the fair side) a little before the throw, and do not block the runner’s way back.',
@@ -1432,5 +1432,287 @@ window.BD_TERMS_EN = {
       goal: 'With your fingers hidden, you roll it weakly in the chosen direction without a fly ball. That is a pass.'
     },
     diagramCaption: 'A common idea: with a runner on first base, roll it to the first-base side; with runners on first and second base, roll it to the third-base side and let the third baseman field it. Team rules may change this.'
+  },
+  'bat-009': {
+    title: 'Hitting with a runner on first (Ichirui ni sosha ga iru toki no dasha no shigoto)',
+    symptoms: ['You do not know what the hitter should think about with a runner on first', 'You keep hitting into double plays with a runner on first', 'You are not sure what to do as the hitter with a runner on'],
+    translation: 'With a runner on first base, the hitter helps the runner move up and avoids the double play while still doing their own hitting.',
+    note: 'This is for a normal at-bat with no sign. For the hit-and-run sign, see "Hit-and-run: rules for the hitter and runner".',
+    why: [
+      '[A batted ball that helps the runner] A hit to the right side makes it easier for the runner on first to reach third base. Do not force the direction too much; hit the pitch you get.',
+      '[Avoid the double play] A grounder right at an infielder, especially a hard one, easily becomes a double play. Aim for a low line drive or a ball through to the outfield. If you do hit a grounder, run full speed to first base to beat the double play.',
+      '[Check the sign] Before the at-bat and between pitches, check the signs from the coach. If you miss a bunt or hit-and-run sign, only the runner may move and be put out.',
+      '[Match the runner’s start] On a steal, after you swing and miss, do not step out of the box or move in front of the catcher. Do not get in the way of the catcher’s throw.'
+    ],
+    misconception: 'A runner on first does not mean you must hit to the right side every time. Some pitches are good to drive hard. What matters is deciding pitch by pitch, with the double-play risk and the runner’s advance in mind.',
+    drill: {
+      name: 'Situation cards and tee: the hitter with a runner on first',
+      steps: [
+        'Make situation cards with the outs, the count, and whether there is a sign.',
+        'The hitter reads a card and says the choice out loud: a ball that helps the runner, drive it hard, or follow the sign.',
+        'Hit the tee ball in the chosen direction, as a line drive or a hard ball through to the outfield.',
+        'After hitting, run full speed to first base.'
+      ],
+      reps: '6 situation cards and 5 tee balls',
+      goal: 'From the situation, you decide the hitter’s job, check the sign, and run full speed. That is a pass.'
+    }
+  },
+  'bat-013': {
+    title: 'Hitting with a runner on second: roll it right, or drive the run in (Nirui ni sosha ga iru toki no dasha no shigoto migi hoko e korogasu tanda de kaesu)',
+    symptoms: ['You are not sure what to do as the hitter with a runner on second', 'With no outs and a runner on second, you cannot move the runner up', 'With 2 outs and a runner on second, you cannot hit to drive the run in'],
+    translation: 'With a runner on second base, split the job by the outs: a batted ball that moves the runner to third base, or hitting to bring the runner home with a single. The right side means the first-base side.',
+    note: 'This is for a normal at-bat with no sign. For a runner on first, see "Hitting with a runner on first". For choosing the direction, see "Pull it vs. go the other way".',
+    why: [
+      '[No outs: move the runner to third] With no outs, rolling the ball to the first-base side moves the runner on second to third base. Then a fly ball to the outfield or a grounder to the infield can bring in a run. Even if the hitter is out, moving the runner is a job done. A weak ball or a grounder to the third-base side stops the runner.',
+      '[1 out: a single can score the runner too] With 1 out, a single often brings the runner on second home. Do not only think about moving the runner up; drive a good pitch through to the outfield. A grounder to the right side to reach third base is also a way, but the score and the batting order change the order of importance.',
+      '[2 outs: bring the runner home with a single] With 2 outs, an out on a ball meant only to move the runner ends the inning. Focus on staying alive yourself and bringing the runner home with a single. Look at where the outfielders stand, and aim for a ball through them.',
+      '[Know the bench plan first] With a bunt, steal, or hit-and-run sign, the hitter does not decide too much alone. Before the at-bat, match the bench plan: move the runner first, or hit hard.'
+    ],
+    misconception: 'A runner on second does not mean you always roll the ball to the right side. With 2 outs, a grounder meant to move the runner ends the inning. The other way around, with no outs, forcing a pull grounder to the third-base side stops the runner. Split the job by the outs.',
+    drill: {
+      name: 'Situation cards: the hitter with a runner on second',
+      steps: [
+        'Make situation cards with the outs, the score, and whether there is a sign.',
+        'The hitter reads a card and says the choice out loud: move the runner to third, bring the runner home with a single, or follow the sign.',
+        'Hit the tee ball in the chosen direction, rolling it or driving a line drive through to the outfield.',
+        'After hitting, run to first base.'
+      ],
+      reps: '6 situation cards and 5 tee balls',
+      goal: 'You split the hitter’s job by the outs, and with a sign you do not decide too much alone. That is a pass.'
+    }
+  },
+  'bat-016': {
+    title: 'Safety bunt and slash bunt (Sefuti banto basuta banto no kamae kara henka o tsukeru)',
+    symptoms: ['You do not know how a safety bunt is different from a sacrifice bunt', 'You do not know when to use the slash bunt', 'You cannot hit when the infield comes in'],
+    translation: 'A safety bunt is a soft bunt so the hitter can reach first base safely. A slash bunt shows the bunt set-up to bring the infield in, then swings small and hits the ball.',
+    note: 'For moving the runner up, see "Sacrifice bunt". For the defense shape, see "Bunt shift: charge and base cover".',
+    why: [
+      '[A safety bunt is for reaching base] A sacrifice bunt moves the runner up. A safety bunt is for the hitter to reach first base. Use it when the infield plays back or there is a gap between the pitcher and an infielder: roll it weakly and start running.',
+      '[A slash bunt goes behind the infield that came in] When the bunt set-up brings the infielders in, pull the bat back and swing small, sending the ball behind or past the fielder who came in. The basic shape is a short swing that drops the ball in front, not a big swing.',
+      '[Match the sign and the bench plan] If the sign is a sacrifice bunt and the hitter changes to a slash bunt alone, the runner may not move up and the play ends. Match the bench plan, and decide by where the infield stands.',
+      '[Safety for the fielder coming in] A slash bunt can send a hard ball at a fielder coming in. In practice, keep distance from the fielder and work on the coach’s signal. In a game, do not force the swing when a fielder is too close.'
+    ],
+    misconception: 'A slash bunt is not swinging with everything from the bunt set-up. There is little time to pull the bat back, so a big swing misses or hits a weak ball. The aim is a small swing that drops the ball behind the fielder who came in.',
+    drill: {
+      name: 'From the bunt set-up, swing small: slash bunt shape check',
+      steps: [
+        'Make the bunt set-up, and pull the bat back on the coach’s signal.',
+        'Hit the tee ball with a small swing so it drops in front.',
+        'For the safety bunt, roll it weakly and check the start toward first base.',
+        'Use no fielder; keep distance and check only the shape.'
+      ],
+      reps: '5 slash bunts and 3 safety bunts',
+      goal: 'Without a big swing, you swing small from the set-up and drop the ball in front. That is a pass.'
+    }
+  },
+  'run-005': {
+    title: 'The coach’s call and taking the extra base (Kochya no shiji to jirui nerai tsubesu handan)',
+    symptoms: ['You get put out at second base by running too far', 'You stop at first base when you could have gone', 'You run without looking at the coach'],
+    translation: 'About 3 steps before first base, get the third-base coach (or the flight of the ball) in your view. If the outfielder bobbled it, is chasing it with their back turned, or has a weak arm, go for second base. If the outfielder is set to catch it in front, stop at once.',
+    why: [
+      '[You cannot see a ball behind you] A ball down the right-field line or into right-center is behind the runner going to first base. Without the third-base coach’s call (arms turning means GO, hands up means STOP), you cannot decide.',
+      '[Hesitating is the most dangerous] After rounding first base, slowing down and then running again gets you put out for sure. Decide before you round the base.'
+    ],
+    misconception: 'Running while watching the ball turns your head sideways and slows you down. Run full speed to first base without watching the ball, and check the outfield (or the coach) for just a moment 3 steps before the base.',
+    drill: {
+      name: 'Check the coach 3 steps before first base',
+      steps: [
+        'Have a teammate (or coach) stand in the third-base coach box and give a random sign: arms turning for GO to second base, or arms spread wide for STOP at first base.',
+        'The batter-runner runs full speed from home to first base and looks up at the coach about 3 steps before first base.',
+        'On GO, keep going in a banana curve full speed to second base. On STOP, run through first base (or stop quickly and return).'
+      ],
+      reps: '6 runs',
+      goal: 'Without slowing down, you switch to the next move at once just before first base. That is a pass.'
+    },
+    diagramCaption: 'Seen from above. At the check point 3 steps before first base, look at the third-base coach’s sign (GO or STOP) and decide, without slowing down, to go for second base or return.'
+  },
+  'run-006': {
+    title: 'Reading the pitcher: pickoff and quick-pitch tells (Toshu no kuse kensei kuikku no sain no minukikata)',
+    symptoms: ['You get caught by pickoff throws', 'You cannot get a start to steal', 'You do not know when to run'],
+    translation: 'While taking your lead, watch the pitcher’s pivot foot, glove angle, eyes, and how high the leg lifts. Read the signs that a pickoff is likely, and the timing when you can start, in a fair way.',
+    why: [
+      '[A pickoff has signs before it comes] If the pitcher looks only at home and not at the runner on first, a pitch is more likely. If the pitcher stays still a long time with eyes toward first base after coming set, or the glove is higher than usual, a pickoff is more likely.',
+      '[Knowing the rhythm changes your lead and start] Against a pitcher with a slow quick pitch (1.4 seconds or more) or the same motion every time, you can take a big lead and run boldly.'
+    ],
+    misconception: 'Watching the pitcher so much that your lead gets small does not widen your chance. First, from the first pitch, watch the rhythm from the set position to the pitching motion (one beat, two beats), and take the biggest lead you can still get back from.',
+    drill: {
+      name: 'Bench and lead watch: pitching rhythm and pickoff signs',
+      steps: [
+        'In a game or scrimmage, even when you are not batting, watch the other pitcher’s set position.',
+        'Count 3 pitches in your head: how does the pivot foot move on a pickoff, and is the leg lift the same height every time?',
+        'When you take a lead, stand at an angle where you can see both first base and the pitcher (a little inside the foul line).'
+      ],
+      reps: 'Watch 1 inning (3 outs)',
+      goal: 'You can calmly tell the pitching rhythm from the pickoff feel. Your steal success goes up.'
+    },
+    diagramCaption: 'Getting ready for a pickoff. Watch how long the pitcher stays set, the eyes, and the leg-lift rhythm. Take your lead in a pose where, if a pickoff comes, you can return by the shortest way to the back corner of the base.'
+  },
+  'run-007': {
+    title: 'The first-base coach call: run through or go for second (Ichirui kochya no handan kijun kakenuke ka nirui nerai ka)',
+    symptoms: ['You stop at first base when you could have gone', 'The coach’s call is late and you hesitate', 'You get thrown out after rounding too far'],
+    translation: 'When the hitter is 3 to 4 steps from first base, read the outfielder’s catching pose and throw direction ahead of time, and settle it with a gesture and voice: run through full speed, or round the base and go for second.',
+    why: [
+      '[The runner cannot run watching the ball] If the hitter turns their head to check a ball to right field or right-center, running speed drops. The first-base coach becomes the runner’s eyes and says run through full speed, or round it and go for second. Then the runner looks only ahead and runs at 100 percent speed.',
+      '[After passing the base is too late] If the call to go comes after running through first base, the runner has already swung out toward the outfield and slowed down, so second base is an out. A call 3 to 4 steps before the base lets the runner enter the banana curve (the wide rounding path).'
+    ],
+    theoryCompare: {
+      traditional: 'Coaches often called out like cheering, hit it and run, round it, round it, and decided after the runner touched the base.',
+      modern: 'At strong schools and in the pros, the first-base coach moves up and back along the foul line as soon as the ball is hit, to hold the throw line and the runner in view, and settles the gesture 3 to 4 steps before first base: arms turning means GO, arms spread wide means run through. It works as a specialist job.',
+      verdict: 'The coach’s job is not cheering. It is deciding ahead of time, 3 to 4 steps before the base. A big gesture before the voice removes the hesitation. That is the strong-team standard.'
+    },
+    misconception: 'On an infield grounder, do not send the runner into a headfirst slide hoping for safe. Running through is 0.1 seconds faster. Call a headfirst slide only when the throw to first base is off line and the runner must dodge the tag.',
+    drill: {
+      name: 'First-base coach: settle the gesture 3 steps out',
+      steps: [
+        'The first-base coach stands outside the foul line, a little toward home from the base, and watches the catching pose of the fungo hitter’s target (or the outfielder).',
+        'When the batter-runner leaves home, if the outfielder bobbled it, let it get past, or catches it with their back turned, turn the arms big before the runner is 3 steps from first base (GO).',
+        'If the outfielder is set to catch it in front, spread both arms wide and give the run-through sign.'
+      ],
+      reps: '10 random runs, 2 sets',
+      goal: 'Before the runner touches first base, your call lets the runner run through or enter the banana curve without hesitating. That is a pass.'
+    },
+    diagramCaption: 'The first-base coach call. Do not shout after the runner passes the base (NG). Look at the outfielder’s pose 3 to 4 steps before first base and settle run through or go for second base in a banana curve (OK).'
+  },
+  'run-010': {
+    title: 'Sliding: feet first and head first (Suraidingu ashi kara atama kara)',
+    symptoms: ['Your slide stops short of the base', 'You do not know the feet-first sliding shape', 'You do not know if headfirst sliding is allowed'],
+    translation: 'In a feet-first slide, start sliding early, bend one leg, slide on your hip or thigh, and reach the base with the straight leg. A headfirst slide can cause injury, and in Japanese youth baseball it is often banned or limited by tournament rules.',
+    note: 'For the basics of getting back to a base, see "Your lead and getting back".',
+    why: [
+      '[Start sliding early] Starting the slide right before the base stops your speed and you stop short. Start early and reach the base with the sliding speed. Sliding to reach beats stopping while standing, and can dodge the tag.',
+      '[Bend one leg and slide on your hip] Straighten one leg forward, bend the other leg, and slide on the side of your hip or thigh. Going in with both legs together puts strain on the ankle and knee. Keep your hands off the ground and up.',
+      '[Check the rules for headfirst] A headfirst slide risks injury to the neck, shoulder, and fingers. In Japanese youth baseball, tournament rules often ban or limit it, so check whether there is a rule first. Check the rule for getting back to a base too, before you do it.',
+      '[At home, do not crash] On a close play at home, slide so you do not crash into the catcher. Choosing a path with no crash, such as sliding to the side away from the catcher, comes first.'
+    ],
+    misconception: 'Sliding is not jumping into the base. Jumping sends your speed up and down, and you stop when you land. Start low and early, and reach by sliding on the ground. Do not choose headfirst only because it feels faster.',
+    drill: {
+      name: 'Slow slide shape check on grass or a mat',
+      steps: [
+        'On grass or a mat, make the feet-first sliding shape from walking speed.',
+        'Straighten one leg, bend the other leg, and check the shape of sliding on your hip.',
+        'Check that you do not stop short of the mark (in place of a base) and your foot reaches it.',
+        'Raise the speed a little at a time, with a coach watching.'
+      ],
+      reps: '5 slow slides',
+      goal: 'You start sliding early and reach the mark with one leg bent. That is a pass.'
+    },
+    diagramCaption: 'Seen from the side. Stopping while standing short of the base does not reach it. Start sliding early, bend one leg, and slide on your hip to reach the base.'
+  },
+  'tac-003': {
+    title: 'Hit-and-run: rules for the hitter and runner (Endo ran hitto endo ran no dasha to sosha no tetsoku)',
+    symptoms: ['On the hit-and-run, you swing and miss and the runner is out', 'You hit a fly ball and it becomes a double play', 'The sign makes the hitter stiff'],
+    translation: 'The runner on first base starts with the pitch, and the hitter puts the bat on the ball even if it is a ball, rolling a grounder. The aim is to move the runner on first to third base.',
+    why: [
+      '[Why hit a grounder] The runner has started, so a line drive or infield fly, if caught, leaves the runner unable to return and easily becomes a double play. With a grounder, even if the hitter is out at first base, the runner moves to second base, and a ball through the infield makes runners on first and third.',
+      '[Why the right side opens] As the runner on first runs, the second baseman (or shortstop) moves to cover second base. That opens a wide hitting zone between first and second base.'
+    ],
+    misconception: 'Rushing to just touch the ball, stopping the swing and tapping with the end of the bat, makes you miss or hit a foul fly to the catcher. Keep the swing compact, and hit the top half of the ball hard with the barrel.',
+    drill: {
+      name: 'Bad-ball hitting: pound the one-bounce pitch tee drill',
+      steps: [
+        'Have the tosser (or tee) give balls on purpose: outside balls, high balls, and low balls that may bounce.',
+        'The hitter holds the bat short and pounds a hard grounder into the open space between first and second base, whatever the pitch.',
+        'Count every swing and miss and every fly ball as a miss, and practice pounding 10 balls in a row into the ground.'
+      ],
+      reps: '10 balls, 2 sets',
+      goal: 'Even on a ball, you do not miss. You cover the ball with the bat head from above and roll a hard grounder to the right side. That is a pass.'
+    },
+    diagramCaption: 'How the hit-and-run works. The runner on first starts, so the second baseman moves to second base. The hitter rolls a hard grounder into the wide-open space between first and second base.'
+  },
+  'tac-005': {
+    title: 'Pickoff plays that work: shared signs and the runner’s habits (Jissenteki na kensei sain kyoyu sosha no kuse nirui kensei)',
+    symptoms: ['Your pickoff throws are always read', 'Your pickoff to second base does not match the base cover', 'Your pickoff throws miss the base by a lot'],
+    translation: 'Not just throwing to first base. A real pickoff play uses three things: shared pickoff signs with the catcher and infielders, watching the runner’s lead and return habits, and splitting pickoffs to first base and second base (the daylight play and changing the timing).',
+    why: [
+      '[Without a sign, the base cover is late] On a pickoff to first or second base, if the timing with the infielder entering the base does not match, the base is left empty or the throw hits the runner.',
+      '[Aim at the moment the runner relaxes] A pickoff at the same timing every time is read by the runner. Right after the lead gets bigger, or on the third pitch after showing the pitching rhythm twice, the runner’s mind turns to home or the next base. That moment can catch the runner.'
+    ],
+    misconception: 'Trying to put the runner out with a pickoff throw right at the base, thrown with full power, makes the first baseman (or second baseman) unable to catch it and it becomes a wild throw. The first rule of a pickoff is throwing straight to the fielder’s chest height at about 70 percent power. The tag is made by the fielder waiting by the base.',
+    drill: {
+      name: 'Pitcher, first baseman, second baseman: pickoff sign and base entry practice',
+      steps: [
+        'Set up the pitcher, first baseman, second baseman (or shortstop), and a runner. Decide one pickoff sign first, such as a touch, a wipe, or a voice call.',
+        'When the sign comes, the pitcher throws to first base (or second base) with a correct step that is not a balk. The base cover enters the base a little before the throw arrives, knees low, ready for the tag.',
+        'The runner returns quickly to the back corner of the base when the pickoff comes. Check out or safe.'
+      ],
+      reps: '8 pickoffs to first base and 8 pickoffs to second base',
+      goal: 'When the sign comes, the pitcher and base cover match their timing for an accurate throw and tag. That pickoff works in a game.'
+    },
+    source: 'Source: Official Baseball Rules 6.02(a)(2) (feinting a throw to first or third base) and (3) (throwing to a base without stepping toward it). Feinting a throw to second base is allowed. Checked 2026-12-14. Watch for tournament-specific rules too.',
+    diagramCaption: 'Pickoff teamwork in a game. Share the sign, watch the runner’s habits and lead, the base cover enters ahead of time, and the throw goes accurately to chest height for the tag.'
+  },
+  'tac-008': {
+    title: 'Where the third-base coach stands: the traffic-light system (Sanrui kochya no tachichi to shingoki shisutemu)',
+    symptoms: ['You run into an out at home by going too far', 'You stop the runner at third base on a ball that could score', 'The third-base coach’s sign is hard to see'],
+    translation: 'Stand not on third base, but outside the foul line toward home. Hold the speed of the runner rounding second base and the outfielder’s throw in one view, and settle GO or STOP when the runner is 3 to 4 steps from third base.',
+    why: [
+      '[Standing on third base makes you late turning your head] On the base, the runner on the second-base side and the ball in the outfield are in opposite directions. While you turn your head left and right, the runner passes the base. Moving back toward home puts the runner and the outfielder in the same view, in one line.',
+      '[The gesture is 90 percent of the call] Cheers and tension keep the voice from reaching. Turn the arms big for GO, spread both hands big overhead for STOP, and even point to which side of home plate to slide to, the infield side or the outfield side. That prevents outs.'
+    ],
+    theoryCompare: {
+      traditional: 'Coaches often stood right beside third base, shouted round it, round it, or stop, and turned their arms after the runner came close to third base.',
+      modern: 'At strong schools and in the pros, the call is decided when the runner steps on second base, from the outfielder’s catching pose. From beside the line toward home, the gesture is settled when the runner is 3 to 4 steps from third base. This traffic-light system is followed through.',
+      verdict: 'The strong-team third-base coach stands toward home, not on third base, and finishes every decision and sign before the runner reaches third base.'
+    },
+    misconception: 'It is not send the runner when in doubt, or stop the runner when in doubt. The basic call is this: with 2 outs, judge from the runner’s speed and the outfielder’s arm and throw accuracy, and send a little more boldly. In Japanese youth baseball, throws often go off line, but running speed also differs a lot, so do not send the runner into a hopeless play. With 0 or 1 out, if the runner is still short of third base when the outfielder catches the ball, stop the runner.',
+    drill: {
+      name: 'Third-base coach: stand toward home, 2-out and 1-out calls',
+      steps: [
+        'The third-base coach stands outside the foul line, 3 to 4 meters toward home from third base.',
+        'Call the situation, 1 out with a runner on first, or 2 outs with a runner on first, and hit a ball to the outfield.',
+        'When the runner rounds second base, check the outfielder’s catch. Before the runner is 3 to 4 steps from third base, give a sign big enough to read without words: arms turning for GO, or both hands spread overhead for STOP.'
+      ],
+      reps: '5 runs imagining 1 out and 5 runs imagining 2 outs',
+      goal: 'Without turning your head back and forth, you hold the runner and outfielder in view together and give the sign without hesitating, 3 to 4 steps before third base. That is a pass.'
+    },
+    diagramCaption: 'Where the third-base coach stands. Not on the base (NG), but outside the line toward home (OK). Hold the runner and outfielder in one view and settle the sign 3 to 4 steps before third base.'
+  },
+  'tac-013': {
+    title: 'How strong teams talk: short, early, specific (Tsuyoi chimu no koekake mijikaku hayaku gutaiteki ni)',
+    symptoms: ['You do not know how strong teams talk differently', 'Voices come out, but teammates do not get the message', 'After a mistake, the voices stop'],
+    translation: 'Talk so teammates can decide their next move: short, early, and specific.',
+    note: '',
+    why: [
+      '[Short] Keep it short enough to move the moment it is heard, like Second base! or Back home! A long explanation does not reach anyone during a play. Save the explanation for after the play stops.',
+      '[Early, before the pitch] Match the outs, the runner spots, and the cover jobs by voice before the pitch. After the ball is hit is too late, so defensive talk basically comes before the pitch. For the cover split, see "Infielders moving together" too.',
+      '[Specific] Not just do your best. Say the next thing to do, like the runner on first has a big lead, or outfield, a little in. For information about the other team, pass on the fact you saw, as it is.',
+      '[Do not blame] Right after a mistake, give the next move, like cover second base next, not a blaming voice. More blaming voices make teammates stop talking at all.'
+    ],
+    misconception: 'A loud voice, or talking all the time, is not how strong teams talk. What matters is giving the needed information at the needed time, in short words. The other way around, even if it is quiet, if the jobs and the situation match before the pitch, the talk is working.',
+    drill: {
+      name: 'Situation cards: say it short, early, specific',
+      steps: [
+        'Make situation cards with the outs, the runner spots, and the direction of the batted ball.',
+        'The fielders and bench read a card and say out loud the talk before the pitch and the talk after the ball is hit, split apart.',
+        'The listener checks whether the next move can be decided from the voice alone.',
+        'Say any long call again in short words.'
+      ],
+      reps: '8 situation cards',
+      goal: 'From the situation, you give short, early, specific talk from before the pitch. That is a pass.'
+    }
+  },
+  'tac-014': {
+    title: 'Fielders when the pitcher cannot throw strikes (Toshu ga sutoraiku o torenai toki no yashu no taio)',
+    symptoms: ['When the pitcher walks batters, the defense panics', 'You do not know what fielders should do when strikes do not come', 'The defensive voices stop'],
+    translation: 'When the pitcher’s control is off, the fielders get ready for the next batted ball and the next advance, and take the outs they can take for sure. Do not blame the pitcher; match the defensive readiness.',
+    note: 'For the quality of talk, see "How strong teams talk: short, early, specific".',
+    why: [
+      '[Match the jobs before the pitch] Even if walks and wild pitches continue, the next batted ball still comes. Check the outs, the runners, and the cover jobs by voice before the pitch, and set the defensive spots.',
+      '[Get ready for the advance] Get ready for a ball getting past to the back and for runners moving up on a walk. Decide the base cover and backup jobs. Watch the catcher’s throw and the runner’s start too.',
+      '[Take the outs you can take for sure] Think that a hittable pitch may come, and do not delay the first step to the batted ball. Rather than aiming for a hard play, handle the ball in front and the throw for sure.',
+      '[Keep the voice short and specific] Give the next move, like cover second base next, or outfield, a little in. Blaming voices and long explanations cut the focus of the pitcher and the defense.'
+    ],
+    misconception: 'When the pitcher is off, the fielders do not just wait. The other way around, everyone coming in or aiming for hard plays does not protect the team either. Matching the jobs and taking the outs you can take is the work.',
+    drill: {
+      name: 'Situation cards: defense when control is off',
+      steps: [
+        'Make situation cards with the runners, the outs, and the pitcher’s state.',
+        'The fielders read a card and say the cover jobs and defensive spots out loud.',
+        'Check that the next move can be said for a wild pitch, a walk, and a hittable pitch being hit, any of them.',
+        'Say it again as a short voice giving the next move, not a blaming voice.'
+      ],
+      reps: '8 situation cards',
+      goal: 'You are not thrown off by the pitcher’s state, and you match the jobs and next move before the pitch. That is a pass.'
+    }
   }
 };

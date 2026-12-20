@@ -143,7 +143,16 @@
         'symbol.hold': '付',
         'badge.tac1st3rd': '二塁手前カット or 偽投でR3牽制',
         'symbol.runner': '走', 'symbol.fielder': '守',
-        'badge.runRundown': 'ボールが離れた瞬間に切り返し3往復以上粘る'
+        'badge.runRundown': 'ボールが離れた瞬間に切り返し3往復以上粘る',
+        'text.runCoachNg1': '回ってから迷い減速',
+        'text.runCoachNg': '途中で止まるとタッチアウト',
+        'text.runCoachCheck': '3歩手前で確認',
+        'text.runCoachOk': '減速せず二塁突入か帰塁を決定',
+        'badge.tacHitandrun': '二塁手が動き空いた一二塁間へゴロ',
+        'badge.tacPickoffPlay': 'サイン共有→ベースカバー先回り→胸へ送球',
+        'symbol.runnerR': 'R', 'symbol.coach': 'コ', 'symbol.batterRunner': '打',
+        'badge.tac3bcoach': '本塁寄りに立ち走者と外野を同一視界へ',
+        'badge.run1bcoach': '一塁3〜4歩手前で駆け抜け/二塁狙いを確定'
       },
       en: {
         P: '1', C: '2', '1B': '3', '2B': '4', '3B': '5', SS: '6',
@@ -283,7 +292,16 @@
         'symbol.hold': 'On',
         'badge.tac1st3rd': 'Cut in front of 2B, or fake to hold R3',
         'symbol.runner': 'R', 'symbol.fielder': 'F',
-        'badge.runRundown': 'Reverse as the ball leaves; last 3+ trips'
+        'badge.runRundown': 'Reverse as the ball leaves; last 3+ trips',
+        'text.runCoachNg1': 'Rounds, then slows down',
+        'text.runCoachNg': 'Stop midway and you are out',
+        'text.runCoachCheck': 'Check 3 steps out',
+        'text.runCoachOk': 'Full speed: go for 2B or return',
+        'badge.tacHitandrun': 'Grounder through the open right side',
+        'badge.tacPickoffPlay': 'Sign, cover early, throw to the chest',
+        'symbol.runnerR': 'R', 'symbol.coach': 'Co', 'symbol.batterRunner': 'B',
+        'badge.tac3bcoach': 'Stand toward home; see runner and OF',
+        'badge.run1bcoach': 'Decide 3-4 steps before 1B'
       }
     };
 
@@ -810,14 +828,14 @@
             <!-- NG: ベースを回ってから減速して迷う -->
             <rect x="92" y="82" width="16" height="16" fill="#FFFFFF" stroke="#22252A" stroke-width="2" transform="rotate(45 100 90)"/>
             <path d="M 100 140 L 100 90 L 70 72" fill="none" stroke="#C93B3B" stroke-width="2.5"/>
-            <text x="68" y="62" text-anchor="middle" fill="#C93B3B" font-size="9" font-weight="bold">回ってから迷い減速</text>
-            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">途中で止まるとタッチアウト</text>
+            <text x="68" y="62" text-anchor="middle" fill="#C93B3B" font-size="9" font-weight="bold">${L('text.runCoachNg1')}</text>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.runCoachNg')}</text>
             <!-- OK: 3歩手前でコーチャー確認 -->
             <rect x="292" y="82" width="16" height="16" fill="#FFFFFF" stroke="#22252A" stroke-width="2" transform="rotate(45 300 90)"/>
             <circle cx="315" cy="116" r="5" fill="#1E4E8C"/>
-            <text x="352" y="119" text-anchor="middle" fill="#1E4E8C" font-size="8" font-weight="bold">3歩手前で確認</text>
+            <text x="352" y="119" text-anchor="middle" fill="#1E4E8C" font-size="8" font-weight="bold">${L('text.runCoachCheck')}</text>
             <path d="M 300 140 Q 325 110 295 90 L 245 65" fill="none" stroke="#285C43" stroke-width="3"/>
-            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">減速せず二塁突入か帰塁を決定</text>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.runCoachOk')}</text>
           `;
           break;
 
@@ -1399,7 +1417,7 @@
             <path d="M 236 62 L 208 54" stroke="#858D99" stroke-width="2" stroke-dasharray="2 2"/>
             <line x1="200" y1="152" x2="262" y2="62" stroke="#285C43" stroke-width="3"/>
             <polygon points="258,61 266,57 264,66" fill="#285C43"/>
-            ${badge(292, 154, '二塁手が動き空いた一二塁間へゴロ', '#285C43')}
+            ${badge(292, 154, L('badge.tacHitandrun'), '#285C43')}
           `;
           break;
 
@@ -1409,19 +1427,19 @@
             ${player(200, 104, L('P'), '#1E4E8C')} ${player(270, 98, L('1B'), '#285C43')}
             <line x1="208" y1="103" x2="262" y2="99" stroke="#1E4E8C" stroke-width="2.5"/>
             <path d="M 282 90 L 274 98" stroke="#B86B11" stroke-width="2"/>
-            ${badge(200, 146, 'サイン共有→ベースカバー先回り→胸へ送球', '#1E4E8C')}
+            ${badge(200, 146, L('badge.tacPickoffPlay'), '#1E4E8C')}
           `;
           break;
 
         case 'tac-3bcoach':
           overlay = `
-            ${player(196, 52, 'R', '#B86B11')}
+            ${player(196, 52, L('symbol.runnerR'), '#B86B11')}
             <line x1="190" y1="56" x2="132" y2="98" stroke="#B86B11" stroke-width="2.5"/>
-            ${player(138, 128, 'コ', '#285C43')}
+            ${player(138, 128, L('symbol.coach'), '#285C43')}
             <line x1="142" y1="122" x2="194" y2="58" stroke="#285C43" stroke-width="1.5" stroke-dasharray="3 2"/>
             <line x1="144" y1="122" x2="278" y2="34" stroke="#285C43" stroke-width="1.5" stroke-dasharray="3 2"/>
             ${player(282, 30, L('RF'), '#1E4E8C')}
-            ${badge(284, 154, '本塁寄りに立ち走者と外野を同一視界へ', '#285C43')}
+            ${badge(284, 154, L('badge.tac3bcoach'), '#285C43')}
           `;
           break;
 
@@ -1459,10 +1477,10 @@
 
         case 'run-1bcoach':
           overlay = `
-            ${player(242, 124, '打', '#B86B11')}
-            ${player(278, 126, 'コ', '#285C43')}
+            ${player(242, 124, L('symbol.batterRunner'), '#B86B11')}
+            ${player(278, 126, L('symbol.coach'), '#285C43')}
             <path d="M 246 120 Q 286 102 268 96 L 214 58" fill="none" stroke="#285C43" stroke-width="2.5"/>
-            ${badge(114, 154, '一塁3〜4歩手前で駆け抜け/二塁狙いを確定', '#285C43')}
+            ${badge(114, 154, L('badge.run1bcoach'), '#285C43')}
           `;
           break;
 
@@ -1763,5 +1781,6 @@ window.BD_DIAGRAM_LABELED_TYPES = [
   'pos-third-cover', 'pos-catcher-backup', 'fld-outfield-fly',
   'bat-bunt-direction', 'run-lead-2b3b', 'run-slide', 'pos-backup-matrix',
   'pos-halfway', 'pos-outfield', 'tac-bunt', 'tac-1st3rd-rundown',
-  'pos-base', 'pos-dp', 'pos-catcher-forward', 'pos-nohold', 'tac-1st3rd', 'run-rundown'
+  'pos-base', 'pos-dp', 'pos-catcher-forward', 'pos-nohold', 'tac-1st3rd', 'run-rundown',
+  'run-coach', 'tac-hitandrun', 'tac-pickoff-play', 'tac-3bcoach', 'run-1bcoach'
 ];
