@@ -135,7 +135,15 @@
         'badge.posOutfieldDeep': '通常：深め(長打阻止)',
         'badge.posOutfieldIn': '終盤1点勝負：前進守備',
         'badge.tacBunt': '一・三・投が前進／二→一塁、遊→二塁カバー',
-        'badge.tac1st3rdRundown': '二塁側へ投げた瞬間にR3突入！'
+        'badge.tac1st3rdRundown': '二塁側へ投げた瞬間にR3突入！',
+        'badge.posBase': '球速・打者傾向で左右前後2歩調整',
+        'badge.posDp': '二遊間が前2歩・二塁寄り2歩へ絞る',
+        'badge.posCatcherForward': '捕手が半歩〜1歩前へ前進',
+        'badge.posNohold': '大差・足の遅い走者はベースを離れヒット阻止',
+        'symbol.hold': '付',
+        'badge.tac1st3rd': '二塁手前カット or 偽投でR3牽制',
+        'symbol.runner': '走', 'symbol.fielder': '守',
+        'badge.runRundown': 'ボールが離れた瞬間に切り返し3往復以上粘る'
       },
       en: {
         P: '1', C: '2', '1B': '3', '2B': '4', '3B': '5', SS: '6',
@@ -267,7 +275,15 @@
         'badge.posOutfieldDeep': 'Normal: deep, no doubles',
         'badge.posOutfieldIn': 'Late, 1 run: play in',
         'badge.tacBunt': 'Corners charge: 4 to 1B, 6 to 2B',
-        'badge.tac1st3rdRundown': 'Throw to 2B side: R3 goes!'
+        'badge.tac1st3rdRundown': 'Throw to 2B side: R3 goes!',
+        'badge.posBase': 'Adjust 2 steps for pitcher and hitter',
+        'badge.posDp': 'Middle infield: in 2, toward 2B 2',
+        'badge.posCatcherForward': 'Catcher: a half to 1 step in front',
+        'badge.posNohold': 'Big lead or slow runner: leave the base',
+        'symbol.hold': 'On',
+        'badge.tac1st3rd': 'Cut in front of 2B, or fake to hold R3',
+        'symbol.runner': 'R', 'symbol.fielder': 'F',
+        'badge.runRundown': 'Reverse as the ball leaves; last 3+ trips'
       }
     };
 
@@ -1283,7 +1299,7 @@
             <line x1="216" y1="58" x2="252" y2="58" stroke="#1E4E8C" stroke-width="2"/>
             <polygon points="216,55 210,58 216,61" fill="#1E4E8C"/>
             <polygon points="252,55 258,58 252,61" fill="#1E4E8C"/>
-            ${badge(200, 134, '球速・打者傾向で左右前後2歩調整', '#1E4E8C')}
+            ${badge(200, 134, L('badge.posBase'), '#1E4E8C')}
           `;
           break;
 
@@ -1306,7 +1322,7 @@
             <path d="M 224 64 L 204 54" stroke="#285C43" stroke-width="2" stroke-dasharray="2 2"/>
             <path d="M 176 64 L 196 54" stroke="#285C43" stroke-width="2" stroke-dasharray="2 2"/>
             <line x1="200" y1="52" x2="268" y2="98" stroke="#285C43" stroke-width="2"/>
-            ${badge(200, 134, '二遊間が前2歩・二塁寄り2歩へ絞る', '#285C43')}
+            ${badge(200, 134, L('badge.posDp'), '#285C43')}
           `;
           break;
 
@@ -1326,18 +1342,18 @@
             <line x1="124" y1="110" x2="190" y2="154" stroke="#B86B11" stroke-width="2.5" stroke-dasharray="3 2"/>
             ${player(200, 146, L('C'), '#C93B3B')}
             ${player(252, 108, L('1B'))} ${player(148, 108, L('3B'))} ${player(200, 104, L('P'))}
-            ${badge(304, 154, '捕手が半歩〜1歩前へ前進', '#C93B3B')}
+            ${badge(304, 154, L('badge.posCatcherForward'), '#C93B3B')}
           `;
           break;
 
         case 'pos-nohold':
           overlay = `
             ${player(278, 94, 'R1', '#B86B11')}
-            ${player(270, 96, '付', '#858D99')}
+            ${player(270, 96, L('symbol.hold'), '#858D99')}
             ${player(254, 72, L('1B'), '#1E4E8C')}
             <line x1="268" y1="92" x2="256" y2="78" stroke="#1E4E8C" stroke-width="2" stroke-dasharray="2 2"/>
             ${player(226, 62, L('2B'))} ${player(170, 62, L('SS'))} ${player(138, 82, L('3B'))}
-            ${badge(200, 134, '大差・足の遅い走者はベースを離れヒット阻止', '#1E4E8C')}
+            ${badge(200, 134, L('badge.posNohold'), '#1E4E8C')}
           `;
           break;
 
@@ -1371,7 +1387,7 @@
             ${player(200, 166, L('C'), '#C93B3B')} ${player(196, 74, L('SS'), '#1E4E8C')}
             <line x1="200" y1="158" x2="196" y2="82" stroke="#C93B3B" stroke-width="2.5"/>
             <line x1="192" y1="78" x2="134" y2="100" stroke="#1E4E8C" stroke-width="2" stroke-dasharray="3 2"/>
-            ${badge(304, 154, '二塁手前カット or 偽投でR3牽制', '#C93B3B')}
+            ${badge(304, 154, L('badge.tac1st3rd'), '#C93B3B')}
           `;
           break;
 
@@ -1452,12 +1468,12 @@
 
         case 'run-rundown':
           overlay = `
-            ${player(238, 76, '走', '#C93B3B')}
-            ${player(268, 96, '守', '#1E4E8C')} ${player(204, 54, '守', '#1E4E8C')}
+            ${player(238, 76, L('symbol.runner'), '#C93B3B')}
+            ${player(268, 96, L('symbol.fielder'), '#1E4E8C')} ${player(204, 54, L('symbol.fielder'), '#1E4E8C')}
             <line x1="216" y1="62" x2="256" y2="88" stroke="#C93B3B" stroke-width="2.5"/>
             <polygon points="218,59 210,58 214,65" fill="#C93B3B"/>
             <polygon points="254,91 262,92 258,85" fill="#C93B3B"/>
-            ${badge(200, 146, 'ボールが離れた瞬間に切り返し3往復以上粘る', '#C93B3B')}
+            ${badge(200, 146, L('badge.runRundown'), '#C93B3B')}
           `;
           break;
 
@@ -1746,5 +1762,6 @@ window.BD_DIAGRAM_LABELED_TYPES = [
   'pit-overhand-tilt', 'pit-underhand-tilt',
   'pos-third-cover', 'pos-catcher-backup', 'fld-outfield-fly',
   'bat-bunt-direction', 'run-lead-2b3b', 'run-slide', 'pos-backup-matrix',
-  'pos-halfway', 'pos-outfield', 'tac-bunt', 'tac-1st3rd-rundown'
+  'pos-halfway', 'pos-outfield', 'tac-bunt', 'tac-1st3rd-rundown',
+  'pos-base', 'pos-dp', 'pos-catcher-forward', 'pos-nohold', 'tac-1st3rd', 'run-rundown'
 ];
