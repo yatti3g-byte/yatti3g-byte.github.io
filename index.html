@@ -17,6 +17,7 @@ a{color:var(--accent-text)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 h2{font-size:16px;margin:28px 0 10px}
 h2+.sub{margin:-6px 0 12px;font-size:14px;color:var(--muted)}
+.subhead{font-size:14px;margin:18px 0 8px;color:var(--muted);font-weight:600}
 
 /* 先頭：マーク＋名前＋紹介文＋チップ */
 .top{display:flex;align-items:center;gap:12px}
@@ -42,6 +43,16 @@ a.card:hover{border-color:var(--accent)}
 .langs{margin:10px 0 0;font-size:14px;color:var(--muted)}
 .langs a{display:inline-block;min-height:44px;padding:11px 4px;font-weight:700}
 
+/* その他ツール：コンパクトカード */
+.apps-compact{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:10px}
+@media (min-width:600px){.apps-compact{grid-template-columns:1fr 1fr}}
+.apps-compact li{display:flex}
+a.card-sm{display:flex;flex-direction:column;align-items:flex-start;gap:2px;flex:1;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none}
+a.card-sm:hover{border-color:var(--accent)}
+.card-sm .tag{display:inline-block;font-size:12px;color:var(--muted);line-height:1.5}
+.card-sm strong{display:block;color:var(--accent-text);font-size:15px;line-height:1.4}
+.card-sm .desc{font-size:13px;color:var(--muted);line-height:1.45}
+
 .data{display:grid;gap:14px}
 .data h3{font-size:15px;margin:0 0 2px}
 .data p{margin:0}
@@ -50,9 +61,6 @@ a.card:hover{border-color:var(--accent)}
 
 .about-links{display:flex;gap:16px;margin:8px 0 0;padding:0;list-style:none}
 .about-links a{display:inline-block;padding:10px 0}
-/* 野球以外のアプリ（文の中のリンク。押しやすいよう行間と上下の余白を広げる） */
-.about-more{line-height:46px;margin:6px 0}
-.about-more a{padding:13px 0}
 </style>
 </head>
 <body>
@@ -81,6 +89,32 @@ a.card:hover{border-color:var(--accent)}
   <p class="langs">FormNote は英語・スペイン語版もあります：<a href="/form-note-en/" lang="en">English</a> ・ <a href="/form-note-es/" lang="es">Español</a></p>
 </section>
 
+<section aria-labelledby="h-other">
+  <h2 id="h-other">その他のツール</h2>
+  <p class="sub">野球以外にも、学習やちょっとした道具を公開しています。</p>
+
+  <h3 class="subhead">英語学習 StudyDesk</h3>
+  <ul class="apps-compact">
+    <li><a class="card-sm" href="/ThinkTrace/"><span class="tag">考え方</span><strong>ThinkTrace</strong><span class="desc">答えではなく考え方を選ぶ英検対策</span></a></li>
+    <li><a class="card-sm" href="/ThinkTrace/reading/"><span class="tag">長文</span><strong>ThreeStep</strong><span class="desc">1回3文だけ読む長文トレーニング</span></a></li>
+    <li><a class="card-sm" href="/ThinkTrace/sphere/"><span class="tag">スペル</span><strong>WordSphere</strong><span class="desc">A〜Zを1周する英単語クイズ</span></a></li>
+    <li><a class="card-sm" href="/ThinkTrace/nexus/"><span class="tag">単語</span><strong>WordNexus</strong><span class="desc">9文字から英単語を作るパズル</span></a></li>
+    <li><a class="card-sm" href="/ThinkTrace/bundle/"><span class="tag">仲間分け</span><strong>GroupBundle</strong><span class="desc">16語を4つのなかまに分ける</span></a></li>
+  </ul>
+
+  <h3 class="subhead">学習・記録</h3>
+  <ul class="apps-compact">
+    <li><a class="card-sm" href="/GeoDrill/"><span class="tag">地理</span><strong>GeoDrill</strong><span class="desc">世界地理クイズ</span></a></li>
+    <li><a class="card-sm" href="/TapRhythm/"><span class="tag">習慣</span><strong>TapRhythm</strong><span class="desc">習慣の記録</span></a></li>
+  </ul>
+
+  <h3 class="subhead">ちょっと遊べるもの</h3>
+  <ul class="apps-compact">
+    <li><a class="card-sm" href="/tsukaikire/"><span class="tag">ゲーム</span><strong>そのお金、使い切れ</strong><span class="desc">巨額のお金を使い切る買い物ゲーム</span></a></li>
+    <li><a class="card-sm" href="/password-game/"><span class="tag">ゲーム</span><strong>パスワードを設定してください。</strong><span class="desc">条件をクリアしていく言葉のゲーム</span></a></li>
+  </ul>
+</section>
+
 <section aria-labelledby="h-data">
   <h2 id="h-data">データの扱い</h2>
   <div class="data">
@@ -99,7 +133,6 @@ a.card:hover{border-color:var(--accent)}
   <h2 id="h-about">DugoutToolsについて</h2>
   <p>少年野球の現場の小さな不便を、ひとつずつ道具にしている個人開発のシリーズです。開発の話は note に書いています。</p>
   <p><a href="https://note.com/hearty_quokka171/n/n3125e677fe2a" target="_blank" rel="noopener">野球の「ちょっと不便」を、自分で解決してみる。DugoutToolsを作っています。</a></p>
-  <p class="about-more">野球のほかにも、英語学習のStudyDesk（<a href="/ThinkTrace/">ThinkTrace</a>：考え方を選ぶ・<a href="/ThinkTrace/reading/">ThreeStep</a>：3文読解・<a href="/ThinkTrace/sphere/">WordSphere</a>：スペル練習・<a href="/ThinkTrace/nexus/">WordNexus</a>：単語づくり・<a href="/ThinkTrace/bundle/">GroupBundle</a>：単語の仲間分け）、<a href="/GeoDrill/">GeoDrill</a>（地理学習）、<a href="/TapRhythm/">TapRhythm</a>（習慣の記録）、<a href="/tsukaikire/">そのお金、使い切れ</a>（買い物ゲーム）、<a href="/password-game/">パスワードを設定してください。</a>（ことばのゲーム）も作っています。</p>
   <ul class="about-links"><li><a href="https://note.com/hearty_quokka171" target="_blank" rel="noopener">note</a></li><li><a href="https://github.com/yatti3g-byte" target="_blank" rel="noopener">GitHub</a></li></ul>
 </section>
 
