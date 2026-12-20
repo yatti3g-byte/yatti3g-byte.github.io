@@ -53,6 +53,9 @@ test("BaseballDecode English page shows only the 37 translated terms, in English
       const data = await page.evaluate(() => ({
         ids: WORDS_DATA.map((w) => w.id).sort(),
         titles: WORDS_DATA.map((w) => w.title),
+        notes: Object.entries(window.BD_TERMS_EN)
+          .filter(([, v]) => v.note)
+          .map(([id, v]) => ({ id, note: v.note })),
         symptoms: WORDS_DATA.flatMap((w) => w.symptoms),
         enTexts: (() => {
           const out = [];
@@ -105,6 +108,14 @@ test("BaseballDecode English page shows only the 37 translated terms, in English
         const romaji = title.match(/\(([A-Za-z ,]+)\)$/)[1];
         assert.ok(!/(aa|ee|ii|oo|uu)/i.test(romaji),
           "題名のかっこ書きに母音を重ねた長音があります: " + title);
+      }
+      // note では英語版にある語だけを案内する（引用した題名は、かっこ書きの前の題名と一致すること）
+      const enTitles = new Set(data.titles.map((t) => t.replace(/\s*\([^)]*\)$/, "")));
+      for (const { id, note } of data.notes) {
+        for (const m of note.matchAll(/"([^"]+)"/g)) {
+          assert.ok(enTitles.has(m[1]),
+            id + " の note が英語版にない語を案内しています: " + m[1]);
+        }
       }
       for (const symptom of data.symptoms) {
         assert.ok(!/\bpain\b|\bhurt\b/i.test(symptom), "symptoms に痛みの言葉があります: " + symptom);

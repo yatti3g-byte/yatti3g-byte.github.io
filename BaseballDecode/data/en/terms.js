@@ -574,7 +574,7 @@ window.BD_TERMS_EN = {
     diagramCaption: 'A throw from right field to home, with the first baseman taking the cutoff. From left field or the left-center gap, the shortstop takes the cutoff on throws to third base, and the third baseman on throws home. The calls from the player covering the base ("Right, left" and "Cut, let it go") keep everyone on one straight line.'
   },
   'pos-007': {
-    title: 'Backup changes with outs and runners (Autokanto to ranna no umu de kawaru bakkuappu no gensoku)',
+    title: 'Backup changes with outs and runners (Autokaunto to ranna no umu de kawaru bakkuappu no gensoku)',
     symptoms: ['Bad throws let runners take extra bases', 'You do not know how cover jobs change with outs and runners', 'Outfielders and the pitcher do not know where to run'],
     translation: 'The moment the ball is hit, fielders run behind the base the throw is going to (first, second, third, or home), on the line the throw travels. The basic backup behind first and third base happens every time, and cover for the base that could let a run score changes with the runners.',
     why: [
@@ -723,7 +723,7 @@ window.BD_TERMS_EN = {
     title: 'Center fielder cover and outfield teamwork (Senta no kaba to gaiya no renkei)',
     symptoms: ['You do not know how the center fielder covers', 'Outfielders nearly collide in the gaps', 'Nobody is there when a throw to second base goes wild'],
     translation: 'The center fielder runs behind the outfielders on both sides, covers behind a throw to second base, and uses their voice to line up the depth of the whole outfield and who catches the ball.',
-    note: 'For general outfield depth decisions, see "Outfield depth and playing in". For the left fielder and right fielder splits, see "Left fielder cover and backup" and "Right fielder cover and backup".',
+    note: 'For the left fielder and right fielder splits, see "Left fielder cover and backup" and "Right fielder cover and backup".',
     why: [
       '[Run behind both sides] On a ball to the left-center or right-center gap, run behind the player catching it and stop the next advance if the ball gets past. When you catch it yourself, call out early to show it is yours.',
       '[Behind a throw to second base] When the ball comes to second base on a steal or a throw from the infield, the center fielder moves onto the line behind second base. Stopping a wild throw can keep the runner from going to third.',
@@ -773,7 +773,7 @@ window.BD_TERMS_EN = {
     title: 'Third baseman cover: third, cutoff home, after bunts (Sado no kaba)',
     symptoms: ['You do not know how the third baseman covers', 'Nobody takes the cutoff on a throw from left-center', 'Third base is empty after a bunt play'],
     translation: 'When the third baseman is not fielding the ball, they switch by situation between taking the cutoff on a throw home from left field or left-center, covering third base, and guarding the empty third base after coming in for a bunt.',
-    note: 'For the shortstop side of the split, see "Shortstop cover: second, third, and cutoff". For the whole infield on an outfield fly, see "Infield movement on an outfield fly".',
+    note: 'For the shortstop side of the split, see "Shortstop cover: second, third, and cutoff".',
     why: [
       '[Cutoff on a throw home] On a throw home from left field or left-center, the third baseman gets on the straight line between the outfielder and home plate. The shortstop covers the empty third base. From center field, right-center, or right field, the first baseman often takes the cutoff, and then the third baseman stays at third base. Team rules may change this, so check beforehand. Cut or let go follows the voice of the catcher.',
       '[When a throw comes to third base] On a throw to third base from left field or left-center, the shortstop takes the cutoff and the third baseman takes it at third base. Get to the base a little before the throw arrives, set up on the infield side of the base (the fair side), and do not block the runner path.',
@@ -823,7 +823,7 @@ window.BD_TERMS_EN = {
     title: 'Catching outfield flies (Gaiya no furai no torikata)',
     symptoms: ['A slow first step on an outfield fly', 'Backing up facing in and dropping the fly', 'Outfielders call over each other and nearly collide'],
     translation: 'On an outfield fly, turn with a first step that opens your body toward the ball (a drop step), do not back up facing in, and run straight to where the ball will land and catch it. On a far ball, take your eyes off it once, run, and look for the ball again at the end.',
-    note: 'For outfield depth and positioning, see "Outfield depth and playing in". For center fielder cover and calling, see "Center fielder cover and outfield teamwork".',
+    note: 'For center fielder cover and calling, see "Center fielder cover and outfield teamwork".',
     why: [
       '[Open your body with the first step] On a ball over your head or behind you, step back with the foot on the side the ball is going and open your body (a drop step), turn sideways, and start running. Backing up facing in is slow, and your feet can tangle and trip you. On a ball in front, just run forward.',
       '[On a far ball, take your eyes off it] When the landing spot is far, do not keep watching the ball and side-step. Take your eyes off it once and run straight toward where it will land. As you get close, look for the ball again and match the spot in the last few steps. Before taking your eyes off it, judge the direction and distance.',
@@ -848,7 +848,7 @@ window.BD_TERMS_EN = {
     title: 'Outfield throws and the crow hop (Gaiya no henkyu, kuro hoppu)',
     symptoms: ['Momentum does not carry into the throw from the outfield', 'You stop after the catch, then throw, so the throw is late', 'High, looping throws do not go through the cutoff'],
     translation: 'After catching the ball in the outfield, use a small hop that brings your back foot (the throwing-side foot) forward (a crow hop) to carry your running momentum into the throw without stopping. Throw it low and hard, through the cutoff.',
-    note: 'For the cutoff line and cut or let go, see "The cutoff line: cut it or let it through" and "The cutoff play: cut it or let it through". For choosing where to throw, see "Outfield throw choice with a runner on second".',
+    note: 'For the cutoff line and cut or let go, see "The cutoff line: cut it or let it through" and "The cutoff play: cut it or let it through".',
     why: [
       '[Do not stop your momentum] Keep moving forward with the catch, and with a small hop that brings your back foot (the throwing-side foot) forward, line your body up with the target. Stopping and throwing again loses both time and momentum. There is no need to jump big. Keep it small and low.',
       '[Throw it low, through the cutoff] Do not loop the throw high. Make it a low throw that passes over the head of the cutoff player. A height where the cutoff player can choose to cut it or let it through is the guide. The target is the cutoff line, more than the base itself.',
