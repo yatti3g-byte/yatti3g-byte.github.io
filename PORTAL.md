@@ -1,4 +1,4 @@
-# DugoutTools ポータル仕様 v13（2026-12-20）
+# DugoutTools ポータル仕様 v14（2026-12-20）
 
 直下の `index.html`（https://yatti3g-byte.github.io/）。DUGOUTTOOLS.md に従い、ここに書いたことだけを足す。
 目的：初めて来た保護者・指導者が、数秒で自分の困りごとに合うアプリを見つけて開けること。
@@ -35,8 +35,10 @@
      - WordSphere（スペル）— A〜Zを1周する英単語クイズ — `/ThinkTrace/sphere/`
      - WordNexus（単語）— 9文字から英単語を作るパズル — `/ThinkTrace/nexus/`
      - GroupBundle（仲間分け）— 16語を4つのなかまに分ける — `/ThinkTrace/bundle/`
+     - SquareKnot（しりとり）— 12文字をしりとりで使い切る英単語パズル — `/ThinkTrace/knot/`
    - **学習・記録**
      - GeoDrill（地理）— 世界地理クイズ — `/GeoDrill/`
+     - LinkChain（地理×英語）— 地理と英単語をつながりで覚える — `/LinkChain/`
      - TapRhythm（習慣）— 習慣の記録 — `/TapRhythm/`
    - **ちょっと遊べるもの**
      - そのお金、使い切れ（ゲーム）— 巨額のお金を使い切る買い物ゲーム — `/tsukaikire/`
