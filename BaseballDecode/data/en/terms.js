@@ -72,7 +72,7 @@ window.BD_TERMS_EN = {
     diagramCaption: 'The order of movement. Hips (belt), then chest, then arms and bat, lagging behind like a whip: that is OK. Arms moving first is NG.'
   },
   'bat-004': {
-    title: 'Getting to the launch position (Toppu wo tsukuru)',
+    title: 'Getting to the launch position (Toppu o tsukuru)',
     symptoms: ['Late on the pitch', 'The swing looks wavy', 'The ball does not carry'],
     translation: 'When your front foot lands, your hands are already pulled back to about back-shoulder height, near your back ear, ready to swing.',
     why: [
@@ -140,7 +140,7 @@ window.BD_TERMS_EN = {
     diagramCaption: 'Seen from above. Until your stride foot lands, your chest still faces sideways (toward the dugout) and waits: that is OK.'
   },
   'pit-004': {
-    title: 'Whip your arm (Ude wo fure)',
+    title: 'Whip your arm (Ude o fure)',
     symptoms: ['Aiming the ball and getting hit', 'Weak pitches from worrying about control', 'Many pitches in the dirt'],
     translation: 'Let your shoulder and elbow stay loose like a whip, and after you release the ball, do not slow down. Your throwing arm finishes outside your opposite knee.',
     why: [
@@ -161,7 +161,7 @@ window.BD_TERMS_EN = {
     diagramCaption: 'Seen from the side. After release, your arm does not stop and finishes big, outside your front knee: that is OK.'
   },
   'fld-001': {
-    title: 'Get low (Koshi wo otose)',
+    title: 'Get low (Koshi o otose)',
     symptoms: ['Ground balls go through your legs', 'A slow first step', 'Legs tire right away'],
     translation: 'It does not mean bending your knees deep and squatting. It means pushing your hips back, folding at the hip joints, and leaning your upper body forward.',
     why: [
@@ -182,7 +182,7 @@ window.BD_TERMS_EN = {
     diagramCaption: 'Seen from the side. Fold at the hips, push your hips back, and lean your upper body forward: that is OK. Knees forward and a rounded back is NG.'
   },
   'fld-002': {
-    title: 'Keep your glove upright (Gurabu wo tatero)',
+    title: 'Keep your glove upright (Gurabu o tatero)',
     symptoms: ['Cannot handle bad hops', 'The ball bounces off in front', 'Ground balls go through your legs'],
     translation: 'Do not face the pocket of your glove up at the sky. Face your palm straight toward the pitcher (where the ball comes from), with your fingers pointing down at the ground.',
     why: [
@@ -203,7 +203,7 @@ window.BD_TERMS_EN = {
     diagramCaption: 'Seen from the side. The glove face meets the ball straight on, like a wall: that is OK. Palm facing up at the sky bounces off the heel: NG.'
   },
   'fld-003': {
-    title: 'Use your feet to field it, step and throw (Ashi wo tsukatte tore)',
+    title: 'Use your feet to field it, step and throw (Ashi o tsukatte tore)',
     symptoms: ['Throws miss the target', 'A slow transfer', 'Throws sail away'],
     translation: 'Do not stop both feet and reach out to catch. Step toward your throw, right foot then left foot (for a right-handed thrower), and catch without stopping your momentum.',
     why: [
@@ -245,7 +245,7 @@ window.BD_TERMS_EN = {
     diagramCaption: 'Seen from above. The cutoff man is on the straight line between the outfielder and home plate, and switches their move on the voice of the catcher, who sees behind: "Cut!" or "Let it go!"'
   },
   'run-001': {
-    title: 'Make your first step count (Ippome wo kire)',
+    title: 'Make your first step count (Ippome o kire)',
     symptoms: ['Thrown out stealing', 'Cannot take the next base', 'A slow first step'],
     translation: 'When you start toward the next base, do not rock your weight the other way first. Use the foot on the side you are going as an axis, lean your body that way, and cross the other foot over for one big first step.',
     why: [
@@ -292,7 +292,7 @@ window.BD_TERMS_EN = {
     diagramCaption: 'Seen from the side. Against a pitch coming down at an angle, a down swing crosses it at one point (NG). A slightly upward, on-plane path stays with it along a line (OK).'
   },
   'bat-006': {
-    title: 'Keep weight back vs. turn on your front foot (Jikuashi ni taiju wo nokosu vs maeashi de kaisen suru)',
+    title: 'Keep weight back vs. turn on your front foot (Jikuashi ni taiju o nokosu vs maeashi de kaisen suru)',
     symptoms: ['The ball does not carry', 'Lunging forward', 'Getting jammed'],
     translation: 'After the step, it is the difference between turning with your weight left on your back foot, and planting your front foot hard and turning your hips all at once around your front leg.',
     why: [
@@ -443,7 +443,7 @@ window.BD_TERMS_EN = {
     diagramCaption: 'Seen from above. Going the long way around to get in front is too late (NG). Take the shortest line in and backhand it outside your right foot (OK).'
   },
   'fld-005': {
-    title: 'Match the hop (Baundo wo awaseru)',
+    title: 'Match the hop (Baundo o awaseru)',
     symptoms: ['The ball bounces off on the in-between hop', 'Ground balls scare you and your hips pull back', 'Cannot handle bad hops'],
     translation: 'Catch the ball right as it hits the ground and starts up (the short hop), or as it comes down from its highest point (on the way down). Use your footwork to avoid the most dangerous hop: the in-between hop, rising at waist height.',
     why: [
@@ -1207,12 +1207,12 @@ window.BD_TERMS_EN = {
   'pos-005': {
     title: 'Catcher playing in front (Hoshu jishin ga mae ni deru kamae sukuizu banto sanrui goro)',
     symptoms: ['Squeezes keep scoring on you', 'You do not know when the catcher should move in', 'On bunts, you cannot throw to third base or first base'],
-    translation: 'With a runner on third base (watching for a squeeze) or a bunt coming, the catcher sets up 1 to 2 steps in front of the usual spot, closer to home plate and half-turned or leaning in. From there the catcher can field the bunt at once, tag at home on a grounder to third base, and make the throw call fast.',
+    translation: 'With a runner on third base (watching for a squeeze) or a bunt coming, the catcher sets up a half step to 1 step in front of the usual spot, closer to home plate and half-turned or leaning in. From there the catcher can field the bunt at once, tag at home on a grounder to third base, and make the throw call fast.',
     why: [
       '[A squeeze or a grounder to third base turns on 1 second] When the runner on third base has already started, standing up from a deep set-up makes the tag at home or the bunt play 0.5 seconds late, and the runner is safe.',
       '[A wider view lets you direct the infield] A little in front, half-turned or leaning low, you see the runner’s start and the hitter’s bunt set-up sooner, and calling to the pitcher and infield is easier.'
     ],
-    misconception: 'The worst move is catching the ball and stopping to wonder where to throw. Decide before the pitch: on a pitchout, catch it and tag the runner from third base at once (or throw to third base); on a bunt, throw to first base if that out is sure, and go home (or to third base) if the runner from third base has come too far.',
+    misconception: 'The worst move is catching the ball and stopping to wonder where to throw. Decide before the pitch: on a pitchout, catch it and tag the runner from third base at once (or throw to third base); on a bunt, throw to first base if that out is sure, and go home (or to third base) if the runner from third base has come too far. Do not move up so far that the bat can hit your mitt; that is catcher’s interference.',
     drill: {
       name: 'Catcher playing in: squeeze and bunt work in 3 steps',
       steps: [
@@ -1346,7 +1346,7 @@ window.BD_TERMS_EN = {
       '[The caught runner’s job is buying time and moving the runner behind] With runners on first and second base, first and third base, or second and third base, getting out at once stops the runner behind you. Last close to 10 seconds, and the runner from first base reaches second base, and the runner from second base reaches third base, for sure.',
       '[After the third trip back and forth, defensive mistakes jump] The more throws fielders make, the more they rush. Throws hit the runner, and tags and base cover cross each other, much more often.'
     ],
-    misconception: 'The worst move is stopping while you wonder whether to go back to your base or on to the next base. The rule is to let them chase you toward the next base (second base, third base, or home), check that the runner behind you has reached the next base, and only then get out, or go back to the base that is now empty.',
+    misconception: 'The worst move is stopping while you wonder whether to go back to your base or on to the next base. The rule is to let them chase you toward the next base (second base, third base, or home), check that the runner behind you has reached the next base, and only then get out.',
     drill: {
       name: 'Rundown: fake throws and sharp reversals',
       steps: [
@@ -1385,7 +1385,7 @@ window.BD_TERMS_EN = {
     diagramCaption: 'The runner on second base leads a little behind the line between second and third base (toward the outfield), and the runner on third base leads outside the third-base line (on the foul side). Stand where the ball cannot hit you, at a distance you can get back from.'
   },
   'bat-014': {
-    title: 'Hitting with a runner on third (Sanrui ni sosha ga iru toki no dasha no shigoto gaiya furai naiya no ichi wo miru)',
+    title: 'Hitting with a runner on third (Sanrui ni sosha ga iru toki no dasha no shigoto gaiya furai naiya no ichi o miru)',
     symptoms: ['With a runner on third base, you do not know what the hitter should do', 'With one out and a runner on third base, you cannot hit an outfield fly', 'You do not know what to aim for when the infield is in'],
     translation: 'With a runner on third base, read the out count and the infield spots, and split the aim: score the run with an outfield fly or a grounder through, or bring the runner home with a hit.',
     note: 'For the squeeze sign, see "Squeeze and bunt-and-run". For calling the infield in, see "Calling the infield in: in, out, or halfway" and "Halfway infield: the aim and the risk".',
@@ -1409,7 +1409,7 @@ window.BD_TERMS_EN = {
     }
   },
   'bat-015': {
-    title: 'Sacrifice bunt (Okuri banto sosha wo susumeru korogashikata)',
+    title: 'Sacrifice bunt (Okuri banto sosha o susumeru korogashikata)',
     symptoms: ['Your sacrifice bunt becomes a fly ball', 'You do not know which way to roll the bunt', 'You are scared the ball will hit your fingers'],
     translation: 'Put the bat out in front of your body, meet the top half of the ball, and roll it weakly in the direction that moves the runner. Match the height by bending and straightening your knees, not by dropping your arms.',
     note: 'For the defensive jobs, see "Bunt shift: charge and base cover" and "Bunt defense with no outs, runner on first".',
