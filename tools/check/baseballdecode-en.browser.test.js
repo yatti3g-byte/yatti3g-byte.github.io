@@ -126,6 +126,12 @@ test("BaseballDecode English page shows only the 49 translated terms, in English
         assert.ok(!/\b(he|his|shuuto)\b/i.test(text),
           "英語の文に he・his・shuuto が残っています: " + text);
       }
+      // 所有格・短縮形のアポストロフィは ’（U+2019）を使う。
+      // データの文字列は ' で囲んでいるので、まっすぐな ' を書くと文字列が壊れる。
+      for (const text of data.enTexts) {
+        assert.ok(!text.includes("'"),
+          "英語の文にまっすぐなアポストロフィがあります: " + text);
+      }
       assert.equal(data.coachSyncHidden, true, "CoachSync のボタンが出ています");
       assert.equal(data.tapScorebookHidden, true, "TapScorebook のリンクが出ています");
       assert.equal(data.formNoteHref, "/form-note-en/");
