@@ -43,7 +43,7 @@ a.card:hover{border-color:var(--accent)}
 .langs{margin:10px 0 0;font-size:14px;color:var(--muted)}
 .langs a{display:inline-block;min-height:44px;padding:11px 4px;font-weight:700}
 
-/* その他ツール：コンパクトカード */
+/* DugoutTools以外：コンパクトカード（野球カードより小さく・目立たなく） */
 .apps-compact{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:10px}
 @media (min-width:600px){.apps-compact{grid-template-columns:1fr 1fr}}
 .apps-compact li{display:flex}
@@ -89,9 +89,30 @@ a.card-sm:hover{border-color:var(--accent)}
   <p class="langs">FormNote は英語・スペイン語版もあります：<a href="/form-note-en/" lang="en">English</a> ・ <a href="/form-note-es/" lang="es">Español</a></p>
 </section>
 
+<section aria-labelledby="h-data">
+  <h2 id="h-data">データの扱い</h2>
+  <div class="data">
+    <section aria-labelledby="h-data-in"><h3 id="h-data-in">端末の中で</h3>
+      <p>記録・写真・動画は、使っている端末のブラウザの中で処理・保存します。各アプリのコードに、それらをサーバーへ送る処理はありません。</p></section>
+    <section aria-labelledby="h-data-out"><h3 id="h-data-out">外に出るとき</h3>
+      <p>外に出るのは、共有ボタンで送ったとき、AIアプリやLINEに渡したとき、控えファイルを自分で送ったときだけです。</p>
+      <p class="note">※ShotFind は、ページを開くときに、顔を見分ける部品とモデルを外部の配信元（jsDelivr）から読み込みます（ダウンロードのみ）。ページは GitHub Pages で配信しています。GitHub は、セキュリティのために閲覧者のIPアドレスを記録します。</p></section>
+    <section aria-labelledby="h-data-no"><h3 id="h-data-no">使っていないもの</h3>
+      <p>アクセス解析・広告・Cookie は使っていません。</p></section>
+  </div>
+  <p class="checked">2026年12月13日に各アプリのコードで確認</p>
+</section>
+
+<section aria-labelledby="h-about">
+  <h2 id="h-about">DugoutToolsについて</h2>
+  <p>少年野球の現場の小さな不便を、ひとつずつ道具にしている個人開発のシリーズです。開発の話は note に書いています。</p>
+  <p><a href="https://note.com/hearty_quokka171/n/n3125e677fe2a" target="_blank" rel="noopener">野球の「ちょっと不便」を、自分で解決してみる。DugoutToolsを作っています。</a></p>
+  <ul class="about-links"><li><a href="https://note.com/hearty_quokka171" target="_blank" rel="noopener">note</a></li><li><a href="https://github.com/yatti3g-byte" target="_blank" rel="noopener">GitHub</a></li></ul>
+</section>
+
 <section aria-labelledby="h-other">
-  <h2 id="h-other">その他のツール</h2>
-  <p class="sub">野球以外にも、学習やちょっとした道具を公開しています。</p>
+  <h2 id="h-other">DugoutTools以外に作っているもの</h2>
+  <p class="sub">DugoutToolsとは別のツールです。データの扱いは、各ツールのページで確かめてください。</p>
 
   <h3 class="subhead">英語学習 StudyDesk</h3>
   <ul class="apps-compact">
@@ -113,27 +134,6 @@ a.card-sm:hover{border-color:var(--accent)}
     <li><a class="card-sm" href="/tsukaikire/"><span class="tag">ゲーム</span><strong>そのお金、使い切れ</strong><span class="desc">巨額のお金を使い切る買い物ゲーム</span></a></li>
     <li><a class="card-sm" href="/password-game/"><span class="tag">ゲーム</span><strong>パスワードを設定してください。</strong><span class="desc">条件をクリアしていく言葉のゲーム</span></a></li>
   </ul>
-</section>
-
-<section aria-labelledby="h-data">
-  <h2 id="h-data">データの扱い</h2>
-  <div class="data">
-    <section aria-labelledby="h-data-in"><h3 id="h-data-in">端末の中で</h3>
-      <p>記録・写真・動画は、使っている端末のブラウザの中で処理・保存します。各アプリのコードに、それらをサーバーへ送る処理はありません。</p></section>
-    <section aria-labelledby="h-data-out"><h3 id="h-data-out">外に出るとき</h3>
-      <p>外に出るのは、共有ボタンで送ったとき、AIアプリやLINEに渡したとき、控えファイルを自分で送ったときだけです。</p>
-      <p class="note">※ShotFind は、ページを開くときに、顔を見分ける部品とモデルを外部の配信元（jsDelivr）から読み込みます（ダウンロードのみ）。ページは GitHub Pages で配信しています。GitHub は、セキュリティのために閲覧者のIPアドレスを記録します。</p></section>
-    <section aria-labelledby="h-data-no"><h3 id="h-data-no">使っていないもの</h3>
-      <p>アクセス解析・広告・Cookie は使っていません。</p></section>
-  </div>
-  <p class="checked">2026年12月13日に各アプリのコードで確認</p>
-</section>
-
-<section aria-labelledby="h-about">
-  <h2 id="h-about">DugoutToolsについて</h2>
-  <p>少年野球の現場の小さな不便を、ひとつずつ道具にしている個人開発のシリーズです。開発の話は note に書いています。</p>
-  <p><a href="https://note.com/hearty_quokka171/n/n3125e677fe2a" target="_blank" rel="noopener">野球の「ちょっと不便」を、自分で解決してみる。DugoutToolsを作っています。</a></p>
-  <ul class="about-links"><li><a href="https://note.com/hearty_quokka171" target="_blank" rel="noopener">note</a></li><li><a href="https://github.com/yatti3g-byte" target="_blank" rel="noopener">GitHub</a></li></ul>
 </section>
 
 <div id="dt-series" data-parts="foot"></div>
