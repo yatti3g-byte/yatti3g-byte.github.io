@@ -224,7 +224,7 @@ window.BD_TERMS_EN = {
     diagramCaption: 'Seen from above. From the moment of the catch, your left foot (front foot) is already turning toward first base, so you can move into the throw in flow: that is OK.'
   },
   'fld-006': {
-    title: 'The cutoff play: cut it or let it through (Chuukei puree no kiru, toosu)',
+    title: 'The cutoff play: cut it or let it through (Chukei pure no kiru, tosu)',
     symptoms: ['Extra bases on throws from the outfield', 'Cutoff positions all over the place', 'Fumbling the ball at the cutoff'],
     translation: 'On a throw from the outfield to home or third base, an infielder (the cutoff man) gets on the straight line between the outfielder and the target base. The voice of the player covering the next base, "Cut!" or "Let it go!", decides whether to stop the throw or let it through.',
     why: [
@@ -275,7 +275,7 @@ window.BD_TERMS_EN = {
     ],
     theoryCompare: {
       traditional: 'The main teaching was to chop down on the ball by the shortest path, and to hit ground balls because something might happen.',
-      modern: 'Against a pitch coming down at about 7 to 10 degrees, the main approach today is a level to slightly upward path, about 10 to 15 degrees up, meeting the ball along a line (a zone), not a point.',
+      modern: 'Against a pitch coming down at about 5 to 10 degrees, the main approach today is a level to slightly upward path, about 10 to 15 degrees up, meeting the ball along a line (a zone), not a point.',
       verdict: '"Hit down on it" can help as an image for a hitter whose bat loops under the ball. But at contact, swinging through parallel to the pitch path, slightly upward, carries the ball farthest.'
     },
     misconception: 'Trying to uppercut by dropping your back shoulder and scooping up from below drops the barrel and pops the ball up. Make the angle naturally with the tilt of your turning axis (your spine).',
@@ -346,7 +346,7 @@ window.BD_TERMS_EN = {
   'bat-008': {
     title: 'The barrel zone and the on-plane swing (Bareruzon to onpuren)',
     symptoms: ['Hard balls hit right at outfielders for outs', 'No extra-base hits', 'Trying to lift the ball and popping it up'],
-    translation: 'In adult pro baseball data, when exit speed (about 158 km/h or more) meets launch angle (about 26 to 30 degrees), the chance of extra bases jumps. Youth and junior-high players do not aim at those numbers themselves. To move toward that "barrel zone" idea, keep the bat on plane: slightly upward and matched to the pitch path, which comes down at about 7 to 10 degrees, for a long time.',
+    translation: 'In adult pro baseball data, when exit speed (about 158 km/h or more) meets launch angle (about 26 to 30 degrees), the chance of extra bases jumps. Youth and junior-high players do not aim at those numbers themselves. To move toward that "barrel zone" idea, keep the bat on plane: slightly upward and matched to the pitch path, which comes down at about 5 to 10 degrees, for a long time.',
     why: [
       '[Match the bat path and pitch path along a line] Chopping down crosses the ball at one point (1 to 2 cm). Enter parallel to the pitch path, with a side bend of the spine and an early bat turn, and you can drive through the back of the ball for longer.',
       '[Make the angle with your side, not your arms] Scooping up with your arms alone drops the barrel and pops the ball up. Shorten the catcher-side of your waist a little and turn with your trunk, and you get line drives to medium fly balls with strong backspin.'
@@ -508,7 +508,7 @@ window.BD_TERMS_EN = {
   'run-003': {
     title: 'Your lead and getting back (Rido no kijun to kirui no ishiki)',
     symptoms: ['Picked off', 'Cannot take a big lead', 'A slow first step'],
-    translation: 'Take a lead of 3 to 3.5 big steps (about 3.5 m) from first base. Keep your weight so you can start for second base at any time, and also get back within 0.5 seconds, foot or right hand first, to the back corner of the base (the right-field side). In Japanese youth baseball, some tournaments ban headfirst dives back to the base, so the basic way back is with your foot or hand.',
+    translation: 'Take a lead of 3 to 3.5 big steps (about 3.5 m) from first base. Keep your weight so you can start for second base at any time, and also get back within 0.5 seconds, foot or right hand first, to the back corner of the base (the right-field side).',
     why: [
       '[Peace of mind makes the lead bigger] If you know the distance and posture that always get you back on a pickoff throw, you can take a big lead without fear.',
       '[Aim for the corner to dodge the tag] Going back to the middle of the base runs you into the place where the fielder waits with the glove. Going back low to the back corner dodges the tag more easily. In Japanese youth baseball, some tournaments ban headfirst dives back, so check your team rules and go back with your foot or hand as the basic way.'

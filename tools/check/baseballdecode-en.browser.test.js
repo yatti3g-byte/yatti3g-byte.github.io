@@ -98,6 +98,10 @@ test("BaseballDecode English page shows only the 25 translated terms, in English
       for (const title of data.titles) {
         assert.ok(!JAPANESE.test(title), "題名に日本語が出ています: " + title);
         assert.ok(/\([A-Za-z ,]+\)$/.test(title), "題名に原語のローマ字かっこ書きがありません: " + title);
+        // 原語のローマ字はヘボン式で、長音の母音を重ねない（Chukei、tosu など）。例外はない。
+        const romaji = title.match(/\(([A-Za-z ,]+)\)$/)[1];
+        assert.ok(!/(aa|ee|ii|oo|uu)/i.test(romaji),
+          "題名のかっこ書きに母音を重ねた長音があります: " + title);
       }
       for (const symptom of data.symptoms) {
         assert.ok(!/\bpain\b|\bhurt\b/i.test(symptom), "symptoms に痛みの言葉があります: " + symptom);
