@@ -1508,23 +1508,23 @@ window.BD_TERMS_EN = {
   'run-005': {
     title: 'The coach’s call and taking the extra base (Kochya no shiji to jirui nerai tsubesu handan)',
     symptoms: ['You get put out at second base by running too far', 'You stop at first base when you could have gone', 'You run without looking at the coach'],
-    translation: 'About 3 steps before first base, get the third-base coach (or the flight of the ball) in your view. If the outfielder bobbled it, is chasing it with their back turned, or has a weak arm, go for second base. If the outfielder is set to catch it in front, stop at once.',
+    translation: 'About 3 steps before first base, get the first-base coach (or the flight of the ball) in your view. If the outfielder bobbled it, is chasing it with their back turned, or has a weak arm, go for second base. If the outfielder is set to catch it in front, stop at once.',
     why: [
-      '[You cannot see a ball behind you] A ball down the right-field line or into right-center is behind the runner going to first base. Without the third-base coach’s call (arms turning means GO, hands up means STOP), you cannot decide.',
+      '[You cannot see a ball behind you] A ball down the right-field line or into right-center is behind the runner going to first base. Without the first-base coach’s call (arms turning means GO to second base, arms spread wide means run through and stop at first base), you cannot decide. Once you round second base and go for third, look at the third-base coach.',
       '[Hesitating is the most dangerous] After rounding first base, slowing down and then running again gets you put out for sure. Decide before you round the base.'
     ],
     misconception: 'Running while watching the ball turns your head sideways and slows you down. Run full speed to first base without watching the ball, and check the outfield (or the coach) for just a moment 3 steps before the base.',
     drill: {
       name: 'Check the coach 3 steps before first base',
       steps: [
-        'Have a teammate (or coach) stand in the third-base coach box and give a random sign: arms turning for GO to second base, or arms spread wide for STOP at first base.',
+        'Have a teammate (or coach) stand in the first-base coach box and give a random sign: arms turning for GO to second base, or arms spread wide for run through.',
         'The batter-runner runs full speed from home to first base and looks up at the coach about 3 steps before first base.',
-        'On GO, keep going in a banana curve full speed to second base. On STOP, run through first base (or stop quickly and return).'
+        'On GO, keep going in a banana curve full speed to second base. On run through, run through first base and stop.'
       ],
       reps: '6 runs',
       goal: 'Without slowing down, you switch to the next move at once just before first base. That is a pass.'
     },
-    diagramCaption: 'Seen from above. At the check point 3 steps before first base, look at the third-base coach’s sign (GO or STOP) and decide, without slowing down, to go for second base or return.'
+    diagramCaption: 'Seen from above. At the check point 3 steps before first base, look at the first-base coach’s sign (GO or run through) and decide, without slowing down, to go for second base or run through.'
   },
   'run-006': {
     title: 'Reading the pitcher: pickoff and quick-pitch tells (Toshu no kuse kensei kuikku no sain no minukikata)',
@@ -1604,7 +1604,7 @@ window.BD_TERMS_EN = {
     translation: 'The runner on first base starts with the pitch, and the hitter puts the bat on the ball even if it is a ball, rolling a grounder. The aim is to move the runner on first to third base.',
     why: [
       '[Why hit a grounder] The runner has started, so a line drive or infield fly, if caught, leaves the runner unable to return and easily becomes a double play. With a grounder, even if the hitter is out at first base, the runner moves to second base, and a ball through the infield makes runners on first and third.',
-      '[Why the right side opens] As the runner on first runs, the second baseman (or shortstop) moves to cover second base. That opens a wide hitting zone between first and second base.'
+      '[Why a gap opens] When the runner on first runs, the second baseman or the shortstop moves in to cover second base. If the second baseman goes, the space between first and second base opens. If the shortstop goes, the space between shortstop and third base opens. Which one goes depends on the team and on whether the hitter bats right-handed or left-handed, so rolling a grounder comes first. A grounder between first and second base makes it easier for the runner to reach third base.'
     ],
     misconception: 'Rushing to just touch the ball, stopping the swing and tapping with the end of the bat, makes you miss or hit a foul fly to the catcher. Keep the swing compact, and hit the top half of the ball hard with the barrel.',
     drill: {
@@ -1617,7 +1617,7 @@ window.BD_TERMS_EN = {
       reps: '10 balls, 2 sets',
       goal: 'Even on a ball, you do not miss. You cover the ball with the bat head from above and roll a hard grounder to the right side. That is a pass.'
     },
-    diagramCaption: 'How the hit-and-run works. The runner on first starts, so the second baseman moves to second base. The hitter rolls a hard grounder into the wide-open space between first and second base.'
+    diagramCaption: 'How the hit-and-run works. The runner on first starts, so the second baseman or the shortstop moves to second base. The hitter rolls a hard grounder into the space that opens.'
   },
   'tac-005': {
     title: 'Pickoff plays that work: shared signs and the runner’s habits (Jissenteki na kensei sain kyoyu sosha no kuse nirui kensei)',
