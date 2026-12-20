@@ -90,7 +90,44 @@
         'text.runFirststepNg1': '←反動ロス',
         'text.runFirststepNg': '一度逆へ揺れて0.2秒遅れる',
         'text.runFirststepOk1': 'クロスで一気に加速→',
-        'text.runFirststepOk': '予備動作ゼロで進行方向へ'
+        'text.runFirststepOk': '予備動作ゼロで進行方向へ',
+        'aria.diamond': 'ダイヤモンド配置・戦術図解',
+        'text.pitchPath': '投球軌道',
+        'text.batPlaneNg': '「点」でしか合わずゴロかフライ',
+        'text.batPlaneOk': '投球と「線」で重なり強いライナー',
+        'text.batWeightshiftNg': '後ろに反り返り回転が弱い',
+        'text.batWeightshiftOk': '前脚を壁にして高速回転',
+        'text.home': 'HOME',
+        'text.batSprayInside': '内角＝前',
+        'text.batSprayOutside': '外角＝深',
+        'text.batSprayDepth': 'コースで打点の奥行きを変える',
+        'text.batSprayStrength': 'スイングの強さは100%',
+        'symbol.plus': '＋',
+        'text.batSprayWait': '呼び込む時間だけ靴1足分長く',
+        'text.batSprayDrive': '当てにいかず強いライナーを運ぶ',
+        'text.pitWeightNg': '後ろ足に体重が残る手投げ',
+        'text.pitWeightOk': '前足の真上に頭が移動',
+        'text.pitHipfirstNg': '頭から突っ込み手投げになる',
+        'text.pitHipfirstOk': 'お尻から捕手側へ平行移動',
+        'text.fldBackhandNg': '回り込む間に打球が通過',
+        'text.fldBackhandOk': '最短斜めルートで逆シングル捕球',
+        'text.fldHopNg': '跳ね上がり途中（ハーフ）で弾く',
+        'text.fldHopOk': '接地直後か落ち際で捕球',
+        'text.runTurnNg': '直前で曲がり外へ大きく膨らむ',
+        'text.runTurnOk': '手前から膨らみ内角を蹴る',
+        'text.runPickoffNg': '野手のミット正面へ突っ込む',
+        'text.runPickoffOk': 'ベースの後ろ側の角へ最短帰塁',
+        'text.runReadNg1': '確認せず暴走→ライナー併殺',
+        'text.runReadNg': '角度を見る前に飛び出す',
+        'text.runReadWait': '2歩待機',
+        'text.runReadGrounder': 'ゴロ→GO',
+        'text.runReadLiner': 'ライナー→戻',
+        'text.runReadOk': '第2リードで0.5秒見極める',
+        'text.batBarrelNg': '手首ですくい上げフライアウト',
+        'text.batBarrelAngle': '26〜30度バレル',
+        'text.batBarrelOk': '投球軌道と重ね強いライナー',
+        'badge.tacRelay': '外野・中継・ベースが一直線',
+        'badge.fldInfieldLink': '捕球＋ベースカバー＋バックアップ同時連動'
       },
       en: {
         P: '1', C: '2', '1B': '3', '2B': '4', '3B': '5', SS: '6',
@@ -177,7 +214,44 @@
         'text.runFirststepNg1': '← Rock back',
         'text.runFirststepNg': 'Rocks back: 0.2 sec late',
         'text.runFirststepOk1': 'Cross over and go →',
-        'text.runFirststepOk': 'No wind-up, straight ahead'
+        'text.runFirststepOk': 'No wind-up, straight ahead',
+        'aria.diamond': 'Diamond field and tactics diagram',
+        'text.pitchPath': 'Pitch path',
+        'text.batPlaneNg': 'One point only: grounder or fly',
+        'text.batPlaneOk': 'On line with pitch: hard liner',
+        'text.batWeightshiftNg': 'Leaning back: weak turn',
+        'text.batWeightshiftOk': 'Front leg as wall: fast turn',
+        'text.home': 'HOME',
+        'text.batSprayInside': 'Inside = front',
+        'text.batSprayOutside': 'Outside = deep',
+        'text.batSprayDepth': 'Change contact depth by location',
+        'text.batSprayStrength': 'Swing strength: 100%',
+        'symbol.plus': '+',
+        'text.batSprayWait': 'Wait one shoe longer',
+        'text.batSprayDrive': 'Drive hard, not just contact',
+        'text.pitWeightNg': 'Weight back: arm-only throw',
+        'text.pitWeightOk': 'Head moves over front foot',
+        'text.pitHipfirstNg': 'Head first: arm-only throw',
+        'text.pitHipfirstOk': 'Hips slide toward catcher',
+        'text.fldBackhandNg': 'Ball passes while you circle',
+        'text.fldBackhandOk': 'Shortest line in: backhand catch',
+        'text.fldHopNg': 'In-between hop: bounces off',
+        'text.fldHopOk': 'Short hop or on the way down',
+        'text.runTurnNg': 'Late turn: swings wide out',
+        'text.runTurnOk': 'Curve early, push inside corner',
+        'text.runPickoffNg': 'Into the glove, head-on',
+        'text.runPickoffOk': 'Shortest way to the back corner',
+        'text.runReadNg1': 'No read, full speed: line-drive DP',
+        'text.runReadNg': 'Takes off before reading angle',
+        'text.runReadWait': '2 steps',
+        'text.runReadGrounder': 'Grounder: GO',
+        'text.runReadLiner': 'Line drive: back',
+        'text.runReadOk': 'Secondary lead: read in 0.5 sec',
+        'text.batBarrelNg': 'Scoops with wrists: fly out',
+        'text.batBarrelAngle': '26-30 degree barrel',
+        'text.batBarrelOk': 'On pitch path: hard liner',
+        'badge.tacRelay': 'OF, cutoff, base: one line',
+        'badge.fldInfieldLink': 'Field + cover + back up, all at once'
       }
     };
 
@@ -337,15 +411,15 @@
           inner = `
             <!-- NG: ダウンスイング（点で交差） -->
             <line x1="30" y1="68" x2="165" y2="96" stroke="#22252A" stroke-width="2.5" stroke-dasharray="4 2"/>
-            <text x="55" y="62" fill="#5A606A" font-size="9">投球軌道</text>
+            <text x="55" y="62" fill="#5A606A" font-size="9">${L('text.pitchPath')}</text>
             <line x1="145" y1="45" x2="55" y2="132" stroke="#C93B3B" stroke-width="3.5"/>
             <circle cx="102" cy="83" r="6" fill="#C93B3B"/>
-            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">「点」でしか合わずゴロかフライ</text>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.batPlaneNg')}</text>
             <!-- OK: オンプレーン（線で重なる） -->
             <line x1="230" y1="68" x2="365" y2="96" stroke="#22252A" stroke-width="2.5" stroke-dasharray="4 2"/>
-            <text x="255" y="62" fill="#5A606A" font-size="9">投球軌道</text>
+            <text x="255" y="62" fill="#5A606A" font-size="9">${L('text.pitchPath')}</text>
             <line x1="362" y1="104" x2="232" y2="76" stroke="#285C43" stroke-width="4.5" stroke-linecap="round"/>
-            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">投球と「線」で重なり強いライナー</text>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.batPlaneOk')}</text>
           `;
           break;
 
@@ -358,7 +432,7 @@
             <line x1="65" y1="142" x2="122" y2="96" stroke="#22252A" stroke-width="2.5"/>
             <line x1="122" y1="96" x2="130" y2="58" stroke="#C93B3B" stroke-width="3.5"/>
             <circle cx="132" cy="48" r="9" fill="#C93B3B"/>
-            <text x="100" y="160" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">後ろに反り返り回転が弱い</text>
+            <text x="100" y="160" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.batWeightshiftNg')}</text>
             <!-- OK: 前脚を壁にして地面を蹴り返す -->
             <line x1="268" y1="142" x2="276" y2="96" stroke="#285C43" stroke-width="4"/>
             <line x1="340" y1="142" x2="276" y2="96" stroke="#22252A" stroke-width="2.5"/>
@@ -366,7 +440,7 @@
             <circle cx="290" cy="48" r="9" fill="#285C43"/>
             <line x1="268" y1="138" x2="268" y2="112" stroke="#285C43" stroke-width="2"/>
             <polygon points="264,114 268,106 272,114" fill="#285C43"/>
-            <text x="300" y="160" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">前脚を壁にして高速回転</text>
+            <text x="300" y="160" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.batWeightshiftOk')}</text>
           `;
           break;
 
@@ -374,21 +448,21 @@
           inner = `
             <!-- 左枠：打点の位置比較 -->
             <rect x="85" y="110" width="30" height="20" fill="#FFFFFF" stroke="#22252A" stroke-width="2"/>
-            <text x="100" y="124" text-anchor="middle" fill="#22252A" font-size="9" font-weight="bold">HOME</text>
+            <text x="100" y="124" text-anchor="middle" fill="#22252A" font-size="9" font-weight="bold">${L('text.home')}</text>
             <circle cx="78" cy="72" r="7" fill="#285C43"/>
-            <text x="78" y="60" text-anchor="middle" fill="#285C43" font-size="9" font-weight="bold">内角＝前</text>
+            <text x="78" y="60" text-anchor="middle" fill="#285C43" font-size="9" font-weight="bold">${L('text.batSprayInside')}</text>
             <line x1="78" y1="72" x2="40" y2="38" stroke="#285C43" stroke-width="2.5"/>
             <circle cx="122" cy="96" r="7" fill="#1E4E8C"/>
-            <text x="142" y="98" text-anchor="start" fill="#1E4E8C" font-size="9" font-weight="bold">外角＝深</text>
+            <text x="142" y="98" text-anchor="start" fill="#1E4E8C" font-size="9" font-weight="bold">${L('text.batSprayOutside')}</text>
             <line x1="122" y1="96" x2="158" y2="42" stroke="#1E4E8C" stroke-width="2.5"/>
-            <text x="100" y="156" text-anchor="middle" fill="#22252A" font-size="10" font-weight="bold">コースで打点の奥行きを変える</text>
+            <text x="100" y="156" text-anchor="middle" fill="#22252A" font-size="10" font-weight="bold">${L('text.batSprayDepth')}</text>
             <!-- 右枠：逆方向打球の鉄則 -->
             <rect x="235" y="54" width="130" height="28" rx="6" fill="#FFFFFF" stroke="#285C43" stroke-width="1.5"/>
-            <text x="300" y="72" text-anchor="middle" fill="#285C43" font-size="11" font-weight="bold">スイングの強さは100%</text>
-            <text x="300" y="96" text-anchor="middle" fill="#285C43" font-size="11">＋</text>
+            <text x="300" y="72" text-anchor="middle" fill="#285C43" font-size="11" font-weight="bold">${L('text.batSprayStrength')}</text>
+            <text x="300" y="96" text-anchor="middle" fill="#285C43" font-size="11">${L('symbol.plus')}</text>
             <rect x="235" y="102" width="130" height="28" rx="6" fill="#285C43"/>
-            <text x="300" y="120" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="bold">呼び込む時間だけ靴1足分長く</text>
-            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">当てにいかず強いライナーを運ぶ</text>
+            <text x="300" y="120" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="bold">${L('text.batSprayWait')}</text>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.batSprayDrive')}</text>
           `;
           break;
 
@@ -436,12 +510,12 @@
             <line x1="65" y1="142" x2="120" y2="96" stroke="#22252A" stroke-width="2.5"/>
             <line x1="120" y1="96" x2="126" y2="60" stroke="#C93B3B" stroke-width="3.5"/>
             <circle cx="128" cy="50" r="9" fill="#C93B3B"/>
-            <text x="100" y="160" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">後ろ足に体重が残る手投げ</text>
+            <text x="100" y="160" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.pitWeightNg')}</text>
             <line x1="268" y1="142" x2="275" y2="96" stroke="#285C43" stroke-width="3.5"/>
             <line x1="345" y1="130" x2="275" y2="96" stroke="#22252A" stroke-width="2.5"/>
             <line x1="275" y1="96" x2="265" y2="60" stroke="#285C43" stroke-width="3.5"/>
             <circle cx="263" cy="50" r="9" fill="#285C43"/>
-            <text x="300" y="160" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">前足の真上に頭が移動</text>
+            <text x="300" y="160" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.pitWeightOk')}</text>
           `;
           break;
 
@@ -473,14 +547,14 @@
             <line x1="125" y1="142" x2="115" y2="98" stroke="#22252A" stroke-width="3"/>
             <line x1="115" y1="98" x2="82" y2="62" stroke="#C93B3B" stroke-width="3.5"/>
             <circle cx="75" cy="54" r="9" fill="#C93B3B"/>
-            <text x="100" y="160" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">頭から突っ込み手投げになる</text>
+            <text x="100" y="160" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.pitHipfirstNg')}</text>
             <!-- OK: お尻から横滑り -->
             <line x1="335" y1="142" x2="302" y2="98" stroke="#285C43" stroke-width="3.5"/>
             <line x1="302" y1="98" x2="315" y2="58" stroke="#285C43" stroke-width="3.5"/>
             <circle cx="318" cy="48" r="9" fill="#285C43"/>
             <line x1="296" y1="98" x2="255" y2="98" stroke="#285C43" stroke-width="3"/>
             <polygon points="255,94 247,98 255,102" fill="#285C43"/>
-            <text x="300" y="160" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">お尻から捕手側へ平行移動</text>
+            <text x="300" y="160" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.pitHipfirstOk')}</text>
           `;
           break;
 
@@ -594,13 +668,13 @@
             <line x1="145" y1="45" x2="145" y2="140" stroke="#22252A" stroke-width="2" stroke-dasharray="3 2"/>
             <circle cx="80" cy="95" r="8" fill="#C93B3B"/>
             <path d="M 80 95 Q 115 118 145 115" fill="none" stroke="#C93B3B" stroke-width="2.5"/>
-            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">回り込む間に打球が通過</text>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.fldBackhandNg')}</text>
             <!-- OK: 最短斜めラインで逆シングル -->
             <line x1="345" y1="45" x2="345" y2="140" stroke="#22252A" stroke-width="2" stroke-dasharray="3 2"/>
             <circle cx="280" cy="80" r="8" fill="#285C43"/>
             <line x1="286" y1="84" x2="342" y2="105" stroke="#285C43" stroke-width="3"/>
             <circle cx="345" cy="106" r="5" fill="#285C43"/>
-            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">最短斜めルートで逆シングル捕球</text>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.fldBackhandOk')}</text>
           `;
           break;
 
@@ -611,12 +685,12 @@
             <!-- NG: ハーフバウンド（腰の高さの跳ね上がり途中） -->
             <path d="M 30 90 L 85 132 Q 115 80 155 95" fill="none" stroke="#22252A" stroke-width="2"/>
             <circle cx="110" cy="102" r="7" fill="#C93B3B"/>
-            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">跳ね上がり途中（ハーフ）で弾く</text>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.fldHopNg')}</text>
             <!-- OK: ショートバウンド（接地直後） -->
             <path d="M 230 90 L 285 132 Q 315 80 355 95" fill="none" stroke="#22252A" stroke-width="2"/>
             <circle cx="288" cy="126" r="6" fill="#285C43"/>
             <circle cx="352" cy="94" r="6" fill="#285C43"/>
-            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">接地直後か落ち際で捕球</text>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.fldHopOk')}</text>
           `;
           break;
 
@@ -659,11 +733,11 @@
           inner = `
             <rect x="92" y="75" width="16" height="16" fill="#FFFFFF" stroke="#22252A" stroke-width="2" transform="rotate(45 100 83)"/>
             <path d="M 100 140 L 100 83 Q 100 45 155 68 L 45 68" fill="none" stroke="#C93B3B" stroke-width="2.5"/>
-            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">直前で曲がり外へ大きく膨らむ</text>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.runTurnNg')}</text>
             <rect x="292" y="75" width="16" height="16" fill="#FFFFFF" stroke="#22252A" stroke-width="2" transform="rotate(45 300 83)"/>
             <path d="M 300 140 Q 332 105 294 83 L 240 60" fill="none" stroke="#285C43" stroke-width="3"/>
             <circle cx="294" cy="83" r="3.5" fill="#285C43"/>
-            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">手前から膨らみ内角を蹴る</text>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.runTurnOk')}</text>
           `;
           break;
 
@@ -672,12 +746,12 @@
             <rect x="42" y="82" width="18" height="18" fill="#FFFFFF" stroke="#22252A" stroke-width="2"/>
             <circle cx="135" cy="91" r="9" fill="#C93B3B"/>
             <line x1="125" y1="91" x2="65" y2="91" stroke="#C93B3B" stroke-width="2.5"/>
-            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">野手のミット正面へ突っ込む</text>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.runPickoffNg')}</text>
             <rect x="242" y="82" width="18" height="18" fill="#FFFFFF" stroke="#22252A" stroke-width="2"/>
             <circle cx="335" cy="91" r="9" fill="#285C43"/>
             <path d="M 326 95 Q 290 115 256 102" fill="none" stroke="#285C43" stroke-width="3"/>
             <circle cx="256" cy="100" r="3.5" fill="#285C43"/>
-            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">ベースの後ろ側の角へ最短帰塁</text>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.runPickoffOk')}</text>
           `;
           break;
 
@@ -685,17 +759,17 @@
           inner = `
             <circle cx="65" cy="92" r="9" fill="#C93B3B"/>
             <line x1="76" y1="92" x2="155" y2="92" stroke="#C93B3B" stroke-width="2.5" stroke-dasharray="4 2"/>
-            <text x="115" y="78" text-anchor="middle" fill="#C93B3B" font-size="9" font-weight="bold">確認せず暴走→ライナー併殺</text>
-            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">角度を見る前に飛び出す</text>
+            <text x="115" y="78" text-anchor="middle" fill="#C93B3B" font-size="9" font-weight="bold">${L('text.runReadNg1')}</text>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.runReadNg')}</text>
             <circle cx="242" cy="92" r="9" fill="#285C43"/>
             <line x1="252" y1="92" x2="282" y2="92" stroke="#285C43" stroke-width="3"/>
             <rect x="282" y="82" width="34" height="20" rx="4" fill="#285C43"/>
-            <text x="299" y="95" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="bold">2歩待機</text>
+            <text x="299" y="95" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="bold">${L('text.runReadWait')}</text>
             <line x1="316" y1="86" x2="362" y2="66" stroke="#285C43" stroke-width="2"/>
-            <text x="348" y="60" text-anchor="middle" fill="#285C43" font-size="8" font-weight="bold">ゴロ→GO</text>
+            <text x="348" y="60" text-anchor="middle" fill="#285C43" font-size="8" font-weight="bold">${L('text.runReadGrounder')}</text>
             <line x1="316" y1="98" x2="362" y2="118" stroke="#5A606A" stroke-width="2"/>
-            <text x="348" y="130" text-anchor="middle" fill="#5A606A" font-size="8" font-weight="bold">ライナー→戻</text>
-            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">第2リードで0.5秒見極める</text>
+            <text x="348" y="130" text-anchor="middle" fill="#5A606A" font-size="8" font-weight="bold">${L('text.runReadLiner')}</text>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.runReadOk')}</text>
           `;
           break;
 
@@ -755,14 +829,14 @@
             <!-- NG: 手首ですくい上げてポップフライ -->
             <line x1="25" y1="74" x2="165" y2="96" stroke="#22252A" stroke-width="2" stroke-dasharray="3 2"/>
             <path d="M 145 122 Q 105 128 65 55" fill="none" stroke="#C93B3B" stroke-width="3.5"/>
-            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">手首ですくい上げフライアウト</text>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.batBarrelNg')}</text>
             <!-- OK: 側屈と早期ヘッドターンでオンプレーン -->
             <line x1="225" y1="74" x2="365" y2="96" stroke="#22252A" stroke-width="2" stroke-dasharray="3 2"/>
             <line x1="360" y1="102" x2="232" y2="78" stroke="#285C43" stroke-width="4.5" stroke-linecap="round"/>
             <line x1="295" y1="90" x2="358" y2="56" stroke="#1E4E8C" stroke-width="2.5"/>
             <polygon points="355,53 364,53 359,60" fill="#1E4E8C"/>
-            <text x="342" y="48" text-anchor="middle" fill="#1E4E8C" font-size="8.5" font-weight="bold">26〜30度バレル</text>
-            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">投球軌道と重ね強いライナー</text>
+            <text x="342" y="48" text-anchor="middle" fill="#1E4E8C" font-size="8.5" font-weight="bold">${L('text.batBarrelAngle')}</text>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.batBarrelOk')}</text>
           `;
           break;
 
@@ -1326,7 +1400,7 @@
             ${player(200, 166, L('C'), '#C93B3B')}
             <line x1="288" y1="32" x2="241" y2="80" stroke="#1E4E8C" stroke-width="2.5"/>
             <line x1="234" y1="92" x2="202" y2="154" stroke="#285C43" stroke-width="2.5"/>
-            ${badge(102, 154, '外野・中継・ベースが一直線', '#285C43')}
+            ${badge(102, 154, L('badge.tacRelay'), '#285C43')}
           `;
           break;
 
@@ -1347,7 +1421,7 @@
             ${player(168, 62, L('SS'), '#285C43')} ${player(204, 54, L('2B'), '#1E4E8C')} ${player(270, 98, L('1B'), '#1E4E8C')}
             ${player(316, 116, L('RF'), '#C93B3B')} ${player(236, 126, L('P'), '#1E4E8C')}
             <line x1="176" y1="66" x2="264" y2="96" stroke="#285C43" stroke-width="2.5"/>
-            ${badge(200, 148, '捕球＋ベースカバー＋バックアップ同時連動', '#285C43')}
+            ${badge(200, 148, L('badge.fldInfieldLink'), '#285C43')}
           `;
           break;
 
@@ -1601,7 +1675,7 @@
       }
 
       return `
-        <svg viewBox="0 0 400 178" class="w-full h-auto max-h-48 block mx-auto" role="img" aria-label="ダイヤモンド配置・戦術図解">
+        <svg viewBox="0 0 400 178" class="w-full h-auto max-h-48 block mx-auto" role="img" aria-label="${L('aria.diamond')}">
           ${fieldBase}
           ${overlay}
         </svg>
@@ -1639,9 +1713,12 @@ window.BD_DIAGRAM_TYPES = [
 // 図の言葉の決まりに従う図の一覧（文字はすべて対応表 DIAGRAM_LABELS から取る）
 window.BD_DIAGRAM_LABELED_TYPES = [
   'bat-open', 'bat-lunge', 'bat-arms', 'bat-top',
-  'pit-elbow', 'pit-open', 'pit-armwhip',
+  'bat-plane', 'bat-weightshift', 'bat-spray', 'bat-barrel',
+  'pit-elbow', 'pit-open', 'pit-armwhip', 'pit-weight', 'pit-hipfirst',
   'fld-hiphinge', 'fld-glove', 'fld-footwork', 'fld-cutoff',
-  'run-firststep',
+  'fld-backhand', 'fld-hop', 'fld-infield-link',
+  'run-firststep', 'run-turn', 'run-pickoff', 'run-read',
+  'tac-relay',
   'pos-third-pickoff', 'pos-left-backup', 'pos-first-cutoff', 'pos-short-cover',
   'pos-second-cover', 'pos-right-backup', 'pos-center-backup', 'pos-pitcher-first-cover',
   'pos-r2-infield', 'pos-outfield-fly-infield', 'pos-r2-outfield-throw',

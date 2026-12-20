@@ -24,7 +24,7 @@
       <div class="bd-head-name">
         <h1>BaseballDecode<span class="bd-series-name">DugoutTools</span></h1>
       </div>
-      <button type="button" class="bd-head-count" onclick="openProgressModal()" aria-label="See what is included" data-i18n-aria="header.progressAria"><span id="total-count-badge">12</span><span data-i18n="header.wordUnit"> terms</span></button>
+      <button type="button" class="bd-head-count" onclick="openProgressModal()" aria-label="See what is included" data-i18n-aria="header.progressAria"><span id="total-count-badge">25</span><span data-i18n="header.wordUnit"> terms</span></button>
       <a class="bd-help-link" href="./help.html" data-i18n="header.help">How to use</a>
     </div>
     <p class="bd-head-lead" data-i18n="header.lead">A baseball dictionary that turns coaching words into body movements and practice</p>
@@ -64,13 +64,13 @@
 
       <!-- Category（6部門）。表示名は CATEGORY_LABELS、data-cat はtermsの category の値 -->
       <div class="bd-chiprow no-scrollbar" role="group" aria-label="Category" data-i18n-aria="filter.categoryAria">
-        <button onclick="setCategory('all')" data-cat="all" class="cat-pill bd-chip"><span data-i18n="common.all">All</span> <span id="cat-count-all" class="bd-chip-n">12</span></button>
-        <button onclick="setCategory('bat')" data-cat="bat" class="cat-pill bd-chip"><span data-i18n="category.bat">Hitting</span> <span id="cat-count-bat" class="bd-chip-n">4</span></button>
-        <button onclick="setCategory('pit')" data-cat="pit" class="cat-pill bd-chip"><span data-i18n="category.pit">Pitching</span> <span id="cat-count-pit" class="bd-chip-n">3</span></button>
-        <button onclick="setCategory('fld')" data-cat="fld" class="cat-pill bd-chip"><span data-i18n="category.fld">Fielding</span> <span id="cat-count-fld" class="bd-chip-n">4</span></button>
-        <button onclick="setCategory('run')" data-cat="run" class="cat-pill bd-chip"><span data-i18n="category.run">Baserunning</span> <span id="cat-count-run" class="bd-chip-n">1</span></button>
+        <button onclick="setCategory('all')" data-cat="all" class="cat-pill bd-chip"><span data-i18n="common.all">All</span> <span id="cat-count-all" class="bd-chip-n">25</span></button>
+        <button onclick="setCategory('bat')" data-cat="bat" class="cat-pill bd-chip"><span data-i18n="category.bat">Hitting</span> <span id="cat-count-bat" class="bd-chip-n">8</span></button>
+        <button onclick="setCategory('pit')" data-cat="pit" class="cat-pill bd-chip"><span data-i18n="category.pit">Pitching</span> <span id="cat-count-pit" class="bd-chip-n">5</span></button>
+        <button onclick="setCategory('fld')" data-cat="fld" class="cat-pill bd-chip"><span data-i18n="category.fld">Fielding</span> <span id="cat-count-fld" class="bd-chip-n">7</span></button>
+        <button onclick="setCategory('run')" data-cat="run" class="cat-pill bd-chip"><span data-i18n="category.run">Baserunning</span> <span id="cat-count-run" class="bd-chip-n">4</span></button>
         <button onclick="setCategory('pos')" data-cat="pos" class="cat-pill bd-chip"><span data-i18n="category.pos">Positions</span> <span id="cat-count-pos" class="bd-chip-n">0</span></button>
-        <button onclick="setCategory('tac')" data-cat="tac" class="cat-pill bd-chip"><span data-i18n="category.tac">Tactics</span> <span id="cat-count-tac" class="bd-chip-n">0</span></button>
+        <button onclick="setCategory('tac')" data-cat="tac" class="cat-pill bd-chip"><span data-i18n="category.tac">Tactics</span> <span id="cat-count-tac" class="bd-chip-n">1</span></button>
       </div>
 
       <!-- そのほかのFilter（Your position・レイヤー・昔と今）。ふだんは閉じておく -->
@@ -376,7 +376,7 @@
   <script src="../app.js"></script>
   <footer class="bd-foot">
     <p class="bd-data" data-i18n="footer.dataNote">Review cards, today's check marks, and filters are saved in this device's browser and are not sent to any server. If saving fails, the page will tell you. The English text has not been checked by a native speaker yet.</p>
-    <div id="dt-series" data-version="1.29"></div>
+    <div id="dt-series" data-version="1.30"></div>
   </footer>
   <script src="/shared/series.js" defer></script>
 </body>

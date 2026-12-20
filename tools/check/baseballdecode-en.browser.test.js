@@ -1,5 +1,5 @@
 // BaseballDecode 英語版（/BaseballDecode/en/）の確認。
-// 訳がある12語だけが出ること、日本語が画面に出ないこと（原語のローマ字かっこ書きを除く）、
+// 訳がある25語だけが出ること、日本語が画面に出ないこと（原語のローマ字かっこ書きを除く）、
 // 画面・図の言葉の欠けがないこと、保存が baseballdecode-en- だけに書かれて
 // 日本語版の保存が変わらないこと、関連する語が訳のない語へ行かないこと、
 // CoachSync・TapScorebook を出さず、PitchCount に (Japanese only) が付き、
@@ -10,8 +10,10 @@ import { chromium } from "playwright";
 import { startServer } from "./server.mjs";
 
 const ROOT = new URL("../../", import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1");
-const EN_IDS = ["bat-001", "bat-002", "bat-003", "bat-004", "pit-001", "pit-002",
-  "pit-004", "fld-001", "fld-002", "fld-003", "fld-006", "run-001"];
+const EN_IDS = ["bat-001", "bat-002", "bat-003", "bat-004", "bat-005", "bat-006",
+  "bat-007", "bat-008", "pit-001", "pit-002", "pit-003", "pit-004", "pit-005",
+  "fld-001", "fld-002", "fld-003", "fld-004", "fld-005", "fld-006", "fld-008",
+  "run-001", "run-002", "run-003", "run-004", "tac-009"];
 const JAPANESE = /[぀-ヿ㐀-鿿]/;
 
 async function newPage(browser, origin, path, init) {
@@ -37,7 +39,7 @@ async function newPage(browser, origin, path, init) {
   return { context, page, errors };
 }
 
-test("BaseballDecode English page shows only the 12 translated terms, in English", async function () {
+test("BaseballDecode English page shows only the 25 translated terms, in English", async function () {
   const server = await startServer(ROOT);
   const origin = "http://127.0.0.1:" + server.address().port;
   const browser = await chromium.launch();
@@ -59,6 +61,8 @@ test("BaseballDecode English page shows only the 12 translated terms, in English
           walk(window.BD_TERMS_EN);
           return out;
         })(),
+        enUiTexts: Object.values(window.BD_UI_STRINGS.en),
+        enDiagramTexts: Object.values(window.BD_DIAGRAM_LABELS.en),
         badge: document.getElementById("total-count-badge").textContent,
         uiKeysJa: Object.keys(window.BD_UI_STRINGS.ja).sort(),
         uiKeysEn: Object.keys(window.BD_UI_STRINGS.en).sort(),
@@ -83,8 +87,8 @@ test("BaseballDecode English page shows only the 12 translated terms, in English
           return a ? a.getAttribute("href") : null;
         })()
       }));
-      assert.deepEqual(data.ids, [...EN_IDS].sort(), "英語版の語が12語と一致しません");
-      assert.equal(data.badge, "12");
+      assert.deepEqual(data.ids, [...EN_IDS].sort(), "英語版の語が25語と一致しません");
+      assert.equal(data.badge, "25");
       assert.deepEqual(data.uiKeysEn, data.uiKeysJa, "UI_STRINGS.en の key が ja とそろっていません");
       assert.deepEqual(data.diagramKeysEn, data.diagramKeysJa, "DIAGRAM_LABELS.en の key が ja とそろっていません");
       assert.equal(data.legend, "1 P · 2 C · 3 1B · 4 2B · 5 3B · 6 SS · 7 LF · 8 CF · 9 RF");
@@ -98,8 +102,9 @@ test("BaseballDecode English page shows only the 12 translated terms, in English
       for (const symptom of data.symptoms) {
         assert.ok(!/\bpain\b|\bhurt\b/i.test(symptom), "symptoms に痛みの言葉があります: " + symptom);
       }
-      for (const text of data.enTexts) {
-        assert.ok(!/shuuto/i.test(text), "英語の文に shuuto が残っています: " + text);
+      for (const text of [...data.enTexts, ...data.enUiTexts, ...data.enDiagramTexts]) {
+        assert.ok(!/\b(he|his|shuuto)\b/i.test(text),
+          "英語の文に he・his・shuuto が残っています: " + text);
       }
       assert.equal(data.coachSyncHidden, true, "CoachSync のボタンが出ています");
       assert.equal(data.tapScorebookHidden, true, "TapScorebook のリンクが出ています");
@@ -110,7 +115,7 @@ test("BaseballDecode English page shows only the 12 translated terms, in English
       assert.notEqual(data.seriesHere.tag, "A", "シリーズ一覧の自身がリンクになっています");
       assert.equal(data.seriesFormNote, "/form-note-en/");
 
-      // 12語すべての図と詳細を開いても、日本語と欠けが出ない
+      // 25語すべての図と詳細を開いても、日本語と欠けが出ない
       for (const id of EN_IDS) {
         await page.goto(origin + "/BaseballDecode/en/#" + id);
         await page.waitForTimeout(150);
