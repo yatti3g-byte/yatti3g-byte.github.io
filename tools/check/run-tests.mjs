@@ -36,6 +36,7 @@ const browser = spawnSync(process.execPath, [
   "baseballdecode-ui.browser.test.js",
   "baseballdecode-split.browser.test.js",
   "baseballdecode-diagrams.browser.test.js",
+  "baseballdecode-en.browser.test.js",
   "baseballdecode-history.browser.test.js",
   "bd-coachsync.browser.test.js",
   "cross-links.browser.test.js"

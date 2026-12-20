@@ -51,7 +51,7 @@
       ja: '迷ったプレーの記号と書き方を、場面から引けるガイド',
       en: 'Look up how to mark tricky plays in a scorebook, by situation',
       es: 'Busca cómo anotar jugadas difíciles en el scorebook, por situación' },
-    { name: 'BaseballDecode', path: '/BaseballDecode/', langs: ['ja'],
+    { name: 'BaseballDecode', path: { ja: '/BaseballDecode/', en: '/BaseballDecode/en/' }, langs: ['ja', 'en'],
       ja: '指導の言葉を、体の動きと練習に訳す野球用語辞典',
       en: 'Turns coaching phrases into body movements and drills',
       es: 'Traduce las frases de los entrenadores a movimientos y ejercicios' }
@@ -104,7 +104,7 @@
     '#dt-series .dt-foot{margin-top:20px;text-align:center;font-size:13px;color:' + MUTED + '}' +
     '#dt-series .dt-foot p{margin:2px 0}' +
     '#dt-series .dt-foot a{color:' + LINK + '}' +
-    '#dt-series .dt-support a{display:inline-block;padding:10px 4px}' +
+    '#dt-series .dt-support a{display:inline-flex;align-items:center;min-height:44px;padding:10px 4px;box-sizing:border-box}' +
     '#dt-series .dt-share{margin:10px 0 4px}' +
     '#dt-series .dt-share button{min-height:44px;padding:8px 16px;border:1px solid ' + LINE + ';border-radius:10px;background:' + SURFACE + ';color:var(--ink,inherit);font:inherit;font-size:14px;font-weight:700;cursor:pointer}' +
     '#dt-series .dt-share button:focus-visible{outline:3px solid ' + ACCENT + ';outline-offset:2px}' +

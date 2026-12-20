@@ -6,9 +6,12 @@
 ## ファイルの構成
 
 - `index.html`：入口ページ（日本語）。画面の骨組みと、読みこむファイルの指定だけを持ちます
+- `en/index.html`：入口ページ（英語）。日本語版と同じ骨組みで、`../app.css`・`../app.js`・`../diagrams.js`・`../data/*.js` を読みこみます（複製しません）
+- `en/help.html`：使い方ページ（英語）
 - `app.css`：このアプリだけの見た目の指定（`index.html` から読みこみます）
 - `app.js`：画面の文言の対応表、状態、絞り込み、描画、詳細、共有などのプログラム（`index.html` から読みこみます。言語は入口ページの `<html lang>` で決まります）
-- `data/terms-*.js`：用語データ（部門ごと）
+- `data/terms-*.js`：用語データ（部門ごと。日本語）
+- `data/en/terms.js`：英語の訳（`window.BD_TERMS_EN`。id ごとに、訳した項目だけを置きます。id・部門・役割・layer・図の種類・added は日本語のデータを使い、訳がある語だけが英語版に出ます）
 - `diagrams.js`：図の処理
 - `help.html`：使い方ページ
 
@@ -122,7 +125,7 @@ links: { tapscorebook: ['sacrifice-bunt'] },
 ただし守備位置は、今ある図も含め番号（1〜9）で描き、図の下に凡例を出します）。
 
 - 図の中の言葉は、`diagrams.js` の対応表 `DIAGRAM_LABELS` に置き、関数 `L(key)` で取ります。
-今は日本語（`ja`）だけを使います。表にない key を使うと key がそのまま出て、
+言語は入口ページの `<html lang>` で決まります。その言語の表にない key を使うと、日本語の文が出て、
 `window.BD_DIAGRAM_MISSING_LABELS` に記録され、テストで失敗します。
 - 図の中の文字は、選手の記号（`L('P')`、`L('SS')`、`L('R3')` など）と、
 帯（badge）の短い言葉（全角12文字以内）だけにします。左右に並べる比べる図では、
@@ -135,7 +138,7 @@ links: { tapscorebook: ['sacrifice-bunt'] },
 
 ## 画面の文言
 
-画面の文言は `app.js` の対応表 `UI_STRINGS`（今は `ja` だけ。言語は入口ページの `<html lang>` で決まり、表に無い言語は `ja` を使います）から
+画面の文言は `app.js` の対応表 `UI_STRINGS`（`ja` と `en`。言語は入口ページの `<html lang>` で決まり、その言語の表に key が無いときは、その key だけ `ja` の文を出して記録します）から
 `t(key)` で取ります（多言語化の土台。DUGOUTTOOLS.md §13）。静的なHTMLの
 文言は `data-i18n`（aria-label は `data-i18n-aria`、placeholder は
 `data-i18n-placeholder`）で指定し、起動時に表の値で上書きします。
