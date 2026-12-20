@@ -128,7 +128,14 @@
         'text.batBarrelOk': '投球軌道と重ね強いライナー',
         'badge.tacRelay': '外野・中継・ベースが一直線',
         'badge.fldInfieldLink': '捕球＋ベースカバー＋バックアップ同時連動',
-        'badge.posBackupMatrix': '送球の延長線上(10〜15m後ろ)へ走る'
+        'badge.posBackupMatrix': '送球の延長線上(10〜15m後ろ)へ走る',
+        'badge.posHalfway1': '1アウト3塁：中間守備',
+        'badge.posHalfway2': '正面強打→本塁／左右→一塁',
+        'symbol.front': '前',
+        'badge.posOutfieldDeep': '通常：深め(長打阻止)',
+        'badge.posOutfieldIn': '終盤1点勝負：前進守備',
+        'badge.tacBunt': '一・三・投が前進／二→一塁、遊→二塁カバー',
+        'badge.tac1st3rdRundown': '二塁側へ投げた瞬間にR3突入！'
       },
       en: {
         P: '1', C: '2', '1B': '3', '2B': '4', '3B': '5', SS: '6',
@@ -253,7 +260,14 @@
         'text.batBarrelOk': 'On pitch path: hard liner',
         'badge.tacRelay': 'OF, cutoff, base: one line',
         'badge.fldInfieldLink': 'Field + cover + back up, all at once',
-        'badge.posBackupMatrix': 'Run behind the throw line'
+        'badge.posBackupMatrix': 'Run behind the throw line',
+        'badge.posHalfway1': '1 out, R3: halfway',
+        'badge.posHalfway2': 'At you: home / Side: 1B',
+        'symbol.front': 'In',
+        'badge.posOutfieldDeep': 'Normal: deep, no doubles',
+        'badge.posOutfieldIn': 'Late, 1 run: play in',
+        'badge.tacBunt': 'Corners charge: 4 to 1B, 6 to 2B',
+        'badge.tac1st3rdRundown': 'Throw to 2B side: R3 goes!'
       }
     };
 
@@ -1279,8 +1293,8 @@
             ${player(200, 104, L('P'))} ${player(200, 168, L('C'))}
             ${player(254, 94, L('1B'), '#1E4E8C')} ${player(226, 74, L('2B'), '#1E4E8C')} ${player(174, 74, L('SS'), '#1E4E8C')} ${player(146, 94, L('3B'), '#1E4E8C')}
             <line x1="200" y1="104" x2="200" y2="150" stroke="#C93B3B" stroke-width="2" stroke-dasharray="3 2"/>
-            ${badge(318, 146, '1アウト3塁：中間守備', '#1E4E8C')}
-            ${badge(318, 164, '正面強打→本塁／左右→一塁', '#285C43')}
+            ${badge(318, 146, L('badge.posHalfway1'), '#1E4E8C')}
+            ${badge(318, 164, L('badge.posHalfway2'), '#285C43')}
           `;
           break;
 
@@ -1299,10 +1313,10 @@
         case 'pos-outfield':
           overlay = `
             ${player(105, 26, L('LF'), '#1E4E8C')} ${player(200, 16, L('CF'), '#1E4E8C')} ${player(295, 26, L('RF'), '#1E4E8C')}
-            ${player(124, 46, '前', '#C93B3B')} ${player(200, 38, '前', '#C93B3B')} ${player(276, 46, '前', '#C93B3B')}
+            ${player(124, 46, L('symbol.front'), '#C93B3B')} ${player(200, 38, L('symbol.front'), '#C93B3B')} ${player(276, 46, L('symbol.front'), '#C93B3B')}
             <line x1="200" y1="18" x2="200" y2="34" stroke="#C93B3B" stroke-width="2"/>
-            ${badge(86, 150, '通常：深め(長打阻止)', '#1E4E8C')}
-            ${badge(314, 150, '終盤1点勝負：前進守備', '#C93B3B')}
+            ${badge(86, 150, L('badge.posOutfieldDeep'), '#1E4E8C')}
+            ${badge(314, 150, L('badge.posOutfieldIn'), '#C93B3B')}
           `;
           break;
 
@@ -1346,7 +1360,7 @@
             ${player(268, 96, L('2B'), '#1E4E8C')} ${player(202, 54, L('SS'), '#1E4E8C')}
             <path d="M 234 62 L 266 92" stroke="#1E4E8C" stroke-width="2" stroke-dasharray="2 2"/>
             <path d="M 168 62 L 198 54" stroke="#1E4E8C" stroke-width="2" stroke-dasharray="2 2"/>
-            ${badge(200, 146, '一・三・投が前進／二→一塁、遊→二塁カバー', '#285C43')}
+            ${badge(200, 146, L('badge.tacBunt'), '#285C43')}
           `;
           break;
 
@@ -1414,7 +1428,7 @@
             ${player(124, 114, 'R3', '#C93B3B')}
             <line x1="130" y1="118" x2="192" y2="156" stroke="#C93B3B" stroke-width="3"/>
             <polygon points="189,158 197,159 194,152" fill="#C93B3B"/>
-            ${badge(296, 154, '二塁側へ投げた瞬間にR3突入！', '#C93B3B')}
+            ${badge(296, 154, L('badge.tac1st3rdRundown'), '#C93B3B')}
           `;
           break;
 
@@ -1731,5 +1745,6 @@ window.BD_DIAGRAM_LABELED_TYPES = [
   'pit-fastball-path', 'pit-sinker-path',
   'pit-overhand-tilt', 'pit-underhand-tilt',
   'pos-third-cover', 'pos-catcher-backup', 'fld-outfield-fly',
-  'bat-bunt-direction', 'run-lead-2b3b', 'run-slide', 'pos-backup-matrix'
+  'bat-bunt-direction', 'run-lead-2b3b', 'run-slide', 'pos-backup-matrix',
+  'pos-halfway', 'pos-outfield', 'tac-bunt', 'tac-1st3rd-rundown'
 ];

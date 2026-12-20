@@ -723,7 +723,7 @@ window.BD_TERMS_EN = {
     title: 'Center fielder cover and outfield teamwork (Senta no kaba to gaiya no renkei)',
     symptoms: ['You do not know how the center fielder covers', 'Outfielders nearly collide in the gaps', 'Nobody is there when a throw to second base goes wild'],
     translation: 'The center fielder runs behind the outfielders on both sides, covers behind a throw to second base, and uses their voice to line up the depth of the whole outfield and who catches the ball.',
-    note: 'For the left fielder and right fielder splits, see "Left fielder cover and backup" and "Right fielder cover and backup".',
+    note: 'For outfield depth decisions, see "Outfield depth and playing in". For the left fielder and right fielder splits, see "Left fielder cover and backup" and "Right fielder cover and backup".',
     why: [
       '[Run behind both sides] On a ball to the left-center or right-center gap, run behind the player catching it and stop the next advance if the ball gets past. When you catch it yourself, call out early to show it is yours.',
       '[Behind a throw to second base] When the ball comes to second base on a steal or a throw from the infield, the center fielder moves onto the line behind second base. Stopping a wild throw can keep the runner from going to third.',
@@ -773,7 +773,7 @@ window.BD_TERMS_EN = {
     title: 'Third baseman cover: third, cutoff home, after bunts (Sado no kaba)',
     symptoms: ['You do not know how the third baseman covers', 'Nobody takes the cutoff on a throw from left-center', 'Third base is empty after a bunt play'],
     translation: 'When the third baseman is not fielding the ball, they switch by situation between taking the cutoff on a throw home from left field or left-center, covering third base, and guarding the empty third base after coming in for a bunt.',
-    note: 'For the shortstop side of the split, see "Shortstop cover: second, third, and cutoff".',
+    note: 'For the whole infield on an outfield fly, see "Infield movement on an outfield fly". For the shortstop side of the split, see "Shortstop cover: second, third, and cutoff".',
     why: [
       '[Cutoff on a throw home] On a throw home from left field or left-center, the third baseman gets on the straight line between the outfielder and home plate. The shortstop covers the empty third base. From center field, right-center, or right field, the first baseman often takes the cutoff, and then the third baseman stays at third base. Team rules may change this, so check beforehand. Cut or let go follows the voice of the catcher.',
       '[When a throw comes to third base] On a throw to third base from left field or left-center, the shortstop takes the cutoff and the third baseman takes it at third base. Get to the base a little before the throw arrives, set up on the infield side of the base (the fair side), and do not block the runner path.',
@@ -823,7 +823,7 @@ window.BD_TERMS_EN = {
     title: 'Catching outfield flies (Gaiya no furai no torikata)',
     symptoms: ['A slow first step on an outfield fly', 'Backing up facing in and dropping the fly', 'Outfielders call over each other and nearly collide'],
     translation: 'On an outfield fly, turn with a first step that opens your body toward the ball (a drop step), do not back up facing in, and run straight to where the ball will land and catch it. On a far ball, take your eyes off it once, run, and look for the ball again at the end.',
-    note: 'For center fielder cover and calling, see "Center fielder cover and outfield teamwork".',
+    note: 'For outfield depth and positioning, see "Outfield depth and playing in". For center fielder cover and calling, see "Center fielder cover and outfield teamwork".',
     why: [
       '[Open your body with the first step] On a ball over your head or behind you, step back with the foot on the side the ball is going and open your body (a drop step), turn sideways, and start running. Backing up facing in is slow, and your feet can tangle and trip you. On a ball in front, just run forward.',
       '[On a far ball, take your eyes off it] When the landing spot is far, do not keep watching the ball and side-step. Take your eyes off it once and run straight toward where it will land. As you get close, look for the ball again and match the spot in the last few steps. Before taking your eyes off it, judge the direction and distance.',
@@ -848,7 +848,7 @@ window.BD_TERMS_EN = {
     title: 'Outfield throws and the crow hop (Gaiya no henkyu, kuro hoppu)',
     symptoms: ['Momentum does not carry into the throw from the outfield', 'You stop after the catch, then throw, so the throw is late', 'High, looping throws do not go through the cutoff'],
     translation: 'After catching the ball in the outfield, use a small hop that brings your back foot (the throwing-side foot) forward (a crow hop) to carry your running momentum into the throw without stopping. Throw it low and hard, through the cutoff.',
-    note: 'For the cutoff line and cut or let go, see "The cutoff line: cut it or let it through" and "The cutoff play: cut it or let it through".',
+    note: 'For choosing where to throw, see "Outfield throw choice with a runner on second". For the cutoff line and cut or let go, see "The cutoff line: cut it or let it through" and "The cutoff play: cut it or let it through".',
     why: [
       '[Do not stop your momentum] Keep moving forward with the catch, and with a small hop that brings your back foot (the throwing-side foot) forward, line your body up with the target. Stopping and throwing again loses both time and momentum. There is no need to jump big. Keep it small and low.',
       '[Throw it low, through the cutoff] Do not loop the throw high. Make it a low throw that passes over the head of the cutoff player. A height where the cutoff player can choose to cut it or let it through is the guide. The target is the cutoff line, more than the base itself.',
@@ -867,5 +867,294 @@ window.BD_TERMS_EN = {
       reps: '6 times',
       goal: 'Do not stop your momentum, and throw accurately to the chest height of the cutoff role. That is a pass.'
     }
+  },
+  'pos-002': {
+    title: 'Halfway infield: the aim and the risk (Chukan shubi, hafuwei no nerai to risuku)',
+    symptoms: ['You do not know how to defend with one out, runner on third', 'Playing in, the ball goes over your head', 'At normal depth, you cannot throw home and give up a run'],
+    translation: 'Mainly with one out and a runner on third (or the bases loaded), the infielders stand halfway between normal depth and playing in, about 3 to 4 meters in front of normal depth. On a hard grounder they throw home; on a slow grounder they do not force it and take the out at first base. It is a balanced shape.',
+    why: [
+      '[Playing all the way in is too risky] When everyone comes in to the edge of the grass, a slightly hard-hit ball gets past before anyone can react. It goes through the holes and leads to a big inning.',
+      '[Early and middle innings: one run is often OK] From the 1st to the 5th inning, in a tie game or down by one, giving up one run but adding an out and stopping a big inning wins more often. Play all the way in only in a late walk-off situation.'
+    ],
+    misconception: 'The worst failure is standing halfway, then panicking when the ball is hit and throwing home off balance. Decide before the ball is hit: only a hard grounder right at you goes home; anything else goes to first base (or for the double play) without hesitation.',
+    drill: {
+      name: 'One out, runner on third: hit-reading simulation',
+      steps: [
+        'The four infielders stand 3 to 4 big steps in front of normal depth (the halfway spot).',
+        'Before the ball is hit, call it out: "Hard grounder right at me: home! Pulled to the side: first base (or the double play at second)!"',
+        'Take fungoes at random: a hard grounder right at you, a grounder in the hole, and a slow roller. Switch the throw target without hesitation.'
+      ],
+      reps: '10 balls at each position',
+      goal: 'No hesitation the moment you catch it: home if it is right at you, an accurate throw to first if it is to the side. That is a pass.'
+    },
+    diagramCaption: '[One out, runner on third] Stand 3 to 4 meters in front of normal depth (halfway). Throw home only on a hard ball right at you; on a ball to the side, take the sure out at first base.'
+  },
+  'pos-004': {
+    title: 'Outfield depth and playing in (Gaiya no fukasa to zenshin shubi)',
+    symptoms: ['Balls go over the heads of the outfielders too easily', 'On a single, the runner from first goes all the way to third', 'Runs score on tag-ups'],
+    translation: 'The standard for deciding, by the power of the hitter, the inning, the score, and where the runners are, whether the outfielders play back (guarding against extra bases) or come in (stopping advances and runs on a single).',
+    why: [
+      '[The big rule: over your head is the end] An infield hit stops at first base, but a ball over an outfielder head becomes a double or triple and runs score at once. The basic rule is: when in doubt, play back (no doubles).',
+      '[Two exceptions for playing in] Come in boldly only in two spots: late in a tie game or a one-run game with two outs and a runner on second (one single ends it or takes the lead), and with one out and a runner on third, where a shallow fly lets you throw out the tag-up at home.'
+    ],
+    theoryCompare: {
+      traditional: 'Players were often told: outfielders always charge in at full speed and catch it on one hop; playing back is timid defense.',
+      modern: 'The data says balls over the heads of the outfielders (extra-base hits) are the biggest cause of runs. In modern baseball, outside late one-run spots, the rule is to play deep, take away extra bases, and accept singles (no-doubles defense).',
+      verdict: 'Early and middle innings, play deep and stop extra bases. Switch to playing in only when the next run decides the game, such as late with two outs and a runner on second, or one out and a runner on third.'
+    },
+    misconception: 'When outfielders play in, running back while facing in is very hard. Playing in means accepting it: if the ball goes over your head, give up on it, and in exchange catch the liner in front on the fly. You need that resolve.',
+    drill: {
+      name: 'Outfield three: call out the depth by inning and count',
+      steps: [
+        'At the start of the inning, and the moment a runner gets on, the center fielder leads and calls to the left fielder and right fielder.',
+        'Share the plan out loud: "Two outs, runner on second, a single scores the run, so 3 steps in!" "Late with a lead, guard extra bases, play back!"',
+        'When the ball is hit, the two outfielders who are not catching it always sprint behind it to back up.'
+      ],
+      reps: 'Every pitch in game-style practice and sheet fungoes',
+      goal: 'The three outfielders do not stand at uneven depths, and move in and out together with one plan. That is a pass.'
+    },
+    diagramCaption: '[Outfield depth shift] Normally, and with a lead, play deep and stop extra bases and balls over your head. Play in only in one-run spots, such as late with two outs and a runner on second, or one out and a runner on third.'
+  },
+  'pos-008': {
+    title: 'Calling the infield in: in, out, or halfway (Zenshin shubi no shiji)',
+    symptoms: ['You cannot decide whether to bring the infield in', 'You do not know who gives the playing-in call', 'With one out and a runner on third, you cannot decide whether to bring the infield in'],
+    translation: 'Look at the score, the inning, the out count, the hitter, and the shape of the pitches, and decide before the pitch whether the infield plays in, stays back, or stands halfway. The catcher or the bench passes the call to the whole infield.',
+    note: 'That is a different topic from the catcher coming forward into a ready position.',
+    why: [
+      '[When to come in] With one out and a runner on third, or the bases loaded, when you want to field a grounder and throw the runner out at home. Late in a tie game or a one-run game, when you cannot give up a run, when the hitter is weak or hits many grounders, and when the pitcher gets ground balls easily, the reasons to come in get stronger.',
+      '[When to stay back] Early in the game, or with a lead, put one out ahead of one run. With two outs, against a strong hitter who may hit it hard, and when the double play comes first, normal depth is often better. If the infield throws home are shaky, or the ground is wet and hops are hard to read, do not force the infield in.',
+      '[When in doubt, halfway] When you cannot decide between in and back, halfway between normal depth and playing in is also a choice. Decide that only a hard grounder right at you goes home, and a ball to the side goes to first base. That makes a big inning less likely.',
+      '[Decide how to pass the call, too] Before the pitch, pass it to the whole infield by voice and sign. Decide the throw order too, such as: home first, first base if home will not work. The playing-in call can come from the bench, not only the catcher, so decide as a team how the sign is given.'
+    ],
+    misconception: 'Bringing everyone in every time a runner is on third lets hard grounders through the infield, and one run becomes a big inning. Playing in is a trade: stop one run, and widen the holes for hits. Look at the score and inning, and first decide how much that one run matters.',
+    drill: {
+      name: 'Situation cards: in, out, or halfway',
+      steps: [
+        'Make 8 situation cards with the inning, score, out count, runners, and hitter strength.',
+        'The caller (the catcher role or bench role) reads a card and calls the choice out loud: in, out, or halfway.',
+        'The infield roles walk to that depth and call out the throw target, such as: home first, first base if home will not work.',
+        'When you check the answers, confirm together which came first: stopping one run, or taking an out.'
+      ],
+      reps: '8 situation cards',
+      goal: 'Decide the shape and the throw target before the pitch, pass the call, and the whole infield stands with one plan. That is a pass.'
+    }
+  },
+  'pos-009': {
+    title: 'Outfield depth when the infield is in (Naiya ga zenshin shubi no toki no gaiya)',
+    symptoms: ['You do not know what the outfield does when the infield plays in', 'You do not know how to handle a ball over the infielders heads', 'You do not know who takes the cutoff on a throw home from the outfield'],
+    translation: 'Outfield depth is decided apart from the infield, by whether a runner is on second and by the out count. A runner on third scores on a single no matter how deep the outfield plays, so the reasons for the outfield to come in are two: catch a shallow fly, and keep the runner on second from scoring on a single.',
+    note: 'For the general call on outfield depth itself, see "Outfield depth and playing in".',
+    why: [
+      '[Two reasons to come in] With zero or one out, come in far enough to catch a shallow fly or a bloop for an out, and to throw home on a tag-up. If a runner is also on second, come in so that runner does not score on a single either. With only a runner on third, the one run on a single cannot be stopped even if the outfield comes in, so come in only a little.',
+      '[Balls over the infield, and through the holes] When the infield comes in, more balls go over their heads and through the holes beside them. The outfield goes straight to the ball, catches it early, and puts stopping the runners at the next base first. The players not catching it run to cover behind the throw target.',
+      '[The throw home and the cutoff] On a throw home from the outfield, the cutoff player gets on the straight line between the outfielder and home plate. The voice of the catcher decides: cut it (stop it at the cutoff) or let it through (all the way home). So the outfielder throws low and straight, over the cutoff player head.',
+      '[Line up the depth, all three] If the left fielder, center fielder, and right fielder stand at uneven depths, balls get through the gaps more easily. Line up the depth on the catcher call or the center fielder voice. When the out count or runners change, decide the depth again by the runner on second and the out count, not by the infield shape.'
+    ],
+    misconception: 'Do not decide it as: infield in, so outfield in too. A runner on third scores on a single, so the outfield coming in cannot stop that one run. Come in when you want to catch a shallow fly, and when you want to stop the runner on second from scoring. A ball over your head becomes extra bases, so against a strong hitter, come in only a little.',
+    drill: {
+      name: 'Situation cards: outfield depth by the runner on second and the out count',
+      steps: [
+        'Make situation cards with the infield shape (in, halfway, normal), the inning, score, out count, and runners.',
+        'The catcher role passes the infield shape, and the three outfielders walk to the depth they decided by the runner on second and the out count.',
+        'Picture a ball over the infield heads, and call out the jobs: who catches it, who takes the cutoff, and who covers behind.',
+        'On cards where the out count or runners change, check that the outfield depth is decided again.'
+      ],
+      reps: '6 situation cards',
+      goal: 'Look at the runner on second and the out count, and the three outfielders decide their depth and throw jobs. That is a pass.'
+    }
+  },
+  'pos-018': {
+    title: 'Infield spots with a runner on second (Nirui sosha no toki no naiya no ichi)',
+    symptoms: ['With a runner on second, you do not know where the infield stands', 'Grounders let the runner on second move to third', 'Singles let the runner on second score'],
+    translation: 'With only a runner on second, the infield does not all come in as it does with a runner on third. Normal depth is the base, and the infield stops the ball. The spots that keep a single from scoring the run are made mainly by the outfield coming in.',
+    note: 'For why and how far the outfield comes in, see "Outfield depth when the infield is in".',
+    why: [
+      '[Zero or one out: stop the advance] On a grounder to the third-base side, the third baseman and shortstop stop the ball in front, watch the runner on second start, then throw to first base. On a grounder to the first-base side, the runner on second moves to third easily, so first get the batter out, and do not let a forced throw to third move the runner even further.',
+      '[The middle infielders do not stick to the base] With no runner on first, the first baseman leaves the base and widens the range. The second baseman and shortstop shift a little toward second base and watch the lead, but waiting on the base lets balls through on both sides. Go in for a pickoff only when there is a sign.',
+      '[Two outs: get the batter out] With two outs, a grounder thrown to first base for the out ends the inning. Instead of coming in and narrowing the range, play at normal depth or a little deep, get in front of the ball, and throw surely to first base. Whether the runner on second scores on a single is stopped by outfield depth and the throw in.',
+      '[The infield on a single] If the ball gets to the outfield, split into the cutoff on the hit side and cover at each base. When the throw comes home, the voice of the catcher decides cut or let go, and be ready for the batter-runner going to second, too.'
+    ],
+    misconception: 'A runner on second does not mean the whole infield comes in. Coming in lets grounders through the holes, and a single scores the runner on second more easily. Split the jobs: the infield stops the ball, and the outfield comes in to spots where a shallow single does not score the run.',
+    drill: {
+      name: 'Situation cards: the infield with a runner on second',
+      steps: [
+        'Make situation cards with the out count, the grounder direction, and the speed of the runner on second.',
+        'The four infielders read a card and call out where they stand and where the grounder throw goes.',
+        'Picture grounders to the third-base side and the first-base side, and check the job of watching the runner on second and the job of throwing to first base.',
+        'On a two-out card, check that the call is to stay at normal depth and get the batter out.'
+      ],
+      reps: '8 situation cards',
+      goal: 'Change the spots and throw target by the out count, and think about the runner advance and the batter out apart from each other. That is a pass.'
+    },
+    diagramCaption: 'With only a runner on second, the infield plays at normal depth as the base and stops the ball. The first baseman leaves the base, and the middle infielders shift a little toward second base.'
+  },
+  'pos-019': {
+    title: 'Infield movement on an outfield fly (Gaiya furai no toki no naiya no ugoki)',
+    symptoms: ['On an outfield fly, every infielder chases the ball', 'On a tag-up, nobody takes the cutoff on the throw home', 'When an outfield fly drops, a base is empty'],
+    translation: 'When an outfield fly goes up, the infielders do not all chase the ball. They split into the cutoff for a throw to third base, base cover, and readiness for the throw home.',
+    note: 'For outfield depth, see "Outfield depth and playing in". For the cutoff line and cut or let go, see "The cutoff line: cut it or let it through".',
+    why: [
+      '[The cutoff and bases on a throw to third] On a fly to left-center or left field, if the throw goes to third base, the shortstop goes out for the cutoff and the second baseman goes to second base. On a fly to right-center or right field, throwing to third base, the shortstop takes the cutoff and the second baseman goes to second base. With a runner on third, throwing home, the cutoff job changes. The outfielder call comes first for catching it, and infielders chase only shallow balls. Team rules may change this, so check beforehand.',
+      '[With a runner on third] With zero or one out, the runner on third gets ready to tag up. When that runner leaves third on the tag-up, on a throw home from left field or left-center, the third baseman takes the cutoff and the shortstop goes around to third base. From center field, right-center, or right field, the first baseman takes the cutoff. The catcher waits at home plate and calls cut or let go by voice. The pitcher goes behind the throw home. Team rules may change this, so check beforehand.',
+      '[Be ready if it drops] If the fly drops, the runners advance. With base cover set, there is a throw target to stop them at the next base. If everyone runs to the outfield, there is nowhere to throw when the ball is not caught.',
+      '[Two outs changes it] With two outs, catching the fly ends the inning, so no tag-up readiness is needed. If it drops, the runners advance, so infielders keep base cover and the cutoff, and move to the next job after hearing the catch call.'
+    ],
+    misconception: 'On an outfield fly, the infield job is not gathering under the ball. Catching it is mainly the outfielder job, and infielders build the cutoff for the throw in and base cover. The other way around, on a shallow fly the outfielder cannot reach, the near infielder calls out and goes to catch it.',
+    drill: {
+      name: 'Situation cards: the infield on an outfield fly',
+      steps: [
+        'Make situation cards with the hit direction, out count, and runner positions.',
+        'The four infielders, the pitcher, and the catcher call out the jobs: cutoff, base cover, and cover behind.',
+        'Check that you can say the next throw target both when the fly is caught and when it drops.',
+        'On a card with a runner on third, check the throw in on the tag-up and the job behind home plate.'
+      ],
+      reps: '8 situation cards',
+      goal: 'Look at the hit direction and runners, and the whole infield splits into cutoff and base cover. That is a pass.'
+    },
+    diagramCaption: 'On a fly to left-center, the center fielder catches it. When the runner on third tags up, the third baseman gets on the cutoff line to home, the shortstop goes to third base, and the second baseman goes to second base.'
+  },
+  'pos-020': {
+    title: 'Outfield throw choice with a runner on second (Sosha nirui no gaiya no henkyusaki)',
+    symptoms: ['On a single with a runner on second, you do not know where the outfield throws', 'Throwing home lets the batter-runner go to second', 'A late throw in lets the runner on second score'],
+    translation: 'On a single to the outfield with a runner on second, the outfielder checks whether the runner can be thrown out at home and sends a low throw through the cutoff. When the runner cannot be thrown out, throw to second base and keep the batter-runner at first base. Cut or let go is decided by the voice of the catcher.',
+    note: 'For the outfield coming-in spots, see "Outfield depth when the infield is in". For the cutoff line, see "The cutoff line: cut it or let it through".',
+    why: [
+      '[Zero or one out: can you get the runner at home] On a shallow single the outfielder comes in and catches, throw low to home. On a deep ball, or when the catch is late, forcing a throw home lets the runner on second score and the batter-runner go to second, too. Then cut it at the cutoff, throw to second base, and keep the batter-runner at first base.',
+      '[Two outs: stop the next advance] With two outs, the runner on second runs with the hit, so a single often scores the run. When the chance of throwing the runner out at home is small, throw back to second base and keep the batter-runner at first base. It is the call that does not add a runner who scores on the next single.',
+      '[When the runner stops at third] If the runner on second stops at third, throwing to third base means nothing. In that time, the batter-runner goes to second. The outfielder throws back to second base and keeps the batter-runner at first base.',
+      '[Throw low, over the cutoff] A looping throw can neither be cut nor let through. The outfielder throws low, over the cutoff player head, and the catcher watches the runner speed and the batter-runner spot and calls cut or let go early.'
+    ],
+    misconception: 'On a single with a runner on second, the throw does not always go home. A throw home that cannot get the runner gives up one run and moves the batter-runner to second. The other way around, hesitating on a shallow single and throwing to third gives up a run you could have stopped. Throwing to third at a runner stopping at third lets the batter-runner go to second. Decide by how fast the catch is and how fast the runner is.',
+    drill: {
+      name: 'Situation cards: the outfield throw target',
+      steps: [
+        'Make situation cards with the out count, hit depth, speed of the runner on second, and score.',
+        'The outfielder role reads a card and calls out the throw: home, or second base.',
+        'The catcher role calls out early: cut it at the cutoff, or let it through.',
+        'Check together how far the batter-runner goes, and decide the throw target again.'
+      ],
+      reps: '8 situation cards',
+      goal: 'Look at the out count and how fast the catch is, and split the spots where you go for home from the spots where you stop the next advance. That is a pass.'
+    },
+    diagramCaption: 'On a single to right field, the right fielder sends a low throw through the first baseman cutoff. Whether the runner can be thrown out at home switches on the voice of the catcher. When the runner cannot be thrown out, throw to second base and keep the batter-runner at first base.'
+  },
+  'tac-001': {
+    title: 'Bunt shift: charge and base cover (Banto shifuto)',
+    symptoms: ['Bunt plays always turn into a scramble', 'First base or third base cover is wide open', 'You could get the out at second, but throw to first base', 'You do not know how bunt defense moves'],
+    translation: 'In a spot where a sacrifice bunt is expected, split the jobs fully before the pitch: who goes to field the ball (charge), and who goes to which base (cover). It is a defensive rotation.',
+    why: [
+      '[If everyone chases the ball, the bases are empty] If the first baseman and third baseman both charge in at once, first base and third base are both empty, and there is nowhere to throw.',
+      '[The two basic rotations] One is the attacking shift: the first baseman and third baseman both charge, the second baseman covers first base, and the shortstop covers second base (third base if the runner is on second). The other is the safe shift: the first baseman stays at the base, and the third baseman, pitcher, and catcher field it.'
+    ],
+    misconception: 'The biggest mistake is catching the bunt, then wondering where to throw. Before the pitch, the catcher gives the call: sure out at first, or go for second. The player who catches it throws to that base without hesitation.',
+    drill: {
+      name: 'Infield bunt roll: base-cover rotation',
+      steps: [
+        'Picture a runner on first. The first baseman, third baseman, pitcher, catcher, second baseman, and shortstop take normal spots.',
+        'The fungo hitter rolls bunts to the third-base side, the first-base side, and in front of the pitcher.',
+        'When the first baseman and third baseman dash in, the second baseman sprints to first base and the shortstop to second base, and the catcher shouts the throw target: first, or second.'
+      ],
+      reps: '5 balls each course, 2 sets',
+      goal: 'Nobody is late covering a base, and the throw is done within 1.5 seconds of the catch. That is OK.'
+    },
+    diagramCaption: '[Bunt shift, runner on first] The first baseman, third baseman, and pitcher charge in. At the same time, the second baseman sprints to cover first base and the shortstop to cover second base.'
+  },
+  'tac-010': {
+    title: 'First and third: when the runner on third goes (Ichisanrui no hasami to sanrui sosha no handan)',
+    symptoms: ['When the runner on first is caught in a rundown, you do not know when to break for home', 'The runner on third is tagged out at home', 'A first-and-third rundown ends with no runs'],
+    translation: 'When the runner on first is caught between first and second base, the runner on third takes a big secondary lead and waits. Break for home at full speed when the ball is thrown to the second-base side (the moment it moves farthest from the catcher and home), and the back of the fielder is turned to third base and home.',
+    why: [
+      '[The moment the throw home is longest and slowest] When the defense in the rundown between first and second throws to the fielder on the second-base side, the ball moves to the spot farthest from home plate. That fielder also catches it facing first base, with their back to third base, so turning and throwing home loses 0.8 to 1.0 seconds.',
+      '[The wrong timing: a throw to the first-base side or pitcher side] Start when the ball comes back to the first-base side, or to the cutoff near the mound, and the distance is short and the fielder faces you, so you are thrown out at home easily.'
+    ],
+    misconception: 'Waiting to run just before the runner on first is put out does not work. Right after the tag, the defense faces home and can throw at once, so you are out. Aim not at the out moment, but at the ball in the air toward second base, or the moment the back of the second-base-side fielder is turned. With two outs, it is a timing play: if your foot touches home plate before the runner on first is tagged out, the run counts. So break with even less hesitation.',
+    drill: {
+      name: 'First and third rundown: start on the throw to second',
+      steps: [
+        'Set up a runner on first, a runner on third, and the defense. The runner on first gets caught between first and second on purpose, on a pickoff or a delayed steal.',
+        'The runner on third takes a lead of 4 to 5 steps from third base, outside the foul line, and watches only the ball spot and which way the fielders face.',
+        'The moment the ball is thrown from the first-base side to the second-base side, start and sprint home, or slide.'
+      ],
+      reps: '6 times, 2 sets',
+      goal: 'Wait while the ball is on the first-base side, and start without hesitation the moment it is thrown to the second-base side, and score. That is perfect.'
+    },
+    source: 'Source: Official Baseball Rules 5.08(a) and its exception (if the third out is a force out or the like, no run scores). This card play is a tag out, not a force out, so touching home first makes the run count. Checked 2026-12-14. Watch for tournament-specific rules too.',
+    diagramCaption: '[Runner on third in a first-and-third rundown] Break for home the moment the ball is thrown to the second-base side and the back of the fielder is turned to third base. Wait while the ball comes back to the first-base side.'
+  },
+  'tac-015': {
+    title: 'Bases loaded defense: outs first early (Manrui no toki no shubi)',
+    symptoms: ['With the bases loaded, you cannot decide whether the infield comes in', 'On a bases-loaded grounder, throwing home lets everyone reach safely', 'You do not know whether to go for the double play with the bases loaded'],
+    translation: 'Early in the game with the bases loaded, the infield does not all come in. From halfway to normal depth, sure outs come first. Throw home only on a grounder that can get the runner at home. On a grounder that cannot beat the runner home, take the sure out at second base or first base. With zero or one out, go for the double play, too.',
+    note: 'For the call on bringing the infield in, see "Calling the infield in: in, out, or halfway".',
+    why: [
+      '[Early: outs before one run] Early in the game, or with a lead, coming in with the bases loaded and giving up a single scores two runs. Put the infield from halfway to normal depth. On a grounder right at you, throw home. On a grounder that cannot beat the runner home, take the sure out at second base or first base. With zero or one out, go for the double play, too.',
+      '[Choosing the double play with one out] Catch a hard grounder right at you, and you can throw home, then to first base for the double play. On a slow grounder, or a grounder to the side, where the throw home is late, go second base to first base for the double play and end the inning. The third out is a force out, so even if the runner on third touched home first, no run counts. Do not hesitate and lose both.',
+      '[Zero outs: do not rush the throw home] With zero outs, one out at home still leaves the bases loaded. If the catch is messy, do not force a throw home. Take the sure out at a base you can get, second base or first base. Throw home only when it is fast enough for the catcher to wait at the base.',
+      '[Two outs: the nearest out] With two outs, a force out at any base ends the inning. The infield plays at normal depth or a little deep and widens the range. The third baseman steps on third base, a grounder near second base goes to second base, and so on: take the out at the nearest base.'
+    ],
+    misconception: 'Bases loaded does not always mean the whole infield comes in. Coming in early lets a grounder through the holes and scores two runs. The other way around, late in a tie game or a one-run game, the call to come in and stop one run gets stronger. Change it by the inning and score.',
+    drill: {
+      name: 'Situation cards: bases loaded defense',
+      steps: [
+        'Make situation cards with the inning, score, out count, and grounder strength and direction.',
+        'The catcher role calls out the infield depth and the throw order for a grounder.',
+        'The infield roles walk to that depth and say where they throw: home, first base, or second base.',
+        'On a messy-catch card, check that the throw switches to second base or first base instead of forcing it home.'
+      ],
+      reps: '8 situation cards',
+      goal: 'Look at the inning, score, and out count, and line up the infield depth and throw target before the pitch. That is a pass.'
+    },
+    source: 'Source: Official Baseball Rules 5.08(a) and its exception (if the third out is a force out or the like, no run scores). Checked 2026-12-19. Watch for tournament-specific rules too.',
+    diagramCaption: 'Early with the bases loaded, the infield plays from halfway to normal depth and sure outs come first. Throw home on a grounder that can get the runner at home. On a grounder that cannot beat the runner home, throw to second base or first base.'
+  },
+  'tac-016': {
+    title: 'Bunt defense with no outs, runner on first (Mushi ichirui no banto shubi no buntan)',
+    symptoms: ['On a bunt with no outs and a runner on first, the first baseman, third baseman, and pitcher overlap', 'You catch the bunt, but the throw target is empty', 'On a bunt you could get the out at second, you throw to first base'],
+    translation: 'On a bunt with no outs and a runner on first, decide before the pitch who fields it and who goes to the bases. Go for second base only when a hard bunt is caught early. On a weak bunt, or when in doubt, take the sure out at first base.',
+    note: 'For the general bunt defense shape, see "Bunt shift: charge and base cover".',
+    why: [
+      '[Decide one shape before the pitch] In the shape where both corners come in, the second baseman goes to first base and the shortstop goes to second base. In the shape where the first baseman stays at the base, the third baseman, pitcher, and catcher field it, and the second baseman goes to second base. Either way, the player fielding it and the players going to bases do not overlap.',
+      '[The fielder changes with the direction] To the third-base side, the third baseman fields it. In front of the pitcher, the pitcher fields it. To the first-base side, the first baseman or pitcher fields it. The corner not fielding it goes back to their base. The catcher handles a weak bunt in front of home plate and calls the throw target by voice.',
+      '[When to go for second base] When the bunt rolls hard to the third-base side or in front of the pitcher, and the fielder catches it early facing forward, the runner on first can be thrown out at second base. When it rolls weakly, drifts to the first-base side, or the catch is messy, throw to first base and take one sure out.',
+      '[No outs: avoid everyone safe] A late throw to second base makes it no outs, runners on first and second, and leads to a big inning. With no outs and a runner on first, the base call is to take one out and make it one out, runner on second. Go for second base only when the conditions line up.'
+    ],
+    misconception: 'If everyone runs to the ball after the bunt rolls, the bases are empty. The other way around, if everyone stays at the bases, nobody catches a weak bunt. Split who fields it and who goes to the bases before the pitch, and only the fielder for that direction comes in.',
+    drill: {
+      name: 'Situation cards: bunt jobs, no outs, runner on first',
+      steps: [
+        'Make situation cards with the bunt direction and strength, and the fielder body position.',
+        'The infield, pitcher, and catcher call out who fields it, who goes to the bases, and the throw target.',
+        'Walk to the real spots and check that no base is empty.',
+        'Split the cards that go for second base from the cards that take the sure out at first base, and check that you can say why.'
+      ],
+      reps: '8 situation cards',
+      goal: 'Look at the bunt direction and strength, and decide who fields it, who goes to the bases, and the throw target without hesitation. That is a pass.'
+    },
+    diagramCaption: 'In the shape where both corners come in, the second baseman goes to first base and the shortstop goes to second base. Go for second base only when a hard bunt is caught early.'
+  },
+  'tac-017': {
+    title: 'First and third: throw to second or not (Ichisanrui no nirui sokyu no handan)',
+    symptoms: ['With runners on first and third, the catcher cannot decide whether to throw to second base', 'Throwing to second base lets the runner on third score', 'You cannot stop the runner on first from stealing'],
+    translation: 'With runners on first and third, when the runner on first goes, the catcher follows the sign decided before the pitch and picks one: throw all the way to second base, have it cut in front of second base, or not throw and watch the runner on third.',
+    note: 'For the runner on third call when the runner on first is caught in a rundown, see "First and third: when the runner on third goes".',
+    why: [
+      '[Close game, zero or one out: protect the one run] Late in a tie game or a one-run game, even if the runner reaches second base, keeping the runner on third from scoring comes first. The catcher fakes a throw and watches the runner on third, or throws low to the cutoff in front of second base, and switches to home or third base if the runner on third breaks out.',
+      '[When to throw all the way] Early with a lead, a slow runner on first, a fast and accurate catcher throw, and a runner on third who is unlikely to break for home: then throw all the way to second base and go for the out. When the pitch is low and away and hard to catch, do not force the throw. Hold the ball.',
+      '[Two outs: a race] With two outs, if the runner on third touches home before the runner on first is tagged out at second base, the run counts. Throw all the way only when the catcher throw and the tag at second base look fast enough. If the runner on third reaches home first, do not throw.',
+      '[Decide the sign and cutoff first] Decide before the pitch who goes to second base, who cuts it in front of second base, and who goes back to third base. If the infield moves after the catcher throws, it is too late for the runner on third start.'
+    ],
+    misconception: 'When the runner on first goes, the catcher does not always throw to second base. In a close game, the one run from third base is heavy, and letting the runner reach second base is a real call. The other way around, never throwing with a lead lets the runner on first reach second base easily. Change it by the score and out count.',
+    drill: {
+      name: 'Situation cards: the catcher throw to second base',
+      steps: [
+        'Make situation cards with the inning, score, out count, runner speed, and pitch spot.',
+        'The catcher role reads a card and calls out the choice: throw all the way, have it cut, or do not throw.',
+        'The infield calls out and checks the jobs: who goes to second base, who cuts it, and who goes back to third base.',
+        'On a card where the runner on third breaks for home, check that you can say the switch throw target.'
+      ],
+      reps: '8 situation cards',
+      goal: 'Look at the score, out count, and runner speed, and the catcher decides the throw before the pitch. That is a pass.'
+    },
+    diagramCaption: 'In a close game, the catcher does not throw all the way to second base. Throw low to the cutoff in front of second base, or fake a throw and watch the runner on third. Decide whether to throw before the pitch.'
   }
 };
