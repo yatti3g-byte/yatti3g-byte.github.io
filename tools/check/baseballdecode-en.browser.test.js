@@ -49,6 +49,16 @@ test("BaseballDecode English page shows only the 12 translated terms, in English
         ids: WORDS_DATA.map((w) => w.id).sort(),
         titles: WORDS_DATA.map((w) => w.title),
         symptoms: WORDS_DATA.flatMap((w) => w.symptoms),
+        enTexts: (() => {
+          const out = [];
+          const walk = (v) => {
+            if (typeof v === "string") out.push(v);
+            else if (Array.isArray(v)) v.forEach(walk);
+            else if (v && typeof v === "object") Object.values(v).forEach(walk);
+          };
+          walk(window.BD_TERMS_EN);
+          return out;
+        })(),
         badge: document.getElementById("total-count-badge").textContent,
         uiKeysJa: Object.keys(window.BD_UI_STRINGS.ja).sort(),
         uiKeysEn: Object.keys(window.BD_UI_STRINGS.en).sort(),
@@ -87,6 +97,9 @@ test("BaseballDecode English page shows only the 12 translated terms, in English
       }
       for (const symptom of data.symptoms) {
         assert.ok(!/\bpain\b|\bhurt\b/i.test(symptom), "symptoms に痛みの言葉があります: " + symptom);
+      }
+      for (const text of data.enTexts) {
+        assert.ok(!/shuuto/i.test(text), "英語の文に shuuto が残っています: " + text);
       }
       assert.equal(data.coachSyncHidden, true, "CoachSync のボタンが出ています");
       assert.equal(data.tapScorebookHidden, true, "TapScorebook のリンクが出ています");

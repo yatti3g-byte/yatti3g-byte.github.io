@@ -94,16 +94,16 @@ window.BD_TERMS_EN = {
   },
   'pit-001': {
     title: 'Your elbow drops (Hiji ga sagaru)',
-    symptoms: ['Pitches sail high', 'The ball tails like a shuuto', 'No velocity'],
+    symptoms: ['Pitches sail high', 'Your pitch runs to your arm side', 'No velocity'],
     translation: 'At release, your throwing elbow is below the straight line that extends through your two shoulders.',
     why: [
       '[The biggest cause of injury] You swing your arm hard with the shoulder joint twisted, which puts strong stress on the inside of the elbow and the front of the shoulder.',
-      '[Spin does not reach the ball] Your fingers get beside or under the ball. It tails like a shuuto and sails high, or you spike it into the dirt.'
+      '[Spin does not reach the ball] Your fingers get beside or under the ball. It runs to your arm side and sails high, or you spike it into the dirt.'
     ],
     theoryCompare: {
       traditional: 'Coaches often fixed only the arm path: raise your elbow to ear height, throw straight over the top.',
       modern: 'Sidearm or overhand, the standard today is to keep the zero position, where the elbow sits on the line through both shoulders and the shoulder joint is under the least stress, and adjust the height by tilting your trunk sideways.',
-      verdict: 'Do not force your arm up. Shrink the glove-side of your waist and tilt your upper body a little, so both shoulders and your elbow form one line. It is safer, and the ball goes faster.'
+      verdict: 'Do not force your arm up. Bend at your glove-side waist and tilt your upper body a little, so both shoulders and your elbow form one line. It is safer, and the ball goes faster.'
     },
     misconception: 'Lifting your elbow high with arm strength alone shrugs your shoulder, and your arm swings even less. Elbow height comes naturally from tilting your trunk to the other side.',
     drill: {
@@ -111,7 +111,7 @@ window.BD_TERMS_EN = {
       steps: [
         'In front of a mirror (or a phone front camera), stop at the position where your stride foot has landed and your chest is stretched open.',
         'Check with your eyes that your throwing elbow sits on the line through your glove-side shoulder and your throwing shoulder.',
-        'Keeping that angle, tilt your body by shrinking the glove-side of your waist a little, and swing your arm forward.'
+        'Keeping that angle, tilt your body by bending at your glove-side waist a little, and swing your arm forward.'
       ],
       reps: '10 form checks + 10 shadow throws',
       goal: 'At release, both shoulders and your throwing elbow form one straight line. That is the right height, overhand or three-quarter.'
@@ -119,11 +119,11 @@ window.BD_TERMS_EN = {
     diagramCaption: 'Seen from the front. Your glove-side shoulder, throwing shoulder, and throwing elbow in one straight line: that is OK. The elbow dropping below the line is NG.'
   },
   'pit-002': {
-    title: 'Opening up too early, pitching (Aki ga hayai)',
-    symptoms: ['The ball tails like a shuuto', 'Pitches float up', 'Pitches sail high'],
+    title: 'Opening up too early, pitching (Hiraki ga hayai)',
+    symptoms: ['Your pitch runs to your arm side', 'Pitches float up', 'Pitches sail high'],
     translation: 'Before your stride foot (front foot) lands, your glove-side shoulder and chest already turn to face home plate.',
     why: [
-      '[Your arm comes out late] Your body finishes turning first, so your arm is pulled from behind. Your elbow drops and the ball tails like a shuuto.',
+      '[Your arm comes out late] Your body finishes turning first, so your arm is pulled from behind. Your elbow drops and the ball runs to your arm side.',
       '[Your release point wanders] Your head and chest drift sideways, so the point where your fingers let go changes every pitch, and strikes do not come.'
     ],
     misconception: 'Pulling your glove into your chest too early makes your shoulders turn sooner, and you open up even more. Push your glove straight toward the catcher first, then pull it in where it is.',
@@ -228,7 +228,7 @@ window.BD_TERMS_EN = {
     symptoms: ['Extra bases on throws from the outfield', 'Cutoff positions all over the place', 'Fumbling the ball at the cutoff'],
     translation: 'On a throw from the outfield to home or third base, an infielder (the cutoff man) gets on the straight line between the outfielder and the target base. The voice of the player covering the next base, "Cut!" or "Let it go!", decides whether to stop the throw or let it through.',
     why: [
-      '[The cutoff man cannot see behind] The infielder in the middle faces the outfielder, so he cannot see how far the runner has gone. The voice of the catcher or third baseman, who can see behind, is the lifeline.',
+      '[The cutoff man cannot see behind] The infielder in the middle faces the outfielder, so they cannot see how far the runner has gone. The voice of the catcher or third baseman, who can see behind, is the lifeline.',
       '[A wall against bad throws] If a strong throw from the outfield goes off line, a cutoff man on the straight line can catch it and throw out another runner.'
     ],
     misconception: 'Catching the ball and then looking around to decide where to throw is too late. Decide before the ball comes: no call means let it through, and a "Cut!" call means catch it and throw to second base (or third base).',
@@ -237,12 +237,12 @@ window.BD_TERMS_EN = {
       steps: [
         'Three players line up straight: outfielder, cutoff man, and catcher (the caller).',
         'As the outfielder throws, the caller shouts loudly: "Let it go!" or "Cut, second!"',
-        'The cutoff man shows a catching shape. On "Let it go", he steps aside quickly and lets the ball through. On "Cut", he catches with his left foot forward and steps quickly toward second base.'
+        'The cutoff man shows a catching shape. On "Let it go", they step aside quickly and let the ball through. On "Cut", they catch with their left foot forward and step quickly toward second base.'
       ],
       reps: '10 balls, then switch, 2 sets',
       goal: 'Within 0.5 seconds of the call, you move without hesitation: let it through, or catch and throw to the next base.'
     },
-    diagramCaption: 'Seen from above. The cutoff man is on the straight line between the outfielder and home plate, and switches his move on the voice of the catcher, who sees behind: "Cut!" or "Let it go!"'
+    diagramCaption: 'Seen from above. The cutoff man is on the straight line between the outfielder and home plate, and switches their move on the voice of the catcher, who sees behind: "Cut!" or "Let it go!"'
   },
   'run-001': {
     title: 'Make your first step count (Ippome wo kire)',

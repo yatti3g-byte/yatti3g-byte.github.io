@@ -104,7 +104,7 @@
     '#dt-series .dt-foot{margin-top:20px;text-align:center;font-size:13px;color:' + MUTED + '}' +
     '#dt-series .dt-foot p{margin:2px 0}' +
     '#dt-series .dt-foot a{color:' + LINK + '}' +
-    '#dt-series .dt-support a{display:inline-block;padding:10px 4px}' +
+    '#dt-series .dt-support a{display:inline-flex;align-items:center;min-height:44px;padding:10px 4px;box-sizing:border-box}' +
     '#dt-series .dt-share{margin:10px 0 4px}' +
     '#dt-series .dt-share button{min-height:44px;padding:8px 16px;border:1px solid ' + LINE + ';border-radius:10px;background:' + SURFACE + ';color:var(--ink,inherit);font:inherit;font-size:14px;font-weight:700;cursor:pointer}' +
     '#dt-series .dt-share button:focus-visible{outline:3px solid ' + ACCENT + ';outline-offset:2px}' +
