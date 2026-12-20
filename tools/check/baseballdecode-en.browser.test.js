@@ -1,5 +1,5 @@
 // BaseballDecode 英語版（/BaseballDecode/en/）の確認。
-// 訳がある25語だけが出ること、日本語が画面に出ないこと（原語のローマ字かっこ書きを除く）、
+// 訳がある37語だけが出ること、日本語が画面に出ないこと（原語のローマ字かっこ書きを除く）、
 // 画面・図の言葉の欠けがないこと、保存が baseballdecode-en- だけに書かれて
 // 日本語版の保存が変わらないこと、関連する語が訳のない語へ行かないこと、
 // CoachSync・TapScorebook を出さず、PitchCount に (Japanese only) が付き、
@@ -13,7 +13,10 @@ const ROOT = new URL("../../", import.meta.url).pathname.replace(/^\/([A-Z]:)/, 
 const EN_IDS = ["bat-001", "bat-002", "bat-003", "bat-004", "bat-005", "bat-006",
   "bat-007", "bat-008", "pit-001", "pit-002", "pit-003", "pit-004", "pit-005",
   "fld-001", "fld-002", "fld-003", "fld-004", "fld-005", "fld-006", "fld-008",
-  "run-001", "run-002", "run-003", "run-004", "tac-009"];
+  "fld-019", "fld-020",
+  "run-001", "run-002", "run-003", "run-004",
+  "pos-007", "pos-011", "pos-012", "pos-013", "pos-014", "pos-015", "pos-016",
+  "pos-017", "pos-021", "pos-022", "tac-009"];
 const JAPANESE = /[぀-ヿ㐀-鿿]/;
 
 async function newPage(browser, origin, path, init) {
@@ -39,7 +42,7 @@ async function newPage(browser, origin, path, init) {
   return { context, page, errors };
 }
 
-test("BaseballDecode English page shows only the 25 translated terms, in English", async function () {
+test("BaseballDecode English page shows only the 37 translated terms, in English", async function () {
   const server = await startServer(ROOT);
   const origin = "http://127.0.0.1:" + server.address().port;
   const browser = await chromium.launch();
@@ -50,6 +53,9 @@ test("BaseballDecode English page shows only the 25 translated terms, in English
       const data = await page.evaluate(() => ({
         ids: WORDS_DATA.map((w) => w.id).sort(),
         titles: WORDS_DATA.map((w) => w.title),
+        notes: Object.entries(window.BD_TERMS_EN)
+          .filter(([, v]) => v.note)
+          .map(([id, v]) => ({ id, note: v.note })),
         symptoms: WORDS_DATA.flatMap((w) => w.symptoms),
         enTexts: (() => {
           const out = [];
@@ -87,8 +93,8 @@ test("BaseballDecode English page shows only the 25 translated terms, in English
           return a ? a.getAttribute("href") : null;
         })()
       }));
-      assert.deepEqual(data.ids, [...EN_IDS].sort(), "英語版の語が25語と一致しません");
-      assert.equal(data.badge, "25");
+      assert.deepEqual(data.ids, [...EN_IDS].sort(), "英語版の語が37語と一致しません");
+      assert.equal(data.badge, "37");
       assert.deepEqual(data.uiKeysEn, data.uiKeysJa, "UI_STRINGS.en の key が ja とそろっていません");
       assert.deepEqual(data.diagramKeysEn, data.diagramKeysJa, "DIAGRAM_LABELS.en の key が ja とそろっていません");
       assert.equal(data.legend, "1 P · 2 C · 3 1B · 4 2B · 5 3B · 6 SS · 7 LF · 8 CF · 9 RF");
@@ -102,6 +108,14 @@ test("BaseballDecode English page shows only the 25 translated terms, in English
         const romaji = title.match(/\(([A-Za-z ,]+)\)$/)[1];
         assert.ok(!/(aa|ee|ii|oo|uu)/i.test(romaji),
           "題名のかっこ書きに母音を重ねた長音があります: " + title);
+      }
+      // note では英語版にある語だけを案内する（引用した題名は、かっこ書きの前の題名と一致すること）
+      const enTitles = new Set(data.titles.map((t) => t.replace(/\s*\([^)]*\)$/, "")));
+      for (const { id, note } of data.notes) {
+        for (const m of note.matchAll(/"([^"]+)"/g)) {
+          assert.ok(enTitles.has(m[1]),
+            id + " の note が英語版にない語を案内しています: " + m[1]);
+        }
       }
       for (const symptom of data.symptoms) {
         assert.ok(!/\bpain\b|\bhurt\b/i.test(symptom), "symptoms に痛みの言葉があります: " + symptom);
@@ -119,7 +133,7 @@ test("BaseballDecode English page shows only the 25 translated terms, in English
       assert.notEqual(data.seriesHere.tag, "A", "シリーズ一覧の自身がリンクになっています");
       assert.equal(data.seriesFormNote, "/form-note-en/");
 
-      // 25語すべての図と詳細を開いても、日本語と欠けが出ない
+      // 37語すべての図と詳細を開いても、日本語と欠けが出ない
       for (const id of EN_IDS) {
         await page.goto(origin + "/BaseballDecode/en/#" + id);
         await page.waitForTimeout(150);
