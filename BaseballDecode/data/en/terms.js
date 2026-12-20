@@ -572,5 +572,300 @@ window.BD_TERMS_EN = {
       goal: 'No hesitation about who takes the cutoff and who covers the base, a straight line as if drawn with a ruler, and clear calls. That is a pass.'
     },
     diagramCaption: 'A throw from right field to home, with the first baseman taking the cutoff. From left field or the left-center gap, the shortstop takes the cutoff on throws to third base, and the third baseman on throws home. The calls from the player covering the base ("Right, left" and "Cut, let it go") keep everyone on one straight line.'
+  },
+  'pos-007': {
+    title: 'Backup changes with outs and runners (Autokanto to ranna no umu de kawaru bakkuappu no gensoku)',
+    symptoms: ['Bad throws let runners take extra bases', 'You do not know how cover jobs change with outs and runners', 'Outfielders and the pitcher do not know where to run'],
+    translation: 'The moment the ball is hit, fielders run behind the base the throw is going to (first, second, third, or home), on the line the throw travels. The basic backup behind first and third base happens every time, and cover for the base that could let a run score changes with the runners.',
+    why: [
+      '[Behind first base, every time: the right fielder runs] The right fielder runs behind a throw to first base, and with no runners on, the catcher also comes around. On a grounder to the first-base side, the pitcher covers first base. Backup behind first base happens every time, whatever the out count.',
+      '[With runners on, also cover the base that could let a run score] For example, with one out and a runner on first, the center fielder runs behind the double-play throw to second base, and the right fielder runs behind the throw to first. With a runner on third, the pitcher runs behind the throw home.'
+    ],
+    misconception: 'If you learn only the basic spots behind the bases (right fielder behind first, left fielder behind third), a throw home on a single to right field with a runner on second can go wild with nobody behind it. Do the basic backup every time, and on top of that, cover the line behind the base that would let a run score.',
+    drill: {
+      name: 'Situation call practice: where do you back up now, in 3 seconds',
+      steps: [
+        'A coach or captain calls a situation: "One out, runner on first, grounder to shortstop!" "Two outs, runner on second, grounder in the hole!" "One out, runner on third, fly ball to center field!"',
+        'Every player who is not fielding the ball points and calls out within 3 seconds where they run to back up (for example: right fielder behind first, pitcher behind home, left fielder behind third).',
+        'Outfielders (left fielder, center fielder, right fielder) and the pitcher especially build the habit, on every pitch, of guessing where a bad throw would bounce and taking a first step that way.'
+      ],
+      reps: '10 random situations',
+      goal: 'The moment you see the outs and runners, the base you cover comes to mind on its own. Runs allowed drop fast.'
+    },
+    diagramCaption: '[Backup basics and switching] The right fielder runs behind a throw to first base every time. With runners on, also cover the line behind a double-play throw or a throw home.'
+  },
+  'pos-011': {
+    title: 'Left fielder cover and backup (Refuto no kaba to bakkuappu)',
+    symptoms: ['You do not know how the left fielder covers', 'Nobody is there when a throw to third base goes wild', 'The left fielder does not know where to run'],
+    translation: 'When the left fielder is not the one fielding the ball, they run behind a throw to third base or behind the third-base line.',
+    note: 'For the general backup rules, see "Backup changes with outs and runners".',
+    why: [
+      '[Behind a throw to third base] When a throw comes to third base (from the outfield or the infield), the left fielder runs behind third base, on the line the throw travels, behind the third-base line. Even if the throw goes wild, the left fielder stopping it can keep the runner from scoring.',
+      '[Behind a ball down the third-base line] On a ball past the third baseman, the left fielder chases it while deciding early which base to throw to, to stop the runner at second or third. On a ball the third baseman goes for, the left fielder runs to cover behind them.',
+      '[Sharing jobs with the center fielder] On a ball to the left-center gap, first run behind the player catching it to back up the ball, then run behind the base the throw goes to. If the center fielder catches it, the left fielder covers the third-base side. If the left fielder catches it, the center fielder runs behind them.',
+      '[On a throw to first base] Behind a wild throw to first base is mainly the job of the right fielder (with no runners on, the catcher also comes behind first base, and the pitcher covers first base). The left fielder stays on the third-base side, ready for a runner going to third.'
+    ],
+    misconception: 'Just because the ball is hit to the right side, the left fielder does not need to stand still. Their job is cover on the third-base side. The other way around, if they keep chasing the ball when they should be behind a throw to third base, nobody is there when the throw goes wild.',
+    drill: {
+      name: 'Situation cards: where does the left fielder run',
+      steps: [
+        'Make situation cards with the hit direction, runner positions, and the base the throw goes to.',
+        'The player in the left fielder role reads a card and calls out where they run: "Behind third", "Behind the third-base line", or "Stay on the third-base side".',
+        'The center fielder and third baseman roles also call out their jobs, and check that the three jobs do not overlap.',
+        'Walk to the real spot and check that you are standing on the line the throw travels.'
+      ],
+      reps: '8 situation cards',
+      goal: 'Seeing the hit and the throw target, the left fielder decides the cover spot without hesitation. That is a pass.'
+    },
+    diagramCaption: 'When a throw comes to third base, the left fielder runs behind third base, on the line the throw travels. Stopping a wild throw can keep the runner from scoring.'
+  },
+  'pos-012': {
+    title: 'First baseman cutoff: throws from right-center and right field (Fasuto no kattoman)',
+    symptoms: ['You do not know how the first baseman takes the cutoff', 'Nobody takes the cutoff on a throw from right-center', 'Throws from right field do not reach home'],
+    translation: 'When a throw from right-center or right field heads home, the first baseman gets on the straight line between the outfielder and home plate, and on the call from the catcher, switches between "Cut!" (stop it at the cutoff) and "Let it go!" (let it through to home).',
+    note: 'For cutoff basics, see "The cutoff play: cut it or let it through" and "The cutoff line: cut it or let it through".',
+    why: [
+      '[When the first baseman takes it] On throws home from right-center or right field, the first baseman often takes the cutoff. The second baseman covers second base or runs behind the cutoff, so the first baseman on the line also guards against the batter-runner going to second.',
+      '[Stand on the straight line] The first baseman stands on the line between the outfielder and home plate and raises both hands so the outfielder can see them. They adjust the line with the calls from the catcher: "Right" and "Left". Getting too close to the outfielder makes the cutoff pointless, so keep some distance.',
+      '[Cut or let go is the call from the catcher] The first baseman cannot see the runner well, so the decision follows the voice of the catcher. On "Let it go", they step aside and let the ball through. On "Cut", they catch it and throw to the next base, such as second base.',
+      '[Sharing with first base] When the first baseman takes the cutoff, first base is empty (the second baseman often covers it). Share with everyone beforehand: this job is for stopping the runner at home, not for getting the out at first base.'
+    ],
+    misconception: 'The first baseman is not always tied to first base. When a throw comes home, taking the cutoff is the job. The other way around, leaving the base when the out is at first base loses that out. Decide the job by the situation first.',
+    drill: {
+      name: 'Situation cards: cutoff or base for the first baseman',
+      steps: [
+        'Make situation cards with the hit direction, runner positions, and the base the throw goes to.',
+        'The player in the first baseman role reads a card and calls out the decision: "Take the cutoff" or "Cover first base".',
+        'In a cutoff situation, walk onto the straight line between the outfielder role and home plate, and raise both hands to show your spot.',
+        'The catcher role calls "Cut" or "Let it go", and the first baseman role switches between stepping aside and getting ready to catch.'
+      ],
+      reps: '8 situation cards',
+      goal: 'Seeing the situation, the first baseman decides the job, stands on the line, and reacts to the call from the catcher. That is a pass.'
+    },
+    diagramCaption: 'The first baseman gets on the line of the throw from the right fielder to home, and cut or let go follows the voice of the catcher. The second baseman covers the empty first base.'
+  },
+  'pos-013': {
+    title: 'Shortstop cover: second, third, and cutoff (Shoto no kaba)',
+    symptoms: ['You do not know how the shortstop covers', 'You do not know who covers second base', 'Nobody takes the cutoff on a throw from left-center'],
+    translation: 'When the shortstop is not fielding the ball, they switch by hit direction and runners between covering second base, covering third base, and taking the cutoff on a throw from left-center or left field to third base.',
+    note: 'For the general infield teamwork rules, see "Infielders moving together".',
+    why: [
+      '[Cover second base] On a grounder to the first-base side, or when the second baseman chases the ball, the shortstop goes to second base. In a double-play situation, decide the split with the second baseman before the pitch.',
+      '[Cover third base] When the third baseman chases the ball, or comes in for a bunt, the shortstop runs around to third base. This keeps someone there to take a throw to third.',
+      '[Cutoff] On a throw from left-center or left field to third base, the shortstop gets on the straight line between the outfielder and third base. On a throw home, the third baseman often takes the cutoff and the shortstop covers the empty third base. Cut or let go follows the voice of the third baseman or catcher, who can see behind. Team rules may change this, so check beforehand.',
+      '[Sharing jobs with the second baseman] Which of the shortstop and second baseman covers second base depends on the hit direction. Call out your job so both do not run to second base, and both do not leave it.'
+    ],
+    misconception: 'The shortstop job is not only chasing balls in the hole. When the ball is hit the other way, covering second base or taking the cutoff is the job. The other way around, if the shortstop also chases the ball while the third baseman has come in, third base is empty.',
+    drill: {
+      name: 'Situation cards: where does the shortstop go',
+      steps: [
+        'Make situation cards with the hit direction, runner positions, and the base the throw goes to.',
+        'The player in the shortstop role reads a card and calls out where they go: "Cover second", "Cover third", or "Cutoff".',
+        'The second baseman and third baseman roles also call out their jobs, and check that the jobs do not overlap.',
+        'Walk to the real spot and check that you are standing on the base or on the straight line.'
+      ],
+      reps: '8 situation cards',
+      goal: 'Seeing the hit and the runners, the shortstop decides the cover spot without hesitation. That is a pass.'
+    },
+    diagramCaption: 'The shortstop gets on the line of the throw from the left fielder to third base. Cut or let go follows the voice of the third baseman or catcher.'
+  },
+  'pos-014': {
+    title: 'Second baseman cover: second, first, and cutoff (Sekando no kaba)',
+    symptoms: ['You do not know how the second baseman covers', 'You do not know who covers second base', 'Nobody takes the cutoff on a throw from right-center'],
+    translation: 'When the second baseman is not fielding the ball, they switch by hit direction and runners between covering second base, covering first base, and taking the cutoff or relay on a throw from right-center or right field to second or third base.',
+    note: 'For the shortstop side of the split, see "Shortstop cover: second, third, and cutoff". For the general infield teamwork rules, see "Infielders moving together".',
+    why: [
+      '[Cover second base] On a grounder to the third-base side, or when the shortstop chases the ball, the second baseman goes to second base. On a steal, decide before the pitch who takes the catcher throw.',
+      '[Cover first base] When the first baseman chases the ball, or takes the cutoff on a throw home, the second baseman may run around to the empty first base. This guards against the batter-runner advancing.',
+      '[Cutoff and relay] On an extra-base hit to right-center or right field, the second baseman goes deep and takes the relay. On a single, throwing to third base, the shortstop often takes the cutoff. Team rules may change this, so check beforehand.',
+      '[Sharing jobs with the shortstop] Who covers second base depends on the hit direction. Call out your job so both do not run to second base, and both do not leave it.'
+    ],
+    misconception: 'The second baseman job is not only chasing balls up the middle on the first-base side. When the ball is hit the other way, covering second base or taking the cutoff is the job. The other way around, if the second baseman also chases the ball while the first baseman has come in, first base can be empty.',
+    drill: {
+      name: 'Situation cards: where does the second baseman go',
+      steps: [
+        'Make situation cards with the hit direction, runner positions, and the base the throw goes to.',
+        'The player in the second baseman role reads a card and calls out where they go: "Cover second", "Cover first", or "Cutoff".',
+        'The shortstop and first baseman roles also call out their jobs, and check that the jobs do not overlap.',
+        'Walk to the real spot and check that you are standing on the base or on the straight line.'
+      ],
+      reps: '8 situation cards',
+      goal: 'Seeing the hit and the runners, the second baseman decides the cover spot without hesitation. That is a pass.'
+    },
+    diagramCaption: 'When the shortstop chases a grounder to the third-base side, the second baseman goes to second base. Call out who covers it.'
+  },
+  'pos-015': {
+    title: 'Right fielder cover and backup (Raito no kaba to bakkuappu)',
+    symptoms: ['You do not know how the right fielder covers', 'Nobody is there when a throw to first base goes wild', 'The right fielder does not know where to run'],
+    translation: 'When the right fielder is not the one fielding the ball, they run behind a throw to first base or behind the right-field line.',
+    note: 'For the general backup rules, see "Backup changes with outs and runners". For the left fielder side of the split, see "Left fielder cover and backup".',
+    why: [
+      '[Behind a throw to first base] When a throw comes from the infield to first base, the right fielder runs behind first base, on the line the throw travels, behind the right-field line. Even if the throw goes wild, the right fielder stopping it can keep the batter-runner from going to second. Do this every time, whatever the out count.',
+      '[Behind a ball down the right-field line] On a ball past the first baseman, the right fielder chases it while deciding early which base to throw to, to stop the runner. On a ball the first baseman goes for, the right fielder runs to cover behind them.',
+      '[Sharing jobs with the center fielder] On a ball to the right-center gap, first run behind the player catching it to back up the ball, then run behind the base the throw goes to. If the center fielder catches it, the right fielder covers the first-base side. If the right fielder catches it, the center fielder runs behind them.',
+      '[On a throw home] When throwing home from right field, the first baseman often takes the cutoff. The right fielder aims for a low, straight throw, and cut or let go follows the voice of the catcher.'
+    ],
+    misconception: 'Just because the ball is hit to the left side, the right fielder does not need to stand still. Their job is cover on the first-base side. The other way around, if they keep chasing the ball when they should be behind a throw to first base, nobody is there when the throw goes wild.',
+    drill: {
+      name: 'Situation cards: where does the right fielder run',
+      steps: [
+        'Make situation cards with the hit direction, runner positions, and the base the throw goes to.',
+        'The player in the right fielder role reads a card and calls out where they move: "Behind first", "Behind the right-field line", or "Throw it in".',
+        'The center fielder and first baseman roles also call out their jobs, and check that the jobs do not overlap.',
+        'Walk to the real spot and check that you are standing on the line the throw travels.'
+      ],
+      reps: '8 situation cards',
+      goal: 'Seeing the hit and the throw target, the right fielder decides the cover spot without hesitation. That is a pass.'
+    },
+    diagramCaption: 'When a throw comes from the infield to first base, the right fielder runs behind first base, on the line the throw travels. Do this every time, whatever the out count.'
+  },
+  'pos-016': {
+    title: 'Center fielder cover and outfield teamwork (Senta no kaba to gaiya no renkei)',
+    symptoms: ['You do not know how the center fielder covers', 'Outfielders nearly collide in the gaps', 'Nobody is there when a throw to second base goes wild'],
+    translation: 'The center fielder runs behind the outfielders on both sides, covers behind a throw to second base, and uses their voice to line up the depth of the whole outfield and who catches the ball.',
+    note: 'For general outfield depth decisions, see "Outfield depth and playing in". For the left fielder and right fielder splits, see "Left fielder cover and backup" and "Right fielder cover and backup".',
+    why: [
+      '[Run behind both sides] On a ball to the left-center or right-center gap, run behind the player catching it and stop the next advance if the ball gets past. When you catch it yourself, call out early to show it is yours.',
+      '[Behind a throw to second base] When the ball comes to second base on a steal or a throw from the infield, the center fielder moves onto the line behind second base. Stopping a wild throw can keep the runner from going to third.',
+      '[Line up the depth] If the left fielder, center fielder, and right fielder stand at uneven depths, balls get through the gaps more easily. The center fielder looks to both sides and uses their voice to line up the depth for the hitter and the situation.',
+      '[Decide who catches it, by voice] If outfielders chase the same ball, they can collide. The player catching it calls out loud, and the other runs to cover behind them.'
+    ],
+    misconception: 'The job of the center fielder is not only chasing balls hit to the middle. Cover on both sides, backup behind a throw to second base, and adjusting depth are also the job. The other way around, trying to catch every ball yourself overlaps with the outfielders on both sides.',
+    drill: {
+      name: 'Situation cards: where does the center fielder run',
+      steps: [
+        'Make situation cards with the hit direction, runner positions, and the base the throw goes to.',
+        'The player in the center fielder role reads a card and calls out one of these: "Behind the left fielder", "Behind the right fielder", "Behind second base", or "I catch it".',
+        'The left fielder and right fielder roles also call out their jobs, and check that the jobs do not overlap.',
+        'Walk to the real spot and check that you are standing on the line the throw travels, or behind the ball.'
+      ],
+      reps: '8 situation cards',
+      goal: 'Seeing the hit and the throw target, the center fielder decides the cover spot and who catches it, without hesitation. That is a pass.'
+    },
+    diagramCaption: 'When a throw comes from the catcher to second base, the center fielder moves behind second base, on the line the throw travels. Stopping a wild throw can keep the runner from going to third.'
+  },
+  'pos-017': {
+    title: 'Pitcher covering first base (Toshu no ichirui besu kaba)',
+    symptoms: ['On a grounder to the first-base side, the pitcher does not know where to run', 'The first baseman chases the ball and first base is empty', 'The pitcher cannot take the throw at first base while running'],
+    translation: 'On a grounder to the first-base side, when the first baseman chases the ball and first base is empty, the pitcher runs to first base and takes the throw.',
+    note: 'For the general infield teamwork rules, see "Infielders moving together". For backup behind a throw to first base, see "Right fielder cover and backup".',
+    why: [
+      '[Start running with the hit] When a grounder goes to the first-base side, the pitcher does not wait to see if the first baseman fields it. First, start running toward first base. If you are late, nobody is there to take the throw.',
+      '[Decide the running path] Do not run straight at first base. Run toward a spot on the first-base line on the home side, 3 to 4 meters before the base. For the last few steps, run along the first-base line and take the throw while running.',
+      '[Take the throw, then step on the base] After taking the throw, step on the inside corner of the base (the fair side) and keep going through to the infield side (the fair side). Do not run through toward the side the batter-runner comes from. Do not stop on the base.',
+      '[Match voices with the first baseman] When the first baseman can get back to the base alone, the pitcher does not force their way in, and instead covers behind the throw or the next advance. Call out who covers it.'
+    ],
+    misconception: 'The pitcher is not a bystander on the mound after pitching. On a grounder to the right side, covering first base is the job. The other way around, if the pitcher also runs to the base while the first baseman is on it, the jobs overlap.',
+    drill: {
+      name: 'Running path check: grounder to the right side, cover first base',
+      steps: [
+        'The pitcher role and first baseman role take their positions, picturing a grounder to the first-base side.',
+        'When the first baseman role moves to chase the ball, the pitcher role runs toward the first-base line on the home side.',
+        'Run to the first-base line on the home side, finish running along the line in a catching shape, step on the inside corner of the base, and go through to the infield side.',
+        'Also check the decision not to cover, when the first baseman role can get back to the base.'
+      ],
+      reps: '6 times, walking and jogging',
+      goal: 'Start running with the hit, take the throw while running, step on the inside corner of the base, and go through to the infield side. That is a pass.'
+    },
+    diagramCaption: 'The pitcher runs toward the first-base line on the home side, finishes along the line, steps on the inside corner of the base, and goes through to the infield side. The first baseman chases the ball.'
+  },
+  'pos-021': {
+    title: 'Third baseman cover: third, cutoff home, after bunts (Sado no kaba)',
+    symptoms: ['You do not know how the third baseman covers', 'Nobody takes the cutoff on a throw from left-center', 'Third base is empty after a bunt play'],
+    translation: 'When the third baseman is not fielding the ball, they switch by situation between taking the cutoff on a throw home from left field or left-center, covering third base, and guarding the empty third base after coming in for a bunt.',
+    note: 'For the shortstop side of the split, see "Shortstop cover: second, third, and cutoff". For the whole infield on an outfield fly, see "Infield movement on an outfield fly".',
+    why: [
+      '[Cutoff on a throw home] On a throw home from left field or left-center, the third baseman gets on the straight line between the outfielder and home plate. The shortstop covers the empty third base. From center field, right-center, or right field, the first baseman often takes the cutoff, and then the third baseman stays at third base. Team rules may change this, so check beforehand. Cut or let go follows the voice of the catcher.',
+      '[When a throw comes to third base] On a throw to third base from left field or left-center, the shortstop takes the cutoff and the third baseman takes it at third base. Get to the base a little before the throw arrives, set up on the infield side of the base (the fair side), and do not block the runner path.',
+      '[After coming in for a bunt] When the third baseman comes in to field a bunt, third base is empty. If the runner from second is going to third, the shortstop often covers third. If no runner is coming to third, the shortstop covers second base. Who covers third depends on the runners and the defensive shape, so check your team rules beforehand.',
+      '[Move as a pair with the shortstop] On a throw home, the third baseman takes the cutoff and the shortstop covers third. On a throw to third, the shortstop takes the cutoff and the third baseman covers third. They work as a pair. Call out your job so both do not go to the cutoff, and both do not stay at the base.'
+    ],
+    misconception: 'The third baseman is not always tied to third base. On a throw home from left field or left-center, taking the cutoff is the job. The other way around, if the third baseman also goes to the cutoff when a throw is coming to third base, third base is empty. Decide the job by where the throw goes, first.',
+    drill: {
+      name: 'Situation cards: where does the third baseman go',
+      steps: [
+        'Make situation cards with the hit direction, runner positions, and the base the throw goes to.',
+        'The player in the third baseman role reads a card and calls out one of these: "Cutoff home", "Third base", or "Back after the bunt".',
+        'The shortstop role also calls out their job, and check that the jobs do not overlap.',
+        'Walk to the real spot and check that you are standing on the straight line, or on the infield side of the base.'
+      ],
+      reps: '8 situation cards',
+      goal: 'Seeing where the throw goes and the runners, the third baseman and shortstop decide their jobs as a pair. That is a pass.'
+    },
+    diagramCaption: 'The third baseman gets on the line of the throw from the left fielder to home, and the shortstop covers the empty third base. Cut or let go follows the voice of the catcher.'
+  },
+  'pos-022': {
+    title: 'Catcher cover and backup (Kyatcha no kaba to bakkuappu)',
+    symptoms: ['You do not know how the catcher covers', 'Nobody is there when a throw to first base goes wild', 'With runners on, the catcher leaves home plate empty'],
+    translation: 'The catcher switches by situation: on an infield grounder with no runners on, they run behind first base; with runners on, they do not leave home plate empty; and when third base is empty, they may cover third base.',
+    note: 'For the general backup rules, see "Backup changes with outs and runners". For the right fielder side of the split, see "Right fielder cover and backup".',
+    why: [
+      '[No runners on: behind first base] When a throw comes to first base on an infield grounder, the right fielder runs behind first base, and with no runners on, the catcher also comes behind first base. Stopping a wild throw can keep the batter-runner from going to second. The catcher takes the mask off and runs, so they can see the ball and the runner. On a grounder to the first-base side, the pitcher covers first base.',
+      '[Runners on: do not leave home plate empty] When a runner on second or third can try to score, the catcher stays at home plate, takes the throw, and calls cut or let go by voice. If the catcher runs behind first base, home plate is empty. The pitcher covers behind the throw home.',
+      '[When third base is empty] When the third baseman has come in, for a bunt or another play, and third base is empty while a runner is going to third, the catcher may cover third base. Who covers it depends on the split with the shortstop. Team rules may change this. Check beforehand, and do not cover third when a runner is coming home.',
+      '[Call out your job] The catcher can see the whole field, so call out your own job. Saying "Going behind first" or "Staying home" keeps your job from overlapping with the right fielder and pitcher.'
+    ],
+    misconception: 'The catcher is not always at home plate. On an infield grounder with no runners on, running behind first base is the job. The other way around, leaving home plate when a runner can try to score leaves nobody to take the throw. Switch by whether runners are on.',
+    drill: {
+      name: 'Situation cards: where does the catcher run',
+      steps: [
+        'Make situation cards with runner positions, the out count, and the hit direction.',
+        'The player in the catcher role reads a card and calls out one of these: "Behind first", "Stay home", or "Cover third".',
+        'The right fielder and pitcher roles also call out their jobs, and check that the jobs do not overlap.',
+        'Walk to the real spot and check that you are standing on the line the throw travels.'
+      ],
+      reps: '8 situation cards',
+      goal: 'Seeing whether runners are on, the catcher decides the job without hesitation and calls it out. That is a pass.'
+    },
+    diagramCaption: 'On an infield grounder with no runners on, the right fielder and catcher run onto the line of the throw from the shortstop to first base, behind the base. The catcher takes the mask off and runs.'
+  },
+  'fld-019': {
+    title: 'Catching outfield flies (Gaiya no furai no torikata)',
+    symptoms: ['A slow first step on an outfield fly', 'Backing up facing in and dropping the fly', 'Outfielders call over each other and nearly collide'],
+    translation: 'On an outfield fly, turn with a first step that opens your body toward the ball (a drop step), do not back up facing in, and run straight to where the ball will land and catch it. On a far ball, take your eyes off it once, run, and look for the ball again at the end.',
+    note: 'For outfield depth and positioning, see "Outfield depth and playing in". For center fielder cover and calling, see "Center fielder cover and outfield teamwork".',
+    why: [
+      '[Open your body with the first step] On a ball over your head or behind you, step back with the foot on the side the ball is going and open your body (a drop step), turn sideways, and start running. Backing up facing in is slow, and your feet can tangle and trip you. On a ball in front, just run forward.',
+      '[On a far ball, take your eyes off it] When the landing spot is far, do not keep watching the ball and side-step. Take your eyes off it once and run straight toward where it will land. As you get close, look for the ball again and match the spot in the last few steps. Before taking your eyes off it, judge the direction and distance.',
+      '[Decide who catches it, by voice] The player catching it calls out early and loud. Once that call comes, the other gives way and runs to cover behind them. If both charge in without hearing a call, they can collide. Decide as a team, for example: on a doubtful ball, the center fielder call comes first.',
+      '[The fence and other fielders] On a ball behind you, call out the distance to the fence to each other. Near the fence, check the distance with a hand and do not charge in recklessly. On a ball you cannot catch, switch to cover behind it and the throw in, and stop the extra bases.'
+    ],
+    misconception: 'Never taking your eyes off the ball is not always right. Watching a far ball while backing up facing in means you never reach the landing spot. The other way around, taking your eyes off a close ball loses it. Use each by distance.',
+    drill: {
+      name: 'First step and running to the landing spot check',
+      steps: [
+        'Outfielders get ready, and a coach calls the hit direction: "Right and back", "Left and back", or "In front".',
+        'Open your body with a drop step and jog to a marker (a cone) at the landing spot.',
+        'Just before the marker, look again for a ball the coach tosses lightly, and make a catching shape.',
+        'In pairs, also check the move where the player catching it calls out, and the player giving way runs to cover behind them.'
+      ],
+      reps: '3 times each direction',
+      goal: 'Do not back up facing in. With a first step that opens your body, run straight to the landing spot. That is a pass.'
+    },
+    diagramCaption: 'Seen from above. Backing up facing in makes the landing spot hard to reach. Turn with a first step that opens your body, and run straight to where the ball will land.'
+  },
+  'fld-020': {
+    title: 'Outfield throws and the crow hop (Gaiya no henkyu, kuro hoppu)',
+    symptoms: ['Momentum does not carry into the throw from the outfield', 'You stop after the catch, then throw, so the throw is late', 'High, looping throws do not go through the cutoff'],
+    translation: 'After catching the ball in the outfield, use a small hop that brings your back foot (the throwing-side foot) forward (a crow hop) to carry your running momentum into the throw without stopping. Throw it low and hard, through the cutoff.',
+    note: 'For the cutoff line and cut or let go, see "The cutoff line: cut it or let it through" and "The cutoff play: cut it or let it through". For choosing where to throw, see "Outfield throw choice with a runner on second".',
+    why: [
+      '[Do not stop your momentum] Keep moving forward with the catch, and with a small hop that brings your back foot (the throwing-side foot) forward, line your body up with the target. Stopping and throwing again loses both time and momentum. There is no need to jump big. Keep it small and low.',
+      '[Throw it low, through the cutoff] Do not loop the throw high. Make it a low throw that passes over the head of the cutoff player. A height where the cutoff player can choose to cut it or let it through is the guide. The target is the cutoff line, more than the base itself.',
+      '[Accuracy first] In youth baseball, throwing accurately to the cutoff comes before throwing far. Forcing a direct throw over a distance you cannot reach goes wild and lets runners advance. Connect surely to the near cutoff.',
+      '[See the throw target before the catch] If you see where to throw and where the cutoff player is before the catch, the crow hop direction is decided. Looking for it after the catch stops the hop. Cut or let go follows the voice of the catcher or the player covering the base.'
+    ],
+    misconception: 'A crow hop is not jumping big to build momentum. It is a small hop that lines up your feet and body direction. The other way around, throwing at full strength on momentum alone can miss the cutoff and go wild.',
+    drill: {
+      name: 'Catch, small hop, throw to the cutoff check',
+      steps: [
+        'Catch a ball rolled, or tossed lightly, from a short distance.',
+        'With a small hop that brings your back foot forward, line your body up with the target (the cutoff role).',
+        'Throw lightly and low, to the chest height of the cutoff role.',
+        'Keep the distance short, and check that the move from catch to throw never stops.'
+      ],
+      reps: '6 times',
+      goal: 'Do not stop your momentum, and throw accurately to the chest height of the cutoff role. That is a pass.'
+    }
   }
 };

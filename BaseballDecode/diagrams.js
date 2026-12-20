@@ -127,7 +127,8 @@
         'text.batBarrelAngle': '26〜30度バレル',
         'text.batBarrelOk': '投球軌道と重ね強いライナー',
         'badge.tacRelay': '外野・中継・ベースが一直線',
-        'badge.fldInfieldLink': '捕球＋ベースカバー＋バックアップ同時連動'
+        'badge.fldInfieldLink': '捕球＋ベースカバー＋バックアップ同時連動',
+        'badge.posBackupMatrix': '送球の延長線上(10〜15m後ろ)へ走る'
       },
       en: {
         P: '1', C: '2', '1B': '3', '2B': '4', '3B': '5', SS: '6',
@@ -251,7 +252,8 @@
         'text.batBarrelAngle': '26-30 degree barrel',
         'text.batBarrelOk': 'On pitch path: hard liner',
         'badge.tacRelay': 'OF, cutoff, base: one line',
-        'badge.fldInfieldLink': 'Field + cover + back up, all at once'
+        'badge.fldInfieldLink': 'Field + cover + back up, all at once',
+        'badge.posBackupMatrix': 'Run behind the throw line'
       }
     };
 
@@ -1333,7 +1335,7 @@
             ${player(318, 118, L('RF'), '#C93B3B')}
             ${player(236, 126, L('P'), '#1E4E8C')}
             <path d="M 204 104 L 234 124" stroke="#1E4E8C" stroke-width="2"/>
-            ${badge(200, 146, '送球の延長線上(10〜15m後ろ)へ走る', '#C93B3B')}
+            ${badge(200, 146, L('badge.posBackupMatrix'), '#C93B3B')}
           `;
           break;
 
@@ -1729,5 +1731,5 @@ window.BD_DIAGRAM_LABELED_TYPES = [
   'pit-fastball-path', 'pit-sinker-path',
   'pit-overhand-tilt', 'pit-underhand-tilt',
   'pos-third-cover', 'pos-catcher-backup', 'fld-outfield-fly',
-  'bat-bunt-direction', 'run-lead-2b3b', 'run-slide'
+  'bat-bunt-direction', 'run-lead-2b3b', 'run-slide', 'pos-backup-matrix'
 ];
