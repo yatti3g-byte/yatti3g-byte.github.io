@@ -1714,5 +1714,320 @@ window.BD_TERMS_EN = {
       reps: '8 situation cards',
       goal: 'You are not thrown off by the pitcher’s state, and you match the jobs and next move before the pitch. That is a pass.'
     }
+  },
+  'pit-020': {
+    title: 'Sidearm delivery: arm out to the side (Saido suro)',
+    symptoms: ['Not sure if you should switch to sidearm', 'The ball floats up when you throw from the side', 'Wondering if sidearm is easier on the shoulder'],
+    translation: 'A delivery where your arm comes out from the side of your body. Arm angle is set mostly by how much your trunk tilts sideways, not by how high you lift your shoulder. Overhand pitchers tilt the trunk a lot toward the glove side; sidearm pitchers tilt only a little and stay more upright. The turn of your pelvis and chest and where your front foot lands decide the path and control of the ball.',
+    note: 'For the idea behind arm angle and elbow height, see "Your elbow drops".',
+    why: [
+      '[Do not just swing the arm sideways] If you keep the same trunk tilt and only drop the arm to the side, your elbow tends to fall and the ball floats. Making the trunk tilt smaller lets the arm come out to the side naturally.',
+      '[Ball movement and how it looks] Coming from the side can make the ball look like it moves sideways, and the release can be harder for the batter to see. But if control falls apart, the advantage gets small.',
+      '[Not always less stress] Sidearm does not automatically mean easier on the shoulder and elbow. Stress changes with arm angle, the order of the turn, and how much you throw.',
+      '[Compare before you switch] Compare with your current delivery, checking control, ball movement, and how your body feels, with only a few pitches. Do not suddenly change in a game; decide with your coach.'
+    ],
+    theoryCompare: {
+      traditional: 'Coaches often judged by arm angle alone: throwing from the side is hard to hit, or raise the elbow and throw over the top.',
+      modern: 'More coaches now look at arm angle together with how small the trunk tilt is (how upright the upper body stays), the turn of the pelvis and chest, and the release point.',
+      verdict: 'For youth and middle school players, before copying an angle, check with a few pitches whether control and body feel stay good.'
+    },
+    misconception: 'Sidearm is not dropping the elbow and swinging only the arm sideways. On the other hand, overhand is not the only correct form either. What matters is that the whole-body turn and the place the arm comes out match.',
+    drill: {
+      name: 'Shadow check: upright trunk and where the arm comes out',
+      steps: [
+        'Without a ball, do slow shadow throws with your usual delivery.',
+        'Stay more upright so the trunk tilt gets smaller, and check where the arm comes out naturally from the side of your body.',
+        'After your front foot lands, check that your pelvis and chest turn and the arm follows behind.',
+        'When it feels familiar, throw only a few pitches from a short distance and compare control and body feel.'
+      ],
+      reps: '5 shadow throws + 5 short throws',
+      goal: 'You do not drop only the arm sideways; you stay upright with a small trunk tilt and throw in time with the turn. That is a pass.'
+    },
+    diagramCaption: 'Seen from the catcher. On the left, the trunk stays tilted to the glove side and only the arm goes sideways, so the elbow falls below the line through both shoulders. On the right, the upper body stays upright with a small trunk tilt, and the elbow and arm stay on the extension of the shoulder line.'
+  },
+  'pit-022': {
+    title: 'Curveball: big drop and break (Kabu)',
+    symptoms: ['Your curveball does not break much', 'Your curveball slips out and floats high', 'Not sure when to use the curveball'],
+    translation: 'A pitch where your fingers go over the top of the ball to give it forward spin (topspin). It is slower than the fastball and breaks while dropping a lot, toward the glove side and down.',
+    note: '',
+    why: [
+      '[Grip and spin] The basic grip puts the middle finger on a seam, the index finger beside it, and the thumb supporting from below. At release, the fingertips come over the top and forward, making forward spin, and with gravity the ball drops a lot.',
+      '[Difference from the fastball] It is slower than the fastball and starts to break earlier, so the batter can notice the different path more easily. If it misses the target height by a lot, it is easy to take for a ball.',
+      '[When to use it] After the fastball sets the batter’s eye level and timing, use it to change both speed and path. A curveball thrown for a strike and one dropped for a swing and miss aim at different heights.',
+      '[For youth and middle school players] If breaking balls are banned or limited in your tournament, do not throw them. Fastball control comes first, practice stays within your planned pitch count, do not twist the wrist to make it break, and do not throw if there is pain or anything feels wrong.'
+    ],
+    misconception: 'A curveball is not made by twisting the wrist like a doorknob. Keep the arm swing close to the fastball and make the forward spin with the grip and fingers. Dropping it to the target spot comes before making it break big.',
+    drill: {
+      name: 'Grip and forward-spin check from short distance',
+      steps: [
+        'Check the grip without throwing: middle finger on a seam, index finger beside it.',
+        'In shadow throws, keep the fastball arm swing and check the fingertips coming over the top of the ball and forward.',
+        'Throw only a few pitches from a short distance and ask the catcher about the spin direction and the drop.',
+        'Pick a target height and compare whether you can drop it to the same spot, rather than making it break big.'
+      ],
+      reps: '5 grip checks + 5 shadow throws + 5 short throws',
+      goal: 'Without twisting the wrist, with a fastball-like arm swing, you drop a forward-spin pitch to the target height. That is a pass.'
+    },
+    diagramCaption: 'A right-handed pitcher seen from the catcher. The dotted line is the fastball and the solid line is the curveball, slower and dropping with a big break. For a left-handed pitcher, left and right are reversed.'
+  },
+  'pit-023': {
+    title: 'Slider: slides sideways late (Suraida)',
+    symptoms: ['Your slider turns into a curveball', 'Your slider slips out over the middle', 'Not sure how a slider and cutter differ'],
+    translation: 'From a grip and arm swing close to the fastball, the spin axis tilts so the ball slides sideways and breaks a little, late. It moves toward the glove side.',
+    note: 'For a pitch with a smaller break, closer to the fastball, see "Cutter: near a fastball, small break".',
+    why: [
+      '[Grip and spin] The index and middle fingers sit on the seams, shifted a little from the fastball grip. With a feeling of cutting the side of the ball with the fingertips, the spin axis tilts, and sideways slide combines with a little drop.',
+      '[Difference from the fastball] The speed is closer to the fastball than a curveball, and it starts to break later, so the batter tends to start swinging thinking it is a fastball. Because the break is small, it gets hit hard if it goes over the middle.',
+      '[When to use it] Use it to move off the fastball path late, aiming at the outside edge from the batter or low. Split the target spot depending on whether it is for a called strike or a swing and miss.',
+      '[For youth and middle school players] If breaking balls are banned or limited in your tournament, do not throw them. The fastball and control come first, practice stays within your planned pitch count, do not twist the wrist hard, and do not throw if there is pain or anything feels wrong.'
+    ],
+    misconception: 'A slider is not made by forcing the wrist sideways. Keep the arm swing the same as the fastball and change the spin axis with the shifted grip and the fingers.',
+    drill: {
+      name: 'Same-swing sideways-slide check',
+      steps: [
+        'Check the grip: from the fastball grip, shift the index and middle fingers just a little.',
+        'In shadow throws, check the same arm swing and release point as the fastball.',
+        'Throw only a few pitches from a short distance and ask the catcher about the sideways slide and how easy it is to spot.',
+        'Pick a target spot and write down how it differed from pitches that slipped over the middle.'
+      ],
+      reps: '5 grip checks + 5 shadow throws + 5 short throws',
+      goal: 'With the same arm swing as the fastball, you throw a pitch that slides sideways late to the target spot. That is a pass.'
+    },
+    diagramCaption: 'A right-handed pitcher seen from the catcher. The dotted line is the fastball and the solid line is the slider, close to the fastball most of the way, then sliding sideways late. For a left-handed pitcher, left and right are reversed.'
+  },
+  'pit-024': {
+    title: 'Changeup: same arm, slower and dropping (Chenjiappu)',
+    symptoms: ['Your arm slows down on the changeup', 'You cannot make a speed gap from the fastball', 'Your changeup floats up and gets hit'],
+    translation: 'With the same arm swing as the fastball, a deeper grip and the like slow the ball down and break the batter’s timing. The spin is weaker than the fastball, so it tends to drop a little.',
+    note: 'For a pitch that drops sharply, see "Splitter: drops between your fingers".',
+    why: [
+      '[Slow it with the grip] Holding the ball deep in the palm, or putting three fingers on it, weakens the force from the fingertips. Make the speed gap with the grip, not by easing the arm swing.',
+      '[Difference from the fastball] It looks close to the fastball but arrives later, so the batter tends to start swinging early. If the speed gap is too big and the path floats, the batter can spot it.',
+      '[When to use it] Against a batter whose timing matches the fastball, use it as a pitch that arrives late on the same path. If it sinks low, it can lead to ground balls and swings and misses.',
+      '[For youth and middle school players] If breaking balls are banned or limited in your tournament, do not throw them. Fastball control comes first, practice stays within your planned pitch count, do not ease the arm to throw it, and do not throw if there is pain or anything feels wrong.'
+    ],
+    misconception: 'A changeup is not throwing slower by swinging the arm slowly. If the arm swing eases, the batter spots it and control falls apart. Make the speed gap with the grip.',
+    drill: {
+      name: 'Same swing, speed-gap check',
+      steps: [
+        'Check the deeper grip than the fastball, without throwing.',
+        'In shadow throws, check the same arm-swing speed and release point as the fastball.',
+        'From a short distance, alternate fastball and changeup for only a few pitches, and ask the catcher if the swing looked different.',
+        'Write down how floating pitches and sinking pitches differed, together with grip depth.'
+      ],
+      reps: '5 grip checks + 5 shadow throws + 6 short throws',
+      goal: 'Without easing the arm swing, you throw a pitch that arrives slower than the fastball, low. That is a pass.'
+    },
+    diagramCaption: 'Seen from the catcher. The dotted line is the fastball and the solid line is the changeup, arriving late from the same arm swing and dropping a little.'
+  },
+  'pit-025': {
+    title: 'Splitter: drops between your fingers (Foku)',
+    symptoms: ['Your splitter does not drop and floats up', 'The wide finger grip is not stable', 'Not sure how a splitter and changeup differ'],
+    translation: 'A pitch held between the index and middle fingers, with little spin, so it drops sharply late. It is also called a forkball, and a shallower hold is often called a splitter.',
+    note: 'For a pitch slowed with the same swing, see "Changeup: same arm, slower and dropping".',
+    why: [
+      '[Grip and spin] Because two fingers hold the ball apart, spin from the fingertips does not reach the ball easily. With little spin, gravity makes the ball drop sharply.',
+      '[Difference from the fastball] It looks close to the fastball most of the way and drops late, so the batter tends to swing and miss. If it starts dropping early, it is easy to take for a ball.',
+      '[When to use it] The main use is dropping it low after getting ahead in the count, for a swing and miss. As a strike pitch, a stable drop spot matters even more.',
+      '[For youth and middle school players] It is not recommended for elementary school players, and middle school players should talk with their coach first. A grip with the fingers spread wide can stress the fingers and wrist. Do not force the fingers open, and if breaking balls are banned or limited in your tournament, do not throw them. Fastball control comes first, practice stays within your planned pitch count, and do not throw if there is pain or anything feels wrong.'
+    ],
+    misconception: 'A splitter does not drop better the wider you spread the fingers. Spread too wide and the grip is unstable, so the ball slips out or floats. A hold that does not strain the fingers, repeated with the same drop, comes first.',
+    drill: {
+      name: 'Easy finger hold and drop check',
+      steps: [
+        'Hold the ball between the index and middle fingers and check the fingers are not forced wide.',
+        'In shadow throws, check the same arm swing and release point as the fastball.',
+        'After checking with your coach, throw only a few pitches from a short distance and ask the catcher where it starts to drop.',
+        'Write down how floating pitches and dropping pitches differed, together with how deep the hold was.'
+      ],
+      reps: '5 grip checks + 5 shadow throws + 5 short throws',
+      goal: 'Without forcing the fingers wide, from a fastball-like swing, you repeat a pitch that drops late. That is a pass.'
+    },
+    diagramCaption: 'Seen from the catcher. The dotted line is the fastball and the solid line is the splitter, close to the fastball most of the way, then dropping sharply late.'
+  },
+  'pit-026': {
+    title: 'Two-seam fastball: moves to the arm side (Tsu shimu)',
+    symptoms: ['Not sure about the two-seam grip', 'Not sure how this pitch and the two-seam differ', 'You want a pitch that runs in on the hands'],
+    translation: 'A pitch at close to fastball speed that moves sideways toward the arm side while sinking a little. It is often thrown with a two-seam grip, fingers along the seams. A running fastball is the same kind of pitch.',
+    note: '',
+    why: [
+      '[Grip and spin] The index and middle fingers go along the seams, and the tilted spin axis makes the sideways movement. The pitch called by this name in Japan and the two-seam fastball can overlap, but they are not always exactly the same.',
+      '[Difference from the fastball] The speed is close to the fastball and it moves to the arm side at the end, so the batter tends to miss the sweet spot. If the movement is big, it can miss the target course and become a ball or hit the batter.',
+      '[When to use it] For a right-handed pitcher, run it in on a right-handed batter’s hands to jam them or get a ground ball. To a left-handed batter, it moves away. Pairing it with a pitch that moves away from a right-handed batter makes the batter watch both sides.',
+      '[For youth and middle school players] Forcing the break with strong forearm turn-in (pronation) can stress the arm. If breaking balls are banned or limited in your tournament, do not throw them. Fastball control comes first, practice stays within your planned pitch count, and do not throw if there is pain or anything feels wrong.'
+    ],
+    misconception: 'This pitch is not made by twisting the wrist hard at release. Forearm turn-in happens naturally as you finish the throw; the sideways movement comes from the grip and the tilted spin axis.',
+    drill: {
+      name: 'Fingers along the seams, sideways-movement check',
+      steps: [
+        'Check the grip with the index and middle fingers along the seams.',
+        'In shadow throws, check that you finish naturally with the same arm swing as the fastball.',
+        'Throw only a few pitches from a short distance and ask the catcher about the direction and size of the sideways movement.',
+        'Pick a target course and write down how it differed from pitches that moved too much and missed.'
+      ],
+      reps: '5 grip checks + 5 shadow throws + 5 short throws',
+      goal: 'Without twisting the wrist hard, at close to fastball speed, you throw a pitch that moves to the arm side, to the target spot. That is a pass.'
+    },
+    diagramCaption: 'A right-handed pitcher seen from the catcher. The dotted line is the fastball and the solid line is the two-seam fastball, moving to the arm side at close to fastball speed. For a left-handed pitcher, left and right are reversed.'
+  },
+  'pit-027': {
+    title: 'Cutter: near a fastball, small break (Katto boru)',
+    symptoms: ['Not sure how a cutter and slider differ', 'Trying for a small break, it goes over the middle', 'You want a breaking ball close to the fastball'],
+    translation: 'A pitch at close to fastball speed and on a fastball-like path that breaks a little sideways, late. It moves toward the glove side.',
+    note: 'For a pitch with more sideways slide, see "Slider: slides sideways late".',
+    why: [
+      '[Grip and spin] The basic form shifts the fastball grip a little and puts slightly more force on the middle finger. The spin axis tilts a little, making a small sideways movement.',
+      '[Difference from the fastball] Speed and path are close to the fastball, so the batter swings thinking fastball and tends to miss the sweet spot a little. Because the break is small, it can become a long hit if it goes over the middle.',
+      '[When to use it] Move it just a little off the fastball path to jam the batter or miss the sweet spot. It is not a big-breaking pitch; it works at the edge of the course.',
+      '[For youth and middle school players] If breaking balls are banned or limited in your tournament, do not throw them. Fastball control comes first, practice stays within your planned pitch count, do not twist the wrist to make it break, and do not throw if there is pain or anything feels wrong.'
+    ],
+    misconception: 'A cutter is not just a smaller slider. Keeping speed and path close to the fastball is its strength; try too hard to break it and the speed falls, so the batter can spot it.',
+    drill: {
+      name: 'Slight shift from the fastball grip check',
+      steps: [
+        'Check the grip: from the fastball grip, shift the finger spots just a little.',
+        'In shadow throws, check the same arm swing and release point as the fastball.',
+        'From a short distance, alternate fastball and cutter for only a few pitches, and ask the catcher if the small sideways movement showed.',
+        'Pick the edge of the course as the target and write down how it differed from pitches over the middle.'
+      ],
+      reps: '5 grip checks + 5 shadow throws + 6 short throws',
+      goal: 'Keeping fastball-like speed and swing, you throw a small sideways break to the edge of the course. That is a pass.'
+    },
+    diagramCaption: 'A right-handed pitcher seen from the catcher. The dotted line is the fastball and the solid line is the cutter, breaking a little late from a fastball-like path. For a left-handed pitcher, left and right are reversed.'
+  },
+  'pit-028': {
+    title: 'Overhand and three-quarter: arm over the top or on a slant (Oba suro to suri kuota)',
+    symptoms: ['Your shoulder shrugs when you try to throw over the top', 'Not sure how to decide arm angle', 'Not sure how three-quarter and overhand differ'],
+    translation: 'Deliveries where the arm comes over the head or from a high slant. Arm angle is set mostly by how much your trunk tilts sideways, not by how high you lift your shoulder. The more overhand, the more the trunk tilts toward the glove side; three-quarter, from a high slant, tilts a medium amount.',
+    note: 'For the arm coming out to the side, see "Sidearm delivery: arm out to the side". For the idea behind elbow height, see "Your elbow drops".',
+    why: [
+      'Trying to lift only the arm straight up shrugs the shoulder, puts the elbow above the line through both shoulders, and makes the arm hard to swing. Tilting the trunk toward the glove side tilts the shoulder line itself, so the arm comes over the top with the elbow on its extension.',
+      'The difference is the size of the arm angle, matching the size of the trunk tilt. Neither is the correct one; the angle that fits changes with control, ball movement, and body feel.',
+      'The more overhand, the more the ball reaches the catcher on a downward angle, and it pairs well with up-and-down breaking balls. But tilt too much and the body falls sideways, the stride and turn break down, and control gets shaky.',
+      'When changing the angle, change the trunk tilt just a little and compare control and body feel with a few pitches. Do not suddenly change in a game; decide with your coach.'
+    ],
+    theoryCompare: {
+      traditional: 'Coaches often made only the arm path vertical: throw straight down from the top, raise the elbow beside your ear.',
+      modern: 'More coaches now make arm angle with the sideways trunk tilt and keep the elbow on the extension of the shoulder line. As the tilt size changes, overhand, three-quarter, and sidearm change in a continuous line.',
+      verdict: 'For youth and middle school players, rather than aiming straight over the top, check with a few pitches for a tilt size where the shoulder does not shrug and control stays.'
+    },
+    misconception: 'Overhand is not lifting the arm straight up and throwing. The trunk tilt tilts the shoulder line, and the arm comes out on its extension. On the other hand, more tilt is not always better either.',
+    drill: {
+      name: 'Shadow check: trunk tilt and where the arm comes out',
+      steps: [
+        'Without a ball, do slow shadow throws with your usual delivery.',
+        'Tilt the trunk toward the glove side and check in a mirror or video that the elbow is on the extension of the shoulder line.',
+        'Change the tilt just a little and compare how the arm angle changes.',
+        'When it feels familiar, throw only a few pitches from a short distance and compare control and body feel.'
+      ],
+      reps: '5 shadow throws + 5 short throws',
+      goal: 'Without shrugging the shoulder, the trunk tilt brings the arm over the top or from a high slant. That is a pass.'
+    },
+    diagramCaption: 'Seen from the catcher. On the left, the upper body stays upright and only the arm goes straight up, so the shoulder shrugs. On the right, the trunk tilts toward the glove side and the elbow and arm stay on the extension of the shoulder line. A medium tilt makes it three-quarter.'
+  },
+  'pit-029': {
+    title: 'Underhand delivery: arm from underneath (Anda suro)',
+    symptoms: ['Not sure if you should switch to underhand', 'The ball floats up when you throw from underneath', 'Not sure about the low release form'],
+    translation: 'A delivery where the upper body leans forward while tilting toward the throwing-arm side, and the arm comes out from underneath the body. The shoulder itself drops so you throw from a low spot, so trunk tilt, where the front foot lands, and how the lower body works decide the path and control.',
+    note: 'For the arm coming out to the side, see "Sidearm delivery: arm out to the side". For the arm over the top, see "Overhand and three-quarter: arm over the top or on a slant".',
+    why: [
+      'If the upper body stays upright and only the arm drops, the elbow falls below the line through both shoulders, it becomes an arm-only throw, and the ball tends to float. Tilting the trunk toward the throwing-arm side drops that shoulder, so the arm comes out low. This is the opposite direction from tilting to the glove side when throwing overhand. Leaning the upper body forward also lowers the shoulder, so even from a low spot you can throw with the whole body.',
+      'The front foot lands near the line toward the catcher. After landing, the knees and hips catch the body, and the turn of the pelvis and chest sends the arm forward. If the lower body stops, only the upper body falls and the arm is late.',
+      'Because it reaches the batter upward from a low spot, the ball can look like it rises. But if control falls apart, it floats high and becomes easy to hit.',
+      'First learn, in a basic delivery, the movement that protects the shoulder and elbow, with the arm coming out on the extension of the shoulder line. Then take this on after talking with your coach. Do not suddenly change in a game or throw a lot just by copying what you see.'
+    ],
+    theoryCompare: {
+      traditional: 'Coaches often judged by arm angle alone: throwing from underneath is easy on the shoulder, or drop the arm and scoop it up.',
+      modern: 'More coaches now look together at leaning forward while tilting toward the throwing-arm side, the turn of the pelvis and chest, and catching the body with the front foot. Stress is not decided by angle alone.',
+      verdict: 'For youth and middle school players, first learn the shoulder- and elbow-protecting movement in a basic delivery, then take this on after talking with your coach.'
+    },
+    misconception: 'Underhand is not dropping the elbow and scooping with the arm only. On the other hand, throwing from underneath is not automatically easy on the shoulder and elbow either. Stress changes with how the body is used and how much you throw.',
+    drill: {
+      name: 'Shadow check: upper-body tilt and the low spot',
+      steps: [
+        'Without a ball, do slow shadow throws with your usual delivery.',
+        'Lean the upper body forward while tilting toward the throwing-arm side, and check where the shoulder drops and the arm comes out naturally from underneath.',
+        'After your front foot lands, check that your pelvis and chest turn and the arm follows behind.',
+        'After checking with your coach, throw only a few pitches from a short distance and compare control and body feel.'
+      ],
+      reps: '5 shadow throws + 5 short throws',
+      goal: 'Without dropping only the arm, you tilt the upper body toward the throwing-arm side and throw with the whole body from a low spot. That is a pass.'
+    },
+    diagramCaption: 'Seen from the catcher. On the left, the upper body stays upright and only the arm drops, so the elbow falls below the line through both shoulders. On the right, the upper body tilts toward the throwing-arm side, the shoulder drops, and the arm comes out from a low spot.'
+  },
+  'pit-030': {
+    title: 'Four-seam fastball: straight and true (Chokkyu)',
+    symptoms: ['Not sure about the four-seam grip', 'No backspin on your fastball', 'Your fastball does not carry and gets hit'],
+    translation: 'A pitch thrown with the fingers on the seams, with backspin that keeps it from dropping, going straight. The speed and break of breaking balls are set by comparison with this fastball.',
+    note: 'For the idea behind elbow height and spin, see "Your elbow drops".',
+    why: [
+      'The basic grip is the four-seam grip, index and middle fingers on the seams. The finger pads catch the seams and the thumb supports from below. A grip that is too deep makes spin hard to apply.',
+      'The more backspin, the smaller the drop from gravity, and to the batter it looks like it carries straight. If the spin axis tilts, sideways spin mixes in and the ball moves to the arm side or drops.',
+      'The speed gap, break direction, and how easy a breaking ball is to spot are set by comparison with your own fastball. The more stable fastball control and spin are, the better breaking balls work.',
+      'First, throwing the fastball to the target spot comes first. Do not twist the wrist to add spin or throw more than planned; practice stays within your planned pitch count. Do not throw if there is pain or anything feels wrong.'
+    ],
+    misconception: 'A fastball is not just throwing hard with force. If the spin direction is off, even a fast pitch drops or moves sideways and gets hit. On the other hand, do not chase spin rate alone by working the wrist either.',
+    drill: {
+      name: 'Fingers on the seams: grip and spin check',
+      steps: [
+        'Check the grip with the index and middle fingers on the seams and the thumb supporting from below.',
+        'In shadow throws, with your usual arm swing, check the fingertips flicking the ball forward.',
+        'Throw only a few pitches from a short distance and ask the catcher if the seams look like they spin straight up and down.',
+        'Pick a target spot and write down how it differed from pitches with sideways spin mixed in.'
+      ],
+      reps: '5 grip checks + 5 shadow throws + 5 short throws',
+      goal: 'Fingers on the seams, you throw a backspin pitch to the target spot. That is a pass.'
+    },
+    diagramCaption: 'The dotted line is the drop with no spin, and the solid line is the fastball with backspin. The more backspin, the less it drops, and it looks like it carries straight.'
+  },
+  'pit-031': {
+    title: 'Sinker: sinks to the arm side (Shinka)',
+    symptoms: ['Not sure how a sinker and the two-seam differ', 'You want a pitch that sinks to the arm side', 'Your sinker only breaks sideways'],
+    translation: 'From close to fastball speed, a pitch that moves toward the arm side while sinking down.',
+    note: 'For a pitch where sideways movement is the main part, see "Two-seam fastball: moves to the arm side".',
+    why: [
+      'The two-seam fastball mainly moves sideways; the sinker sinks down more than it moves sideways. Both move to the arm side, so split their use by target height and how they drop.',
+      'From a grip close to the two-seam, finger placement and release point tilt the spin axis and make the sinking movement. Twisting the wrist to sink it makes the ball slip out or stresses the arm.',
+      'For a right-handed pitcher, sink it in on a right-handed batter’s hands for a ground ball, or let it run away and drop to a left-handed batter. If the sink is small, it goes over the middle and can become a long hit.',
+      'It can stress the growing shoulder and elbow, so do not force the sink with strong forearm turn-in (pronation). If breaking balls are banned or limited in your tournament, do not throw them. Fastball control comes first, practice stays within your planned pitch count, and do not throw if there is pain or anything feels wrong.'
+    ],
+    misconception: 'A sinker is not made by twisting the wrist to sink the ball. The grip and tilted spin axis make the sink. On the other hand, it is not exactly the same pitch as the two-seam fastball either. Split them by whether they move more sideways or down.',
+    drill: {
+      name: 'Sink check from the two-seam grip',
+      steps: [
+        'Check the grip with the index and middle fingers along the seams.',
+        'In shadow throws, check that you finish naturally with the same arm swing as the fastball.',
+        'Throw only a few pitches from a short distance and ask the catcher whether it moved more sideways or down.',
+        'Pick a target height and write down how it differed from pitches that did not sink and went over the middle.'
+      ],
+      reps: '5 grip checks + 5 shadow throws + 5 short throws',
+      goal: 'Without twisting the wrist, you throw a pitch that sinks to the arm side, to the target height. That is a pass.'
+    },
+    diagramCaption: 'A right-handed pitcher seen from the catcher. The dotted line is the fastball and the solid line is the sinker, moving to the arm side while sinking down. For a left-handed pitcher, left and right are reversed.'
+  },
+  'pit-032': {
+    title: 'Set position and windup: two ways to start (Setto pojishon to waindoappu)',
+    symptoms: ['Not sure how the set position and windup differ', 'Not sure how to stand with runners on', 'Not sure how long to stop in the set'],
+    translation: 'The windup is a stance where both hands move big to start the delivery. In the set position, the pivot foot touches the plate, the free foot is set down, both hands come together and stop completely, and then the pitch or pickoff starts.',
+    note: '',
+    why: [
+      'The windup has big movement and makes a pitching rhythm easily, but it takes time to deliver. The set position has small movement and can go to either a pitch or a pickoff.',
+      'With runners on, you must deal with steals and pickoffs. From the set position, after the complete stop you can choose to pitch or throw over, so runners have a harder time getting a jump.',
+      'Once both hands come together, stop completely before moving next. No fixed number of seconds is set, and pitching or throwing over without stopping can be called a balk. In practice, about 1 second of stopping as a guide makes the stop clear.',
+      'With no runners on, you can pitch from either the windup or the set position. Pick the one that makes your rhythm easily, and pitching with the same stance and timing every time leads to control.'
+    ],
+    misconception: 'In the set position, bringing both hands together does not mean you can skip the stop. Stop completely, then move. On the other hand, stopping longer is not always better either. The same timing every time lets runners match it, so vary the length of the stop.',
+    drill: {
+      name: 'Two stances and complete-stop check',
+      steps: [
+        'Imagining no runners, do slow shadow throws from the windup.',
+        'Imagining runners on, come together in the set position and stop completely. Use 1 second as a practice guide.',
+        'After the stop, check the pitching movement and the pickoff movement to first base, split apart.',
+        'Throw only a few pitches from a short distance and compare whether control changes between the two stances.'
+      ],
+      reps: '5 shadow throws each + 5 short throws',
+      goal: 'You pick the stance for the situation, and in the set you stop completely before moving. That is a pass.'
+    },
+    source: 'Source: Official Baseball Rules 5.07(a)(1) (windup) and (2) (set position), and 6.02(a) (balk). The rules ask for a complete stop but do not set a number of seconds such as 1 second or more. The 1 second here is a practice guide. Checked 2026-12-21. Watch for tournament-specific rules too.'
   }
 };
