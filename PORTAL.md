@@ -1,4 +1,4 @@
-# DugoutTools ポータル仕様 v14（2026-12-20）
+# DugoutTools ポータル仕様 v15（2026-12-21）
 
 直下の `index.html`（https://yatti3g-byte.github.io/）。DUGOUTTOOLS.md に従い、ここに書いたことだけを足す。
 目的：初めて来た保護者・指導者が、数秒で自分の困りごとに合うアプリを見つけて開けること。
@@ -43,7 +43,7 @@
    - **ちょっと遊べるもの**
      - そのお金、使い切れ（ゲーム）— 巨額のお金を使い切る買い物ゲーム — `/tsukaikire/`
      - パスワードを設定してください。（ゲーム）— 条件をクリアしていく言葉のゲーム — `/password-game/`
-   - **載せ方の決まり**：DugoutTools のカード（2）より小さく、目立たない見た目（`.card-sm`）にする。画像・おすすめ文・宣伝の言葉を足さない。データの扱いの欄（3）より前に置かない。
+   - **載せ方の決まり**：DugoutTools のカード（2）より小さく、目立たない見た目（`.card-sm`）にする。画像・おすすめ文・宣伝の言葉を足さない。データの扱いの欄（3）より前に置かない。**これらのアプリは DugoutTools ではない。** 各アプリのページの題名・`og:title`・見出しに「DugoutTools」を付けない（シリーズの一つに見えてしまうため）。ポータルのカード文言にも DugoutTools を付けない。
    - **入れないもの**：これらのアプリを `shared/series.js`（DugoutToolsのアプリ一覧・フッター）、DUGOUTTOOLS.md §2 の台帳、各アプリのページ、sitemap.xml には入れない。各アプリは別リポジトリ（CLAUDE.md）で、ここはリンクだけ。アプリを足す・消すときは、この欄と PORTAL.md を同じPRで直す。
 6. **フッター**：`<div id="dt-series" data-parts="foot"></div>` ＋ `/shared/series.js`（フッター1行目「DugoutTools」、紹介ボタン「📣 DugoutToolsを紹介する」（§1 の紹介文＋ポータルのURLを送る。共有・コピーは `/shared/share.v1.js`（DTShare）を使い、読みこめないときは series.js の従来処理で動く。DUGOUTTOOLS.md §7）、応援の行（説明の一文＋リンク。DUGOUTTOOLS.md §1）だけを出す。アプリは2のカードで並べているので、series.js の一覧は出さない。応援リンクはこの1つだけ。ポータルで手書きしない）
 
