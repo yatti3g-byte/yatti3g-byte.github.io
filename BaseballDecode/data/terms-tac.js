@@ -303,7 +303,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
         added: '2026-12-13',
         layer: 'L2',
         category: 'tac',
-        roles: ['pitcher', 'catcher', 'batter'],
+        roles: ['pitcher', 'catcher'],
         title: 'トンネリング理論（打者の決断地点まで同じ軌道を通す配球・投球術）',
         symptoms: ['変化球を簡単に見極められる', 'ストレートと変化球のリリースがバレている', '空振りが取れない'],
         translation: 'ストレートと変化球（スライダー・チェンジアップ等）を、「ホームベース手前約7〜8m地点（打者が振るか見逃すかを決断するトンネル地点）」まで全く同じ軌道・高さ・腕の振りで通らせ、そこから急激に枝分かれさせる投球・配球技術。',

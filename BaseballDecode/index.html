@@ -86,7 +86,7 @@
       </div>
       <div id="filter-panel" class="bd-filter-panel hidden">
         <div class="bd-filter-group" role="group" aria-labelledby="role-filter-label">
-          <p id="role-filter-label" class="bd-filter-label"><span data-i18n="filter.roleLabel">自分のポジション</span><span data-i18n="filter.roleNote">（打撃・走塁の語はどのポジションでも出ます）</span></p>
+          <p id="role-filter-label" class="bd-filter-label" data-i18n="filter.roleLabel">自分のポジション</p>
           <div class="bd-chipwrap">
             <button onclick="setRoleFilter('all')" data-role="all" class="role-pill bd-chip" data-i18n="common.all">すべて</button>
             <button onclick="setRoleFilter('pitcher')" data-role="pitcher" class="role-pill bd-chip" data-i18n="role.pitcher">投手</button>
@@ -99,6 +99,10 @@
             <button onclick="setRoleFilter('center')" data-role="center" class="role-pill bd-chip" data-i18n="role.center">中堅</button>
             <button onclick="setRoleFilter('right')" data-role="right" class="role-pill bd-chip" data-i18n="role.right">右翼</button>
           </div>
+          <label id="common-role-row" class="bd-filter-check hidden">
+            <input id="common-role-checkbox" type="checkbox" checked onchange="toggleCommonRoleFilter(this.checked)" class="w-4 h-4 accent-[#285C43]">
+            <span data-i18n="filter.commonRole">打撃・走塁の語も出す</span>
+          </label>
         </div>
         <div class="bd-filter-group" role="group" aria-labelledby="layer-filter-label">
           <p id="layer-filter-label" class="bd-filter-label" data-i18n="filter.layerLabel">話の大きさ</p>
@@ -378,7 +382,7 @@
   <script src="app.js"></script>
   <footer class="bd-foot">
     <p class="bd-data" data-i18n="footer.dataNote">※見返すカード・今日の確認の印・絞り込みは、この端末のブラウザに保存し、外部のサーバーへは送りません。保存できなかったときは、画面でお知らせします。</p>
-    <div id="dt-series" data-version="1.37"></div>
+    <div id="dt-series" data-version="1.38"></div>
   </footer>
   <script src="/shared/series.js" defer></script>
 </body>

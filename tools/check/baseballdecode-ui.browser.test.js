@@ -3,7 +3,9 @@
 // 「悩み・場面を閉じる」で戻る。選択中の悩みは折りたたんでいても見え、
 // チップを選ぶとカード一覧の先頭へ移動し、選択解除では移動しない。
 // ポジションの選択肢に「打者・走者・コーチャー」はなく、
-// その役割の語はどのポジションで絞っても出る（全員が打者・走者になるため）。
+// 「打撃・走塁の語も出す」がオンのときは、その役割の語がどのポジションでも出る
+// （全員が打者・走者になるため）。オフのときは選んだポジションの語だけが出る。
+// 投手が主役の語（pit-032 など）には打者・走者の役割が付いていない。
 // 前の版でその役割を保存していた場合は「すべて」に戻り、ほかの保存は残る。
 // ポジションと話の大きさは「絞り込み」の中にあり、ふだんは閉じている。選んだ条件は
 // 外せるチップで見え、×で外せる。「悩みから探す」には絞り込みをかけないので、
@@ -21,7 +23,7 @@ const COMMON_ROLE = "batter";
 const ROLES = ["all", "pitcher", "catcher", "first", "second", "third",
   "short", "left", "center", "right"];
 
-async function newPage(browser, origin, init, beforeGoto) {
+async function newPage(browser, origin, init, beforeGoto, path = "/BaseballDecode/") {
   const context = await browser.newContext({
     viewport: { width: 375, height: 812 },
     reducedMotion: "reduce",
@@ -40,7 +42,7 @@ async function newPage(browser, origin, init, beforeGoto) {
   const page = await context.newPage();
   if (init) await page.addInitScript(init);
   if (beforeGoto) await beforeGoto(page);
-  await page.goto(origin + "/BaseballDecode/");
+  await page.goto(origin + path);
   await page.waitForTimeout(300);
   return { context, page, errors };
 }
@@ -592,6 +594,109 @@ test("BaseballDecode UI strings come from the table and legacy layer value is re
       assert.ok(await broken.page.evaluate(() =>
         localStorage.getItem("baseballdecode-layer-broken")),
         "読めなかった保存内容が broken キーに残っていません");
+    } finally {
+      await broken.context.close();
+    }
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});
+
+test("BaseballDecode hitting-and-running switch filters common-role words and is saved per language", async function () {
+  const server = await startServer(ROOT);
+  const origin = "http://127.0.0.1:" + server.address().port;
+  const browser = await chromium.launch();
+  try {
+    const { context, page, errors } = await newPage(browser, origin);
+    try {
+      assert.deepEqual(errors, []);
+      await page.locator("#filter-toggle-btn").click();
+      // ポジションが「すべて」のときは切りかえを出さない
+      assert.ok(!(await page.locator("#common-role-row").isVisible()),
+        "「すべて」のときに切りかえが出ています");
+      await page.locator('.role-pill[data-role="left"]').click();
+      await page.waitForTimeout(50);
+      assert.ok(await page.locator("#common-role-row").isVisible(),
+        "ポジションを選んでも切りかえが出ていません");
+      assert.ok((await page.locator("#common-role-row").boundingBox()).height >= 44,
+        "切りかえのタップ領域が44px未満です");
+      // 初めはオン。打撃・走塁の語は出るが、投手が主役の pit-032 は出ない
+      assert.equal(await page.locator("#common-role-checkbox").isChecked(), true);
+      const onIds = await page.evaluate(() => getFilteredWords().map((w) => w.id));
+      assert.ok(!onIds.includes("pit-032"), "左翼で絞って pit-032 が出ています");
+      assert.ok(onIds.some((id) => id.startsWith("bat-")), "オンなのに打撃の語が出ていません");
+      assert.ok(onIds.some((id) => id.startsWith("run-")), "オンなのに走塁の語が出ていません");
+      const pit032Title = await page.evaluate(() =>
+        WORDS_DATA.find((w) => w.id === "pit-032").title);
+      assert.ok(!(await page.locator("#cards-container").innerText()).includes(pit032Title),
+        "左翼で絞って pit-032 のカードが出ています");
+
+      // オフにすると、選んだポジションの語だけになり、打撃・走塁の語は出ない
+      await page.locator("#common-role-checkbox").uncheck();
+      await page.waitForTimeout(50);
+      const off = await page.evaluate(() => ({
+        ids: getFilteredWords().map((w) => w.id),
+        categories: getFilteredWords().map((w) => w.category),
+        want: WORDS_DATA.filter((w) => w.roles.includes("left")).map((w) => w.id)
+      }));
+      assert.deepEqual(off.ids.slice().sort(), off.want.slice().sort(),
+        "オフのときに左翼の語だけになっていません");
+      assert.ok(!off.categories.includes("bat") && !off.categories.includes("run"),
+        "オフなのに打撃・走塁の語が出ています");
+      // 保存はコードの値で、日本語版のキーだけに書く
+      assert.equal(await page.evaluate(() =>
+        localStorage.getItem("baseballdecode-common-role")), JSON.stringify("off"));
+      assert.equal(await page.evaluate(() =>
+        localStorage.getItem("baseballdecode-en-common-role")), null,
+        "日本語版の切りかえが英語版のキーに書かれています");
+      // 読み直してもオフのまま
+      await page.reload();
+      await page.waitForTimeout(300);
+      assert.equal(await page.locator("#common-role-checkbox").isChecked(), false,
+        "読み直したら切りかえがオンに戻っています");
+      assert.deepEqual(errors, []);
+
+      // 英語版は別のキーで、初めはオン。同じ絞り込みになる
+      await page.goto(origin + "/BaseballDecode/en/");
+      await page.waitForTimeout(300);
+      await page.locator("#filter-toggle-btn").click();
+      assert.ok(!(await page.locator("#common-role-row").isVisible()),
+        "英語版で「すべて」のときに切りかえが出ています");
+      await page.locator('.role-pill[data-role="left"]').click();
+      await page.waitForTimeout(50);
+      assert.ok((await page.locator("#common-role-row").innerText())
+        .includes("Also show hitting and running terms"),
+        "英語版の切りかえの文言が違います");
+      assert.equal(await page.locator("#common-role-checkbox").isChecked(), true,
+        "日本語版のオフが英語版にも効いています");
+      const enOnIds = await page.evaluate(() => getFilteredWords().map((w) => w.id));
+      assert.ok(!enOnIds.includes("pit-032"), "英語版で左翼に絞って pit-032 が出ています");
+      await page.locator("#common-role-checkbox").uncheck();
+      await page.waitForTimeout(50);
+      const enCategories = await page.evaluate(() =>
+        getFilteredWords().map((w) => w.category));
+      assert.ok(!enCategories.includes("bat") && !enCategories.includes("run"),
+        "英語版でオフなのに打撃・走塁の語が出ています");
+      assert.equal(await page.evaluate(() =>
+        localStorage.getItem("baseballdecode-en-common-role")), JSON.stringify("off"));
+      assert.deepEqual(errors, []);
+    } finally {
+      await context.close();
+    }
+
+    // 読めない保存値はオンに戻り、元の内容は broken キーに残る
+    const broken = await newPage(browser, origin, () => {
+      localStorage.setItem("baseballdecode-role", JSON.stringify("left"));
+      localStorage.setItem("baseballdecode-common-role", JSON.stringify("なにこれ"));
+    });
+    try {
+      assert.equal(await broken.page.locator("#common-role-checkbox").isChecked(), true,
+        "読めない保存値でオンに戻っていません");
+      assert.ok(await broken.page.evaluate(() =>
+        localStorage.getItem("baseballdecode-common-role-broken")),
+        "読めなかった保存内容が broken キーに残っていません");
+      assert.deepEqual(broken.errors, []);
     } finally {
       await broken.context.close();
     }
