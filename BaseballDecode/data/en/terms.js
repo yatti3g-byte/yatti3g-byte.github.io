@@ -776,7 +776,7 @@ window.BD_TERMS_EN = {
     note: 'For the whole infield on an outfield fly, see "Infield movement on an outfield fly". For the shortstop side of the split, see "Shortstop cover: second, third, and cutoff".',
     why: [
       '[Cutoff on a throw home] On a throw home from left field or left-center, the third baseman gets on the straight line between the outfielder and home plate. The shortstop covers the empty third base. From center field, right-center, or right field, the first baseman often takes the cutoff, and then the third baseman stays at third base. Team rules may change this, so check beforehand. Cut or let go follows the voice of the catcher.',
-      '[When a throw comes to third base] On a throw to third base from left field or left-center, the shortstop takes the cutoff and the third baseman takes it at third base. Get to the base a little before the throw arrives, set up on the infield side of the base (the fair side), and do not block the runner path.',
+      '[When a throw comes to third base] On a throw to third base from left field or left-center, the shortstop takes the cutoff and the third baseman takes it at third base. Get to the base a little before the throw arrives, set up on the infield side of the base (the fair side), and do not block the runner’s path.',
       '[After coming in for a bunt] When the third baseman comes in to field a bunt, third base is empty. If the runner from second is going to third, the shortstop often covers third. If no runner is coming to third, the shortstop covers second base. Who covers third depends on the runners and the defensive shape, so check your team rules beforehand.',
       '[Move as a pair with the shortstop] On a throw home, the third baseman takes the cutoff and the shortstop covers third. On a throw to third, the shortstop takes the cutoff and the third baseman covers third. They work as a pair. Call out your job so both do not go to the cutoff, and both do not stay at the base.'
     ],
@@ -2230,7 +2230,7 @@ window.BD_TERMS_EN = {
     translation: 'From the set position, without lifting your leg high, you slide your front foot just above the ground and pitch to the catcher in 1.15 to 1.25 seconds, and you vary the timing so you do not pitch in the same number of seconds every time.',
     why: [
       '[Stopping steals is joint work by pitcher and catcher] Even if the catcher throws to second in 1.9 seconds, if the pitcher takes 1.5 seconds, the total is 3.4 seconds and a fast runner is safe easily. If the pitcher throws in 1.2 seconds, the total is 3.1 seconds and you can get the out.',
-      '[Rhythm change kills steals more than speed] Pitching in the same 1.2 seconds every time lets the runner match your timing. Mixing a pitch after holding 1 second, a pitch after holding 3 seconds, and pickoffs delays the runner start.'
+      '[Rhythm change kills steals more than speed] Pitching in the same 1.2 seconds every time lets the runner match your timing. Mixing a pitch after holding 1 second, a pitch after holding 3 seconds, and pickoffs delays the runner’s start.'
     ],
     misconception: 'Thinking quick means hurrying your arm makes only your upper body rush and the ball sail high. Quick means only cutting the leg lift height in half to shorten the time to landing. Your arm swing keeps its normal rhythm.',
     drill: {
@@ -2243,7 +2243,7 @@ window.BD_TERMS_EN = {
       reps: '5 of each pattern',
       goal: 'Even pitching quickly, your form balance does not break, and you throw with your normal power and control. That is a pass.'
     },
-    diagramCaption: 'Footwork and timing. Slide your front foot low and straight to cut the time, and change the still time after coming set (1 second, 3 seconds, pickoff) to throw off the runner timing.'
+    diagramCaption: 'Footwork and timing. Slide your front foot low and straight to cut the time, and change the still time after coming set (1 second, 3 seconds, pickoff) to throw off the runner’s timing.'
   },
   'pit-007': {
     title: 'Balk rules: points to watch in a game (Boku no ruru to jissen de ki o tsukeru beki pointo)',
@@ -2273,7 +2273,7 @@ window.BD_TERMS_EN = {
     translation: 'When strikes do not go in, instead of throwing more pitches, you check and restore one thing at a time: where you aim, how your foot lands, your arm swing, tiredness, and so on.',
     note: 'If the state of not being able to throw where you want continues, see "The yips: when throwing stops working". For how fielders respond, see "Fielders when the pitcher cannot throw strikes".',
     why: [
-      '[First make the target bigger] Aiming at fine spots makes your arm shrink and pitching harder. Move the catcher target toward the middle and put getting the ball in the strike zone first.',
+      '[First make the target bigger] Aiming at fine spots makes your arm shrink and pitching harder. Move the catcher’s target toward the middle and put getting the ball in the strike zone first.',
       '[Change one thing at a time] Changing foot landing, eyes, and arm swing all at once means you cannot tell what worked. Pick one thing and check it with a small number of pitches.',
       '[Look at tiredness and load] On days with many pitches or pitching on back-to-back days, tiredness can be the cause more than form. Check how much you have thrown and your rest, and choose a change or rest if needed.',
       '[Do not solve it by throwing more] Throwing more than planned because strikes do not go in can add tiredness and make it worse. Check inside the decided pitch count, and write it down after.'
@@ -2287,7 +2287,7 @@ window.BD_TERMS_EN = {
     drill: {
       name: 'Bigger target, check one thing only',
       steps: [
-        'Move the catcher target toward the middle and set a big place to aim.',
+        'Move the catcher’s target toward the middle and set a big place to aim.',
         'Decide only one thing to check, for example where your front foot lands.',
         'Throw only a small number of pitches inside the planned count, and write down where they went.',
         'Decide only one next thing to change, and finish without adding pitches.'
@@ -2332,7 +2332,7 @@ window.BD_TERMS_EN = {
     translation: 'When a pitch bounces in front of home, you drop both knees to the ground, close your hips and shoulders, and drop the ball in front of your body, around home plate, so runners cannot advance. That is blocking. It also covers throwing to second: after the catch, quickly pulling your right foot back and throwing in a straight line.',
     why: [
       '[Letting it past gives away a base on one pitch] With a runner on third and 1 out, or runners on, bouncing a ball in the dirt past you gives away a run or a base at once, a fatal loss.',
-      '[Throwing to second is 80 percent footwork and steps] A catcher throw to second is not arm strength. Speed is decided by the steps: the moment you catch, pull your right foot back, face your body toward second, and throw straight from the shortest top position.'
+      '[Throwing to second is 80 percent footwork and steps] A catcher’s throw to second is not arm strength. Speed is decided by the steps: the moment you catch, pull your right foot back, face your body toward second, and throw straight from the shortest top position.'
     ],
     misconception: 'Trying to scoop a ball in the dirt with only your glove makes it bounce away. In blocking, the glove only plugs the gap at the ground. The face of your whole body, chest, belly button, and knees, kills the ball speed and drops it in front of you.',
     drill: {
@@ -2353,7 +2353,7 @@ window.BD_TERMS_EN = {
     translation: 'On pitches at the edge of the strike zone, especially low and outside, you catch by scooping up from below so your mitt does not flow outside, and stop it still inside the zone. That is framing. It also covers using the one-knee stance, which makes framing easier.',
     why: [
       '[You can win several strikes in a game] Grabbing a low pitch from above lets the mitt weight drop it one ball lower and it is called a ball. Catching from below with thumb down and little finger up settles it still inside the strike zone.',
-      '[The one-knee stance makes a low eye line and range] With no runners on, putting one knee down lowers the catcher eye line, makes low pitches easier to see, and blocks the umpire view less.'
+      '[The one-knee stance makes a low eye line and range] With no runners on, putting one knee down lowers the catcher’s eye line, makes low pitches easier to see, and blocks the umpire’s view less.'
     ],
     theoryCompare: {
       traditional: 'Players were taught to stay in a crouch in every situation, and not to move the mitt into the zone after the catch because umpires dislike it.',
@@ -2423,7 +2423,7 @@ window.BD_TERMS_EN = {
   },
   'fld-018': {
     title: 'Quick release: catch and throw fast (Kuikku ririsu)',
-    symptoms: ['From catch to throw is slow', 'Hurrying makes the throw miss', 'Runners steal on the catcher throw to second'],
+    symptoms: ['From catch to throw is slow', 'Hurrying makes the throw miss', 'Runners steal on the catcher’s throw to second'],
     translation: 'After catching the ball, throwing quickly without pulling your arm far back. You line up the pass, foot direction, and arm swing short, and cut the time to the throw.',
     note: 'For the movement up to passing to your throwing hand, see "The transfer: glove to throwing hand". For the catcher throwing pose, see "Catcher blocking and throwing to second".',
     why: [
@@ -2547,7 +2547,7 @@ window.BD_TERMS_EN = {
   },
   'pit-009': {
     title: 'Sweeper and vertical break: crossing the swing path (Suipa to tate henka)',
-    symptoms: ['Your slider matches the batter swing path and gets hit hard', 'Breaking balls bounce in front of the plate', 'No clear difference between fastball and breaking balls'],
+    symptoms: ['Your slider matches the batter’s swing path and gets hit hard', 'Breaking balls bounce in front of the plate', 'No clear difference between fastball and breaking balls'],
     translation: 'A sweeper slides sideways a lot, more than 40 to 50 centimeters, with little drop. A fastball with strong vertical spin drops less than expected (vertical break). Both move across the slightly upward swing path of modern hitters, at a right angle to it.',
     why: [
       '[Moving off the on-plane swing path] Modern hitters swing on a slightly upward path, so a breaking ball dropping diagonally down can match the bat path. A sweeper sliding far sideways, or a high fastball that drops less than expected, can miss the sweet spot by a lot.',
@@ -2575,7 +2575,7 @@ window.BD_TERMS_EN = {
     title: 'Pitch design: shaping pitches that work together (Pitchi dezain)',
     symptoms: ['You want a new breaking ball but do not know what to decide first', 'You have pitch speed but cannot get swings and misses', 'Adding too many breaking balls breaks your control'],
     translation: 'Using your own fastball as the base, you decide the speed gap, the break direction, how the release matches, and the target location, and build a combination of pitches that is hard for the batter to tell apart. Measuring devices are one way to check that shape.',
-    note: 'For the idea of passing through the same path until the batter decision point, see "Tunneling: same path until the decision point".',
+    note: 'For the idea of passing through the same path until the batter’s decision point, see "Tunneling: same path until the decision point".',
     why: [
       '[The fastball is the base] Whether a breaking ball is good is decided by comparison with your own fastball. Look at how the speed gap, break direction, and release point differ from the fastball.',
       '[Change one thing at a time] If you change the grip, target height, and finger placement all at once, you cannot tell what worked. Change one thing and compare under the same conditions.',
@@ -2587,7 +2587,7 @@ window.BD_TERMS_EN = {
       modern: 'Pitch speed, spin, break, and release are measured, and the difference from the fastball and the combination are designed.',
       verdict: 'In youth and middle school baseball, before copying pro pitch types, make the shape of one pitch type stable with the fastball as the base, and check it inside the planned pitch count.'
     },
-    misconception: 'Pitch design is not something that cannot be done without measuring devices. You can design with how it looks to the catcher, the batter reaction, and whether it went to the target location. The other way around, even with good numbers, a pitch you cannot control cannot be used in a game.',
+    misconception: 'Pitch design is not something that cannot be done without measuring devices. You can design with how it looks to the catcher, the batter’s reaction, and whether it went to the target location. The other way around, even with good numbers, a pitch you cannot control cannot be used in a game.',
     drill: {
       name: 'Fastball and one pitch type: telling them apart check',
       steps: [
@@ -2606,11 +2606,11 @@ window.BD_TERMS_EN = {
     translation: 'The fastball and breaking balls (slider, changeup, and more) pass through exactly the same path, height, and arm swing until about 7 to 8 meters in front of home plate (the tunnel point, where the batter decides to swing or take), and then split apart sharply from there.',
     why: [
       '[Batters decide to swing 0.15 to 0.2 seconds after release] To hit a fast pitch, the swing must start before the ball passes 7 to 8 meters in front of home plate (the tunnel point). If it looks like the same path as the fastball until there, the batter thinks it is a fastball and starts swinging, and misses the breaking ball that moves near the plate.',
-      '[The effect grows with the pitch combination] For example, right after showing a high fastball (vertical break), a sweeper sliding sideways from the same height, or a changeup dropping low, makes the batter eyes misread it through the tunnel effect.'
+      '[The effect grows with the pitch combination] For example, right after showing a high fastball (vertical break), a sweeper sliding sideways from the same height, or a changeup dropping low, makes the batter’s eyes misread it through the tunnel effect.'
     ],
     theoryCompare: {
       traditional: 'Pitch calling often changed the target location and height for each pitch type: scatter the location and height on every pitch, throw breaking balls to a low spot from the start.',
-      modern: 'In data baseball overseas, ball flight analysis showed that passing different pitch types through the same path most of the way (the tunnel), more than scattering pitch types, raises the batter swing-and-miss rate a lot.',
+      modern: 'In data baseball overseas, ball flight analysis showed that passing different pitch types through the same path most of the way (the tunnel), more than scattering pitch types, raises the batter’s swing-and-miss rate a lot.',
       verdict: 'This idea came from adult data baseball. In youth and middle school baseball, throwing the fastball with the same arm swing to different spots comes before adding pitch types. When throwing breaking balls too, if trying to make it break changes the release point (height or width), the batter will read it, so keep the idea of throwing every pitch type from the same window (release point) into the same path. If breaking balls are banned in your tournament, do not throw them.'
     },
     misconception: 'If you throw a breaking ball that will bounce low toward the ground from the start, the path is too low the moment it is released, and the batter reads it as a breaking ball right away. The ideal breaking ball is thrown out at the same height as a fastball in the strike zone at first, and breaks and drops after passing through the tunnel.',
@@ -2736,7 +2736,7 @@ window.BD_TERMS_EN = {
     why: [
       '[Weight changes the load] With a heavy ball, the force on the shoulder and elbow changes even with the same movement. With a light ball too, swinging the arm fast can increase the load.',
       '[Do not use adult practice as it is] Weights, reps, and throwing ways for adult players do not fit a growing body as they are. Do not start just because of talk that pitch speed goes up.',
-      '[Do not do it without a coach managing it] Whether to use them, the weight, the reps, and rest days are decided by a coach who can see the player age and throwing amount. Do not buy them yourself and start throwing in your own way.',
+      '[Do not do it without a coach managing it] Whether to use them, the weight, the reps, and rest days are decided by a coach who can see the player’s age and throwing amount. Do not buy them yourself and start throwing in your own way.',
       '[Count it together with regular throwing] Throws with plyo balls are also recorded as throwing practice amount. Do not add them separately from bullpen and game pitching.'
     ],
     theoryCompare: {
@@ -2868,8 +2868,8 @@ window.BD_TERMS_EN = {
     translation: 'Players not in the game prepare for their next turn, watch the other team, prepare equipment, and talk to teammates, becoming team strength.',
     note: 'For the quality of the talk itself, see "How strong teams talk: short, early, specific".',
     why: [
-      '[Preparing for the next turn] When your batting order gets close, prepare your helmet and bat, and match timing by watching the other pitcher pitches. Players who may go in on defense put their glove and cap where they can take them right away. Searching after being called stops the flow of the game.',
-      '[Watching the other team] Write down or tell teammates what can be seen from the bench, such as the other pitcher pickoff habits, the catcher throw, and how defensive positions shift. For how to read pitcher habits, see "Reading the pitcher: pickoff and quick-pitch tells" too.',
+      '[Preparing for the next turn] When your batting order gets close, prepare your helmet and bat, and match timing by watching the other pitcher’s pitches. Players who may go in on defense put their glove and cap where they can take them right away. Searching after being called stops the flow of the game.',
+      '[Watching the other team] Write down or tell teammates what can be seen from the bench, such as the other pitcher’s pickoff habits, the catcher’s throw, and how defensive positions shift. For how to read pitcher habits, see "Reading the pitcher: pickoff and quick-pitch tells" too.',
       '[Preparing equipment and the field] Line up equipment, balls, towels, and more for the next inning ahead of time. After play stops, picking up foul balls and putting bats away under adult direction, so the game does not stop, is also bench work.',
       '[Talking to teammates] Give short talk that fits the scene to the batter and defensive teammates. For what to say, see "How strong teams talk: short, early, specific". When the whole bench lines up the same talk, it reaches the players in the game more easily.'
     ],
