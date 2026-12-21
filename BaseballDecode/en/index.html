@@ -4,7 +4,7 @@
 <title>BaseballDecode | Coaching words turned into body movements and practice (youth baseball)</title><meta name="theme-color" content="#f6f5f0">
 <meta name="description" content="A dictionary that turns baseball coaching words like "get low" and "whip your arm" into body movements, diagrams, and practice for today. For youth and junior-high players and their parents. You can also search by concern or game situation.">
 <meta property="og:type" content="website"><meta property="og:title" content="BaseballDecode"><meta property="og:description" content="A dictionary that turns baseball coaching words like "get low" and "whip your arm" into body movements, diagrams, and practice for today. For youth and junior-high players and their parents. You can also search by concern or game situation.">
-<meta property="og:url" content="https://yatti3g-byte.github.io/BaseballDecode/en/"><link rel="canonical" href="https://yatti3g-byte.github.io/BaseballDecode/en/"><meta property="og:image" content="https://yatti3g-byte.github.io/BaseballDecode/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yatti3g-byte.github.io/BaseballDecode/en/"><link rel="canonical" href="https://yatti3g-byte.github.io/BaseballDecode/en/"><meta property="og:image" content="https://yatti3g-byte.github.io/BaseballDecode/en/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="alternate" hreflang="ja" href="https://yatti3g-byte.github.io/BaseballDecode/">
 <link rel="alternate" hreflang="en" href="https://yatti3g-byte.github.io/BaseballDecode/en/">
 <link rel="alternate" hreflang="x-default" href="https://yatti3g-byte.github.io/BaseballDecode/">
@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="/shared/tokens.v1.css">
 <script src="/shared/share.v1.js"></script>
 <link rel="stylesheet" href="../app.css">
+<script src="../lang-switch.js" defer></script>
 <style>:root{--font:system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif}.bd-head-name h1{font-size:17px}.bd-head-count{padding:0 .25rem}</style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-ground selection:text-white">
@@ -26,8 +27,9 @@
       </div>
       <button type="button" class="bd-head-count" onclick="openProgressModal()" aria-label="See what is included" data-i18n-aria="header.progressAria"><span id="total-count-badge">119</span><span data-i18n="header.wordUnit"> terms</span></button>
       <a class="bd-help-link" href="./help.html" data-i18n="header.help">How to use</a>
+      <nav class="bd-lang" data-lang-switch aria-label="Language"></nav>
+      <p class="bd-head-lead" data-i18n="header.lead">A baseball dictionary that turns coaching words into body movements and practice</p>
     </div>
-    <p class="bd-head-lead" data-i18n="header.lead">A baseball dictionary that turns coaching words into body movements and practice</p>
   </header>
 
   <!-- 3つの入口タブバー（固定するのはここだけ） -->
@@ -210,11 +212,14 @@
             </div>
             <h2 id="modal-title" class="text-xl sm:text-2xl font-bold leading-snug">Your body opens up</h2>
           </div>
+          <div class="flex flex-col items-end">
           <button id="detail-close-btn" onclick="closeDetailModal()" aria-label="Close" data-i18n-aria="common.closeAria" class="p-2 -mr-2 -mt-1 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
             </svg>
           </button>
+          <nav class="bd-lang bd-lang-on-green" data-lang-switch aria-label="Language"></nav>
+          </div>
         </div>
 
         <!-- モーダル本文 -->
@@ -380,7 +385,7 @@
   <script src="../app.js"></script>
   <footer class="bd-foot">
     <p class="bd-data" data-i18n="footer.dataNote">Review cards, today's check marks, and filters are saved in this device's browser and are not sent to any server. If saving fails, the page will tell you. The English text has not been checked by a native speaker yet.</p>
-    <div id="dt-series" data-version="1.39"></div>
+    <div id="dt-series" data-version="1.40"></div>
   </footer>
   <script src="/shared/series.js" defer></script>
 </body>

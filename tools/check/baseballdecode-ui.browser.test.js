@@ -705,3 +705,88 @@ test("BaseballDecode hitting-and-running switch filters common-role words and is
     server.close();
   }
 });
+
+test("BaseballDecode language switch links to the same page and keeps the hash", async function () {
+  const server = await startServer(ROOT);
+  const origin = "http://127.0.0.1:" + server.address().port;
+  const browser = await chromium.launch();
+  try {
+    // 日本語版のトップ：今の言語は太字・リンクなし、English は英語版へのリンク
+    const ja = await newPage(browser, origin, null, null, "/BaseballDecode/#bat-017");
+    try {
+      const nav = ja.page.locator("[data-lang-switch]").first();
+      assert.equal(await nav.locator("strong").innerText(), "日本語");
+      assert.equal(await nav.locator("strong").getAttribute("lang"), "ja");
+      assert.equal(await nav.locator("a").count(), 1);
+      const enLink = nav.locator('a[data-lang="en"]');
+      assert.equal(await enLink.innerText(), "English");
+      assert.equal(await enLink.getAttribute("lang"), "en");
+      assert.ok((await enLink.getAttribute("href")).endsWith("/BaseballDecode/en/#bat-017"),
+        "開いている語のハッシュが英語版へのリンクに付いていません");
+      const box = await enLink.boundingBox();
+      assert.ok(box.height >= 44, "言語切りかえのタップ領域が44px未満です");
+      // カードを開いている間はカード上部の切りかえを押すと、英語版の同じ語が開く
+      const modalLink = ja.page.locator('#detail-modal a[data-lang="en"]');
+      assert.ok((await modalLink.getAttribute("href")).endsWith("/BaseballDecode/en/#bat-017"),
+        "カード上部の切りかえにハッシュが付いていません");
+      await modalLink.click();
+      await ja.page.waitForURL("**/BaseballDecode/en/#bat-017");
+      await ja.page.waitForTimeout(300);
+      assert.ok((await ja.page.locator("body").innerText()).includes("Separation"),
+        "英語版で同じ語が開いていません");
+      assert.deepEqual(ja.errors, []);
+    } finally {
+      await ja.context.close();
+    }
+
+    // 英語版のトップ：日本語は日本語版へのリンク（ハッシュなしのときは付けない）
+    const en = await newPage(browser, origin, null, null, "/BaseballDecode/en/");
+    try {
+      const nav = en.page.locator("[data-lang-switch]").first();
+      assert.equal(await nav.locator("strong").innerText(), "English");
+      assert.equal(await nav.locator("strong").getAttribute("lang"), "en");
+      const jaLink = nav.locator('a[data-lang="ja"]');
+      assert.equal(await jaLink.innerText(), "日本語");
+      assert.equal(await jaLink.getAttribute("lang"), "ja");
+      assert.ok((await jaLink.getAttribute("href")).endsWith("/BaseballDecode/"),
+        "日本語版へのリンク先が違います");
+      assert.deepEqual(en.errors, []);
+    } finally {
+      await en.context.close();
+    }
+
+    // 使い方ページどうしも行き来できる
+    for (const [path, current, other, suffix] of [
+      ["/BaseballDecode/help.html", "日本語", "en", "/BaseballDecode/en/help.html"],
+      ["/BaseballDecode/en/help.html", "English", "ja", "/BaseballDecode/help.html"]
+    ]) {
+      const help = await newPage(browser, origin, null, null, path);
+      try {
+        const nav = help.page.locator("[data-lang-switch]");
+        assert.equal(await nav.locator("strong").innerText(), current);
+        const link = nav.locator(`a[data-lang="${other}"]`);
+        assert.ok((await link.getAttribute("href")).endsWith(suffix),
+          path + " の言語切りかえのリンク先が違います");
+        const box = await link.boundingBox();
+        assert.ok(box.height >= 44, path + " の言語切りかえのタップ領域が44px未満です");
+        assert.deepEqual(help.errors, []);
+      } finally {
+        await help.context.close();
+      }
+    }
+
+    // ポータルの言語の行に、英語版のあるアプリが並ぶ
+    const portal = await newPage(browser, origin, null, null, "/");
+    try {
+      const hrefs = await portal.page.locator(".langs a")
+        .evaluateAll((els) => els.map((e) => e.getAttribute("href")));
+      assert.deepEqual(hrefs, ["/form-note-en/", "/form-note-es/", "/BaseballDecode/en/"]);
+      assert.deepEqual(portal.errors, []);
+    } finally {
+      await portal.context.close();
+    }
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});

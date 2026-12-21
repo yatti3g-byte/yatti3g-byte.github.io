@@ -11,7 +11,7 @@
 <meta property="og:description" content="How to use BaseballDecode, which turns baseball coaching words into movements and practice.">
 <meta property="og:url" content="https://yatti3g-byte.github.io/BaseballDecode/en/help.html">
 <link rel="canonical" href="https://yatti3g-byte.github.io/BaseballDecode/en/help.html">
-<meta property="og:image" content="https://yatti3g-byte.github.io/BaseballDecode/og.jpg">
+<meta property="og:image" content="https://yatti3g-byte.github.io/BaseballDecode/en/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="alternate" hreflang="ja" href="https://yatti3g-byte.github.io/BaseballDecode/help.html">
@@ -22,6 +22,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="/shared/tokens.v1.css">
+<script src="../lang-switch.js" defer></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:16px;line-height:1.7}
@@ -43,6 +44,13 @@ li{margin:5px 0}
 .faq details p{padding:0 14px 13px;margin:0}
 .back{margin:24px 0;text-align:center}
 .back a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;color:var(--accent-text);font-weight:700}
+.bd-lang{display:flex;align-items:center;white-space:nowrap;font-size:13px}
+.bd-lang a,.bd-lang strong{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 3px}
+.bd-lang a{color:var(--accent-text);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.bd-lang strong{color:var(--ink);font-weight:800}
+.bd-lang-sep{color:var(--muted)}
+.title-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 12px}
+.title-row h1{margin:0}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style>
 </head>
@@ -50,9 +58,9 @@ li{margin:5px 0}
 <main class="wrap">
 <header class="top">
 <div class="brand"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#2f7d4f"/><rect x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)" fill="#fff"/><rect x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)" fill="#fff"/><rect x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)" fill="#fff"/><path d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z" fill="#1f2a22"/></svg><span>BaseballDecode<small>DugoutTools</small></span></div>
-<a class="open" href="./index.html">Open the app</a>
+<nav class="bd-lang" data-lang-switch aria-label="Language"></nav>
 </header>
-<h1>How to use</h1>
+<div class="title-row"><h1>How to use</h1><a class="open" href="./index.html">Open the app</a></div>
 <section class="card">
 <h2 style="margin-top:0">Getting started</h2>
 <ol>
@@ -100,7 +108,7 @@ li{margin:5px 0}
 <details><summary>Can I use it offline?</summary><p>Offline use is not guaranteed. Loading the page and its shared parts may need a connection.</p></details>
 </section>
 <p class="back"><a href="./index.html">← Back to BaseballDecode</a></p>
-<div id="dt-series" data-version="1.39"></div>
+<div id="dt-series" data-version="1.40"></div>
 </main>
 <script src="/shared/series.js" defer></script>
 </body>
