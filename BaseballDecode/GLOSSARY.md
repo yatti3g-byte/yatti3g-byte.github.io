@@ -39,7 +39,7 @@
 
 | 日本語 | English | Español | メモ |
 |---|---|---|---|
-| カットマン（中継に入る人） | cutoff player | cortador | 「中継に入る」= cortar el tiro。英語データに cutoff man も残っているため、そろえる作業が別途必要 |
+| カットマン（中継に入る人） | cutoff player | cortador | 「中継に入る」= cortar el tiro |
 | 中継（外野からの送球をつなぐ） | relay | relevo | 要確認（救援投手とも読める。tiro de relevo の形が安全） |
 | ベースカバー | cover (the base) | cubrir la base | |
 | バックアップ | back up | respaldar (dar respaldo) | |
@@ -170,3 +170,62 @@
 | 悩みから探す | Find by concern | Buscar por problema |
 | 絞り込み | Filter | Filtrar |
 | 自分のポジション | Your position | Tu posición |
+
+## 最初の12語で決めた言葉
+
+| 日本語 | English | Español | メモ |
+|---|---|---|---|
+| バット・グラブ | bat / glove | bate / guante | |
+| 送球・投げる（守備） | throw | tirar / tiro | 投球は lanzar |
+| 守備で捕る | field (the ball) | fildear | |
+| スイング・素振り | swing / dry swings | swing / swings sin bola | |
+| ムチ | whip | látigo | |
+| おへそ・肘・肩・太もも・手首・肋骨 | navel / elbow / shoulder / thigh / wrist / ribs | ombligo / codo / hombro / muslo / muñeca / costillas | |
+| 体幹・腹筋まわり | trunk / core | tronco / abdomen | |
+| ベルトのバックル | belt buckle | hebilla del cinturón | |
+| 内角・外角 | inside / outside pitch | lanzamiento pegado / lanzamiento de afuera | |
+| 引っ掛けゴロ | pulled ground ball | rodado jalado | |
+| 変化球 | breaking ball | lanzamiento quebrado | 球種名は上の表 |
+| ポップフライ | pop fly | elevado corto | |
+| 速いストレート | fast fastball | recta rápida | |
+| 芯 | sweet spot | zona dulce del bate | |
+| インパクト・フォロースルー | contact / follow-through | contacto / terminación del swing | |
+| ドアスイング | door swing | swing de puerta | |
+| ゼロポジション | zero position | posición cero | |
+| 体幹の側屈 | tilting the trunk sideways | inclinar el tronco de lado | |
+| 背番号 | jersey number | número de la camiseta | |
+| キャッチャーミット | catcher's mitt | guante del receptor | mascota は避ける |
+| 置きにいく | guiding the ball | apuntar la bola | |
+| 棒玉 | easy pitch to hit | lanzamiento fácil de batear | |
+| ワンバウンド | bouncing in the dirt | bolas que botan en la tierra | |
+| ポケット・土手 | pocket / heel of the glove | bolsa del guante / talón del guante | |
+| イレギュラー | bad hop | mal bote | |
+| 持ち替え | transfer | transferencia | |
+| 暴投（送球） | wild throw | tiro descontrolado | |
+| 余計な進塁 | extra bases | bases extra | |
+| 中継で切る動作 | the cut | el corte | 声かけは “¡Corta!” “¡Déjala pasar!” |
+| 外野 | the outfield | los jardines | |
+| 盗塁・アウトになる | steal / thrown out stealing | robar / out robando | |
+| クロスステップ | crossover step | paso cruzado (crossover) | |
+| トップスピード・合図 | top speed / signal | velocidad máxima / señal | |
+| 図の OK・NG | OK / NG | OK / NG | 英語版と同じ |
+
+## 画面・図で決めた言葉
+
+| 日本語 | English | Español | メモ |
+|---|---|---|---|
+| 役割の略号・図の凡例 | P / C / 1B / 2B / 3B / SS / LF / CF / RF | P / C / 1B / 2B / 3B / SS / LF / CF / RF | 英語版と同じ。凡例は「1 P · 2 C · 3 1B · 4 2B · 5 3B · 6 SS · 7 LF · 8 CF · 9 RF」 |
+| 打撃・投球・守備・走塁・ポジション・戦術（分野名） | Hitting / Pitching / Fielding / Baserunning / Positions / Tactics | Bateo / Pitcheo / Defensa / Corrido de bases / Posiciones / Táctica | Pitcheo は DUGOUTTOOLS.md §2 の FormNote es と同じ |
+| 話の大きさ | Size of the topic | Alcance del tema | L1 Fundamentos／L2 Situaciones y táctica／L3 Técnicas puntuales |
+| 今日の確認・見返す | Today's check / Review | Revisión de hoy / Repasar | 印は marcas de revisión de hoy |
+| 昔と今の比較あり | Then-and-now comparison | Comparación antes y ahora | 昔の指導 Cómo se enseñaba antes／今の考え方 Cómo se piensa ahora |
+| スコアの書き方 | How to keep score | Cómo llevar la anotación | |
+| 盗塁・犠牲フライ | stolen base / sacrifice fly | base robada / elevado de sacrificio | |
+| 暴投・捕逸 | wild pitch (WP) / passed ball (PB) | wild pitch (WP) / passed ball (PB) | 英語のまま |
+| 牽制アウト・盗塁失敗 | pickoff / caught stealing | pickoff / out robando | |
+| NG例・OK例（図の札） | NG / OK | Mal / Bien | 札の幅に収まる形 |
+| 本塁・外野・ボール | home / outfield / ball | home / jardín / bola | |
+| サイン・釣り球・投球軌道 | sign / chase pitches / trajectory | seña / anzuelos / trayectoria | |
+| 直球（短い形）・曲がり | fastball / break | recta / quiebre | |
+| 図の選手記号 | R / D / Co / BC / On | R / D / Co / BC / En | 走者・守備・コーチャー・打者走者・ベースに付く |
+| 秒・バレル | seconds / barrel | s / barril | 例：0.2 s、Barril de 26-30 grados |

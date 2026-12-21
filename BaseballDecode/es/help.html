@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo usar BaseballDecode | Términos de béisbol y ejercicios</title>
+<meta name="theme-color" content="#f6f5f0">
+<meta name="description" content="Cómo usar BaseballDecode: busca términos de béisbol, filtra por categoría y posición, busca por problema, usa tarjetas para repasar y marcas de hoy, y conoce cómo se tratan tus datos.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cómo usar BaseballDecode">
+<meta property="og:description" content="Cómo usar BaseballDecode, que convierte frases de entrenamiento en movimientos y práctica.">
+<meta property="og:url" content="https://yatti3g-byte.github.io/BaseballDecode/es/help.html">
+<link rel="canonical" href="https://yatti3g-byte.github.io/BaseballDecode/es/help.html">
+<meta property="og:image" content="https://yatti3g-byte.github.io/BaseballDecode/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="alternate" hreflang="ja" href="https://yatti3g-byte.github.io/BaseballDecode/help.html">
+<link rel="alternate" hreflang="en" href="https://yatti3g-byte.github.io/BaseballDecode/en/help.html">
+<link rel="alternate" hreflang="es-419" href="https://yatti3g-byte.github.io/BaseballDecode/es/help.html">
+<link rel="alternate" hreflang="x-default" href="https://yatti3g-byte.github.io/BaseballDecode/help.html">
+<meta property="og:locale" content="es_419">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="/shared/tokens.v1.css">
+<script src="../langs.js"></script>
+<script src="../lang-switch.js" defer></script>
+<script src="../data/es/ui.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:16px;line-height:1.7}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 56px;overflow-wrap:break-word}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:800;line-height:1.25}
+.brand small{display:block;color:var(--muted);font-size:12px;font-weight:500}
+.open{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none;white-space:nowrap}
+h1{font-size:20px;line-height:1.35;margin:22px 0 12px}
+h2{font-size:16px;margin:26px 0 8px}
+h3{font-size:15px;margin:14px 0 4px}
+p,li{font-size:15px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 12px}
+ol,ul{padding-left:1.4em;margin:6px 0}
+li{margin:5px 0}
+.note{padding:12px 14px;background:var(--wn);border-radius:12px;margin:12px 0;font-size:14px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:0 0 7px}
+.faq summary{padding:12px 14px;min-height:44px;cursor:pointer;font-weight:700}
+.faq details p{padding:0 14px 13px;margin:0}
+.back{margin:24px 0;text-align:center}
+.back a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;color:var(--accent-text);font-weight:700}
+.bd-lang{display:flex;align-items:center;white-space:nowrap;font-size:13px}
+.bd-lang a,.bd-lang strong{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 3px}
+.bd-lang a{color:var(--accent-text);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.bd-lang strong{color:var(--ink);font-weight:800}
+.bd-lang-sep{color:var(--muted)}
+.title-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 12px}
+.title-row h1{margin:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top">
+<div class="brand"><svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#2f7d4f"/><rect x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)" fill="#fff"/><rect x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)" fill="#fff"/><rect x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)" fill="#fff"/><path d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z" fill="#1f2a22"/></svg><span>BaseballDecode<small>DugoutTools</small></span></div>
+<nav class="bd-lang" data-lang-switch aria-label="Idioma"></nav>
+</header>
+<div class="title-row"><h1>Cómo usar</h1><a class="open" href="./index.html">Abrir la app</a></div>
+<section class="card">
+<h2 style="margin-top:0">Para empezar</h2>
+<ol>
+<li><b>Buscar por palabra:</b> Escribe una frase que escuchaste en el entrenamiento o una jugada que quieres conocer. Puedes buscar no solo en los títulos, también en el texto de las tarjetas (razones, errores comunes, pasos del ejercicio y más).</li>
+<li><b>Filtrar:</b> Elige una categoría debajo del buscador (bateo, pitcheo, fildeo, corrido de bases, posiciones, tácticas). Para buscar por tu posición o por el tamaño del tema, toca “Filtrar”.</li>
+<li><b>Buscar por problema:</b> En la pestaña “Buscar por problema”, elige la situación que te cuesta. Los filtros de “Buscar por palabra” no se aplican aquí. Al principio se ven los problemas principales. Toca “Ver todos los problemas y situaciones” para abrirlos todos.</li>
+<li><b>Leer la tarjeta:</b> Revisa el significado en una línea, el diagrama, por qué importa, el error común y la práctica de hoy.</li>
+<li><b>Repasar después:</b> Toca “Repasar” en una tarjeta para guardarla en tus tarjetas para repasar. También puedes marcar la revisión de hoy.</li>
+</ol>
+<p>Toca el número de términos en la parte superior de la página (por ejemplo, “12 términos”) para ver qué incluye cada categoría. La página en español empieza con 12 términos y seguirá creciendo. El texto en español aún no ha sido revisado por una persona nativa.</p>
+</section>
+<h2>Funciones principales</h2>
+<section class="card">
+<h3>Buscar por el tamaño del tema</h3>
+<p>Puedes elegirlo dentro de “Filtrar”.</p>
+<ul><li><b>Lo básico:</b> ideas que sirven en cualquier situación</li><li><b>Situaciones y tácticas:</b> decisiones y movimientos en situaciones de juego</li><li><b>Técnicas sueltas:</b> una técnica, como una forma o un tipo de lanzamiento</li></ul>
+<h3>Orden de la lista</h3>
+<p>En “Buscar por palabra”, puedes cambiar la lista entre “Más nuevos primero” y “Por categoría”. Empieza con los más nuevos primero y tu elección se guarda en este dispositivo.</p>
+<h3>Buscar por posición</h3>
+<p>Dentro de “Filtrar”, puedes buscar tarjetas para tu posición, como lanzador, receptor, cuadro o jardines. Las tarjetas de bateo y corrido de bases también aparecen, porque todo el mundo batea y corre. Apaga “Mostrar también términos de bateo y corrido” para ver solo tarjetas de tu posición. Tus elecciones se guardan en este dispositivo.</p>
+<h3>Enviar una tarjeta o abrirla por URL</h3>
+<p>Toca “Enviar esta tarjeta” en una tarjeta para compartir o copiar un enlace a esa tarjeta. Al abrir un enlace (por ejemplo, https://yatti3g-byte.github.io/BaseballDecode/es/#bat-001), esa tarjeta se abre directamente. Después de abrir una tarjeta, el botón de atrás del navegador vuelve a la pantalla anterior. Si pasas a un término relacionado, el botón de atrás vuelve a la tarjeta anterior. Lo guardado, como las tarjetas para repasar y las marcas de hoy, no se incluye en el enlace.</p>
+<h3>Tarjetas para repasar</h3>
+<p>Guarda las tarjetas que te importan y revísalas en una lista. Las marcas de hoy se registran solo para ese día y se borran automáticamente cuando cambia la fecha. Las tarjetas para repasar se quedan.</p>
+<h3>Qué hay en una tarjeta</h3>
+<p>Usa las explicaciones, los diagramas y la práctica como una guía. Si te duele el cuerpo o sientes una molestia, deja de practicar y consulta a un médico. Si las reglas cambian según el torneo o la edad, sigue primero las reglas de tu equipo y de tu torneo.</p>
+</section>
+<h2>Cómo se tratan tus datos</h2>
+<section class="card">
+<h3>Dónde se procesa</h3>
+<p>Buscar términos, filtrar y mostrar tarjetas ocurre dentro del navegador de este dispositivo. No hay una función que envíe automáticamente los datos de la app a un servicio externo de IA.</p>
+<h3>Qué se guarda en este dispositivo</h3>
+<ul><li>Las tarjetas que guardas para repasar</li><li>Las marcas de hoy</li><li>Tu posición elegida, el tamaño del tema, el orden de la lista y el interruptor de bateo y corrido</li></ul>
+<p>Se guardan en el navegador de este dispositivo. Si borras los datos del navegador, lo guardado también se borra. La página en español guarda por separado de las páginas en japonés e inglés.</p>
+<h3>Cuándo se conecta a internet</h3>
+<p>Al abrir la página, la app y sus partes compartidas se cargan desde este sitio. Tus palabras de búsqueda y lo guardado nunca se envían a nuestro servidor. Según tu conexión, cargar la página puede necesitar internet.</p>
+</section>
+<h2>Preguntas frecuentes</h2>
+<section class="faq">
+<details><summary>¿Las tarjetas para repasar se quedan al día siguiente?</summary><p>Sí. Tus tarjetas para repasar se quedan. Solo las marcas de hoy se borran cuando cambia la fecha.</p></details>
+<details><summary>¿Puedo borrar yo las marcas de hoy?</summary><p>Sí. Usa “Borrar todas las marcas de hoy” en la lista de tarjetas para repasar para borrarlas todas a la vez.</p></details>
+<details><summary>¿Lo guardado aparece en otro dispositivo?</summary><p>No. Lo guardado queda en el navegador de cada dispositivo. No se sincroniza automáticamente con otro dispositivo.</p></details>
+<details><summary>¿Las explicaciones de reglas son iguales en todos los torneos?</summary><p>Las reglas especiales y las costumbres pueden cambiar según el torneo, la edad y la liga. Revisa la fuente en la tarjeta y sigue primero las reglas reales del torneo y las indicaciones de árbitros y entrenadores.</p></details>
+<details><summary>¿Qué hago si duele durante la práctica?</summary><p>Detén esa práctica. No sigas corrigiendo tu forma ni lanzando mientras duele o se siente una molestia. Consulta a un médico.</p></details>
+<details><summary>¿Puedo usarla sin conexión?</summary><p>El uso sin conexión no está garantizado. Cargar la página y sus partes compartidas puede necesitar conexión.</p></details>
+</section>
+<p class="back"><a href="./index.html">← Volver a BaseballDecode</a></p>
+<div id="dt-series" data-version="1.42"></div>
+</main>
+<script src="/shared/series.js" defer></script>
+</body>
+</html>

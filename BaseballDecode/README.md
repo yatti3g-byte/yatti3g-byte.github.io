@@ -6,16 +6,17 @@
 ## ファイルの構成
 
 - `index.html`：入口ページ（日本語）。画面の骨組みと、読みこむファイルの指定だけを持ちます
-- `en/index.html`：入口ページ（英語）。日本語版と同じ骨組みで、`../app.css`・`../app.js`・`../diagrams.js`・`../data/*.js` を読みこみます（複製しません）
-- `en/help.html`：使い方ページ（英語）
+- `en/index.html`・`es/index.html`：入口ページ（英語・スペイン語）。日本語版と同じ骨組みで、`../app.css`・`../app.js`・`../diagrams.js`・`../data/*.js` を読みこみます（複製しません）
+- `en/help.html`・`es/help.html`：使い方ページ（英語・スペイン語）
 - `app.css`：このアプリだけの見た目の指定（`index.html` から読みこみます）
 - `langs.js`：使える言語の一覧（`window.BD_LANGS`）。言語ごとの入口ページ・保存キーの接頭辞・ファイルの場所を1か所にまとめます。`app.js` と `lang-switch.js` はここから読みます
 - `app.js`：日本語の画面の文言の対応表、状態、絞り込み、描画、詳細、共有などのプログラム（`index.html` から読みこみます。言語は入口ページの `<html lang>` で決まります）
 - `lang-switch.js`：ヘッダー右上の言語の切りかえ（全言語のページ共通。`langs.js` の一覧から作ります）
 - `data/terms-*.js`：用語データ（部門ごと。日本語）
-- `data/en/terms.js`：英語の訳（`window.BD_TERMS_EN`。id ごとに、訳した項目だけを置きます。id・部門・役割・layer・図の種類・added は日本語のデータを使い、訳がある語だけが英語版に出ます）
-- `data/en/ui.js`：英語の画面の文言（`window.BD_UI_STRINGS_EN`。key は日本語版とそろえます）
-- `data/en/diagram-labels.js`：英語の図の中の言葉（`window.BD_DIAGRAM_LABELS_EN`。key は日本語版とそろえます）
+- `data/en/terms.js`・`data/es/terms.js`：英語・スペイン語の訳（`window.BD_TERMS_EN`・`window.BD_TERMS_ES`。id ごとに、訳した項目だけを置きます。id・部門・役割・layer・図の種類・added は日本語のデータを使い、訳がある語だけがその言語版に出ます）
+- `data/en/ui.js`・`data/es/ui.js`：英語・スペイン語の画面の文言（key は日本語版とそろえます）
+- `data/en/diagram-labels.js`・`data/es/diagram-labels.js`：英語・スペイン語の図の中の言葉（key は日本語版とそろえます）
+- `GLOSSARY.md`：対訳用語集（日本語・英語・スペイン語）。訳すときはこの表の言い方にそろえ、表にない言葉を決めたら同じPRで表に足します
 - `diagrams.js`：図の処理と、日本語の図の中の言葉の対応表
 - `help.html`：使い方ページ
 
@@ -186,14 +187,15 @@ node --test baseballdecode-words.browser.test.js baseballdecode-counters.browser
 
 ## 新しい言語を足すとき
 
-スペイン語（es）を足すときの手順です。訳す言葉は `GLOSSARY.md`（日本語・英語・スペイン語の対訳用語集）にそろえます。表にない言葉を新しく決めたら、同じPRで表に足します。日本語の文言は `app.js`、日本語の図の言葉は
-`diagrams.js` にあるため、その2つは触りません。
+新しい言語を足すときの手順です。日本語の文言は `app.js`、日本語の図の言葉は
+`diagrams.js` にあるため、その2つは触りません。訳す言葉は `GLOSSARY.md` にそろえます。
 
 1. `langs.js` の一覧に1行足します（`code`・`label`・`segment`・入口ページ・保存キーの接頭辞・ファイルの場所）。
-2. `data/es/` に `terms.js`・`ui.js`・`diagram-labels.js` を作ります（英語版の `data/en/` と同じ形。画面の文言と図の言葉の key は日本語版とそろえます）。
-3. `es/` に入口ページ `index.html`・`help.html` を作ります（英語版の `en/` と同じ骨組みで、`../langs.js`・`../lang-switch.js`・`../data/es/*.js`・`../diagrams.js`・`../app.js` を読みこみます。hreflang と og はその言語のものにします）。
-4. `tools/check/baseballdecode-i18n.browser.test.js` の `LANG_RULES` に、その言語の決まりの行を書きます。
-5. まだ訳していない語は、その言語の一覧に出ません（訳がある語だけが出ます）。全語がそろうまでは、テストの「全語と一致」の確認に合わせて進めてください。
+2. `data/<言語>/` に `terms.js`・`ui.js`・`diagram-labels.js` を作ります（英語版の `data/en/` と同じ形。画面の文言と図の言葉の key は日本語版とそろえます）。
+3. `<言語>/` に入口ページ `index.html`・`help.html` を作ります（英語版の `en/` と同じ骨組みで、`../langs.js`・`../lang-switch.js`・`../data/<言語>/*.js`・`../diagrams.js`・`../app.js` を読みこみます。hreflang と og はその言語のものにします）。
+4. `tools/check/baseballdecode-i18n.browser.test.js` の `LANG_RULES` に、その言語の決まりの行を書きます。まだ全語がそろっていない言語は `complete: false` とし、テストでは「出る語＝訳した語」「訳した語はすべて日本語版にある id」を確かめます。全語そろったら `complete: true` にして、日本語版の全語と一致することを確かめます。
+5. まだ訳していない語は、その言語の一覧に出ません（訳がある語だけが出ます）。note では、その言語にある語だけを案内します。
+6. `shared/series.js` の BaseballDecode の行、DUGOUTTOOLS.md §2、ポータルの言語の行、sitemap に、その言語を足します。
 
 あわせて、375px幅と暗い画面で一覧と詳細を目で見て、横にはみ出さないことと
 コンソールにエラーがないことを確かめてください（DUGOUTTOOLS.md §9）。

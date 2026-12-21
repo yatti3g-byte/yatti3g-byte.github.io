@@ -1,6 +1,7 @@
 // BaseballDecode の日本語以外の言語版の確認。
 // 使える言語の一覧（BaseballDecode/langs.js の window.BD_LANGS）で回し、
-// どの言語でも、日本語版の全語が出ること、日本語が画面に出ないこと、
+// どの言語でも、訳した語が出ること（全語そろった言語は日本語版の全語と一致）、
+// 日本語が画面に出ないこと、
 // 画面・図の言葉の欠けがないこと、関連する語と note の案内先が実在すること、
 // 図の文字が枠からはみ出さないこと、保存がその言語の接頭辞だけに書かれて
 // 日本語版の保存が変わらないことを確かめる。
@@ -20,6 +21,7 @@ const JAPANESE = /[぀-ヿ㐀-鿿]/;
 // ここにはその言語だけの決まりを書く。
 const LANG_RULES = {
   en: {
+    complete: true,
     // 題名の後ろに原語のローマ字かっこ書きがあり、長音の母音を重ねない
     titleRomaji: true,
     longVowelInRomaji: /(aa|ee|ii|oo|uu)/i,
@@ -31,8 +33,18 @@ const LANG_RULES = {
     legend: "1 P · 2 C · 3 1B · 4 2B · 5 3B · 6 SS · 7 LF · 8 CF · 9 RF",
     // PitchCount は日本語だけのアプリである旨
     pitchCountNote: "(Japanese only)"
+  },
+  es: {
+    // まだ全語がそろっていない。全語そろったら complete: true にする
+    complete: false,
+    titleRomaji: true,
+    longVowelInRomaji: /(aa|ee|ii|oo|uu)/i,
+    symptomForbidden: /\bdolor\b|\bmolestia\b/i,
+    legend: "1 P · 2 C · 3 1B · 4 2B · 5 3B · 6 SS · 7 LF · 8 CF · 9 RF",
+    pitchCountNote: "(solo en japonés)",
+    // まっすぐな引用符は使わない（“ ” を使う）
+    straightQuotesForbidden: true
   }
-  // es: スペイン語を足すときに、ここに決まりを書く
 };
 
 async function newPage(browser, origin, path, init) {
@@ -72,7 +84,7 @@ async function readLangs(browser, origin) {
   }
 }
 
-test("BaseballDecode translated pages show all terms, matching the Japanese page", async function () {
+test("BaseballDecode translated pages show their translated terms", async function () {
   const server = await startServer(ROOT);
   const origin = "http://127.0.0.1:" + server.address().port;
   const browser = await chromium.launch();
@@ -173,10 +185,20 @@ test("BaseballDecode translated pages show all terms, matching the Japanese page
           };
         }, lang);
         const at = lang.code + ": ";
-        // 訳した語は日本語版の全語と一致する（語を足したら訳も同じPRで足す）
-        assert.deepEqual(data.translatedIds, jaIds, at + "訳した語が日本語版の全語と一致しません");
-        assert.deepEqual(data.ids, jaIds, at + "出る語が日本語版の全語と一致しません");
-        assert.equal(data.badge, String(jaIds.length), at + "語数の表示が合いません");
+        if (rules.complete) {
+          // 全語そろった言語は、訳した語が日本語版の全語と一致する
+          // （語を足したら訳も同じPRで足す）
+          assert.deepEqual(data.translatedIds, jaIds, at + "訳した語が日本語版の全語と一致しません");
+          assert.deepEqual(data.ids, jaIds, at + "出る語が日本語版の全語と一致しません");
+        } else {
+          // まだ全語がそろっていない言語は、出る語＝訳した語で、
+          // 訳した語はすべて日本語版にある id であること
+          assert.deepEqual(data.ids, data.translatedIds, at + "出る語が訳した語と一致しません");
+          for (const id of data.translatedIds) {
+            assert.ok(jaIds.includes(id), at + "訳した語が日本語版にない id です: " + id);
+          }
+        }
+        assert.equal(data.badge, String(data.ids.length), at + "語数の表示が合いません");
         assert.deepEqual(data.uiKeys, data.uiKeysJa, at + "画面の文言の key が ja とそろっていません");
         assert.deepEqual(data.diagramKeys, data.diagramKeysJa, at + "図の言葉の key が ja とそろっていません");
         if (rules.legend) assert.equal(data.legend, rules.legend, at + "図の凡例が合いません");
@@ -197,9 +219,9 @@ test("BaseballDecode translated pages show all terms, matching the Japanese page
         // note ではその言語にある語だけを案内する（引用した題名は、かっこ書きの前の題名と一致すること）
         const titles = new Set(data.titles.map((t) => t.replace(/\s*\([^)]*\)$/, "")));
         for (const { id, note } of data.notes) {
-          for (const m of note.matchAll(/"([^"]+)"/g)) {
-            assert.ok(titles.has(m[1]),
-              at + id + " の note がその言語にない語を案内しています: " + m[1]);
+          for (const m of note.matchAll(/"([^"]+)"|“([^”]+)”/g)) {
+            assert.ok(titles.has(m[1] || m[2]),
+              at + id + " の note がその言語にない語を案内しています: " + (m[1] || m[2]));
           }
         }
         if (rules.symptomForbidden) {
@@ -219,6 +241,12 @@ test("BaseballDecode translated pages show all terms, matching the Japanese page
         for (const text of data.termTexts) {
           assert.ok(!text.includes("'"),
             at + "語の文にまっすぐなアポストロフィがあります: " + text);
+        }
+        if (rules.straightQuotesForbidden) {
+          for (const text of [...data.termTexts, ...data.uiTexts, ...data.diagramTexts]) {
+            assert.ok(!text.includes("'") && !text.includes('"'),
+              at + "文にまっすぐな引用符があります: " + text);
+          }
         }
         assert.equal(data.coachSyncHidden, true, at + "CoachSync のボタンが出ています");
         assert.equal(data.tapScorebookHidden, true, at + "TapScorebook のリンクが出ています");

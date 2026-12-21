@@ -140,7 +140,7 @@ window.BD_DIAGRAM_LABELS_EN = {
   'badge.posBase': 'Adjust 2 steps for pitcher and hitter',
   'badge.posDp': 'Middle infield: in 2, toward 2B 2',
   'badge.posCatcherForward': 'Catcher: a half to 1 step in front',
-  'badge.posNohold': 'Big lead or slow runner: leave the base',
+  'badge.posNohold': 'Big score gap or slow runner: leave the base',
   'symbol.hold': 'On',
   'badge.tac1st3rd': 'Cut in front of 2B, or fake to hold R3',
   'symbol.runner': 'R', 'symbol.fielder': 'F',

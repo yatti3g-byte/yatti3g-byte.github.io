@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BaseballDecode | Frases de entrenamiento convertidas en movimientos y práctica (béisbol juvenil)</title><meta name="theme-color" content="#f6f5f0">
+<meta name="description" content="Un diccionario que convierte frases de entrenamiento como “baja la cadera” y “suelta el brazo” en movimientos del cuerpo, diagramas y práctica para hoy. Para jugadores juveniles y sus familias. También puedes buscar por problema o situación de juego.">
+<meta property="og:type" content="website"><meta property="og:title" content="BaseballDecode"><meta property="og:description" content="Un diccionario que convierte frases de entrenamiento como “baja la cadera” y “suelta el brazo” en movimientos del cuerpo, diagramas y práctica para hoy. Para jugadores juveniles y sus familias. También puedes buscar por problema o situación de juego.">
+<meta property="og:url" content="https://yatti3g-byte.github.io/BaseballDecode/es/"><link rel="canonical" href="https://yatti3g-byte.github.io/BaseballDecode/es/"><meta property="og:image" content="https://yatti3g-byte.github.io/BaseballDecode/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="alternate" hreflang="ja" href="https://yatti3g-byte.github.io/BaseballDecode/">
+<link rel="alternate" hreflang="en" href="https://yatti3g-byte.github.io/BaseballDecode/en/">
+<link rel="alternate" hreflang="es-419" href="https://yatti3g-byte.github.io/BaseballDecode/es/">
+<link rel="alternate" hreflang="x-default" href="https://yatti3g-byte.github.io/BaseballDecode/">
+<meta property="og:locale" content="es_419"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="/shared/tokens.v1.css">
+<script src="/shared/share.v1.js"></script>
+<link rel="stylesheet" href="../app.css">
+<script src="../langs.js"></script>
+<script src="../lang-switch.js" defer></script>
+<style>:root{--font:system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif}.bd-head-name h1{font-size:17px}.bd-head-count{padding:0 .25rem}</style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-ground selection:text-white">
+
+  <!-- ヘッダー（軽く1段。Filterは辞書の欄に置く） -->
+  <header class="bd-head">
+    <div class="bd-head-in">
+      <svg class="bd-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#2f7d4f"/><rect fill="#fff" x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)"/><rect fill="#fff" x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)"/><rect fill="#fff" x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)"/><path fill="#1f2a22" d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z"/></svg>
+      <div class="bd-head-name">
+        <h1>BaseballDecode<span class="bd-series-name">DugoutTools</span></h1>
+      </div>
+      <button type="button" class="bd-head-count" onclick="openProgressModal()" aria-label="Ver qué incluye" data-i18n-aria="header.progressAria"><span id="total-count-badge">12</span><span data-i18n="header.wordUnit"> términos</span></button>
+      <a class="bd-help-link" href="./help.html" data-i18n="header.help">Cómo usar</a>
+      <nav class="bd-lang" data-lang-switch aria-label="Idioma"></nav>
+      <p class="bd-head-lead" data-i18n="header.lead">Un diccionario de béisbol que traduce las frases de los entrenadores a movimientos y ejercicios</p>
+    </div>
+  </header>
+
+  <!-- 3つの入口タブバー（固定するのはここだけ） -->
+  <nav class="bd-tabs" aria-label="Cambiar de vista" data-i18n-aria="tabs.navAria">
+    <div class="bd-tabs-in" role="tablist">
+      <button id="tab-all" role="tab" aria-selected="true" onclick="switchTab('all')" class="bd-tab" data-i18n="tabs.all">Buscar por palabra</button>
+      <button id="tab-symptom" role="tab" aria-selected="false" onclick="switchTab('symptom')" class="bd-tab" data-i18n="tabs.symptom">Buscar por problema</button>
+      <button id="tab-pinned" role="tab" aria-selected="false" onclick="switchTab('pinned')" class="bd-tab"><span data-i18n="tabs.pinned">Repasar</span><span id="pin-count-badge" class="bd-tab-badge">0</span></button>
+    </div>
+  </nav>
+
+  <!-- メインコンテンツエリア -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-4 pb-20">
+
+    <!-- ① タブ1: Find by word -->
+    <section id="panel-all" class="bd-panel">
+      <!-- 検索ボックス -->
+      <div class="relative">
+        <svg class="w-4 h-4 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <input
+          id="search-input"
+          type="text"
+          placeholder="Buscar por palabra (ej.: baja la cadera)" data-i18n-placeholder="search.placeholder"
+          aria-label="Buscar por palabra" data-i18n-aria="search.aria"
+          oninput="handleSearch(this.value)"
+          class="w-full bg-white border border-dirt-dark rounded-xl pl-10 pr-16 py-3 text-sm text-ink placeholder-ink-muted shadow-sm focus:outline-none focus:ring-2 focus:ring-ground focus:border-transparent"
+        >
+        <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs text-ink-muted hover:text-ink bg-dirt px-2 py-1 rounded-md" data-i18n="search.clear">Borrar</button>
+      </div>
+
+      <!-- Category（6部門）。表示名は CATEGORY_LABELS、data-cat はtermsの category の値 -->
+      <div class="bd-chiprow no-scrollbar" role="group" aria-label="Categoría" data-i18n-aria="filter.categoryAria">
+        <button onclick="setCategory('all')" data-cat="all" class="cat-pill bd-chip"><span data-i18n="common.all">Todo</span> <span id="cat-count-all" class="bd-chip-n">12</span></button>
+        <button onclick="setCategory('bat')" data-cat="bat" class="cat-pill bd-chip"><span data-i18n="category.bat">Bateo</span> <span id="cat-count-bat" class="bd-chip-n">4</span></button>
+        <button onclick="setCategory('pit')" data-cat="pit" class="cat-pill bd-chip"><span data-i18n="category.pit">Pitcheo</span> <span id="cat-count-pit" class="bd-chip-n">3</span></button>
+        <button onclick="setCategory('fld')" data-cat="fld" class="cat-pill bd-chip"><span data-i18n="category.fld">Defensa</span> <span id="cat-count-fld" class="bd-chip-n">4</span></button>
+        <button onclick="setCategory('run')" data-cat="run" class="cat-pill bd-chip"><span data-i18n="category.run">Corrido de bases</span> <span id="cat-count-run" class="bd-chip-n">1</span></button>
+        <button onclick="setCategory('pos')" data-cat="pos" class="cat-pill bd-chip"><span data-i18n="category.pos">Posiciones</span> <span id="cat-count-pos" class="bd-chip-n">0</span></button>
+        <button onclick="setCategory('tac')" data-cat="tac" class="cat-pill bd-chip"><span data-i18n="category.tac">Táctica</span> <span id="cat-count-tac" class="bd-chip-n">0</span></button>
+      </div>
+
+      <!-- そのほかのFilter（Your position・レイヤー・昔と今）。ふだんは閉じておく -->
+      <div class="bd-filterbar">
+        <button id="filter-toggle-btn" type="button" onclick="toggleFilterPanel()" aria-expanded="false" aria-controls="filter-panel" class="bd-filter-btn">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h18M6 12h12M10 19h4"/></svg>
+          <span data-i18n="filter.toggle">Filtrar</span><span id="filter-active-count" class="bd-tab-badge hidden">0</span>
+        </button>
+        <div id="active-filters" class="bd-active no-scrollbar"></div>
+        <div class="bd-sort" role="group" aria-label="Orden" data-i18n-aria="filter.sortAria">
+          <button type="button" onclick="setSortOrder('new')" data-sort="new" class="sort-pill bd-chip" aria-pressed="true" data-i18n="filter.sortNew">Más recientes primero</button>
+          <button type="button" onclick="setSortOrder('category')" data-sort="category" class="sort-pill bd-chip" aria-pressed="false" data-i18n="filter.sortCategory">Por categoría</button>
+        </div>
+      </div>
+      <div id="filter-panel" class="bd-filter-panel hidden">
+        <div class="bd-filter-group" role="group" aria-labelledby="role-filter-label">
+          <p id="role-filter-label" class="bd-filter-label" data-i18n="filter.roleLabel">Tu posición</p>
+          <div class="bd-chipwrap">
+            <button onclick="setRoleFilter('all')" data-role="all" class="role-pill bd-chip" data-i18n="common.all">Todo</button>
+            <button onclick="setRoleFilter('pitcher')" data-role="pitcher" class="role-pill bd-chip" data-i18n="role.pitcher">P</button>
+            <button onclick="setRoleFilter('catcher')" data-role="catcher" class="role-pill bd-chip" data-i18n="role.catcher">C</button>
+            <button onclick="setRoleFilter('first')" data-role="first" class="role-pill bd-chip" data-i18n="role.first">1B</button>
+            <button onclick="setRoleFilter('second')" data-role="second" class="role-pill bd-chip" data-i18n="role.second">2B</button>
+            <button onclick="setRoleFilter('third')" data-role="third" class="role-pill bd-chip" data-i18n="role.third">3B</button>
+            <button onclick="setRoleFilter('short')" data-role="short" class="role-pill bd-chip" data-i18n="role.short">SS</button>
+            <button onclick="setRoleFilter('left')" data-role="left" class="role-pill bd-chip" data-i18n="role.left">LF</button>
+            <button onclick="setRoleFilter('center')" data-role="center" class="role-pill bd-chip" data-i18n="role.center">CF</button>
+            <button onclick="setRoleFilter('right')" data-role="right" class="role-pill bd-chip" data-i18n="role.right">RF</button>
+          </div>
+          <label id="common-role-row" class="bd-filter-check hidden">
+            <input id="common-role-checkbox" type="checkbox" checked onchange="toggleCommonRoleFilter(this.checked)" class="w-4 h-4 accent-[#285C43]">
+            <span data-i18n="filter.commonRole">Mostrar también términos de bateo y corrido</span>
+          </label>
+        </div>
+        <div class="bd-filter-group" role="group" aria-labelledby="layer-filter-label">
+          <p id="layer-filter-label" class="bd-filter-label" data-i18n="filter.layerLabel">Alcance del tema</p>
+          <div class="bd-chipwrap">
+            <button onclick="setLayerFilter('all')" data-layer="all" class="layer-pill bd-chip" data-i18n="common.all">Todo</button>
+            <button onclick="setLayerFilter('L1')" data-layer="L1" class="layer-pill bd-chip" data-i18n="layer.L1">Fundamentos</button>
+            <button onclick="setLayerFilter('L2')" data-layer="L2" class="layer-pill bd-chip" data-i18n="layer.L2">Situaciones y táctica</button>
+            <button onclick="setLayerFilter('L3')" data-layer="L3" class="layer-pill bd-chip" data-i18n="layer.L3">Técnicas puntuales</button>
+          </div>
+        </div>
+        <label class="bd-filter-check">
+          <input id="theory-only-checkbox" type="checkbox" onchange="toggleTheoryFilter(this.checked)" class="w-4 h-4 accent-[#285C43]">
+          <span data-i18n="filter.theoryOnly">Solo tarjetas con comparación entre antes y ahora</span>
+          <span id="theory-count-label" class="bd-chip-n">14 terms</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- ② タブ2: Find by concern（辞書のFilterはかけない。どの悩みを選んでも1terms以上出る） -->
+    <section id="panel-symptom" class="hidden space-y-3 mb-4">
+      <div class="bg-white rounded-xl p-4 border border-dirt-dark shadow-sm">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-sm font-bold text-ink" data-i18n="symptom.heading">Elige un problema o una situación del juego</h2>
+          <button id="reset-symptom-btn" onclick="selectSymptom(null)" class="hidden text-xs font-bold text-ground underline" data-i18n="symptom.reset">Borrar la elección</button>
+        </div>
+        <p class="text-xs text-ink-sub mb-3" data-i18n="symptom.lead">Elige uno y las tarjetas relacionadas aparecen abajo. Aquí no se aplican los filtros de “Buscar por palabra”.</p>
+        <p class="bd-safety mb-3" role="note" data-i18n="common.safety">Si te duele el hombro o el codo, o sientes molestia, no practiques la técnica. Deja de lanzar y consulta a un médico.</p>
+        <p class="bd-cross-links mb-3"><a href="/PitchCount/" data-i18n="common.pitchCountLink">Cuenta tus lanzamientos (PitchCount) (solo en japonés)</a></p>
+        <div id="symptom-chips-container" class="flex flex-wrap gap-1.5">
+          <!-- JSで自動生成 -->
+        </div>
+        <button id="symptom-toggle-btn" onclick="toggleSymptomChips()" aria-expanded="false" aria-controls="symptom-chips-container" class="mt-3 w-full px-3 py-2 rounded-lg text-xs font-bold text-ground bg-dirt/70 border border-dirt-dark hover:border-ground transition" data-i18n="symptom.toggleOpen">Ver todos los problemas y situaciones</button>
+      </div>
+    </section>
+
+    <!-- ③ タブ3: Review cards -->
+    <section id="panel-pinned" class="hidden space-y-3 mb-4">
+      <div class="bg-white rounded-xl p-4 border border-dirt-dark shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-ink" data-i18n="pinned.heading">Tarjetas para repasar</h2>
+            <p class="text-xs text-ink-sub mt-0.5" data-i18n="pinned.lead">Tarjetas que agregaste con “Repasar”. Se guardan en este dispositivo.</p>
+          </div>
+          <button id="reset-checks-btn" onclick="resetTodayChecks()" class="hidden shrink-0 text-xs font-bold text-ink-sub hover:text-ink bg-dirt px-2.5 py-1.5 rounded-lg transition" data-i18n="pinned.resetChecks">Borrar las marcas de revisión de hoy</button>
+        </div>
+        <button id="pinned-coachsync-btn" onclick="sendPinnedToCoachSync()" class="w-full mt-3 py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition border bg-white text-ground border-ground hover:bg-ground-light" style="min-height:48px" data-i18n="pinned.coachSync">Poner los ejercicios de las tarjetas para repasar en un plan de práctica</button>
+      </div>
+    </section>
+
+    <!-- 結果件数・ステータスバー -->
+    <div id="result-status-bar" class="text-xs text-ink-sub mb-2.5 px-1">
+      <span id="result-status-text"></span>
+    </div>
+
+    <!-- 用termsデータを読みこめなかったときの知らせ -->
+    <div id="bd-load-error" class="hidden bg-white rounded-xl p-8 text-center border border-dirt-dark shadow-sm" role="alert">
+      <p class="text-sm font-bold text-ink" data-i18n="loadError">No se pudieron cargar los datos de los términos. Recarga la página donde tengas buena conexión.</p>
+    </div>
+
+    <!-- カード一覧コンテナ -->
+    <div id="cards-container" class="space-y-3">
+      <!-- JSで描画 -->
+    </div>
+
+    <!-- 空状態メッセージ -->
+    <div id="empty-state" class="hidden bg-white rounded-xl p-8 text-center border border-dirt-dark shadow-sm">
+      <div class="w-12 h-12 rounded-full bg-dirt mx-auto flex items-center justify-center text-ink-muted mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+      </div>
+      <p id="empty-state-title" class="text-sm font-bold text-ink" data-i18n="empty.title">No se encontraron tarjetas</p>
+      <p id="empty-state-desc" class="text-xs text-ink-sub mt-1" data-i18n="empty.desc">Prueba con otra palabra o vuelve a poner la categoría y los filtros en “Todo”.</p>
+      <button onclick="resetAllFilters()" class="mt-4 inline-flex items-center px-4 py-2 rounded-xl bg-ground text-white text-xs font-bold shadow-sm hover:bg-ground-dark transition" data-i18n="empty.showAll">Mostrar todos los términos</button>
+    </div>
+
+  </main>
+
+  <!-- トースト通知 -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200" style="max-width:calc(100% - 2rem);width:max-content">
+    <div id="toast-message" class="bg-ink text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-lg" data-i18n="toast.saved">Se guardó</div>
+  </div>
+
+  <!-- 詳細「腹落ち」モーダル -->
+  <div id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="hidden fixed inset-0 z-40 bg-black/55 backdrop-blur-[1px] overflow-y-auto">
+    <div class="min-h-screen px-3 py-6 sm:py-10 flex items-start justify-center" onclick="closeDetailModalOnBackdrop(event)">
+      <article id="detail-card" class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden animate-slide-up border border-dirt-dark">
+        <!-- モーダル上部ヘッダー -->
+        <div class="bg-ground text-white px-5 py-4 flex items-start justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 mb-1 flex-wrap">
+              <span id="modal-layer" class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-400 text-ink">L3: Single skills</span>
+              <span id="modal-category" class="text-[11px] font-bold px-2 py-0.5 rounded bg-white/20 text-white">Hitting</span>
+              <span id="modal-id-badge" class="text-[11px] text-white/75 font-mono">#BAT-001</span>
+              <span id="modal-theory-badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded bg-amber-300 text-ink" data-i18n="modal.theoryBadge">Comparación antes y ahora</span>
+            </div>
+            <h2 id="modal-title" class="text-xl sm:text-2xl font-bold leading-snug">Your body opens up</h2>
+          </div>
+          <div class="flex flex-col items-end">
+          <button id="detail-close-btn" onclick="closeDetailModal()" aria-label="Cerrar" data-i18n-aria="common.closeAria" class="p-2 -mr-2 -mt-1 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+          <nav class="bd-lang bd-lang-on-green" data-lang-switch aria-label="Idioma"></nav>
+          </div>
+        </div>
+
+        <!-- モーダル本文 -->
+        <div class="p-5 space-y-5">
+
+          <p id="modal-safety" class="bd-safety hidden" role="note" data-i18n="common.safety">Si te duele el hombro o el codo, o sientes molestia, no practiques la técnica. Deja de lanzar y consulta a un médico.</p>
+          <p id="modal-pitchcount-link" class="bd-cross-links hidden"><a href="/PitchCount/" data-i18n="common.pitchCountLink">Cuenta tus lanzamientos (PitchCount) (solo en japonés)</a></p>
+
+          <!-- In one line（体の動きへの言いかえ。ほかのtermsへの案内は下の「Read together」） -->
+          <section class="bg-ground-light/75 border-l-4 border-ground rounded-r-xl p-4">
+            <div class="text-xs font-bold text-ground tracking-wide mb-1" data-i18n="modal.translationHeading">En una línea</div>
+            <p id="modal-translation" class="text-base sm:text-lg font-bold text-ink leading-relaxed"></p>
+          </section>
+
+          <!-- ② 【図解】OK vs NG / ダイヤモンド配置図 -->
+          <section id="modal-diagram-section" class="border border-dirt-dark rounded-xl p-4 bg-dirt/40">
+            <div class="mb-2">
+              <span class="text-xs font-bold text-ink" data-i18n="modal.diagramHeading">Mira el diagrama</span>
+            </div>
+            <div id="modal-diagram" class="w-full bg-white rounded-lg border border-dirt-dark p-2 overflow-hidden">
+              <!-- カスタムSVG挿入 -->
+            </div>
+            <p id="modal-diagram-legend" class="hidden text-xs text-ink-sub mt-2 leading-relaxed"></p>
+            <p id="modal-diagram-caption" class="text-xs text-ink-sub mt-2 leading-relaxed"></p>
+          </section>
+
+          <!-- ③ 【理由】なぜ重要か・何がマズいか -->
+          <section class="space-y-2">
+            <h3 class="text-xs font-bold text-alert-ng flex items-center gap-1.5" data-i18n="modal.whyHeading">Por qué importa</h3>
+            <div id="modal-why" class="bg-alert-ngbg/60 border border-alert-ng/20 rounded-xl p-3.5 text-sm text-ink leading-relaxed space-y-1.5">
+            </div>
+            <p id="modal-source" class="bd-source hidden"></p>
+          </section>
+
+          <!-- ④ 【昔 vs 現代の理論】指導の変遷と使い分け（該当項目で表示） -->
+          <section id="modal-theory-section" class="hidden space-y-2">
+            <h3 class="text-xs font-bold text-alert-modern flex items-center gap-1.5" data-i18n="modal.theoryHeading">Antes y ahora</h3>
+            <div class="border border-alert-modern/25 rounded-xl overflow-hidden bg-alert-modernbg/40">
+              <div class="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-alert-modern/20">
+                <div class="p-3.5">
+                  <div class="text-[11px] font-bold text-ink-sub mb-1" data-i18n="modal.theoryTraditional">Cómo se enseñaba antes</div>
+                  <p id="modal-theory-trad" class="text-xs sm:text-sm text-ink leading-relaxed"></p>
+                </div>
+                <div class="p-3.5 bg-white/75">
+                  <div class="text-[11px] font-bold text-alert-modern mb-1" data-i18n="modal.theoryModern">Cómo se piensa ahora</div>
+                  <p id="modal-theory-mod" class="text-xs sm:text-sm text-ink leading-relaxed"></p>
+                </div>
+              </div>
+              <div class="bg-alert-modern/10 px-3.5 py-2.5 border-t border-alert-modern/20">
+                <span class="text-[11px] font-bold text-alert-modern" data-i18n="modal.theoryVerdictLabel">En resumen: </span>
+                <span id="modal-theory-verdict" class="text-xs text-ink font-medium leading-relaxed"></span>
+              </div>
+            </div>
+          </section>
+
+          <!-- ⑤ 【注意】Easy to get wrong -->
+          <section class="space-y-2">
+            <h3 class="text-xs font-bold text-alert-warn flex items-center gap-1.5">
+              <span id="modal-misconception-heading" data-i18n="modal.misconceptionHeading">Error común</span>
+            </h3>
+            <div id="modal-misconception" class="bg-alert-warnbg/70 border border-alert-warn/25 rounded-xl p-3.5 text-sm text-ink leading-relaxed">
+            </div>
+          </section>
+
+          <!-- Practice for today -->
+          <section class="border-2 border-ground rounded-xl overflow-hidden shadow-sm">
+            <div class="bg-ground text-white px-4 py-2.5">
+              <span id="modal-drill-heading" class="text-xs font-bold tracking-wide" data-i18n="modal.drillHeading">Práctica de hoy</span>
+            </div>
+            <div class="p-4 bg-white space-y-3">
+              <div>
+                <h4 id="modal-drill-name" class="text-base sm:text-lg font-bold text-ink mt-0.5"></h4>
+              </div>
+              <div class="bg-dirt/60 rounded-lg p-3 space-y-2">
+                <div class="text-xs font-bold text-ink" data-i18n="modal.drillStepsHeading">Pasos</div>
+                <ol id="modal-drill-steps" class="list-decimal list-inside text-sm text-ink space-y-1.5 leading-relaxed"></ol>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <div class="bg-ground-light rounded-lg p-2.5">
+                  <span class="font-bold text-ground block mb-0.5" data-i18n="modal.drillRepsLabel">Repeticiones</span>
+                  <span id="modal-drill-reps" class="text-ink font-medium"></span>
+                </div>
+                <div class="bg-ground-light rounded-lg p-2.5">
+                  <span class="font-bold text-ground block mb-0.5" data-i18n="modal.drillGoalLabel">Cómo saber si lo lograste</span>
+                  <span id="modal-drill-goal" class="text-ink font-medium"></span>
+                </div>
+              </div>
+              <button id="modal-coachsync-btn" onclick="sendDrillToCoachSync()" class="w-full py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition border bg-white text-ground border-ground hover:bg-ground-light" style="min-height:48px" data-i18n="modal.coachSyncButton">Poner en un plan de práctica (CoachSync)</button>
+            </div>
+          </section>
+
+          <!-- アクションボタン：Review & 今日の確認 -->
+          <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+            <button id="modal-pin-btn" onclick="togglePinFromModal()" class="flex-1 py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition shadow-sm border">
+            </button>
+            <button id="modal-check-btn" onclick="toggleCheckFromModal()" class="py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition border">
+            </button>
+          </div>
+
+          <!-- Send this card（共有・コピーは shared/share.v1.js。§7） -->
+          <div>
+            <button id="modal-share-btn" onclick="shareCurrentCard()" class="w-full py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition border bg-white text-ground border-ground hover:bg-ground-light" style="min-height:48px" data-i18n="modal.shareButton">Enviar esta tarjeta</button>
+            <div id="modal-share-note" class="hidden" style="margin-top:.5rem">
+              <p id="modal-share-msg" role="status" style="font-size:13px;font-weight:700;color:var(--ink);line-height:1.6"></p>
+              <textarea id="modal-share-url" readonly rows="2" aria-label="URL de esta tarjeta" data-i18n-aria="modal.shareUrlAria" class="hidden" style="width:100%;margin-top:.375rem;padding:.5rem .625rem;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.5;word-break:break-all"></textarea>
+            </div>
+          </div>
+
+          <section id="modal-cross-links" class="hidden space-y-2">
+            <p id="modal-tapscorebook-links" class="bd-cross-links hidden"></p>
+            <p id="modal-formnote-link" class="bd-cross-links hidden"><a href="/form-note-es/" data-i18n="modal.formNoteLink">Grábate y compara tu técnica (FormNote)</a></p>
+          </section>
+
+          <!-- Read together（ほかのtermsへの案内・関連するterms・このtermsにつながる悩み） -->
+          <section class="pt-3 border-t border-dirt-dark space-y-2">
+            <div class="text-xs font-bold text-ink-sub" data-i18n="modal.relatedHeading">Lee también</div>
+            <p id="modal-note" class="hidden text-xs text-ink-sub leading-relaxed"></p>
+            <div id="modal-related" class="flex flex-wrap gap-2">
+            </div>
+            <div class="pt-1">
+              <div class="text-[11px] font-bold text-ink-muted mb-1" data-i18n="modal.symptomsHeading">Problemas y situaciones de este término</div>
+              <div id="modal-symptoms" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </section>
+
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- 400termsロードマップ進捗モーダル -->
+  <div id="progress-modal" role="dialog" aria-modal="true" aria-label="Qué incluye" data-i18n-aria="progress.aria" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-[1px] flex items-center justify-center p-4" onclick="if(event.target===this) closeProgressModal()">
+    <div class="bg-white w-full max-w-md rounded-2xl p-5 shadow-2xl border border-dirt-dark animate-slide-up">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-bold text-ink" data-i18n="progress.heading">Qué incluye (metas por categoría)</h3>
+        <button id="progress-close-btn" onclick="closeProgressModal()" aria-label="Cerrar" data-i18n-aria="common.closeAria" class="p-1.5 rounded-lg text-ink-muted hover:text-ink hover:bg-dirt">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <p class="text-xs text-ink-sub leading-relaxed mb-4" data-i18n="progress.lead">BaseballDecode se divide en 6 categorías: bateo, pitcheo, defensa, corrido de bases, posiciones y táctica. Con “Filtrar” también puedes reducir por tu posición y el alcance del tema (fundamentos / situaciones y táctica / técnicas puntuales). La página en español empieza con solo los primeros 12 términos; se irán agregando más.</p>
+      <div id="progress-bars-container" class="space-y-3 mb-4">
+      </div>
+      <div class="bg-dirt/70 rounded-xl p-3 text-xs text-ink-sub leading-relaxed" data-i18n="progress.note">Los filtros (posición y alcance del tema), las tarjetas para repasar y las marcas de revisión de hoy se guardan en el navegador de este dispositivo y no se envían a ningún servidor.</div>
+    </div>
+  </div>
+
+  <script src="/shared/storage.v1.js"></script>
+  <script src="/shared/datetime.v1.js"></script>
+  <script src="../data/terms-bat.js"></script>
+  <script src="../data/terms-pit.js"></script>
+  <script src="../data/terms-fld.js"></script>
+  <script src="../data/terms-run.js"></script>
+  <script src="../data/terms-pos.js"></script>
+  <script src="../data/terms-tac.js"></script>
+  <script src="../data/es/terms.js"></script>
+  <script src="../data/es/ui.js"></script>
+  <script src="../data/es/diagram-labels.js"></script>
+  <script src="../diagrams.js"></script>
+  <script src="../app.js"></script>
+  <footer class="bd-foot">
+    <p class="bd-data" data-i18n="footer.dataNote">Las tarjetas para repasar, las marcas de revisión de hoy y los filtros se guardan en el navegador de este dispositivo y no se envían a ningún servidor. Si no se puede guardar, la página te avisará. El texto en español todavía no ha sido revisado por una persona nativa.</p>
+    <div id="dt-series" data-version="1.42"></div>
+  </footer>
+  <script src="/shared/series.js" defer></script>
+</body>
+</html>
