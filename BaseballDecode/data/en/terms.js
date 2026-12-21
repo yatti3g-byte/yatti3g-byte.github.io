@@ -1437,7 +1437,7 @@ window.BD_TERMS_EN = {
     title: 'Hitting with a runner on first (Ichirui ni sosha ga iru toki no dasha no shigoto)',
     symptoms: ['You do not know what the hitter should think about with a runner on first', 'You keep hitting into double plays with a runner on first', 'You are not sure what to do as the hitter with a runner on'],
     translation: 'With a runner on first base, the hitter helps the runner move up and avoids the double play while still doing their own hitting.',
-    note: 'This is for a normal at-bat with no sign. For the hit-and-run sign, see "Hit-and-run: rules for the hitter and runner".',
+    note: 'This is for a normal at-bat with no sign. For the hit-and-run sign, see "Hit-and-run: rules for the hitter and runner". For narrowing what pitch to look for, see "Pitch selection by count: what to look for".',
     why: [
       '[A batted ball that helps the runner] A hit to the right side makes it easier for the runner on first to reach third base. Do not force the direction too much; hit the pitch you get.',
       '[Avoid the double play] A grounder right at an infielder, especially a hard one, easily becomes a double play. Aim for a low line drive or a ball through to the outfield. If you do hit a grounder, run full speed to first base to beat the double play.',
@@ -1671,7 +1671,7 @@ window.BD_TERMS_EN = {
     title: 'How strong teams talk: short, early, specific (Tsuyoi chimu no koekake)',
     symptoms: ['You do not know how strong teams talk differently', 'Voices come out, but teammates do not get the message', 'After a mistake, the voices stop'],
     translation: 'Talk so teammates can decide their next move: short, early, and specific.',
-    note: '',
+    note: 'For the whole work of players not in the game, see "A strong team bench: work for players not in the game".',
     why: [
       '[Short] Keep it short enough to move the moment it is heard, like Second base! or Back home! A long explanation does not reach anyone during a play. Save the explanation for after the play stops.',
       '[Early, before the pitch] Match the outs, the runner spots, and the cover jobs by voice before the pitch. After the ball is hit is too late, so defensive talk basically comes before the pitch. For the cover split, see "Infielders moving together" too.',
@@ -1749,7 +1749,7 @@ window.BD_TERMS_EN = {
     title: 'Curveball: big drop and break (Kabu)',
     symptoms: ['Your curveball does not break much', 'Your curveball slips out and floats high', 'Not sure when to use the curveball'],
     translation: 'A pitch where your fingers go over the top of the ball to give it forward spin (topspin). It is slower than the fastball and breaks while dropping a lot, toward the glove side and down.',
-    note: '',
+    note: 'For the relation between spin direction and break, see "Spin rate and spin axis: how the ball rotates". For pitch combinations, see "Pitch design: shaping pitches that work together".',
     why: [
       '[Grip and spin] The basic grip puts the middle finger on a seam, the index finger beside it, and the thumb supporting from below. At release, the fingertips come over the top and forward, making forward spin, and with gravity the ball drops a lot.',
       '[Difference from the fastball] It is slower than the fastball and starts to break earlier, so the batter can notice the different path more easily. If it misses the target height by a lot, it is easy to take for a ball.',
@@ -1774,7 +1774,7 @@ window.BD_TERMS_EN = {
     title: 'Slider: slides sideways late (Suraida)',
     symptoms: ['Your slider turns into a curveball', 'Your slider slips out over the middle', 'Not sure how a slider and cutter differ'],
     translation: 'From a grip and arm swing close to the fastball, the spin axis tilts so the ball slides sideways and breaks a little, late. It moves toward the glove side.',
-    note: 'For a pitch with a smaller break, closer to the fastball, see "Cutter: near a fastball, small break".',
+    note: 'For the idea of sliding it far sideways, see "Sweeper and vertical break: crossing the swing path". For a pitch with a smaller break, closer to the fastball, see "Cutter: near a fastball, small break".',
     why: [
       '[Grip and spin] The index and middle fingers sit on the seams, shifted a little from the fastball grip. With a feeling of cutting the side of the ball with the fingertips, the spin axis tilts, and sideways slide combines with a little drop.',
       '[Difference from the fastball] The speed is closer to the fastball than a curveball, and it starts to break later, so the batter tends to start swinging thinking it is a fastball. Because the break is small, it gets hit hard if it goes over the middle.',
@@ -1799,7 +1799,7 @@ window.BD_TERMS_EN = {
     title: 'Changeup: same arm, slower and dropping (Chenjiappu)',
     symptoms: ['Your arm slows down on the changeup', 'You cannot make a speed gap from the fastball', 'Your changeup floats up and gets hit'],
     translation: 'With the same arm swing as the fastball, a deeper grip and the like slow the ball down and break the batter’s timing. The spin is weaker than the fastball, so it tends to drop a little.',
-    note: 'For a pitch that drops sharply, see "Splitter: drops between your fingers".',
+    note: 'For the idea of combining with the fastball, see "Pitch design: shaping pitches that work together". For a pitch that drops sharply, see "Splitter: drops between your fingers".',
     why: [
       '[Slow it with the grip] Holding the ball deep in the palm, or putting three fingers on it, weakens the force from the fingertips. Make the speed gap with the grip, not by easing the arm swing.',
       '[Difference from the fastball] It looks close to the fastball but arrives later, so the batter tends to start swinging early. If the speed gap is too big and the path floats, the batter can spot it.',
@@ -1824,7 +1824,7 @@ window.BD_TERMS_EN = {
     title: 'Splitter: drops between your fingers (Foku)',
     symptoms: ['Your splitter does not drop and floats up', 'The wide finger grip is not stable', 'Not sure how a splitter and changeup differ'],
     translation: 'A pitch held between the index and middle fingers, with little spin, so it drops sharply late. It is also called a forkball, and a shallower hold is often called a splitter.',
-    note: 'For a pitch slowed with the same swing, see "Changeup: same arm, slower and dropping".',
+    note: 'For a pitch slowed with the same swing, see "Changeup: same arm, slower and dropping". For how to look at throwing amount and rest, see "Pitching workload: throwing and rest together".',
     why: [
       '[Grip and spin] Because two fingers hold the ball apart, spin from the fingertips does not reach the ball easily. With little spin, gravity makes the ball drop sharply.',
       '[Difference from the fastball] It looks close to the fastball most of the way and drops late, so the batter tends to swing and miss. If it starts dropping early, it is easy to take for a ball.',
@@ -1849,7 +1849,7 @@ window.BD_TERMS_EN = {
     title: 'Two-seam fastball: moves to the arm side (Tsu shimu)',
     symptoms: ['Not sure about the two-seam grip', 'Not sure how this pitch and the two-seam differ', 'You want a pitch that runs in on the hands'],
     translation: 'A pitch at close to fastball speed that moves sideways toward the arm side while sinking a little. It is often thrown with a two-seam grip, fingers along the seams. A running fastball is the same kind of pitch.',
-    note: 'For what pronation and supination mean, see "Rotation words: internal, external, pronation, supination".',
+    note: 'For what pronation and supination mean, see "Rotation words: internal, external, pronation, supination". For the relation with spin axis, see "Spin rate and spin axis: how the ball rotates".',
     why: [
       '[Grip and spin] The index and middle fingers go along the seams, and the tilted spin axis makes the sideways movement. The pitch called by this name in Japan and the two-seam fastball can overlap, but they are not always exactly the same.',
       '[Difference from the fastball] The speed is close to the fastball and it moves to the arm side at the end, so the batter tends to miss the sweet spot. If the movement is big, it can miss the target course and become a ball or hit the batter.',
@@ -1874,7 +1874,7 @@ window.BD_TERMS_EN = {
     title: 'Cutter: near a fastball, small break (Katto boru)',
     symptoms: ['Not sure how a cutter and slider differ', 'Trying for a small break, it goes over the middle', 'You want a breaking ball close to the fastball'],
     translation: 'A pitch at close to fastball speed and on a fastball-like path that breaks a little sideways, late. It moves toward the glove side.',
-    note: 'For a pitch with more sideways slide, see "Slider: slides sideways late".',
+    note: 'For a pitch with more sideways slide, see "Slider: slides sideways late". For the combination idea, see "Pitch design: shaping pitches that work together".',
     why: [
       '[Grip and spin] The basic form shifts the fastball grip a little and puts slightly more force on the middle finger. The spin axis tilts a little, making a small sideways movement.',
       '[Difference from the fastball] Speed and path are close to the fastball, so the batter swings thinking fastball and tends to miss the sweet spot a little. Because the break is small, it can become a long hit if it goes over the middle.',
@@ -1959,7 +1959,7 @@ window.BD_TERMS_EN = {
     title: 'Four-seam fastball: straight and true (Chokkyu)',
     symptoms: ['Not sure about the four-seam grip', 'No backspin on your fastball', 'Your fastball does not carry and gets hit'],
     translation: 'A pitch thrown with the fingers on the seams, with backspin that keeps it from dropping, going straight. The speed and break of breaking balls are set by comparison with this fastball.',
-    note: 'For the idea behind elbow height and spin, see "Your elbow drops".',
+    note: 'For how to look at spin, see "Spin rate and spin axis: how the ball rotates". For the idea behind elbow height and spin, see "Your elbow drops".',
     why: [
       'The basic grip is the four-seam grip, index and middle fingers on the seams. The finger pads catch the seams and the thumb supports from below. A grip that is too deep makes spin hard to apply.',
       'The more backspin, the smaller the drop from gravity, and to the batter it looks like it carries straight. If the spin axis tilts, sideways spin mixes in and the ball moves to the arm side or drops.',
@@ -1984,7 +1984,7 @@ window.BD_TERMS_EN = {
     title: 'Sinker: sinks to the arm side (Shinka)',
     symptoms: ['Not sure how a sinker and the two-seam differ', 'You want a pitch that sinks to the arm side', 'Your sinker only breaks sideways'],
     translation: 'From close to fastball speed, a pitch that moves toward the arm side while sinking down.',
-    note: 'For a pitch where sideways movement is the main part, see "Two-seam fastball: moves to the arm side".',
+    note: 'For a pitch where sideways movement is the main part, see "Two-seam fastball: moves to the arm side". For the relation with spin axis, see "Spin rate and spin axis: how the ball rotates".',
     why: [
       'The two-seam fastball mainly moves sideways; the sinker sinks down more than it moves sideways. Both move to the arm side, so split their use by target height and how they drop.',
       'From a grip close to the two-seam, finger placement and release point tilt the spin axis and make the sinking movement. Twisting the wrist to sink it makes the ball slip out or stresses the arm.',
@@ -2225,12 +2225,12 @@ window.BD_TERMS_EN = {
     }
   },
   'pit-006': {
-    title: 'Quick pitch and pickoff timing (Kuikku moshon to kensei no mai)',
+    title: 'Quick pitch and pickoff timing (Kuikku moshon to kensei no ma-ai)',
     symptoms: ['Runners steal on you easily', 'Your control breaks down from the set position', 'Your pickoff timing does not match'],
     translation: 'From the set position, without lifting your leg high, you slide your front foot just above the ground and pitch to the catcher in 1.15 to 1.25 seconds, and you vary the timing so you do not pitch in the same number of seconds every time.',
     why: [
       '[Stopping steals is joint work by pitcher and catcher] Even if the catcher throws to second in 1.9 seconds, if the pitcher takes 1.5 seconds, the total is 3.4 seconds and a fast runner is safe easily. If the pitcher throws in 1.2 seconds, the total is 3.1 seconds and you can get the out.',
-      '[Rhythm change kills steals more than speed] Pitching in the same 1.2 seconds every time lets the runner match your timing. Mixing a pitch in 1 second, a pitch after holding 3 seconds, and pickoffs delays the runner start.'
+      '[Rhythm change kills steals more than speed] Pitching in the same 1.2 seconds every time lets the runner match your timing. Mixing a pitch after holding 1 second, a pitch after holding 3 seconds, and pickoffs delays the runner start.'
     ],
     misconception: 'Thinking quick means hurrying your arm makes only your upper body rush and the ball sail high. Quick means only cutting the leg lift height in half to shorten the time to landing. Your arm swing keeps its normal rhythm.',
     drill: {
@@ -2271,7 +2271,7 @@ window.BD_TERMS_EN = {
     title: 'When you cannot throw strikes: reset one thing at a time (Sutoraiku ga hairanai toki no tatenaoshi)',
     symptoms: ['Suddenly you cannot throw strikes', 'Walks continue and you do not know how to fix it', 'You change your form on every pitch'],
     translation: 'When strikes do not go in, instead of throwing more pitches, you check and restore one thing at a time: where you aim, how your foot lands, your arm swing, tiredness, and so on.',
-    note: 'For how fielders respond, see "Fielders when the pitcher cannot throw strikes".',
+    note: 'If the state of not being able to throw where you want continues, see "The yips: when throwing stops working". For how fielders respond, see "Fielders when the pitcher cannot throw strikes".',
     why: [
       '[First make the target bigger] Aiming at fine spots makes your arm shrink and pitching harder. Move the catcher target toward the middle and put getting the ball in the strike zone first.',
       '[Change one thing at a time] Changing foot landing, eyes, and arm swing all at once means you cannot tell what worked. Pick one thing and check it with a small number of pitches.',
@@ -2443,6 +2443,447 @@ window.BD_TERMS_EN = {
       ],
       reps: '6 throws at a short distance',
       goal: 'The throw does not miss, and the movement from catch to throw lines up short. That is a pass.'
+    }
+  },
+  'bat-010': {
+    title: 'Blast Motion: a bat swing sensor (Burasuto moshon)',
+    symptoms: ['Not sure how to read swing speed numbers', 'Not sure what attack angle means on a bat sensor', 'Trying to raise the number makes the swing too big'],
+    translation: 'A small sensor on the end of the bat grip measures swing speed, attack angle (the angle of the bat path at contact), time to contact, and more.',
+    note: 'The sensor itself mainly sees the bat movement up to contact. For exit velocity and launch angle, see "The barrel zone and the on-plane swing". (Items as of official information in December 2026.)',
+    why: [
+      '[What it measures] You can check how fast the bat moved and in what direction it met the ball, without relying only on feel. Items can change by model and app version, so check the item names and units first.',
+      '[Keep the conditions the same] Compare with the same bat, the same tee height, and the same way of hitting. Look at the middle value and the spread over about 5 swings, not one best number, so one lucky swing does not lead you astray.',
+      '[Do not aim at adult numbers] Numbers from pros and adults come from different bodies, bats, and pitch speeds. In youth and middle school baseball, look at your own change from last week or last month, together with whether hard line drives are increasing.',
+      '[Do not chase the number alone] Trying to raise swing speed can make the swing too big and break contact and timing. The number is one piece of material for checking whether the batted ball you aimed for is coming out.'
+    ],
+    misconception: 'A higher number does not always mean better hitting. Even with a fast swing, it is not a hit if the contact point, direction, and timing do not match. The other way around, even if the number drops a little, you may be moving forward if hard balls in the direction you aimed for are increasing.',
+    drill: {
+      name: 'Tee check watching one number only',
+      steps: [
+        'Choose just one number to watch (for example, swing speed or attack angle).',
+        'Keep the tee height and target direction the same, and hit 5 balls with your usual effort.',
+        'Write down the middle value, not the best one, and the direction and strength of the batted balls.',
+        'Measure again next time under the same conditions, and look at how both the number and the batted balls changed.'
+      ],
+      reps: '5 tee swings, 2 sets',
+      goal: 'You can compare your own change under the same conditions, instead of swinging to raise the number. That is a pass.'
+    }
+  },
+  'pit-011': {
+    title: 'TrackMan: measuring pitch and batted-ball flight (Torakkuman)',
+    symptoms: ['Not sure what TrackMan numbers mean', 'Not sure how to read spin rate and break', 'Comparing with pro numbers gets you down'],
+    translation: 'A measuring system that uses radar and more to track the flight of pitches and batted balls. It shows pitch speed, spin rate and spin axis, release point, vertical and horizontal break, exit velocity, launch angle, and more. Items change by model and setup.',
+    note: 'For what spin itself means, see "Spin rate and spin axis: how the ball rotates". (Items as of official information in December 2026.)',
+    why: [
+      '[Measuring what the eye cannot see] You can check with numbers how fast the ball went, how it spun, where it left the hand, and how much it broke. For batted balls, you can also see speed, angle, and direction.',
+      '[Do not judge by one pitch] Look at the middle value and the spread when the same pitch type is thrown under the same conditions. Do not change your form or grip right away because one pitch had a good or bad number.',
+      '[Match numbers with how it looks] Even with good numbers, a pitch over the middle gets hit. Reading the numbers together with the catcher and batter reactions and the actual result shows what the numbers mean.',
+      '[Do not aim at adult numbers] Pro pitch speed and spin rate come from different bodies and balls. In youth and middle school baseball, use it as material for seeing your own change, and do not throw more than planned just to measure.'
+    ],
+    misconception: 'A pitch with good numbers is not always hard to hit. With the same break, the result changes with location, the combination with the pitch before, and how it looked to the batter. Numbers show the nature of the pitch, not the result of the battle itself.',
+    drill: {
+      name: 'Bullpen record check choosing one number',
+      steps: [
+        'Before throwing, choose just one number to watch (for example, pitch speed or break).',
+        'Do your usual bullpen inside the planned pitch count, and do not add pitches just to measure.',
+        'Afterward, check the middle value and the spread for the same pitch type.',
+        'Choose just one thing to fix next, and write down how it looked to the catcher too.'
+      ],
+      reps: '1 record check inside the planned pitches',
+      goal: 'You can say the tendency of the same pitch type in words, without being led around by one pitch number. That is a pass.'
+    }
+  },
+  'pit-012': {
+    title: 'Rapsodo: measuring spin in the bullpen (Rapusodo)',
+    symptoms: ['Not sure what Rapsodo can measure', 'Not sure what spin efficiency and gyro mean', 'Numbers seem to change with where it is placed'],
+    translation: 'A tool that combines a camera and radar and can be carried to the bullpen to measure pitches. It shows pitch speed, spin rate, spin direction, spin efficiency (the share of spin used for break), break, and more. Items change by model.',
+    note: 'For the difference from measuring systems placed in a ballpark, see "TrackMan: measuring pitch and batted-ball flight" too. (Items as of official information in December 2026.)',
+    why: [
+      '[Check the shape of the pitch in the bullpen] Without waiting for game results, you can check how the fastball and breaking balls spin and break. It becomes material for thinking about pitch combinations.',
+      '[Keep the setup conditions the same] If the placement, throwing distance, or ball used changes, comparison gets hard. Write down the conditions and compare numbers measured under the same conditions.',
+      '[Do not compare numbers from different devices as they are] Even with the same item name, the way of measuring or calculating can differ by device. When lining up numbers from another device, check whether the definition is the same.',
+      '[Do not throw too much to measure] Do not throw more than planned, or add full-effort pitches, just because you want to see numbers. In youth and middle school baseball, do not aim straight at adult spin rate or efficiency numbers.'
+    ],
+    misconception: 'Higher spin efficiency is not better for every pitch type. For some pitch types, the combination of spin direction and efficiency makes a sideways slide its strength. Decide the target shape for each pitch type.',
+    drill: {
+      name: 'Record check comparing one pitch type under the same conditions',
+      steps: [
+        'Write down the placement, distance, and ball used, and choose one number to watch.',
+        'Inside the planned pitch count, throw the pitch type you want to compare with your usual effort.',
+        'Look at the middle value and the spread, and match it with how it looked to the catcher.',
+        'Measure again next time under the same conditions, and compare only your own change.'
+      ],
+      reps: '1 record check of one pitch type inside the planned pitches',
+      goal: 'You keep the setup conditions the same and can explain the number change together with how the pitch looked. That is a pass.'
+    }
+  },
+  'pit-014': {
+    title: 'Spin rate and spin axis: how the ball rotates (Kaitensu)',
+    symptoms: ['Not sure what is good about a high spin rate', 'Not sure what spin axis and tilt mean', 'Trying to raise spin rate makes you twist your wrist'],
+    translation: 'Spin rate is how many times the ball rotates in one minute (rpm). Spin axis shows which way the ball is rotating. The size of the break is decided not only by how much spin there is, but also by the spin direction and the share of spin used for break.',
+    why: [
+      '[Look at both the amount and the direction] With the same spin rate, a different spin axis can make a fastball that drops less, or a pitch that slides sideways. One number does not decide the shape of the pitch.',
+      '[The relation with pitch speed] The faster the pitch, the more the look changes even with the same spin rate. Do not decide who is better by comparing only spin rate between players with different pitch speeds.',
+      '[The target shape differs by pitch type] For the fastball, dropping less; for slider types, sliding sideways. The target spin shape differs by pitch type. The shape with the highest spin efficiency is not always the answer for every pitch type.',
+      '[Do not aim at adult rpm] Pro spin rates come from different bodies and pitch speeds. In youth and middle school baseball, use your own fastball as the base and see how grip and finger placement change it.'
+    ],
+    theoryCompare: {
+      traditional: 'The look of a pitch was often described in feel words, like it has bite, or it carries.',
+      modern: 'Spin rate, spin axis, and spin efficiency can be measured, and why a pitch drops less or slides sideways can be explained with numbers.',
+      verdict: 'Numbers do not replace feel. They go together with feel. Check whether how it looks to the catcher matches the numbers.'
+    },
+    misconception: 'Raising spin rate does not mean twisting the wrist hard at release or working the ball with the fingers. Keep the arm swing the same as the fastball, and check with small differences in grip and finger placement.',
+    drill: {
+      name: 'Short throws watching how the seams rotate',
+      steps: [
+        'Face the catcher at a distance where the seams of the ball can be seen.',
+        'Throw only a few fastballs, and ask the catcher which way the seams look like they rotate.',
+        'Change the grip just a little and throw the same way, and compare the rotation and the look of the pitch.',
+        'Check that you did not twist your wrist and that the arm swing was the same as the fastball.'
+      ],
+      reps: '5 short throws',
+      goal: 'You can say the tilt of the spin axis in words, not only how much spin there is. That is a pass.'
+    }
+  },
+  'pit-009': {
+    title: 'Sweeper and vertical break: crossing the swing path (Suipa to tate henka)',
+    symptoms: ['Your slider matches the batter swing path and gets hit hard', 'Breaking balls bounce in front of the plate', 'No clear difference between fastball and breaking balls'],
+    translation: 'A sweeper slides sideways a lot, more than 40 to 50 centimeters, with little drop. A fastball with strong vertical spin drops less than expected (vertical break). Both move across the slightly upward swing path of modern hitters, at a right angle to it.',
+    why: [
+      '[Moving off the on-plane swing path] Modern hitters swing on a slightly upward path, so a breaking ball dropping diagonally down can match the bat path. A sweeper sliding far sideways, or a high fastball that drops less than expected, can miss the sweet spot by a lot.',
+      '[Twisting the wrist to make it break makes it slip out] For both the sweeper and the slider, keep the arm swing the same as the fastball. Control it with the feeling of cutting the side of the ball with the fingertips (or letting it slip toward the thumb side), and a higher target, around waist to knee height.'
+    ],
+    theoryCompare: {
+      traditional: 'Coaching often said to drop every breaking ball sharply down to a low spot, and to twist the wrist to make it break.',
+      modern: 'With tracking data (such as Hawk-Eye) spreading, it became clear that sideways break (the sweeper) crossing the swing path, combined with a high fastball with efficient spin that seems to hop, produces many swings and misses.',
+      verdict: 'This is a breaking-ball idea used in adult pro baseball. Youth and middle school players, whose wrists and elbows are still growing, should not force a big break. If breaking balls are banned in your tournament, do not throw them. Start by throwing with the same arm swing as the fastball, not aiming too low, to the middle of the zone or a little to the outside at a higher spot.'
+    },
+    misconception: 'Trying to make it break big by twisting the wrist like a doorknob at release puts strong stress on the inside of the elbow, and the release point shifts so the pitch slips out. Keep the arm swing 100% the same as the fastball.',
+    drill: {
+      name: 'Same path as the fastball: chop release net throws',
+      steps: [
+        'Put the index and middle fingers on the seams (a little to the outside), and shadow throw with exactly the same arm swing as the fastball.',
+        'At release, check the feeling of the fingertips slipping past the side of the ball from the pinky side to the thumb side, like a karate chop, without twisting the wrist.',
+        'In net throws (or catch), aim not low but at waist to belt height, and learn the height that ends up around the knees after it breaks.'
+      ],
+      reps: '10 shadow throws + 10 short throws',
+      goal: 'The arm swing looks exactly the same for the fastball and the breaking ball, and the pitch slides sideways from the target height into the strike zone. That is a pass.'
+    },
+    diagramCaption: 'Aim of the sweeper and vertical break. Against the slightly upward bat path, without twisting the wrist and from the same path, miss the sweet spot with a sweeper sliding far sideways and a high fastball that does not drop.'
+  },
+  'pit-013': {
+    title: 'Pitch design: shaping pitches that work together (Pitchi dezain)',
+    symptoms: ['You want a new breaking ball but do not know what to decide first', 'You have pitch speed but cannot get swings and misses', 'Adding too many breaking balls breaks your control'],
+    translation: 'Using your own fastball as the base, you decide the speed gap, the break direction, how the release matches, and the target location, and build a combination of pitches that is hard for the batter to tell apart. Measuring devices are one way to check that shape.',
+    note: 'For the idea of passing through the same path until the batter decision point, see "Tunneling: same path until the decision point".',
+    why: [
+      '[The fastball is the base] Whether a breaking ball is good is decided by comparison with your own fastball. Look at how the speed gap, break direction, and release point differ from the fastball.',
+      '[Change one thing at a time] If you change the grip, target height, and finger placement all at once, you cannot tell what worked. Change one thing and compare under the same conditions.',
+      '[It works as a combination] More than one pitch breaking big on its own, a combination that looks the same as the fastball most of the way and moves a different way at the end makes the batter hesitate.',
+      '[Priorities in youth and middle school baseball] If breaking balls are banned in your tournament, do not throw them. First build fastball control and the same arm swing as the fastball, and do not force the wrist to twist to make it break.'
+    ],
+    theoryCompare: {
+      traditional: 'Coaching often competed with feel and the number of pitch types: make it break big, add more pitch types.',
+      modern: 'Pitch speed, spin, break, and release are measured, and the difference from the fastball and the combination are designed.',
+      verdict: 'In youth and middle school baseball, before copying pro pitch types, make the shape of one pitch type stable with the fastball as the base, and check it inside the planned pitch count.'
+    },
+    misconception: 'Pitch design is not something that cannot be done without measuring devices. You can design with how it looks to the catcher, the batter reaction, and whether it went to the target location. The other way around, even with good numbers, a pitch you cannot control cannot be used in a game.',
+    drill: {
+      name: 'Fastball and one pitch type: telling them apart check',
+      steps: [
+        'Choose the fastball and just one pitch type to compare, and decide the target location first.',
+        'In shadow throws, check whether the arm swing and release point of the two pitch types match.',
+        'Throw only a few pitches from a short distance, and ask the catcher whether they looked the same most of the way.',
+        'Choose just one thing to change, and carry it to next time.'
+      ],
+      reps: '5 shadow throws + 5 short throws',
+      goal: 'You can explain the difference from the fastball in words: speed gap, break direction, and how easy it is to tell apart. That is a pass.'
+    }
+  },
+  'tac-011': {
+    title: 'Tunneling: same path until the decision point (Tonneringu riron)',
+    symptoms: ['Batters read your breaking balls easily', 'Your fastball and breaking ball releases give it away', 'You cannot get swings and misses'],
+    translation: 'The fastball and breaking balls (slider, changeup, and more) pass through exactly the same path, height, and arm swing until about 7 to 8 meters in front of home plate (the tunnel point, where the batter decides to swing or take), and then split apart sharply from there.',
+    why: [
+      '[Batters decide to swing 0.15 to 0.2 seconds after release] To hit a fast pitch, the swing must start before the ball passes 7 to 8 meters in front of home plate (the tunnel point). If it looks like the same path as the fastball until there, the batter thinks it is a fastball and starts swinging, and misses the breaking ball that moves near the plate.',
+      '[The effect grows with the pitch combination] For example, right after showing a high fastball (vertical break), a sweeper sliding sideways from the same height, or a changeup dropping low, makes the batter eyes misread it through the tunnel effect.'
+    ],
+    theoryCompare: {
+      traditional: 'Pitch calling often changed the target location and height for each pitch type: scatter the location and height on every pitch, throw breaking balls to a low spot from the start.',
+      modern: 'In data baseball overseas, ball flight analysis showed that passing different pitch types through the same path most of the way (the tunnel), more than scattering pitch types, raises the batter swing-and-miss rate a lot.',
+      verdict: 'This idea came from adult data baseball. In youth and middle school baseball, throwing the fastball with the same arm swing to different spots comes before adding pitch types. When throwing breaking balls too, if trying to make it break changes the release point (height or width), the batter will read it, so keep the idea of throwing every pitch type from the same window (release point) into the same path. If breaking balls are banned in your tournament, do not throw them.'
+    },
+    misconception: 'If you throw a breaking ball that will bounce low toward the ground from the start, the path is too low the moment it is released, and the batter reads it as a breaking ball right away. The ideal breaking ball is thrown out at the same height as a fastball in the strike zone at first, and breaks and drops after passing through the tunnel.',
+    drill: {
+      name: 'Same window, same path: fastball and breaking ball pair practice',
+      steps: [
+        'In pitching practice, throw one high fastball, and have the catcher (or a mark on the net) remember the release height and the first part of the path.',
+        'On the next pitch, throw a slider (or changeup) from exactly the same arm swing and the same height window, and have them check whether it passed through the same path as the fastball most of the way.',
+        'Repeat in pairs of 2 pitches (such as high fastball, then same-path slider), so the release point does not shift.'
+      ],
+      reps: '6 sets of 2-pitch pairs',
+      goal: 'The catcher or batter stand-in says they could not tell whether it was a fastball or a breaking ball until it got close. That is tunneling success.'
+    },
+    diagramCaption: 'Tunneling flight diagram. Not paths that are apart from the start so the batter reads them (NG), but the same path until the tunnel point 7 to 8 meters in front of home plate, splitting apart near the plate (OK).'
+  },
+  'tac-004': {
+    title: 'Pitch selection by count: what to look for (Kaunto betsu no haikyu to dasha no neraidama no shiborikata)',
+    symptoms: ['You always strike out after getting behind in the count', 'You take a hittable first pitch and make it hard on yourself', 'You cannot read the battery pitch calling'],
+    translation: 'Depending on whether the count favors the batter (2-0, 3-1, and so on) or the pitcher (0-2, 1-2, and so on), the chances of the pitch type and location the battery throws change a lot. This is that pattern, and how the batter switches what to look for.',
+    why: [
+      '[In batter counts, the fastball comes] At 2 balls and 0 strikes, or 3 balls and 1 strike, the pitcher does not want a walk, so the chance of a fastball thrown to get a strike (in a hittable spot) jumps up. Taking a full swing without hesitating there is the strong hitter rule.',
+      '[In pitcher counts (after 2 strikes), balls increase] At 0-2 or 1-2, the pitcher aims for a swing and miss with a breaking ball dropping from the strike zone to below it, or a high pitch to chase. The batter widens the zone a little and waits deeper so they can handle breaking balls too.'
+    ],
+    theoryCompare: {
+      traditional: 'Advice was mostly by feel: swing at everything from the first pitch, wait for a pitch you like until 2 strikes.',
+      modern: 'In modern baseball (data analysis), batting average and slugging by count are clear in numbers. The standard is a two-step approach: before 2 strikes, look only for your strong location and pitch type (your zone), and after 2 strikes, switch the approach (hold the bat a little shorter, think to the opposite field).',
+      verdict: 'Switch your head clearly: 0 to 1 strike means looking for one spot where you can take your best swing. 2 strikes means a contact approach, avoiding the strikeout and driving the ball hard to the opposite field.'
+    },
+    misconception: 'Being told to wait until 2 strikes does not mean standing still without getting ready to hit. Taking a fastball right down the middle on the first pitch makes it hard on yourself. Waiting means getting ready to hit, and taking pitches other than the one you are looking for.',
+    drill: {
+      name: 'Two-step approach by count: imaginary at-bat dry swings',
+      steps: [
+        'For dry swings 1 to 5, imagine a count of 2 balls and 0 strikes (batter count), and take a full swing at 100% pulling an inside to middle fastball.',
+        'For swings 6 to 10, imagine a count of 1 ball and 2 strikes (behind in the count), hold the bat one finger shorter, and swing to drive an outside breaking ball on a line to center or the opposite field.',
+        'Build the habit of clearly switching between looking for one pitch and the approach after getting behind, inside one at-bat.'
+      ],
+      reps: '5 first-half swings + 5 second-half swings, 2 sets',
+      goal: 'Before the at-bat and after 2 strikes, you can clearly switch the target zone and the way of hitting in your head. That is a pass.'
+    },
+    diagramCaption: 'Approach by count. In batter counts (2-0, 3-1), look for one hittable fastball and take a full swing. In pitcher counts (0-2, 1-2), read the low and outside chase pitches and adjust to the opposite field.'
+  },
+  'pit-019': {
+    title: 'Pitching Ninja: an account that shares pitching video (Pitchingu ninja)',
+    symptoms: ['Not sure how to watch Pitching Ninja video', 'Not sure whether to copy pro pitching video', 'You want to know what overlaid video shows'],
+    translation: 'A word known as the name of an account that shares short pitching video, video with different pitch types overlaid, and more. It can be material for seeing pitch flight, grips, and pitcher movement.',
+    note: 'For thinking about pitch combinations, see "Pitch design: shaping pitches that work together". For the idea of the same path most of the way, see "Tunneling: same path until the decision point".',
+    why: [
+      '[See the difference in overlaid video] Overlaying the fastball and a breaking ball makes it easy to see how they look the same most of the way and split apart at the end. It is material for seeing how hard it is for the batter to tell them apart.',
+      '[Know that it is a cut-out scene] Short video may show only pitches that went well, chosen from many. You cannot see the pitch calling of the whole game, or the pitches that failed.',
+      '[Do not copy adult pitching as it is] The pitchers in the video have different bodies, pitch speeds, and practice amounts. Copying only the grip or arm angle can make a movement that does not fit your own body.',
+      '[Decide what to watch for] Choose one place to watch, such as the release point or how the pitches split apart. After watching, keep what you try to just one thing, after talking with your coach.'
+    ],
+    misconception: 'A movement seen in video is not always the right answer for you. The camera angle can make the arm and body direction look different. Watch it together with your own video and a coach check.',
+    drill: {
+      name: 'Video check choosing one place to watch',
+      steps: [
+        'Before watching pitching video, choose one place to watch (for example, how the pitches split apart).',
+        'Watch the video and write down what you noticed, in short words.',
+        'Separate what you can try in your own pitching from what not to copy.',
+        'Choose just one thing to try, and try it a few times after checking with your coach.'
+      ],
+      reps: '1 video check',
+      goal: 'You do not copy the video as it is, and can separate the purpose of watching from what to try. That is a pass.'
+    }
+  },
+  'pit-015': {
+    title: 'Pitching workload: throwing and rest together (Tokyu no futan)',
+    symptoms: ['You cannot judge whether practice amount is too much', 'You are unsure about throwing hard the day after a game', 'You do not know whether counting pitches is enough'],
+    translation: 'Looking at load and recovery together, including not only game pitches but also bullpens, long toss, throws in fielding practice, pitching on back-to-back days, sleep and food, and how heavy the body feels. One number does not decide safety.',
+    why: [
+      '[Count the throwing you cannot see] Game pitch count alone does not show what was thrown in bullpens and fielding practice. Recording the days and amounts thrown, together with rest days, helps you notice an uneven load.',
+      '[Avoid a sudden increase] If pitch count or full-effort throwing suddenly increases beyond usual, the body has a hard time keeping up. Increase little by little, and look at how the body feels the next day.',
+      '[Rest is part of practice] With time to recover, the effect of practice settles in. If anything feels wrong, stop throwing and talk to an adult or a medical institution.',
+      '[Rules that are set come first] If your tournament or team has set rules for pitch count and rest, those come first. Even inside that range, look at how the body feels and leave some room.'
+    ],
+    theoryCompare: {
+      traditional: 'The idea that building the shoulder by throwing a lot, and that more amount leads to strength, was common.',
+      modern: 'The amount and effort thrown and the number of rest days are recorded, and practice is planned by the balance of load and recovery.',
+      verdict: 'In youth and middle school baseball, follow the set limits, record including throwing outside games, and decide rest days first. That matters.'
+    },
+    misconception: 'Resting does not make you worse. And being inside a pitch count limit does not mean throwing at full effort every day is fine. Look at amount, effort, and whether days are back to back, together.',
+    drill: {
+      name: 'Record check writing out one week of throwing',
+      steps: [
+        'On a calendar, write the days you threw in games, bullpens, and fielding practice, and about how many pitches.',
+        'Write rest days, and how heavy the body felt and how sleep was, in the same place.',
+        'Check whether throwing days run back to back, or whether there is a week with a sudden increase.',
+        'Decide next week throwing days and rest days first, together with your coach or parent.'
+      ],
+      reps: '1 record check (no throwing)',
+      goal: 'You can explain one week of load including throwing outside games, and decide rest days first. That is a pass.'
+    }
+  },
+  'pit-016': {
+    title: 'The yips: when throwing stops working (Ippusu)',
+    symptoms: ['Suddenly you cannot throw where you want to', 'Your body freezes before throwing', 'Throwing feels scary and you cannot throw'],
+    translation: 'A word for a state where pitching or throwing that used to work suddenly stops working the way you want. The cause is not always one thing. Body use, tiredness, and anxiety can pile up together.',
+    note: 'For the general way to reset when strikes will not come, see "When you cannot throw strikes: reset one thing at a time".',
+    why: [
+      '[Do not decide the cause] Deciding it is only form, or only feelings, can lead to continuing a response that does not fit. Check together with an adult from when, and at what distance and in what scenes, it happens.',
+      '[Do not force throwing] Making a player who cannot throw throw again and again in front of many people, or blaming them, can make them freeze more. First reduce the amount and scenes of throwing, and make a shape where they can rest safely.',
+      '[Come back from movements that work] Come back little by little from a distance where throwing is not scary, or from movements that work, such as rolling the ball or handing it over. Decide how to move forward while listening to how the player feels.',
+      '[Talk to an adult or a specialist] If it lasts a long time, affects daily life, or there is strong anxiety, a parent or coach talks to a medical institution or a specialist. It matters that the player does not carry it alone.'
+    ],
+    misconception: 'It is not a story of being lazy or weak in feelings. The other way around, fixing one place in the form does not always bring it back. Do not blame the state of not being able to throw. Think first about resting and talking to someone.',
+    drill: {
+      name: 'Check of movements without throwing, and who to talk to',
+      steps: [
+        'Stop throwing practice, and write out together with an adult at what distance and in what scenes you freeze.',
+        'Ask how the player feels about whether there are movements that work without anxiety, such as handing over or rolling the ball.',
+        'Decide with a parent or coach who to talk to next, and what to rest from in practice.',
+        'When coming back to throwing practice, start with a small number of throws and a short distance, checking how the player feels.'
+      ],
+      reps: '1 record and talk (no throwing)',
+      goal: 'Without forcing throwing, you can share the state and who to talk to with an adult. That is a pass.'
+    }
+  },
+  'pit-018': {
+    title: 'Plyo balls: balls of different weights for throwing (Puraio boru)',
+    symptoms: ['Not sure whether to use plyo balls', 'You want to know whether throwing a heavy ball raises pitch speed', 'Not sure how it differs from plyometrics'],
+    translation: 'Practice using balls heavier or lighter than a regular ball, to add a stimulus to the throwing movement. It is handled separately from plyometrics, the jump practice, and the load on the shoulder and elbow is thought about directly.',
+    note: 'For jump training, see "Plyometrics: jump training with stretch and spring". For how to look at the amount thrown, see "Pitching workload: throwing and rest together".',
+    why: [
+      '[Weight changes the load] With a heavy ball, the force on the shoulder and elbow changes even with the same movement. With a light ball too, swinging the arm fast can increase the load.',
+      '[Do not use adult practice as it is] Weights, reps, and throwing ways for adult players do not fit a growing body as they are. Do not start just because of talk that pitch speed goes up.',
+      '[Do not do it without a coach managing it] Whether to use them, the weight, the reps, and rest days are decided by a coach who can see the player age and throwing amount. Do not buy them yourself and start throwing in your own way.',
+      '[Count it together with regular throwing] Throws with plyo balls are also recorded as throwing practice amount. Do not add them separately from bullpen and game pitching.'
+    ],
+    theoryCompare: {
+      traditional: 'Heavy balls were sometimes taken in with the feeling that throwing them makes the shoulder stronger.',
+      modern: 'Weight, reps, throwing direction, player age, and throwing amount are managed, and they are used while recording load and change.',
+      verdict: 'In youth and middle school baseball, first put the throwing shape with a regular ball and rest in order. Plyo balls are only when a coach judges they are needed.'
+    },
+    misconception: 'Using plyo balls does not always raise pitch speed. The other way around, throwing a heavy ball just a little does not always mean the load is small. The load changes with weight, reps, and throwing way.',
+    drill: {
+      name: 'Load check decided with a coach before use',
+      steps: [
+        'Without using plyo balls, write out this week throwing amount and rest days.',
+        'Decide the purpose of use, weight, reps, and conditions for stopping, together with your coach.',
+        'If it cannot be decided, do not use them. Check the movement with shadow throws with a regular ball.',
+        'When using them, record the number of throws together with the regular throwing amount.'
+      ],
+      reps: '1 record and talk (no plyo ball throwing)',
+      goal: 'You do not start in your own way, and can decide the purpose and load with your coach. That is a pass.'
+    }
+  },
+  'fld-013': {
+    title: 'Plyometrics: jump training with stretch and spring (Puraio metorikusu)',
+    symptoms: ['Not sure how much jump training to do', 'Knees and ankles feel heavy from jump practice', 'Not sure how plyo balls and jump training differ'],
+    translation: 'Training where muscles and tendons are stretched on landing and spring back right away, used to jump and bounce.',
+    note: 'It is handled separately from plyo balls, which are thrown. The load on the shoulder and elbow needs to be thought about separately there.',
+    why: [
+      '[Small amount, keep the quality] Jump training is not practice for jumping a lot while tired. If the landing posture breaks down, end it for that day.',
+      '[Landing posture comes first] Lining up the direction of the knees and toes, landing quietly, and being able to stop comes before jumping high. Avoid the shape where the knees go inward.',
+      '[Keep the stimulus down while growing] Do not compete on height or reps. Strong stimulus, such as jumping down from a box, is not done without a coach managing it. Rest on days when the body feels heavy or anything feels wrong.',
+      '[Decide rest days] It is not practice to do every day. Decide rest days first, together with pitching and game load. For how to look at load, see "Pitching workload: throwing and rest together".'
+    ],
+    misconception: 'Jumping more, or a stronger feeling of muscle tightness, does not mean more effect. Jump training settles in by doing a small number of reps with good posture and resting enough.',
+    drill: {
+      name: 'Small jump on the spot and stop: landing check',
+      steps: [
+        'After warming up lightly, jump small on the spot with both feet.',
+        'Land quietly on both feet, line up the direction of the knees and toes, and stop for 2 seconds.',
+        'If the landing sound is big, or the knees go inward, lower the height and do it again.',
+        'If the posture breaks down, end without adding reps that day.'
+      ],
+      reps: '3 jumps, 2 sets',
+      goal: 'More than jumping high, the posture of landing quietly and stopping lines up. That is a pass.'
+    }
+  },
+  'fld-014': {
+    title: 'Differential learning: changing the movement every time (Difarensharu raningu)',
+    symptoms: ['Repeating the same practice does not work in games', 'Trying to fix the form makes movement stiff', 'Not sure how to add change to practice'],
+    translation: 'In its original form, a practice method where very different movements are mixed in on purpose every time (including postures and swing ways you do not usually do), and the same movement is not repeated, so the body finds a movement that fits on its own. In youth baseball, to prevent injury, adults decide the range to change (posture, rhythm, tools, target place, and more) and the effort, and use it inside that range.',
+    why: [
+      '[Game conditions differ every time] Pitch speed, location, and ground conditions differ a little every time. Practice with change builds the power to adjust to conditions.',
+      '[Decide the range to change first] Adults decide first the range to change (posture, rhythm, tools, target place, and more) and the effort, and inside that range, change it a lot every time. Dangerous postures and full-effort throwing are not put into the change.',
+      '[Put the feeling that worked into words] When it works inside changed conditions, putting what was different into words makes it easier to do again in a game.',
+      '[Do not change the basics and safety] Checking basic movement, and rules for pitch count and effort, do not change. In throwing practice, do not increase pitch count or effort to add change.'
+    ],
+    theoryCompare: {
+      traditional: 'Repeating the right shape many times to fix it in place was the center idea for learning movement.',
+      modern: 'The idea of the body finding a movement that fits on its own, inside conditions that change every time, is also being taken in.',
+      verdict: 'Combine checking the basic shape with practice that changes every time inside a range adults decided. It matters not to lean to only one side.'
+    },
+    misconception: 'In its original form it changes a lot every time, but in youth baseball that does not mean anything can be changed. Do it inside the range and effort adults decided, and keep checking basic movement and safety.',
+    drill: {
+      name: 'Changing tee height and target check',
+      steps: [
+        'Prepare 3 tee heights, and adults decide the range and effort that can be changed.',
+        'Hit 2 balls at each, changing the height and target direction every time, and check whether you can hit to the target.',
+        'Write down the height that worked and how the body felt then.',
+        'At the end, go back to the usual height and check whether the feeling remains.'
+      ],
+      reps: '6 tee swings',
+      goal: 'Even when conditions change, you can hit in the target direction and say the adjusted feeling in words. That is a pass.'
+    }
+  },
+  'fld-015': {
+    title: 'Hand-eye coordination: matching hands and body to what you see (Hando ai kodineshon)',
+    symptoms: ['Your hand does not match the ball landing spot', 'You start moving late after seeing the batted ball', 'Glove position shifts when catching'],
+    translation: 'The power to move the hands, feet, and body to match the ball position and speed seen with the eyes. In hitting, catching, and throwing scenes, it is the base that connects seeing and moving.',
+    note: 'For the body order that passes power along, see "Kinetic chain: power from the ground to the end". For the catching shape, see "Keep your glove upright".',
+    why: [
+      '[Seeing alone does not catch it] Even if you know the batted ball direction, you cannot catch it if the place to put the glove and the foot movement do not match. Information from the eyes needs to be turned into body movement.',
+      '[Predict and fix] Predict the landing spot in the first half of the ball flight, and fix the position as it gets closer. Both keeping your eyes on the ball to the end and starting to move early matter.',
+      '[Accuracy before speed] Practicing with a fast ball from the start makes it easy to close the eyes or freeze the body. Start with a soft ball and a short distance, matching accurately.',
+      '[Separate it from eyesight problems] If the ball looks double, or one eye only is hard to see with, do not try to solve it with practice method alone. Tell an adult and have it checked.'
+    ],
+    theoryCompare: {
+      traditional: 'The idea of building it through amount of experience was common: watch well and catch, do many reps and get used to it.',
+      modern: 'Where to look, prediction, and foot and hand movement are checked separately, and ball speed and distance are changed little by little in practice.',
+      verdict: 'In youth and middle school baseball, more than receiving many fast balls, matching accurately at a safe speed and changing conditions little by little comes first.'
+    },
+    misconception: 'It is not a power decided only by natural sense. Lining up where to look, the ready position, the first step, and how the glove comes out makes matching easier. The other way around, using a tool that trains only the eyes does not make fielding and hitting better as they are.',
+    drill: {
+      name: 'Soft ball landing spot matching check',
+      steps: [
+        'Have a soft ball thrown slowly in front of you.',
+        'Predict the ball landing spot, move one step, and catch it in front of your body with both hands or the glove.',
+        'Next, have it thrown a little to the left and right, and move your feet before putting your hand out.',
+        'When you can catch accurately, change the distance or speed just a little.'
+      ],
+      reps: '5 in front + 5 left and right',
+      goal: 'You see the ball, start moving early, and match the glove position to the landing spot. That is a pass.'
+    }
+  },
+  'fld-021': {
+    title: 'Fielding outfield ground balls: block or charge (Gaiya no goro no torikata)',
+    symptoms: ['Outfield ground balls get past you and become extra bases', 'Outfield ground ball play is slow when runners are on', 'You are unsure whether to block or charge'],
+    translation: 'For outfield ground balls, in scenes where getting past means extra bases, blocking it in front of your body comes first. In scenes with runners on where you must not let them aim for home, charge in, catch it on the glove side, and get into a shape to throw right away. Decide which to use by the runners, outs, and score difference.',
+    note: 'For linking the momentum of the throw back in, see "Outfield throws and the crow hop". For deciding where to throw, see "Outfield throw choice with a runner on second".',
+    why: [
+      '[Scenes to block] When no runners are on, or when getting past means extra bases, block it in front of your body, even putting one knee down. Make a wall with your body so it does not go under the glove. Even if you cannot catch it, if it stops in front, it stays a single.',
+      '[Scenes to charge] When a runner is on second and must not be let to aim for home, and in other scenes where the throw back needs to be fast, catch it on the glove side while charging in. Catching it beside your body lets you move your pivot foot and go straight into the throwing shape. If the bounce does not match, do not force it. Switch to the blocking shape.',
+      '[Decide by the scene] Decide which to use by the runners, outs, and score difference. Early in the game or with a score gap, the blocking shape to prevent extra bases. Late in a 1-run game with a runner on second, the charging shape. Decide it before the pitch, like that.',
+      '[Watch the bounce] Even when charging, if a high bounce or an irregular bounce is expected, the shape blocking in front of your body comes first. Look at the ground conditions too.'
+    ],
+    misconception: 'Outfield ground balls are not always caught by charging in. Charging and letting it past in a scene where getting past means extra bases allows extra advancing. The other way around, putting a knee down to block every time in scenes with runners on makes the throw back late and lets them score. Split it by scene.',
+    drill: {
+      name: 'Outfield ground ball fielding split by scene',
+      steps: [
+        'The coach says a scene: runners, outs, and score difference.',
+        'The outfielder decides out loud: block, or charge.',
+        'Handle a ball rolled from a short distance in the shape decided.',
+        'In charging scenes, throw lightly back to the cutoff player and check whether the shape can throw right away.'
+      ],
+      reps: '3 of each',
+      goal: 'You split the blocking shape and the charging shape by scene, and do not let it past behind you. That is a pass.'
+    }
+  },
+  'tac-012': {
+    title: 'A strong team bench: work for players not in the game (Tsuyoi chimu no benchi)',
+    symptoms: ['Not sure what bench members of strong teams do differently', 'Not sure what players not in the game should do on the bench', 'The bench is quiet and not in the game'],
+    translation: 'Players not in the game prepare for their next turn, watch the other team, prepare equipment, and talk to teammates, becoming team strength.',
+    note: 'For the quality of the talk itself, see "How strong teams talk: short, early, specific".',
+    why: [
+      '[Preparing for the next turn] When your batting order gets close, prepare your helmet and bat, and match timing by watching the other pitcher pitches. Players who may go in on defense put their glove and cap where they can take them right away. Searching after being called stops the flow of the game.',
+      '[Watching the other team] Write down or tell teammates what can be seen from the bench, such as the other pitcher pickoff habits, the catcher throw, and how defensive positions shift. For how to read pitcher habits, see "Reading the pitcher: pickoff and quick-pitch tells" too.',
+      '[Preparing equipment and the field] Line up equipment, balls, towels, and more for the next inning ahead of time. After play stops, picking up foul balls and putting bats away under adult direction, so the game does not stop, is also bench work.',
+      '[Talking to teammates] Give short talk that fits the scene to the batter and defensive teammates. For what to say, see "How strong teams talk: short, early, specific". When the whole bench lines up the same talk, it reaches the players in the game more easily.'
+    ],
+    misconception: 'Being on the bench is not resting. Players not in the game have work too. The other way around, only giving a loud voice is not the work either. A team that can prepare for the next turn and watch does not panic in substitution and pinch-hit scenes.',
+    drill: {
+      name: 'Scene cards deciding bench job sharing',
+      steps: [
+        'Prepare scene cards with batting order, inning, and whether runners are on.',
+        'Bench players read a card and decide out loud which to do: prepare for the next at-bat, watch the other team, prepare equipment, or talk.',
+        'Decide the sharing across the whole bench so jobs do not overlap.',
+        'Actually line up the equipment and talk to teammates on the spot.'
+      ],
+      reps: '8 scene cards',
+      goal: 'Looking at the scene, players not in the game can decide their own job without hesitating. That is a pass.'
     }
   }
 };

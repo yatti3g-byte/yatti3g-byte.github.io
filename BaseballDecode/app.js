@@ -281,7 +281,7 @@
         'share.copyFailed': 'Could not copy the link. Please press and hold the URL to copy it',
         'progress.aria': 'What is included',
         'progress.heading': 'What is included (goals by category)',
-        'progress.lead': 'BaseballDecode has 6 categories: hitting, pitching, fielding, baserunning, positions, and tactics. With "Filter" you can also narrow by your position and the size of the topic (basics / situations & tactics / single skills). The English page starts with the first terms, and more will be added.',
+        'progress.lead': 'BaseballDecode has 6 categories: hitting, pitching, fielding, baserunning, positions, and tactics. With "Filter" you can also narrow by your position and the size of the topic (basics / situations & tactics / single skills). The English page has the same terms as the Japanese page.',
         'progress.note': 'Filters (position and topic size), review cards, and today\'s check marks are saved in this device\'s browser and are not sent to any server.',
         'progress.posTac': 'Positions & tactics',
         'progress.count': '{count} / {target} terms',

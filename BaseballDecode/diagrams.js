@@ -199,7 +199,19 @@
         'text.rotSupSub': 'お椀でスープをすくう向き',
         'text.rotProHead': '回内（かいない）＝ 手のひら下',
         'text.rotProSub': 'ドアノブを内へ回す（プロネーション）',
-        'text.rotFoot3': 'リリース後の自然な回内が肘を守る'
+        'text.rotFoot3': 'リリース後の自然な回内が肘を守る',
+        'text.tacCountLeftHead': '打者有利 (2-0 / 3-1)',
+        'text.tacCountLeft1': '甘い直球の確率UP',
+        'text.tacCountLeft2': '→ 1点狙いで100%フルスイング',
+        'text.tacCountLeftFoot': '長打を狙える絶好のチャンス',
+        'text.tacCountRightHead': '投手有利 (0-2 / 1-2)',
+        'text.tacCountRight1': '低め・外角の釣り球が増加',
+        'text.tacCountRight2': '→ 指1本短く持ち逆方向意識',
+        'text.tacCountRightFoot': '2ストライク後は対応型へ切替',
+        'text.pitSweeperNg': '手首をひねり軌道が合ってしまう',
+        'text.pitSweeperOk': '同軌道から横へ滑らせ芯を外す',
+        'text.tacTunnelNg': '最初から軌道が違い見極められる',
+        'text.tacTunnelOk': '決断地点まで同軌道→手前で分岐'
       },
       en: {
         P: '1', C: '2', '1B': '3', '2B': '4', '3B': '5', SS: '6',
@@ -395,7 +407,19 @@
         'text.rotSupSub': 'Like holding a bowl of soup',
         'text.rotProHead': 'Pronation = palm down',
         'text.rotProSub': 'Turning a doorknob inward',
-        'text.rotFoot3': 'Natural pronation guards elbow'
+        'text.rotFoot3': 'Natural pronation guards elbow',
+        'text.tacCountLeftHead': 'Batter count (2-0 / 3-1)',
+        'text.tacCountLeft1': 'More hittable fastballs',
+        'text.tacCountLeft2': '→ Look for one, full swing',
+        'text.tacCountLeftFoot': 'Best chance for extra bases',
+        'text.tacCountRightHead': 'Pitcher count (0-2 / 1-2)',
+        'text.tacCountRight1': 'More chase pitches low/outside',
+        'text.tacCountRight2': '→ Choke up, opposite field',
+        'text.tacCountRightFoot': 'After 2 strikes: contact mode',
+        'text.pitSweeperNg': 'Twisted wrist matches bat path',
+        'text.pitSweeperOk': 'Same path, slide sideways, miss',
+        'text.tacTunnelNg': 'Paths differ early, easy to read',
+        'text.tacTunnelOk': 'Same path to decision, then split'
       }
     };
 
@@ -937,16 +961,16 @@
           inner = `
             <!-- 左枠：打者有利カウント -->
             <rect x="26" y="42" width="148" height="24" rx="5" fill="#285C43"/>
-            <text x="100" y="58" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="bold">打者有利 (2-0 / 3-1)</text>
-            <text x="100" y="86" text-anchor="middle" fill="#22252A" font-size="11" font-weight="bold">甘い直球の確率UP</text>
-            <text x="100" y="106" text-anchor="middle" fill="#285C43" font-size="10">→ 1点狙いで100%フルスイング</text>
-            <text x="100" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">長打を狙える絶好のチャンス</text>
+            <text x="100" y="58" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="bold">${L('text.tacCountLeftHead')}</text>
+            <text x="100" y="86" text-anchor="middle" fill="#22252A" font-size="11" font-weight="bold">${L('text.tacCountLeft1')}</text>
+            <text x="100" y="106" text-anchor="middle" fill="#285C43" font-size="10">${L('text.tacCountLeft2')}</text>
+            <text x="100" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.tacCountLeftFoot')}</text>
             <!-- 右枠：投手有利カウント -->
             <rect x="226" y="42" width="148" height="24" rx="5" fill="#1E4E8C"/>
-            <text x="300" y="58" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="bold">投手有利 (0-2 / 1-2)</text>
-            <text x="300" y="86" text-anchor="middle" fill="#22252A" font-size="11" font-weight="bold">低め・外角の釣り球が増加</text>
-            <text x="300" y="106" text-anchor="middle" fill="#1E4E8C" font-size="10">→ 指1本短く持ち逆方向意識</text>
-            <text x="300" y="156" text-anchor="middle" fill="#1E4E8C" font-size="10" font-weight="bold">2ストライク後は対応型へ切替</text>
+            <text x="300" y="58" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="bold">${L('text.tacCountRightHead')}</text>
+            <text x="300" y="86" text-anchor="middle" fill="#22252A" font-size="11" font-weight="bold">${L('text.tacCountRight1')}</text>
+            <text x="300" y="106" text-anchor="middle" fill="#1E4E8C" font-size="10">${L('text.tacCountRight2')}</text>
+            <text x="300" y="156" text-anchor="middle" fill="#1E4E8C" font-size="10" font-weight="bold">${L('text.tacCountRightFoot')}</text>
           `;
           break;
 
@@ -1005,11 +1029,11 @@
             <!-- NG: 手首をひねり斜め下に落ちてバット軌道と合う -->
             <path d="M 45 62 Q 105 68 155 112" fill="none" stroke="#C93B3B" stroke-width="3"/>
             <line x1="115" y1="118" x2="165" y2="92" stroke="#22252A" stroke-width="2.5" stroke-dasharray="3 2"/>
-            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">手首をひねり軌道が合ってしまう</text>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.pitSweeperNg')}</text>
             <!-- OK: ストレート同軌道から横へ大きく滑る -->
             <path d="M 235 80 Q 300 80 368 82" fill="none" stroke="#88909C" stroke-width="2" stroke-dasharray="3 2"/>
             <path d="M 235 80 Q 295 80 365 116" fill="none" stroke="#285C43" stroke-width="3.5"/>
-            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">同軌道から横へ滑らせ芯を外す</text>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.pitSweeperOk')}</text>
           `;
           break;
 
@@ -1035,12 +1059,12 @@
             <!-- NG: リリース直後から軌道がバラバラ -->
             <line x1="35" y1="74" x2="165" y2="74" stroke="#88909C" stroke-width="2" stroke-dasharray="3 2"/>
             <path d="M 35 88 Q 100 105 165 135" fill="none" stroke="#C93B3B" stroke-width="3"/>
-            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">最初から軌道が違い見極められる</text>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.tacTunnelNg')}</text>
             <!-- OK: トンネル地点まで同軌道→手前で枝分かれ -->
             <line x1="238" y1="86" x2="368" y2="82" stroke="#88909C" stroke-width="2" stroke-dasharray="3 2"/>
             <rect x="294" y="72" width="14" height="26" rx="4" fill="none" stroke="#1E4E8C" stroke-width="2"/>
             <path d="M 238 86 L 301 84 Q 338 92 368 130" fill="none" stroke="#285C43" stroke-width="3.5"/>
-            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">決断地点まで同軌道→手前で分岐</text>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.tacTunnelOk')}</text>
           `;
           break;
 
@@ -1878,5 +1902,6 @@ window.BD_DIAGRAM_LABELED_TYPES = [
   'pos-base', 'pos-dp', 'pos-catcher-forward', 'pos-nohold', 'tac-1st3rd', 'run-rundown',
   'run-coach', 'tac-hitandrun', 'tac-pickoff-play', 'tac-3bcoach', 'run-1bcoach',
   'pit-quick', 'pit-balk', 'fld-catcher-block', 'fld-wholebody',
-  'pit-shortarm', 'fld-framing', 'pit-rotation-terms'
+  'pit-shortarm', 'fld-framing', 'pit-rotation-terms',
+  'tac-count', 'pit-sweeper', 'tac-tunneling'
 ];
