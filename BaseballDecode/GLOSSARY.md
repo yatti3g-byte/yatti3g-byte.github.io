@@ -1,0 +1,172 @@
+# BaseballDecode 対訳用語集（日本語・英語・スペイン語）
+
+訳すときは、この表の言い方にそろえます。表にない言葉を新しく決めたら、同じPRでこの表に足します。
+英語は data/en/terms.js で使っている言い方です。スペイン語は下書きで、ネイティブの確認はまだです（「要確認」の行は特に）。
+
+## スペイン語版の決まり
+
+- 対象：中南米（`es-419`）。メキシコ・カリブ・ベネズエラなどの少年野球で広く通じる言い方を基本にする。国で言い方が分かれる言葉は、本文の最初に1回だけ（ ）で別の言い方を添える（例：campocorto (torpedero)）。
+- 呼びかけは `tú`（FormNote のスペイン語版と同じ）。命令形も tú の形（Empuja la cadera hacia atrás.）。
+- 男女どちらにも読める書き方にする。人を指すときは役割の名前（el lanzador など）を使ってよいが、「彼／彼女」（él / ella）で受けず、文を言いかえる。英語版の they/their と同じ考え方。
+- 野球の英語がそのまま使われている言葉（slider、balk、bullpen など）は、英語のまま書き、最初に1回だけ短い説明を添える。
+- 題名は「スペイン語の題名 (ローマ字)」。ローマ字は英語版と同じ決まり（：や（ ）の前の名前だけ、長音は重ねない、「を」は o）。
+- 引用符は “ ” を使う（まっすぐな " と ' は使わない）。疑問文・感嘆文は ¿ ? ¡ ! を使う。
+- 数字・単位は日本語版と同じ（km/h、m、秒）。小数点は日本語版・英語版と同じ「.」にする。
+- 規則の出典は、公認野球規則と Official Baseball Rules (OBR) で番号・内容が同じと確かめられたときだけ「Reglas Oficiales del Béisbol (OBR) 5.08(a)、確認日 2026-12-XX」の形にする。確かめられないときは日本の公認野球規則の形で書く。確認日は例の「2026-12-XX」ではなく、実際に確認した日を入れる。
+- 安全の文（痛み・違和感があれば投げない、年齢に合わない重さを使わない、指導者や医師に相談する、など）は省かない。日本の少年野球・大会に固有の決まりは、日本のものだと分かる書き方にする（例：En el béisbol juvenil de Japón, …）。
+
+## 守備位置・人
+
+| 日本語 | English | Español | メモ |
+|---|---|---|---|
+| 投手 | pitcher | lanzador (pícher) | |
+| 捕手 | catcher | receptor (cácher) | |
+| 一塁手 | first baseman | primera base | inicialista とも |
+| 二塁手 | second baseman | segunda base | camarero とも（要確認） |
+| 三塁手 | third baseman | tercera base | antesalista とも |
+| 遊撃手 | shortstop | campocorto (torpedero) | |
+| 左翼手・中堅手・右翼手 | left / center / right fielder | jardinero izquierdo / central / derecho | |
+| 外野手・内野手 | outfielder / infielder | jardinero / jugador de cuadro (infielder) | |
+| 打者 | hitter / batter | bateador | |
+| 走者 | runner | corredor | |
+| 打者走者 | batter-runner | bateador-corredor | |
+| 一塁・三塁コーチャー | first-base / third-base coach | coach de primera / coach de tercera | |
+| 指導者 | coach | entrenador | 人を指すとき。コーチャーは coach |
+| ベンチ | bench / dugout | banca / dugout | |
+| ブルペン | bullpen | bullpen | |
+
+## 守備・連携
+
+| 日本語 | English | Español | メモ |
+|---|---|---|---|
+| カットマン（中継に入る人） | cutoff player | cortador | 「中継に入る」= cortar el tiro。英語データに cutoff man も残っているため、そろえる作業が別途必要 |
+| 中継（外野からの送球をつなぐ） | relay | relevo | 要確認（救援投手とも読める。tiro de relevo の形が安全） |
+| ベースカバー | cover (the base) | cubrir la base | |
+| バックアップ | back up | respaldar (dar respaldo) | |
+| 前進守備 | infield in | cuadro adentro | 要確認 |
+| 中間守備 | halfway | a media distancia | 要確認 |
+| 定位置 | normal depth | posición normal | |
+| ゲッツーシフト | double-play depth | profundidad de doble play | |
+| 併殺 | double play | doble play (doble matanza) | |
+| フォースアウト | force out | out forzado | |
+| タッチアウト | tag out | out por toque (tocar al corredor) | |
+| 挟殺（ランダウン） | rundown | corredor atrapado entre bases (correcorre) | correcorre は国で差あり。要確認 |
+| 牽制 | pickoff (throw) | tiro de pickoff (tiro a la base) | 要確認 |
+| ボーク | balk | balk | |
+| ゴロ | grounder | rodado (roletazo) | |
+| フライ | fly ball | elevado (fly) | |
+| ライナー | line drive | línea (lineazo) | |
+| 内野フライ | infield fly | elevado al cuadro | |
+| 右中間・左中間 | gap | callejón | |
+| 長打 | extra-base hit | extrabase | |
+| 構え（守備の準備姿勢） | ready position | posición de listo | |
+| 一歩目 | first step | primer paso | |
+| 逆シングル | backhand | revés | |
+| ショートバウンド | short hop | bote corto | |
+| クロウホップ | crow hop | crow hop (salto antes de tirar) | |
+| ランニングスロー | running throw | tiro en carrera | |
+| クイックリリース | quick release | soltar rápido (quick release) | 要確認 |
+| ブロッキング | blocking | bloquear (bloqueo) | |
+| フレーミング | framing | enmarcar (framing) | |
+| 送球の速さ（二塁まで） | pop time | pop time | 英語データにない言葉（捕手の送球の速さの語自体がない）。使うときは新語として足す |
+
+## 走塁・攻撃
+
+| 日本語 | English | Español | メモ |
+|---|---|---|---|
+| リード | lead | despegue | |
+| 第二リード | secondary lead | segundo despegue | |
+| 帰塁 | get back (to the base) | regresar a la base | |
+| タッチアップ | tag up | pisa y corre | |
+| 駆け抜け | run through (first base) | pasar corriendo la primera | |
+| スライディング | slide | barrida (deslizarse) | |
+| 送りバント | sacrifice bunt | toque de sacrificio | |
+| バント | bunt | toque (toque de bola) | |
+| セーフティバント | safety bunt | toque para embasarse | |
+| バスター | slash bunt | amague de toque y batear | 要確認 |
+| エンドラン | hit-and-run | bateo y corrido | |
+| スクイズ | squeeze | squeeze | 投球と同時にスタートする場合は toque suicida とも言う |
+| 狙い球 | what to look for | el lanzamiento que buscas | |
+
+## 投球
+
+| 日本語 | English | Español | メモ |
+|---|---|---|---|
+| 直球（フォーシーム） | four-seam fastball | recta de cuatro costuras | |
+| ツーシーム・シュート | two-seam fastball | recta de dos costuras | 「シュート」を shuuto と書かない |
+| カーブ | curveball | curva | |
+| スライダー | slider | slider | |
+| スイーパー | sweeper | sweeper | |
+| チェンジアップ | changeup | cambio (cambio de velocidad) | |
+| フォーク・スプリット | splitter (forkball) | splitter (bola de tenedor) | |
+| カットボール | cutter | cutter (recta cortada) | |
+| シンカー | sinker | sinker (recta que cae) | |
+| 腕の側・グラブの側 | arm side / glove side | lado del brazo / lado del guante | |
+| オーバースロー | overhand | por encima (overhand) | |
+| スリークォーター | three-quarter | tres cuartos | |
+| サイドスロー | sidearm | lateral (sidearm) | |
+| アンダースロー | underhand | submarino | 英語データは underhand。submarine は使っていない |
+| セットポジション | set position (stretch) | posición de set (estirado) | (estirado) は要確認 |
+| ワインドアップ | windup | windup (posición de frente) | |
+| クイックモーション | slide step / quick pitch | slide step (movimiento rápido) | quick pitch（規則の反則投球）と分ける |
+| 軸足 | pivot foot | pie de pivote | |
+| 踏み出し（ステップ） | stride | zancada | |
+| リリースポイント | release point | punto de soltura | 要確認 |
+| エクステンション | extension | extensión | |
+| 回転数 | spin rate | tasa de giro | 要確認（velocidad de giro の方が自然か） |
+| 投球数 | pitch count | conteo de lanzamientos | |
+| カウント | count | conteo | フルカウント = cuenta llena |
+| ストライクゾーン | strike zone | zona de strike | |
+| 投球の負担 | workload | carga de lanzamientos | |
+| トンネリング | tunneling | efecto túnel (tunneling) | |
+| ピッチデザイン | pitch design | diseño de lanzamientos | |
+| 打撃妨害 | catcher’s interference | interferencia del receptor | |
+
+## 打撃
+
+| 日本語 | English | Español | メモ |
+|---|---|---|---|
+| トップ | launch position | posición de carga | |
+| 割れ | separation (stride separation) | separación (pie adelante, manos atrás) | 骨盤の切り替えと分ける |
+| 骨盤の切り替え | hip-shoulder separation | separación cadera-hombros | |
+| 体がひらく | your body opens up | abrir el cuerpo | |
+| 前に突っ込む | lunging forward | irse hacia adelante | |
+| 手打ち | arm swing (swinging with your arms only) | batear solo con los brazos | |
+| バレル | barrel | barril (zona dulce) | |
+| スイングの軌道 | bat path | trayectoria del bate | |
+| オンプレーン | on-plane | en el plano del lanzamiento | |
+| 打球角度 | launch angle | ángulo de salida | |
+| 打球速度 | exit velocity | velocidad de salida | |
+
+## 体・練習
+
+| 日本語 | English | Español | メモ |
+|---|---|---|---|
+| 練習（ドリル） | drill | ejercicio | |
+| 回数 | reps | repeticiones | |
+| 運動連鎖 | kinetic chain | cadena cinética | |
+| 地面反力 | ground reaction force | fuerza de reacción del suelo | |
+| 内旋・外旋 | internal / external rotation | rotación interna / externa | |
+| 回内・回外 | pronation / supination | pronación / supinación | |
+| プライオボール | plyo balls | pelotas plyo (de distinto peso) | |
+| プライオメトリクス | plyometrics | pliometría | |
+| イップス | the yips | los yips | |
+| 痛み・違和感 | pain or anything feels wrong | dolor o molestia | 体の注意の文は省かない |
+
+## 画面のことば（UI）
+
+画面の文言そのものは data/es/ui.js で訳します。ここでは、何度も出る見出しだけをそろえます（英語は data/en/ui.js と同じ）。
+
+| 日本語 | English | Español |
+|---|---|---|
+| ひとことで | In one line | En una línea |
+| 図で見る | See the diagram | Mira el diagrama |
+| なぜ大事か | Why it matters | Por qué importa |
+| よくある勘違い | Easy to get wrong | Error común |
+| 今日の練習 | Practice for today | Práctica de hoy |
+| 昔と今の比較 | Then and now | Antes y ahora |
+| あわせて読む | Read together | Lee también |
+| 見返すカード | Review cards | Tarjetas para repasar |
+| 悩みから探す | Find by concern | Buscar por problema |
+| 絞り込み | Filter | Filtrar |
+| 自分のポジション | Your position | Tu posición |
