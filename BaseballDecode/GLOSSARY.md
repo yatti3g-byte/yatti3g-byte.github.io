@@ -12,7 +12,8 @@
 - 題名は「スペイン語の題名 (ローマ字)」。ローマ字は英語版と同じ決まり（：や（ ）の前の名前だけ、長音は重ねない、「を」は o）。
 - 引用符は “ ” を使う（まっすぐな " と ' は使わない）。疑問文・感嘆文は ¿ ? ¡ ! を使う。
 - 数字・単位は日本語版と同じ（km/h、m、秒）。小数点は日本語版・英語版と同じ「.」にする。
-- 規則の出典は「Reglas Oficiales del Béisbol (OBR) 5.08(a)、確認日 2026-12-XX」の形。
+- 規則の出典は、公認野球規則と Official Baseball Rules (OBR) で番号・内容が同じと確かめられたときだけ「Reglas Oficiales del Béisbol (OBR) 5.08(a)、確認日 2026-12-XX」の形にする。確かめられないときは日本の公認野球規則の形で書く。確認日は例の「2026-12-XX」ではなく、実際に確認した日を入れる。
+- 安全の文（痛み・違和感があれば投げない、年齢に合わない重さを使わない、指導者や医師に相談する、など）は省かない。日本の少年野球・大会に固有の決まりは、日本のものだと分かる書き方にする（例：En el béisbol juvenil de Japón, …）。
 
 ## 守備位置・人
 
@@ -38,13 +39,13 @@
 
 | 日本語 | English | Español | メモ |
 |---|---|---|---|
-| カットマン（中継に入る人） | cutoff player | cortador | 「中継に入る」= cortar el tiro |
-| 中継（外野からの送球をつなぐ） | relay | relevo | |
+| カットマン（中継に入る人） | cutoff player | cortador | 「中継に入る」= cortar el tiro。英語データに cutoff man も残っているため、そろえる作業が別途必要 |
+| 中継（外野からの送球をつなぐ） | relay | relevo | 要確認（救援投手とも読める。tiro de relevo の形が安全） |
 | ベースカバー | cover (the base) | cubrir la base | |
 | バックアップ | back up | respaldar (dar respaldo) | |
 | 前進守備 | infield in | cuadro adentro | 要確認 |
 | 中間守備 | halfway | a media distancia | 要確認 |
-| 定位置 | normal position | posición normal | |
+| 定位置 | normal depth | posición normal | |
 | ゲッツーシフト | double-play depth | profundidad de doble play | |
 | 併殺 | double play | doble play (doble matanza) | |
 | フォースアウト | force out | out forzado | |
@@ -55,7 +56,7 @@
 | ゴロ | grounder | rodado (roletazo) | |
 | フライ | fly ball | elevado (fly) | |
 | ライナー | line drive | línea (lineazo) | |
-| 内野フライ | pop-up | elevado al cuadro | |
+| 内野フライ | infield fly | elevado al cuadro | |
 | 右中間・左中間 | gap | callejón | |
 | 長打 | extra-base hit | extrabase | |
 | 構え（守備の準備姿勢） | ready position | posición de listo | |
@@ -64,10 +65,10 @@
 | ショートバウンド | short hop | bote corto | |
 | クロウホップ | crow hop | crow hop (salto antes de tirar) | |
 | ランニングスロー | running throw | tiro en carrera | |
-| クイックリリース | quick release | soltar rápido (quick release) | |
+| クイックリリース | quick release | soltar rápido (quick release) | 要確認 |
 | ブロッキング | blocking | bloquear (bloqueo) | |
 | フレーミング | framing | enmarcar (framing) | |
-| 送球の速さ（二塁まで） | pop time | pop time | |
+| 送球の速さ（二塁まで） | pop time | pop time | 英語データにない言葉（捕手の送球の速さの語自体がない）。使うときは新語として足す |
 
 ## 走塁・攻撃
 
@@ -81,18 +82,18 @@
 | スライディング | slide | barrida (deslizarse) | |
 | 送りバント | sacrifice bunt | toque de sacrificio | |
 | バント | bunt | toque (toque de bola) | |
-| セーフティバント | bunt for a hit | toque para embasarse | |
-| バスター | slash (fake bunt, swing) | amague de toque y batear | 要確認 |
+| セーフティバント | safety bunt | toque para embasarse | |
+| バスター | slash bunt | amague de toque y batear | 要確認 |
 | エンドラン | hit-and-run | bateo y corrido | |
-| スクイズ | squeeze | squeeze (toque suicida) | |
-| 狙い球 | the pitch you look for | el lanzamiento que buscas | |
+| スクイズ | squeeze | squeeze | 投球と同時にスタートする場合は toque suicida とも言う |
+| 狙い球 | what to look for | el lanzamiento que buscas | |
 
 ## 投球
 
 | 日本語 | English | Español | メモ |
 |---|---|---|---|
 | 直球（フォーシーム） | four-seam fastball | recta de cuatro costuras | |
-| ツーシーム・シュート | two-seam fastball | recta de dos costuras | 「シュート」を shuto と書かない |
+| ツーシーム・シュート | two-seam fastball | recta de dos costuras | 「シュート」を shuuto と書かない |
 | カーブ | curveball | curva | |
 | スライダー | slider | slider | |
 | スイーパー | sweeper | sweeper | |
@@ -104,15 +105,15 @@
 | オーバースロー | overhand | por encima (overhand) | |
 | スリークォーター | three-quarter | tres cuartos | |
 | サイドスロー | sidearm | lateral (sidearm) | |
-| アンダースロー | underhand / submarine | submarino | |
-| セットポジション | set position (stretch) | posición de set (estirado) | |
+| アンダースロー | underhand | submarino | 英語データは underhand。submarine は使っていない |
+| セットポジション | set position (stretch) | posición de set (estirado) | (estirado) は要確認 |
 | ワインドアップ | windup | windup (posición de frente) | |
 | クイックモーション | slide step / quick pitch | slide step (movimiento rápido) | quick pitch（規則の反則投球）と分ける |
 | 軸足 | pivot foot | pie de pivote | |
 | 踏み出し（ステップ） | stride | zancada | |
-| リリースポイント | release point | punto de soltura | |
+| リリースポイント | release point | punto de soltura | 要確認 |
 | エクステンション | extension | extensión | |
-| 回転数 | spin rate | tasa de giro | |
+| 回転数 | spin rate | tasa de giro | 要確認（velocidad de giro の方が自然か） |
 | 投球数 | pitch count | conteo de lanzamientos | |
 | カウント | count | conteo | フルカウント = cuenta llena |
 | ストライクゾーン | strike zone | zona de strike | |
@@ -150,7 +151,7 @@
 | プライオボール | plyo balls | pelotas plyo (de distinto peso) | |
 | プライオメトリクス | plyometrics | pliometría | |
 | イップス | the yips | los yips | |
-| 痛み・違和感 | pain, or something feels wrong | dolor o molestia | 体の注意の文は省かない |
+| 痛み・違和感 | pain or anything feels wrong | dolor o molestia | 体の注意の文は省かない |
 
 ## 画面のことば（UI）
 
