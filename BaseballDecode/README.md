@@ -186,7 +186,7 @@ node --test baseballdecode-words.browser.test.js baseballdecode-counters.browser
 
 ## 新しい言語を足すとき
 
-スペイン語（es）を足すときの手順です。日本語の文言は `app.js`、日本語の図の言葉は
+スペイン語（es）を足すときの手順です。訳す言葉は `GLOSSARY.md`（日本語・英語・スペイン語の対訳用語集）にそろえます。表にない言葉を新しく決めたら、同じPRで表に足します。日本語の文言は `app.js`、日本語の図の言葉は
 `diagrams.js` にあるため、その2つは触りません。
 
 1. `langs.js` の一覧に1行足します（`code`・`label`・`segment`・入口ページ・保存キーの接頭辞・ファイルの場所）。
