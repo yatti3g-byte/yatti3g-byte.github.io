@@ -224,7 +224,7 @@ window.BD_TERMS_EN = {
     diagramCaption: 'Seen from above. From the moment of the catch, your left foot (front foot) is already turning toward first base, so you can move into the throw in flow: that is OK.'
   },
   'fld-006': {
-    title: 'The cutoff play: cut it or let it through (Chukei pure no kiru, tosu)',
+    title: 'The cutoff play: cut it or let it through (Chukei pure)',
     symptoms: ['Extra bases on throws from the outfield', 'Cutoff positions all over the place', 'Fumbling the ball at the cutoff'],
     translation: 'On a throw from the outfield to home or third base, an infielder (the cutoff man) gets on the straight line between the outfielder and the target base. The voice of the player covering the next base, "Cut!" or "Let it go!", decides whether to stop the throw or let it through.',
     why: [
@@ -548,7 +548,7 @@ window.BD_TERMS_EN = {
     diagramCaption: 'The decision chart. Take 2 steps at contact and read the angle: grounder, go; line drive, get back at once; a close outfield fly, wait halfway.'
   },
   'tac-009': {
-    title: 'The cutoff line: cut it or let it through (Chukei no icchokusen shisutemu to kiru, tosu)',
+    title: 'The cutoff line: cut it or let it through (Chukei)',
     symptoms: ['Nobody knows who takes the cutoff, and players leave it to each other', 'Throws from the outfield go off line and runners advance', 'You cannot decide: cut it, or let it through'],
     translation: 'The outfielder, the cutoff player (shortstop, second baseman, third baseman, or first baseman), and the player covering the base line up straight, as if drawn with a ruler. The player covering the base behind (or the catcher) calls "Cut!" or "Let it go!" to decide whether to stop the throw or let it through.',
     why: [
@@ -845,7 +845,7 @@ window.BD_TERMS_EN = {
     diagramCaption: 'Seen from above. Backing up facing in makes the landing spot hard to reach. Turn with a first step that opens your body, and run straight to where the ball will land.'
   },
   'fld-020': {
-    title: 'Outfield throws and the crow hop (Gaiya no henkyu, kuro hoppu)',
+    title: 'Outfield throws and the crow hop (Gaiya no henkyu)',
     symptoms: ['Momentum does not carry into the throw from the outfield', 'You stop after the catch, then throw, so the throw is late', 'High, looping throws do not go through the cutoff'],
     translation: 'After catching the ball in the outfield, use a small hop that brings your back foot (the throwing-side foot) forward (a crow hop) to carry your running momentum into the throw without stopping. Throw it low and hard, through the cutoff.',
     note: 'For choosing where to throw, see "Outfield throw choice with a runner on second". For the cutoff line and cut or let go, see "The cutoff line: cut it or let it through" and "The cutoff play: cut it or let it through".',
@@ -869,7 +869,7 @@ window.BD_TERMS_EN = {
     }
   },
   'pos-002': {
-    title: 'Halfway infield: the aim and the risk (Chukan shubi, hafuwei no nerai to risuku)',
+    title: 'Halfway infield: the aim and the risk (Chukan shubi)',
     symptoms: ['You do not know how to defend with one out, runner on third', 'Playing in, the ball goes over your head', 'At normal depth, you cannot throw home and give up a run'],
     translation: 'Mainly with one out and a runner on third (or the bases loaded), the infielders stand halfway between normal depth and playing in, about 3 to 4 meters in front of normal depth. On a hard grounder they throw home; on a slow grounder they do not force it and take the out at first base. It is a balanced shape.',
     why: [
@@ -1184,7 +1184,7 @@ window.BD_TERMS_EN = {
     diagramCaption: 'Seen from above. From your standard spot, shift 2 steps to the opposite field for a fast pitcher or outside pitches, and 2 steps to the pull side for slow pitches or a pull hitter.'
   },
   'pos-003': {
-    title: 'Double-play depth and distance (Gettsu shifuto heisatsu taisei no fukasa to kyorikan)',
+    title: 'Double-play depth and distance (Gettsu shifuto)',
     symptoms: ['You cannot turn the double play', 'The toss to second base is late', 'Grounders go through the middle'],
     translation: 'With no outs or one out and a runner on first base (or runners on first and second base), the second baseman and shortstop move 2 to 3 steps in from their standard spots and closer to second base, so they can get to second base fast and finish the double play.',
     why: [
@@ -1205,7 +1205,7 @@ window.BD_TERMS_EN = {
     diagramCaption: 'The second baseman and shortstop pinch in 2 steps forward and 2 steps toward second base from their standard spots, so they reach second base sooner.'
   },
   'pos-005': {
-    title: 'Catcher playing in front (Hoshu jishin ga mae ni deru kamae sukuizu banto sanrui goro)',
+    title: 'Catcher playing in front (Hoshu jishin ga mae ni deru kamae)',
     symptoms: ['Squeezes keep scoring on you', 'You do not know when the catcher should move in', 'On bunts, you cannot throw to third base or first base'],
     translation: 'With a runner on third base (watching for a squeeze) or a bunt coming, the catcher sets up a half step to 1 step in front of the usual spot, closer to home plate and half-turned or leaning in. From there the catcher can field the bunt at once, tag at home on a grounder to third base, and make the throw call fast.',
     why: [
@@ -1226,7 +1226,7 @@ window.BD_TERMS_EN = {
     diagramCaption: 'On a squeeze or bunt, the catcher sets up a half step to 1 step in front of the usual spot, handles the runner from third base or the bunt fast, and goes to the tag at home or the throw to first base.'
   },
   'pos-006': {
-    title: 'When not holding the runner on (Ranna ga iru no ni besu ni tsukanai shubi no yusen juni)',
+    title: 'When not holding the runner on (Ranna ga iru no ni besu ni tsukanai shubi)',
     symptoms: ['You do not know why the first baseman is not holding the runner on', 'Grounders keep going through the first-base side', 'You cannot choose between the pickoff and fielding the ball'],
     translation: 'From the score, the runner’s speed, and where the hitter tends to hit, you judge that taking away the hit zone (or covering a bunt) matters more than stopping the steal, and you play away from the base on purpose.',
     why: [
@@ -1252,7 +1252,7 @@ window.BD_TERMS_EN = {
     diagramCaption: 'In a close game, hold the base and limit the lead. With a big lead or a slow runner, leave the base and take away the hit zone on the first-base side.'
   },
   'pos-010': {
-    title: 'When the third baseman need not cover for a pickoff (Sanrui kensei ni hairanakute yoi toki sado ga besu ni tsukanai handan)',
+    title: 'When the third baseman need not cover for a pickoff (Sanrui kensei ni hairanakute yoi toki)',
     symptoms: ['You do not know when the third baseman need not cover third base for a pickoff', 'When the third baseman holds third base, grounders go through the third-base side', 'On the pickoff sign, you do not know who covers the base'],
     translation: 'With a runner on third base, the third baseman does not hold the base for a pickoff on every pitch. With no pickoff sign, the third baseman stays in the standard spot for the batted ball, and moves to the base only when the sign comes.',
     note: 'For shared signs and throws in pickoff plays in general, see \"Pickoff plays that work: shared signs and the runner’s habits\".',
@@ -1277,7 +1277,7 @@ window.BD_TERMS_EN = {
     diagramCaption: 'With no pickoff sign, the third baseman guards the ball from the standard spot toward the third-base hole, and moves to third base only when the sign comes. The runner on third base leads on the foul side.'
   },
   'tac-002': {
-    title: 'First and third defense (Ranna ichi sanrui no shubi senjutsu juto taisaku)',
+    title: 'First and third defense (Ranna ichi sanrui no shubi senjutsu)',
     symptoms: ['Throwing on the steal from first base lets the runner from third base score', 'You do not know the first-and-third defense signs', 'You make mistakes in rundowns'],
     translation: 'With runners on first and third base, when the runner on first base starts (a delayed steal or double steal), you watch the runner on third base and pick one of three: fake a throw to hold the runner on third base, have the cutoff (the pitcher or a middle infielder) catch it partway and throw to third base, or throw all the way to second base.',
     why: [
@@ -1339,7 +1339,7 @@ window.BD_TERMS_EN = {
     }
   },
   'run-008': {
-    title: 'In a rundown (Ranna de hasamareta toki randaun pure no kangaekata)',
+    title: 'In a rundown (Ranna de hasamareta toki)',
     symptoms: ['Caught in a rundown, you give up and get tagged at once', 'You end up on the same base as the runner behind you', 'You cannot buy time in a rundown'],
     translation: 'The moment you are caught, switch your goal completely: not getting safe yourself, but lasting even 1 second longer, buying time for the runner behind you to reach the next base, and drawing a bad throw.',
     why: [
@@ -1360,7 +1360,7 @@ window.BD_TERMS_EN = {
     diagramCaption: 'Switch the goal to buying time, moving the runner behind you, and drawing a bad throw. Reverse the moment the fielder lets go of the ball, and last 3 or more trips.'
   },
   'run-009': {
-    title: 'Leads from second and third (Nirui sanrui kara no rido to sutato goro go raina bakku)',
+    title: 'Leads from second and third (Nirui sanrui kara no rido to sutato)',
     symptoms: ['You do not know how the runner on second base takes a lead', 'The runner on third base cannot decide on a grounder', 'You break out on a line drive and cannot get back'],
     translation: 'The runner on second base leads a little behind the line between second and third base (toward the outfield), and the runner on third base leads outside the third-base line (on the foul side). Both read the batted ball and decide: start, or go back.',
     note: 'For the lead from first base, see "Your lead and getting back". For reading the ball and tagging up, see "Reading the ball and tagging up".',
@@ -1385,7 +1385,7 @@ window.BD_TERMS_EN = {
     diagramCaption: 'The runner on second base leads a little behind the line between second and third base (toward the outfield), and the runner on third base leads outside the third-base line (on the foul side). Stand where the ball cannot hit you, at a distance you can get back from.'
   },
   'bat-014': {
-    title: 'Hitting with a runner on third (Sanrui ni sosha ga iru toki no dasha no shigoto gaiya furai naiya no ichi o miru)',
+    title: 'Hitting with a runner on third (Sanrui ni sosha ga iru toki no dasha no shigoto)',
     symptoms: ['With a runner on third base, you do not know what the hitter should do', 'With one out and a runner on third base, you cannot hit an outfield fly', 'You do not know what to aim for when the infield is in'],
     translation: 'With a runner on third base, read the out count and the infield spots, and split the aim: score the run with an outfield fly or a grounder through, or bring the runner home with a hit.',
     note: 'For the squeeze sign, see "Squeeze and bunt-and-run". For calling the infield in, see "Calling the infield in: in, out, or halfway" and "Halfway infield: the aim and the risk".',
@@ -1409,7 +1409,7 @@ window.BD_TERMS_EN = {
     }
   },
   'bat-015': {
-    title: 'Sacrifice bunt (Okuri banto sosha o susumeru korogashikata)',
+    title: 'Sacrifice bunt (Okuri banto)',
     symptoms: ['Your sacrifice bunt becomes a fly ball', 'You do not know which way to roll the bunt', 'You are scared the ball will hit your fingers'],
     translation: 'Put the bat out in front of your body, meet the top half of the ball, and roll it weakly in the direction that moves the runner. Match the height by bending and straightening your knees, not by dropping your arms.',
     note: 'For the defensive jobs, see "Bunt shift: charge and base cover" and "Bunt defense with no outs, runner on first".',
@@ -1458,7 +1458,7 @@ window.BD_TERMS_EN = {
     }
   },
   'bat-013': {
-    title: 'Hitting with a runner on second: roll it right, or drive the run in (Nirui ni sosha ga iru toki no dasha no shigoto migi hoko e korogasu tanda de kaesu)',
+    title: 'Hitting with a runner on second: roll it right, or drive the run in (Nirui ni sosha ga iru toki no dasha no shigoto)',
     symptoms: ['You are not sure what to do as the hitter with a runner on second', 'With no outs and a runner on second, you cannot move the runner up', 'With 2 outs and a runner on second, you cannot hit to drive the run in'],
     translation: 'With a runner on second base, split the job by the outs: a batted ball that moves the runner to third base, or hitting to bring the runner home with a single. The right side means the first-base side.',
     note: 'This is for a normal at-bat with no sign. For a runner on first, see "Hitting with a runner on first". For choosing the direction, see "Pull it vs. go the other way".',
@@ -1482,7 +1482,7 @@ window.BD_TERMS_EN = {
     }
   },
   'bat-016': {
-    title: 'Safety bunt and slash bunt (Sefuti banto basuta banto no kamae kara henka o tsukeru)',
+    title: 'Safety bunt and slash bunt (Sefuti banto basuta)',
     symptoms: ['You do not know how a safety bunt is different from a sacrifice bunt', 'You do not know when to use the slash bunt', 'You cannot hit when the infield comes in'],
     translation: 'A safety bunt is a soft bunt so the hitter can reach first base safely. A slash bunt shows the bunt set-up to bring the infield in, then swings small and hits the ball.',
     note: 'For moving the runner up, see "Sacrifice bunt". For the defense shape, see "Bunt shift: charge and base cover".',
@@ -1506,7 +1506,7 @@ window.BD_TERMS_EN = {
     }
   },
   'run-005': {
-    title: 'The coach’s call and taking the extra base (Kochya no shiji to jirui nerai tsubesu handan)',
+    title: 'The coach’s call and taking the extra base (Kochya no shiji to jirui nerai)',
     symptoms: ['You get put out at second base by running too far', 'You stop at first base when you could have gone', 'You run without looking at the coach'],
     translation: 'About 3 steps before first base, get the first-base coach (or the flight of the ball) in your view. If the outfielder bobbled it, is chasing it with their back turned, or has a weak arm, go for second base. If the outfielder is set to catch it in front, stop at once.',
     why: [
@@ -1527,7 +1527,7 @@ window.BD_TERMS_EN = {
     diagramCaption: 'Seen from above. At the check point 3 steps before first base, look at the first-base coach’s sign (GO or run through) and decide, without slowing down, to go for second base or run through.'
   },
   'run-006': {
-    title: 'Reading the pitcher: pickoff and quick-pitch tells (Toshu no kuse kensei kuikku no sain no minukikata)',
+    title: 'Reading the pitcher: pickoff and quick-pitch tells (Toshu no kuse)',
     symptoms: ['You get caught by pickoff throws', 'You cannot get a start to steal', 'You do not know when to run'],
     translation: 'While taking your lead, watch the pitcher’s pivot foot, glove angle, eyes, and how high the leg lifts. Read the signs that a pickoff is likely, and the timing when you can start, in a fair way.',
     why: [
@@ -1548,7 +1548,7 @@ window.BD_TERMS_EN = {
     diagramCaption: 'Getting ready for a pickoff. Watch how long the pitcher stays set, the eyes, and the leg-lift rhythm. Take your lead in a pose where, if a pickoff comes, you can return by the shortest way to the back corner of the base.'
   },
   'run-007': {
-    title: 'The first-base coach call: run through or go for second (Ichirui kochya no handan kijun kakenuke ka nirui nerai ka)',
+    title: 'The first-base coach call: run through or go for second (Ichirui kochya no handan kijun)',
     symptoms: ['You stop at first base when you could have gone', 'The coach’s call is late and you hesitate', 'You get thrown out after rounding too far'],
     translation: 'When the hitter is 3 to 4 steps from first base, read the outfielder’s catching pose and throw direction ahead of time, and settle it with a gesture and voice: run through full speed, or round the base and go for second.',
     why: [
@@ -1574,7 +1574,7 @@ window.BD_TERMS_EN = {
     diagramCaption: 'The first-base coach call. Do not shout after the runner passes the base (NG). Look at the outfielder’s pose 3 to 4 steps before first base and settle run through or go for second base in a banana curve (OK).'
   },
   'run-010': {
-    title: 'Sliding: feet first and head first (Suraidingu ashi kara atama kara)',
+    title: 'Sliding: feet first and head first (Suraidingu)',
     symptoms: ['Your slide stops short of the base', 'You do not know the feet-first sliding shape', 'You do not know if headfirst sliding is allowed'],
     translation: 'In a feet-first slide, start sliding early, bend one leg, slide on your hip or thigh, and reach the base with the straight leg. A headfirst slide can cause injury, and in Japanese youth baseball it is often banned or limited by tournament rules.',
     note: 'For the basics of getting back to a base, see "Your lead and getting back".',
@@ -1599,7 +1599,7 @@ window.BD_TERMS_EN = {
     diagramCaption: 'Seen from the side. Stopping while standing short of the base does not reach it. Start sliding early, bend one leg, and slide on your hip to reach the base.'
   },
   'tac-003': {
-    title: 'Hit-and-run: rules for the hitter and runner (Endo ran hitto endo ran no dasha to sosha no tetsoku)',
+    title: 'Hit-and-run: rules for the hitter and runner (Endo ran)',
     symptoms: ['On the hit-and-run, you swing and miss and the runner is out', 'You hit a fly ball and it becomes a double play', 'The sign makes the hitter stiff'],
     translation: 'The runner on first base starts with the pitch, and the hitter puts the bat on the ball even if it is a ball, rolling a grounder. The aim is to move the runner on first to third base.',
     why: [
@@ -1620,7 +1620,7 @@ window.BD_TERMS_EN = {
     diagramCaption: 'How the hit-and-run works. The runner on first starts, so the second baseman or the shortstop moves to second base. The hitter rolls a hard grounder into the space that opens.'
   },
   'tac-005': {
-    title: 'Pickoff plays that work: shared signs and the runner’s habits (Jissenteki na kensei sain kyoyu sosha no kuse nirui kensei)',
+    title: 'Pickoff plays that work: shared signs and the runner’s habits (Jissenteki na kensei)',
     symptoms: ['Your pickoff throws are always read', 'Your pickoff to second base does not match the base cover', 'Your pickoff throws miss the base by a lot'],
     translation: 'Not just throwing to first base. A real pickoff play uses three things: shared pickoff signs with the catcher and infielders, watching the runner’s lead and return habits, and splitting pickoffs to first base and second base (the daylight play and changing the timing).',
     why: [
@@ -1668,7 +1668,7 @@ window.BD_TERMS_EN = {
     diagramCaption: 'Where the third-base coach stands. Not on the base (NG), but outside the line toward home (OK). Hold the runner and outfielder in one view and settle the sign 3 to 4 steps before third base.'
   },
   'tac-013': {
-    title: 'How strong teams talk: short, early, specific (Tsuyoi chimu no koekake mijikaku hayaku gutaiteki ni)',
+    title: 'How strong teams talk: short, early, specific (Tsuyoi chimu no koekake)',
     symptoms: ['You do not know how strong teams talk differently', 'Voices come out, but teammates do not get the message', 'After a mistake, the voices stop'],
     translation: 'Talk so teammates can decide their next move: short, early, and specific.',
     note: '',
@@ -1695,7 +1695,7 @@ window.BD_TERMS_EN = {
     title: 'Fielders when the pitcher cannot throw strikes (Toshu ga sutoraiku o torenai toki no yashu no taio)',
     symptoms: ['When the pitcher walks batters, the defense panics', 'You do not know what fielders should do when strikes do not come', 'The defensive voices stop'],
     translation: 'When the pitcher’s control is off, the fielders get ready for the next batted ball and the next advance, and take the outs they can take for sure. Do not blame the pitcher; match the defensive readiness.',
-    note: 'For the quality of talk, see "How strong teams talk: short, early, specific".',
+    note: 'For the pitcher resetting, see "When you cannot throw strikes: reset one thing at a time". For the quality of talk, see "How strong teams talk: short, early, specific".',
     why: [
       '[Match the jobs before the pitch] Even if walks and wild pitches continue, the next batted ball still comes. Check the outs, the runners, and the cover jobs by voice before the pitch, and set the defensive spots.',
       '[Get ready for the advance] Get ready for a ball getting past to the back and for runners moving up on a walk. Decide the base cover and backup jobs. Watch the catcher’s throw and the runner’s start too.',
@@ -1719,7 +1719,7 @@ window.BD_TERMS_EN = {
     title: 'Sidearm delivery: arm out to the side (Saido suro)',
     symptoms: ['Not sure if you should switch to sidearm', 'The ball floats up when you throw from the side', 'Wondering if sidearm is easier on the shoulder'],
     translation: 'A delivery where your arm comes out from the side of your body. Arm angle is set mostly by how much your trunk tilts sideways, not by how high you lift your shoulder. Overhand pitchers tilt the trunk a lot toward the glove side; sidearm pitchers tilt only a little and stay more upright. The turn of your pelvis and chest and where your front foot lands decide the path and control of the ball.',
-    note: 'For the idea behind arm angle and elbow height, see "Your elbow drops".',
+    note: 'For the idea behind arm angle and elbow height, see "Your elbow drops". For how joints twist, see "Rotation words: internal, external, pronation, supination".',
     why: [
       '[Do not just swing the arm sideways] If you keep the same trunk tilt and only drop the arm to the side, your elbow tends to fall and the ball floats. Making the trunk tilt smaller lets the arm come out to the side naturally.',
       '[Ball movement and how it looks] Coming from the side can make the ball look like it moves sideways, and the release can be harder for the batter to see. But if control falls apart, the advantage gets small.',
@@ -1849,7 +1849,7 @@ window.BD_TERMS_EN = {
     title: 'Two-seam fastball: moves to the arm side (Tsu shimu)',
     symptoms: ['Not sure about the two-seam grip', 'Not sure how this pitch and the two-seam differ', 'You want a pitch that runs in on the hands'],
     translation: 'A pitch at close to fastball speed that moves sideways toward the arm side while sinking a little. It is often thrown with a two-seam grip, fingers along the seams. A running fastball is the same kind of pitch.',
-    note: '',
+    note: 'For what pronation and supination mean, see "Rotation words: internal, external, pronation, supination".',
     why: [
       '[Grip and spin] The index and middle fingers go along the seams, and the tilted spin axis makes the sideways movement. The pitch called by this name in Japan and the two-seam fastball can overlap, but they are not always exactly the same.',
       '[Difference from the fastball] The speed is close to the fastball and it moves to the arm side at the end, so the batter tends to miss the sweet spot. If the movement is big, it can miss the target course and become a ball or hit the batter.',
@@ -2009,7 +2009,7 @@ window.BD_TERMS_EN = {
     title: 'Set position and windup: two ways to start (Setto pojishon to waindoappu)',
     symptoms: ['Not sure how the set position and windup differ', 'Not sure how to stand with runners on', 'Not sure how long to stop in the set'],
     translation: 'The windup is a stance where both hands move big to start the delivery. In the set position, the pivot foot touches the plate, the free foot is set down, both hands come together and stop completely, and then the pitch or pickoff starts.',
-    note: '',
+    note: 'For pickoffs and dealing with steals, see "Quick pitch and pickoff timing". For judging illegal moves, see "Balk rules: points to watch in a game".',
     why: [
       'The windup has big movement and makes a pitching rhythm easily, but it takes time to deliver. The set position has small movement and can go to either a pitch or a pickoff.',
       'With runners on, you must deal with steals and pickoffs. From the set position, after the complete stop you can choose to pitch or throw over, so runners have a harder time getting a jump.',
@@ -2029,5 +2029,420 @@ window.BD_TERMS_EN = {
       goal: 'You pick the stance for the situation, and in the set you stop completely before moving. That is a pass.'
     },
     source: 'Source: Official Baseball Rules 5.07(a)(1) (windup) and (2) (set position), and 6.02(a) (balk). The rules ask for a complete stop but do not set a number of seconds such as 1 second or more. The 1 second here is a practice guide. Checked 2026-12-21. Watch for tournament-specific rules too.'
+  },
+  'bat-011': {
+    title: 'Hip-shoulder separation: hips turn first (Kotsuban no kirikae)',
+    symptoms: ['You do not know how this differs from opening up', 'Your hips and shoulders turn together', 'You turn only your hips first and your upper body stays back too much'],
+    translation: 'Just before and after your front foot lands, your pelvis (your hips) starts to turn first, and your chest and shoulders follow a little later. The gap between where your hips and shoulders point is called separation. It does not mean twisting your hips hard. In Japanese coaching it is also called a twist gap or ware.',
+    note: 'For the chest opening before the front foot lands, see "Your body opens up".',
+    why: [
+      '[The order passes the power] When your hips turn first and your chest, shoulders, arms, and bat follow in order, power from your legs reaches the bat more easily. For the whole order, see "Kinetic chain: power from the ground to the end".',
+      '[The front foot landing is the signal] Your front foot catching the ground helps your hips turn. If the landing breaks down, your hips and shoulders turn together, or only your upper body stays back.',
+      '[Timing matters more than size] Trying to make the angle between hips and shoulders big by arching your back or holding your chest back hard makes the swing cramped. Flexibility differs by person, so do not aim at adult angle numbers as they are.',
+      '[Pitching has a similar order] In pitching too, the order runs from hips to trunk to arm. For the pitching side, see "Forward motion, hips first".'
+    ],
+    theoryCompare: {
+      traditional: 'Coaches often gave separate orders for the hips and shoulders: turn your hips, keep your shoulders back to the end.',
+      modern: 'More coaches now measure the gap between where the pelvis and chest point, and the order they start turning, around the landing.',
+      verdict: 'Do not compete over the size of the angle. Start by slowly checking the order: after the front foot lands, the hips move first, and the chest and bat follow.'
+    },
+    misconception: 'Making separation does not mean twisting only your hips hard in your stance, or pulling your shoulders back. The gap appears for a short time inside the step and landing.',
+    drill: {
+      name: 'Land and stop: check the hip and chest order',
+      steps: [
+        'Take your stance without a bat, step as usual, and stop where your front foot lands.',
+        'Check in a mirror or on video whether your belt and chest point slightly different ways.',
+        'From there, slowly turn your hips, chest, and arms in order, with the bat following last.',
+        'When it feels easier, hit off a tee at your normal effort and think only about the order.'
+      ],
+      reps: '5 slow + 5 balls off a tee',
+      goal: 'Without arching your back, your hips move first after the front foot lands, and your chest and bat follow. That is a pass.'
+    }
+  },
+  'bat-012': {
+    title: 'No-step hitting and hip rotation (Nosuteppu to hippu roteshon)',
+    symptoms: ['Your step throws your timing off', 'You are told hip rotation but do not know how to use your hips', 'Lifting your front foot makes your body drift forward'],
+    translation: 'No-step hitting means you do not lift your front foot high. You take a small step, or shift your weight on the spot. Hip rotation is turning your pelvis after that to pass power from your legs to your chest, arms, and bat.',
+    note: 'For the time gap between hips and chest starting to turn, see "Hip-shoulder separation: hips turn first". For the whole order of passing power, see "Kinetic chain: power from the ground to the end".',
+    why: [
+      '[Timing is easier to repeat] If how high and how long you lift your front foot changes every time, the landing and the start of the swing shift too. A smaller step means fewer moves to match to the pitch.',
+      '[Turn from the hips] Once your front foot catches the ground, move your pelvis so your belt turns toward the pitcher. Turning only your chest or arms first leads to hitting with your arms only.',
+      '[Do not twist only your lower back] Do not arch your back or force your back leg to twist to turn your pelvis. Slowly check the shape where your hip joints and front foot catch turn you.',
+      '[It does not suit everyone] Some hitters make their rhythm with a step. Match it to pitch speed and your own timing. No-step hitting is not for forcing on everyone.'
+    ],
+    theoryCompare: {
+      traditional: 'Coaches often stressed only the size of the step or turning the hips: lift your leg big for power, turn your hips.',
+      modern: 'More coaches now look at the front foot landing, the order the hips and chest turn, and the force from the ground together, and treat step size as a way to match timing.',
+      verdict: 'For youth and middle school players, first check whether you can land your front foot with the same timing every time, and let only players it suits try no-step hitting.'
+    },
+    misconception: 'No-step hitting does not mean not moving your feet at all and swinging with your arms only. Even a small move has weight shift and the front foot catching, and then the hips turn. Hip rotation is also not twisting only your lower back fast.',
+    drill: {
+      name: 'Small front-foot step, turn from the hips',
+      steps: [
+        'Take your stance without a bat, step your front foot small, and stop where it lands.',
+        'Slowly let your belt turn toward the pitcher, with your chest and arms following later.',
+        'Take dry swings with a bat and check whether you can stop on your front foot.',
+        'Hit off a tee at your normal effort and watch your timing and where the ball goes.'
+      ],
+      reps: '5 slow + 5 balls off a tee',
+      goal: 'Your front foot landing is the same every time, and your hips start turning before your arms. That is a pass.'
+    }
+  },
+  'pit-008': {
+    title: 'Short arm action: compact and connected (Shoto amu)',
+    symptoms: ['Your takeback is big and your arm is late', 'Your arm comes out late', 'Hitters can time you easily'],
+    translation: 'In the takeback, your elbow does not swing far behind your back. You make your top position in a small circle near your ear and shoulder, and your arm comes out without falling behind the turn of your hips.',
+    why: [
+      '[The ball is harder to see] Your arm hides behind your body for a shorter time, and the ball suddenly comes out near your shoulder, so hitters have a harder time timing it and it feels faster.',
+      '[Arm and trunk timing stays together] With a big arm swing, your arm is late when your front foot lands and your elbow drops easily. With a short arm action, your arm works with the turn of your hips and chest, which helps control and helps protect your shoulder and elbow.'
+    ],
+    theoryCompare: {
+      traditional: 'Players were taught to pull the arm far back for a running start, and that a bigger takeback makes the ball faster.',
+      modern: 'In MLB and newer biomechanics, energy comes from the legs (hips first) and trunk turn, and the arm is kept compact at the top instead of pulled far behind the back. This short arm action is seen as better for speed, control, and staying healthy.',
+      verdict: 'Players who can use their legs and trunk turn gain the most from a short arm action. Copying it without trunk turn becomes throwing with the arm only, so learn it together with hips first.'
+    },
+    misconception: 'Short arm action does not mean bending your elbow and tossing the ball with your arm only. Only the takeback path gets smaller. After the front foot lands, the stretch of your chest and the follow-through are still big.',
+    drill: {
+      name: 'Back to a wall: compact top shadow throws',
+      steps: [
+        'Stand with a wall or net one shoe length behind your back, and use a path where your hand and elbow do not hit the wall in the takeback.',
+        'When the ball leaves your glove, do not drop your hand below your waist. Lift it by the shortest way from belly-button to chest height up behind your ear, to the top.',
+        'From there, move forward hips first and swing your arm through with the turn of your trunk.'
+      ],
+      reps: '10 throws, 2 sets',
+      goal: 'When your front foot lands, your top position is already made, your elbow does not drop, and your arm swings smoothly. That is OK.'
+    },
+    diagramCaption: 'Comparing takeback paths. Do not swing far behind your back and fall late (NG). Make the top quickly in a small circle near your body and work with your trunk (OK).'
+  },
+  'pit-010': {
+    title: 'Rotation words: internal, external, pronation, supination (Naisen, gaisen, kainai, kaigai no butsuri honyaku)',
+    symptoms: ['You do not know what internal and external rotation and pronation and supination mean', 'You want to know what the stretch and pronation really are', 'You twist your wrist hard and strain your elbow or shoulder'],
+    translation: 'At a base joint (shoulder or hip), turning outward is external rotation, and turning inward is internal rotation. At the end (the forearm, from the elbow out), palm up is supination, and palm down is pronation.',
+    why: [
+      '[The stretch and the safety brake in pitching] From the top, as your chest stretches and your elbow comes forward, your shoulder turning back as far as it goes is maximum external rotation, the stretch. Just after release, your thumb turning down as your arm swings through is shoulder internal rotation plus forearm pronation, and this works as a brake that protects the elbow ligament.',
+      '[Hitting uses hip internal and external rotation too] Squeezing your back leg inward to turn your pelvis is hip internal rotation. Your front leg landing and catching so the knee does not escape outward is external to internal rotation at work.'
+    ],
+    theoryCompare: {
+      traditional: 'These were taught with feel words: let your arm stretch, twist your wrist at release and push the ball in.',
+      modern: 'Biomechanics clearly separates shoulder external to internal rotation from forearm supination to pronation. Instead of twisting the wrist on purpose, the aim is a form where natural pronation happens as a result of the arm swinging late behind the trunk turn.',
+      verdict: 'Remember two sets: external and internal rotation are twisting at the shoulder and hip (the base), and supination is palm up and pronation is palm down (forearm twisting). Then expert talk all translates.'
+    },
+    misconception: 'Hearing that pronation matters and twisting your thumb down on purpose before release causes slider-like spin or a pitch that runs off to the arm side, and strains your elbow. Pronation is a movement that happens as the natural result of the follow-through after the ball leaves.',
+    drill: {
+      name: 'Four movements: palm and toe direction body check',
+      steps: [
+        'Raise your right arm forward with the elbow bent 90 degrees. Palm to the ceiling is supination, like holding a bowl of soup. Palm to the floor is pronation, like pressing on a desk. Check them in turn, 5 times each.',
+        'Next, raise your elbow to shoulder height in a W shape. Forearm falling back is shoulder external rotation, the pitching stretch. Forearm falling forward is shoulder internal rotation. Check 5 times each.',
+        'Last, swing a towel through and check whether your thumb naturally points down after release, in pronation, as your arm settles.'
+      ],
+      reps: '5 each + 10 towel shadow throws',
+      goal: 'When you see the four words, you can show with your body which way each joint turns. That makes you a master of the terms.'
+    },
+    diagramCaption: 'How the four twisting words match up. Left: shoulder and hip (the base), external rotation (outward) and internal rotation (inward). Right: forearm (from the elbow out), supination (palm up) and pronation (palm down).'
+  },
+  'fld-009': {
+    title: 'The trap of moving the end first: whole-body connection (Mattan o ugokase no wana to karada zentai no rendo gensoku)',
+    symptoms: ['Being told to whip your arm breaks your balance', 'You hit with your arms or catch with your hands only', 'Your whole body moves in pieces'],
+    translation: 'Drop the direct focus on the end: whip your arm in pitching, swing the bat or keep the head up in hitting, get your glove out in fielding. Set up the chain of trunk, hips, and center of mass, and make a state where the end swings best as a result.',
+    why: [
+      '[Moving the end directly breaks the trunk chain] When your mind goes to your arm, your shoulder and arm run off alone before your trunk and hips finish turning, so release comes early or your balance breaks.',
+      '[The same idea works in pitching, hitting, and fielding] Pitching: hips first, trunk turn, and as a result the arm whips through. Hitting: front leg catches, hips then chest in order, and as a result the bat runs. Fielding: footwork and hips sinking, and as a result the glove meets the line of the ball.'
+    ],
+    theoryCompare: {
+      traditional: 'Coaches often directly ordered the end that touches the ball or bat: whip your arm, swing the bat, get your glove out.',
+      modern: 'In biomechanics, high output and repeatability come from the kinetic chain of trunk, hips, and center of mass, so the end is treated not as a part to put force into, but as the last part to move, the tip of the whip, when trunk energy reaches it.',
+      verdict: 'When focusing on the end breaks you down, fix one thing in the order of your center (hips, center of mass, feet), then check the feeling of the end following as a result.'
+    },
+    misconception: 'Not thinking about the end does not mean moving loose and limp with no force. Keep the brake and turn of your trunk and hips working firmly, and do not pull your hand or arm out by your own will. That is the point.',
+    drill: {
+      name: 'Three skills: trunk first, end as a result',
+      steps: [
+        '[Pitching] Move hips first toward the catcher, and do 10 shadow throws where your arm follows naturally after your trunk turns.',
+        '[Hitting] After your front foot catches, turn hips then chest, and take 10 swings where the bat comes out late, last.',
+        '[Fielding] Move your feet, sink your hips, and make a low pose 10 times where, as a result of your body getting in front of the ball, your glove is set.'
+      ],
+      reps: '10 each, 1 set',
+      goal: 'No extra tension in your arm or hands, and your whole-body balance stays together into the finish or the catch pose. That is OK.'
+    },
+    diagramCaption: 'The whole-body connection idea. Do not move the end directly and break down (NG). Set up the chain of trunk and hips, and the end connects naturally as a result (OK).'
+  },
+  'fld-011': {
+    title: 'Kinetic chain: power from the ground to the end (Undo rensa)',
+    symptoms: ['You throw with your arm only', 'You hit with your arms only', 'You do not know how whole-body connection and the kinetic chain differ'],
+    translation: 'Body parts move in order, feet, pelvis, trunk, shoulder, arm, hand, passing power along and making the last end move fast.',
+    note: 'For breaking down by trying to move the end directly, see "The trap of moving the end first: whole-body connection".',
+    why: [
+      '[From big parts to the small end] Passing power made by the big muscles of your legs and trunk in order to shoulder, arm, and hand moves the end faster and steadier than tensing the end alone.',
+      '[Stopping is also a job] Your front foot and trunk catching and stopping lets the next part turn fast. If everything turns at the same time, power is hard to pass.',
+      '[When the order breaks, load gathers at the end] If your arm or hand moves first, you end up making power with only your shoulder, elbow, and wrist. When speed does not come, check the order before the end.',
+      '[The shape differs by movement] The order idea is shared in pitching, hitting, and fielding, but the poses and timing are not the same. Check the shape in each term.'
+    ],
+    theoryCompare: {
+      traditional: 'Coaches often directly ordered the end movement: whip your arm, swing the bat.',
+      modern: 'More coaches now measure the order and timing body parts move, and look at where power passes and where it breaks off.',
+      verdict: 'Do not try to fix everything at once. Slowly check the one place where the order breaks, among feet, hips, trunk, and arm.'
+    },
+    misconception: 'The kinetic chain does not mean waving your body in a big motion. What matters is the order each part moves and the timing it stops, not the size of the movement itself.',
+    drill: {
+      name: 'Slow order-check shadow moves',
+      steps: [
+        'Pick one of pitching, hitting, or fielding, and take your stance without a ball.',
+        'Move slowly, stopping as you go, in the order feet, hips, trunk, arm.',
+        'Check in a mirror or on video whether your arm or hand moves first.',
+        'When the order lines up, slowly go back to your normal speed.'
+      ],
+      reps: '5 slow moves',
+      goal: 'Without tensing the end, you can say in words the feeling of moving in order from your legs. That is a pass.'
+    }
+  },
+  'fld-012': {
+    title: 'Ground reaction force: push the ground, get pushed back (Jimen hanryoku no katsuyo)',
+    symptoms: ['You are told ground reaction force but do not know what to do', 'You cannot feel pushing the ground with your feet', 'You cannot stop on your front foot and your body drifts'],
+    translation: 'When your foot pushes the ground, the ground pushes back. That force is ground reaction force. In pitching and hitting, your back foot moves you forward and your front foot catches, connecting that force to the turn of your body.',
+    note: 'This is not only about jumping. For the order of passing power, see "Kinetic chain: power from the ground to the end".',
+    why: [
+      '[Push direction and timing] The direction you push the ground and the timing change whether your body moves forward, bounces up, or connects to turning. Strength alone does not decide it.',
+      '[The front foot catching] Your front foot catching the ground and stopping turns leg power into the turn of your hips and trunk. If you cannot stop on your front foot and drift, you end up making power with your arm or hand only.',
+      '[Pose and order come first] Not only muscle strength: how your foot lands, your hips sinking, and where your pelvis points must line up before power passes.',
+      '[Check your footing] On a slippery field or in shoes that do not fit, do not try to push hard. Check that your footing is stable before you practice.'
+    ],
+    theoryCompare: {
+      traditional: 'Coaches often stressed the size of the force: build your legs, kick the ground.',
+      modern: 'More coaches now measure the size, direction, and timing of the force from the ground, and look at the catch and the connection to turning.',
+      verdict: 'More than kicking hard, start by checking whether you can catch on your front foot and stop without your body drifting.'
+    },
+    misconception: 'Kicking the ground hard does not by itself raise pitch speed or swing speed. Pushing as if jumping up can let the force for turning escape and break your balance.',
+    drill: {
+      name: 'Stop on the front foot: step check',
+      steps: [
+        'From your normal stance, take 1 step and stop where your front foot lands.',
+        'Check that your front knee and toes point the same way and your body is not drifting forward.',
+        'Slowly repeat the feeling of weight moving from your back foot to your front foot.',
+        'When you can stop, connect it to shadow throws or dry swings.'
+      ],
+      reps: '5 step checks',
+      goal: 'You catch on your front foot, your body does not drift, and your hips are ready to turn. That is a pass.'
+    }
+  },
+  'pit-006': {
+    title: 'Quick pitch and pickoff timing (Kuikku moshon to kensei no mai)',
+    symptoms: ['Runners steal on you easily', 'Your control breaks down from the set position', 'Your pickoff timing does not match'],
+    translation: 'From the set position, without lifting your leg high, you slide your front foot just above the ground and pitch to the catcher in 1.15 to 1.25 seconds, and you vary the timing so you do not pitch in the same number of seconds every time.',
+    why: [
+      '[Stopping steals is joint work by pitcher and catcher] Even if the catcher throws to second in 1.9 seconds, if the pitcher takes 1.5 seconds, the total is 3.4 seconds and a fast runner is safe easily. If the pitcher throws in 1.2 seconds, the total is 3.1 seconds and you can get the out.',
+      '[Rhythm change kills steals more than speed] Pitching in the same 1.2 seconds every time lets the runner match your timing. Mixing a pitch in 1 second, a pitch after holding 3 seconds, and pickoffs delays the runner start.'
+    ],
+    misconception: 'Thinking quick means hurrying your arm makes only your upper body rush and the ball sail high. Quick means only cutting the leg lift height in half to shorten the time to landing. Your arm swing keeps its normal rhythm.',
+    drill: {
+      name: 'Slide step: 1.2-second shadow timing',
+      steps: [
+        'From a still set position, do not lift your front foot to knee height. Float it 10 centimeters above the ground and stride straight out, a slide step.',
+        'Have someone time with a stopwatch from when your leg starts moving to when the mitt pops, or to release. Aim for the 1.2-second range.',
+        'Practice mixing at random: hold 1 second and pitch, hold 3 seconds and pitch, hold 2 seconds and pick off to first.'
+      ],
+      reps: '5 of each pattern',
+      goal: 'Even pitching quickly, your form balance does not break, and you throw with your normal power and control. That is a pass.'
+    },
+    diagramCaption: 'Footwork and timing. Slide your front foot low and straight to cut the time, and change the still time after coming set (1 second, 3 seconds, pickoff) to throw off the runner timing.'
+  },
+  'pit-007': {
+    title: 'Balk rules: points to watch in a game (Boku no ruru to jissen de ki o tsukeru beki pointo)',
+    symptoms: ['You are scared of balks', 'The umpire warns you', 'You get caught on pickoffs and the set'],
+    translation: 'With runners on, a balk is called when the pitcher makes an illegal move that deceives the batter or runners, such as stopping, faking a throw, an unnatural step, or not coming still. In principle the ball is dead and every runner advances one base.',
+    why: [
+      '[One pitch gives away bases] A balk gives every runner one base for free, which can bring in a run or move a runner into scoring position.',
+      '[The big premise: no runners, no balk] With no runners on, no movement is a balk. An illegal pitch to the batter is just a ball.'
+    ],
+    misconception: 'Memorizing only that your foot must point toward the base on a pickoff leaves you unsure about angles. The base idea is to keep your pivot foot, the foot on the rubber, still, and step with your stride foot and body toward the base you want to throw to, first or second. In the set position, you also cannot move until both hands come together and you stop completely.',
+    drill: {
+      name: 'Avoid balks: complete stop and step direction check',
+      steps: [
+        'Imagining runners on, come together in the set position and stop completely. The 1 second is a practice guide for learning the feeling of stopping, not a number in the rules.',
+        'Picking off to first, keep your pivot foot touching the rubber and step your front foot straight toward first base to throw. Faking a throw to first or third while touching the rubber is a balk. To second, if you step toward second, you may fake the throw.',
+        'Once you start the pitching movement, do not stop in the middle or switch to a pickoff. Throw it all the way through.'
+      ],
+      reps: '10 set stops to pitches + 10 pickoff steps',
+      goal: 'The complete stop in the set, the step direction on pickoffs, and no stopping in the middle become automatic. Balks drop sharply.'
+    },
+    diagramCaption: 'Key balk checks. Come together in the set and stop completely. On a pickoff, step toward the base you throw to, and faking to first or third is NG. With no runners, there is no balk.',
+    source: 'Source: Official Baseball Rules 5.07(a)(2) (set position) and 6.02(a) (balk). The rules ask for a complete stop but do not set a number of seconds such as 1 second or more. The 1 second here is a practice guide. Checked 2026-12-21. Watch for tournament-specific rules too.'
+  },
+  'pit-017': {
+    title: 'When you cannot throw strikes: reset one thing at a time (Sutoraiku ga hairanai toki no tatenaoshi)',
+    symptoms: ['Suddenly you cannot throw strikes', 'Walks continue and you do not know how to fix it', 'You change your form on every pitch'],
+    translation: 'When strikes do not go in, instead of throwing more pitches, you check and restore one thing at a time: where you aim, how your foot lands, your arm swing, tiredness, and so on.',
+    note: 'For how fielders respond, see "Fielders when the pitcher cannot throw strikes".',
+    why: [
+      '[First make the target bigger] Aiming at fine spots makes your arm shrink and pitching harder. Move the catcher target toward the middle and put getting the ball in the strike zone first.',
+      '[Change one thing at a time] Changing foot landing, eyes, and arm swing all at once means you cannot tell what worked. Pick one thing and check it with a small number of pitches.',
+      '[Look at tiredness and load] On days with many pitches or pitching on back-to-back days, tiredness can be the cause more than form. Check how much you have thrown and your rest, and choose a change or rest if needed.',
+      '[Do not solve it by throwing more] Throwing more than planned because strikes do not go in can add tiredness and make it worse. Check inside the decided pitch count, and write it down after.'
+    ],
+    theoryCompare: {
+      traditional: 'Coaches often tried to restore it with volume and spirit: whip your arm, throw more and it will go in.',
+      modern: 'More coaches now check release position and ball flight, and separate causes including tiredness and load.',
+      verdict: 'For youth and middle school players, first make the target bigger, narrow the change to one thing, and check inside the planned pitch count.'
+    },
+    misconception: 'Not throwing strikes is not only because your spirit is weak. Changing your form on every pitch does not restore it either. Separate the target, body movement, and tiredness when you look.',
+    drill: {
+      name: 'Bigger target, check one thing only',
+      steps: [
+        'Move the catcher target toward the middle and set a big place to aim.',
+        'Decide only one thing to check, for example where your front foot lands.',
+        'Throw only a small number of pitches inside the planned count, and write down where they went.',
+        'Decide only one next thing to change, and finish without adding pitches.'
+      ],
+      reps: '1 check inside the planned pitches',
+      goal: 'You do not change your form on every pitch, and you can check cause candidates one at a time. That is a pass.'
+    }
+  },
+  'pit-021': {
+    title: 'Using the pitching rubber: where to stand and stride (Pureto no tsukaikata)',
+    symptoms: ['You do not know where on the rubber to stand', 'Your stride direction shifts every time', 'You feel the spot on the rubber changes where pitches go'],
+    translation: 'Deciding where on the pitching rubber (the plate) to put your pivot foot, and which way to stride. The spot changes the angle the ball comes out at, as seen by the catcher and batter, and the direction of your stride.',
+    note: 'For points to watch on pickoffs and the set position, see "Pickoff plays that work: shared signs and the runner’s habits".',
+    why: [
+      '[The spot changes the angle] Standing toward the first-base side, the third-base side, or the middle of the rubber changes the sideways position the ball comes out from. Match it to the spot you aim at and whether the batter hits left or right, and pick the same spot every time.',
+      '[Line up the stride direction] If how your pivot foot sits and where your front foot lands shift, your body opens or where your arm comes out changes. Use the line from the rubber to the catcher as a guide and line up your stride.',
+      '[Look at the mound shape] In front of the rubber there is a slope, and some places are dug out. Standing on unstable footing breaks your balance. Check your footing before you pitch.',
+      '[Change one thing at a time] When you change the spot, compare where pitches go and how your body feels with a small number of pitches. Changing spot, grip, and arm swing at the same time means you cannot tell what worked.'
+    ],
+    theoryCompare: {
+      traditional: 'Coaches often fixed the spot: stand in the middle of the rubber.',
+      modern: 'More coaches now check the angle the ball comes out at from each spot and how it looks to the batter, and pick a spot that suits each pitcher.',
+      verdict: 'For youth and middle school players, first line up standing in the same spot and striding the same way every time, and compare spot changes with a small number of pitches.'
+    },
+    misconception: 'Standing on the edge of the rubber does not always make you harder to hit. If your stride shifts and control breaks, the gain gets small. The middle is also not the only right spot.',
+    drill: {
+      name: 'Check the spot and the stride line',
+      steps: [
+        'Decide whether to stand in the middle of the rubber, toward the first-base side, or toward the third-base side.',
+        'Stride without a ball and check whether your front foot lands near the line toward the catcher.',
+        'Throw only a small number of pitches from a short distance and see whether they go to the spot you aim at.',
+        'When you change the spot, change only one place and compare under the same conditions.'
+      ],
+      reps: '5 shadow throws + 5 short throws',
+      goal: 'You stand in the same spot every time and line up your stride direction. That is a pass.'
+    },
+    diagramCaption: 'Seen from above, your pivot foot does not have to be in the middle of the rubber. Wherever you stand, stride so your front foot lands on the line from that spot toward the catcher.'
+  },
+  'fld-007': {
+    title: 'Catcher blocking and throwing to second (Kyatcha no burokkingu to nirui sokyu no taisei)',
+    symptoms: ['Balls in the dirt get past you and runners advance', 'You cannot throw out any steals', 'Your throws to second float in an arc'],
+    translation: 'When a pitch bounces in front of home, you drop both knees to the ground, close your hips and shoulders, and drop the ball in front of your body, around home plate, so runners cannot advance. That is blocking. It also covers throwing to second: after the catch, quickly pulling your right foot back and throwing in a straight line.',
+    why: [
+      '[Letting it past gives away a base on one pitch] With a runner on third and 1 out, or runners on, bouncing a ball in the dirt past you gives away a run or a base at once, a fatal loss.',
+      '[Throwing to second is 80 percent footwork and steps] A catcher throw to second is not arm strength. Speed is decided by the steps: the moment you catch, pull your right foot back, face your body toward second, and throw straight from the shortest top position.'
+    ],
+    misconception: 'Trying to scoop a ball in the dirt with only your glove makes it bounce away. In blocking, the glove only plugs the gap at the ground. The face of your whole body, chest, belly button, and knees, kills the ball speed and drops it in front of you.',
+    drill: {
+      name: 'Knees-down blocking and 2-step throw to second',
+      steps: [
+        'From the catcher stance, have balls bounced to your left, right, and middle. Drop both knees to the ground and drop the ball in front of your body. Do not turn your face away; keep your eyes on the ball.',
+        'Catch a normal throw, or a fastball, and while pulling your right foot back, take the ball out of your glove, step toward second, and throw low and strong.',
+        'Think about the time from catch to release and cut wasted up-and-down movement.'
+      ],
+      reps: '15 blocking balls + 10 throws to second',
+      goal: 'You drop balls in the dirt at your feet, in front of home plate. Blocking succeeds.'
+    },
+    diagramCaption: 'Catcher defense. For balls in the dirt, drop both knees and make a wall in front of your body. For throws to second, pull your right foot back and step in a straight line toward second to throw.'
+  },
+  'fld-010': {
+    title: 'Catcher framing and the one-knee stance (Hoshu no furemingu to katahiza kamae)',
+    symptoms: ['Borderline low and outside pitches are called balls', 'Your mitt flows outside when you catch', 'You do not know when to use the one-knee stance'],
+    translation: 'On pitches at the edge of the strike zone, especially low and outside, you catch by scooping up from below so your mitt does not flow outside, and stop it still inside the zone. That is framing. It also covers using the one-knee stance, which makes framing easier.',
+    why: [
+      '[You can win several strikes in a game] Grabbing a low pitch from above lets the mitt weight drop it one ball lower and it is called a ball. Catching from below with thumb down and little finger up settles it still inside the strike zone.',
+      '[The one-knee stance makes a low eye line and range] With no runners on, putting one knee down lowers the catcher eye line, makes low pitches easier to see, and blocks the umpire view less.'
+    ],
+    theoryCompare: {
+      traditional: 'Players were taught to stay in a crouch in every situation, and not to move the mitt into the zone after the catch because umpires dislike it.',
+      modern: 'In MLB and pro baseball, instead of moving the mitt after the catch, the path of the ball into the mitt is carried smoothly from below to above and stopped still at the edge of the zone, framing, and the one-knee stance with no runners on is standard.',
+      verdict: 'For youth and middle school players, the base is first being able to handle balls in the dirt and steals from a crouch. Try the one-knee stance only with no runners on, after talking with your coach, and use a ready crouch with runners on or after 2 strikes, watching for balls in the dirt.'
+    },
+    misconception: 'Pulling your mitt hard toward the middle after the catch backfires: the umpire sees you trying to fool the call. Move only until the moment of the catch, and stop still right there. That is the trick.',
+    drill: {
+      name: 'Low one-knee catch from below, stop still',
+      steps: [
+        'Imagining no runners, put one knee on the ground, for example the left knee if you throw right, and set up low. Let your mitt hang loose toward the ground, relaxed.',
+        'When a low pitch comes at your knees, keep the mitt angle thumb down and little finger up, and catch by scooping up the bottom of the ball from below.',
+        'The moment you catch, lock your wrist and stop still for 1 second. Check that your mitt does not drop down.'
+      ],
+      reps: '15 low pitches + 15 outside pitches',
+      goal: 'After the catch, your mitt does not hang down, and it stops still inside the strike zone frame. That is a pass.'
+    },
+    diagramCaption: 'Comparing framing. Do not grab from above and let your mitt flow below the zone (NG). From a low stance, scoop up from below and stop still inside the zone (OK).'
+  },
+  'fld-016': {
+    title: 'The transfer: glove to throwing hand (Handoringu)',
+    symptoms: ['After the catch, changing the ball to your throwing hand takes time', 'You cannot find the ball inside your glove', 'Your throwing grip changes every time'],
+    translation: 'The whole movement from catching the ball to passing it to your throwing hand and gripping it again. You stop it with your glove, pass it near your body to your throwing hand, and put your fingers on the seams to get ready to throw.',
+    note: 'For throwing quickly after the pass, see "Quick release: catch and throw fast". For the catch shape, see "Keep your glove upright".',
+    why: [
+      '[Separate catching and passing] First stop the ball with your glove, then bring your throwing hand close to the glove and pass it. Trying to throw before you catch makes you bobble it or shift your grip.',
+      '[Pass near your body] If your glove and throwing hand are far from your body, the pass distance gets long. Passing near your chest makes moving into the throwing pose easier.',
+      '[Check the grip] When you throw, check that your fingers are on the seams. Even in a hurry, throwing with a bad grip makes the throw miss easily.',
+      '[Match it with your feet] While you pass, point your feet toward where you throw. Making only your hands fast while your feet stop makes the throw unsteady.'
+    ],
+    misconception: 'Handling does not mean touching the ball many times inside your glove. It means lining up catch, pass, and grip check in few movements. Racing only the pass speed while the catch is unsteady makes errors grow.',
+    drill: {
+      name: 'Pass near the chest and check the grip',
+      steps: [
+        'Stop a ball rolled from a short distance with your glove.',
+        'Bring your throwing hand close to your glove and take the ball near your chest.',
+        'Look at whether your fingers are on the seams, and stop in the throwing pose.',
+        'When it feels easier, throw lightly to a near target after the pass.'
+      ],
+      reps: '6 rolled-ball catches',
+      goal: 'You do not search for the ball, you pass near your chest, and you make the same grip. That is a pass.'
+    }
+  },
+  'fld-017': {
+    title: 'Running throw: throw on the move (Ranningu suro)',
+    symptoms: ['Throwing while running makes the throw miss', 'You catch deep, stop, throw, and do not make it in time', 'Throwing while moving breaks your balance'],
+    translation: 'A throw made while moving toward the target, keeping the flow of catching the ball. When there is no time to stop and throw, you use the force of your body moving in the throw.',
+    note: 'For passing from glove to throwing hand, see "The transfer: glove to throwing hand". For the basics of using your feet to catch, see "Use your feet to field it, step and throw".',
+    why: [
+      '[Face your body to the target] If the way you run and the way you throw differ a lot, you throw with only your shoulder. With the step after the catch, bring your chest and toes close to facing the target.',
+      '[Balance over speed] Throwing while running at full speed breaks your footing and the throw misses easily. Settle just before you throw and throw to the height you aim at.',
+      '[Pick the situation] On balls where stopping and throwing still makes it in time, a normal throw is steadier. Use the running throw deep or on slow balls when there is no time.',
+      '[Not throwing is also a good call] When your pose is badly broken, there is also the call to not force a throw, stop the ball, and prevent the next advance.'
+    ],
+    misconception: 'Running flow does not make a strong throw from any pose. When your body drifts away from the target, or your feet do not line up, the throw misses easily. First line up the catch and the direction of your first step.',
+    drill: {
+      name: 'Walk and throw to the target check',
+      steps: [
+        'At a short distance from the target, catch a rolled ball.',
+        'Walk 2 steps toward the target and throw lightly while facing your chest to the target.',
+        'Check whether the throw height lines up, and slowly raise your walking speed.',
+        'If your pose breaks, bring the speed back and compare with stopping and throwing.'
+      ],
+      reps: '6 throws at a short distance',
+      goal: 'The running flow does not throw you off, you face your chest to the target, and you throw to the same height. That is a pass.'
+    }
+  },
+  'fld-018': {
+    title: 'Quick release: catch and throw fast (Kuikku ririsu)',
+    symptoms: ['From catch to throw is slow', 'Hurrying makes the throw miss', 'Runners steal on the catcher throw to second'],
+    translation: 'After catching the ball, throwing quickly without pulling your arm far back. You line up the pass, foot direction, and arm swing short, and cut the time to the throw.',
+    note: 'For the movement up to passing to your throwing hand, see "The transfer: glove to throwing hand". For the catcher throwing pose, see "Catcher blocking and throwing to second".',
+    why: [
+      '[Shorten the pass] Bring your glove and throwing hand close and pass near your chest. If searching for the ball takes long, making the arm swing faster does not make the whole thing faster.',
+      '[Point your feet first] Think about where you throw before you catch, and with the step after the catch, face your chest and toes to the target. If your feet do not face it, you throw with only your shoulder.',
+      '[Make the arm pull small] Do not pull far back. Bring your arm out from beside your ear toward the target. But hurrying only the arm makes the throw miss, so match it with the turn of your body.',
+      '[Do not trade away accuracy] Throwing fast but missing the target by a lot does not get the out. First make a shape that throws to the same height, then cut the time little by little.'
+    ],
+    misconception: 'Quick release does not mean throwing with force the moment you catch. It means lining up the order pass, feet facing, arm out, in a short sequence. Pulling your arm far back every time is also not the only accurate throw.',
+    drill: {
+      name: 'Pass and throw in one step check',
+      steps: [
+        'Have a ball thrown from a short distance and pass it to your throwing hand near your chest.',
+        'Step toward the target and throw lightly without pulling your arm far back.',
+        'Check the throw height and whether the pass movement has waste.',
+        'Inside the range where you can throw accurately, cut the time from catch to throw little by little.'
+      ],
+      reps: '6 throws at a short distance',
+      goal: 'The throw does not miss, and the movement from catch to throw lines up short. That is a pass.'
+    }
   }
 };
