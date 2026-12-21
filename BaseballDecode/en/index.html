@@ -87,7 +87,7 @@
       </div>
       <div id="filter-panel" class="bd-filter-panel hidden">
         <div class="bd-filter-group" role="group" aria-labelledby="role-filter-label">
-          <p id="role-filter-label" class="bd-filter-label"><span data-i18n="filter.roleLabel">Your position</span><span data-i18n="filter.roleNote">(Hitting and baserunning terms show for every position)</span></p>
+          <p id="role-filter-label" class="bd-filter-label" data-i18n="filter.roleLabel">Your position</p>
           <div class="bd-chipwrap">
             <button onclick="setRoleFilter('all')" data-role="all" class="role-pill bd-chip" data-i18n="common.all">All</button>
             <button onclick="setRoleFilter('pitcher')" data-role="pitcher" class="role-pill bd-chip" data-i18n="role.pitcher">P</button>
@@ -100,6 +100,10 @@
             <button onclick="setRoleFilter('center')" data-role="center" class="role-pill bd-chip" data-i18n="role.center">CF</button>
             <button onclick="setRoleFilter('right')" data-role="right" class="role-pill bd-chip" data-i18n="role.right">RF</button>
           </div>
+          <label id="common-role-row" class="bd-filter-check hidden">
+            <input id="common-role-checkbox" type="checkbox" checked onchange="toggleCommonRoleFilter(this.checked)" class="w-4 h-4 accent-[#285C43]">
+            <span data-i18n="filter.commonRole">Also show hitting and running terms</span>
+          </label>
         </div>
         <div class="bd-filter-group" role="group" aria-labelledby="layer-filter-label">
           <p id="layer-filter-label" class="bd-filter-label" data-i18n="filter.layerLabel">Size of the topic</p>
@@ -376,7 +380,7 @@
   <script src="../app.js"></script>
   <footer class="bd-foot">
     <p class="bd-data" data-i18n="footer.dataNote">Review cards, today's check marks, and filters are saved in this device's browser and are not sent to any server. If saving fails, the page will tell you. The English text has not been checked by a native speaker yet.</p>
-    <div id="dt-series" data-version="1.37"></div>
+    <div id="dt-series" data-version="1.38"></div>
   </footer>
   <script src="/shared/series.js" defer></script>
 </body>

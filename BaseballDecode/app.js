@@ -60,7 +60,8 @@
         'filter.sortNew': '新しい順',
         'filter.sortCategory': '分野順',
         'filter.roleLabel': '自分のポジション',
-        'filter.roleNote': '（打撃・走塁の語はどのポジションでも出ます）',
+        'filter.commonRole': '打撃・走塁の語も出す',
+        'filter.commonRoleOffChip': '打撃・走塁の語なし',
         'role.pitcher': '投手',
         'role.catcher': '捕手',
         'role.first': '一塁',
@@ -188,7 +189,8 @@
         'filter.sortNew': 'Newest first',
         'filter.sortCategory': 'By category',
         'filter.roleLabel': 'Your position',
-        'filter.roleNote': '(Hitting and baserunning terms show for every position)',
+        'filter.commonRole': 'Also show hitting and running terms',
+        'filter.commonRoleOffChip': 'No hitting or running terms',
         'role.pitcher': 'P',
         'role.catcher': 'C',
         'role.first': '1B',
@@ -335,6 +337,7 @@
       PINNED: STORAGE_PREFIX + 'pinned',
       CHECKED: STORAGE_PREFIX + 'checked',
       ROLE: STORAGE_PREFIX + 'role',
+      COMMON_ROLE: STORAGE_PREFIX + 'common-role',
       LAYER: STORAGE_PREFIX + 'layer',
       SORT: STORAGE_PREFIX + 'sort'
     };
@@ -344,6 +347,7 @@
       selectedCategory: 'all',    // 'all' | 'bat' | 'pit' | 'fld' | 'run' | 'pos' | 'tac'（部門のコード）
       selectedLayer: 'all',      // 'all' | 'L1' | 'L2' | 'L3'
       selectedRole: 'all',        // 'all' | 'pitcher' | 'catcher' | 'first' | 'second' | 'third' | 'short' | 'left' | 'center' | 'right'（役割のコード）
+      showCommonRole: true,       // 打撃・走塁の語（roles の 'batter'）も出すか（保存は 'on' / 'off'）
       searchQuery: '',
       sortOrder: 'new',          // 'new'（新しい順） | 'category'（分野順）
       onlyTheoryCompare: false,
@@ -420,9 +424,12 @@
     // 絞り込みの「すべて」もコード（'all'）で持つ（部門・役割・レイヤーとも）
     const ALL = 'all';
     const ROLES = [ALL, 'pitcher', 'catcher', 'first', 'second', 'third', 'short', 'left', 'center', 'right'];
-    // 全員が打者・走者になるため、この役割の語はどのポジションで絞っても出す。
+    // 'batter' は、その選手が自分で打つ・走る・コーチャーをするときに使う語。
+    // 全員が打者・走者になるため、切りかえがオンのときはどのポジションで
+    // 絞っても出す。オフのときは、選んだポジションの語だけを出す。
     // 絞り込みの選択肢からは外したが、語の roles の値としては残る
     const COMMON_ROLE = 'batter';
+    const COMMON_ROLE_VALUES = ['on', 'off'];
     const LAYERS = [ALL, 'L1', 'L2', 'L3'];
     const SORT_ORDERS = ['new', 'category'];
     // 画面に出す名前は文言の対応表から取る。保存や語のデータにはコードを使う
@@ -486,6 +493,9 @@
         v => LAYERS.includes(v)
           || Object.prototype.hasOwnProperty.call(LEGACY_LAYER_VALUES, v), ALL);
       state.selectedLayer = LEGACY_LAYER_VALUES[savedLayer] || savedLayer;
+      // 読めない値はオンに戻す（ほかの保存内容には触らない）
+      state.showCommonRole = read(STORAGE_KEYS.COMMON_ROLE,
+        v => COMMON_ROLE_VALUES.includes(v), 'on') === 'on';
       // 読めない並び順は「新しい順」に戻す（ほかの保存内容には触らない）
       state.sortOrder = read(STORAGE_KEYS.SORT, v => SORT_ORDERS.includes(v), 'new');
     }
@@ -494,6 +504,7 @@
       const ok = storage.write(STORAGE_KEYS.PINNED, state.pinnedIds)
         & (state.checkedDate ? storage.write(STORAGE_KEYS.CHECKED, { date: state.checkedDate, ids: state.checkedIds }) : true)
         & storage.write(STORAGE_KEYS.ROLE, state.selectedRole)
+        & storage.write(STORAGE_KEYS.COMMON_ROLE, state.showCommonRole ? 'on' : 'off')
         & storage.write(STORAGE_KEYS.LAYER, state.selectedLayer)
         & storage.write(STORAGE_KEYS.SORT, state.sortOrder);
       if (!ok && !saveWarned) {
@@ -535,13 +546,32 @@
       document.querySelectorAll('.role-pill').forEach(btn => {
         btn.setAttribute('aria-pressed', String(btn.dataset.role === state.selectedRole));
       });
+      // 「打撃・走塁の語も出す」は、ポジションを選んでいるときだけ出す
+      const commonRow = document.getElementById('common-role-row');
+      if (commonRow) commonRow.classList.toggle('hidden', state.selectedRole === ALL);
+      const commonChk = document.getElementById('common-role-checkbox');
+      if (commonChk) commonChk.checked = state.showCommonRole;
       renderActiveFilters();
+    }
+
+    function toggleCommonRoleFilter(checked) {
+      state.showCommonRole = Boolean(checked);
+      saveToStorage();
+      syncRoleUI();
+      renderCards();
+    }
+
+    function clearCommonRoleFilter() {
+      toggleCommonRoleFilter(true);
     }
 
     function activeFilterItems() {
       const items = [];
       if (state.selectedRole !== ALL) {
         items.push({ label: ROLE_LABELS[state.selectedRole] || state.selectedRole, clear: "setRoleFilter('all')" });
+        if (!state.showCommonRole) {
+          items.push({ label: t('filter.commonRoleOffChip'), clear: 'clearCommonRoleFilter()' });
+        }
       }
       if (state.selectedLayer !== ALL) {
         items.push({ label: LAYER_LABELS[state.selectedLayer], clear: "setLayerFilter('all')" });
@@ -673,6 +703,7 @@
     function resetAllFilters() {
       state.selectedCategory = ALL;
       state.selectedRole = ALL;
+      state.showCommonRole = true;
       state.selectedLayer = ALL;
       state.searchQuery = '';
       state.onlyTheoryCompare = false;
@@ -801,11 +832,12 @@
       }
 
       // 自分のポジションのフィルター。全員が打者・走者になるため、
-      // 打者・走者・コーチャーの語はどのポジションでも出す
+      // 切りかえがオンのときは打者・走者・コーチャーの語も出す。
+      // オフのときは、選んだポジションが roles にある語だけを出す
       if (state.selectedRole && state.selectedRole !== ALL) {
         const wordRoles = word.roles || [];
         if (!wordRoles.includes(state.selectedRole)
-          && !wordRoles.includes(COMMON_ROLE)) return false;
+          && !(state.showCommonRole && wordRoles.includes(COMMON_ROLE))) return false;
       }
       return true;
     }
