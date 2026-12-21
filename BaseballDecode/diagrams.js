@@ -152,7 +152,54 @@
         'badge.tacPickoffPlay': 'サイン共有→ベースカバー先回り→胸へ送球',
         'symbol.runnerR': 'R', 'symbol.coach': 'コ', 'symbol.batterRunner': '打',
         'badge.tac3bcoach': '本塁寄りに立ち走者と外野を同一視界へ',
-        'badge.run1bcoach': '一塁3〜4歩手前で駆け抜け/二塁狙いを確定'
+        'badge.run1bcoach': '一塁3〜4歩手前で駆け抜け/二塁狙いを確定',
+        'text.pitQuickNgTime': '1.5秒（遅い）',
+        'text.pitQuickNg': '大回りで走者に余裕を与える',
+        'text.pitQuickOkTime': '1.15〜1.2秒',
+        'text.pitQuickHold': '＋ 1秒 / 3秒 / 牽制で間合い変化',
+        'text.pitQuickOk': '低く滑り出しリズムを変える',
+        'text.pitBalkNgHead': 'ボークになるNG動作',
+        'text.pitBalkNg1': '・セットで静止せずに動く',
+        'text.pitBalkNg2': '・一塁・三塁への偽投',
+        'text.pitBalkNg3': '・牽制で違う方向へ踏み出す',
+        'text.pitBalkNgFoot': '走者ありで全走者1進塁',
+        'text.pitBalkOkHead': '実戦で守る3つの鉄則',
+        'text.pitBalkOk1': '1. 両手を合わせ完全静止（1秒は目安）',
+        'text.pitBalkOk2': '2. 牽制は投げる塁へ踏み出す',
+        'text.pitBalkOk3': '3. 走者なしではボークなし',
+        'text.pitBalkOkFoot': '静止と踏み出し方向を徹底',
+        'text.fldBlockNg': '掬い損ねて後ろへ後逸',
+        'text.fldBlockOk': '両膝を閉じ目の前に落とす',
+        'text.fldWholeNgHead': '末端（手・腕・バット）先行',
+        'text.fldWholeNg1': '・体幹より先に腕が走り出す',
+        'text.fldWholeNg2': '・力みでリリースや軌道が乱れる',
+        'text.fldWholeNgFoot': '全体のバランスが崩れやすい',
+        'text.fldWholeOkHead': '体幹・股関節の連鎖 → 末端',
+        'text.fldWholeOk1': '1. 重心移動・足運び・股関節',
+        'text.fldWholeOk2': '2. 骨盤→胸郭の順送り回旋',
+        'text.fldWholeOk3': '3. 結果として腕・バット・捕球',
+        'text.fldWholeOkFoot': 'バランスが整い再現性UP',
+        'text.pitShortarmNgSide': '大回りで遅れる',
+        'text.pitShortarmNg': '着地に間に合わず肘が下がる',
+        'text.pitShortarmOkSide': '小さな半径',
+        'text.pitShortarmOk': '体幹回旋と連動し球持ちUP',
+        'text.fldFramingNg': '上から掴みゾーン外へ流れる',
+        'text.fldFramingOk': '下からすくいゾーン内で静止',
+        'aria.rotation': '内旋・外旋・回内・回外の図解',
+        'text.rotHead1': '① 肩・股関節（根元）',
+        'text.rotHead2': '② 前腕・肘から先（先端）',
+        'text.rotCenter': '肩・股関節',
+        'text.rotExternal': '外旋',
+        'text.rotExternalSub': '(外向き)',
+        'text.rotInternal': '内旋',
+        'text.rotInternalSub': '(内向き)',
+        'text.rotFoot1': '最大外旋＝投球の「しなり」',
+        'text.rotFoot2': '股関節の内旋＝骨盤の回転',
+        'text.rotSupHead': '回外（かいがい）＝ 手のひら上',
+        'text.rotSupSub': 'お椀でスープをすくう向き',
+        'text.rotProHead': '回内（かいない）＝ 手のひら下',
+        'text.rotProSub': 'ドアノブを内へ回す（プロネーション）',
+        'text.rotFoot3': 'リリース後の自然な回内が肘を守る'
       },
       en: {
         P: '1', C: '2', '1B': '3', '2B': '4', '3B': '5', SS: '6',
@@ -301,7 +348,54 @@
         'badge.tacPickoffPlay': 'Sign, cover early, throw to the chest',
         'symbol.runnerR': 'R', 'symbol.coach': 'Co', 'symbol.batterRunner': 'B',
         'badge.tac3bcoach': 'Stand toward home; see runner and OF',
-        'badge.run1bcoach': 'Decide 3-4 steps before 1B'
+        'badge.run1bcoach': 'Decide 3-4 steps before 1B',
+        'text.pitQuickNgTime': '1.5 sec (slow)',
+        'text.pitQuickNg': 'Big lift gives runner time',
+        'text.pitQuickOkTime': '1.15-1.2 sec',
+        'text.pitQuickHold': '+ hold 1 / 3 sec, pickoff',
+        'text.pitQuickOk': 'Slide low, change rhythm',
+        'text.pitBalkNgHead': 'Balk moves (NG)',
+        'text.pitBalkNg1': '· Moving without stopping',
+        'text.pitBalkNg2': '· Fake throw to 1B or 3B',
+        'text.pitBalkNg3': '· Step wrong way on pickoff',
+        'text.pitBalkNgFoot': 'Runners advance one base',
+        'text.pitBalkOkHead': '3 rules to keep in games',
+        'text.pitBalkOk1': '1. Full stop (1 sec guide)',
+        'text.pitBalkOk2': '2. Step toward the base',
+        'text.pitBalkOk3': '3. No runners, no balk',
+        'text.pitBalkOkFoot': 'Stop fully, step the right way',
+        'text.fldBlockNg': 'Scoop misses, ball gets past',
+        'text.fldBlockOk': 'Knees down, drop it in front',
+        'text.fldWholeNgHead': 'End first (hand, arm, bat)',
+        'text.fldWholeNg1': '· Arm runs before the trunk',
+        'text.fldWholeNg2': '· Tension ruins release/path',
+        'text.fldWholeNgFoot': 'Whole balance breaks easily',
+        'text.fldWholeOkHead': 'Trunk-hip chain, then end',
+        'text.fldWholeOk1': '1. Shift, footwork, hips',
+        'text.fldWholeOk2': '2. Hips, then chest turn',
+        'text.fldWholeOk3': '3. Arm, bat, catch as result',
+        'text.fldWholeOkFoot': 'Balanced and repeatable',
+        'text.pitShortarmNgSide': 'Big loop, late',
+        'text.pitShortarmNg': 'Late at landing, elbow drops',
+        'text.pitShortarmOkSide': 'Small circle',
+        'text.pitShortarmOk': 'Connected, ball shows late',
+        'text.fldFramingNg': 'Grab from top, flows out',
+        'text.fldFramingOk': 'Scoop from below, stop in zone',
+        'aria.rotation': 'Internal, external, pronation, supination diagram',
+        'text.rotHead1': '1. Shoulder/hip (base)',
+        'text.rotHead2': '2. Forearm (the end)',
+        'text.rotCenter': 'Shoulder/hip',
+        'text.rotExternal': 'External',
+        'text.rotExternalSub': '(outward)',
+        'text.rotInternal': 'Internal',
+        'text.rotInternalSub': '(inward)',
+        'text.rotFoot1': 'Max external = pitching stretch',
+        'text.rotFoot2': 'Hip internal = pelvis turn',
+        'text.rotSupHead': 'Supination = palm up',
+        'text.rotSupSub': 'Like holding a bowl of soup',
+        'text.rotProHead': 'Pronation = palm down',
+        'text.rotProSub': 'Turning a doorknob inward',
+        'text.rotFoot3': 'Natural pronation guards elbow'
       }
     };
 
@@ -614,14 +708,14 @@
             <line x1="220" y1="142" x2="380" y2="142" stroke="#88909C" stroke-width="1.5"/>
             <!-- NG: 足を大きく上げて1.5秒かかる -->
             <path d="M 120 142 Q 95 65 65 142" fill="none" stroke="#C93B3B" stroke-width="2.5" stroke-dasharray="3 2"/>
-            <text x="100" y="82" text-anchor="middle" fill="#C93B3B" font-size="11" font-weight="bold">1.5秒（遅い）</text>
-            <text x="100" y="160" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">大回りで走者に余裕を与える</text>
+            <text x="100" y="82" text-anchor="middle" fill="#C93B3B" font-size="11" font-weight="bold">${L('text.pitQuickNgTime')}</text>
+            <text x="100" y="160" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.pitQuickNg')}</text>
             <!-- OK: 低く真っ直ぐスライド＋間合い変化 -->
             <line x1="335" y1="132" x2="258" y2="132" stroke="#285C43" stroke-width="3.5"/>
             <polygon points="258,128 250,132 258,136" fill="#285C43"/>
-            <text x="300" y="82" text-anchor="middle" fill="#285C43" font-size="11" font-weight="bold">1.15〜1.2秒</text>
-            <text x="300" y="102" text-anchor="middle" fill="#1E4E8C" font-size="9" font-weight="bold">＋ 1秒 / 3秒 / 牽制で間合い変化</text>
-            <text x="300" y="160" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">低く滑り出しリズムを変える</text>
+            <text x="300" y="82" text-anchor="middle" fill="#285C43" font-size="11" font-weight="bold">${L('text.pitQuickOkTime')}</text>
+            <text x="300" y="102" text-anchor="middle" fill="#1E4E8C" font-size="9" font-weight="bold">${L('text.pitQuickHold')}</text>
+            <text x="300" y="160" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.pitQuickOk')}</text>
           `;
           break;
 
@@ -629,18 +723,18 @@
           inner = `
             <!-- 左枠：ボークになりやすいNG -->
             <rect x="24" y="42" width="152" height="24" rx="5" fill="#C93B3B"/>
-            <text x="100" y="58" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="bold">ボークになるNG動作</text>
-            <text x="100" y="82" text-anchor="middle" fill="#C93B3B" font-size="9.5" font-weight="bold">・セットで静止せずに動く</text>
-            <text x="100" y="100" text-anchor="middle" fill="#C93B3B" font-size="9.5" font-weight="bold">・一塁・三塁への偽投</text>
-            <text x="100" y="118" text-anchor="middle" fill="#C93B3B" font-size="9.5" font-weight="bold">・牽制で違う方向へ踏み出す</text>
-            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">走者ありで全走者1進塁</text>
+            <text x="100" y="58" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="bold">${L('text.pitBalkNgHead')}</text>
+            <text x="100" y="82" text-anchor="middle" fill="#C93B3B" font-size="9.5" font-weight="bold">${L('text.pitBalkNg1')}</text>
+            <text x="100" y="100" text-anchor="middle" fill="#C93B3B" font-size="9.5" font-weight="bold">${L('text.pitBalkNg2')}</text>
+            <text x="100" y="118" text-anchor="middle" fill="#C93B3B" font-size="9.5" font-weight="bold">${L('text.pitBalkNg3')}</text>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.pitBalkNgFoot')}</text>
             <!-- 右枠：実戦の鉄則 -->
             <rect x="224" y="42" width="152" height="24" rx="5" fill="#285C43"/>
-            <text x="300" y="58" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="bold">実戦で守る3つの鉄則</text>
-            <text x="300" y="82" text-anchor="middle" fill="#22252A" font-size="9.5" font-weight="bold">1. 両手を合わせ完全静止（1秒は目安）</text>
-            <text x="300" y="100" text-anchor="middle" fill="#22252A" font-size="9.5" font-weight="bold">2. 牽制は投げる塁へ踏み出す</text>
-            <text x="300" y="118" text-anchor="middle" fill="#1E4E8C" font-size="9.5" font-weight="bold">3. 走者なしではボークなし</text>
-            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">静止と踏み出し方向を徹底</text>
+            <text x="300" y="58" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="bold">${L('text.pitBalkOkHead')}</text>
+            <text x="300" y="82" text-anchor="middle" fill="#22252A" font-size="9.5" font-weight="bold">${L('text.pitBalkOk1')}</text>
+            <text x="300" y="100" text-anchor="middle" fill="#22252A" font-size="9.5" font-weight="bold">${L('text.pitBalkOk2')}</text>
+            <text x="300" y="118" text-anchor="middle" fill="#1E4E8C" font-size="9.5" font-weight="bold">${L('text.pitBalkOk3')}</text>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.pitBalkOkFoot')}</text>
           `;
           break;
 
@@ -651,13 +745,13 @@
             <!-- NG: グラブだけで掬い後ろへ逸らす -->
             <path d="M 45 100 L 95 138 L 155 75" fill="none" stroke="#C93B3B" stroke-width="2" stroke-dasharray="3 2"/>
             <circle cx="95" cy="136" r="6" fill="#C93B3B"/>
-            <text x="100" y="160" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">掬い損ねて後ろへ後逸</text>
+            <text x="100" y="160" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.fldBlockNg')}</text>
             <!-- OK: 両膝を落として体の正面で壁を作り前に落とす -->
             <circle cx="295" cy="68" r="8" fill="#22252A"/>
             <line x1="295" y1="76" x2="295" y2="112" stroke="#285C43" stroke-width="4"/>
             <line x1="295" y1="112" x2="275" y2="140" stroke="#285C43" stroke-width="4"/>
             <circle cx="268" cy="136" r="5" fill="#1E4E8C"/>
-            <text x="300" y="160" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">両膝を閉じ目の前に落とす</text>
+            <text x="300" y="160" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.fldBlockOk')}</text>
           `;
           break;
 
@@ -860,17 +954,17 @@
           inner = `
             <!-- 左枠：末端を直接動かして崩れる -->
             <rect x="24" y="44" width="152" height="24" rx="5" fill="#C93B3B"/>
-            <text x="100" y="60" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="bold">末端（手・腕・バット）先行</text>
-            <text x="100" y="86" text-anchor="middle" fill="#C93B3B" font-size="9.5" font-weight="bold">・体幹より先に腕が走り出す</text>
-            <text x="100" y="105" text-anchor="middle" fill="#C93B3B" font-size="9.5" font-weight="bold">・力みでリリースや軌道が乱れる</text>
-            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">全体のバランスが崩れやすい</text>
+            <text x="100" y="60" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="bold">${L('text.fldWholeNgHead')}</text>
+            <text x="100" y="86" text-anchor="middle" fill="#C93B3B" font-size="9.5" font-weight="bold">${L('text.fldWholeNg1')}</text>
+            <text x="100" y="105" text-anchor="middle" fill="#C93B3B" font-size="9.5" font-weight="bold">${L('text.fldWholeNg2')}</text>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.fldWholeNgFoot')}</text>
             <!-- 右枠：体全体の連動 → 結果として末端 -->
             <rect x="224" y="44" width="152" height="24" rx="5" fill="#285C43"/>
-            <text x="300" y="60" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="bold">体幹・股関節の連鎖 → 末端</text>
-            <text x="300" y="86" text-anchor="middle" fill="#22252A" font-size="9.5" font-weight="bold">1. 重心移動・足運び・股関節</text>
-            <text x="300" y="105" text-anchor="middle" fill="#22252A" font-size="9.5" font-weight="bold">2. 骨盤→胸郭の順送り回旋</text>
-            <text x="300" y="124" text-anchor="middle" fill="#285C43" font-size="9.5" font-weight="bold">3. 結果として腕・バット・捕球</text>
-            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">バランスが整い再現性UP</text>
+            <text x="300" y="60" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="bold">${L('text.fldWholeOkHead')}</text>
+            <text x="300" y="86" text-anchor="middle" fill="#22252A" font-size="9.5" font-weight="bold">${L('text.fldWholeOk1')}</text>
+            <text x="300" y="105" text-anchor="middle" fill="#22252A" font-size="9.5" font-weight="bold">${L('text.fldWholeOk2')}</text>
+            <text x="300" y="124" text-anchor="middle" fill="#285C43" font-size="9.5" font-weight="bold">${L('text.fldWholeOk3')}</text>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.fldWholeOkFoot')}</text>
           `;
           break;
 
@@ -895,14 +989,14 @@
             <!-- NG: 背中側へ大回り -->
             <circle cx="95" cy="64" r="9" fill="#22252A"/>
             <path d="M 95 85 C 155 135 165 65 118 48" fill="none" stroke="#C93B3B" stroke-width="3" stroke-dasharray="3 2"/>
-            <text x="142" y="114" text-anchor="middle" fill="#C93B3B" font-size="8.5" font-weight="bold">大回りで遅れる</text>
-            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">着地に間に合わず肘が下がる</text>
+            <text x="142" y="114" text-anchor="middle" fill="#C93B3B" font-size="8.5" font-weight="bold">${L('text.pitShortarmNgSide')}</text>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.pitShortarmNg')}</text>
             <!-- OK: コンパクトな円 -->
             <circle cx="295" cy="64" r="9" fill="#22252A"/>
             <path d="M 295 85 Q 325 78 312 52" fill="none" stroke="#285C43" stroke-width="3.5"/>
             <circle cx="312" cy="52" r="5" fill="#285C43"/>
-            <text x="345" y="75" text-anchor="middle" fill="#285C43" font-size="8.5" font-weight="bold">小さな半径</text>
-            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">体幹回旋と連動し球持ちUP</text>
+            <text x="345" y="75" text-anchor="middle" fill="#285C43" font-size="8.5" font-weight="bold">${L('text.pitShortarmOkSide')}</text>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.pitShortarmOk')}</text>
           `;
           break;
 
@@ -926,13 +1020,13 @@
             <path d="M 100 76 L 100 118" stroke="#C93B3B" stroke-width="3"/>
             <polygon points="96,116 100,124 104,116" fill="#C93B3B"/>
             <rect x="74" y="64" width="52" height="44" fill="none" stroke="#88909C" stroke-dasharray="3 2" stroke-width="1.5"/>
-            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">上から掴みゾーン外へ流れる</text>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.fldFramingNg')}</text>
             <!-- OK: 下からすくい上げてゾーン内でピタッと止める -->
             <rect x="274" y="64" width="52" height="44" fill="none" stroke="#285C43" stroke-dasharray="3 2" stroke-width="1.5"/>
             <circle cx="300" cy="100" r="7" fill="#285C43"/>
             <path d="M 300 124 L 300 104" stroke="#285C43" stroke-width="3"/>
             <polygon points="296,106 300,98 304,106" fill="#285C43"/>
-            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">下からすくいゾーン内で静止</text>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.fldFramingOk')}</text>
           `;
           break;
 
@@ -1202,39 +1296,39 @@
 
         case 'pit-rotation-terms':
           return `
-            <svg viewBox="0 0 400 178" class="w-full h-auto max-h-48 block mx-auto" role="img" aria-label="内旋・外旋・回内・回外の図解">
+            <svg viewBox="0 0 400 178" class="w-full h-auto max-h-48 block mx-auto" role="img" aria-label="${L('aria.rotation')}">
               <rect x="8" y="8" width="184" height="164" rx="8" fill="#EDF4FC" stroke="#B6D0EE" stroke-width="1"/>
               <rect x="208" y="8" width="184" height="164" rx="8" fill="#EBF3EE" stroke="#B7D7C5" stroke-width="1"/>
               <rect x="16" y="14" width="118" height="18" rx="4" fill="#1E4E8C"/>
-              <text x="75" y="27" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="bold">① 肩・股関節（根元）</text>
+              <text x="75" y="27" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="bold">${L('text.rotHead1')}</text>
               <rect x="216" y="14" width="118" height="18" rx="4" fill="#285C43"/>
-              <text x="275" y="27" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="bold">② 前腕・肘から先（先端）</text>
+              <text x="275" y="27" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="bold">${L('text.rotHead2')}</text>
 
               <!-- 左枠：外旋・内旋 -->
               <circle cx="100" cy="88" r="24" fill="#FFFFFF" stroke="#1E4E8C" stroke-width="2"/>
-              <text x="100" y="92" text-anchor="middle" fill="#22252A" font-size="9" font-weight="bold">肩・股関節</text>
+              <text x="100" y="92" text-anchor="middle" fill="#22252A" font-size="9" font-weight="bold">${L('text.rotCenter')}</text>
               <path d="M 70 72 Q 55 88 70 104" fill="none" stroke="#1E4E8C" stroke-width="2.5"/>
               <polygon points="67,106 74,107 72,100" fill="#1E4E8C"/>
-              <text x="42" y="86" text-anchor="middle" fill="#1E4E8C" font-size="9.5" font-weight="bold">外旋</text>
-              <text x="42" y="98" text-anchor="middle" fill="#525863" font-size="8">(外向き)</text>
+              <text x="42" y="86" text-anchor="middle" fill="#1E4E8C" font-size="9.5" font-weight="bold">${L('text.rotExternal')}</text>
+              <text x="42" y="98" text-anchor="middle" fill="#525863" font-size="8">${L('text.rotExternalSub')}</text>
 
               <path d="M 130 72 Q 145 88 130 104" fill="none" stroke="#C93B3B" stroke-width="2.5"/>
               <polygon points="133,106 126,107 128,100" fill="#C93B3B"/>
-              <text x="158" y="86" text-anchor="middle" fill="#C93B3B" font-size="9.5" font-weight="bold">内旋</text>
-              <text x="158" y="98" text-anchor="middle" fill="#525863" font-size="8">(内向き)</text>
-              <text x="100" y="142" text-anchor="middle" fill="#22252A" font-size="9" font-weight="bold">最大外旋＝投球の「しなり」</text>
-              <text x="100" y="156" text-anchor="middle" fill="#1E4E8C" font-size="9" font-weight="bold">股関節の内旋＝骨盤の回転</text>
+              <text x="158" y="86" text-anchor="middle" fill="#C93B3B" font-size="9.5" font-weight="bold">${L('text.rotInternal')}</text>
+              <text x="158" y="98" text-anchor="middle" fill="#525863" font-size="8">${L('text.rotInternalSub')}</text>
+              <text x="100" y="142" text-anchor="middle" fill="#22252A" font-size="9" font-weight="bold">${L('text.rotFoot1')}</text>
+              <text x="100" y="156" text-anchor="middle" fill="#1E4E8C" font-size="9" font-weight="bold">${L('text.rotFoot2')}</text>
 
               <!-- 右枠：回外・回内 -->
               <rect x="226" y="50" width="148" height="36" rx="6" fill="#FFFFFF" stroke="#285C43" stroke-width="1.5"/>
-              <text x="300" y="66" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">回外（かいがい）＝ 手のひら上</text>
-              <text x="300" y="79" text-anchor="middle" fill="#525863" font-size="8.5">お椀でスープをすくう向き</text>
+              <text x="300" y="66" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.rotSupHead')}</text>
+              <text x="300" y="79" text-anchor="middle" fill="#525863" font-size="8.5">${L('text.rotSupSub')}</text>
 
               <rect x="226" y="94" width="148" height="36" rx="6" fill="#285C43"/>
-              <text x="300" y="110" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="bold">回内（かいない）＝ 手のひら下</text>
-              <text x="300" y="123" text-anchor="middle" fill="#EBF3EE" font-size="8.5">ドアノブを内へ回す（プロネーション）</text>
+              <text x="300" y="110" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="bold">${L('text.rotProHead')}</text>
+              <text x="300" y="123" text-anchor="middle" fill="#EBF3EE" font-size="8.5">${L('text.rotProSub')}</text>
 
-              <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="9.5" font-weight="bold">リリース後の自然な回内が肘を守る</text>
+              <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="9.5" font-weight="bold">${L('text.rotFoot3')}</text>
             </svg>
           `;
       }
@@ -1782,5 +1876,7 @@ window.BD_DIAGRAM_LABELED_TYPES = [
   'bat-bunt-direction', 'run-lead-2b3b', 'run-slide', 'pos-backup-matrix',
   'pos-halfway', 'pos-outfield', 'tac-bunt', 'tac-1st3rd-rundown',
   'pos-base', 'pos-dp', 'pos-catcher-forward', 'pos-nohold', 'tac-1st3rd', 'run-rundown',
-  'run-coach', 'tac-hitandrun', 'tac-pickoff-play', 'tac-3bcoach', 'run-1bcoach'
+  'run-coach', 'tac-hitandrun', 'tac-pickoff-play', 'tac-3bcoach', 'run-1bcoach',
+  'pit-quick', 'pit-balk', 'fld-catcher-block', 'fld-wholebody',
+  'pit-shortarm', 'fld-framing', 'pit-rotation-terms'
 ];
