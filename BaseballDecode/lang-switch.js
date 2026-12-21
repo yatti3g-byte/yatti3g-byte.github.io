@@ -1,13 +1,15 @@
 // BaseballDecode の言語の切りかえ（ヘッダーの右上）。
-// 言語を足すときは、この一覧に1つ足し、その言語の入口ページを作るだけです
-// （例：{ code: 'es', label: 'Español', segment: 'es/' }）。
+// 使える言語の一覧は langs.js（window.BD_LANGS）から読みます。
+// 言語を足すときは langs.js に1行足し、その言語の入口ページを作ります。
 // 今の言語は太字・リンクなし、もう一方は同じページの相手言語へのリンクにします。
 // 開いている語（#bat-017 など）のハッシュは、移るときにそのまま付けます。
 (function () {
-  var LANGUAGES = [
-    { code: 'ja', label: '日本語', segment: '' },
-    { code: 'en', label: 'English', segment: 'en/' }
-  ];
+  var LANGUAGES = (Array.isArray(window.BD_LANGS) && window.BD_LANGS.length)
+    ? window.BD_LANGS
+    : [
+      { code: 'ja', label: '日本語', segment: '' },
+      { code: 'en', label: 'English', segment: 'en/' }
+    ];
   window.BD_LANGUAGES = LANGUAGES;
 
   function pageRoot() {
