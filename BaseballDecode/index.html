@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="/shared/tokens.v1.css">
 <script src="/shared/share.v1.js"></script>
 <link rel="stylesheet" href="app.css">
+<script src="lang-switch.js" defer></script>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-ground selection:text-white">
 
@@ -25,8 +26,9 @@
       </div>
       <button type="button" class="bd-head-count" onclick="openProgressModal()" aria-label="収録の予定を見る" data-i18n-aria="header.progressAria"><span id="total-count-badge">119</span><span data-i18n="header.wordUnit">語</span></button>
       <a class="bd-help-link" href="./help.html" data-i18n="header.help">使い方</a>
+      <nav class="bd-lang" data-lang-switch aria-label="言語切り替え"></nav>
+      <p class="bd-head-lead" data-i18n="header.lead">指導の言葉を、体の動きと練習に訳す野球用語辞典</p>
     </div>
-    <p class="bd-head-lead" data-i18n="header.lead">指導の言葉を、体の動きと練習に訳す野球用語辞典</p>
   </header>
 
   <!-- 3つの入口タブバー（固定するのはここだけ） -->
@@ -209,11 +211,14 @@
             </div>
             <h2 id="modal-title" class="text-xl sm:text-2xl font-bold leading-snug">体がひらく</h2>
           </div>
+          <div class="flex flex-col items-end">
           <button id="detail-close-btn" onclick="closeDetailModal()" aria-label="閉じる" data-i18n-aria="common.closeAria" class="p-2 -mr-2 -mt-1 rounded-xl text-white/80 hover:text-white hover:bg-white/10 transition">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
             </svg>
           </button>
+          <nav class="bd-lang bd-lang-on-green" data-lang-switch aria-label="言語切り替え"></nav>
+          </div>
         </div>
 
         <!-- モーダル本文 -->
@@ -382,7 +387,7 @@
   <script src="app.js"></script>
   <footer class="bd-foot">
     <p class="bd-data" data-i18n="footer.dataNote">※見返すカード・今日の確認の印・絞り込みは、この端末のブラウザに保存し、外部のサーバーへは送りません。保存できなかったときは、画面でお知らせします。</p>
-    <div id="dt-series" data-version="1.39"></div>
+    <div id="dt-series" data-version="1.40"></div>
   </footer>
   <script src="/shared/series.js" defer></script>
 </body>

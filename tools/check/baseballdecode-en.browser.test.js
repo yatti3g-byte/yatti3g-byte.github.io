@@ -72,7 +72,8 @@ test("BaseballDecode English page shows all terms, matching the Japanese page, i
         legend: window.BD_DIAGRAM_LABELS.en["legend.positions"],
         missingUi: window.BD_UI_MISSING_STRINGS,
         missingDiagram: window.BD_DIAGRAM_MISSING_LABELS,
-        bodyText: document.body.innerText,
+        // 言語切りかえの「日本語」だけは、相手言語の名前としてそのまま出す
+        bodyText: document.body.innerText.replaceAll("日本語", ""),
         coachSyncHidden: document.getElementById("pinned-coachsync-btn").classList.contains("hidden")
           && document.getElementById("modal-coachsync-btn").classList.contains("hidden"),
         tapScorebookHidden: document.getElementById("modal-tapscorebook-links").classList.contains("hidden"),
@@ -141,7 +142,8 @@ test("BaseballDecode English page shows all terms, matching the Japanese page, i
         await page.goto(origin + "/BaseballDecode/en/#" + id);
         await page.waitForTimeout(150);
         const modal = await page.evaluate(() => ({
-          text: document.getElementById("detail-modal").innerText,
+          // 言語切りかえの「日本語」だけは例外（上の bodyText と同じ）
+          text: document.getElementById("detail-modal").innerText.replaceAll("日本語", ""),
           missingUi: window.BD_UI_MISSING_STRINGS,
           missingDiagram: window.BD_DIAGRAM_MISSING_LABELS,
           related: [...document.querySelectorAll("#modal-related button")]

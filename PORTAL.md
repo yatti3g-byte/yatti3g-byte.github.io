@@ -1,4 +1,4 @@
-# DugoutTools ポータル仕様 v15（2026-12-21）
+# DugoutTools ポータル仕様 v13（2026-12-21）
 
 直下の `index.html`（https://yatti3g-byte.github.io/）。DUGOUTTOOLS.md に従い、ここに書いたことだけを足す。
 目的：初めて来た保護者・指導者が、数秒で自分の困りごとに合うアプリを見つけて開けること。
@@ -21,31 +21,20 @@
    - 困りごと（下の表。太字）
    - アプリ名（`--accent-text`・太字）、その下に §2 の一言説明（`--muted`）
    - 行と行の間をあけ、文字の塊に見えないようにする
-   - カード一覧のすぐ下に1行：「FormNote は英語・スペイン語版もあります：English ・ Español」（English・Español はそれぞれ /form-note-en/・/form-note-es/ へのリンク。カードの中に置かず、2列でもカードの間に隙間を作らない）
+   - カード一覧のすぐ下に1行：「英語版のあるアプリもあります：FormNote（English・Español）、BaseballDecode（English）」（FormNote の English・Español はそれぞれ /form-note-en/・/form-note-es/、BaseballDecode の English は /BaseballDecode/en/ へのリンク。カードの中に置かず、2列でもカードの間に隙間を作らない）
 3. **データの扱い**：次の3つの小見出し（h3）に分けて書く＋末尾に小さく（13px・`--muted`）「{日付}に各アプリのコードで確認」。言い切りの安全表現（「完全に安全」など）を使わない。アプリの通信や外部の読み込みが変わったら、各アプリのコードで確かめて文と日付を直す
    - **端末の中で**：記録・写真・動画は、使っている端末のブラウザの中で処理・保存します。各アプリのコードに、それらをサーバーへ送る処理はありません。
    - **外に出るとき**：外に出るのは、共有ボタンで送ったとき、AIアプリやLINEに渡したとき、控えファイルを自分で送ったときだけです。
      - その下に小さく（13px・`--muted`）：※ShotFind は、ページを開くときに、顔を見分ける部品とモデルを外部の配信元（jsDelivr）から読み込みます（ダウンロードのみ）。ページは GitHub Pages で配信しています。GitHub は、セキュリティのために閲覧者のIPアドレスを記録します。
    - **使っていないもの**：アクセス解析・広告・Cookie は使っていません。
-4. **DugoutToolsについて**：本文は2文以内（例：少年野球の現場の小さな不便を、ひとつずつ道具にしている個人開発のシリーズです。開発の話は note に書いています。）＋ その後に記事「野球の「ちょっと不便」を、自分で解決してみる。DugoutToolsを作っています。」（https://note.com/hearty_quokka171/n/n3125e677fe2a）へのリンク1行 ＋ リンク `note`（https://note.com/hearty_quokka171）・`GitHub`（https://github.com/yatti3g-byte）
-5. **DugoutTools以外に作っているもの**：見出しのすぐ下に1行「DugoutToolsとは別のツールです。データの扱いは、各ツールのページで確かめてください。」（`--muted`）。その下に小見出し3つとカード（アプリ名・短いラベル・一言）。カード全体が1つのリンク（同じタブで開く）。
-   - **英語学習 StudyDesk**
-     - ThinkTrace（考え方）— 答えではなく考え方を選ぶ英検対策 — `/ThinkTrace/`
-     - ThreeStep（長文）— 1回3文だけ読む長文トレーニング — `/ThinkTrace/reading/`
-     - WordSphere（スペル）— A〜Zを1周する英単語クイズ — `/ThinkTrace/sphere/`
-     - WordNexus（単語）— 9文字から英単語を作るパズル — `/ThinkTrace/nexus/`
-     - GroupBundle（仲間分け）— 16語を4つのなかまに分ける — `/ThinkTrace/bundle/`
-     - SquareKnot（しりとり）— 12文字をしりとりで使い切る英単語パズル — `/ThinkTrace/knot/`
-   - **学習・記録**
-     - GeoDrill（地理）— 世界地理クイズ — `/GeoDrill/`
-     - LinkChain（地理×英語）— 地理と英単語をつながりで覚える — `/LinkChain/`
-     - TapRhythm（習慣）— 習慣の記録 — `/TapRhythm/`
-   - **ちょっと遊べるもの**
-     - そのお金、使い切れ（ゲーム）— 巨額のお金を使い切る買い物ゲーム — `/tsukaikire/`
-     - パスワードを設定してください。（ゲーム）— 条件をクリアしていく言葉のゲーム — `/password-game/`
-   - **載せ方の決まり**：DugoutTools のカード（2）より小さく、目立たない見た目（`.card-sm`）にする。画像・おすすめ文・宣伝の言葉を足さない。データの扱いの欄（3）より前に置かない。**これらのアプリは DugoutTools ではない。** 各アプリのページの題名・`og:title`・見出しに「DugoutTools」を付けない（シリーズの一つに見えてしまうため）。ポータルのカード文言にも DugoutTools を付けない。
-   - **入れないもの**：これらのアプリを `shared/series.js`（DugoutToolsのアプリ一覧・フッター）、DUGOUTTOOLS.md §2 の台帳、各アプリのページ、sitemap.xml には入れない。各アプリは別リポジトリ（CLAUDE.md）で、ここはリンクだけ。アプリを足す・消すときは、この欄と PORTAL.md を同じPRで直す。
-6. **フッター**：`<div id="dt-series" data-parts="foot"></div>` ＋ `/shared/series.js`（フッター1行目「DugoutTools」、紹介ボタン「📣 DugoutToolsを紹介する」（§1 の紹介文＋ポータルのURLを送る。共有・コピーは `/shared/share.v1.js`（DTShare）を使い、読みこめないときは series.js の従来処理で動く。DUGOUTTOOLS.md §7）、応援の行（説明の一文＋リンク。DUGOUTTOOLS.md §1）だけを出す。アプリは2のカードで並べているので、series.js の一覧は出さない。応援リンクはこの1つだけ。ポータルで手書きしない）
+4. **DugoutToolsについて**：本文は2文以内（例：少年野球の現場の小さな不便を、ひとつずつ道具にしている個人開発のシリーズです。開発の話は note に書いています。）＋ その後に記事「野球の「ちょっと不便」を、自分で解決してみる。DugoutToolsを作っています。」（https://note.com/hearty_quokka171/n/n3125e677fe2a）へのリンク1行 ＋ 野球以外のアプリの1文（下）＋ リンク `note`（https://note.com/hearty_quokka171）・`GitHub`（https://github.com/yatti3g-byte）
+   - **野球以外のアプリの1文**（記事のリンクの後、note・GitHub の前。`p.about-more`）：「野球のほかにも、英語学習のStudyDesk（ThinkTrace：考え方を選ぶ・ThreeStep：3文読解・WordSphere：スペル練習・WordNexus：単語づくり・GroupBundle：単語の仲間分け）、GeoDrill（地理学習）、TapRhythm（習慣の記録）、そのお金、使い切れ（買い物ゲーム）、パスワードを設定してください。（ことばのゲーム）も作っています。」
+     - アプリ名だけがリンク（同じタブ）。URL：ThinkTrace＝/ThinkTrace/、ThreeStep＝/ThinkTrace/reading/、WordSphere＝/ThinkTrace/sphere/、WordNexus＝/ThinkTrace/nexus/、GroupBundle＝/ThinkTrace/bundle/、GeoDrill＝/GeoDrill/、TapRhythm＝/TapRhythm/、そのお金、使い切れ＝/tsukaikire/、パスワードを設定してください。＝/password-game/
+     - リンクは文の中に置いたまま、押せる高さを 44px 相当にする（行の高さ 46px＋リンクの上下の余白 13px）。文字は本文と同じ大きさ、色はリンク色
+     - 載せ方の決まり：欄・見出し・カード・アプリごとの説明文を作らない。DugoutTools のアプリの説明（2 のカード・3 のデータの扱い）と並べない
+     - 入れないもの：これらのアプリを `shared/series.js`（DugoutToolsのアプリ一覧・フッター）、DUGOUTTOOLS.md §2 の台帳、各アプリのページ、sitemap.xml には入れない。各アプリは別リポジトリ（CLAUDE.md）で、ここはリンクだけ
+     - アプリを足す・消すときは、この文とポータルを同じPRで直す
+5. **フッター**：`<div id="dt-series" data-parts="foot"></div>` ＋ `/shared/series.js`（フッター1行目「DugoutTools」、紹介ボタン「📣 DugoutToolsを紹介する」（§1 の紹介文＋ポータルのURLを送る。共有・コピーは `/shared/share.v1.js`（DTShare）を使い、読みこめないときは series.js の従来処理で動く。DUGOUTTOOLS.md §7）、応援の行（説明の一文＋リンク。DUGOUTTOOLS.md §1）だけを出す。アプリは2のカードで並べているので、series.js の一覧は出さない。応援リンクはこの1つだけ。ポータルで手書きしない）
 
 | アプリ | 困りごと | 使う場面 |
 |---|---|---|
@@ -66,9 +55,9 @@
 - ニュース・更新情報の欄（更新を続けられないと古いまま残るため。開発の話は note へのリンクだけ）
 - 問い合わせフォーム・登録・ポップアップ・広告
 - アプリにない機能の説明、利用者数などの数字
-- 野球以外のアプリの紹介・宣伝（§3-5 の欄だけは例外。決まりは §3-5）
+- 野球以外のアプリの紹介・宣伝・欄（§3-4 の中の1文だけは例外。アプリ名のリンクと（ ）の短い言葉だけにし、画像・カード・おすすめ文を足さない）
 
 ## 6. 確認（DUGOUTTOOLS.md §9 に加えて）
 - 375px 幅で、先頭と1枚目のカードが1画面に入る
-- 全リンク（7アプリ＋FormNote en/es＋note・GitHub・応援＋§3-5 の欄のリンク）が 200
+- 全リンク（7アプリ＋FormNote en/es＋BaseballDecode en＋note・GitHub・応援＋§3-4 の1文のリンク）が 200
 - 各アプリのページが変わっていない

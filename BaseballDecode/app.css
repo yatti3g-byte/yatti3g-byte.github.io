@@ -30,14 +30,31 @@ svg{display:block}
 .bd-cross-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;margin:2px 4px 2px 0;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--accent-text);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .bd-mark{width:36px;height:36px;flex-shrink:0}
 .bd-series-name{display:block;font-size:12px;font-weight:600;color:var(--muted);line-height:1.2}
-.bd-help-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;color:var(--accent-text);font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-/* ヘッダー：1段の軽い帯 */
+.bd-help-link{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 10px;color:var(--accent-text);font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+/* ヘッダー：1段の軽い帯。右上に言語の切りかえ（lang-switch.js が言語の一覧から作る） */
 .bd-head{background:var(--surface);border-bottom:1px solid var(--line)}
-.bd-head-in{max-width:48rem;margin:0 auto;padding:.5rem 1rem 0;display:flex;align-items:center;gap:.625rem}
-.bd-head-name{flex:1;min-width:0}
-.bd-head-name h1{font-size:20px;font-weight:700;line-height:1.2;letter-spacing:-.01em;color:var(--ink)}
-.bd-head-count{display:inline-flex;align-items:center;justify-content:center;padding:0 .5rem;font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
-.bd-head-lead{max-width:48rem;margin:0 auto;padding:.125rem 1rem .625rem;font-size:13px;color:var(--muted)}
+.bd-head-in{max-width:48rem;margin:0 auto;padding:.5rem 1rem .375rem;display:flex;flex-wrap:wrap;align-items:center;column-gap:.625rem}
+.bd-head-name{min-width:0;flex:1}
+.bd-head-name h1{font-size:20px;font-weight:700;line-height:1.2;letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
+.bd-head-count{display:inline-flex;align-items:center;justify-content:center;padding:0 .5rem;font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bd-help-link{white-space:nowrap}
+.bd-lang{display:flex;align-items:center;white-space:nowrap;font-size:13px}
+.bd-lang a,.bd-lang strong{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 3px}
+.bd-lang a{color:var(--accent-text);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.bd-lang strong{color:var(--ink);font-weight:800}
+.bd-lang-sep{color:var(--muted)}
+/* カードを開いている間も移れるよう、カード上部にも同じ切りかえを置く（緑の帯の上） */
+.bd-lang-on-green a,.bd-lang-on-green strong,.bd-lang-on-green .bd-lang-sep{color:#fff}
+.bd-head-lead{flex-basis:100%;padding:.125rem 0 .25rem;font-size:13px;color:var(--muted)}
+/* 狭い画面では、使い方リンクを説明文の行の右へ移して1行に収める */
+@media (max-width:480px){
+.bd-head-in{padding:.5rem .75rem .375rem;column-gap:.5rem}
+.bd-head-name h1{font-size:17px}
+.bd-head-count{padding:0 .25rem}
+.bd-lang{font-size:12px;order:4}
+.bd-head-lead{order:5;flex:1 1 200px;min-width:0}
+.bd-help-link{order:6;padding:0 2px}
+}
 /* タブ（固定） */
 .bd-tabs{position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--line)}
 .bd-tabs-in{max-width:48rem;margin:0 auto;display:flex;padding:0 .5rem}
@@ -160,6 +177,7 @@ svg{display:block}
 .flex{display:flex}
 .flex-1{flex:1 1 0%}
 .flex-col{flex-direction:column}
+.items-end{align-items:flex-end}
 .flex-wrap{flex-wrap:wrap}
 .font-bold{font-weight:700}
 .font-medium{font-weight:500}
