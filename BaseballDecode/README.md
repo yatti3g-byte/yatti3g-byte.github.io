@@ -9,11 +9,14 @@
 - `en/index.html`：入口ページ（英語）。日本語版と同じ骨組みで、`../app.css`・`../app.js`・`../diagrams.js`・`../data/*.js` を読みこみます（複製しません）
 - `en/help.html`：使い方ページ（英語）
 - `app.css`：このアプリだけの見た目の指定（`index.html` から読みこみます）
-- `app.js`：画面の文言の対応表、状態、絞り込み、描画、詳細、共有などのプログラム（`index.html` から読みこみます。言語は入口ページの `<html lang>` で決まります）
-- `lang-switch.js`：ヘッダー右上の言語の切りかえ（日英4ページ共通。言語の一覧から作ります。言語を足すときは一覧に1つ足します）
+- `langs.js`：使える言語の一覧（`window.BD_LANGS`）。言語ごとの入口ページ・保存キーの接頭辞・ファイルの場所を1か所にまとめます。`app.js` と `lang-switch.js` はここから読みます
+- `app.js`：日本語の画面の文言の対応表、状態、絞り込み、描画、詳細、共有などのプログラム（`index.html` から読みこみます。言語は入口ページの `<html lang>` で決まります）
+- `lang-switch.js`：ヘッダー右上の言語の切りかえ（全言語のページ共通。`langs.js` の一覧から作ります）
 - `data/terms-*.js`：用語データ（部門ごと。日本語）
 - `data/en/terms.js`：英語の訳（`window.BD_TERMS_EN`。id ごとに、訳した項目だけを置きます。id・部門・役割・layer・図の種類・added は日本語のデータを使い、訳がある語だけが英語版に出ます）
-- `diagrams.js`：図の処理
+- `data/en/ui.js`：英語の画面の文言（`window.BD_UI_STRINGS_EN`。key は日本語版とそろえます）
+- `data/en/diagram-labels.js`：英語の図の中の言葉（`window.BD_DIAGRAM_LABELS_EN`。key は日本語版とそろえます）
+- `diagrams.js`：図の処理と、日本語の図の中の言葉の対応表
 - `help.html`：使い方ページ
 
 ## 英語版の決まり
@@ -132,7 +135,8 @@ links: { tapscorebook: ['sacrifice-bunt'] },
 将来の多言語化のため、新しい図は次の決まりに従います（今ある図は対象外です。
 ただし守備位置は、今ある図も含め番号（1〜9）で描き、図の下に凡例を出します）。
 
-- 図の中の言葉は、`diagrams.js` の対応表 `DIAGRAM_LABELS` に置き、関数 `L(key)` で取ります。
+- 図の中の言葉は、対応表 `DIAGRAM_LABELS` に置き、関数 `L(key)` で取ります。
+日本語は `diagrams.js`、ほかの言語は `data/<言語>/diagram-labels.js` に置きます。
 言語は入口ページの `<html lang>` で決まります。その言語の表にない key を使うと、日本語の文が出て、
 `window.BD_DIAGRAM_MISSING_LABELS` に記録され、テストで失敗します。
 - 図の中の文字は、選手の記号（`L('P')`、`L('SS')`、`L('R3')` など）と、
@@ -146,8 +150,9 @@ links: { tapscorebook: ['sacrifice-bunt'] },
 
 ## 画面の文言
 
-画面の文言は `app.js` の対応表 `UI_STRINGS`（`ja` と `en`。言語は入口ページの `<html lang>` で決まり、その言語の表に key が無いときは、その key だけ `ja` の文を出して記録します）から
-`t(key)` で取ります（多言語化の土台。DUGOUTTOOLS.md §13）。静的なHTMLの
+画面の文言は対応表 `UI_STRINGS` から `t(key)` で取ります（多言語化の土台。DUGOUTTOOLS.md §13）。
+日本語は `app.js`（日本語版の元のため）、ほかの言語は `data/<言語>/ui.js` に置きます。
+言語は入口ページの `<html lang>` で決まり、その言語の表に key が無いときは、その key だけ日本語の文を出して記録します。静的なHTMLの
 文言は `data-i18n`（aria-label は `data-i18n-aria`、placeholder は
 `data-i18n-placeholder`）で指定し、起動時に表の値で上書きします。
 HTMLには日本語を残すので、JavaScriptが動かなくても文言は消えません。
@@ -177,6 +182,18 @@ node --test baseballdecode-words.browser.test.js baseballdecode-counters.browser
 - `baseballdecode.browser.test.js`：当日チェックの日付の切り替わりを確かめます。
 - `bd-coachsync.browser.test.js`：CoachSync へドリルを渡す動きを確かめます。
 - `cross-links.browser.test.js`：ほかのアプリとの相互リンク（対応表どおりか、リンク先が実在するか）を確かめます。
+- `baseballdecode-i18n.browser.test.js`：日本語以外の言語版を、`langs.js` の一覧で回して確かめます（全語が出ること、日本語が出ないこと、文言・図の言葉の欠けがないこと、図の文字が枠からはみ出さないこと、保存がその言語の接頭辞だけに書かれること）。言語ごとの決まりはテストの `LANG_RULES` の表に書きます。
+
+## 新しい言語を足すとき
+
+スペイン語（es）を足すときの手順です。日本語の文言は `app.js`、日本語の図の言葉は
+`diagrams.js` にあるため、その2つは触りません。
+
+1. `langs.js` の一覧に1行足します（`code`・`label`・`segment`・入口ページ・保存キーの接頭辞・ファイルの場所）。
+2. `data/es/` に `terms.js`・`ui.js`・`diagram-labels.js` を作ります（英語版の `data/en/` と同じ形。画面の文言と図の言葉の key は日本語版とそろえます）。
+3. `es/` に入口ページ `index.html`・`help.html` を作ります（英語版の `en/` と同じ骨組みで、`../langs.js`・`../lang-switch.js`・`../data/es/*.js`・`../diagrams.js`・`../app.js` を読みこみます。hreflang と og はその言語のものにします）。
+4. `tools/check/baseballdecode-i18n.browser.test.js` の `LANG_RULES` に、その言語の決まりの行を書きます。
+5. まだ訳していない語は、その言語の一覧に出ません（訳がある語だけが出ます）。全語がそろうまでは、テストの「全語と一致」の確認に合わせて進めてください。
 
 あわせて、375px幅と暗い画面で一覧と詳細を目で見て、横にはみ出さないことと
 コンソールにエラーがないことを確かめてください（DUGOUTTOOLS.md §9）。

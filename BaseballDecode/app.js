@@ -1,8 +1,18 @@
     // 用語データは data/terms-*.js（部門ごと）から読みこむ。語の足し方は README.md。
     // 並びは今までの WORDS_DATA と同じ（部門の順に、id の番号順）。
     const BD_TERM_PREFIXES = ['bat', 'pit', 'fld', 'run', 'pos', 'tac'];
-    // 言語は入口ページの <html lang> で決める（en なら en、それ以外は ja）
-    const UI_LANG = document.documentElement.lang === 'en' ? 'en' : 'ja';
+    // 言語は入口ページの <html lang> で決める。使える言語の一覧は langs.js
+    // （読みこめないときは、日本語と英語の最低限の一覧で今までどおり動く）
+    const BD_LANGS = (Array.isArray(window.BD_LANGS) && window.BD_LANGS.length)
+      ? window.BD_LANGS
+      : [
+        { code: 'ja', label: '日本語', segment: '', storagePrefix: 'baseballdecode-', formNote: '/form-note/', globals: {} },
+        { code: 'en', label: 'English', segment: 'en/', storagePrefix: 'baseballdecode-en-', formNote: '/form-note-en/', globals: { terms: 'BD_TERMS_EN', ui: 'BD_UI_STRINGS_EN', diagramLabels: 'BD_DIAGRAM_LABELS_EN' } }
+      ];
+    const UI_LANG_ENTRY = BD_LANGS.find(lang =>
+      lang.code === String(document.documentElement.lang || 'ja').slice(0, 2))
+      || BD_LANGS.find(lang => lang.code === 'ja') || BD_LANGS[0];
+    const UI_LANG = UI_LANG_ENTRY.code;
     const RAW_WORDS = (window.BD_TERMS || []).slice().sort((a, b) => {
       const pa = BD_TERM_PREFIXES.indexOf(String(a.id).split('-')[0]);
       const pb = BD_TERM_PREFIXES.indexOf(String(b.id).split('-')[0]);
@@ -11,21 +21,23 @@
       if (ra !== rb) return ra - rb;
       return String(a.id).localeCompare(String(b.id), 'en', { numeric: true });
     });
-    // 英語のページでは、訳がある語だけを出す。訳した項目だけを日本語の語に重ねる
+    // 日本語以外のページでは、訳がある語だけを出す。訳した項目だけを日本語の語に重ねる
     // （id・部門・役割・layer・図の種類・added は日本語のデータを使う）
-    const WORDS_DATA = UI_LANG === 'en'
+    const TRANSLATED_TERMS = UI_LANG === 'ja'
+      ? null : window[(UI_LANG_ENTRY.globals || {}).terms];
+    const WORDS_DATA = UI_LANG === 'ja'
       ? RAW_WORDS
-        .filter(w => window.BD_TERMS_EN && window.BD_TERMS_EN[w.id])
-        .map(w => Object.assign({}, w, window.BD_TERMS_EN[w.id]))
-      : RAW_WORDS;
+      : RAW_WORDS
+        .filter(w => TRANSLATED_TERMS && TRANSLATED_TERMS[w.id])
+        .map(w => Object.assign({}, w, TRANSLATED_TERMS[w.id]));
     // 部門のファイルが1つでも読めていないと一覧が欠けるため、そのときは知らせを出す
     const BD_DATA_OK = BD_TERM_PREFIXES.every(pref =>
       RAW_WORDS.some(w => String(w.id).startsWith(pref + '-')))
-      && (UI_LANG !== 'en' || WORDS_DATA.length > 0);
+      && (UI_LANG === 'ja' || WORDS_DATA.length > 0);
 
     // 画面の文言は対応表から取る（多言語化の土台。DUGOUTTOOLS.md §13）。
-    // 言語は入口ページの <html lang> で決める（en なら en、それ以外は ja）。
-    // UI_STRINGS にその言語が無いときは ja を使う。静的なHTMLの文言は data-i18n（aria-label は
+    // 言語は入口ページの <html lang> で決める（langs.js の一覧にある言語）。
+    // 日本語の文言はここに置き、ほかの言語は data/<言語>/ui.js に置く。静的なHTMLの文言は data-i18n（aria-label は
     // data-i18n-aria、placeholder は data-i18n-placeholder）で指定し、
     // 起動時に表の値で上書きする。HTMLには日本語を残すので、
     // JavaScriptが動かなくても日本語の文言は消えない。
@@ -159,137 +171,13 @@
         'progress.posTac': '守備位置・戦術',
         'progress.count': '{count} / {target}語',
         'footer.dataNote': '※見返すカード・今日の確認の印・絞り込みは、この端末のブラウザに保存し、外部のサーバーへは送りません。保存できなかったときは、画面でお知らせします。'
-      },
-      en: {
-        'common.all': 'All',
-        'common.closeAria': 'Close',
-        'common.safety': 'If your shoulder or elbow hurts or feels wrong, do not practice your form. Stop throwing and see a doctor.',
-        'common.pitchCountLink': 'Count your pitches (PitchCount) (Japanese only)',
-        'common.quotedTitle': '{title}',
-        'header.progressAria': 'See what is included',
-        'header.wordUnit': ' terms',
-        'header.help': 'How to use',
-        'header.lead': 'A baseball dictionary that turns coaching words into body movements and practice',
-        'tabs.navAria': 'Switch view',
-        'tabs.all': 'Find by word',
-        'tabs.symptom': 'Find by concern',
-        'tabs.pinned': 'Review',
-        'search.placeholder': 'Search by word (e.g. get low)',
-        'search.aria': 'Search by word',
-        'search.clear': 'Clear',
-        'filter.categoryAria': 'Category',
-        'category.bat': 'Hitting',
-        'category.pit': 'Pitching',
-        'category.fld': 'Fielding',
-        'category.run': 'Baserunning',
-        'category.pos': 'Positions',
-        'category.tac': 'Tactics',
-        'filter.toggle': 'Filter',
-        'filter.sortAria': 'Sort order',
-        'filter.sortNew': 'Newest first',
-        'filter.sortCategory': 'By category',
-        'filter.roleLabel': 'Your position',
-        'filter.commonRole': 'Also show hitting and running terms',
-        'filter.commonRoleOffChip': 'No hitting or running terms',
-        'role.pitcher': 'P',
-        'role.catcher': 'C',
-        'role.first': '1B',
-        'role.second': '2B',
-        'role.third': '3B',
-        'role.short': 'SS',
-        'role.left': 'LF',
-        'role.center': 'CF',
-        'role.right': 'RF',
-        'filter.layerLabel': 'Size of the topic',
-        'layer.L1': 'Basics',
-        'layer.L2': 'Situations & tactics',
-        'layer.L3': 'Single skills',
-        'filter.theoryOnly': 'Only cards with a then-and-now comparison',
-        'filter.theoryCount': '{count} terms',
-        'filter.theoryChip': 'Then-and-now comparison',
-        'filter.removeAria': 'Remove the {label} filter',
-        'symptom.heading': 'Choose a concern or a game situation',
-        'symptom.reset': 'Clear choice',
-        'symptom.lead': 'Choose one, and the related cards appear below. The filters from "Find by word" do not apply here.',
-        'symptom.toggleOpen': 'See all concerns and situations',
-        'symptom.toggleOpenCount': 'See all concerns and situations ({count})',
-        'symptom.toggleClose': 'Hide concerns and situations',
-        'pinned.heading': 'Review cards',
-        'pinned.lead': 'Cards you added with "Review". They are saved on this device.',
-        'pinned.resetChecks': 'Clear all of today\'s checks',
-        'pinned.coachSync': 'Put the review-card drills into a practice plan',
-        'loadError': 'The term data could not be loaded. Please reload the page where your connection is good.',
-        'empty.title': 'No cards matched your search',
-        'empty.desc': 'Try another word, or set the category and filters back to "All".',
-        'empty.showAll': 'Show all terms',
-        'empty.pinnedTitle': 'No review cards yet',
-        'empty.pinnedDesc': 'Tap "Review" on a card, and it will appear here.',
-        'status.pinned': 'Review cards: {count} terms',
-        'status.symptomSelected': 'Terms for "{symptom}": {count}',
-        'status.symptomAll': 'For all concerns and situations: {count} terms',
-        'status.showing': 'Showing {count} terms',
-        'card.new': 'New',
-        'card.checkAria': 'Today\'s check',
-        'card.openAria': 'Open "{title}"',
-        'card.checkedBadge': 'Checked today',
-        'card.unpinTitle': 'Remove from review cards',
-        'card.saved': 'Added',
-        'card.pin': 'Review',
-        'card.unpinAria': 'Remove from review cards',
-        'card.pinAria': 'Add to review cards',
-        'card.drillSummary': '{reps} | {goal}',
-        'toast.saved': 'Saved',
-        'toast.storageBroken': 'Saved data could not be read, so this page is showing the starting state. The old data was kept, not deleted.',
-        'toast.storageUnavailable': 'This device cannot save. Review cards will be gone when you close the page.',
-        'toast.storageSaveFailed': 'Could not save on this device. Review cards will be gone when you close the page.',
-        'toast.checkDone': 'Marked as checked today',
-        'toast.checksReset': 'Cleared all of today\'s checks',
-        'toast.pinned': 'Added to review cards',
-        'toast.unpinned': 'Removed from review cards',
-        'toast.coachSyncEmpty': 'No review cards yet. Open a card and tap "Review"',
-        'toast.coachSyncFirst6': 'Adding the first 6',
-        'modal.theoryBadge': 'Then-and-now comparison',
-        'modal.translationHeading': 'In one line',
-        'modal.diagramHeading': 'See the diagram',
-        'modal.whyHeading': 'Why it matters',
-        'modal.theoryHeading': 'Then and now',
-        'modal.theoryTraditional': 'Coaching then',
-        'modal.theoryModern': 'Thinking now',
-        'modal.theoryVerdictLabel': 'In short: ',
-        'modal.misconceptionHeading': 'Easy to get wrong',
-        'modal.drillHeading': 'Practice for today',
-        'modal.drillStepsHeading': 'Steps',
-        'modal.drillRepsLabel': 'How many',
-        'modal.drillGoalLabel': 'How to tell you have it',
-        'modal.coachSyncButton': 'Put into a practice plan (CoachSync)',
-        'modal.shareButton': 'Send this card',
-        'modal.shareUrlAria': 'URL of this card',
-        'modal.formNoteLink': 'Film and compare your form (FormNote)',
-        'modal.relatedHeading': 'Read together',
-        'modal.symptomsHeading': 'Concerns and situations for this term',
-        'modal.tapScorebookPrefix': 'How to keep score (TapScorebook): ',
-        'modal.pinSavedButton': 'In your review cards',
-        'modal.pinSaveButton': 'Add to review cards',
-        'modal.checkDoneButton': 'Checked today',
-        'modal.checkButton': 'Mark as checked today',
-        'play.sacrificeBunt': 'Sacrifice bunt',
-        'play.sacrificeFly': 'Sacrifice fly',
-        'play.doublePlay': 'Double play',
-        'play.stolenBase': 'Stolen base',
-        'play.wpVsPb': 'Wild pitch (WP) / passed ball (PB)',
-        'play.runnerOutOnBase': 'Picked off / caught stealing',
-        'share.headline': 'BaseballDecode: what "{title}" means, and how to practice it',
-        'share.copied': 'Copied the link',
-        'share.copyFailed': 'Could not copy the link. Please press and hold the URL to copy it',
-        'progress.aria': 'What is included',
-        'progress.heading': 'What is included (goals by category)',
-        'progress.lead': 'BaseballDecode has 6 categories: hitting, pitching, fielding, baserunning, positions, and tactics. With "Filter" you can also narrow by your position and the size of the topic (basics / situations & tactics / single skills). The English page has the same terms as the Japanese page.',
-        'progress.note': 'Filters (position and topic size), review cards, and today\'s check marks are saved in this device\'s browser and are not sent to any server.',
-        'progress.posTac': 'Positions & tactics',
-        'progress.count': '{count} / {target} terms',
-        'footer.dataNote': 'Review cards, today\'s check marks, and filters are saved in this device\'s browser and are not sent to any server. If saving fails, the page will tell you. The English text has not been checked by a native speaker yet.'
       }
     };
+    // 日本語以外の文言は data/<言語>/ui.js から読む。読みこめないときは空の表にし、
+    // t() が欠けとして記録して日本語の文を出す（今までと同じ動き）
+    if (UI_LANG !== 'ja') {
+      UI_STRINGS[UI_LANG] = window[(UI_LANG_ENTRY.globals || {}).ui] || {};
+    }
     // 対応表にない key を使ったら記録する（図の BD_DIAGRAM_MISSING_LABELS と
     // 同じ考え方。テストで空であることを確かめる）。画面には key をそのまま出す
     window.BD_UI_MISSING_STRINGS = [];
@@ -331,8 +219,8 @@
      * =========================================================================
      */
     // 日本語版の保存キーは今のまま。ほかの言語は baseballdecode-en- のように言語を入れ、
-    // 見返すカードなどは言語ごとに別に持つ（DUGOUTTOOLS.md §13）
-    const STORAGE_PREFIX = UI_LANG === 'en' ? 'baseballdecode-en-' : 'baseballdecode-';
+    // 見返すカードなどは言語ごとに別に持つ（DUGOUTTOOLS.md §13）。接頭辞は langs.js の一覧から取る
+    const STORAGE_PREFIX = UI_LANG_ENTRY.storagePrefix;
     const STORAGE_KEYS = {
       PINNED: STORAGE_PREFIX + 'pinned',
       CHECKED: STORAGE_PREFIX + 'checked',
@@ -361,13 +249,13 @@
 
     function initApp() {
       applyStaticStrings();
-      if (UI_LANG === 'en') {
-        // CoachSync と TapScorebook は日本語だけのアプリのため、英語のページでは出さない
+      if (UI_LANG !== 'ja') {
+        // CoachSync と TapScorebook は日本語だけのアプリのため、日本語以外のページでは出さない
         document.getElementById('pinned-coachsync-btn').classList.add('hidden');
         document.getElementById('modal-coachsync-btn').classList.add('hidden');
         document.getElementById('modal-tapscorebook-links').classList.add('hidden');
         const formNoteAnchor = document.querySelector('#modal-formnote-link a');
-        if (formNoteAnchor) formNoteAnchor.setAttribute('href', '/form-note-en/');
+        if (formNoteAnchor && UI_LANG_ENTRY.formNote) formNoteAnchor.setAttribute('href', UI_LANG_ENTRY.formNote);
       }
       if (!BD_DATA_OK) {
         // 語が0件、または部門のファイルが読めていないときは、空の一覧を出さず知らせを出す
@@ -850,10 +738,10 @@
       const drill = word.drill || {};
       return [
         word.title, word.translation,
-        UI_LANG === 'en' ? categoryLabel(word.category) : CATEGORY_NAMES[word.category],
+        UI_LANG !== 'ja' ? categoryLabel(word.category) : CATEGORY_NAMES[word.category],
         categoryLabel(word.category),
         ...(word.symptoms || []),
-        ...(word.roles || []).map(role => UI_LANG === 'en'
+        ...(word.roles || []).map(role => UI_LANG !== 'ja'
           ? (role === 'batter' ? 'batter runner coach' : t('role.' + role))
           : (ROLE_NAMES[role] || role)),
         ...(word.why || []), word.misconception,
@@ -898,7 +786,7 @@
     // 部品が読み込めないときは印を出さない
     function isNewWord(word) {
       // 「新」の印は日本語版だけ（足した日は日本語版の日付のため）
-      if (UI_LANG === 'en') return false;
+      if (UI_LANG !== 'ja') return false;
       const dateTime = window.DTDateTime;
       if (!dateTime || typeof dateTime.daysBetween !== 'function'
         || typeof dateTime.todayLocal !== 'function') return false;
@@ -1485,7 +1373,7 @@
       };
     }
     function openCoachSyncWithDrills(words) {
-      if (UI_LANG === 'en') return;
+      if (UI_LANG !== 'ja') return;
       const data = { v: 1, items: words.slice(0, 6).map(coachSyncItem) };
       location.href = '/CoachSync/#bd=' + encodeURIComponent(JSON.stringify(data));
     }
@@ -1561,7 +1449,7 @@
     async function shareCurrentCard() {
       const word = WORDS_DATA.find(w => w.id === state.currentModalWordId);
       if (!word) return;
-      const url = 'https://yatti3g-byte.github.io/BaseballDecode/' + (UI_LANG === 'en' ? 'en/' : '') + '#' + word.id;
+      const url = 'https://yatti3g-byte.github.io/BaseballDecode/' + (UI_LANG_ENTRY.segment || '') + '#' + word.id;
       const headline = t('share.headline', { title: word.title });
       const text = headline + '\n' + url;
       hideShareNote();
