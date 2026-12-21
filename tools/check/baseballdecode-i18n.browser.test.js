@@ -7,6 +7,8 @@
 // 言語ごとの決まりは下の LANG_RULES の表で持つ。言語を足すときは、
 // langs.js に1行足すのとあわせて、ここにもその言語の行を書く。
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { test } from "node:test";
 import { chromium } from "playwright";
 import { startServer } from "./server.mjs";
@@ -308,6 +310,62 @@ test("BaseballDecode translated pages save only under their own language keys", 
         assert.deepEqual(errors, []);
       } finally {
         await context.close();
+      }
+    }
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});
+
+// HTML の原文から meta の content を、最後の引用符まで読む。
+// content の中にまっすぐな " があると、ブラウザはそこで値を切ってしまうため、
+// 原文の全文と読みこんだ値が一致するかで、途中で切れていないことを確かめる。
+function metaContentsFromSource(file) {
+  const html = readFileSync(file, "utf8");
+  const out = {};
+  for (const tag of html.match(/<meta[^>]*>/g) || []) {
+    const key = tag.match(/(?:name|property)="([^"]+)"/);
+    const content = tag.match(/content="(.*)"\s*\/?>$/);
+    if (key && content && (key[1] === "description" || key[1] === "og:description")) {
+      out[key[1]] = content[1]
+        .replaceAll("&quot;", '"')
+        .replaceAll("&#39;", "'")
+        .replaceAll("&lt;", "<")
+        .replaceAll("&gt;", ">")
+        .replaceAll("&amp;", "&");
+    }
+  }
+  return out;
+}
+
+test("BaseballDecode pages keep description meta intact to the last word", async function () {
+  const server = await startServer(ROOT);
+  const origin = "http://127.0.0.1:" + server.address().port;
+  const browser = await chromium.launch();
+  try {
+    const { langs } = await readLangs(browser, origin);
+    for (const lang of langs) {
+      const pages = [
+        { file: lang.entry, path: "/BaseballDecode/" + lang.segment },
+        { file: lang.help, path: "/BaseballDecode/" + lang.segment + "help.html" }
+      ];
+      for (const { file, path } of pages) {
+        const expected = metaContentsFromSource(join(ROOT, "BaseballDecode", file));
+        assert.deepEqual(Object.keys(expected).sort(), ["description", "og:description"],
+          lang.code + " " + file + ": description の meta がそろっていません");
+        const { context, page, errors } = await newPage(browser, origin, path);
+        try {
+          assert.deepEqual(errors, []);
+          const actual = await page.evaluate(() => ({
+            description: document.querySelector('meta[name="description"]')?.content,
+            "og:description": document.querySelector('meta[property="og:description"]')?.content
+          }));
+          assert.deepEqual(actual, expected,
+            lang.code + " " + file + ": description が途中で切れています");
+        } finally {
+          await context.close();
+        }
       }
     }
   } finally {
