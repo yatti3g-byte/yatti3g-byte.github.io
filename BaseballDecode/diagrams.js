@@ -67,6 +67,10 @@
         'text.batArmsOk': 'ムチのように加速する',
         'text.batTopNg': '足と同時に手も前へ出る',
         'text.batTopOk': '後ろ肩の高さにグリップが残る',
+        'text.batWareNg': '手も一緒に前へ出る',
+        'text.batWareOk': '前足は前、手は残る',
+        'text.batWareFoot': '前足',
+        'text.batWareHands': '手',
         'text.pitElbowNg': '両肩の線より肘が下がる',
         'text.pitElbowOk': '両肩と肘が一直線に並ぶ',
         'text.pitOpenDir': '▲ 捕手方向',
@@ -275,6 +279,10 @@
         'text.batArmsOk': 'Speeds up like a whip',
         'text.batTopNg': 'Hands go forward with foot',
         'text.batTopOk': 'Hands stay at back shoulder',
+        'text.batWareNg': 'Hands go with the foot',
+        'text.batWareOk': 'Foot goes, hands stay',
+        'text.batWareFoot': 'Front foot',
+        'text.batWareHands': 'Hands',
         'text.pitElbowNg': 'Elbow below shoulder line',
         'text.pitElbowOk': 'Shoulders and elbow in line',
         'text.pitOpenDir': '▲ Catcher',
@@ -572,6 +580,44 @@
             <line x1="326" y1="64" x2="338" y2="34" stroke="#285C43" stroke-width="3"/>
             <line x1="280" y1="68" x2="326" y2="64" stroke="#285C43" stroke-dasharray="3 2" stroke-width="1.5"/>
             <text x="300" y="160" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.batTopOk')}</text>
+          `;
+          break;
+
+        case 'bat-ware':
+          inner = `
+            <line x1="20" y1="142" x2="180" y2="142" stroke="#88909C" stroke-width="1.5"/>
+            <line x1="220" y1="142" x2="380" y2="142" stroke="#88909C" stroke-width="1.5"/>
+            <!-- NG: 前足と手が一緒に前へ出る（右が投手方向） -->
+            <circle cx="104" cy="52" r="9" fill="#22252A"/>
+            <line x1="102" y1="62" x2="96" y2="100" stroke="#22252A" stroke-width="3"/>
+            <line x1="96" y1="100" x2="68" y2="142" stroke="#22252A" stroke-width="3"/>
+            <line x1="96" y1="100" x2="132" y2="142" stroke="#C93B3B" stroke-width="3.5"/>
+            <line x1="100" y1="70" x2="136" y2="72" stroke="#C93B3B" stroke-width="3"/>
+            <circle cx="138" cy="72" r="6" fill="#C93B3B"/>
+            <line x1="138" y1="72" x2="154" y2="40" stroke="#C93B3B" stroke-width="3"/>
+            <line x1="126" y1="130" x2="156" y2="130" stroke="#C93B3B" stroke-width="2.5"/>
+            <polygon points="156,126 164,130 156,134" fill="#C93B3B"/>
+            <text x="132" y="122" text-anchor="middle" fill="#C93B3B" font-size="9" font-weight="bold">${L('text.batWareFoot')}</text>
+            <line x1="116" y1="88" x2="146" y2="88" stroke="#C93B3B" stroke-width="2.5"/>
+            <polygon points="146,84 154,88 146,92" fill="#C93B3B"/>
+            <text x="124" y="82" text-anchor="middle" fill="#C93B3B" font-size="9" font-weight="bold">${L('text.batWareHands')}</text>
+            <text x="100" y="160" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.batWareNg')}</text>
+            <!-- OK: 前足は前へ、手は後ろに残る -->
+            <circle cx="300" cy="52" r="9" fill="#22252A"/>
+            <line x1="298" y1="62" x2="296" y2="100" stroke="#22252A" stroke-width="3"/>
+            <line x1="296" y1="100" x2="266" y2="142" stroke="#22252A" stroke-width="3"/>
+            <line x1="296" y1="100" x2="338" y2="142" stroke="#285C43" stroke-width="3.5"/>
+            <line x1="296" y1="70" x2="264" y2="66" stroke="#285C43" stroke-width="3"/>
+            <circle cx="262" cy="66" r="6" fill="#285C43"/>
+            <line x1="262" y1="66" x2="248" y2="36" stroke="#285C43" stroke-width="3"/>
+            <line x1="288" y1="66" x2="262" y2="66" stroke="#285C43" stroke-dasharray="3 2" stroke-width="1.5"/>
+            <line x1="326" y1="130" x2="356" y2="130" stroke="#285C43" stroke-width="2.5"/>
+            <polygon points="356,126 364,130 356,134" fill="#285C43"/>
+            <text x="334" y="122" text-anchor="middle" fill="#285C43" font-size="9" font-weight="bold">${L('text.batWareFoot')}</text>
+            <line x1="282" y1="86" x2="252" y2="86" stroke="#285C43" stroke-width="2.5"/>
+            <polygon points="252,82 244,86 252,90" fill="#285C43"/>
+            <text x="272" y="80" text-anchor="middle" fill="#285C43" font-size="9" font-weight="bold">${L('text.batWareHands')}</text>
+            <text x="300" y="160" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.batWareOk')}</text>
           `;
           break;
 
@@ -1875,7 +1921,7 @@ window.BD_DIAGRAM_TYPES = [
   'pit-fastball-path', 'pit-sinker-path',
   'pit-overhand-tilt', 'pit-underhand-tilt',
   'pos-third-cover', 'pos-catcher-backup', 'fld-outfield-fly',
-  'bat-bunt-direction', 'run-lead-2b3b', 'run-slide'
+  'bat-bunt-direction', 'run-lead-2b3b', 'run-slide', 'bat-ware'
 ];
 
 // 図の言葉の決まりに従う図の一覧（文字はすべて対応表 DIAGRAM_LABELS から取る）
@@ -1903,5 +1949,5 @@ window.BD_DIAGRAM_LABELED_TYPES = [
   'run-coach', 'tac-hitandrun', 'tac-pickoff-play', 'tac-3bcoach', 'run-1bcoach',
   'pit-quick', 'pit-balk', 'fld-catcher-block', 'fld-wholebody',
   'pit-shortarm', 'fld-framing', 'pit-rotation-terms',
-  'tac-count', 'pit-sweeper', 'tac-tunneling'
+  'tac-count', 'pit-sweeper', 'tac-tunneling', 'bat-ware'
 ];

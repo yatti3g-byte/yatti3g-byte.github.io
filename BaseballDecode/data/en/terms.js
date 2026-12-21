@@ -7,6 +7,7 @@ window.BD_TERMS_EN = {
     title: 'Your body opens up (Karada ga hiraku)',
     symptoms: ['Getting jammed inside', 'Many pulled ground balls', 'Cannot reach the outside pitch'],
     translation: 'Your belly button and chest turn to face the pitcher before your front foot (the foot toward the pitcher) lands.',
+    note: 'For the shape where your front foot goes forward while your hands stay back and pull against it, see "Separation: front foot goes, hands stay".',
     why: [
       '[Your power leaks away] It is like a towel coming untwisted before you wring it. The turn of your legs never reaches the bat, so you swing with your arms only and the ball does not carry.',
       '[The bat takes the long way around] Your front shoulder pulls back first, so your hands move away from your body and the bat comes from outside (a door swing). You get jammed inside and cannot reach outside.'
@@ -33,6 +34,7 @@ window.BD_TERMS_EN = {
     title: 'Lunging forward (Mae ni tsukkomu)',
     symptoms: ['Fooled by off-speed pitches', 'Nothing but pop flies', 'Timing never matches'],
     translation: 'As your front foot steps and lands, your head and hips drift toward the pitcher with it.',
+    note: 'When only your front foot goes forward and your hands stay back, that shape is "Separation: front foot goes, hands stay". Keep it apart from this mistake, where your head and whole body drift forward.',
     why: [
       '[The distance to the ball collapses] Your head moves forward, so the distance between your eyes and the ball shrinks fast. The pitch looks quicker and jams you.',
       '[You cannot adjust to off-speed pitches] Your weight has already fallen forward, so you cannot brake. A slow pitch makes you swing and miss, or hit a weak ground ball.'
@@ -75,6 +77,7 @@ window.BD_TERMS_EN = {
     title: 'Getting to the launch position (Toppu o tsukuru)',
     symptoms: ['Late on the pitch', 'The swing looks wavy', 'The ball does not carry'],
     translation: 'When your front foot lands, your hands are already pulled back to about back-shoulder height, near your back ear, ready to swing.',
+    note: 'The launch position is where your hands are at the moment your front foot lands. For the shape formed while your front foot goes forward and your hands stay back, see "Separation: front foot goes, hands stay".',
     why: [
       '[No room to speed up] If you start the swing without this position, the bat has a short distance to accelerate, and you are late on a fast pitch.',
       '[No timing to adjust] If your hands move forward at the same time as your front foot lands, there is no pause, and every pitch must be swung at with the same timing.'
@@ -2033,8 +2036,8 @@ window.BD_TERMS_EN = {
   'bat-011': {
     title: 'Hip-shoulder separation: hips turn first (Kotsuban no kirikae)',
     symptoms: ['You do not know how this differs from opening up', 'Your hips and shoulders turn together', 'You turn only your hips first and your upper body stays back too much'],
-    translation: 'Just before and after your front foot lands, your pelvis (your hips) starts to turn first, and your chest and shoulders follow a little later. The gap between where your hips and shoulders point is called separation. It does not mean twisting your hips hard. In Japanese coaching it is also called a twist gap or ware.',
-    note: 'For the chest opening before the front foot lands, see "Your body opens up".',
+    translation: 'Just before and after your front foot lands, your pelvis (your hips) starts to turn first, and your chest and shoulders follow a little later. The gap between where your hips and shoulders point is called separation. It does not mean twisting your hips hard. In Japanese coaching it is also called a twist gap.',
+    note: 'For the chest opening before the front foot lands, see "Your body opens up". The shape where your front foot and hands pull in opposite directions is "Separation: front foot goes, hands stay"; keep it apart from the timing gap between your hips and shoulders turning.',
     why: [
       '[The order passes the power] When your hips turn first and your chest, shoulders, arms, and bat follow in order, power from your legs reaches the bat more easily. For the whole order, see "Kinetic chain: power from the ground to the end".',
       '[The front foot landing is the signal] Your front foot catching the ground helps your hips turn. If the landing breaks down, your hips and shoulders turn together, or only your upper body stays back.',
@@ -2885,5 +2888,31 @@ window.BD_TERMS_EN = {
       reps: '8 scene cards',
       goal: 'Looking at the scene, players not in the game can decide their own job without hesitating. That is a pass.'
     }
+  },
+  'bat-017': {
+    title: 'Separation: front foot goes, hands stay (Ware)',
+    symptoms: ['Your hands move forward with your step', 'No stretch, so you are late', 'You pull your hands back too far to make separation'],
+    translation: 'As you stride with your front foot, your hands stay where they are, so your front foot and hands pull in opposite directions. Your body stretches like a rubber band and stores power for the swing. This is stride separation.',
+    note: '"Getting to the launch position" is where your hands are when your front foot lands, and "Hip-shoulder separation: hips turn first" is the timing gap between your hips and shoulders turning. For the mistake with no separation, where your head and whole body drift forward, see "Lunging forward". For your chest facing the pitcher before your front foot lands, see "Your body opens up".',
+    why: [
+      '[It creates stretch] While your front foot goes forward and your hands stay, the distance between your front shoulder and your hands opens, and your back stretches a little. Like a stretched rubber band coming back, it leads into the turn after landing.',
+      '[It creates a pause] Because your hands do not go forward with your foot, a short pause remains between landing and starting the swing. That makes it easier to change when you start, to match the speed of the pitch.',
+      '[Without it, your hands go too] If your front foot and hands move forward together, the stretch is gone and you tend to swing with your arms only. If your head drifts forward too, it becomes lunging.',
+      '[Do not make it too big] Pulling your hands far back or arching your back to make separation bigger delays the start of the swing and makes it cramped. If your shoulder or back feels wrong, stop the drill and talk to a coach.'
+    ],
+    misconception: 'Separation is not a move where you pull your hands backward. It is the shape left behind when your front foot goes forward and your hands stay where they are. Pulling only your hands back does not create the pull between your foot and hands.',
+    drill: {
+      name: 'Freeze at landing: check your separation',
+      steps: [
+        'Take your stance in front of a mirror, or where a video can film you from the side. Check that nobody is nearby.',
+        'Stride with your front foot as usual and stop at the moment it lands. Do not swing yet.',
+        'Look at whether the distance between your front shoulder and your hands has opened, and whether your hands went forward with your foot.',
+        'If your hands went forward, do it slowly again, thinking of sending only your front foot forward instead of pulling your hands back.',
+        'When the shape makes sense, hit off a tee at your normal effort and check that you can start the swing naturally after landing.'
+      ],
+      reps: '5 freezes at landing + 5 balls off a tee',
+      goal: 'At front-foot landing, the distance between your front shoulder and your hands has opened, and your head stays over the middle of your feet. That is a pass.'
+    },
+    diagramCaption: 'Seen from the side. Your front foot goes toward the pitcher and your hands stay back. The arrows point in opposite directions, and your front shoulder and hands pull against each other: that is separation.'
   }
 };
