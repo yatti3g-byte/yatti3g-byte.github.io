@@ -1,5 +1,5 @@
 // BaseballDecode 英語版（/BaseballDecode/en/）の確認。
-// 訳がある73語だけが出ること、日本語が画面に出ないこと（原語のローマ字かっこ書きを除く）、
+// 訳がある85語だけが出ること、日本語が画面に出ないこと（原語のローマ字かっこ書きを除く）、
 // 画面・図の言葉の欠けがないこと、保存が baseballdecode-en- だけに書かれて
 // 日本語版の保存が変わらないこと、関連する語が訳のない語へ行かないこと、
 // CoachSync・TapScorebook を出さず、PitchCount に (Japanese only) が付き、
@@ -12,7 +12,9 @@ import { startServer } from "./server.mjs";
 const ROOT = new URL("../../", import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1");
 const EN_IDS = ["bat-001", "bat-002", "bat-003", "bat-004", "bat-005", "bat-006",
   "bat-007", "bat-008", "bat-009", "bat-013", "bat-014", "bat-015", "bat-016",
-  "pit-001", "pit-002", "pit-003", "pit-004", "pit-005",
+  "pit-001", "pit-002", "pit-003", "pit-004", "pit-005", "pit-020", "pit-022",
+  "pit-023", "pit-024", "pit-025", "pit-026", "pit-027", "pit-028", "pit-029",
+  "pit-030", "pit-031", "pit-032",
   "fld-001", "fld-002", "fld-003", "fld-004", "fld-005", "fld-006", "fld-008",
   "fld-019", "fld-020",
   "run-001", "run-002", "run-003", "run-004", "run-005", "run-006", "run-007",
@@ -48,7 +50,7 @@ async function newPage(browser, origin, path, init) {
   return { context, page, errors };
 }
 
-test("BaseballDecode English page shows only the 73 translated terms, in English", async function () {
+test("BaseballDecode English page shows only the 85 translated terms, in English", async function () {
   const server = await startServer(ROOT);
   const origin = "http://127.0.0.1:" + server.address().port;
   const browser = await chromium.launch();
@@ -99,8 +101,8 @@ test("BaseballDecode English page shows only the 73 translated terms, in English
           return a ? a.getAttribute("href") : null;
         })()
       }));
-      assert.deepEqual(data.ids, [...EN_IDS].sort(), "英語版の語が73語と一致しません");
-      assert.equal(data.badge, "73");
+      assert.deepEqual(data.ids, [...EN_IDS].sort(), "英語版の語が85語と一致しません");
+      assert.equal(data.badge, "85");
       assert.deepEqual(data.uiKeysEn, data.uiKeysJa, "UI_STRINGS.en の key が ja とそろっていません");
       assert.deepEqual(data.diagramKeysEn, data.diagramKeysJa, "DIAGRAM_LABELS.en の key が ja とそろっていません");
       assert.equal(data.legend, "1 P · 2 C · 3 1B · 4 2B · 5 3B · 6 SS · 7 LF · 8 CF · 9 RF");
@@ -145,7 +147,7 @@ test("BaseballDecode English page shows only the 73 translated terms, in English
       assert.notEqual(data.seriesHere.tag, "A", "シリーズ一覧の自身がリンクになっています");
       assert.equal(data.seriesFormNote, "/form-note-en/");
 
-      // 73語すべての図と詳細を開いても、日本語と欠けが出ない
+      // 85語すべての図と詳細を開いても、日本語と欠けが出ない
       for (const id of EN_IDS) {
         await page.goto(origin + "/BaseballDecode/en/#" + id);
         await page.waitForTimeout(150);
