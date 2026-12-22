@@ -35,8 +35,7 @@ const LANG_RULES = {
     pitchCountNote: "(Japanese only)"
   },
   es: {
-    // まだ全語がそろっていない。全語そろったら complete: true にする
-    complete: false,
+    complete: true,
     titleRomaji: true,
     longVowelInRomaji: /(aa|ee|ii|oo|uu)/i,
     symptomForbidden: /\bdolor\b|\bmolestia\b/i,
