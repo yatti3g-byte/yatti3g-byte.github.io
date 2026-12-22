@@ -623,17 +623,17 @@ window.BD_TERMS_EN = {
     diagramCaption: 'When a throw comes to third base, the left fielder runs behind third base, on the line the throw travels. Stopping a wild throw can keep the runner from scoring.'
   },
   'pos-012': {
-    title: 'First baseman cutoff: throws from right-center and right field (Fasuto no kattoman)',
+    title: 'First baseman cutoff: throws from center, right-center, and right field (Fasuto no kattoman)',
     symptoms: ['You do not know how the first baseman takes the cutoff', 'Nobody takes the cutoff on a throw from right-center', 'Throws from right field do not reach home'],
-    translation: 'When a throw from right-center or right field heads home, the first baseman gets on the straight line between the outfielder and home plate, and on the call from the catcher, switches between "Cut!" (stop it at the cutoff) and "Let it go!" (let it through to home).',
+    translation: 'When a throw from center field, right-center, or right field heads home, the first baseman gets on the straight line between the outfielder and home plate, and on the call from the catcher, switches between "Cut!" (stop it at the cutoff) and "Let it go!" (let it through to home).',
     note: 'For cutoff basics, see "The cutoff play: cut it or let it through" and "The cutoff line: cut it or let it through".',
     why: [
-      '[When the first baseman takes it] On throws home from right-center or right field, the first baseman often takes the cutoff. The second baseman covers second base or runs behind the cutoff, so the first baseman on the line also guards against the batter-runner going to second.',
+      '[When the first baseman takes it] On throws home from center field, right-center, or right field, the first baseman often takes the cutoff. The second baseman covers second base or runs behind the cutoff, so the first baseman on the line also guards against the batter-runner going to second.',
       '[Stand on the straight line] The first baseman stands on the line between the outfielder and home plate and raises both hands so the outfielder can see them. They adjust the line with the calls from the catcher: "Right" and "Left". Getting too close to the outfielder makes the cutoff pointless, so keep some distance.',
       '[Cut or let go is the call from the catcher] The first baseman cannot see the runner well, so the decision follows the voice of the catcher. On "Let it go", they step aside and let the ball through. On "Cut", they catch it and throw to the next base, such as second base.',
       '[Sharing with first base] When the first baseman takes the cutoff, first base is empty (the second baseman often covers it). Share with everyone beforehand: this job is for stopping the runner at home, not for getting the out at first base.'
     ],
-    misconception: 'The first baseman is not always tied to first base. When a throw comes home, taking the cutoff is the job. The other way around, leaving the base when the out is at first base loses that out. Decide the job by the situation first.',
+    misconception: 'The first baseman is not always tied to first base. When a throw home comes from center field, right-center, or right field, taking the cutoff is the job. The other way around, leaving the base when the out is at first base loses that out. Decide the job by the situation first.',
     drill: {
       name: 'Situation cards: cutoff or base for the first baseman',
       steps: [
@@ -655,7 +655,7 @@ window.BD_TERMS_EN = {
     why: [
       '[Cover second base] On a grounder to the first-base side, or when the second baseman chases the ball, the shortstop goes to second base. In a double-play situation, decide the split with the second baseman before the pitch.',
       '[Cover third base] When the third baseman chases the ball, or comes in for a bunt, the shortstop runs around to third base. This keeps someone there to take a throw to third.',
-      '[Cutoff] On a throw from left-center or left field to third base, the shortstop gets on the straight line between the outfielder and third base. On a throw home, the third baseman often takes the cutoff and the shortstop covers the empty third base. Cut or let go follows the voice of the third baseman or catcher, who can see behind. Team rules may change this, so check beforehand.',
+      '[Cutoff] On a throw from left-center or left field to third base, the shortstop gets on the straight line between the outfielder and third base. On a throw home from left field or left-center, the third baseman often takes the cutoff and the shortstop covers the empty third base. Cut or let go follows the voice of the third baseman or catcher, who can see behind. Team rules may change this, so check beforehand.',
       '[Sharing jobs with the second baseman] Which of the shortstop and second baseman covers second base depends on the hit direction. Call out your job so both do not run to second base, and both do not leave it.'
     ],
     misconception: 'The shortstop’s job is not only chasing balls in the hole. When the ball is hit the other way, covering second base or taking the cutoff is the job. The other way around, if the shortstop also chases the ball while the third baseman has come in, third base is empty.',
@@ -781,7 +781,7 @@ window.BD_TERMS_EN = {
       '[Cutoff on a throw home] On a throw home from left field or left-center, the third baseman gets on the straight line between the outfielder and home plate. The shortstop covers the empty third base. From center field, right-center, or right field, the first baseman often takes the cutoff, and then the third baseman stays at third base. Team rules may change this, so check beforehand. Cut or let go follows the voice of the catcher.',
       '[When a throw comes to third base] On a throw to third base from left field or left-center, the shortstop takes the cutoff and the third baseman takes it at third base. Get to the base a little before the throw arrives, set up on the infield side of the base (the fair side), and do not block the runner’s path.',
       '[After coming in for a bunt] When the third baseman comes in to field a bunt, third base is empty. If the runner from second is going to third, the shortstop often covers third. If no runner is coming to third, the shortstop covers second base. Who covers third depends on the runners and the defensive shape, so check your team rules beforehand.',
-      '[Move as a pair with the shortstop] On a throw home, the third baseman takes the cutoff and the shortstop covers third. On a throw to third, the shortstop takes the cutoff and the third baseman covers third. They work as a pair. Call out your job so both do not go to the cutoff, and both do not stay at the base.'
+      '[Move as a pair with the shortstop] On a throw home from left field or left-center, the third baseman takes the cutoff and the shortstop covers third. On a throw to third, the shortstop takes the cutoff and the third baseman covers third. They work as a pair. Call out your job so both do not go to the cutoff, and both do not stay at the base.'
     ],
     misconception: 'The third baseman is not always tied to third base. On a throw home from left field or left-center, taking the cutoff is the job. The other way around, if the third baseman also goes to the cutoff when a throw is coming to third base, third base is empty. Decide the job by where the throw goes, first.',
     drill: {

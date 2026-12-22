@@ -624,17 +624,17 @@ window.BD_TERMS_ES = {
     diagramCaption: 'Cuando viene un tiro a tercera, el jardinero izquierdo corre detrás de tercera, en la línea que sigue el tiro. Si para un tiro desviado, puede evitar que el corredor anote.'
   },
   'pos-012': {
-    title: 'Primera base como cortador: tiros desde el callejón entre central y derecho y desde el jardín derecho (Fasuto no kattoman)',
+    title: 'Primera base como cortador: tiros desde el jardín central, el callejón entre central y derecho y el jardín derecho (Fasuto no kattoman)',
     symptoms: ['No sabes cómo entra primera base de cortador', 'Nadie entra de cortador en el tiro desde el callejón entre central y derecho', 'El tiro desde el jardín derecho no llega a home'],
-    translation: 'Cuando un tiro desde el callejón entre central y derecho o desde el jardín derecho va hacia home, primera base se pone en la línea recta entre el jardinero y home, y con la voz del receptor cambia entre “¡Corta!” (pararlo en el corte) y “¡Déjala pasar!” (dejarlo seguir hasta home).',
+    translation: 'Cuando un tiro desde el jardín central, el callejón entre central y derecho o el jardín derecho va hacia home, primera base se pone en la línea recta entre el jardinero y home, y con la voz del receptor cambia entre “¡Corta!” (pararlo en el corte) y “¡Déjala pasar!” (dejarlo seguir hasta home).',
     note: 'Para lo básico del cortador, mira “La jugada del cortador: cortarla o dejarla pasar” y “El sistema del cortador en línea recta: cortarla o dejarla pasar”.',
     why: [
-      '[Cuándo entra primera base] En los tiros a home desde el callejón entre central y derecho o desde el jardín derecho, primera base entra de cortador muchas veces. Segunda base cubre segunda o corre detrás del cortador, así que con primera base en la línea también se cuida que el bateador-corredor no avance a segunda.',
+      '[Cuándo entra primera base] En los tiros a home desde el jardín central, el callejón entre central y derecho o el jardín derecho, primera base entra de cortador muchas veces. Segunda base cubre segunda o corre detrás del cortador, así que con primera base en la línea también se cuida que el bateador-corredor no avance a segunda.',
       '[Párate en la línea recta] Primera base se para en la línea recta entre el jardinero y home y levanta las dos manos para que el jardinero vea dónde está. Ajusta la línea con las voces del receptor: “¡Derecha!” “¡Izquierda!” Si te acercas demasiado al jardinero, el cortador ya no sirve, así que guarda la distancia.',
       '[Cortarla o dejarla pasar lo decide la voz del receptor] Primera base no ve bien dónde va el corredor, así que la decisión sigue la voz del receptor. Con “¡Déjala pasar!”, se quita del camino y deja pasar la bola. Con “¡Corta!”, la atrapa y tira a la base siguiente, como segunda.',
       '[El reparto con la primera base] Cuando primera base entra de cortador, la primera base queda libre (muchas veces entra segunda base). Compártelo con todo el equipo desde antes: este trabajo es para parar al corredor en home, no para sacar el out en primera.'
     ],
-    misconception: 'Primera base no siempre tiene que estar junto a la primera base. Cuando viene un tiro a home, su trabajo es entrar de cortador. Al revés, si deja la base en una jugada de out en primera, ese out se pierde. Decide el trabajo según la situación, desde antes.',
+    misconception: 'Primera base no siempre tiene que estar junto a la primera base. Cuando viene un tiro a home desde el jardín central, el callejón entre central y derecho o el jardín derecho, su trabajo es entrar de cortador. Al revés, si deja la base en una jugada de out en primera, ese out se pierde. Decide el trabajo según la situación, desde antes.',
     drill: {
       name: 'Tarjetas de situación: ¿primera base va de cortador o a la base?',
       steps: [
@@ -727,7 +727,7 @@ window.BD_TERMS_ES = {
     title: 'La cobertura del jardinero central y el trabajo en equipo en los jardines (Senta no kaba to gaiya no renkei)',
     symptoms: ['No sabes cómo cubre el jardinero central', 'Los jardineros casi chocan en los callejones', 'No hay nadie cuando un tiro a segunda base se desvía'],
     translation: 'El jardinero central corre detrás de los jardineros de los dos lados, se pone detrás del tiro a segunda base para respaldar y, con su voz, iguala la profundidad de todos los jardines y decide quién atrapa la bola.',
-    note: 'Para el trabajo del jardinero izquierdo y del jardinero derecho, mira “Cobertura y respaldo del jardinero izquierdo” y “Cobertura y respaldo del jardinero derecho”.',
+    note: 'Para las decisiones sobre la profundidad de los jardines, mira “La profundidad de los jardines y jugar cerca”. Para el trabajo del jardinero izquierdo y del jardinero derecho, mira “Cobertura y respaldo del jardinero izquierdo” y “Cobertura y respaldo del jardinero derecho”.',
     why: [
       '[Corre detrás de los dos lados] En una bola al callejón entre izquierdo y central o al callejón entre central y derecho, corre detrás de quien la atrapa y frena el avance siguiente si la bola se pasa. Cuando la atrapas tú, canta la bola temprano y fuerte para avisar que es tuya.',
       '[Detrás del tiro a segunda base] Cuando la bola va a segunda base en un robo o en un tiro desde el cuadro, el jardinero central se mueve a la extensión de la línea del tiro, detrás de segunda. Si frena un tiro desviado, puede evitar que el corredor avance a tercera.',
@@ -777,12 +777,12 @@ window.BD_TERMS_ES = {
     title: 'La cobertura de tercera base: tercera, cortador a home y después del toque (Sado no kaba)',
     symptoms: ['No sabes cómo cubre tercera base', 'Nadie entra de cortador en el tiro de regreso desde el callejón entre izquierdo y central', 'La tercera base queda libre después de una jugada de toque'],
     translation: 'Cuando tercera base no es quien fildea la bola, cambia según la situación: entra de cortador en el tiro de regreso a home desde el jardín izquierdo o el callejón entre izquierdo y central, cubre la tercera base y se prepara para el hueco de tercera después de salir al frente por un toque.',
-    note: 'Para el lado del campocorto en este reparto, mira también “Cobertura del campocorto: segunda, tercera y cortador”.',
+    note: 'Para todo el cuadro en un elevado a los jardines, mira “El cuadro en un elevado a los jardines”. Para el lado del campocorto en este reparto, mira también “Cobertura del campocorto: segunda, tercera y cortador”.',
     why: [
       '[Cortador en el tiro de regreso a home] Cuando el tiro de regreso a home viene del jardín izquierdo o del callejón entre izquierdo y central, tercera base se pone en la línea recta entre el jardinero y home. El campocorto cubre la tercera base que queda libre. Desde el jardín central, el callejón entre central y derecho o el jardín derecho, primera base suele entrar de cortador, y en ese caso tercera base se queda en tercera. Las reglas de tu equipo pueden cambiar esto, así que revísenlo antes. Cortarla o dejarla pasar sigue la voz del receptor.',
       '[Cuando el tiro de regreso va a tercera] Cuando el tiro de regreso a tercera viene del jardín izquierdo o del callejón entre izquierdo y central, el campocorto entra de cortador y tercera base lo recibe en la tercera base. Entra a la base un poco antes de que llegue el tiro, ponte del lado del cuadro de la base (el lado de terreno bueno) y no bloquees el camino del corredor.',
       '[Después de salir al frente por un toque] Cuando tercera base sale al frente a fildear un toque, la tercera base queda libre. Si el corredor de segunda va a avanzar a tercera, el campocorto suele cubrir tercera. Si ningún corredor va a tercera, el campocorto cubre segunda. Quién cubre tercera depende de los corredores y de la forma de defender, así que revisa antes las reglas de tu equipo.',
-      '[Muévete en pareja con el campocorto] En el tiro a home, tercera base entra de cortador y el campocorto cubre tercera. En el tiro a tercera, el campocorto entra de cortador y tercera base cubre tercera. Trabajan en pareja. Digan su trabajo en voz alta para que no entren los dos de cortador ni se queden los dos en la base.'
+      '[Muévete en pareja con el campocorto] En el tiro a home desde el jardín izquierdo o el callejón entre izquierdo y central, tercera base entra de cortador y el campocorto cubre tercera. En el tiro a tercera, el campocorto entra de cortador y tercera base cubre tercera. Trabajan en pareja. Digan su trabajo en voz alta para que no entren los dos de cortador ni se queden los dos en la base.'
     ],
     misconception: 'Tercera base no siempre se queda en la tercera base. En el tiro de regreso a home desde el jardín izquierdo o el callejón entre izquierdo y central, entrar de cortador es su trabajo. Al revés, si tercera base también sale de cortador cuando el tiro viene a tercera, la tercera base queda libre. Decidan primero el trabajo según la base a la que va el tiro.',
     drill: {
@@ -827,7 +827,7 @@ window.BD_TERMS_ES = {
     title: 'Cómo atrapar elevados en los jardines (Gaiya no furai no torikata)',
     symptoms: ['Tu primer paso llega tarde en un elevado a los jardines', 'Retrocedes de frente y se te cae el elevado', 'Los jardineros cantan la bola a la vez y casi chocan'],
     translation: 'En un elevado a los jardines, gira con un primer paso que abre tu cuerpo hacia la bola (drop step, el paso de caída), no retrocedas de frente y corre derecho al punto donde va a caer la bola para atraparla. En una bola lejana, aparta la vista una vez, corre y vuelve a buscar la bola al final.',
-    note: 'Para la cobertura del jardinero central y el trabajo con la voz, mira “La cobertura del jardinero central y el trabajo en equipo en los jardines”.',
+    note: 'Para la profundidad y las posiciones de los jardines, mira “La profundidad de los jardines y jugar cerca”. Para la cobertura del jardinero central y el trabajo con la voz, mira “La cobertura del jardinero central y el trabajo en equipo en los jardines”.',
     why: [
       '[Abre tu cuerpo con el primer paso] En una bola sobre tu cabeza o detrás de ti, echa hacia atrás el pie del lado hacia donde va la bola y abre tu cuerpo (drop step), ponte de lado y sal corriendo. Retroceder de frente es lento, y los pies se te pueden enredar y hacerte caer. En una bola al frente, corre derecho hacia adelante.',
       '[En una bola lejana, aparta la vista] Cuando el punto de caída está lejos, no sigas mirando la bola caminando de lado. Aparta la vista una vez y corre derecho hacia donde va a caer. Al acercarte, vuelve a buscar la bola y ajusta tu lugar en los últimos pasos. Antes de apartar la vista, calcula la dirección y la distancia.',
@@ -852,7 +852,7 @@ window.BD_TERMS_ES = {
     title: 'El tiro de regreso desde los jardines con crow hop (Gaiya no henkyu)',
     symptoms: ['Tu impulso no llega al tiro desde los jardines', 'Te paras después de atraparla y luego tiras, y el tiro de regreso llega tarde', 'Los tiros altos, en arco, no pasan por el cortador'],
     translation: 'Después de atrapar la bola en los jardines, usa un salto pequeño que lleva tu pie de atrás (el pie del lado de tirar) hacia adelante (crow hop, el salto antes de tirar) para llevar el impulso de tu carrera al tiro sin pararte. Tira bajo y fuerte, por el cortador.',
-    note: 'Para la línea recta del cortador y cortarla o dejarla pasar, mira “El sistema del cortador en línea recta: cortarla o dejarla pasar” y “La jugada del cortador: cortarla o dejarla pasar”.',
+    note: 'Para elegir a dónde tirar, mira “A dónde tirar desde los jardines con corredor en segunda”. Para la línea recta del cortador y cortarla o dejarla pasar, mira “El sistema del cortador en línea recta: cortarla o dejarla pasar” y “La jugada del cortador: cortarla o dejarla pasar”.',
     why: [
       '[No frenes tu impulso] Sigue avanzando con la atrapada y, con un salto pequeño que lleva tu pie de atrás (el pie del lado de tirar) hacia adelante, alinea tu cuerpo con el blanco. Pararte y tirar de nuevo pierde tiempo e impulso. No hace falta saltar grande. Hazlo pequeño y bajo.',
       '[Tira bajo, por el cortador] No tires alto, en arco. Haz un tiro bajo que pase sobre la cabeza del cortador. Una altura en la que el cortador puede elegir cortarla o dejarla pasar es la medida. El blanco es la línea recta del cortador, más que la base misma.',
@@ -871,5 +871,295 @@ window.BD_TERMS_ES = {
       reps: '6 veces',
       goal: 'No frenes tu impulso y devuelve la bola con precisión a la altura del pecho de la persona que hace de cortador. Eso es OK.'
     }
+  },
+  'pos-002': {
+    title: 'El cuadro a media distancia: el objetivo y el riesgo (Chukan shubi)',
+    symptoms: ['No sabes cómo defender con un out y corredor en tercera', 'Con el cuadro adentro, la bola te pasa por encima de la cabeza', 'Desde tu posición normal no alcanzas a tirar a home y te hacen una carrera'],
+    translation: 'Sobre todo con un out y corredor en tercera (o las bases llenas), los jugadores de cuadro se ponen justo a mitad de camino entre la posición normal y el cuadro adentro, unos 3 o 4 metros delante de la posición normal. Si el rodado es fuerte, tiran a home; si es suave, no fuerzan y sacan el out en primera. Es una forma equilibrada de defender.',
+    why: [
+      '[Todo el cuadro adentro es demasiado riesgoso] Si todo el mundo sale hasta el borde de la grama (cuadro adentro al extremo), un batazo un poco fuerte pasa antes de que nadie reaccione. Se va entre tercera y el campocorto o entre primera y segunda, y viene una entrada grande.',
+      '[Al inicio y a mitad del juego, una carrera suele estar bien] De la primera a la quinta entrada, con el juego empatado o por una carrera, dar una carrera pero sumar un out y frenar la entrada grande gana más seguido. El cuadro adentro al extremo se guarda para el final, cuando el rival puede dejarte en el terreno.'
+    ],
+    misconception: 'Lo peor es estar a media distancia y, cuando sale el batazo, entrar en pánico y tirar a home sin equilibrio. Decide antes del batazo: solo el rodado fuerte de frente va a home; lo demás va a primera (o al doble play) sin dudar.',
+    drill: {
+      name: 'Simulación de lectura: un out, corredor en tercera',
+      steps: [
+        'Los cuatro jugadores de cuadro se ponen 3 o 4 pasos grandes delante de la posición normal (el lugar a media distancia).',
+        'Antes del batazo, díganlo en voz alta: “¡Rodado fuerte de frente: a home! ¡Hacia un lado: a primera (o doble play por segunda)!”',
+        'Reciban fungos al azar: rodado fuerte de frente, rodado entre tercera y el campocorto, y rodado suave que apenas rueda. Cambien el blanco del tiro sin dudar.'
+      ],
+      reps: '10 bolas en cada posición',
+      goal: 'Sin dudar en el momento de fildearla: a home si viene de frente, y un tiro preciso a primera si viene de lado. Eso es OK.'
+    },
+    diagramCaption: '[Un out, corredor en tercera] Ponte 3 o 4 metros delante de la posición normal (a media distancia). Tira a home solo con el batazo fuerte de frente; con el batazo de lado, saca el out seguro en primera.'
+  },
+  'pos-004': {
+    title: 'La profundidad de los jardines y jugar cerca (Gaiya no fukasa to zenshin shubi)',
+    symptoms: ['La bola pasa por encima de la cabeza de los jardineros con facilidad', 'Con un sencillo, el corredor de primera llega hasta tercera', 'Te hacen carreras con el pisa y corre'],
+    translation: 'Es la medida para decidir, según la fuerza del bateador, la entrada, el marcador y dónde están los corredores, si los jardineros juegan profundo (cuidando el extrabase) o cerca (frenando el avance y la carrera en un sencillo).',
+    why: [
+      '[La regla grande: si te pasa por encima, se acabó] Un hit por el cuadro se para en primera, pero la bola que pasa por encima de la cabeza de un jardinero se vuelve doble o triple y las carreras entran de una vez. La base es: si dudas, juega profundo (sin dobles).',
+      '[Dos excepciones para jugar cerca] Acércate con decisión solo en dos casos: al final, con el juego empatado o por una carrera, dos outs y corredor en segunda (un sencillo deja en el terreno o da la ventaja), y con un out y corredor en tercera, cuando un elevado cercano te deja sacar out en home en el pisa y corre.'
+    ],
+    theoryCompare: {
+      traditional: 'Antes se enseñaba mucho: los jardineros siempre salen al frente a toda velocidad y la atrapan de un bote; jugar profundo es defender con miedo.',
+      modern: 'Los datos dicen que las bolas que pasan por encima de la cabeza de los jardineros (los extrabases) son la mayor causa de carreras. En el béisbol de hoy, fuera de los casos de una carrera al final, la regla es jugar profundo, quitar el extrabase y aceptar el sencillo (defensa sin dobles).',
+      verdict: 'Al inicio y a mitad del juego, juega profundo y frena el extrabase. Cambia a jugar cerca solo cuando la próxima carrera decide el juego, como al final con dos outs y corredor en segunda, o con un out y corredor en tercera.'
+    },
+    misconception: 'Cuando los jardineros juegan cerca, correr hacia atrás mirando al frente es muy difícil. Jugar cerca es aceptar: si la bola te pasa por encima, ya no la alcanzas, y a cambio atrapas sin bote la línea que viene por delante. Hace falta esa decisión.',
+    drill: {
+      name: 'Los tres jardineros: cantar la profundidad según la entrada y los outs',
+      steps: [
+        'Al empezar la entrada, y en el momento en que se embasa un corredor, el jardinero central lleva la voz y llama al izquierdo y al derecho.',
+        'Compartan el plan en voz alta: “¡Dos outs, corredor en segunda, con un sencillo entra la carrera: 3 pasos hacia adelante!” “¡Al final con ventaja, cuida el extrabase: hacia atrás!”',
+        'Cuando sale el batazo, los dos jardineros que no la atrapan corren siempre detrás de la bola, de respaldo.'
+      ],
+      reps: 'Cada lanzamiento en práctica tipo juego y en fungo por posiciones',
+      goal: 'Los tres jardineros no quedan a profundidades distintas y se mueven hacia adelante y hacia atrás con un solo plan. Eso es OK.'
+    },
+    diagramCaption: '[Cambio de profundidad en los jardines] Normalmente, y con ventaja, juega profundo y frena el extrabase y la bola por encima de tu cabeza. Juega cerca solo en los casos de una carrera, como al final con dos outs y corredor en segunda, o con un out y corredor en tercera.'
+  },
+  'pos-008': {
+    title: 'La orden de cuadro adentro: entrar, no entrar o a media distancia (Zenshin shubi no shiji)',
+    symptoms: ['No puedes decidir si poner el cuadro adentro', 'No sabes quién da la orden de cuadro adentro', 'Con un out y corredor en tercera, no puedes decidir si el cuadro entra'],
+    translation: 'Mira el marcador, la entrada, la cuenta de outs, al bateador y la forma de los lanzamientos, y decide antes del lanzamiento si el cuadro entra, se queda atrás o se pone a media distancia. El receptor o la banca pasa la orden a todo el cuadro.',
+    note: '',
+    why: [
+      '[Cuándo entrar] Con un out y corredor en tercera, o las bases llenas, cuando quieres fildear el rodado y sacar out en home. Al final, con el juego empatado o por una carrera, cuando no puedes dar ni una carrera; cuando el bateador es débil o saca muchos rodados; y cuando el lanzador hace que le bateen rodados con facilidad, las razones para entrar se hacen más fuertes.',
+      '[Cuándo quedarse atrás] Al inicio del juego, o con ventaja en el marcador, un out va antes que una carrera. Con dos outs, contra un bateador fuerte que puede darle duro, y cuando el doble play va primero, la posición normal suele ser mejor. Si los tiros del cuadro a home no son seguros, o el terreno está mojado y los botes se leen mal, no fuerces el cuadro adentro.',
+      '[Si dudas, a media distancia] Cuando no puedes decidir entre entrar o quedarte atrás, a media distancia entre la posición normal y el cuadro adentro también es una opción. Decide que solo el rodado fuerte de frente va a home, y el de lado va a primera. Así es menos probable una entrada grande.',
+      '[Decide también cómo pasar la orden] Antes del lanzamiento, pásala a todo el cuadro con la voz y la seña. Decide también el orden de los tiros, como: home primero, primera si home no sale. La orden de entrar puede venir de la banca, no solo del receptor, así que decidan en equipo cómo se da la seña.'
+    ],
+    misconception: 'Si entra todo el mundo cada vez que hay corredor en tercera, los rodados fuertes pasan por el cuadro y una carrera se vuelve una entrada grande. Jugar adentro es un cambio: paras una carrera y abres los huecos para los hits. Mira el marcador y la entrada, y decide primero cuánto pesa esa carrera.',
+    drill: {
+      name: 'Tarjetas de situación: entrar, no entrar o a media distancia',
+      steps: [
+        'Prepara 8 tarjetas de situación con la entrada, el marcador, la cuenta de outs, los corredores y la fuerza del bateador.',
+        'Quien da la orden (quien hace de receptor o de banca) lee una tarjeta y dice la decisión en voz alta: entrar, no entrar o a media distancia.',
+        'Quienes hacen de cuadro caminan hasta esa profundidad y dicen el blanco del tiro, como: home primero, primera si home no sale.',
+        'Al revisar las respuestas, confirmen en grupo qué fue primero: parar una carrera o sacar un out.'
+      ],
+      reps: '8 tarjetas de situación',
+      goal: 'Decide la forma y el blanco del tiro antes del lanzamiento, pasa la orden, y todo el cuadro se para con un solo plan. Eso es OK.'
+    }
+  },
+  'pos-009': {
+    title: 'La profundidad de los jardines cuando el cuadro está adentro (Naiya ga zenshin shubi no toki no gaiya)',
+    symptoms: ['No sabes qué hacen los jardines cuando el cuadro está adentro', 'No sabes cómo responder a la bola que pasa por encima del cuadro', 'No sabes quién entra de cortador en el tiro a home desde los jardines'],
+    translation: 'La profundidad de los jardines se decide aparte del cuadro, según si hay corredor en segunda y la cuenta de outs. El corredor de tercera anota con un sencillo sin importar qué tan profundo jueguen los jardines, así que las razones para acercarse son dos: atrapar el elevado cercano y que el corredor de segunda no anote con un sencillo.',
+    note: 'Para la decisión general sobre la profundidad de los jardines, mira “La profundidad de los jardines y jugar cerca”.',
+    why: [
+      '[Dos razones para acercarse] Con cero o un out, acércate lo suficiente para atrapar el elevado cercano o el bloop (el elevado corto que cae entre el cuadro y los jardines) y sacar out, y para tirar a home en el pisa y corre. Si también hay corredor en segunda, acércate para que ese corredor tampoco anote con un sencillo. Con solo corredor en tercera, la carrera del sencillo no se para aunque los jardines se acerquen, así que acércate solo un poco.',
+      '[Bolas por encima del cuadro y por los huecos] Cuando el cuadro entra, más bolas pasan por encima de su cabeza y por los huecos de los lados. Los jardineros van derecho a la bola, la atrapan temprano y ponen primero parar a los corredores en la base siguiente. Quienes no la atrapan corren a cubrir detrás del blanco del tiro.',
+      '[El tiro a home y el cortador] En el tiro a home desde los jardines, el cortador se pone en la línea recta entre el jardinero y home. La voz del receptor decide: cortarla (pararla en el cortador) o dejarla pasar (hasta home). Por eso el jardinero tira bajo y derecho, por encima de la cabeza del cortador.',
+      '[Alinea la profundidad entre los tres] Si el jardinero izquierdo, el central y el derecho se paran a profundidades distintas, las bolas pasan más fácil por los callejones. Alinea la profundidad con la orden del receptor o la voz del jardinero central. Cuando cambian la cuenta de outs o los corredores, decide la profundidad otra vez según el corredor de segunda y la cuenta de outs, no según la forma del cuadro.'
+    ],
+    misconception: 'No lo decidas así: el cuadro entra, entonces los jardines también. El corredor de tercera anota con un sencillo, así que acercar los jardines no para esa carrera. Acércate cuando quieres atrapar el elevado cercano y cuando quieres parar al corredor de segunda. La bola que te pasa por encima se vuelve extrabase, así que contra un bateador fuerte acércate solo un poco.',
+    drill: {
+      name: 'Tarjetas de situación: la profundidad de los jardines según el corredor de segunda y los outs',
+      steps: [
+        'Prepara tarjetas de situación con la forma del cuadro (adentro, a media distancia, posición normal), la entrada, el marcador, la cuenta de outs y los corredores.',
+        'Quien hace de receptor pasa la forma del cuadro, y los tres jardineros caminan hasta la profundidad que decidieron según el corredor de segunda y la cuenta de outs.',
+        'Imagina una bola por encima de la cabeza del cuadro y di los trabajos en voz alta: quién la atrapa, quién entra de cortador y quién cubre detrás.',
+        'En las tarjetas donde cambian la cuenta de outs o los corredores, revisa que la profundidad de los jardines se decida otra vez.'
+      ],
+      reps: '6 tarjetas de situación',
+      goal: 'Mira el corredor de segunda y la cuenta de outs, y los tres jardineros deciden su profundidad y sus trabajos en el tiro. Eso es OK.'
+    }
+  },
+  'pos-018': {
+    title: 'Las posiciones del cuadro con corredor en segunda (Nirui sosha no toki no naiya no ichi)',
+    symptoms: ['Con corredor en segunda, no sabes dónde se para el cuadro', 'Los rodados dejan avanzar al corredor de segunda a tercera', 'Los sencillos dejan anotar al corredor de segunda'],
+    translation: 'Con solo corredor en segunda, el cuadro no entra todo como con corredor en tercera. La posición normal es la base, y el cuadro detiene la bola. Las posiciones que evitan que un sencillo anote la carrera se hacen sobre todo acercando los jardines.',
+    note: 'Para por qué y cuánto se acercan los jardines, mira “La profundidad de los jardines cuando el cuadro está adentro”.',
+    why: [
+      '[Cero o un out: para el avance] En un rodado hacia el lado de tercera, tercera base y el campocorto detienen la bola por delante, miran la salida del corredor de segunda y después tiran a primera. En un rodado hacia el lado de primera, el corredor de segunda avanza a tercera con facilidad, así que primero saca out al bateador, y no dejes que un tiro forzado a tercera avance al corredor todavía más.',
+      '[El centro del cuadro no se pega a la base] Sin corredor en primera, primera base deja la base y abre su alcance. Segunda base y el campocorto se mueven un poco hacia segunda y miran el despegue, pero esperar sobre la base deja pasar las bolas de los dos lados. Entra a cubrir el tiro de pickoff solo cuando hay seña.',
+      '[Dos outs: saca out al bateador] Con dos outs, un rodado tirado a primera para el out cierra la entrada. En vez de entrar y cerrar tu alcance, juega en tu posición normal o un poco profundo, ponte de frente a la bola y tira seguro a primera. Que el corredor de segunda anote o no con un sencillo lo paran la profundidad de los jardines y el tiro de regreso.',
+      '[El cuadro en un sencillo] Si la bola llega a los jardines, sepárense en el cortador del lado del batazo y la cobertura de cada base. Cuando el tiro viene a home, la voz del receptor decide cortarla o dejarla pasar, y prepárate también para el bateador-corredor que va a segunda.'
+    ],
+    misconception: 'Que haya corredor en segunda no quiere decir que entre todo el cuadro. Entrar deja pasar los rodados por los huecos, y un sencillo anota al corredor de segunda con más facilidad. Separa los trabajos: el cuadro detiene la bola, y los jardines se acercan a posiciones donde un sencillo cercano no anota la carrera.',
+    drill: {
+      name: 'Tarjetas de situación: el cuadro con corredor en segunda',
+      steps: [
+        'Prepara tarjetas de situación con la cuenta de outs, la dirección del rodado y la velocidad del corredor de segunda.',
+        'Los cuatro jugadores de cuadro leen una tarjeta y dicen en voz alta dónde se paran y a dónde va el tiro del rodado.',
+        'Imagina rodados hacia el lado de tercera y hacia el lado de primera, y revisa el trabajo de mirar al corredor de segunda y el de tirar a primera.',
+        'En una tarjeta de dos outs, revisa que la decisión sea quedarse en la posición normal y sacar out al bateador.'
+      ],
+      reps: '8 tarjetas de situación',
+      goal: 'Cambia las posiciones y el blanco del tiro según la cuenta de outs, y piensa por separado el avance del corredor y el out del bateador. Eso es OK.'
+    },
+    diagramCaption: 'Con solo corredor en segunda, el cuadro juega en su posición normal como base y detiene la bola. Primera base deja la base, y el centro del cuadro se mueve un poco hacia segunda.'
+  },
+  'pos-019': {
+    title: 'El cuadro en un elevado a los jardines (Gaiya furai no toki no naiya no ugoki)',
+    symptoms: ['En un elevado a los jardines, todo el cuadro persigue la bola', 'En el pisa y corre, nadie entra de cortador en el tiro a home', 'Cuando un elevado a los jardines cae, una base queda libre'],
+    translation: 'Cuando sale un elevado a los jardines, los jugadores de cuadro no persiguen todos la bola. Se separan en el cortador para el tiro a tercera, la cobertura de las bases y la preparación para el tiro a home.',
+    note: 'Para la profundidad de los jardines, mira “La profundidad de los jardines y jugar cerca”. Para la línea recta del cortador y cortarla o dejarla pasar, mira “El sistema del cortador en línea recta: cortarla o dejarla pasar”.',
+    why: [
+      '[El cortador y las bases en el tiro a tercera] En un elevado al callejón entre izquierdo y central o al jardín izquierdo, si el tiro va a tercera, el campocorto sale de cortador y segunda base entra a segunda. En un elevado al callejón entre central y derecho o al jardín derecho, al tirar a tercera, el campocorto entra de cortador y segunda base entra a segunda. Con corredor en tercera, al tirar a home, el trabajo de cortador cambia. La voz del jardinero va primero para atraparla, y el cuadro persigue solo las bolas cercanas. Las reglas de tu equipo pueden cambiar esto, así que revísalo antes.',
+      '[Con corredor en tercera] Con cero o un out, el corredor de tercera se prepara para el pisa y corre. Cuando ese corredor deja tercera en el pisa y corre, en el tiro a home desde el jardín izquierdo o el callejón entre izquierdo y central, tercera base entra de cortador y el campocorto da la vuelta hasta tercera. Desde el jardín central, el callejón entre central y derecho o el jardín derecho, primera base entra de cortador. El receptor espera en home y dice cortarla o dejarla pasar con la voz. El lanzador se pone detrás del tiro a home. Las reglas de tu equipo pueden cambiar esto, así que revísalo antes.',
+      '[Prepárate también si cae] Si el elevado cae, los corredores avanzan. Con la cobertura de las bases lista, hay un blanco para pararlos en la base siguiente. Si todo el mundo corre a los jardines, no hay a dónde tirar cuando la bola no se atrapa.',
+      '[Con dos outs cambia] Con dos outs, atrapar el elevado cierra la entrada, así que no hace falta prepararse para el pisa y corre. Si cae, los corredores avanzan, así que el cuadro mantiene la cobertura de las bases y el cortador, y se mueve al trabajo siguiente después de oír la voz de la atrapada.'
+    ],
+    misconception: 'En un elevado a los jardines, el trabajo del cuadro no es juntarse debajo de la bola. Atraparla es sobre todo trabajo del jardinero, y el cuadro arma el cortador del tiro de regreso y la cobertura de las bases. Al revés, en un elevado cercano al que el jardinero no llega, el jugador de cuadro cercano canta la bola y va a atraparla.',
+    drill: {
+      name: 'Tarjetas de situación: el cuadro en un elevado a los jardines',
+      steps: [
+        'Prepara tarjetas de situación con la dirección del batazo, la cuenta de outs y el lugar de los corredores.',
+        'Los cuatro jugadores de cuadro, el lanzador y el receptor dicen los trabajos en voz alta: cortador, cobertura de las bases y respaldo detrás.',
+        'Revisa que puedas decir el blanco del tiro siguiente, tanto si el elevado se atrapa como si cae.',
+        'En una tarjeta con corredor en tercera, revisa el tiro de regreso en el pisa y corre y el trabajo detrás de home.'
+      ],
+      reps: '8 tarjetas de situación',
+      goal: 'Mira la dirección del batazo y los corredores, y todo el cuadro se separa en cortador y cobertura de las bases. Eso es OK.'
+    },
+    diagramCaption: 'En un elevado al callejón entre izquierdo y central, el jardinero central la atrapa. Cuando el corredor de tercera hace el pisa y corre, tercera base entra en la línea del cortador hacia home, el campocorto entra a tercera y segunda base entra a segunda.'
+  },
+  'pos-020': {
+    title: 'A dónde tirar desde los jardines con corredor en segunda (Sosha nirui no gaiya no henkyusaki)',
+    symptoms: ['En un sencillo con corredor en segunda, no sabes a dónde tiran los jardines', 'Tirar a home deja ir al bateador-corredor a segunda', 'Un tiro de regreso tarde deja anotar al corredor de segunda'],
+    translation: 'En un sencillo a los jardines con corredor en segunda, el jardinero revisa si puede sacar out al corredor en home y manda un tiro bajo por el cortador. Cuando no puede sacarlo, tira a segunda y mantiene al bateador-corredor en primera. Cortarla o dejarla pasar lo decide la voz del receptor.',
+    note: 'Para las posiciones de los jardines al acercarse, mira “La profundidad de los jardines cuando el cuadro está adentro”. Para la línea recta del cortador, mira “El sistema del cortador en línea recta: cortarla o dejarla pasar”.',
+    why: [
+      '[Cero o un out: ¿puedes sacarlo en home?] En un sencillo cercano que el jardinero atrapa saliendo hacia adelante, tira bajo a home. En una bola profunda, o cuando la atrapada llega tarde, forzar el tiro a home deja anotar al corredor de segunda y también deja ir al bateador-corredor a segunda. Ahí córtala en el cortador, tira a segunda y mantén al bateador-corredor en primera.',
+      '[Dos outs: para el avance siguiente] Con dos outs, el corredor de segunda sale con el batazo, así que un sencillo anota la carrera muchas veces. Cuando la probabilidad de sacarlo en home es pequeña, tira de regreso a segunda y mantén al bateador-corredor en primera. Es la decisión de no sumar un corredor que anota con el sencillo siguiente.',
+      '[Cuando el corredor se para en tercera] Si el corredor de segunda se para en tercera, tirar a tercera no significa nada. En ese tiempo, el bateador-corredor llega a segunda. El jardinero tira de regreso a segunda y mantiene al bateador-corredor en primera.',
+      '[Tira bajo, por encima del cortador] Un tiro en arco no se puede cortar ni dejar pasar. El jardinero tira bajo, por encima de la cabeza del cortador, y el receptor mira la velocidad del corredor y el lugar del bateador-corredor y dice cortarla o dejarla pasar temprano.'
+    ],
+    misconception: 'En un sencillo con corredor en segunda, el tiro no siempre va a home. Un tiro a home que no puede sacar al corredor da una carrera y mueve al bateador-corredor a segunda. Al revés, dudar en un sencillo cercano y tirar a tercera da una carrera que podías parar. Tirar a tercera a un corredor que se para en tercera deja ir al bateador-corredor a segunda. Decide según qué tan rápido atrapas y qué tan rápido es el corredor.',
+    drill: {
+      name: 'Tarjetas de situación: el blanco del tiro desde los jardines',
+      steps: [
+        'Prepara tarjetas de situación con la cuenta de outs, la profundidad del batazo, la velocidad del corredor de segunda y el marcador.',
+        'Quien hace de jardinero lee una tarjeta y dice el tiro en voz alta: a home o a segunda.',
+        'Quien hace de receptor dice temprano en voz alta: cortarla en el cortador o dejarla pasar.',
+        'Revisen en grupo hasta dónde llega el bateador-corredor y decidan el blanco del tiro otra vez.'
+      ],
+      reps: '8 tarjetas de situación',
+      goal: 'Mira la cuenta de outs y qué tan rápido atrapas, y separa los casos de buscar home de los de parar el avance siguiente. Eso es OK.'
+    },
+    diagramCaption: 'En un sencillo al jardín derecho, el jardinero derecho manda un tiro bajo por el cortador de primera base. Que el corredor pueda salir out en home cambia con la voz del receptor. Cuando no puede salir, tira a segunda y mantén al bateador-corredor en primera.'
+  },
+  'tac-001': {
+    title: 'La defensa del toque: salir al frente y cubrir las bases (Banto shifuto)',
+    symptoms: ['Las jugadas de toque siempre se vuelven una corredera', 'La cobertura de primera o de tercera queda totalmente libre', 'Podrías sacar el out en segunda, pero tiras a primera', 'No sabes cómo se mueve la defensa del toque'],
+    translation: 'En un caso donde se espera un toque de sacrificio, reparte los trabajos por completo antes del lanzamiento: quién va a fildear la bola (salir al frente) y quién entra a cada base (cubrir). Es una rotación de la defensa.',
+    why: [
+      '[Si todo el mundo persigue la bola, las bases quedan libres] Si primera base y tercera base salen al frente a la vez, la primera base y la tercera base quedan libres, y no hay a dónde tirar.',
+      '[Las dos rotaciones básicas] Una es la forma de ataque: primera base y tercera base salen al frente, segunda base cubre primera y el campocorto cubre segunda (tercera si el corredor está en segunda). La otra es la forma segura: primera base se queda en la base, y tercera base, el lanzador y el receptor la fildean.'
+    ],
+    misconception: 'El error más grande es fildear el toque y después preguntarte a dónde tirar. Antes del lanzamiento, el receptor da la orden: el out seguro en primera, o buscar segunda. Quien la fildea tira a esa base sin dudar.',
+    drill: {
+      name: 'El cuadro rueda toques: rotación de cobertura de bases',
+      steps: [
+        'Imagina corredor en primera. Primera base, tercera base, el lanzador, el receptor, segunda base y el campocorto se ponen en sus posiciones normales.',
+        'Quien batea con el fungo rueda toques hacia el lado de tercera, hacia el lado de primera y delante del lanzador.',
+        'Cuando primera base y tercera base salen corriendo al frente, segunda base corre a toda velocidad a la primera base y el campocorto a la segunda base, y el receptor grita el blanco del tiro: primera o segunda.'
+      ],
+      reps: '5 bolas en cada dirección, 2 series',
+      goal: 'Nadie llega tarde a cubrir una base, y el tiro se completa dentro de 1.5 segundos desde la atrapada. Eso es OK.'
+    },
+    diagramCaption: '[Defensa del toque, corredor en primera] Primera base, tercera base y el lanzador salen al frente. Al mismo tiempo, segunda base corre a cubrir primera y el campocorto a cubrir segunda.'
+  },
+  'tac-010': {
+    title: 'Primera y tercera: cuándo sale el corredor de tercera (Ichisanrui no hasami to sanrui sosha no handan)',
+    symptoms: ['Cuando el corredor de primera queda atrapado entre bases, no sabes cuándo salir hacia home', 'Al corredor de tercera lo tocan para out en home', 'Una jugada de corredor atrapado entre bases, con corredores en primera y tercera, termina sin carreras'],
+    translation: 'Cuando el corredor de primera queda atrapado entre primera y segunda, el corredor de tercera toma un segundo despegue grande y espera. Sal hacia home a toda velocidad cuando la bola se tira hacia el lado de segunda (el momento en que se aleja más del receptor y de home) y la espalda de quien defiende mira hacia tercera y home.',
+    why: [
+      '[El momento en que el tiro a home es más largo y más lento] Cuando la defensa, en la jugada entre primera y segunda, tira a quien está del lado de segunda, la bola se mueve al lugar más lejos de home. Quien la atrapa también la recibe mirando hacia primera, con la espalda hacia tercera, así que darse la vuelta y tirar a home pierde de 0.8 a 1.0 segundos.',
+      '[El momento equivocado: el tiro hacia el lado de primera o del lanzador] Si sales cuando la bola vuelve hacia el lado de primera, o hacia el cortador cerca del montículo, la distancia es corta y quien defiende te mira de frente, así que te sacan out en home con facilidad.'
+    ],
+    misconception: 'Esperar para salir justo antes de que saquen out al corredor de primera no funciona. Justo después del toque, la defensa mira hacia home y puede tirar de una vez, así que eres out. Busca no el momento del out, sino la bola en el aire hacia segunda, o el momento en que la espalda de quien está del lado de segunda está volteada. Con dos outs, es una jugada de tiempo: si tu pie toca home antes de que toquen para out al corredor de primera, la carrera cuenta. Así que sal con todavía menos dudas.',
+    drill: {
+      name: 'Corredor atrapado entre bases con corredores en primera y tercera: salir en el tiro a segunda',
+      steps: [
+        'Prepara corredor en primera, corredor en tercera y la defensa. El corredor de primera queda atrapado entre primera y segunda a propósito, en un tiro de pickoff o en un robo tardío.',
+        'El corredor de tercera toma un despegue de 4 o 5 pasos desde tercera, por fuera de la línea de foul, y mira solo el lugar de la bola y hacia dónde miran quienes defienden.',
+        'En el momento en que la bola se tira del lado de primera hacia el lado de segunda, sal y corre a toda velocidad a home, o deslízate.'
+      ],
+      reps: '6 veces, 2 series',
+      goal: 'Espera mientras la bola está del lado de primera, sal sin dudar en el momento en que se tira hacia el lado de segunda, y anota. Eso es perfecto.'
+    },
+    source: 'Fuente: Reglas Oficiales del Béisbol (OBR) 5.08(a) y su excepción (si el tercer out es un out forzado o algo parecido, no cuenta la carrera). En esta jugada, el out es por toque, no un out forzado, así que tocar home primero hace que la carrera cuente. Revisado el 2026-12-22. Cuidado también con las reglas propias de cada torneo.',
+    diagramCaption: '[Corredor de tercera en la jugada de corredor atrapado entre bases, con corredores en primera y tercera] Sal hacia home en el momento en que la bola se tira hacia el lado de segunda y la espalda de quien defiende está volteada hacia tercera. Espera mientras la bola vuelve hacia el lado de primera.'
+  },
+  'tac-015': {
+    title: 'Defensa con las bases llenas: los outs primero al inicio (Manrui no toki no shubi)',
+    symptoms: ['Con las bases llenas, no puedes decidir si el cuadro entra', 'En un rodado con las bases llenas, tirar a home deja quietos a todos', 'No sabes si buscar el doble play con las bases llenas'],
+    translation: 'Al inicio del juego con las bases llenas, el cuadro no entra todo. Desde a media distancia hasta la posición normal, los outs seguros van primero. Tira a home solo en el rodado que puede sacar al corredor en home. En el rodado que no le gana al corredor hacia home, saca el out seguro en segunda o en primera. Con cero o un out, busca también el doble play.',
+    note: 'Para la orden de poner el cuadro adentro, mira “La orden de cuadro adentro: entrar, no entrar o a media distancia”.',
+    why: [
+      '[Al inicio: los outs antes que una carrera] Al inicio del juego, o con ventaja en el marcador, entrar con las bases llenas y dar un sencillo anota dos carreras. Pon el cuadro desde a media distancia hasta la posición normal. En el rodado de frente, tira a home. En el rodado que no le gana al corredor hacia home, saca el out seguro en segunda o en primera. Con cero o un out, busca también el doble play.',
+      '[Elegir el doble play con un out] Si fildeas de frente un rodado fuerte, puedes tirar a home y después a primera para el doble play. En un rodado suave, o de lado, donde el tiro a home llega tarde, busca el doble play de segunda a primera y cierra la entrada. El tercer out es un out forzado, así que aunque el corredor de tercera haya tocado home primero, la carrera no cuenta. No dudes y pierdas los dos.',
+      '[Cero outs: no apures el tiro a home] Con cero outs, un out en home deja las bases llenas todavía. Si la atrapada sale mal, no fuerces el tiro a home. Saca el out seguro en una base que puedas lograr, segunda o primera. Tira a home solo cuando es lo bastante rápido para que el receptor espere en la base.',
+      '[Dos outs: el out más cercano] Con dos outs, un out forzado en cualquier base cierra la entrada. El cuadro juega en su posición normal o un poco profundo y abre su alcance. Tercera base pisa la tercera base, el rodado cerca de segunda va a segunda, y así: saca el out en la base más cercana.'
+    ],
+    misconception: 'Bases llenas no siempre quiere decir que entre todo el cuadro. Entrar al inicio deja pasar el rodado por los huecos y anota dos carreras. Al revés, al final con el juego empatado o por una carrera, la decisión de entrar y parar una carrera se hace más fuerte. Cámbiala según la entrada y el marcador.',
+    drill: {
+      name: 'Tarjetas de situación: defensa con las bases llenas',
+      steps: [
+        'Prepara tarjetas de situación con la entrada, el marcador, la cuenta de outs y la fuerza y dirección del rodado.',
+        'Quien hace de receptor dice en voz alta la profundidad del cuadro y el orden de los tiros en un rodado.',
+        'Quienes hacen de cuadro caminan hasta esa profundidad y dicen a dónde tiran: home, primera o segunda.',
+        'En una tarjeta de atrapada mala, revisa que el tiro cambie a segunda o primera en vez de forzarlo a home.'
+      ],
+      reps: '8 tarjetas de situación',
+      goal: 'Mira la entrada, el marcador y la cuenta de outs, y alinea la profundidad del cuadro y el blanco del tiro antes del lanzamiento. Eso es OK.'
+    },
+    source: 'Fuente: Reglas Oficiales del Béisbol (OBR) 5.08(a) y su excepción (si el tercer out es un out forzado o algo parecido, no cuenta la carrera). Revisado el 2026-12-22. Cuidado también con las reglas propias de cada torneo.',
+    diagramCaption: 'Al inicio con las bases llenas, el cuadro juega desde a media distancia hasta la posición normal y los outs seguros van primero. Tira a home en el rodado que puede sacar al corredor en home. En el rodado que no le gana al corredor hacia home, tira a segunda o a primera.'
+  },
+  'tac-016': {
+    title: 'Defensa del toque sin outs, corredor en primera (Mushi ichirui no banto shubi no buntan)',
+    symptoms: ['En un toque sin outs y corredor en primera, primera base, tercera base y el lanzador se cruzan', 'Fildeas el toque, pero el blanco del tiro está libre', 'En un toque donde podrías sacar el out en segunda, tiras a primera'],
+    translation: 'En un toque sin outs y corredor en primera, decide antes del lanzamiento quién lo fildea y quién entra a las bases. Busca segunda solo cuando un toque fuerte se fildea temprano. En un toque débil, o si dudas, saca el out seguro en primera.',
+    note: 'Para la forma general de la defensa del toque, mira “La defensa del toque: salir al frente y cubrir las bases”.',
+    why: [
+      '[Decide una forma antes del lanzamiento] En la forma donde las dos esquinas salen al frente, segunda base entra a primera y el campocorto entra a segunda. En la forma donde primera base se queda en la base, tercera base, el lanzador y el receptor lo fildean, y segunda base entra a segunda. De cualquier forma, quien lo fildea y quienes entran a las bases no se cruzan.',
+      '[Quien fildea cambia con la dirección] Hacia el lado de tercera, fildea tercera base. Delante del lanzador, fildea el lanzador. Hacia el lado de primera, fildea primera base o el lanzador. La esquina que no lo fildea vuelve a su base. El receptor se encarga del toque débil delante de home y dice el blanco del tiro con la voz.',
+      '[Cuándo buscar segunda] Cuando el toque rueda fuerte hacia el lado de tercera o delante del lanzador, y quien lo fildea lo atrapa temprano mirando al frente, el corredor de primera puede salir out en segunda. Cuando rueda débil, se va hacia el lado de primera o la atrapada sale mal, tira a primera y saca un out seguro.',
+      '[Sin outs: evita que todo el mundo quede quieto] Un tiro tarde a segunda deja la situación sin outs, con corredores en primera y segunda, y lleva a una entrada grande. Sin outs y corredor en primera, la decisión base es sacar un out y dejarlo en un out, corredor en segunda. Busca segunda solo cuando las condiciones se juntan.'
+    ],
+    misconception: 'Si todo el mundo corre a la bola después de que rueda el toque, las bases quedan libres. Al revés, si todo el mundo se queda en las bases, nadie fildea el toque débil. Separa quién lo fildea y quién entra a las bases antes del lanzamiento, y solo quien fildea en esa dirección sale al frente.',
+    drill: {
+      name: 'Tarjetas de situación: los trabajos del toque, sin outs, corredor en primera',
+      steps: [
+        'Prepara tarjetas de situación con la dirección y la fuerza del toque, y la postura de quien lo fildea.',
+        'El cuadro, el lanzador y el receptor dicen en voz alta quién lo fildea, quién entra a las bases y el blanco del tiro.',
+        'Camina hasta los lugares de verdad y revisa que ninguna base quede libre.',
+        'Separa las tarjetas de buscar segunda de las de sacar el out seguro en primera, y revisa que puedas decir por qué.'
+      ],
+      reps: '8 tarjetas de situación',
+      goal: 'Mira la dirección y la fuerza del toque, y decide quién lo fildea, quién entra a las bases y el blanco del tiro sin dudar. Eso es OK.'
+    },
+    diagramCaption: 'En la forma donde las dos esquinas salen al frente, segunda base entra a primera y el campocorto entra a segunda. Busca segunda solo cuando un toque fuerte se fildea temprano.'
+  },
+  'tac-017': {
+    title: 'Primera y tercera: tirar a segunda o no (Ichisanrui no nirui sokyu no handan)',
+    symptoms: ['Con corredores en primera y tercera, el receptor no puede decidir si tirar a segunda', 'Tirar a segunda deja anotar al corredor de tercera', 'No puedes parar el robo del corredor de primera'],
+    translation: 'Con corredores en primera y tercera, cuando el corredor de primera sale, el receptor sigue la seña decidida antes del lanzamiento y elige una: tirar hasta segunda, que la corten delante de segunda, o no tirar y mirar al corredor de tercera.',
+    note: 'Para la decisión del corredor de tercera cuando el corredor de primera queda atrapado entre bases, mira “Primera y tercera: cuándo sale el corredor de tercera”.',
+    why: [
+      '[Juego cerrado, cero o un out: cuida la carrera] Al final, con el juego empatado o por una carrera, aunque el corredor llegue a segunda, que el corredor de tercera no anote va primero. El receptor amaga el tiro y mira al corredor de tercera, o tira bajo al cortador delante de segunda, y cambia a home o a tercera si el corredor de tercera sale.',
+      '[Cuándo tirar hasta segunda] Al inicio con ventaja, un corredor de primera lento, un tiro del receptor rápido y preciso, y un corredor de tercera que difícilmente sale hacia home: ahí tira hasta segunda y busca el out. Cuando el lanzamiento viene bajo y lejos y cuesta atraparlo, no fuerces el tiro. Quédate con la bola.',
+      '[Dos outs: una carrera de velocidad] Con dos outs, si el corredor de tercera toca home antes de que toquen para out al corredor de primera en segunda, la carrera cuenta. Tira hasta segunda solo cuando el tiro del receptor y el toque en segunda se ven lo bastante rápidos. Si el corredor de tercera llega a home primero, no tires.',
+      '[Decide la seña y el cortador primero] Decide antes del lanzamiento quién entra a segunda, quién la corta delante de segunda y quién vuelve a tercera. Si el cuadro se mueve después de que el receptor tira, llega tarde para la salida del corredor de tercera.'
+    ],
+    misconception: 'Cuando el corredor de primera sale, el receptor no siempre tira a segunda. En un juego cerrado, la carrera de tercera pesa mucho, y dejar que el corredor llegue a segunda es una decisión de verdad. Al revés, no tirar nunca con ventaja deja que el corredor de primera llegue a segunda con facilidad. Cámbiala según el marcador y la cuenta de outs.',
+    drill: {
+      name: 'Tarjetas de situación: el tiro del receptor a segunda',
+      steps: [
+        'Prepara tarjetas de situación con la entrada, el marcador, la cuenta de outs, la velocidad de los corredores y el lugar del lanzamiento.',
+        'Quien hace de receptor lee una tarjeta y dice la decisión en voz alta: tirar hasta segunda, que la corten, o no tirar.',
+        'El cuadro dice y revisa los trabajos en voz alta: quién entra a segunda, quién la corta y quién vuelve a tercera.',
+        'En una tarjeta donde el corredor de tercera sale hacia home, revisa que puedas decir el blanco del tiro al cambiar.'
+      ],
+      reps: '8 tarjetas de situación',
+      goal: 'Mira el marcador, la cuenta de outs y la velocidad de los corredores, y el receptor decide el tiro antes del lanzamiento. Eso es OK.'
+    },
+    diagramCaption: 'En un juego cerrado, el receptor no tira hasta segunda. Tira bajo al cortador delante de segunda, o amaga el tiro y mira al corredor de tercera. Decide si tirar antes del lanzamiento.'
   }
+
 };
