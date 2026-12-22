@@ -1700,7 +1700,7 @@ window.BD_TERMS_ES = {
     title: 'La defensa cuando el lanzador no encuentra la zona de strike (Toshu ga sutoraiku o torenai toki no yashu no taio)',
     symptoms: ['Cuando el lanzador da bases por bolas, la defensa se apura', 'No sabes qué debe hacer la defensa cuando no entran los strikes', 'Las voces de la defensa se detienen'],
     translation: 'Cuando el control del lanzador está desordenado, la defensa se prepara para el siguiente batazo y para el siguiente avance, y toma con seguridad los outs que sí puede tomar. No se trata de culpar al lanzador: se ajusta la preparación de la defensa.',
-    note: 'Para la calidad de los avisos con la voz, mira “Cómo se habla en un equipo fuerte: corto, temprano y concreto”.',
+    note: 'Para cómo se recupera quien lanza, mira “Cuando no entran los strikes: revisa una cosa a la vez”. Para la calidad de los avisos con la voz, mira “Cómo se habla en un equipo fuerte: corto, temprano y concreto”.',
     why: [
       '[Ajusten los trabajos antes del lanzamiento] Aunque sigan las bases por bolas y los wild pitch, el siguiente batazo igual viene. Revisen con la voz, antes del lanzamiento, la cuenta de outs, los corredores y quién cubre cada base, y acomoden las posiciones de la defensa.',
       '[Prepárense para el avance] Prepárense para cuando la bola se va hacia atrás y para cuando los corredores avanzan con una base por bolas. Decidan quién cubre las bases y quién da el respaldo. Estén atentos también al tiro del receptor y a la salida del corredor.',
@@ -1849,7 +1849,7 @@ window.BD_TERMS_ES = {
     title: 'Recta de dos costuras: se mueve hacia el lado del brazo (Tsu shimu)',
     symptoms: ['No sabes cómo es el agarre de la recta de dos costuras', 'No sabes en qué se diferencian este lanzamiento y la recta de dos costuras', 'Quieres un lanzamiento que se meta hacia adentro'],
     translation: 'Es un lanzamiento casi a la velocidad de la recta que se mueve de lado hacia el lado del brazo y se hunde un poco. Si lanzas con la derecha, desde el receptor se ve que se mueve hacia la izquierda; si lanzas con la izquierda, hacia la derecha. Muchas veces se lanza con el agarre de dos costuras, con los dedos sobre las costuras.',
-    note: '',
+    note: 'Para lo que significan la pronación y la supinación, mira “Palabras de giro: rotación interna, externa, pronación y supinación”.',
     why: [
       '[El agarre y el giro] El dedo índice y el dedo medio van sobre las costuras, y el eje de giro se inclina, lo que crea el movimiento de lado. El lanzamiento que en Japón se conoce con otro nombre y la recta de dos costuras a veces se cruzan, pero no siempre son exactamente lo mismo.',
       '[La diferencia con la recta] La velocidad es parecida a la de la recta y al final se mueve hacia el lado del brazo, así que quien batea tiende a no pegarle con la zona dulce del bate. Si el movimiento es grande, puede salir del lugar al que apuntabas y volverse un lanzamiento fuera de la zona o un pelotazo.',
@@ -1954,7 +1954,7 @@ window.BD_TERMS_ES = {
     title: 'Lateral (sidearm): el brazo sale por el lado del cuerpo (Saido suro)',
     symptoms: ['No sabes si deberías cambiar a lanzar lateral (sidearm)', 'La bola se te queda alta cuando lanzas por el lado', 'Quieres saber si lanzar lateral es más suave para el hombro'],
     translation: 'Una forma de lanzar en la que el brazo sale por el lado de tu cuerpo. El ángulo del brazo lo decide sobre todo cuánto inclinas el tronco de lado, no cuánto levantas el hombro. Quien lanza por encima inclina mucho el tronco hacia el lado del guante; quien lanza lateral se inclina poco y queda con la parte alta del cuerpo más derecha. El giro de tu pelvis y tu pecho y cómo cae tu pie de adelante deciden la trayectoria y el control de la bola.',
-    note: 'Para la idea del ángulo del brazo y la altura del codo, mira “Se te baja el codo”.',
+    note: 'Para la idea del ángulo del brazo y la altura del codo, mira “Se te baja el codo”. Para cómo se tuercen las articulaciones, mira “Palabras de giro: rotación interna, externa, pronación y supinación”.',
     why: [
       '[No pongas solo el brazo de lado] Si dejas la misma inclinación del tronco y solo bajas el brazo hacia el lado, el codo tiende a bajarse y la bola a quedarse alta. Al hacer más pequeña la inclinación del tronco, creas la forma en que el brazo sale por el lado de manera natural.',
       '[El movimiento de la bola y cómo se ve] Al salir por el lado, la bola puede verse como si se moviera de lado, y al bateador le puede costar más ver el punto de soltura. Pero si el control se rompe, la ventaja se hace pequeña.',
@@ -2014,7 +2014,7 @@ window.BD_TERMS_ES = {
     title: 'Posición de set y windup: las dos posturas para empezar a lanzar (Setto pojishon to waindoappu)',
     symptoms: ['No sabes en qué se diferencian la posición de set (estirado) y el windup', 'No sabes cómo pararte cuando hay corredores', 'No sabes cuánto tiempo detenerte en la posición de set'],
     translation: 'El windup es la postura en la que mueves las dos manos en grande para empezar a lanzar. La posición de set (estirado) es la postura en la que tu pie de pivote toca la placa del lanzador, apoyas tu pie libre, juntas las dos manos, te detienes por completo y desde ahí empiezas el lanzamiento o el tiro de pickoff.',
-    note: '',
+    note: 'Para los pickoffs y responder al robo, mira “Slide step y cómo cambiar el tiempo del pickoff”. Para juzgar los movimientos ilegales, mira “Reglas del balk: puntos para cuidar en el juego”.',
     why: [
       'El windup tiene un movimiento grande y hace fácil crear el ritmo de lanzar, pero a cambio lleva tiempo hasta soltar la bola. La posición de set tiene un movimiento pequeño y puedes pasar tanto al lanzamiento como al tiro de pickoff.',
       'Cuando hay corredores, necesitas responder al robo y tirar de pickoff. Desde la posición de set, después de detenerte por completo puedes elegir entre lanzar o tirar de pickoff, y al corredor le cuesta más salir robando.',
@@ -2034,5 +2034,420 @@ window.BD_TERMS_ES = {
       goal: 'Eliges la postura según la situación y, en la posición de set, te detienes por completo antes de moverte. Eso es OK.'
     },
     source: 'Fuente: Reglas Oficiales del Béisbol (OBR) 5.07(a)(1) (windup) y (2) (posición de set), y 6.02(a) (balk). Las reglas piden detenerse por completo, pero no fijan un número de segundos, como 1 segundo o más. El segundo de aquí es una guía para practicar. Revisado el 2026-12-22. Cuidado también con las reglas propias de cada torneo.'
-  }
+  },
+  'bat-011': {
+    title: 'Separación cadera-hombros: la cadera gira primero (Kotsuban no kirikae)',
+    symptoms: ['No sabes en qué se diferencia de abrir el cuerpo', 'Tu cadera y tus hombros giran juntos', 'Tratas de girar solo la cadera primero y tu parte alta se queda atrás demasiado'],
+    translation: 'Justo antes y después de que cae tu pie de adelante, tu pelvis (tu cadera, donde va el cinturón) empieza a girar primero, y tu pecho y tus hombros la siguen un poco después. Esa diferencia entre hacia dónde apuntan tu cadera y tus hombros se llama separación cadera-hombros. No es torcer tu cadera a la fuerza para hacerla grande. Tampoco es la forma en que tu pie de adelante va hacia adelante y tus manos se quedan atrás: eso es otra cosa. Esto es solo la diferencia de tiempo entre el giro de tu cadera y el de tus hombros.',
+    note: 'Para el problema de que tu pecho se abra antes de que caiga tu pie de adelante, mira “Se te abre el cuerpo”.',
+    why: [
+      '[El orden pasa la fuerza] Cuando tu cadera gira primero y tu pecho, tus hombros, tus brazos y el bate la siguen en orden, la fuerza de tus piernas llega más fácil al bate. Para todo ese orden, mira “Cadena cinética: el orden para pasar la fuerza desde las piernas hasta el extremo”.',
+      '[La caída del pie de adelante es la señal] Que tu pie de adelante reciba el suelo ayuda a que tu cadera gire. Si esa caída se desarma, tu cadera y tus hombros giran juntos, o solo tu parte alta se queda atrás.',
+      '[Importa más el momento que el tamaño] Si tratas de hacer grande el ángulo entre tu cadera y tus hombros arqueando tu espalda o aguantando tu pecho a la fuerza, el swing se hace apretado. La flexibilidad cambia de persona a persona, así que no busques tal cual los números de ángulo de las personas adultas.',
+      '[Al lanzar hay un orden parecido] Al lanzar también se mueve en orden: cadera, tronco y brazo. Para el lado del lanzamiento, mira “Movimiento hacia adelante, cadera primero”.'
+    ],
+    theoryCompare: {
+      traditional: 'Muchas veces se daban órdenes separadas para la cadera y los hombros: “gira la cadera”, “deja los hombros atrás hasta el final”.',
+      modern: 'Cada vez se mide más la diferencia entre hacia dónde apuntan la pelvis (la cadera) y el pecho, y el orden en que empiezan a girar, alrededor de la caída del pie.',
+      verdict: 'No compitas por el tamaño del ángulo. Empieza por revisar despacio el orden: después de que cae tu pie de adelante, tu cadera se mueve primero, y tu pecho y el bate la siguen.'
+    },
+    misconception: 'Crear la separación no es torcer mucho solo tu cadera en tu postura, ni jalar tus hombros hacia atrás. La diferencia aparece por un tiempo corto dentro del paso y la caída del pie.',
+    drill: {
+      name: 'Cae y para: revisa el orden de cadera y pecho',
+      steps: [
+        'Toma tu postura sin bate, da tu paso normal y para donde cae tu pie de adelante.',
+        'Revisa en un espejo o en video si tu cinturón y tu pecho apuntan un poquito hacia lados distintos.',
+        'Desde ahí, gira despacio tu cadera, tu pecho y tus brazos en orden, con el bate siguiéndolos al final.',
+        'Cuando se sienta más fácil, batea en el tee con tu fuerza normal y piensa solo en el orden.'
+      ],
+      reps: '5 despacio + 5 bolas en el tee',
+      goal: 'Sin arquear tu espalda, tu cadera se mueve primero después de que cae tu pie de adelante, y tu pecho y el bate la siguen. Eso es aprobado.'
+    }
+  },
+  'bat-012': {
+    title: 'Bateo sin paso y rotación de la cadera (Nosuteppu to hippu roteshon)',
+    symptoms: ['Tu paso te desajusta el tiempo', 'Te dicen rotación de la cadera y no sabes cómo usar tu cadera', 'Al levantar tu pie de adelante, tu cuerpo se va hacia adelante'],
+    translation: 'Batear sin paso es una postura en la que no levantas mucho tu pie de adelante: das un paso pequeño o pasas tu peso en el mismo lugar. La rotación de la cadera es girar tu pelvis (tu cadera, donde va el cinturón) después de eso, para pasar la fuerza de tus piernas a tu pecho, tus brazos y el bate.',
+    note: 'Para la diferencia de tiempo entre el giro de tu cadera y el de tu pecho, mira “Separación cadera-hombros: la cadera gira primero”. Para todo el orden de pasar la fuerza, mira “Cadena cinética: el orden para pasar la fuerza desde las piernas hasta el extremo”.',
+    why: [
+      '[El tiempo se repite más fácil] Si lo alto y el tiempo que levantas tu pie de adelante cambian cada vez, la caída y el inicio del swing también se mueven. Con un paso más pequeño, hay menos movimientos que ajustar al lanzamiento.',
+      '[Gira desde la cadera] Cuando tu pie de adelante recibe el suelo, mueve tu pelvis (tu cadera) para que tu cinturón gire hacia el lanzador. Si giras primero solo tu pecho o tus brazos, terminas bateando solo con los brazos.',
+      '[No tuerzas solo tu espalda baja] No arquees tu espalda ni tuerzas a la fuerza tu pierna de atrás para girar tu pelvis. Revisa despacio la forma en que giran tu articulación de la cadera (donde tu pierna se une a tu cadera) y el recibo de tu pie de adelante.',
+      '[No le sirve a todo el mundo] Hay quienes hacen su ritmo con el paso. Ajústalo a la velocidad del lanzamiento y a tu propio tiempo. Batear sin paso no es para obligarlo a todo el mundo.'
+    ],
+    theoryCompare: {
+      traditional: 'Muchas veces se destacaba solo el tamaño del paso o el giro de la cadera: “levanta mucho la pierna para agarrar fuerza”, “gira la cadera”.',
+      modern: 'Cada vez se mira más junto la caída del pie de adelante, el orden en que giran la cadera y el pecho, y la fuerza que recibes del suelo, y el tamaño del paso se elige como una forma de ajustar el tiempo.',
+      verdict: 'En el béisbol juvenil y de secundaria, primero revisa si puedes caer con tu pie de adelante con el mismo tiempo cada vez, y que pruebe batear sin paso solo a quien le sirva.'
+    },
+    misconception: 'Batear sin paso no es no mover nada los pies y hacer el swing solo con los brazos. Aunque el movimiento sea pequeño, hay paso de peso y recibo con el pie de adelante, y después gira tu cadera. Al revés, la rotación de la cadera tampoco es torcer rápido solo tu espalda baja.',
+    drill: {
+      name: 'Paso pequeño con el pie de adelante, gira desde la cadera',
+      steps: [
+        'Toma tu postura sin bate, da un paso pequeño con tu pie de adelante y para donde cae.',
+        'Deja que tu cinturón gire despacio hacia el lanzador, con tu pecho y tus brazos siguiéndolo después.',
+        'Haz swings sin bola con el bate y revisa si puedes parar sobre tu pie de adelante.',
+        'Batea en el tee con tu fuerza normal y mira tu tiempo y hacia dónde va la bola.'
+      ],
+      reps: '5 despacio + 5 bolas en el tee',
+      goal: 'La caída de tu pie de adelante es igual cada vez, y tu cadera empieza a girar antes que tus brazos. Eso es aprobado.'
+    }
+  },
+  'pit-008': {
+    title: 'Brazo corto: acción compacta y conectada con el tronco (Shoto amu)',
+    symptoms: ['Tu recorrido del brazo hacia atrás es grande y tu brazo llega tarde', 'Tu brazo sale tarde', 'Quien batea te ajusta el tiempo fácil'],
+    translation: 'Al llevar el brazo hacia atrás, tu codo no da una vuelta grande por detrás de tu espalda. Armas tu posición alta del brazo (el top, con la mano cerca de tu oreja) en un círculo pequeño cerca de tu oreja y tu hombro, y sacas el brazo sin quedarte atrás del giro de tu cadera.',
+    why: [
+      '[La bola se ve menos y sale de sorpresa] Tu brazo se esconde detrás de tu cuerpo por menos tiempo y la bola sale de pronto cerca de tu hombro, así que a quien batea le cuesta más ajustarle el tiempo y se siente más rápida.',
+      '[El tiempo del tronco y el brazo no se separa] Con una vuelta grande del brazo, al caer tu pie de adelante tu brazo llega tarde y tu codo se baja fácil. Con el brazo corto, tu brazo trabaja junto con el giro de tu cadera y tu pecho, y eso ayuda al control y ayuda a cuidar tu hombro y tu codo.'
+    ],
+    theoryCompare: {
+      traditional: 'Se enseñaba a jalar el brazo mucho hacia atrás para agarrar impulso, y que entre más grande el recorrido hacia atrás, más rápida la bola.',
+      modern: 'En las Grandes Ligas y en la biomecánica más nueva (el estudio de cómo se mueve el cuerpo), la energía viene de tus piernas (cadera primero) y del giro de tu tronco, y el brazo se deja compacto en la posición alta en vez de jalarlo mucho por detrás de tu espalda. Ese brazo corto se ve mejor para la velocidad, el control y para no lastimarte.',
+      verdict: 'A quien puede usar el giro de sus piernas y su tronco, el brazo corto le ayuda más. Si lo copias sin que gire tu tronco, se vuelve lanzar solo con el brazo, así que apréndelo junto con cadera primero.'
+    },
+    misconception: 'Brazo corto no es doblar tu codo y tirar la bola solo con el brazo, como un tiro cortito. Solo se hace más pequeño el camino del brazo hacia atrás. Después de que cae tu pie de adelante, el estirón de tu pecho y la terminación del lanzamiento se usan grandes.',
+    drill: {
+      name: 'Espalda a la pared: revisa la posición alta compacta en sombra',
+      steps: [
+        'Párate con una pared o una red un largo de zapato detrás de tu espalda, y usa un camino donde tu mano y tu codo no peguen en la pared al llevar el brazo hacia atrás.',
+        'Cuando la bola sale de tu guante, no bajes tu mano por debajo de tu cintura. Súbela por el camino más corto, desde la altura de tu ombligo o tu pecho, hasta detrás de tu oreja, a la posición alta.',
+        'Desde ahí, avanza con la cadera primero y suelta el brazo con el giro de tu tronco.'
+      ],
+      reps: '10 veces, 2 series',
+      goal: 'Cuando cae tu pie de adelante, tu posición alta ya está armada, tu codo no se baja y tu brazo se suelta suave. Eso es OK.'
+    },
+    diagramCaption: 'Comparación del camino del brazo hacia atrás. No des una vuelta grande por detrás de tu espalda y llegues tarde (NG). Arma la posición alta rápido en un círculo pequeño cerca de tu cuerpo y trabaja con tu tronco (OK).'
+  },
+  'pit-010': {
+    title: 'Palabras de giro: rotación interna, externa, pronación y supinación (Naisen, gaisen, kainai, kaigai no butsuri honyaku)',
+    symptoms: ['No sabes qué significan rotación interna, rotación externa, pronación y supinación', 'Quieres saber qué son de verdad el estirón del brazo y la pronación', 'Te tuerces la muñeca a la fuerza y fuerzas tu codo o tu hombro'],
+    translation: 'En una articulación de la base (donde se une una parte del cuerpo, como tu hombro o tu cadera), girar hacia afuera es rotación externa, y girar hacia adentro es rotación interna. En la punta (tu antebrazo, la parte desde tu codo hasta tu mano), palma hacia arriba es supinación, y palma hacia abajo es pronación.',
+    why: [
+      '[El estirón y el freno de seguridad al lanzar] Desde la posición alta, cuando tu pecho se estira y tu codo sale hacia adelante, tu hombro girando hacia atrás hasta donde llega es la rotación externa máxima, el estirón. Justo después de soltar la bola, tu pulgar girando hacia abajo mientras tu brazo se suelta es rotación interna del hombro más pronación del antebrazo, y eso trabaja como un freno que cuida el ligamento de tu codo (la banda que une los huesos de tu codo).',
+      '[Al batear también se usa la rotación interna y externa de la cadera] Apretar tu pierna de atrás hacia adentro para girar tu pelvis (tu cadera) es rotación interna de la cadera. Que tu pierna de adelante caiga y reciba para que tu rodilla no se escape hacia afuera es el trabajo de la rotación externa a la interna.'
+    ],
+    theoryCompare: {
+      traditional: 'Se enseñaba con palabras de sensación: “deja que tu brazo se estire”, “tuerce tu muñeca al soltar y empuja la bola”.',
+      modern: 'La biomecánica (el estudio de cómo se mueve el cuerpo) separa claro la rotación externa a interna del hombro de la supinación a pronación del antebrazo. En vez de torcer la muñeca a propósito, se busca una forma donde la pronación natural pasa como resultado de que tu brazo se suelta tarde, detrás del giro de tu tronco.',
+      verdict: 'Aprende dos grupos: rotación externa e interna es el giro en tu hombro y tu cadera (la base), y supinación es palma hacia arriba y pronación es palma hacia abajo (el giro de tu antebrazo). Así se traduce todo lo que explican las personas expertas.'
+    },
+    misconception: 'Si escuchas que la pronación importa y tuerces tu pulgar hacia abajo a propósito antes de soltar la bola, causas un giro como de slider o un lanzamiento que se escapa hacia el lado de tu brazo, y fuerzas tu codo. La pronación es un movimiento que pasa como resultado natural de la terminación, después de que la bola sale.',
+    drill: {
+      name: 'Cuatro movimientos: revisión del cuerpo en 10 segundos con palma y punta del pie',
+      steps: [
+        'Levanta tu brazo derecho hacia adelante con el codo doblado 90 grados. Palma hacia el techo (hacia arriba) es supinación, como cargar un tazón de sopa. Palma hacia el piso (hacia abajo) es pronación, como apretar una mesa. Revísalos por turnos, 5 veces cada uno.',
+        'Después, sube tu codo a la altura de tu hombro, en forma de W. Tu antebrazo cayendo hacia atrás es rotación externa del hombro, el estirón del lanzamiento. Tu antebrazo cayendo hacia adelante es rotación interna del hombro. Revísalos 5 veces cada uno.',
+        'Al final, suelta una toalla en sombra y revisa si tu pulgar apunta hacia abajo de forma natural después de soltar, en pronación, cuando tu brazo se acomoda.'
+      ],
+      reps: '5 de cada uno + 10 lanzamientos de sombra con toalla',
+      goal: 'Cuando ves las cuatro palabras, puedes mostrar con tu cuerpo hacia qué lado gira cada articulación. Eso es dominar las palabras.'
+    },
+    diagramCaption: 'Cómo se corresponden las cuatro palabras de giro. Izquierda: hombro y cadera (la base), rotación externa (hacia afuera) y rotación interna (hacia adentro). Derecha: antebrazo (desde el codo hasta la mano), supinación (palma hacia arriba) y pronación (palma hacia abajo).'
+  },
+  'fld-009': {
+    title: 'La trampa de mover primero el extremo: conexión de todo el cuerpo (Mattan o ugokase no wana to karada zentai no rendo gensoku)',
+    symptoms: ['Te dicen “suelta el brazo” y pierdes el equilibrio', 'Bateas solo con los brazos o atrapas solo con las manos', 'Todo tu cuerpo se mueve en pedazos'],
+    translation: 'Deja la idea directa sobre el extremo: “suelta el brazo” al lanzar, “haz el swing” o “levanta la cabeza del bate” al batear, “saca el guante” al defender. Arma la cadena de tu tronco, tu articulación de la cadera (donde tu pierna se une a tu cadera) y tu centro de masa (el centro de tu peso), y crea el estado donde el extremo se suelta mejor como resultado.',
+    why: [
+      '[Mover el extremo directo corta la conexión del tronco] Cuando tu mente va a tu brazo, tu hombro y tu brazo salen solos antes de que tu tronco y tu cadera terminen de girar, así que sueltas la bola temprano o pierdes el equilibrio.',
+      '[La misma idea trabaja al lanzar, batear y defender] Al lanzar: cadera primero, giro del tronco, y como resultado tu brazo se suelta como un látigo. Al batear: tu pierna de adelante recibe, cadera y luego pecho en orden, y como resultado el bate corre. Al defender: trabajo de pies y cadera que se hunde, y como resultado tu guante se encuentra con la línea de la bola.'
+    ],
+    theoryCompare: {
+      traditional: 'Muchas veces se ordenaba directo el extremo que toca la bola o el bate: “suelta el brazo”, “haz el swing”, “saca el guante”.',
+      modern: 'En la biomecánica (el estudio de cómo se mueve el cuerpo), la fuerza alta y que se repite igual viene de la cadena cinética de tu tronco, tu articulación de la cadera y tu centro de masa, así que el extremo no se trata como una parte a la que meterle fuerza, sino como la última parte que se mueve, la punta del látigo, cuando le llega la energía de tu tronco.',
+      verdict: 'Cuando pensar en el extremo te desarma, arregla una cosa del orden de tu centro (cadera, centro de masa, pies), y después revisa la sensación de que el extremo te sigue como resultado.'
+    },
+    misconception: 'No pensar en el extremo no es moverte flojo y sin fuerza. Deja trabajando fuerte el freno y el giro de tu tronco y tu articulación de la cadera, y no jales tu mano o tu brazo hacia afuera por tu propia voluntad. Ese es el punto.',
+    drill: {
+      name: 'Tres habilidades: tronco primero, el extremo como resultado',
+      steps: [
+        '[Lanzar] Avanza con la cadera primero hacia el receptor, y haz 10 lanzamientos de sombra donde tu brazo te sigue de forma natural después de que gira tu tronco.',
+        '[Batear] Después de que tu pie de adelante recibe, gira cadera y luego pecho, y haz 10 swings donde el bate sale tarde, al final.',
+        '[Defender] Mueve tus pies, hunde tu cadera, y haz 10 veces una postura baja donde, como resultado de que tu cuerpo se pone frente a la bola, tu guante queda listo.'
+      ],
+      reps: '10 de cada uno, 1 serie',
+      goal: 'Sin tensión de más en tu brazo o tus manos, y con el equilibrio de todo tu cuerpo junto hasta la terminación o la postura de atrapar. Eso es OK.'
+    },
+    diagramCaption: 'La idea de conexión de todo el cuerpo. No muevas el extremo directo y te desarmes (NG). Arma la cadena de tu tronco y tu cadera, y el extremo se conecta de forma natural como resultado (OK).'
+  },
+  'fld-011': {
+    title: 'Cadena cinética: el orden para pasar la fuerza desde las piernas hasta el extremo (Undo rensa)',
+    symptoms: ['Lanzas solo con el brazo', 'Bateas solo con los brazos', 'No sabes en qué se diferencian la conexión de todo el cuerpo y la cadena cinética'],
+    translation: 'Las partes de tu cuerpo se mueven en orden, pies, pelvis (tu cadera), tronco, hombro, brazo y mano, pasándose la fuerza y haciendo que el último extremo se mueva rápido.',
+    note: 'Para desarmarte por tratar de mover el extremo directo, mira “La trampa de mover primero el extremo: conexión de todo el cuerpo”.',
+    why: [
+      '[De las partes grandes al extremo pequeño] Pasar en orden al hombro, el brazo y la mano la fuerza que hacen los músculos grandes de tus piernas y tu tronco mueve el extremo más rápido y más estable que tensar solo el extremo.',
+      '[Parar también es un trabajo] Que tu pie de adelante y tu tronco reciban y paren deja que la parte siguiente gire rápido. Si todo gira al mismo tiempo, la fuerza cuesta pasarla.',
+      '[Cuando el orden se rompe, la carga se junta en el extremo] Si tu brazo o tu mano se mueven primero, terminas haciendo la fuerza solo con tu hombro, tu codo y tu muñeca. Cuando no sale la velocidad, revisa el orden antes del extremo.',
+      '[La forma cambia según el movimiento] La idea del orden se comparte al lanzar, batear y defender, pero las posturas y el tiempo no son iguales. Revisa la forma en cada término.'
+    ],
+    theoryCompare: {
+      traditional: 'Muchas veces se ordenaba directo el movimiento del extremo: “suelta el brazo”, “haz el swing”.',
+      modern: 'Cada vez se mide más el orden y el tiempo en que se mueven las partes del cuerpo, y se mira dónde pasa la fuerza y dónde se corta.',
+      verdict: 'No trates de arreglar todo a la vez. Revisa despacio el único lugar donde se rompe el orden, entre pies, cadera, tronco y brazo.'
+    },
+    misconception: 'La cadena cinética no es ondear tu cuerpo en un movimiento grande. Lo que importa es el orden en que se mueve cada parte y el momento en que para, no el tamaño del movimiento en sí.',
+    drill: {
+      name: 'Movimientos de sombra despacio para revisar el orden',
+      steps: [
+        'Elige una de lanzar, batear o defender, y toma tu postura sin bola.',
+        'Muévete despacio, parando en el camino, en el orden pies, cadera, tronco y brazo.',
+        'Revisa en un espejo o en video si tu brazo o tu mano se mueven primero.',
+        'Cuando el orden se acomode, vuelve despacio a tu velocidad normal.'
+      ],
+      reps: '5 movimientos despacio',
+      goal: 'Sin tensar el extremo, puedes decir con palabras la sensación de moverte en orden desde tus piernas. Eso es aprobado.'
+    }
+  },
+  'fld-012': {
+    title: 'Fuerza de reacción del suelo: empujas el suelo y el suelo te empuja (Jimen hanryoku no katsuyo)',
+    symptoms: ['Te dicen fuerza de reacción del suelo y no sabes qué hacer', 'No agarras la sensación de empujar el suelo con tus pies', 'No puedes parar sobre tu pie de adelante y tu cuerpo se va'],
+    translation: 'Cuando tu pie empuja el suelo, el suelo te empuja de vuelta. Esa fuerza es la fuerza de reacción del suelo. Al lanzar y batear, tu pie de atrás te mueve hacia adelante y tu pie de adelante recibe, y eso conecta esa fuerza con el giro de tu cuerpo.',
+    note: 'No es solo cosa de saltar. Para el orden de pasar la fuerza, mira “Cadena cinética: el orden para pasar la fuerza desde las piernas hasta el extremo”.',
+    why: [
+      '[Dirección y momento del empuje] La dirección en que empujas el suelo y el momento cambian si tu cuerpo se mueve hacia adelante, rebota hacia arriba o se conecta con el giro. La fuerza sola no lo decide.',
+      '[El recibo del pie de adelante] Que tu pie de adelante reciba el suelo y pare convierte la fuerza de tus piernas en el giro de tu cadera y tu tronco. Si no puedes parar sobre tu pie de adelante y te vas, terminas haciendo la fuerza solo con tu brazo o tu mano.',
+      '[La postura y el orden van primero] No es solo fuerza de músculo: cómo cae tu pie, tu cadera hundiéndose y hacia dónde apunta tu pelvis (tu cadera) tienen que acomodarse antes de que pase la fuerza.',
+      '[Revisa donde pisas] En un terreno resbaloso o con zapatos que no te quedan, no trates de empujar fuerte a la fuerza. Revisa que donde pisas esté estable antes de practicar.'
+    ],
+    theoryCompare: {
+      traditional: 'Muchas veces se destacaba el tamaño de la fuerza: “fortalece tus piernas y tu cadera”, “patea el suelo”.',
+      modern: 'Cada vez se mide más el tamaño, la dirección y el momento de la fuerza del suelo, y se mira el recibo y la conexión con el giro.',
+      verdict: 'Más que patear fuerte, empieza por revisar si puedes recibir con tu pie de adelante y parar sin que tu cuerpo se vaya.'
+    },
+    misconception: 'Patear el suelo fuerte no sube por sí solo la velocidad de tu lanzamiento ni la de tu swing. Empujar como saltando hacia arriba puede dejar escapar la fuerza para girar y romper tu equilibrio.',
+    drill: {
+      name: 'Para sobre el pie de adelante: revisión del paso',
+      steps: [
+        'Desde tu postura normal, da 1 paso y para donde cae tu pie de adelante.',
+        'Revisa que tu rodilla y tus dedos del pie de adelante apunten al mismo lado y que tu cuerpo no se vaya hacia adelante.',
+        'Repite despacio la sensación de que tu peso pasa de tu pie de atrás a tu pie de adelante.',
+        'Cuando puedas parar, conéctalo con lanzamientos de sombra o swings sin bola.'
+      ],
+      reps: '5 revisiones del paso',
+      goal: 'Recibes con tu pie de adelante, tu cuerpo no se va, y tu cadera queda lista para girar. Eso es aprobado.'
+    }
+  },
+  'pit-006': {
+    title: 'Slide step y cómo cambiar el tiempo del pickoff (Kuikku moshon to kensei no ma-ai)',
+    symptoms: ['Te roban las bases con facilidad', 'Tu control se desordena desde la posición de set', 'El momento de tu tiro de pickoff no coincide'],
+    translation: 'Desde la posición de set, sin levantar mucho la pierna, deslizas tu pie de adelante casi pegado al suelo (slide step, un paso bajo y rápido) y lanzas al receptor en 1.15 a 1.25 segundos. También es cambiar la pausa para no lanzar siempre en el mismo número de segundos.',
+    why: [
+      '[Evitar el robo es trabajo del lanzador y el receptor] Aunque el receptor tire a segunda en 1.9 segundos, si tu slide step tarda 1.5 segundos, el total es 3.4 segundos y un corredor rápido llega quieto con facilidad. Si lanzas en 1.2 segundos, el total es 3.1 segundos y puedes lograr el out.',
+      '[Cambiar el ritmo frena el robo más que la rapidez] Si lanzas siempre en los mismos 1.2 segundos, el corredor te toma el tiempo. Mezclar un lanzamiento después de detenerte 1 segundo, otro después de detenerte 3 segundos y tiros de pickoff hace que el corredor salga robando más tarde.'
+    ],
+    misconception: 'Si piensas que “rápido es apurar el brazo”, solo se apura la parte de arriba de tu cuerpo y la bola se te escapa alta. El slide step solo baja a la mitad la altura a la que levantas la pierna para acortar el tiempo hasta que cae tu pie. El movimiento de tu brazo mantiene su ritmo de siempre.',
+    drill: {
+      name: 'Slide step: lanzamientos de sombra midiendo 1.2 segundos',
+      steps: [
+        'Quieto en la posición de set, no levantes tu pie de adelante hasta la altura de la rodilla. Déjalo a 10 centímetros del suelo y da la zancada derecho hacia adelante (slide step).',
+        'Pide a alguien que mida con un cronómetro desde que tu pie empieza a moverse hasta que suena el guante del receptor (o hasta que sueltas la bola). La meta es el rango de 1.2 segundos.',
+        'Practica mezclando al azar: detente 1 segundo y lanza, detente 3 segundos y lanza, detente 2 segundos y tira de pickoff a primera.'
+      ],
+      reps: '5 veces cada patrón',
+      goal: 'Aunque lances rápido, tu forma no pierde el equilibrio y lanzas con tu fuerza y tu control de siempre. Eso es OK.'
+    },
+    diagramCaption: 'El paso y la pausa. Desliza tu pie de adelante bajo y derecho para acortar el tiempo, y cambia el tiempo de parada después de entrar en posición de set (1 segundo, 3 segundos, tiro de pickoff) para quitarle el tiempo al corredor.'
+  },
+  'pit-007': {
+    title: 'Reglas del balk: puntos para cuidar en el juego (Boku no ruru to jissen de ki o tsukeru beki pointo)',
+    symptoms: ['Te da miedo el balk', 'El árbitro te llama la atención', 'Te cantan balk en el pickoff o en la posición de set'],
+    translation: 'Con corredores en base, se canta balk (un movimiento ilegal del lanzador) cuando haces un movimiento que engaña al bateador o a los corredores, como detenerte a la mitad, amagar un tiro, dar un paso raro o no detenerte por completo. En principio, la bola queda muerta y todos los corredores avanzan una base.',
+    why: [
+      '[Un solo lanzamiento regala bases] Con el balk, todos los corredores avanzan una base sin condiciones. Puede entrar una carrera o un corredor puede llegar a posición de anotar.',
+      '[Lo primero: sin corredores no hay balk] Cuando no hay ningún corredor en base, ningún movimiento es balk. Un lanzamiento ilegal al bateador solo se canta bola.'
+    ],
+    misconception: 'Si solo memorizas que “en el tiro de pickoff, tu pie tiene que apuntar hacia la base”, dudas con el ángulo. La base es esta: sin mover tu pie de pivote (el pie que toca la placa del lanzador), da el paso con tu pie de la zancada y voltea tu cuerpo hacia la base a la que quieres tirar (primera o segunda). Además, en la posición de set no puedes moverte hasta juntar las dos manos y detenerte por completo.',
+    drill: {
+      name: 'Evitar el balk: parada completa y dirección del paso',
+      steps: [
+        'Imagina que hay corredores. En la posición de set, junta las dos manos y detente por completo. El segundo es una guía para practicar la sensación de detenerte, no un número de segundos de las reglas.',
+        'Al tirar de pickoff a primera, mantén tu pie de pivote tocando la placa del lanzador y da el paso con tu pie de adelante derecho hacia primera para tirar. Amagar un tiro a primera o a tercera mientras tocas la placa es balk. Hacia segunda, si das el paso hacia segunda, sí puedes amagar el tiro.',
+        'Cuando empieces el movimiento de lanzar, no te detengas a la mitad ni cambies al tiro de pickoff. Termina el lanzamiento.'
+      ],
+      reps: '10 paradas en posición de set y lanzamiento + 10 pasos de pickoff',
+      goal: 'La parada completa en la posición de set, la dirección del paso en el pickoff y no detenerte a la mitad se vuelven automáticos. Los balks bajan mucho.'
+    },
+    diagramCaption: 'Puntos clave del balk. Junta las dos manos en la posición de set y detente por completo. En el pickoff, da el paso hacia la base a la que tiras, y amagar el tiro a primera o a tercera es NG. Sin corredores, no hay balk.',
+    source: 'Fuente: Reglas Oficiales del Béisbol (OBR) 5.07(a)(2) (posición de set) y 6.02(a) (balk). Las reglas piden detenerse por completo, pero no fijan un número de segundos, como 1 segundo o más. El segundo de aquí es una guía para practicar. Revisado el 2026-12-22. Cuidado también con las reglas propias de cada torneo.'
+  },
+  'pit-017': {
+    title: 'Cuando no entran los strikes: revisa una cosa a la vez (Sutoraiku ga hairanai toki no tatenaoshi)',
+    symptoms: ['De repente ya no entran tus strikes', 'Siguen las bases por bolas y no sabes cómo arreglarlo', 'Cambias tu forma en cada lanzamiento'],
+    translation: 'Cuando no entran los strikes, en vez de lanzar más bolas, revisas y recuperas una cosa a la vez: el lugar que buscas, cómo cae tu pie, el movimiento de tu brazo, el cansancio y demás.',
+    note: 'Para lo que hace la defensa, mira “La defensa cuando el lanzador no encuentra la zona de strike”.',
+    why: [
+      '[Primero busca un lugar más grande] Si buscas lugares muy finos, tu brazo se encoge y cuesta lanzar. Pon el guante del receptor más hacia el centro y dale prioridad a meter la bola en la zona de strike.',
+      '[Cambia una cosa a la vez] Si cambias todo a la vez, dónde cae tu pie, tu mirada y el movimiento de tu brazo, no sabes qué funcionó. Elige una sola cosa y revísala con pocos lanzamientos.',
+      '[Mira el cansancio y la carga] En días con muchos lanzamientos o lanzando varios días seguidos, la causa puede ser el cansancio más que tu forma. Revisa cuánto has lanzado y tu descanso, y elige un cambio de lanzador o descansar si hace falta.',
+      '[No lo resuelvas lanzando más] Lanzar más de lo planeado porque no entran los strikes puede aumentar tu cansancio y desordenarte más. Revisa dentro de tu conteo de lanzamientos planeado y anótalo al terminar.'
+    ],
+    theoryCompare: {
+      traditional: 'Muchas veces se buscaba recuperar con cantidad y ánimo: mueve el brazo, lanza más y entrarán.',
+      modern: 'Cada vez se revisa más el punto de soltura y la trayectoria de la bola, y se separan las causas, incluido el cansancio y la carga de lanzamientos.',
+      verdict: 'En béisbol juvenil y de secundaria, primero busca un lugar más grande, cambia una sola cosa y revisa dentro de tu conteo de lanzamientos planeado.'
+    },
+    misconception: 'Que no entren los strikes no es solo porque te falte ánimo. Tampoco se recupera cambiando tu forma en cada lanzamiento. Mira por separado el lugar que buscas, el movimiento de tu cuerpo y el cansancio.',
+    drill: {
+      name: 'Busca un lugar más grande y revisa una sola cosa',
+      steps: [
+        'Pon el guante del receptor más hacia el centro y elige un lugar grande que buscar.',
+        'Elige una sola cosa para revisar (por ejemplo, dónde cae tu pie de adelante).',
+        'Lanza solo unos pocos lanzamientos dentro de tu conteo planeado y anota a dónde fueron.',
+        'Elige una sola cosa siguiente para cambiar y termina sin aumentar tus lanzamientos.'
+      ],
+      reps: '1 revisión dentro de tus lanzamientos planeados',
+      goal: 'No cambias tu forma en cada lanzamiento y revisas las posibles causas una a la vez. Eso es OK.'
+    }
+  },
+  'pit-021': {
+    title: 'Cómo usar la placa del lanzador: dónde pararte y hacia dónde dar la zancada (Pureto no tsukaikata)',
+    symptoms: ['No sabes dónde pararte en la placa del lanzador', 'La dirección de tu zancada cambia cada vez', 'Sientes que el lugar en la placa cambia a dónde van tus lanzamientos'],
+    translation: 'Es decidir en qué lugar de la placa del lanzador pones tu pie de pivote y hacia dónde das la zancada. El lugar donde te paras cambia el ángulo del que sale la bola, como lo ven el receptor y el bateador, y la dirección de tu zancada.',
+    note: 'Para los puntos que hay que cuidar en el pickoff y la posición de set, mira “Tiros de pickoff que funcionan: señas compartidas y las costumbres del corredor”.',
+    why: [
+      '[El lugar cambia el ángulo] Pararte hacia el lado de primera, hacia el lado de tercera o en el centro de la placa cambia el lugar de lado del que sale la bola. Ajústalo al lugar que buscas y a si el bateador batea a la derecha o a la izquierda, y elige el mismo lugar cada vez.',
+      '[Alinea la dirección de tu zancada] Si cambia cómo pones tu pie de pivote y dónde cae tu pie de adelante, tu cuerpo se abre o cambia el lugar del que sale tu brazo. Usa como guía la línea de la placa al receptor y alinea tu zancada.',
+      '[Mira la forma del montículo] Delante de la placa hay una pendiente y también lugares con hoyos en la tierra. Pararte en un lugar inestable rompe tu equilibrio. Revisa cómo está el suelo antes de lanzar.',
+      '[Cambia una cosa a la vez] Cuando cambies el lugar donde te paras, compara a dónde van tus lanzamientos y la sensación de tu cuerpo con pocos lanzamientos. Si cambias el lugar, el agarre y el movimiento de tu brazo a la vez, no sabes qué funcionó.'
+    ],
+    theoryCompare: {
+      traditional: 'Muchas veces se fijaba el lugar: párate en el centro de la placa.',
+      modern: 'Cada vez se revisa más el ángulo del que sale la bola desde cada lugar y cómo se ve desde el bateador, y se elige un lugar que le queda bien a cada lanzador.',
+      verdict: 'En béisbol juvenil y de secundaria, primero alinea pararte en el mismo lugar y dar la zancada en la misma dirección cada vez, y compara los cambios de lugar con pocos lanzamientos.'
+    },
+    misconception: 'Pararte en la orilla de la placa no siempre hace más difícil batearte. Si tu zancada se desvía y tu control se desordena, la ventaja se hace pequeña. Tampoco el centro es el único lugar correcto.',
+    drill: {
+      name: 'Revisa el lugar donde te paras y la línea de tu zancada',
+      steps: [
+        'Decide si te paras en el centro de la placa, hacia el lado de primera o hacia el lado de tercera.',
+        'Da la zancada sin bola y revisa si tu pie de adelante cae cerca de la línea hacia el receptor.',
+        'Lanza solo unos pocos lanzamientos desde cerca y mira si van al lugar que buscas.',
+        'Cuando cambies el lugar donde te paras, cambia un solo lugar y compara en las mismas condiciones.'
+      ],
+      reps: '5 lanzamientos de sombra + 5 lanzamientos cortos',
+      goal: 'Te paras en el mismo lugar cada vez y alineas la dirección de tu zancada. Eso es OK.'
+    },
+    diagramCaption: 'Visto desde arriba, tu pie de pivote no tiene que estar en el centro de la placa. Dondequiera que te pares, da la zancada para que tu pie de adelante caiga sobre la línea de ese lugar hacia el receptor.'
+  },
+  'fld-007': {
+    title: 'Bloquear y tirar a segunda: el receptor (Kyatcha no burokkingu to nirui sokyu no taisei)',
+    symptoms: ['Las bolas que botan en la tierra se te van por detrás y los corredores avanzan', 'No sacas out a nadie robando', 'Tus tiros a segunda salen en arco, flotando'],
+    translation: 'Cuando un lanzamiento bota en la tierra delante de home, bajas las dos rodillas al suelo, cierras la cadera y los hombros y dejas caer la bola delante de tu cuerpo, cerca de home, para que los corredores no avancen. Eso es bloquear (parar la bola con el cuerpo). También incluye el tiro a segunda: al atrapar, llevas rápido tu pie derecho hacia atrás y tiras en línea recta.',
+    why: [
+      '[Si se te va por detrás, regalas una base en un lanzamiento] Con corredor en tercera y un out, o con corredores en base, que una bola que bota en la tierra se te vaya por detrás regala una carrera o una base en ese momento: una pérdida grave.',
+      '[El tiro a segunda es 80 % pies y pasos] El tiro del receptor a segunda no es fuerza del brazo. La rapidez la deciden los pasos: en el momento de atrapar, llevas tu pie derecho hacia atrás, volteas tu cuerpo hacia segunda y tiras derecho desde la posición de tirar más corta.'
+    ],
+    misconception: 'Tratar de recoger una bola que bota en la tierra solo con el guante hace que rebote y se vaya. Al bloquear, el guante solo tapa el hueco junto al suelo. La superficie de todo tu cuerpo, pecho, ombligo y rodillas, quita la fuerza de la bola y la deja caer delante de ti.',
+    drill: {
+      name: 'Bloquear con las rodillas en el suelo y tiro a segunda en 2 pasos',
+      steps: [
+        'Desde la postura del receptor, que te tiren bolas que boten en la tierra a tu izquierda, a tu derecha y al centro. Baja las dos rodillas al suelo y deja caer la bola delante de tu cuerpo. No voltees la cara; mantén la mirada en la bola.',
+        'Atrapa un tiro normal, o una recta, y mientras llevas tu pie derecho hacia atrás, saca la bola del guante, da un paso hacia segunda y tira bajo y fuerte.',
+        'Piensa en el tiempo desde que atrapas hasta que sueltas la bola, y quita los movimientos de arriba y abajo que no sirven.'
+      ],
+      reps: '15 bolas para bloquear + 10 tiros a segunda',
+      goal: 'Dejas caer las bolas que botan en la tierra a tus pies, delante de home. Bloquear salió bien.'
+    },
+    diagramCaption: 'Defensa del receptor. Para las bolas que botan en la tierra, baja las dos rodillas y haz una pared delante de tu cuerpo. Para tirar a segunda, lleva tu pie derecho hacia atrás y da el paso en línea recta hacia segunda.'
+  },
+  'fld-010': {
+    title: 'Enmarcar lanzamientos y la postura con una rodilla (Hoshu no furemingu to katahiza kamae)',
+    symptoms: ['Los lanzamientos pegados a la esquina, bajos y de afuera, te los cantan bola', 'Al atrapar, tu guante se va hacia afuera', 'No sabes cuándo usar la postura con una rodilla'],
+    translation: 'En los lanzamientos pegados al borde de la zona de strike, sobre todo bajos y de afuera, atrapas recogiendo la bola desde abajo, para que tu guante no se vaya hacia afuera, y lo paras quieto dentro de la zona. Eso es enmarcar (framing: presentar el lanzamiento dentro de la zona). También incluye cómo usar la postura con una rodilla en el suelo, que hace más fácil enmarcar.',
+    why: [
+      '[Puedes ganar varios strikes en un juego] Agarrar un lanzamiento bajo desde arriba deja que el peso del guante lo baje el ancho de una bola, y lo cantan bola. Atrapar desde abajo, con el pulgar hacia abajo y el dedo meñique hacia arriba, lo deja quieto dentro de la zona de strike.',
+      '[La postura con una rodilla baja tu mirada y te da espacio para moverte] Sin corredores en base, poner una rodilla en el suelo baja la mirada del receptor, hace más fácil ver los lanzamientos bajos y tapa menos la vista de quien canta las bolas y los strikes.'
+    ],
+    theoryCompare: {
+      traditional: 'Antes se enseñaba a quedarse agachado en cuclillas en toda situación, y a no mover el guante hacia la zona después de atrapar, porque eso molesta a quien canta el lanzamiento.',
+      modern: 'En las Grandes Ligas y en el béisbol profesional, en vez de mover el guante después de atrapar, el camino de la bola hasta el guante se lleva con suavidad desde abajo hacia arriba y se para quieto en el borde de la zona: enmarcar. Y la postura con una rodilla sin corredores en base ya es una técnica normal.',
+      verdict: 'En el béisbol juvenil y de secundaria, lo básico es primero poder responder a las bolas que botan en la tierra y a los robos desde la postura agachada. Prueba la postura con una rodilla solo sin corredores en base, después de hablar con tu entrenador, y usa la postura agachada, lista para moverte, con corredores en base o después de 2 strikes, cuidando las bolas que botan en la tierra.'
+    },
+    misconception: 'Jalar fuerte tu guante hacia el centro después de atrapar sale al revés: quien canta el lanzamiento ve que tratas de engañar la decisión. Muévete solo hasta el momento de atrapar, y en ese momento para quieto justo ahí. Ese es el truco.',
+    drill: {
+      name: 'Atrapar bajo con una rodilla, desde abajo, y parar quieto',
+      steps: [
+        'Imagina que no hay corredores. Pon una rodilla en el suelo, por ejemplo la izquierda si tiras con la derecha, y ponte en postura baja. Deja tu guante colgando suelto hacia el suelo, sin fuerza.',
+        'Cuando venga un lanzamiento bajo, a la altura de tus rodillas, mantén el ángulo del guante con el pulgar hacia abajo y el dedo meñique hacia arriba, y atrapa recogiendo la parte de abajo de la bola desde abajo.',
+        'En el momento de atrapar, deja tu muñeca firme y para quieto 1 segundo. Revisa que tu guante no se caiga hacia abajo.'
+      ],
+      reps: '15 lanzamientos bajos + 15 lanzamientos de afuera',
+      goal: 'Después de atrapar, tu guante no se cae colgando y se para quieto dentro del marco de la zona de strike. Eso es aprobado.'
+    },
+    diagramCaption: 'Comparación de enmarcar. No agarres desde arriba dejando que tu guante se vaya por debajo de la zona (NG). Desde una postura baja, recoge la bola desde abajo y para quieto dentro de la zona (OK).'
+  },
+  'fld-016': {
+    title: 'La transferencia: del guante a la mano de tirar (Handoringu)',
+    symptoms: ['Después de atrapar, cambiar la bola a tu mano de tirar te toma tiempo', 'No encuentras la bola dentro de tu guante', 'Tu agarre para tirar cambia cada vez'],
+    translation: 'Todo el movimiento desde atrapar la bola hasta pasarla a tu mano de tirar y agarrarla otra vez. La paras con tu guante, la pasas cerca de tu cuerpo a tu mano de tirar y pones tus dedos en las costuras para preparar el tiro.',
+    note: 'Para tirar rápido después del pase, mira “Soltar rápido: atrapar y tirar enseguida”. Para la forma de atrapar, mira “Mantén el guante vertical”.',
+    why: [
+      '[Separa atrapar y pasar] Primero para la bola con tu guante, y después acerca tu mano de tirar al guante y pásala. Tratar de tirar antes de atrapar hace que se te escape la bola o que se mueva tu agarre.',
+      '[Pasa cerca de tu cuerpo] Si tu guante y tu mano de tirar están lejos de tu cuerpo, la distancia del pase se hace larga. Pasar cerca de tu pecho hace más fácil entrar en la postura de tirar.',
+      '[Revisa el agarre] Al tirar, revisa que tus dedos estén en las costuras. Aunque tengas prisa, tirar con un mal agarre hace que el tiro se desvíe fácil.',
+      '[Hazlo junto con tus pies] Mientras pasas la bola, apunta tus pies hacia donde vas a tirar. Hacer rápidas solo tus manos, con los pies parados, hace que el tiro no sea firme.'
+    ],
+    misconception: 'La transferencia no es tocar la bola muchas veces dentro de tu guante. Es ordenar atrapar, pasar y revisar el agarre en pocos movimientos. Al revés, competir solo por la rapidez del pase cuando atrapar no es firme hace que crezcan los errores.',
+    drill: {
+      name: 'Pasar cerca del pecho y revisar el agarre',
+      steps: [
+        'Para con tu guante una bola que te rueden desde cerca.',
+        'Acerca tu mano de tirar a tu guante y toma la bola cerca de tu pecho.',
+        'Mira si tus dedos están en las costuras y para en la postura de tirar.',
+        'Cuando se sienta más fácil, después del pase tira suave a un blanco cercano.'
+      ],
+      reps: '6 bolas rodadas atrapadas',
+      goal: 'No buscas la bola, la pasas cerca de tu pecho y haces el mismo agarre. Eso es aprobado.'
+    }
+  },
+  'fld-017': {
+    title: 'Tiro en carrera: tirar en movimiento (Ranningu suro)',
+    symptoms: ['Tirar mientras corres hace que el tiro se desvíe', 'Atrapas profundo, paras, tiras y no llegas a tiempo', 'Tirar en movimiento rompe tu equilibrio'],
+    translation: 'Un tiro que haces mientras te mueves hacia el blanco, siguiendo el impulso de atrapar la bola. Cuando no hay tiempo de parar y tirar, usas en el tiro la fuerza de tu cuerpo en movimiento.',
+    note: 'Para pasar la bola del guante a tu mano de tirar, mira “La transferencia: del guante a la mano de tirar”. Para lo básico de usar los pies al fildear, mira “Usa los pies para fildear, da el paso y tira”.',
+    why: [
+      '[Voltea tu cuerpo hacia el blanco] Si hacia donde corres y hacia donde tiras son muy distintos, terminas tirando solo con el hombro. Con el paso después de atrapar, acerca tu pecho y las puntas de tus pies a mirar hacia el blanco.',
+      '[Equilibrio antes que rapidez] Tirar mientras corres a toda velocidad rompe tu apoyo en los pies y el tiro se desvía fácil. Acomódate un poco justo antes de tirar y tira a la altura que buscas.',
+      '[Elige la situación] En bolas donde parar y tirar todavía llega a tiempo, el tiro normal es más firme. Usa el tiro en carrera en posición profunda o con bolas lentas, cuando no hay tiempo.',
+      '[No tirar también es una buena decisión] Cuando tu postura está muy rota, también existe la decisión de no forzar el tiro, parar la bola y evitar que el corredor avance más.'
+    ],
+    misconception: 'El impulso de correr no hace un tiro fuerte desde cualquier postura. Cuando tu cuerpo se va lejos del blanco, o tus pies no quedan en orden, el tiro se desvía fácil. Primero ordena la atrapada y la dirección de tu primer paso.',
+    drill: {
+      name: 'Revisión: camina y tira al blanco',
+      steps: [
+        'A corta distancia del blanco, atrapa una bola rodada.',
+        'Camina 2 pasos hacia el blanco y tira suave, con tu pecho mirando hacia el blanco.',
+        'Revisa si la altura de tus tiros queda igual, y sube poco a poco la rapidez al caminar.',
+        'Si tu postura se rompe, baja la rapidez y compáralo con parar y tirar.'
+      ],
+      reps: '6 tiros a corta distancia',
+      goal: 'El impulso de correr no te desacomoda, tu pecho mira hacia el blanco y tiras a la misma altura. Eso es aprobado.'
+    }
+  },
+  'fld-018': {
+    title: 'Soltar rápido: atrapar y tirar enseguida (Kuikku ririsu)',
+    symptoms: ['De atrapar a tirar tardas mucho', 'Al apurarte, el tiro se desvía', 'Te roban la base en el tiro del receptor a segunda'],
+    translation: 'Después de atrapar la bola, tirar rápido sin llevar tu brazo muy hacia atrás: soltar rápido (quick release). Ordenas en corto el pase, la dirección de tus pies y el movimiento de tu brazo, y acortas el tiempo hasta el tiro.',
+    note: 'Para el movimiento hasta pasar la bola a tu mano de tirar, mira “La transferencia: del guante a la mano de tirar”. Para la postura del receptor al tirar, mira “Bloquear y tirar a segunda: el receptor”.',
+    why: [
+      '[Acorta el pase] Acerca tu guante y tu mano de tirar y pasa la bola cerca de tu pecho. Si buscar la bola toma mucho tiempo, hacer más rápido el movimiento de tu brazo no hace más rápido todo el conjunto.',
+      '[Apunta primero tus pies] Piensa hacia dónde vas a tirar desde antes de atrapar, y con el paso después de atrapar, voltea tu pecho y las puntas de tus pies hacia el blanco. Si tus pies no miran hacia allá, terminas tirando solo con el hombro.',
+      '[Haz corto el movimiento del brazo hacia atrás] No lleves tu brazo muy hacia atrás. Sácalo desde al lado de tu oreja hacia el blanco. Pero apurar solo el brazo desvía el tiro, así que hazlo junto con el giro de tu cuerpo.',
+      '[No lo cambies por puntería] Tirar rápido pero desviarte mucho del blanco no saca el out. Primero haz una forma con la que tires a la misma altura, y acorta el tiempo poco a poco.'
+    ],
+    misconception: 'Soltar rápido no es tirar a pura fuerza en el momento de atrapar. Es ordenar en corto el orden: pasar, apuntar los pies y sacar el brazo. Al revés, llevar el brazo muy hacia atrás cada vez tampoco es la única forma de tirar con puntería.',
+    drill: {
+      name: 'Revisión: pasa la bola y tira en un paso',
+      steps: [
+        'Que te tiren la bola desde cerca y pásala a tu mano de tirar cerca de tu pecho.',
+        'Da un paso hacia el blanco y tira suave, sin llevar tu brazo muy hacia atrás.',
+        'Revisa la altura de tu tiro y si el pase tiene movimientos que no sirven.',
+        'Dentro de lo que puedas tirar con puntería, acorta poco a poco el tiempo de atrapar a tirar.'
+      ],
+      reps: '6 tiros a corta distancia',
+      goal: 'Tu tiro no se desvía y el movimiento de atrapar a tirar queda corto y en orden. Eso es aprobado.'
+    }
+  },
 };
