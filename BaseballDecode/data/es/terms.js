@@ -1260,7 +1260,7 @@ window.BD_TERMS_ES = {
     title: 'Cuándo no hace falta cubrir tercera para el pickoff (Sanrui kensei ni hairanakute yoi toki)',
     symptoms: ['No sabes cuándo tercera base no tiene que pegarse a la base para el pickoff al corredor de tercera', 'Cuando tercera base se pega a la base, los rodados pasan entre tercera y el campocorto', 'Con la seña de pickoff a tercera, no sabes quién entra a la base'],
     translation: 'Con corredor en tercera, tercera base no se pega a la base a esperar el pickoff en cada lanzamiento. Sin seña de pickoff, se queda en su posición normal, en posición para el batazo, y solo entra a la base cuando sale la seña.',
-    note: '',
+    note: 'Para las señas compartidas y el tiro del pickoff en general, mira “Tiros de pickoff que funcionan: señas compartidas y las costumbres del corredor”.',
     why: [
       '[Cuándo no hace falta pegarte] Sin seña de pickoff, tercera base juega lejos de la base y cuida los rodados entre tercera y el campocorto. El corredor de tercera está cerca de home y pocas veces toma un despegue grande, así que pegarte en cada lanzamiento abre ese hueco y agranda la zona de hit.',
       '[Cuándo sí tienes que entrar] Entra a la base cuando sale la seña de pickoff, cuando el despegue del corredor de tercera crece, o cuando quieres frenar su movimiento, como en el squeeze o el robo doble. Con la seña acordada antes con el lanzador y el receptor, ponte del lado del cuadro de la base (el lado de terreno bueno) un poco antes de que venga el tiro, sin taparle al corredor el camino de regreso.',
@@ -1437,5 +1437,287 @@ window.BD_TERMS_ES = {
       goal: 'Con los dedos escondidos, la ruedas suave hacia la dirección que decidiste, sin que se vuelva un elevado. Eso es OK.'
     },
     diagramCaption: 'Es una idea común. Con corredor en primera, ruédala hacia el lado de primera; con corredores en primera y segunda, ruédala hacia el lado de tercera y deja que la fildee tercera base. Las reglas de tu equipo pueden cambiar esto.'
+  },
+  'bat-009': {
+    title: 'Batear con corredor en primera (Ichirui ni sosha ga iru toki no dasha no shigoto)',
+    symptoms: ['Con corredor en primera, no sabes en qué debe pensar quien batea', 'Con corredor en primera, caes en el doble play', 'Con corredor en base, dudas qué debe hacer quien batea'],
+    translation: 'Con corredor en primera, quien batea ayuda a que el corredor avance y evita el doble play, sin dejar de hacer su propio bateo.',
+    note: 'Esto es para un turno normal, sin seña. Para la seña de bateo y corrido, mira “Bateo y corrido: reglas para quien batea y quien corre”.',
+    why: [
+      '[Un batazo que ayuda a avanzar al corredor] Un hit hacia el lado derecho hace más fácil que el corredor de primera llegue a tercera. No fuerces demasiado la dirección: batea el lanzamiento que te llegue.',
+      '[Evita el doble play] Un rodado de frente a un jugador de cuadro, sobre todo si va fuerte, se vuelve doble play con facilidad. Busca una línea baja o un batazo que pase hacia los jardines. Si sale un rodado, corre a toda velocidad hasta primera para evitar el doble play.',
+      '[Revisa la seña] Antes de tu turno y entre lanzamientos, revisa las señas de quien dirige y de los coaches de base. Si se te pasa una seña de toque o de bateo y corrido, puede moverse solo el corredor y salir out.',
+      '[Acompaña la salida del corredor] En un robo, después de abanicar sin contacto, no salgas del cajón de bateo ni te muevas delante del receptor. No estorbes el tiro del receptor.'
+    ],
+    misconception: 'Que haya corredor en primera no quiere decir que cada vez tengas que batear hacia el lado derecho. Hay lanzamientos fáciles de batear que puedes conectar fuerte. Lo importante es decidir lanzamiento por lanzamiento, pensando en el riesgo del doble play y en el avance del corredor.',
+    drill: {
+      name: 'Tarjetas de situación y tee: quien batea con corredor en primera',
+      steps: [
+        'Prepara tarjetas de situación con la cuenta de outs, el conteo y si hay seña o no.',
+        'Quien batea lee una tarjeta y dice en voz alta qué elige: un batazo que ayuda a avanzar al corredor, conectarlo fuerte o seguir la seña.',
+        'Batea la bola en el tee en la dirección que decidiste, en línea o con un batazo fuerte que pase hacia los jardines.',
+        'Después de batear, corre a toda velocidad hasta primera.'
+      ],
+      reps: '6 tarjetas de situación y 5 bolas en el tee',
+      goal: 'Mirando la situación, decides el trabajo de quien batea, revisas la seña y corres a toda velocidad. Eso es OK.'
+    }
+  },
+  'bat-013': {
+    title: 'Batear con corredor en segunda: rodarla hacia primera o traer la carrera con un sencillo (Nirui ni sosha ga iru toki no dasha no shigoto)',
+    symptoms: ['Con corredor en segunda, dudas qué debe hacer quien batea', 'Sin outs y corredor en segunda, no logras avanzar al corredor', 'Con dos outs y corredor en segunda, no logras batear para traer la carrera con un sencillo'],
+    translation: 'Con corredor en segunda, separa tu trabajo según la cuenta de outs: un batazo que avance al corredor a tercera o un bateo para traerlo a home con un sencillo. El lado derecho es el lado de primera.',
+    note: 'Esto es para un turno normal, sin seña. Para la situación con corredor en primera, mira “Batear con corredor en primera”. Para elegir la dirección, mira “Jalar la bola vs. batear al lado contrario”.',
+    why: [
+      '[Sin outs: avanza al corredor a tercera] Sin outs, si ruedas la bola hacia el lado de primera y el corredor de segunda llega a tercera, después un elevado a los jardines o un rodado al cuadro puede traer una carrera con más facilidad. Aunque quien batea salga out, si el corredor avanza, el trabajo está hecho. Con un batazo débil o un rodado hacia el lado de tercera, el corredor se detiene.',
+      '[Con un out: el sencillo también puede traer la carrera] Con un out, un sencillo muchas veces trae a home al corredor de segunda. No pienses solo en avanzar al corredor: ante un lanzamiento fácil de batear, busca un batazo que pase hacia los jardines. También sirve un rodado hacia el lado derecho para llegar a tercera, pero el marcador y el orden al bate cambian la prioridad.',
+      '[Con dos outs: trae la carrera con un sencillo] Con dos outs, si sales out con un batazo pensado solo para avanzar al corredor, se cierra la entrada. Más que avanzar al corredor, concéntrate en llegar quieto tú y traerlo a home con un sencillo. Mira también dónde están los jardineros y busca un batazo que pase entre la defensa.',
+      '[Conoce primero el plan de la banca] Cuando hay seña de toque, de robo o de bateo y corrido, quien batea no decide demasiado por su cuenta. Antes de tu turno, ponte de acuerdo con el plan de la banca: dar prioridad a avanzar al corredor o batear fuerte.'
+    ],
+    misconception: 'Que haya corredor en segunda no quiere decir que siempre ruedes la bola hacia el lado derecho. Con dos outs, un rodado pensado para avanzar al corredor cierra la entrada. Al revés, sin outs, si fuerzas jalar la bola y sale un rodado hacia el lado de tercera, el corredor no puede avanzar. Separa tu trabajo según la cuenta de outs.',
+    drill: {
+      name: 'Tarjetas de situación: quien batea con corredor en segunda',
+      steps: [
+        'Prepara tarjetas de situación con la cuenta de outs, el marcador y si hay seña o no.',
+        'Quien batea lee una tarjeta y dice en voz alta qué elige: avanzar al corredor a tercera, traer la carrera con un sencillo o seguir la seña.',
+        'Batea la bola en el tee en la dirección que decidiste, rodándola o sacando una línea que pase hacia los jardines.',
+        'Después de batear, corre hasta primera.'
+      ],
+      reps: '6 tarjetas de situación y 5 bolas en el tee',
+      goal: 'Mirando la cuenta de outs, separas el trabajo de quien batea, y cuando hay seña no decides demasiado por tu cuenta. Eso es OK.'
+    }
+  },
+  'bat-016': {
+    title: 'Toque para embasarse y amague de toque y batear (Sefuti banto basuta)',
+    symptoms: ['No sabes en qué se diferencia el toque para embasarse del toque de sacrificio', 'No sabes cuándo usar el amague de toque y batear', 'No puedes batear cuando el cuadro sale al frente'],
+    translation: 'El toque para embasarse es un toque suave para que quien batea llegue quieto a primera. El amague de toque y batear muestra la postura de toque para que el cuadro salga al frente, y desde ahí hace un swing pequeño y batea la bola.',
+    note: 'Para lo básico de avanzar al corredor, mira “Toque de sacrificio”. Para la forma de defenderlo, mira “La defensa del toque: salir al frente y cubrir las bases”.',
+    why: [
+      '[El toque para embasarse es para llegar quieto] El toque de sacrificio sirve para avanzar al corredor. El toque para embasarse tiene como objetivo que quien batea llegue quieto a primera. Úsalo cuando el cuadro juega atrás o hay un espacio libre entre el lanzador y un jugador de cuadro: ruédala suave y sal corriendo.',
+      '[El amague de toque y batear busca detrás del cuadro que salió al frente] Cuando la postura de toque hace que los jugadores de cuadro salgan al frente, retira el bate y haz un swing pequeño, para que el batazo pase detrás o al lado de quien salió al frente. La forma básica no es un swing grande: es un swing corto que deja caer la bola delante.',
+      '[El momento de usarlo se decide con la seña] Si la seña es toque de sacrificio y quien batea lo cambia por su cuenta a amague de toque y batear, el corredor puede quedarse sin avanzar y ahí termina la jugada. Ponte de acuerdo con el plan de la banca y decide mirando dónde está el cuadro.',
+      '[Cuidado con quien defiende y sale al frente] Con el amague de toque y batear, un batazo fuerte puede ir hacia quien defiende y viene saliendo al frente. En la práctica, mantén distancia con quien defiende y trabaja con la señal de quien entrena. En el juego, si quien defiende está demasiado cerca, no fuerces el swing.'
+    ],
+    misconception: 'El amague de toque y batear no es hacer el swing con todo desde la postura de toque. Hay poco tiempo para retirar el bate, así que un swing grande abanica sin contacto o saca un batazo débil. El objetivo es un swing pequeño que deje caer la bola detrás de quien salió al frente.',
+    drill: {
+      name: 'Desde la postura de toque, swing pequeño: revisión de la forma del amague de toque y batear',
+      steps: [
+        'Arma la postura de toque y retira el bate con la señal de quien entrena.',
+        'Batea la bola en el tee con un swing pequeño, para que caiga delante.',
+        'Para el toque para embasarse, ruédala suave y revisa la salida corriendo hacia primera.',
+        'No pongas a nadie defendiendo: mantén distancia y revisa solo la forma.'
+      ],
+      reps: '5 amagues de toque y batear y 3 toques para embasarse',
+      goal: 'Sin un swing grande, haces un swing pequeño desde la postura y dejas caer la bola delante. Eso es OK.'
+    }
+  },
+  'run-005': {
+    title: 'La seña del coach y buscar la base extra (Kochya no shiji to jirui nerai)',
+    symptoms: ['Te sacan out en segunda por pasarte corriendo', 'Te detienes en primera cuando sí podías seguir', 'Corres sin mirar al coach'],
+    translation: 'Unos 3 pasos antes de primera, mete en tu vista al coach de primera (o el camino de la bola). Si a quien defiende en los jardines se le escapó la bola, la persigue de espaldas o tiene el brazo débil, busca segunda. Si está en posición de atraparla de frente, detente enseguida.',
+    why: [
+      '[No puedes ver un batazo que queda detrás de ti] Un batazo por la línea del jardín derecho o hacia el callejón entre central y derecho queda a tu espalda cuando corres hacia primera. Sin la seña del coach de primera (girar los dos brazos = GO, hacia segunda; abrir los dos brazos hacia los lados = pasar corriendo la primera), no puedes decidir. Después de doblar por segunda, cuando buscas tercera, mira al coach de tercera.',
+      '[Dudar con el “quizás sí llego” es lo más peligroso] Después de doblar por primera, si bajas la velocidad a mitad de camino y vuelves a correr, seguro te sacan out. Decide antes de doblar por la base.'
+    ],
+    misconception: 'Correr mirando el batazo te gira la cabeza hacia un lado y te baja la velocidad. Hasta primera, corre a toda velocidad sin mirar el batazo, y revisa los jardines (o al coach) solo un instante, 3 pasos antes de la base.',
+    drill: {
+      name: 'Revisar la seña del coach 3 pasos antes de primera',
+      steps: [
+        'Que alguien de tu equipo (o quien entrena) se pare en el cajón del coach de primera y dé una seña al azar: girar los dos brazos (GO, hacia segunda) o abrir los dos brazos hacia los lados (pasar corriendo la primera).',
+        'Quien batea y corre sale de home a toda velocidad hacia primera y, unos 3 pasos antes de primera, levanta la cara y mira al coach.',
+        'Si es GO, sigue a toda velocidad en curva de banana hacia segunda. Si es pasar corriendo, pasa corriendo la primera y detente.'
+      ],
+      reps: '6 repeticiones',
+      goal: 'Sin bajar la velocidad, justo antes de primera cambias enseguida a tu siguiente movimiento. Eso es OK.'
+    },
+    diagramCaption: 'Visto desde arriba. En el punto de revisión, 3 pasos antes de primera, mira la seña del coach de primera (GO o pasar corriendo) y decide, sin bajar la velocidad, si buscas segunda o pasas corriendo la primera.'
+  },
+  'run-006': {
+    title: 'Leer al lanzador: señales del pickoff y del movimiento rápido (Toshu no kuse)',
+    symptoms: ['Te atrapa el tiro de pickoff', 'No logras salir a robar', 'No sabes cuándo correr'],
+    translation: 'Mientras tomas tu despegue, observa el pie de pivote del lanzador, el ángulo del guante, la mirada y qué tan alto levanta la pierna. Así lees, de forma limpia, las señales de que el tiro de pickoff es probable y el momento en que puedes salir.',
+    why: [
+      '[El pickoff tiene señales antes de venir] Cuando el lanzador mira solo a home y no al corredor de primera, es más probable que lance a home. Al revés, si después de entrar en posición de set se queda quieto mucho tiempo con la mirada hacia primera, o el guante está más alto que de costumbre, sube la probabilidad del tiro de pickoff.',
+      '[Conocer el ritmo del rival cambia tu despegue y tu salida] Contra un lanzador de movimiento rápido lento (1.4 segundos o más) o que lanza siempre con el mismo movimiento, puedes tomar un despegue grande y correr con decisión.'
+    ],
+    misconception: 'Si te preocupas tanto por el movimiento del lanzador que tu despegue se hace pequeño, al final no amplías tu oportunidad. Primero, desde el primer lanzamiento, observa el ritmo desde que el lanzador entra en posición de set hasta que empieza su movimiento de lanzar (un tiempo, dos tiempos), y toma el despegue más grande desde el que todavía puedas regresar a la base.',
+    drill: {
+      name: 'Observación desde la banca y en el despegue: ritmo de lanzar y señales del pickoff',
+      steps: [
+        'En un juego o en un juego de práctica entre compañeros, aunque no te toque batear, observa la posición de set del lanzador rival.',
+        'Cuenta en tu cabeza 3 lanzamientos: cómo se mueve el pie de pivote cuando tira el pickoff y si levanta la pierna a la misma altura cada vez.',
+        'Cuando tomes tu despegue de verdad, párate en un ángulo desde el que veas a la vez la primera base y al lanzador (un poco hacia adentro de la línea de foul).'
+      ],
+      reps: 'Observar 1 entrada (3 outs)',
+      goal: 'Puedes distinguir con calma el ritmo de lanzar y el ambiente de pickoff. Así sube tu porcentaje de robos logrados.'
+    },
+    diagramCaption: 'Preparación ante el pickoff. Observa cuánto tiempo se queda quieto el lanzador en posición de set, la mirada y el ritmo al levantar la pierna. Toma tu despegue en una postura desde la que, si viene el tiro de pickoff, puedas regresar por el camino más corto a la esquina de atrás de la base.'
+  },
+  'run-007': {
+    title: 'La decisión del coach de primera: pasar corriendo o buscar segunda (Ichirui kochya no handan kijun)',
+    symptoms: ['Te detienes en primera cuando sí podías seguir', 'La seña del coach llega tarde y dudas', 'Te sacan out por pasarte de la base'],
+    translation: 'Cuando a quien batea le faltan de 3 a 4 pasos para llegar a primera, lee por adelantado la postura de quien defiende en los jardines para atrapar la bola y la dirección de su tiro, y déjalo decidido con el gesto y la voz: pasar corriendo a toda velocidad o doblar por la base y buscar segunda.',
+    why: [
+      '[Quien corre no puede correr mirando el batazo] Si quien batea gira la cabeza para revisar un batazo hacia el jardín derecho o hacia el callejón entre central y derecho, su velocidad al correr baja. El coach de primera se vuelve sus ojos y le dice que pase corriendo a toda velocidad o que doble y busque segunda. Así, quien corre mira solo hacia adelante y corre al 100% de su velocidad.',
+      '[Después de pasar la base ya es tarde] Si el aviso de seguir llega después de pasar corriendo la primera, quien corre ya se abrió hacia los jardines y bajó la velocidad, así que en segunda sale out. Dar la seña de 3 a 4 pasos antes de la base permite entrar en la curva de banana (el camino ancho para doblar).'
+    ],
+    theoryCompare: {
+      traditional: 'Muchas veces el coach gritaba como animando, “¡Batea y corre!”, “¡Dobla, dobla!”, y decidía después de que quien corría pisaba la base.',
+      modern: 'En los equipos escolares fuertes y en el nivel profesional, el coach de primera se mueve hacia adelante y hacia atrás junto a la línea de foul en cuanto sale el batazo, para tener a la vista la línea del tiro y a quien corre, y deja decidido el gesto de 3 a 4 pasos antes de primera (girar los dos brazos = GO, hacia segunda; abrir los dos brazos hacia los lados = pasar corriendo la primera). Funciona como un trabajo especializado.',
+      verdict: 'El trabajo del coach no es animar: es decidir por adelantado, de 3 a 4 pasos antes de la base. Un gesto grande antes que la voz quita la duda. Ese es el estándar de los equipos fuertes.'
+    },
+    misconception: 'En un rodado al cuadro, no mandes a quien corre a una barrida de cabeza esperando llegar quieto a primera: pasar corriendo es 0.1 segundos más rápido. Indica la barrida de cabeza solo cuando el tiro a primera se desvía y hay que esquivar el toque.',
+    drill: {
+      name: 'Coach de primera: dejar decidido el gesto 3 pasos antes',
+      steps: [
+        'Quien hace de coach de primera se para fuera de la línea de foul, un poco hacia home desde la base, y mira la postura de quien defiende en los jardines para atrapar la bola.',
+        'Cuando quien batea y corre sale de home, si a quien defiende en los jardines se le escapó la bola, se le fue por detrás o la atrapa de espaldas, gira los brazos en grande antes de que quien corre llegue a 3 pasos de primera (GO).',
+        'Si quien defiende en los jardines está en posición de atraparla de frente, abre los dos brazos en grande y da la seña de pasar corriendo la primera.'
+      ],
+      reps: '10 repeticiones al azar, 2 series',
+      goal: 'Antes de que quien corre pise primera, tu seña le permite pasar corriendo o entrar en la curva de banana sin dudar. Eso es OK.'
+    },
+    diagramCaption: 'La decisión del coach de primera. No grites después de que quien corre pasa la base (NG). Mira la postura de quien defiende en los jardines de 3 a 4 pasos antes de primera y deja decidido si pasa corriendo o busca segunda en curva de banana (OK).'
+  },
+  'run-010': {
+    title: 'La barrida: de pies y de cabeza (Suraidingu)',
+    symptoms: ['Tu barrida se detiene antes de la base', 'No sabes la forma de la barrida de pies', 'No sabes si se puede hacer la barrida de cabeza'],
+    translation: 'En la barrida de pies, empieza a deslizarte temprano, dobla una pierna, deslízate sobre la cadera o el muslo y llega a la base con la pierna estirada. La barrida de cabeza tiene riesgo de lesión y, en el béisbol juvenil de Japón, las reglas de muchos torneos la prohíben o la limitan.',
+    note: 'Para lo básico del regreso a la base, mira “La medida de tu despegue y el regreso a la base”.',
+    why: [
+      '[Empieza a deslizarte temprano] Si empiezas la barrida justo antes de la base, se te acaba el impulso y te detienes antes de llegar. Empieza temprano y llega a la base con el impulso de la barrida. Llegar deslizándote esquiva el toque mejor que detenerte de pie.',
+      '[Dobla una pierna y deslízate sobre la cadera] Estira una pierna hacia adelante, dobla la otra y deslízate sobre el lado de la cadera o del muslo. Si entras con las dos piernas juntas, cargas el tobillo y la rodilla. No apoyes las manos en el suelo; déjalas arriba.',
+      '[De cabeza: revisa primero las reglas] La barrida de cabeza tiene riesgo de lesión en el cuello, el hombro y los dedos. En el béisbol juvenil de Japón, las reglas de muchos torneos la prohíben o la limitan, así que revisa primero si hay una regla. Revisa también la regla para el regreso a la base antes de hacerlo.',
+      '[En home, no choques] En una jugada cerrada en home, deslízate sin chocar con el receptor. Elegir un camino sin choque, por ejemplo deslizarte hacia el lado donde no está el receptor, va primero.'
+    ],
+    misconception: 'La barrida no es saltar hacia la base. Si saltas, tu impulso se escapa hacia arriba y hacia abajo, y al caer te detienes. Lo importante es empezar bajo y temprano, y llegar deslizándote por el suelo. Tampoco se elige la barrida de cabeza solo porque parezca más rápida.',
+    drill: {
+      name: 'Revisión de la forma: barrida lenta en grama o colchoneta',
+      steps: [
+        'En grama o en una colchoneta, arma la forma de la barrida de pies desde la velocidad de caminar.',
+        'Estira una pierna, dobla la otra y revisa la forma de deslizarte sobre la cadera.',
+        'Revisa que no te detengas antes de la marca (en lugar de la base) y que tu pie llegue hasta la marca.',
+        'Sube la velocidad poco a poco, con tu entrenador mirando.'
+      ],
+      reps: '5 barridas lentas',
+      goal: 'Empiezas a deslizarte temprano y llegas a la marca con una pierna doblada. Eso es OK.'
+    },
+    diagramCaption: 'Visto de lado. Si te detienes de pie antes de la base, no llegas. Empieza a deslizarte temprano, dobla una pierna y deslízate sobre la cadera hasta llegar a la base.'
+  },
+  'tac-003': {
+    title: 'Bateo y corrido: reglas para quien batea y quien corre (Endo ran)',
+    symptoms: ['En el bateo y corrido haces swing al aire y sacan out al corredor', 'Sacas un elevado y sale el doble play', 'Con la seña, quien batea se pone rígido'],
+    translation: 'El corredor de primera sale con el lanzamiento y quien batea pone el bate en la bola, aunque sea un lanzamiento fuera de la zona, y hace rodar un rodado. La idea es avanzar al corredor de primera hasta tercera.',
+    why: [
+      '[Por qué batear un rodado] El corredor ya salió, así que si atrapan una línea o un elevado al cuadro, el corredor no alcanza a regresar y es fácil que salga el doble play. Con un rodado, aunque saquen out en primera a quien batea, el corredor avanza a segunda, y si el batazo pasa entre el cuadro, quedan corredores en primera y tercera.',
+      '[El espacio que se abre con la cobertura] Cuando sale el corredor de primera, segunda base o el campocorto entra a cubrir segunda. Si entra segunda base, se abre el espacio entre primera y segunda. Si entra el campocorto, se abre el espacio entre tercera y el campocorto. Quién entra cambia según el equipo y según si quien batea batea a la derecha o a la izquierda, así que lo primero es hacer rodar el rodado. Si rueda entre primera y segunda, al corredor le resulta más fácil llegar a tercera.'
+    ],
+    misconception: 'Si por apuro tratas solo de tocar la bola, frenas el swing y tocas suave con la punta del bate, al contrario: haces swing al aire o sacas un elevado de foul al receptor. Mantén el swing compacto y golpea fuerte la mitad de arriba de la bola con la zona dulce del bate.',
+    drill: {
+      name: 'Batear lanzamientos malos: práctica en el tee golpeando hacia abajo, incluso el que bota',
+      steps: [
+        'Que quien tira suave (o el tee) te dé a propósito lanzamientos fuera de la zona: de afuera, altos y bajos, de esos que casi botan en la tierra.',
+        'Agarra el bate corto y, sea cual sea el lanzamiento, golpea fuerte un rodado hacia el espacio entre primera y segunda que quedó libre al moverse segunda base.',
+        'Cuenta cada swing al aire y cada elevado como fallo, y practica golpear 10 bolas seguidas hacia el suelo.'
+      ],
+      reps: '10 bolas, 2 series',
+      goal: 'Aunque sea un lanzamiento fuera de la zona, no haces swing al aire. Cubres la bola con la cabeza del bate desde arriba y haces rodar un rodado fuerte hacia el lado derecho. Eso es OK.'
+    },
+    diagramCaption: 'Cómo funciona el bateo y corrido. El corredor de primera sale, así que segunda base o el campocorto se mueve a segunda. Quien batea hace rodar un rodado fuerte hacia el espacio que se abre.'
+  },
+  'tac-005': {
+    title: 'Tiros de pickoff que funcionan: señas compartidas y las costumbres del corredor (Jissenteki na kensei)',
+    symptoms: ['Siempre te leen el tiro de pickoff', 'Tu pickoff a segunda no coincide con la cobertura de la base', 'Tu tiro de pickoff se va muy lejos de la base'],
+    translation: 'No es solo tirar a primera. En un juego real se combinan tres cosas: (1) compartir la seña de pickoff con el receptor y el cuadro, (2) observar las costumbres del corredor en su despegue y su regreso, y (3) separar el pickoff a primera y el pickoff a segunda (la jugada daylight, salir cuando se ve luz entre el corredor y la base, y cambiar el momento del tiro).',
+    why: [
+      '[Sin seña, la cobertura de la base llega tarde] En un pickoff a primera o a segunda, si el momento no coincide con quien entra a cubrir la base, la base queda vacía o el tiro le pega al corredor.',
+      '[Apunta al momento en que el corredor se descuida] Si el pickoff va siempre en el mismo momento, el corredor lo lee. Justo después de que el despegue se hace más grande, o en el tercer lanzamiento después de mostrar dos veces el ritmo de lanzar, la atención del corredor se va hacia home o hacia la base siguiente. Ese momento es la oportunidad de sacarlo out.'
+    ],
+    misconception: 'Si tratas de sacar out al corredor con un tiro de pickoff pegado a la base y con toda tu fuerza, primera base (o segunda base) no lo atrapa y sale un tiro descontrolado. Lo primero en el pickoff es tirar derecho a la altura del pecho de quien defiende, como al 70% de tu fuerza. El toque lo hace quien defiende, esperando junto a la base.',
+    drill: {
+      name: 'Lanzador, primera base y segunda base: seña de pickoff y entrada a la base, como en el juego',
+      steps: [
+        'Coloca al lanzador, a primera base, a segunda base (o al campocorto) y a quien hace de corredor. Decidan antes una seña de pickoff, por ejemplo tocarse, limpiarse o una voz.',
+        'Cuando salga la seña, el lanzador tira a primera (o a segunda) con el paso correcto, sin hacer balk. Quien cubre la base entra un poco antes de que llegue el tiro, con las rodillas bajas, listo para el toque.',
+        'Quien hace de corredor regresa rápido a la esquina trasera de la base cuando viene el pickoff. Revisen si es out o quieto.'
+      ],
+      reps: '8 pickoffs a primera y 8 pickoffs a segunda',
+      goal: 'Cuando sale la seña, el lanzador y quien cubre la base se coordinan y logran un tiro y un toque exactos. Ese pickoff funciona en el juego.'
+    },
+    source: 'Fuente: Reglas Oficiales del Béisbol (OBR) 6.02(a)(2) (amagar un tiro a primera o tercera base) y (3) (tirar a una base sin dar un paso hacia esa base). Amagar un tiro a segunda base está permitido. Revisado el 2026-12-22. Cuidado también con las reglas propias de cada torneo.',
+    diagramCaption: 'El pickoff en equipo, como en el juego. Compartan la seña, observen las costumbres y el tamaño del despegue del corredor, quien cubre entra antes a la base y el tiro va exacto a la altura del pecho para el toque.'
+  },
+  'tac-008': {
+    title: 'Dónde se para el coach de tercera: el sistema del semáforo (Sanrui kochya no tachichi to shingoki shisutemu)',
+    symptoms: ['Te sacan out en home por mandar al corredor de más', 'Detienes en tercera a un corredor que sí podía anotar', 'La seña del coach de tercera se ve mal'],
+    translation: 'No te pares sobre la tercera base: párate fuera de la línea de foul, hacia home. Ten en la misma vista la velocidad del corredor que dobla por segunda y el tiro del jardinero, y decide GO o STOP cuando el corredor esté a 3 o 4 pasos de tercera.',
+    why: [
+      '[Parado en tercera, girar la cabeza te hace llegar tarde] Sobre la base, el corredor que viene del lado de segunda y el batazo en los jardines quedan en direcciones opuestas. Mientras giras la cabeza a un lado y al otro, el corredor pasa la base. Al bajar hacia home, el corredor y el jardinero quedan en la misma vista, en una sola línea.',
+      '[La seña es el 90% del aviso] Con los gritos de la tribuna y la tensión, la voz no llega. Gira los brazos en grande para GO, abre las dos manos en grande sobre tu cabeza para STOP, y señala incluso hacia qué lado de home deslizarse, el lado del cuadro o el lado de los jardines. Así se evitan los outs.'
+    ],
+    theoryCompare: {
+      traditional: 'Muchas veces el coach se paraba justo al lado de tercera, gritaba fuerte “¡Dobla, dobla!” “¡Alto!” y giraba los brazos después de que el corredor ya estaba cerca de tercera.',
+      modern: 'En los equipos escolares fuertes y en el béisbol profesional, la decisión sale en el momento en que el corredor pisa segunda, al ver la postura del jardinero para atrapar. Desde junto a la línea, hacia home, la seña queda decidida cuando el corredor está a 3 o 4 pasos de tercera. Ese sistema del semáforo se cumple a fondo.',
+      verdict: 'El coach de tercera de un equipo fuerte se para hacia home, no en tercera, y termina todas sus decisiones y señas antes de que el corredor llegue a tercera.'
+    },
+    misconception: 'No es “si dudas, mándalo” ni “si dudas, detenlo”. La base es esta: (1) con dos outs, mira la velocidad del corredor y el brazo y la exactitud del tiro del jardinero, y manda un poco más con decisión (en el béisbol juvenil de Japón, los tiros se desvían muchas veces, pero la diferencia de velocidad al correr también es grande, así que no mandes al corredor a una jugada sin salida); (2) sin outs o con un out, si en el momento en que el jardinero atrapa la bola el corredor todavía no llega a tercera, detenlo.',
+    drill: {
+      name: 'Coach de tercera: parado hacia home y decisión con un out o dos outs',
+      steps: [
+        'Quien hace de coach de tercera se para fuera de la línea de foul, de 3 a 4 metros desde tercera hacia home.',
+        'Anuncia la situación, un out con corredor en primera o dos outs con corredor en primera, y batea una bola a los jardines.',
+        'En el momento en que el corredor dobla por segunda, revisa cómo atrapa el jardinero. Antes de que el corredor esté a 3 o 4 pasos de tercera, da la seña en un tamaño que se entienda sin voz: brazos girando para GO, o las dos manos abiertas sobre la cabeza para STOP.'
+      ],
+      reps: '5 corridas imaginando un out y 5 corridas imaginando dos outs',
+      goal: 'Sin girar la cabeza de un lado a otro, tienes al corredor y al jardinero a la vez en tu vista y das la seña sin dudar, a 3 o 4 pasos de tercera. Eso es OK.'
+    },
+    diagramCaption: 'Dónde se para el coach de tercera. No sobre la base (NG), sino fuera de la línea, hacia home (OK). Ten al corredor y al jardinero en la misma vista y decide la seña a 3 o 4 pasos de tercera.'
+  },
+  'tac-013': {
+    title: 'Cómo se habla en un equipo fuerte: corto, temprano y concreto (Tsuyoi chimu no koekake)',
+    symptoms: ['No sabes qué tienen de distinto los avisos con la voz de un equipo fuerte', 'Hay voces, pero el mensaje no llega a tus compañeros', 'Después de un error, las voces se detienen'],
+    translation: 'Habla de forma que tus compañeros puedan decidir su siguiente movimiento: corto, temprano y concreto.',
+    note: '',
+    why: [
+      '[Corto] Déjalo tan corto que se pueda actuar en el momento de escucharlo, como “¡Segunda!” o “¡Tira a home!”. Una explicación larga no llega en medio de la jugada. La explicación se da después de que la jugada se detiene.',
+      '[Temprano, antes del lanzamiento] La cuenta de outs, dónde están los corredores y quién cubre cada base se ajustan con la voz antes del lanzamiento. Después de que sale el batazo ya es tarde, así que los avisos de la defensa van, en lo básico, antes del lanzamiento. El reparto de las coberturas también se ajusta en ese momento.',
+      '[Concreto] No solo “¡Vamos!”. Di hasta lo siguiente que hay que hacer, como “el corredor de primera tiene un despegue grande” o “jardines, un poco más cerca”. La información del otro equipo también se pasa tal como se vio, como un hecho.',
+      '[Sin culpar] Justo después de un error, di el siguiente movimiento, como “la próxima, cubre segunda”, no una voz de culpa. Si aumentan las voces de culpa, tus compañeros dejan de hablar por completo.'
+    ],
+    misconception: 'Una voz fuerte, o hablar todo el tiempo, no es cómo se habla en un equipo fuerte. Lo importante es dar la información necesaria, en el momento necesario, en pocas palabras. Al revés, aunque haya silencio, si antes del lanzamiento los trabajos y la situación están ajustados, los avisos están funcionando.',
+    drill: {
+      name: 'Tarjetas de situación: decirlo corto, temprano y concreto',
+      steps: [
+        'Prepara tarjetas de situación con la cuenta de outs, dónde están los corredores y la dirección del batazo.',
+        'Quienes defienden y quienes están en la banca leen una tarjeta y dicen en voz alta, por separado, los avisos de antes del lanzamiento y los de después de que sale el batazo.',
+        'Quien escucha revisa si el siguiente movimiento se puede decidir solo con la voz que escuchó.',
+        'Un aviso que salió largo se dice otra vez en palabras cortas.'
+      ],
+      reps: '8 tarjetas de situación',
+      goal: 'Mirando la situación, das avisos cortos, tempranos y concretos desde antes del lanzamiento. Eso es OK.'
+    }
+  },
+  'tac-014': {
+    title: 'La defensa cuando el lanzador no encuentra la zona de strike (Toshu ga sutoraiku o torenai toki no yashu no taio)',
+    symptoms: ['Cuando el lanzador da bases por bolas, la defensa se apura', 'No sabes qué debe hacer la defensa cuando no entran los strikes', 'Las voces de la defensa se detienen'],
+    translation: 'Cuando el control del lanzador está desordenado, la defensa se prepara para el siguiente batazo y para el siguiente avance, y toma con seguridad los outs que sí puede tomar. No se trata de culpar al lanzador: se ajusta la preparación de la defensa.',
+    note: 'Para la calidad de los avisos con la voz, mira “Cómo se habla en un equipo fuerte: corto, temprano y concreto”.',
+    why: [
+      '[Ajusten los trabajos antes del lanzamiento] Aunque sigan las bases por bolas y los wild pitch, el siguiente batazo igual viene. Revisen con la voz, antes del lanzamiento, la cuenta de outs, los corredores y quién cubre cada base, y acomoden las posiciones de la defensa.',
+      '[Prepárense para el avance] Prepárense para cuando la bola se va hacia atrás y para cuando los corredores avanzan con una base por bolas. Decidan quién cubre las bases y quién da el respaldo. Estén atentos también al tiro del receptor y a la salida del corredor.',
+      '[Tomen con seguridad los outs que sí pueden tomar] Piensa que puede venir un lanzamiento fácil de batear y no retrases tu primer paso hacia el batazo. En vez de buscar una jugada difícil, resuelve con seguridad el batazo de frente y el tiro.',
+      '[La voz, corta y concreta] Di el siguiente movimiento, como “la próxima, cubre segunda” o “jardines, un poco más cerca”. Las voces de culpa y las explicaciones largas cortan la concentración del lanzador y de la defensa.'
+    ],
+    misconception: 'Cuando el lanzador está desordenado, la defensa no solo espera. Al revés, tampoco se protege el equipo si todos salen adelante o buscan jugadas difíciles. El trabajo es ajustar quién hace qué y tomar los outs que sí se pueden tomar.',
+    drill: {
+      name: 'Tarjetas de situación: la defensa cuando el control está desordenado',
+      steps: [
+        'Prepara tarjetas de situación con los corredores, la cuenta de outs y el estado del lanzador.',
+        'Quienes defienden leen una tarjeta y dicen en voz alta quién cubre cada base y las posiciones de la defensa.',
+        'Revisen si el siguiente movimiento se puede decir en cualquiera de estas situaciones: wild pitch, base por bolas y un lanzamiento fácil de batear que conectan.',
+        'Dilo otra vez como una voz corta que da el siguiente movimiento, no como una voz de culpa.'
+      ],
+      reps: '8 tarjetas de situación',
+      goal: 'Sin dejarte llevar por el estado del lanzador, ajustas quién hace qué y el siguiente movimiento antes del lanzamiento. Eso es OK.'
+    }
   }
 };

@@ -1444,7 +1444,7 @@ window.BD_TERMS_EN = {
     why: [
       '[A batted ball that helps the runner] A hit to the right side makes it easier for the runner on first to reach third base. Do not force the direction too much; hit the pitch you get.',
       '[Avoid the double play] A grounder right at an infielder, especially a hard one, easily becomes a double play. Aim for a low line drive or a ball through to the outfield. If you do hit a grounder, run full speed to first base to beat the double play.',
-      '[Check the sign] Before the at-bat and between pitches, check the signs from the coach. If you miss a bunt or hit-and-run sign, only the runner may move and be put out.',
+      '[Check the sign] Before the at-bat and between pitches, check the signs from the manager and the base coaches. If you miss a bunt or hit-and-run sign, only the runner may move and be put out.',
       '[Match the runner’s start] On a steal, after you swing and miss, do not step out of the box or move in front of the catcher. Do not get in the way of the catcher’s throw.'
     ],
     misconception: 'A runner on first does not mean you must hit to the right side every time. Some pitches are good to drive hard. What matters is deciding pitch by pitch, with the double-play risk and the runner’s advance in mind.',
@@ -1530,12 +1530,12 @@ window.BD_TERMS_EN = {
     diagramCaption: 'Seen from above. At the check point 3 steps before first base, look at the first-base coach’s sign (GO or run through) and decide, without slowing down, to go for second base or run through.'
   },
   'run-006': {
-    title: 'Reading the pitcher: pickoff and quick-pitch tells (Toshu no kuse)',
+    title: 'Reading the pitcher: pickoff and slide-step tells (Toshu no kuse)',
     symptoms: ['You get caught by pickoff throws', 'You cannot get a start to steal', 'You do not know when to run'],
     translation: 'While taking your lead, watch the pitcher’s pivot foot, glove angle, eyes, and how high the leg lifts. Read the signs that a pickoff is likely, and the timing when you can start, in a fair way.',
     why: [
       '[A pickoff has signs before it comes] If the pitcher looks only at home and not at the runner on first, a pitch is more likely. If the pitcher stays still a long time with eyes toward first base after coming set, or the glove is higher than usual, a pickoff is more likely.',
-      '[Knowing the rhythm changes your lead and start] Against a pitcher with a slow quick pitch (1.4 seconds or more) or the same motion every time, you can take a big lead and run boldly.'
+      '[Knowing the rhythm changes your lead and start] Against a pitcher with a slow slide step (1.4 seconds or more) or the same motion every time, you can take a big lead and run boldly.'
     ],
     misconception: 'Watching the pitcher so much that your lead gets small does not widen your chance. First, from the first pitch, watch the rhythm from the set position to the pitching motion (one beat, two beats), and take the biggest lead you can still get back from.',
     drill: {
@@ -2872,7 +2872,7 @@ window.BD_TERMS_EN = {
     note: 'For the quality of the talk itself, see "How strong teams talk: short, early, specific".',
     why: [
       '[Preparing for the next turn] When your batting order gets close, prepare your helmet and bat, and match timing by watching the other pitcher’s pitches. Players who may go in on defense put their glove and cap where they can take them right away. Searching after being called stops the flow of the game.',
-      '[Watching the other team] Write down or tell teammates what can be seen from the bench, such as the other pitcher’s pickoff habits, the catcher’s throw, and how defensive positions shift. For how to read pitcher habits, see "Reading the pitcher: pickoff and quick-pitch tells" too.',
+      '[Watching the other team] Write down or tell teammates what can be seen from the bench, such as the other pitcher’s pickoff habits, the catcher’s throw, and how defensive positions shift. For how to read pitcher habits, see "Reading the pitcher: pickoff and slide-step tells" too.',
       '[Preparing equipment and the field] Line up equipment, balls, towels, and more for the next inning ahead of time. After play stops, picking up foul balls and putting bats away under adult direction, so the game does not stop, is also bench work.',
       '[Talking to teammates] Give short talk that fits the scene to the batter and defensive teammates. For what to say, see "How strong teams talk: short, early, specific". When the whole bench lines up the same talk, it reaches the players in the game more easily.'
     ],

@@ -126,7 +126,7 @@ window.BD_UI_STRINGS_ES = {
   'share.copyFailed': 'No se pudo copiar el enlace. Mantén presionada la URL para copiarla',
   'progress.aria': 'Qué incluye',
   'progress.heading': 'Qué incluye (metas por categoría)',
-  'progress.lead': 'BaseballDecode se divide en 6 categorías: bateo, pitcheo, defensa, corrido de bases, posiciones y táctica. Con “Filtrar” también puedes reducir por tu posición y el alcance del tema (fundamentos / situaciones y táctica / técnicas puntuales). La página en español empieza con solo los primeros 61 términos; se irán agregando más.',
+  'progress.lead': 'BaseballDecode se divide en 6 categorías: bateo, pitcheo, defensa, corrido de bases, posiciones y táctica. Con “Filtrar” también puedes reducir por tu posición y el alcance del tema (fundamentos / situaciones y táctica / técnicas puntuales). La página en español empieza con solo los primeros 73 términos; se irán agregando más.',
   'progress.note': 'Los filtros (posición y alcance del tema), las tarjetas para repasar y las marcas de revisión de hoy se guardan en el navegador de este dispositivo y no se envían a ningún servidor.',
   'progress.posTac': 'Posiciones y táctica',
   'progress.count': '{count} / {target} términos',

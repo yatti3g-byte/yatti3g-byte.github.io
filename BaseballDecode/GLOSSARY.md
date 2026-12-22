@@ -343,6 +343,49 @@
 | ゴロゴー | go on any ground ball | salir con cualquier rodado | 名詞形は作らない |
 | 柔らかいボール | soft ball | bola blanda | |
 
+## 6回目の12語で決めた言葉
+
+| 日本語 | English | Español | メモ |
+|---|---|---|---|
+| 空振り | swing and miss | abanicar sin contacto / swing al aire |  |
+| 打席・打者ボックス | at-bat / batter box | turno (al bate) / cajón de bateo |  |
+| 打順 | batting order | orden al bate |  |
+| 優先順位 | order of importance | prioridad |  |
+| ベンチの考え | bench plan | plan de la banca |  |
+| バントの構え | bunt set-up | postura de toque |  |
+| ファンブルする | bobble it | que se le escape la bola (de las manos) |  |
+| 後逸する | let it get past | que la bola se le vaya por detrás |  |
+| 肩が弱い | weak arm | brazo débil | 肩が強い de brazo fuerte の対 |
+| 暴走・オーバーランで刺される | run too far / thrown out rounding too far | pasarse corriendo / pasarse de la base |  |
+| ヘッドスライディング | headfirst slide | barrida de cabeza | 足からは barrida de pies |
+| コーチャーボックス | coach box | cajón del coach |  |
+| ジェスチャー | gesture | gesto |  |
+| 送球ライン | throw line | línea del tiro |  |
+| ノッカー | fungo hitter | quien batea el fungo |  |
+| 目線 | eyes / gaze | mirada |  |
+| セットに入る | come set | entrar en posición de set |  |
+| リズム・1拍 | rhythm / one beat | ritmo / un tiempo |  |
+| 紅白戦 | scrimmage | juego de práctica entre compañeros |  |
+| 盗塁成功率 | steal success rate | porcentaje de robos logrados |  |
+| 全力疾走 | run full speed | correr a toda velocidad |  |
+| ランダム | random | al azar |  |
+| 仲間 | teammate | alguien de tu equipo / tus compañeros | 男女どちらにも読める形 |
+| クロスプレー | close play | jugada cerrada (en home) |  |
+| マット・目印 | mat / mark | colchoneta / marca |  |
+| 一二塁間 | space between first and second | espacio entre primera y segunda | 三遊間は entre tercera y el campocorto（2回目の表） |
+| ボール球 | a ball (outside the zone) | lanzamiento fuera de la zona |  |
+| キャッチャーフライ | foul fly to the catcher | elevado de foul al receptor |  |
+| バットを短く持つ | hold the bat short | agarrar el bate corto |  |
+| ピッカーデイオフ | daylight play | jugada daylight | 最初に説明を添える（salir cuando se ve luz entre el corredor y la base） |
+| タイミング外し（牽制） | changing the timing | cambiar el momento del tiro |  |
+| 信号機 | traffic light | semáforo | GO / STOP はそのまま |
+| 歓声 | cheers | gritos de la tribuna |  |
+| 声かけ | talk / calls | avisos con la voz | 「バックホーム！」は “¡Tira a home!” |
+| 四球 | walk | base por bolas |  |
+| 制球（乱れる） | control (to be off) | control del lanzador (estar desordenado) |  |
+| 集中 | focus | concentración |  |
+| 内野側・外野側（滑る側） | infield side / outfield side | lado del cuadro / lado de los jardines |  |
+
 ## 画面・図で決めた言葉
 
 | 日本語 | English | Español | メモ |
