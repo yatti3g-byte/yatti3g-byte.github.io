@@ -923,7 +923,7 @@ window.BD_TERMS_ES = {
     title: 'La orden de cuadro adentro: entrar, no entrar o a media distancia (Zenshin shubi no shiji)',
     symptoms: ['No puedes decidir si poner el cuadro adentro', 'No sabes quién da la orden de cuadro adentro', 'Con un out y corredor en tercera, no puedes decidir si el cuadro entra'],
     translation: 'Mira el marcador, la entrada, la cuenta de outs, al bateador y la forma de los lanzamientos, y decide antes del lanzamiento si el cuadro entra, se queda atrás o se pone a media distancia. El receptor o la banca pasa la orden a todo el cuadro.',
-    note: '',
+    note: 'Esto es distinto de “El receptor sale adelante: squeeze, toque y rodado a tercera”.',
     why: [
       '[Cuándo entrar] Con un out y corredor en tercera, o las bases llenas, cuando quieres fildear el rodado y sacar out en home. Al final, con el juego empatado o por una carrera, cuando no puedes dar ni una carrera; cuando el bateador es débil o saca muchos rodados; y cuando el lanzador hace que le bateen rodados con facilidad, las razones para entrar se hacen más fuertes.',
       '[Cuándo quedarse atrás] Al inicio del juego, o con ventaja en el marcador, un out va antes que una carrera. Con dos outs, contra un bateador fuerte que puede darle duro, y cuando el doble play va primero, la posición normal suele ser mejor. Si los tiros del cuadro a home no son seguros, o el terreno está mojado y los botes se leen mal, no fuerces el cuadro adentro.',
@@ -971,7 +971,7 @@ window.BD_TERMS_ES = {
     title: 'Las posiciones del cuadro con corredor en segunda (Nirui sosha no toki no naiya no ichi)',
     symptoms: ['Con corredor en segunda, no sabes dónde se para el cuadro', 'Los rodados dejan avanzar al corredor de segunda a tercera', 'Los sencillos dejan anotar al corredor de segunda'],
     translation: 'Con solo corredor en segunda, el cuadro no entra todo como con corredor en tercera. La posición normal es la base, y el cuadro detiene la bola. Las posiciones que evitan que un sencillo anote la carrera se hacen sobre todo acercando los jardines.',
-    note: 'Para por qué y cuánto se acercan los jardines, mira “La profundidad de los jardines cuando el cuadro está adentro”.',
+    note: 'Para por qué y cuánto se acercan los jardines, mira “La profundidad de los jardines cuando el cuadro está adentro”. Para la posición normal de referencia, mira “La posición normal de referencia y los ajustes pequeños para cada bateador”.',
     why: [
       '[Cero o un out: para el avance] En un rodado hacia el lado de tercera, tercera base y el campocorto detienen la bola por delante, miran la salida del corredor de segunda y después tiran a primera. En un rodado hacia el lado de primera, el corredor de segunda avanza a tercera con facilidad, así que primero saca out al bateador, y no dejes que un tiro forzado a tercera avance al corredor todavía más.',
       '[El centro del cuadro no se pega a la base] Sin corredor en primera, primera base deja la base y abre su alcance. Segunda base y el campocorto se mueven un poco hacia segunda y miran el despegue, pero esperar sobre la base deja pasar las bolas de los dos lados. Entra a cubrir el tiro de pickoff solo cuando hay seña.',
@@ -1089,7 +1089,7 @@ window.BD_TERMS_ES = {
     title: 'Defensa con las bases llenas: los outs primero al inicio (Manrui no toki no shubi)',
     symptoms: ['Con las bases llenas, no puedes decidir si el cuadro entra', 'En un rodado con las bases llenas, tirar a home deja quietos a todos', 'No sabes si buscar el doble play con las bases llenas'],
     translation: 'Al inicio del juego con las bases llenas, el cuadro no entra todo. Desde a media distancia hasta la posición normal, los outs seguros van primero. Tira a home solo en el rodado que puede sacar al corredor en home. En el rodado que no le gana al corredor hacia home, saca el out seguro en segunda o en primera. Con cero o un out, busca también el doble play.',
-    note: 'Para la orden de poner el cuadro adentro, mira “La orden de cuadro adentro: entrar, no entrar o a media distancia”.',
+    note: 'Para parar una carrera al final, mira “Al final, por una carrera: quién entra y quién se queda”. Para la orden de poner el cuadro adentro, mira “La orden de cuadro adentro: entrar, no entrar o a media distancia”.',
     why: [
       '[Al inicio: los outs antes que una carrera] Al inicio del juego, o con ventaja en el marcador, entrar con las bases llenas y dar un sencillo anota dos carreras. Pon el cuadro desde a media distancia hasta la posición normal. En el rodado de frente, tira a home. En el rodado que no le gana al corredor hacia home, saca el out seguro en segunda o en primera. Con cero o un out, busca también el doble play.',
       '[Elegir el doble play con un out] Si fildeas de frente un rodado fuerte, puedes tirar a home y después a primera para el doble play. En un rodado suave, o de lado, donde el tiro a home llega tarde, busca el doble play de segunda a primera y cierra la entrada. El tercer out es un out forzado, así que aunque el corredor de tercera haya tocado home primero, la carrera no cuenta. No dudes y pierdas los dos.',
@@ -1115,7 +1115,7 @@ window.BD_TERMS_ES = {
     title: 'Defensa del toque sin outs, corredor en primera (Mushi ichirui no banto shubi no buntan)',
     symptoms: ['En un toque sin outs y corredor en primera, primera base, tercera base y el lanzador se cruzan', 'Fildeas el toque, pero el blanco del tiro está libre', 'En un toque donde podrías sacar el out en segunda, tiras a primera'],
     translation: 'En un toque sin outs y corredor en primera, decide antes del lanzamiento quién lo fildea y quién entra a las bases. Busca segunda solo cuando un toque fuerte se fildea temprano. En un toque débil, o si dudas, saca el out seguro en primera.',
-    note: 'Para la forma general de la defensa del toque, mira “La defensa del toque: salir al frente y cubrir las bases”.',
+    note: 'Para la forma general de la defensa del toque, mira “La defensa del toque: salir al frente y cubrir las bases”. Para el receptor que sale adelante, mira “El receptor sale adelante: squeeze, toque y rodado a tercera”.',
     why: [
       '[Decide una forma antes del lanzamiento] En la forma donde las dos esquinas salen al frente, segunda base entra a primera y el campocorto entra a segunda. En la forma donde primera base se queda en la base, tercera base, el lanzador y el receptor lo fildean, y segunda base entra a segunda. De cualquier forma, quien lo fildea y quienes entran a las bases no se cruzan.',
       '[Quien fildea cambia con la dirección] Hacia el lado de tercera, fildea tercera base. Delante del lanzador, fildea el lanzador. Hacia el lado de primera, fildea primera base o el lanzador. La esquina que no lo fildea vuelve a su base. El receptor se encarga del toque débil delante de home y dice el blanco del tiro con la voz.',
@@ -1140,7 +1140,7 @@ window.BD_TERMS_ES = {
     title: 'Primera y tercera: tirar a segunda o no (Ichisanrui no nirui sokyu no handan)',
     symptoms: ['Con corredores en primera y tercera, el receptor no puede decidir si tirar a segunda', 'Tirar a segunda deja anotar al corredor de tercera', 'No puedes parar el robo del corredor de primera'],
     translation: 'Con corredores en primera y tercera, cuando el corredor de primera sale, el receptor sigue la seña decidida antes del lanzamiento y elige una: tirar hasta segunda, que la corten delante de segunda, o no tirar y mirar al corredor de tercera.',
-    note: 'Para la decisión del corredor de tercera cuando el corredor de primera queda atrapado entre bases, mira “Primera y tercera: cuándo sale el corredor de tercera”.',
+    note: 'Para la defensa con corredores en primera y tercera en conjunto, mira “La defensa con corredores en primera y tercera: contra el robo doble”. Para la decisión del corredor de tercera cuando el corredor de primera queda atrapado entre bases, mira “Primera y tercera: cuándo sale el corredor de tercera”.',
     why: [
       '[Juego cerrado, cero o un out: cuida la carrera] Al final, con el juego empatado o por una carrera, aunque el corredor llegue a segunda, que el corredor de tercera no anote va primero. El receptor amaga el tiro y mira al corredor de tercera, o tira bajo al cortador delante de segunda, y cambia a home o a tercera si el corredor de tercera sale.',
       '[Cuándo tirar hasta segunda] Al inicio con ventaja, un corredor de primera lento, un tiro del receptor rápido y preciso, y un corredor de tercera que difícilmente sale hacia home: ahí tira hasta segunda y busca el out. Cuando el lanzamiento viene bajo y lejos y cuesta atraparlo, no fuerces el tiro. Quédate con la bola.',
@@ -1161,5 +1161,281 @@ window.BD_TERMS_ES = {
     },
     diagramCaption: 'En un juego cerrado, el receptor no tira hasta segunda. Tira bajo al cortador delante de segunda, o amaga el tiro y mira al corredor de tercera. Decide si tirar antes del lanzamiento.'
   }
-
+,
+'pos-001': {
+    title: 'La posición normal de referencia y los ajustes pequeños para cada bateador (Tei ichi no kijun to dasha goto no bichosei)',
+    symptoms: ['Siempre te dicen dónde pararte a defender', 'Los rodados pasan seguido entre tercera y el campocorto y entre primera y segunda', 'Tu lugar no cambia entre un bateador derecho y uno izquierdo'],
+    translation: 'Tu posición no es un punto fijo en el terreno. Es una zona que mueves de 2 a 3 pasos hacia adelante, atrás o a los lados según tres cosas: la velocidad de los lanzamientos, la velocidad del swing del bateador y su tendencia, si jala la bola o la manda al lado contrario.',
+    why: [
+      '[La velocidad del lanzamiento y la dirección del batazo siguen una regla] Con un lanzador de recta rápida, el bateador suele llegar tarde, así que todo el cuadro se mueve 2 pasos hacia el lado contrario (hacia entre primera y segunda si batea a la derecha). Con un lanzador de muchos lanzamientos quebrados lentos, muévete hacia el lado de jalar.',
+      '[Contra un bateador rápido, juega más adelante] Si el bateador corre mucho, aunque fildees limpio desde atrás puede llegar quieto a primera. Empieza de 2 a 3 pasos adelante y gana tiempo para sacar el out.'
+    ],
+    theoryCompare: {
+      traditional: 'Se enseñaba que el campocorto se para aquí y tercera base se para allá: la misma posición normal, viniera quien viniera a batear.',
+      modern: 'En los equipos fuertes y en el béisbol profesional, cada quien mueve su posición de 1 a 2 pasos en cada lanzamiento, según la trayectoria del swing y el plan del lanzador, si va a lanzar más pegado o más de afuera.',
+      verdict: 'Primero decide tu posición normal de referencia contando pasos: cuántos pasos detrás de la línea de bases. Después crea el hábito de ajustar 2 pasos a la derecha, a la izquierda, adelante o atrás para cada bateador.'
+    },
+    misconception: 'Si te mueves demasiado, dejas un hueco grande del otro lado y te van a batear por ahí. El ajuste básico que mejor funciona es de 2 a 3 pasos a los lados y de 2 a 3 pasos adelante o atrás.',
+    drill: {
+      name: 'Medir tu posición normal contando pasos',
+      steps: [
+        'Antes de la práctica, ve a tu posición y camina desde la base (o desde la línea de foul) hasta tu posición normal de referencia. Cuéntala en largos de zapato o en pasos grandes.',
+        'Imagina que entra un bateador derecho y luego uno izquierdo. Piensa a dónde te mueves 2 pasos con cada uno, si cuidas el lado de jalar o el lado contrario.',
+        'Si alcanzas a ver la seña del receptor, si el lanzamiento va pegado o de afuera, muévete 1 paso hacia ese lado antes de que el lanzador empiece su movimiento.'
+      ],
+      reps: 'En cada entrada, con cada bateador',
+      goal: 'Dejas de pararte sin saber por qué y puedes decir tu razón: este bateador puede llegar tarde, así que me muevo 2 pasos hacia segunda. Eso ya es jugar con criterio.'
+    },
+    diagramCaption: '[El diamante visto desde arriba] Desde tu posición normal de referencia, muévete 2 pasos al lado contrario con un lanzador rápido o con lanzamientos de afuera, y 2 pasos al lado de jalar con lanzamientos lentos o contra un bateador que jala mucho.'
+  },
+  'pos-003': {
+    title: 'La profundidad de doble play y la distancia a segunda (Gettsu shifuto)',
+    symptoms: ['No logras completar el doble play', 'El tiro corto a segunda llega tarde', 'Los rodados pasan por el centro del cuadro'],
+    translation: 'Sin outs o con un out y corredor en primera (o corredores en primera y segunda), segunda base y el campocorto se ponen de 2 a 3 pasos adelante de su posición normal y más cerca de segunda, hacia adentro, para entrar rápido a la base y completar el doble play.',
+    why: [
+      '[Acortar la carrera hasta segunda] Desde la profundidad normal, tardas demasiado en llegar a segunda y no sacas out al corredor que viene de primera.',
+      '[La profundidad cambia con la velocidad del corredor de primera] Si ese corredor es rápido, sal 1 paso más adelante. Si es lento, quédate un poco más atrás, en el lugar donde cierras la zona de hit.'
+    ],
+    misconception: 'Acercarte demasiado también sale mal. Si quedas a menos de 2 metros de segunda, tu entrada a cubrir la base se hace incómoda y cuesta recibir el tiro corto. Deja por lo menos de 4 a 5 pasos de distancia para llegar corriendo.',
+    drill: {
+      name: 'Centro del cuadro: distancia del doble play y tiro corto en equipo',
+      steps: [
+        'El campocorto y segunda base se mueven 2 pasos adelante y 2 pasos hacia segunda desde su posición normal, y se ponen en posición de listo.',
+        'Imagina rodados hacia el lado de primera y hacia el lado de tercera. Quien fildea manda rápido el tiro corto a segunda, con el guante o por debajo.',
+        'Quien cubre la base recibe la bola 1 paso antes de la base, pisa la base con el pie izquierdo (o el derecho) y tira a primera.'
+      ],
+      reps: '10 empezando el campocorto + 10 empezando segunda base',
+      goal: 'Desde que el bate toca la bola hasta que entra en el guante de primera base, terminar en 4.2 segundos o menos es nivel de equipo escolar fuerte.'
+    },
+    diagramCaption: '[El movimiento a profundidad de doble play] Segunda base y el campocorto se cierran 2 pasos adelante y 2 pasos hacia segunda desde su posición normal, y así llegan antes a segunda.'
+  },
+  'pos-005': {
+    title: 'El receptor sale adelante: squeeze, toque y rodado a tercera (Hoshu jishin ga mae ni deru kamae)',
+    symptoms: ['Te anotan con el squeeze', 'No sabes cuándo debe salir adelante el receptor', 'En la jugada del toque no logras tirar a tercera ni a primera'],
+    translation: 'Con corredor en tercera, cuidando el squeeze, o en jugada de toque, el receptor se pone de medio paso a 1 paso adelante de su lugar normal, más cerca de home, de medio lado o con el tronco inclinado hacia adelante. Desde ahí puede fildear el toque enseguida, tocar en home en el rodado a tercera y decidir rápido el tiro al cuadro.',
+    why: [
+      '[En el squeeze y en el rodado a tercera, 1 segundo lo decide todo] Cuando el corredor de tercera ya salió, levantarte desde atrás hace que el toque en home o la jugada del toque llegue 0.5 segundos tarde, y el corredor llega quieto.',
+      '[Ves más y puedes dar órdenes al cuadro] Un poco adelante, de medio lado o con el cuerpo bajo e inclinado, ves antes la salida del corredor de tercera y la posición de toque del bateador, y te cuesta menos hablarle al lanzador y al cuadro.'
+    ],
+    misconception: 'Lo peor de salir adelante es atrapar la bola y quedarte sin moverte pensando a dónde tirar. Decídelo antes del lanzamiento: si es un lanzamiento de pitchout para frenar el squeeze, al atraparla toca enseguida al corredor de tercera (o tira a tercera); si es un toque, mira hacia dónde rueda y tira a primera si ese out es seguro, o a home (o a tercera) si el corredor de tercera se salió demasiado. Y no salgas de más: si el bate te toca, es interferencia del receptor. Sal solo de medio paso a 1 paso.',
+    drill: {
+      name: 'El receptor sale adelante: squeeze y toque en 3 pasos',
+      steps: [
+        'Imagina corredor en tercera, cuidando el squeeze. Ponte de medio paso a 1 paso adelante de tu lugar normal, en una postura donde veas al corredor de tercera y al bateador.',
+        'Imagina que atrapas un lanzamiento alto y de afuera, de pitchout. Da rápido el paso sobre home (o sobre el camino del corredor) y haz el toque.',
+        'Después fildea con la mano libre un toque que rueda delante de home (o saca la bola del guante), levanta la cara y entra en el paso para tirar a primera.'
+      ],
+      reps: '8 toques contra el squeeze + 8 tiros en jugada de toque',
+      goal: 'Salir adelante sin perder el equilibrio y pasar de atrapar la bola al toque o al paso del tiro sin dudar. Eso es OK.'
+    },
+    diagramCaption: '[El receptor sale adelante] En el squeeze y en el toque, ponte de medio paso a 1 paso adelante de tu lugar normal, resuelve rápido al corredor de tercera o el toque, y sigue al toque en home o al tiro a primera.'
+  },
+  'pos-006': {
+    title: 'Aunque haya corredor, no pegarse a la base: qué va primero (Ranna ga iru no ni besu ni tsukanai shubi)',
+    symptoms: ['No sabes por qué primera base no se pega a la base aunque haya corredor', 'Los rodados pasan seguido entre primera y segunda', 'No sabes qué va primero: el tiro de pickoff o fildear el batazo'],
+    translation: 'Según el marcador, la velocidad del corredor y la tendencia del bateador, decides que cerrar la zona de hit (o cubrir la jugada del toque) importa más que frenar el robo, y juegas lejos de la base a propósito.',
+    why: [
+      '[Pegarte a la base abre el hueco entre primera y segunda] Con el pie pegado a primera, el alcance de primera base queda amarrado a la base. Los rodados entre primera y segunda, del bateador izquierdo que jala o del derecho que manda la bola al lado contrario, se vuelven todos sencillos al jardín derecho.',
+      '[Con ventaja grande o corredor lento, puedes alejarte] Con una ventaja grande, sacar out al bateador importa más que un corredor avance una base. Con un corredor lento, el riesgo del robo es chico. Con dos outs, si el corredor llega a segunda, un sencillo lo trae a home, así que en un juego cerrado con dos outs, frenar al corredor vale mucho.'
+    ],
+    theoryCompare: {
+      traditional: 'Se enseñaba que con corredor en base había que pegarse a primera sí o sí y cuidar el robo, sin importar la situación.',
+      modern: 'Con ventaja grande o corredor lento, alejarte de la base y convertir en outs los rodados entre primera y segunda evita más carreras que cuidar el robo. Incluso contra un bateador que jala fuerte, en un juego cerrado con corredor rápido sigue valiendo pegarse para limitar el robo y el despegue. También se usa el amague: jugar lejos de la base para que el corredor se confíe, y que el centro del cuadro o primera base se lance a la base para el pickoff después de que el lanzador se pone en posición de set.',
+      verdict: 'Cambia la prioridad: juego cerrado, pégate a la base y limita el robo y el despegue; ventaja grande o corredor lento, aléjate y cierra la zona de hit. En un juego cerrado con dos outs, frena al corredor sobre todo, porque desde segunda anota con un sencillo.'
+    },
+    misconception: 'Si primera base no está junto a la base y el lanzador tira el pickoff sin pensar, primera base no llega a tiempo y el tiro se va por la línea del jardín derecho: un desastre. Cuando juegas lejos de la base, la regla es sin pickoff, o solo el pickoff con seña acordada de antemano, lanzándote a la base. Compártelo con la batería y el cuadro.',
+    drill: {
+      name: 'Pegarse a la base o alejarse: la posición según la situación',
+      steps: [
+        'Imagina corredor en primera. Primera base y el lanzador se miran a los ojos y confirman: pegarse a la base o jugar lejos de la base.',
+        'Con la situación de ventaja grande, corredor lento en primera y bateador izquierdo fuerte, primera base juega de 3 a 4 pasos lejos de la base, profundo hacia entre primera y segunda, fildea un rodado fuerte y tira corto a primera (o pisa la base).',
+        'Como extra, revisa un patrón de seña de pickoff con tiempo: desde lejos de la base, en el momento en que el lanzador entra en posición de set, primera base se lanza de vuelta a la base.'
+      ],
+      reps: '6 de cada patrón',
+      goal: 'Mirando el marcador, la velocidad del corredor y al bateador, primera base y el lanzador comparten la misma idea: cuidar el robo o frenar el hit. Eso es aprobar.'
+    },
+    diagramCaption: '[Pegarse a la base o alejarse] En un juego cerrado, pégate a la base y limita el despegue (izquierda). Con ventaja grande o corredor lento, aléjate de la base y cierra la zona de hit entre primera y segunda (derecha).'
+  },
+  'pos-010': {
+    title: 'Cuándo no hace falta cubrir tercera para el pickoff (Sanrui kensei ni hairanakute yoi toki)',
+    symptoms: ['No sabes cuándo tercera base no tiene que pegarse a la base para el pickoff al corredor de tercera', 'Cuando tercera base se pega a la base, los rodados pasan entre tercera y el campocorto', 'Con la seña de pickoff a tercera, no sabes quién entra a la base'],
+    translation: 'Con corredor en tercera, tercera base no se pega a la base a esperar el pickoff en cada lanzamiento. Sin seña de pickoff, se queda en su posición normal, en posición para el batazo, y solo entra a la base cuando sale la seña.',
+    note: '',
+    why: [
+      '[Cuándo no hace falta pegarte] Sin seña de pickoff, tercera base juega lejos de la base y cuida los rodados entre tercera y el campocorto. El corredor de tercera está cerca de home y pocas veces toma un despegue grande, así que pegarte en cada lanzamiento abre ese hueco y agranda la zona de hit.',
+      '[Cuándo sí tienes que entrar] Entra a la base cuando sale la seña de pickoff, cuando el despegue del corredor de tercera crece, o cuando quieres frenar su movimiento, como en el squeeze o el robo doble. Con la seña acordada antes con el lanzador y el receptor, ponte del lado del cuadro de la base (el lado de terreno bueno) un poco antes de que venga el tiro, sin taparle al corredor el camino de regreso.',
+      '[El reparto con el campocorto] Cuando tercera base entra a la base, el hueco entre tercera y el campocorto queda abierto, así que el campocorto se mueve un poco hacia ese lado. Cuando tercera base está en su posición normal, el campocorto se queda en su lugar de siempre, para cubrir segunda y el doble play.',
+      '[Sin seña, no se tira] Si el lanzador tira el pickoff a tercera cuando tercera base no está junto a la base, el tiro queda sin nadie que lo reciba. Compártanlo entre lanzador, receptor y tercera base: el pickoff va solo cuando hay seña.'
+    ],
+    misconception: 'Que haya corredor en tercera no obliga a pegarte a la base en cada lanzamiento. Te pegas cuando hay seña de pickoff; el resto del tiempo, tu trabajo es estar en el lugar para fildear el batazo. Y al revés: si sale la seña y te quedas en tu posición normal, no hay nadie para recibir el tiro de pickoff.',
+    drill: {
+      name: 'Tarjetas de situación: pegarse a tercera o no',
+      steps: [
+        'Prepara tarjetas de situación con si hay seña de pickoff o no, el tamaño del despegue del corredor de tercera y la cuenta de outs.',
+        'Quien hace de tercera base lee una tarjeta y dice su decisión en voz alta: pegarse a la base o quedarse en la posición normal, en posición para el batazo.',
+        'Quien hace de campocorto camina al lugar que toca según esa decisión: hacia entre tercera y el campocorto, o su lugar de siempre.',
+        'Quienes hacen de lanzador y de receptor confirman en voz alta que sin seña no tiran el pickoff.'
+      ],
+      reps: '8 tarjetas de situación',
+      goal: 'Mirando la seña y el movimiento del corredor, tercera base y el campocorto deciden su lugar en equipo. Eso es aprobar.'
+    },
+    diagramCaption: 'Sin seña de pickoff, tercera base espera el batazo en su posición normal, hacia entre tercera y el campocorto, y solo entra a tercera cuando sale la seña. El corredor de tercera toma su despegue del lado de foul.'
+  },
+  'tac-002': {
+    title: 'La defensa con corredores en primera y tercera: contra el robo doble (Ranna ichi sanrui no shubi senjutsu)',
+    symptoms: ['Tiras a segunda por el robo del corredor de primera y el de tercera anota', 'No conoces las señas de defensa con corredores en primera y tercera', 'Cometes errores cuando el corredor queda atrapado entre bases'],
+    translation: 'Con corredores en primera y tercera, cuando el corredor de primera sale (robo tardío o robo doble), miras al corredor de tercera y escoges una de tres: amagar el tiro a segunda para frenar al corredor de tercera, que el cortador (el lanzador o el centro del cuadro) atrape la bola a mitad de camino y tire a home o a tercera, según el corredor, o tirar completo hasta segunda.',
+    why: [
+      '[Tirar directo a segunda deja anotar al corredor de tercera] Si el receptor tira a segunda en arco, sin pensar, mientras la bola va en camino el corredor de tercera llega a home.',
+      '[La regla de los equipos fuertes y del béisbol profesional: cortar y amagar] En un juego cerrado, amaga el tiro y saca out al corredor de tercera cuando se sale, o que el campocorto o segunda base corte el tiro antes de segunda y lo devuelva a home.'
+    ],
+    misconception: 'Perseguir demasiado el out en segunda deja que en ese descuido el corredor de tercera te haga una carrera. Al final de un juego cerrado, lo primero es claro: el corredor puede llegar a segunda, pero la carrera del corredor de tercera no se regala.',
+    drill: {
+      name: 'Primera y tercera: amague del receptor y corte en equipo',
+      steps: [
+        'El receptor, el lanzador, primera base, segunda base, el campocorto y tercera base toman su lugar, con corredores en primera y tercera.',
+        'Cuando el corredor de primera sale a robar, tercera base le grita fuerte al receptor: “¡Viene para home!”',
+        'El receptor detiene a mitad el movimiento de tirar a segunda y mira fijo al corredor de tercera (el amague), o tira bajo al campocorto que entró antes de segunda, detrás del montículo, para que corte el tiro.'
+      ],
+      reps: '5 de cada patrón',
+      goal: 'Si el corredor de tercera agranda su despegue y se sale aunque sea un poco, mandas la bola enseguida hacia el lado de tercera y lo sacas out atrapado entre bases. Eso es perfecto.'
+    },
+    diagramCaption: '[Contra el robo doble con corredores en primera y tercera] El receptor tira bajo no a segunda, sino al cortador antes de segunda, o amaga el tiro para frenar la salida del corredor de tercera.'
+  },
+'tac-006': {
+    title: 'El squeeze y su defensa con corredor en tercera (Sukuizu to banto endo ran no kobo)',
+    symptoms: ['No puedes defender el squeeze', 'Con el toque y corrido te hacen muchas carreras', 'No sabes cómo moverte cuando ves la postura de toque'],
+    translation: 'Con corredor en tercera, quien batea toca la bola para hacerla rodar y que el corredor anote, y la defensa trata de pararlo. En el squeeze (toque suicida), el corredor sale al mismo tiempo que el lanzamiento; en el squeeze de seguridad, sale después de ver rodar el toque. La defensa responde con un lanzamiento alto y de afuera, lejos del bate (pitchout), y saliendo al frente.',
+    why: [
+      '[En el squeeze, el corredor sale con el movimiento de lanzar] En el squeeze (toque suicida), el corredor de tercera sale en el momento en que el lanzador empieza su movimiento. En el squeeze de seguridad, sale después de ver rodar el toque. La defensa se prepara con un lanzamiento alto y de afuera (pitchout) y con el receptor un poco más al frente.',
+      '[Quien batea tiene que tocar la bola con el bate] En el squeeze, quien batea toca cualquier lanzamiento y lo hace rodar. Si hace swing y falla, al corredor que ya salió lo pueden tocar para out en home con facilidad.'
+    ],
+    misconception: 'Si estás cuidando el squeeze y el lanzador tira bajo, en la zona de strike, para sacar out a quien batea, el toque sale fácil y entra una carrera de golpe. Al cuidarlo, tira alto y de afuera, donde el bate no llega fácil (o un pitchout), y el receptor se pone más al frente para resolverlo. Esa es la regla básica de la defensa.',
+    drill: {
+      name: 'Corredor en tercera: ataque y defensa del squeeze',
+      steps: [
+        'Imagina corredor en tercera. Coloca al lanzador, al receptor, a primera base y a tercera base, y también a quien batea y a quien corre en tercera.',
+        'La defensa piensa en un lanzamiento alto y de afuera (o un pitchout), y el receptor se coloca un poco más al frente.',
+        'En el squeeze, quien corre en tercera sale con el movimiento de lanzar; en el squeeze de seguridad, sale después de ver rodar la bola. El receptor la atrapa rápido y entra a home, y tercera base y primera base salen al frente por el toque.'
+      ],
+      reps: '6 veces cada lado, cambiando ataque y defensa',
+      goal: 'Aunque el corredor salga, mantienes la calma y pasas de resolver el lanzamiento de afuera al toque en home (o al tiro a primera). Eso es OK.'
+    },
+    diagramCaption: '[Ataque y defensa del squeeze] La defensa usa un lanzamiento alto y de afuera (pitchout) y al receptor más al frente para sacar out al corredor de tercera. El ataque toca cualquier lanzamiento con el bate y lo hace rodar cerca de la línea.'
+  },
+  'tac-007': {
+    title: 'Al final, por una carrera: quién entra y quién se queda (Sayonara shuban ichiten shobu no shubi shifuto to zenshin handan)',
+    symptoms: ['Al final te dejan en el terreno muchas veces por una carrera', 'No sabes cuándo poner el cuadro adentro y cuándo quedarte en tu posición', 'No sabes dónde deben jugar los jardines'],
+    translation: 'Al final del juego (la última entrada o entradas extra; en el béisbol juvenil de Japón, los juegos suelen ser de 6 o 7 entradas), la defensa está empatada o con una carrera de ventaja y no puede dar ni una carrera. La cuenta de outs y los corredores deciden si entra el cuadro o si juegan cerca los jardines.',
+    why: [
+      '[La cuenta de outs decide quién entra] Con un out y corredor en tercera, el cuadro entra (cuadro adentro) y con un rodado tira a home para sacar out. Con dos outs y corredor en segunda, un rodado al cuadro se resuelve con el out en primera y cierra la entrada, así que el cuadro se queda en su posición normal. Los jardines juegan cerca y paran que el corredor de segunda anote con un sencillo.',
+      '[Comparte también el riesgo] Si el cuadro entra demasiado, los rodados fuertes te pasan por encima de la cabeza y se vuelven hits. Si los jardines juegan cerca, la bola te pasa por encima y se vuelve extrabase. La banca y el receptor dicen cuánto acercarse, según la fuerza de quien batea.'
+    ],
+    misconception: 'Al final no es que todo el mundo entre siempre. Con un out y corredor en tercera, entra el cuadro. Con dos outs y corredor en segunda, el cuadro se queda en su posición normal y los jardines juegan cerca. Contra quien batea fuerte, acércate menos, para que la bola no te pase por encima de la cabeza.',
+    drill: {
+      name: 'Última entrada, juego empatado: forma de todo el equipo',
+      steps: [
+        'Todo el mundo toma su posición y dice en voz alta las situaciones: última entrada, juego empatado, un out y corredor en tercera; y última entrada, juego empatado, dos outs y corredor en segunda.',
+        'Con un out y corredor en tercera, el receptor dice al cuadro: “¡Cuadro adentro! Con el rodado, a home”, y los jardines se preparan para el elevado cercano. Con dos outs y corredor en segunda, el cuadro se queda en su posición normal y los jardines se acercan a un lugar donde paran la carrera con un sencillo.',
+        'Con el fungo, manda rodados al cuadro, elevados cercanos a los jardines y sencillos a los jardines. Revisa la decisión y el tiro de todo el mundo.'
+      ],
+      reps: '6 bolas de fungo',
+      goal: 'Aunque el momento apriete, todo el mundo sabe por qué está parado ahí y juega sin dudar. Así suben tus posibilidades de ganar.'
+    }
+  },
+  'run-008': {
+    title: 'Corredor atrapado entre bases (Ranna de hasamareta toki)',
+    symptoms: ['Cuando quedas atrapado entre bases, te rindes y te tocan para out enseguida', 'Te juntas en la misma base con el corredor que viene detrás', 'No puedes ganar tiempo cuando quedas atrapado entre bases'],
+    translation: 'En el momento en que quedas atrapado, cambia tu objetivo por completo: ya no es llegar quieto tú, sino aguantar aunque sea 1 segundo más, ganar tiempo para que el corredor que viene detrás llegue a la base siguiente y provocar un tiro descontrolado.',
+    why: [
+      '[Tu trabajo es ganar tiempo y que avance el corredor de atrás] Sobre todo con corredores en primera y segunda, en primera y tercera o en segunda y tercera, si te sacan out enseguida, el corredor que viene detrás no puede avanzar. Si aguantas cerca de 10 segundos, el corredor de primera llega a segunda y el de segunda llega a tercera, sin falta.',
+      '[Desde la tercera ida y vuelta, los errores de la defensa suben de golpe] Mientras más veces se tiran la bola, más se apura la defensa. Sube mucho la probabilidad de que el tiro te pegue como corredor o de que el toque y quien cubre la base se crucen.'
+    ],
+    misconception: 'Lo peor es pararte a dudar en el medio. La regla básica es dejar que te persigan hacia el lado de la base siguiente (segunda, tercera o home), revisar que el corredor que viene detrás ya llegó a la base siguiente, y recién entonces dejar que te saquen out.',
+    drill: {
+      name: 'Corredor atrapado entre bases: amagues de tiro y cambios de dirección',
+      steps: [
+        'Entre primera y segunda (unos 15 m), entran 2 personas a defender y 1 a correr, y empiezan con el corredor ya atrapado entre bases.',
+        'Quien corre presiona a quien defiende con la bola hasta justo antes de que empiece el movimiento de tirar, y cambia de dirección de golpe en el momento en que la bola sale de la mano. Cambiar mientras el tiro va en el aire es lo que más apura a la defensa.',
+        'Imagina siempre que viene un corredor detrás (o que tú vas hacia tercera), y haz que la defensa tire por lo menos 3 veces para ganar tiempo.'
+      ],
+      reps: '4 corridas, 2 series',
+      goal: 'Cambias de dirección en el momento en que la bola sale de la mano de quien defiende y haces que la defensa tire 3 veces o más. Eso es una gran victoria para quien corre.'
+    },
+    diagramCaption: '[La regla básica cuando quedas atrapado] Cambia tu objetivo a ganar tiempo, que avance el corredor de atrás y provocar un tiro descontrolado. Cambia de dirección en el momento en que quien defiende suelta la bola, y aguanta 3 idas y vueltas o más.'
+  },
+  'run-009': {
+    title: 'Despegue desde segunda y tercera: salir con el rodado, regresar con la línea (Nirui sanrui kara no rido to sutato)',
+    symptoms: ['No sabes cómo toma su despegue el corredor de segunda', 'El corredor de tercera duda si salir con el rodado', 'Sales de más con una línea y no puedes regresar'],
+    translation: 'El corredor de segunda toma su despegue un poco detrás de la línea que une segunda y tercera (hacia los jardines), y el corredor de tercera toma su despegue fuera de la línea de foul de tercera (del lado de foul). Los dos miran el batazo y deciden: salir o regresar a la base.',
+    note: 'Para el despegue desde primera, mira “La medida de tu despegue y el regreso a la base”. Para leer el batazo y el pisa y corre, mira “Leer el batazo y el pisa y corre”.',
+    why: [
+      '[El despegue de segunda va un poco detrás] Si el corredor de segunda se para un poco detrás de la línea que une segunda y tercera (hacia los jardines), ve mejor el batazo y los movimientos de tercera base y del campocorto. Si se para sobre la línea, la bola le puede pegar, y al regresar se puede cruzar con el tiro. Mantén un despegue desde el que puedas regresar ante el tiro de pickoff.',
+      '[El despegue de tercera va del lado de foul] El corredor de tercera sale a su despegue fuera de la línea de foul de tercera (del lado de foul), para que la bola no le pegue y para ver derecho el camino hacia home. Mira también los movimientos del receptor y de tercera base, y mantén un despegue desde el que puedas regresar.',
+      '[Salir con cualquier rodado o mirar el batazo primero] Si el corredor de tercera sale con cualquier rodado o mira primero la dirección y la fuerza del batazo, se decide por la cuenta de outs, el marcador y la seña de la banca. Con el cuadro adentro, o con un rodado suave hacia el lanzador o tercera base, es fácil que lo saquen out en home. El corredor de segunda también mira la dirección del batazo y dónde está el cuadro para decidir si avanza a tercera.',
+      '[Con una línea, primero regresa] Con una línea, primero haz el movimiento de regresar a tu base. Si la atrapan y no puedes regresar, te sacan out. Con un elevado, mira qué tan lejos va y separa el pisa y corre de esperar a medio camino entre bases.'
+    ],
+    misconception: 'No es salir siempre que rueda un rodado. Salir con cualquier rodado es un acuerdo que se decide con la seña de la banca y la situación. Al revés, si miras una línea y sales de más, la atrapan y no puedes regresar. Con una línea, primero regresa.',
+    drill: {
+      name: 'El lugar del despegue y leer el batazo',
+      steps: [
+        'Quien corre en segunda se para un poco detrás de la línea, y quien corre en tercera se para del lado de foul. Revisen el lugar del despegue.',
+        'Quien entrena dice “rodado”, “línea” o “elevado”, y quien corre dice en voz alta si sale, regresa o espera a medio camino.',
+        'Cambia la cuenta de outs y la seña de la banca (salir con cualquier rodado o no), y revisa si cambia la decisión.',
+        'Camina hasta los lugares de verdad y revisa si ves el batazo y a quienes defienden.'
+      ],
+      reps: '8 tarjetas de situación',
+      goal: 'El lugar de tu despegue está bien y, con una línea, decides primero regresar. Eso es OK.'
+    },
+    diagramCaption: 'El corredor de segunda toma su despegue un poco detrás de la línea que une segunda y tercera (hacia los jardines), y el corredor de tercera lo toma fuera de la línea de foul de tercera (del lado de foul). Párate donde la bola no te pegue, a una distancia desde la que puedas regresar.'
+  },
+  'bat-014': {
+    title: 'Batear con corredor en tercera (Sanrui ni sosha ga iru toki no dasha no shigoto)',
+    symptoms: ['Con corredor en tercera, dudas qué debe hacer quien batea', 'Con un out y corredor en tercera, no puedes batear un elevado a los jardines', 'No sabes qué buscar cuando el cuadro está adentro'],
+    translation: 'Con corredor en tercera, mira la cuenta de outs y dónde está el cuadro, y separa tu objetivo: anotar una carrera con un elevado a los jardines o con un batazo que ruede por delante, o traer al corredor con un hit.',
+    note: 'Para la situación con seña de squeeze, mira “El squeeze y su defensa con corredor en tercera”. Para la decisión de meter el cuadro, mira “La orden de cuadro adentro: entrar, no entrar o a media distancia” y “El cuadro a media distancia: el objetivo y el riesgo”.',
+    why: [
+      '[Sin outs o con un out: un batazo para anotar una carrera] Sin outs o con un out, un elevado lejano a los jardines (elevado de sacrificio), un rodado que pasa entre el cuadro o un batazo que rueda por delante puede traer a home al corredor de tercera. Con un elevado cercano o un rodado suave delante del lanzador no anota, así que importan qué tan lejos va el batazo y su fuerza.',
+      '[Cuando el cuadro está adentro] Con el cuadro adentro, un rodado suave se tira a home y es fácil que saquen out al corredor. Hay más razón para buscar una línea por encima del cuadro o un elevado a los jardines. Aun así, piensa primero en un batazo fuerte, para que al tratar de elevar no salga un elevado cercano.',
+      '[A media distancia o en posición normal] Con el cuadro a media distancia o en su posición normal, un rodado fuerte o un rodado hacia un lado puede anotar la carrera. Un rodado fuerte de frente a quien defiende se puede tirar a home, así que mira la dirección y la fuerza del batazo.',
+      '[Con dos outs: tu propio bateo] Con dos outs, ni un elevado a los jardines para out ni un rodado para out anotan la carrera. Solo un hit trae al corredor a home, así que no pienses demasiado en avanzar al corredor: busca con tu propio swing un batazo que pase hacia los jardines.'
+    ],
+    misconception: 'Que haya corredor en tercera no es elevar un elevado cada vez. Con un elevado cercano no anota, y si el cuadro está en su posición normal, un rodado fuerte también anota una carrera. Al revés, si con dos outs elevas la bola pensando en un elevado de sacrificio, ahí se cierra la entrada.',
+    drill: {
+      name: 'Tarjetas de situación: quien batea con corredor en tercera',
+      steps: [
+        'Prepara tarjetas de situación con la cuenta de outs, dónde está el cuadro (adentro, a media distancia o en posición normal) y el marcador.',
+        'Quien batea lee una tarjeta y dice en voz alta qué busca: un elevado a los jardines, rodarla por delante o un hit para traer al corredor.',
+        'Batea una bola en el tee en la dirección y a la altura que decidiste.',
+        'Revisa qué tan lejos va el batazo y su fuerza: que no salga un elevado cercano ni un rodado suave.'
+      ],
+      reps: '6 tarjetas de situación y 5 bolas en el tee',
+      goal: 'Mirando la cuenta de outs y dónde está el cuadro, separas el batazo que buscas. Eso es OK.'
+    }
+  },
+  'bat-015': {
+    title: 'Toque de sacrificio (Okuri banto)',
+    symptoms: ['Tu toque de sacrificio se vuelve un elevado', 'No sabes hacia dónde rodar el toque', 'Te da miedo que la bola te pegue en los dedos al tocar'],
+    translation: 'Saca el bate delante de tu cuerpo, toca la mitad de arriba de la bola y hazla rodar suave hacia el lado que deja avanzar al corredor. La altura se ajusta doblando y estirando las rodillas, sin bajar los brazos.',
+    note: 'Para los trabajos de la defensa, mira “La defensa del toque: salir al frente y cubrir las bases” y “Defensa del toque sin outs, corredor en primera”.',
+    why: [
+      '[La postura y dónde tocar la bola] Saca el bate delante de tu cuerpo, no bajes demasiado la cabeza del bate y toca la mitad de arriba de la bola: así rueda hacia adelante y no se vuelve un elevado. No hagas swing con el bate; toca la bola como si la recibieras.',
+      '[Ajusta la altura con las rodillas] Si bajas solo los brazos ante un lanzamiento bajo, el bate también baja y es fácil que el toque se eleve o que falles. Dobla las rodillas para ajustar la altura de tus ojos y del bate, y no cambies mucho la forma de tus brazos.',
+      '[El corredor decide la dirección] Una idea común: con corredor en primera, ruédala hacia el lado de primera y deja que la fildee primera base; con corredores en primera y segunda, ruédala hacia el lado de tercera y deja que la fildee tercera base. Si la fildea tercera base, tercera queda libre y el corredor de segunda avanza más fácil. Las reglas de tu equipo pueden cambiar esto. También puede cambiar según la forma de la defensa, así que revísalo junto con la seña.',
+      '[Cuida tus dedos y tu cara] Esconde los dedos de tu mano de arriba detrás del bate, para que la bola no te pegue en los dedos. Ante un lanzamiento cerca de tu cara, retira el bate y apártate. No fuerces el toque.'
+    ],
+    misconception: 'El toque no es levantar la bola desde abajo como con una cuchara. Si la cabeza del bate baja, sale un elevado. Al revés, si empujas fuerte, la bola rueda rápido de frente al lanzador o a un jugador de cuadro y sacan out al corredor. Ruédala suave, hacia la dirección que decidiste.',
+    drill: {
+      name: 'Revisión del toque con bola suave: separa la dirección',
+      steps: [
+        'Di la situación de los corredores y decide en voz alta hacia dónde la vas a rodar: hacia el lado de primera o hacia el lado de tercera.',
+        'Esconde los dedos de tu mano de arriba detrás del bate y arma la postura con el bate delante de tu cuerpo.',
+        'Que te tiren suave una bola blanda desde cerca. Ajusta la altura con las rodillas y toca la mitad de arriba de la bola.',
+        'Revisa si rodó suave hacia la dirección que decidiste y si no se volvió un elevado.'
+      ],
+      reps: '3 bolas hacia cada lado',
+      goal: 'Con los dedos escondidos, la ruedas suave hacia la dirección que decidiste, sin que se vuelva un elevado. Eso es OK.'
+    },
+    diagramCaption: 'Es una idea común. Con corredor en primera, ruédala hacia el lado de primera; con corredores en primera y segunda, ruédala hacia el lado de tercera y deja que la fildee tercera base. Las reglas de tu equipo pueden cambiar esto.'
+  }
 };

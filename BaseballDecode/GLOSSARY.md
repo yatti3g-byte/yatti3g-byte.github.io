@@ -323,6 +323,26 @@
 | 強打者・弱い打者 | strong / weak hitter | bateador fuerte / bateador débil | |
 | 回を終わらせる | end the inning | cerrar la entrada | |
 
+## 5回目の12語で決めた言葉
+
+| 日本語 | English | Español | メモ |
+|---|---|---|---|
+| 右打者・左打者 | right-handed / left-handed hitter | bateador derecho / bateador izquierdo | batear a la derecha / a la izquierda も使う |
+| ヒットゾーン | hit zone | zona de hit | |
+| 半歩 | half a step | medio paso | pos-005 は medio paso a 1 paso |
+| ウエスト・ピッチアウト | pitchout | pitchout (lanzamiento alto y de afuera, lejos del bate) | 最初に説明を添える |
+| トス（グラブトス・アンダースロー） | glove toss / underhand toss | tiro corto con el guante / tiro por debajo | |
+| 重盗 | double steal | robo doble | |
+| バッテリー | battery | la batería | |
+| ライト線 | right-field line | línea del jardín derecho | |
+| 定位置の基準 | standard spot | posición normal de referencia | posición normal の組み合わせ |
+| 捕手が前に出る | catcher playing in front | el receptor sale adelante | cuadro adentro は内野用 |
+| バントエンドラン | bunt-and-run | toque y corrido | エンドラン bateo y corrido とそろえる |
+| セーフティスクイズ | safety squeeze | squeeze de seguridad | 同時スタートは squeeze (toque suicida) |
+| 延長 | extra innings | entradas extra | |
+| ゴロゴー | go on any ground ball | salir con cualquier rodado | 名詞形は作らない |
+| 柔らかいボール | soft ball | bola blanda | |
+
 ## 画面・図で決めた言葉
 
 | 日本語 | English | Español | メモ |
