@@ -298,6 +298,31 @@
 | コーン | cone | cono | |
 | 目を切る | take your eyes off the ball | apartar la vista (de la bola) | |
 
+## 4回目の12語で決めた言葉
+
+| 日本語 | English | Español | メモ |
+|---|---|---|---|
+| 満塁 | bases loaded | bases llenas | |
+| 一・三塁 | runners on first and third | corredores en primera y tercera | |
+| 無死・0アウト | no outs / zero outs | sin outs / cero outs | 1アウト un out、2アウト dos outs（3回目の表） |
+| イニング・序盤・中盤・終盤 | inning / early / middle / late | entrada / al inicio / a mitad del juego / al final | |
+| 点差・同点・リード | score / tie game / lead | marcador / juego empatado / ventaja | 1点差は por una carrera |
+| サヨナラ | walk-off | dejar en el terreno | カリブで広く使う言い方。要確認 |
+| 大量点（ビッグイニング） | big inning | entrada grande | |
+| 外野が前に寄る・深く守る | play in / play deep (outfield) | jugar cerca / jugar profundo | 前進守備 cuadro adentro は内野 |
+| ポテンヒット | bloop | bloop (elevado corto que cae entre el cuadro y los jardines) | 最初に1回説明 |
+| チャージ（バント処理） | charge | salir al frente | |
+| 両コーナー（一塁手・三塁手） | both corners | las dos esquinas | |
+| セーフ | safe | quieto | |
+| タイムプレー | timing play | jugada de tiempo | |
+| 封殺（ベースを踏む） | force out (step on the base) | pisar la base para el out forzado | out forzado は上の表 |
+| 投げるふり | fake a throw | amagar el tiro | |
+| 盗塁・ディレイドスチール | steal / delayed steal | robo / robo tardío | |
+| 芝生 | grass | grama | |
+| シートノック | sheet fungoes | fungo por posiciones | 要確認 |
+| 強打者・弱い打者 | strong / weak hitter | bateador fuerte / bateador débil | |
+| 回を終わらせる | end the inning | cerrar la entrada | |
+
 ## 画面・図で決めた言葉
 
 | 日本語 | English | Español | メモ |
