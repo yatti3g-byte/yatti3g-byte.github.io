@@ -386,6 +386,48 @@
 | 集中 | focus | concentración |  |
 | 内野側・外野側（滑る側） | infield side / outfield side | lado del cuadro / lado de los jardines |  |
 
+## 7回目の12語で決めた言葉
+
+| 日本語 | English | Español | メモ |
+|---|---|---|---|
+| 縫い目 | seam | costura | 球種名の costuras とそろえる |
+| 握り | grip | agarre | 握り確認は revisión del agarre |
+| 人差し指・中指・親指 | index / middle finger / thumb | dedo índice / dedo medio / pulgar | |
+| 指の腹・指先 | finger pads / fingertips | yemas de los dedos | |
+| トップスピン（前回転） | topspin (forward spin) | giro hacia adelante (topspin) | 最初に1回説明 |
+| 回転軸 | spin axis | eje de giro | 回転数 tasa de giro と対 |
+| 手のひらの奥で深く握る | deep grip in the palm | agarrar profundo, en el fondo de la palma | |
+| ストライクを取る | for a strike | buscar un strike (cantado) | |
+| ドアノブ | doorknob | perilla de puerta | |
+| 少年・中学（見出し） | youth and middle school players | béisbol juvenil y de secundaria | whyの見出し形 |
+| 死球 | hit batter | pelotazo | |
+| 追い込む（カウントで） | get ahead in the count | ir adelante en el conteo | |
+| 小学生・中学生 | elementary / middle school players | quienes están en primaria / en secundaria | 男女どちらにも読める形 |
+| コースの端 | edge of the course | esquina de la zona | |
+| 重力 | gravity | gravedad | |
+| 浮く（球が） | float up | quedarse flotando | 球が浮く・高めに浮くは la bola se queda alta |
+| 沈む | sink | hundirse | |
+| 腕の角度 | arm angle | ángulo del brazo | |
+| 体幹の横への傾き | sideways trunk tilt | inclinación lateral del tronco | 動詞は inclinar el tronco de lado |
+| 両肩を結ぶ線（とその延長） | line through both shoulders (and its extension) | línea que une los dos hombros (y su extensión) | |
+| 肩がすくむ | shoulder shrugs | se te encogen los hombros | |
+| 上体 | upper body | parte alta del cuerpo | |
+| 下半身 | lower body | las piernas y la cadera | tren inferior は避けた |
+| 手投げ | arm-only throw | lanzar solo con el brazo | |
+| すくい上げる | scoop it up | recoger la bola desde abajo | |
+| 浮き上がって見える | looks like it rises | parece que la bola sube | |
+| 球の動き・軌道 | ball movement / path | movimiento de la bola / trayectoria | |
+| 体の感覚 | body feel | sensación de tu cuerpo | |
+| 少ない球数 | a few pitches | pocos lanzamientos | |
+| 近距離スロー | short throws | lanzamientos cortos | |
+| 鏡や映像 | mirror or video | espejo o video | |
+| 構え（投球を始める） | stance to start the delivery | postura para empezar a lanzar | 守備の posición de listo、バントの postura de toque と区別 |
+| 自由な足 | free foot | pie libre | 軸足 pie de pivote は既存表 |
+| 完全に静止する | stop completely | detenerse por completo | 名詞は parada completa |
+| 間合い（静止の長さ） | timing / length of the stop | pausa / largo de la parada | |
+| 練習の目安 | practice guide | guía para practicar | |
+| スタートを切る（走者） | get a jump | salir robando | |
+
 ## 画面・図で決めた言葉
 
 | 日本語 | English | Español | メモ |

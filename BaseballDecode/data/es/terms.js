@@ -1719,5 +1719,320 @@ window.BD_TERMS_ES = {
       reps: '8 tarjetas de situación',
       goal: 'Sin dejarte llevar por el estado del lanzador, ajustas quién hace qué y el siguiente movimiento antes del lanzamiento. Eso es OK.'
     }
+  },
+'pit-030': {
+    title: 'Recta de cuatro costuras: va recta y se mantiene (Chokkyu)',
+    symptoms: ['No sabes el agarre de la recta de cuatro costuras', 'Tu recta no lleva giro hacia atrás', 'Te batean la recta porque no se mantiene'],
+    translation: 'Es un lanzamiento que va recto, con los dedos sobre las costuras y con backspin (giro hacia atrás), que hace que caiga menos. La velocidad y el quiebre de los lanzamientos quebrados se deciden comparándolos con esta recta.',
+    note: 'Para la relación entre la altura del codo y el giro, mira “Se te baja el codo”.',
+    why: [
+      'El agarre básico es el de la recta de cuatro costuras, con el dedo índice y el dedo medio sobre las costuras. Las yemas de los dedos agarran las costuras y el pulgar sostiene por debajo. Si agarras la bola demasiado profundo, cuesta darle giro.',
+      'Mientras más giro hacia atrás lleve, menos cae por la gravedad, y al bateador le parece que se mantiene recta. Si el eje de giro se inclina, se mezcla giro de lado y la bola se mueve hacia el lado del brazo o cae.',
+      'La diferencia de velocidad, la dirección del quiebre y lo fácil que se nota un lanzamiento quebrado se deciden comparándolos con tu propia recta. Mientras más estables sean el control y el giro de tu recta, mejor funcionan los lanzamientos quebrados.',
+      'Primero, dale prioridad a lanzar la recta al lugar que buscas. No tuerzas la muñeca para buscar más giro ni lances más de lo planeado; practica dentro de tu conteo de lanzamientos planeado. No lances si tienes dolor o molestia.'
+    ],
+    misconception: 'La recta no es solo lanzar rápido a la fuerza. Si la dirección del giro no va pareja, aunque salga rápida, cae o se mueve de lado y te la batean. Tampoco se trata de buscar solo la tasa de giro moviendo la muñeca.',
+    drill: {
+      name: 'Revisión del agarre con los dedos en las costuras y del giro',
+      steps: [
+        'Revisa el agarre con el dedo índice y el dedo medio sobre las costuras, y el pulgar sosteniendo por debajo.',
+        'En lanzamientos de sombra, con tu movimiento de brazo de siempre, revisa que las yemas de tus dedos empujen la bola hacia adelante.',
+        'Lanza solo unas pocas bolas desde cerca y pregunta a quien recibe si las costuras se ven girando de arriba abajo.',
+        'Elige el lugar que buscas y anota en qué se diferenciaron las bolas con giro de lado mezclado.'
+      ],
+      reps: '5 revisiones del agarre + 5 lanzamientos de sombra + 5 lanzamientos cortos',
+      goal: 'Con los dedos en las costuras, lanzas una bola con giro hacia atrás al lugar que buscas. Eso es OK.'
+    },
+    diagramCaption: 'La línea de puntos es cómo cae sin giro, y la línea continua es la recta con giro hacia atrás. Mientras más giro hacia atrás, menos cae y más recta se ve.'
+  },
+  'pit-022': {
+    title: 'Curva: cae y quiebra mucho (Kabu)',
+    symptoms: ['Tu curva no quiebra mucho', 'Tu curva se te escapa y flota alta', 'No sabes cuándo usar la curva'],
+    translation: 'Es un lanzamiento en el que pones los dedos sobre la parte de arriba de la bola y le das giro hacia adelante (topspin). Va más lento que la recta y quiebra cayendo mucho, hacia el lado del guante y hacia abajo.',
+    note: '',
+    why: [
+      '[Agarre y giro] El agarre básico pone el dedo medio en una costura, el dedo índice al lado y el pulgar sosteniendo por debajo. Al soltar, las yemas de tus dedos pasan por encima de la bola hacia adelante, nace el giro hacia adelante y, junto con la gravedad, la bola cae mucho.',
+      '[Diferencia con la recta] Va más lento que la recta y empieza a quebrar más temprano, así que al bateador le es más fácil notar la diferencia de trayectoria. Si se aleja mucho de la altura que buscas, es fácil que te la dejen pasar como lanzamiento fuera de la zona.',
+      '[Cuándo usarla] Después de que la recta fija la altura de los ojos y el tiempo del bateador, úsala para cambiar la velocidad y la trayectoria a la vez. La curva para buscar un strike y la curva que dejas caer para que abaniquen sin contacto buscan alturas distintas.',
+      '[En béisbol juvenil y de secundaria] En los torneos de Japón, si los lanzamientos quebrados están prohibidos o limitados, no los lances. El control de la recta va primero, practica dentro de tu conteo de lanzamientos planeado, no tuerzas la muñeca para hacerla quebrar y no lances si tienes dolor o molestia.'
+    ],
+    misconception: 'La curva no se hace torciendo la muñeca como una perilla de puerta. Mantén el movimiento del brazo parecido al de la recta y crea el giro hacia adelante con el agarre y los dedos. Antes que hacerla quebrar mucho, déjala caer en el lugar que buscas.',
+    drill: {
+      name: 'Revisión del agarre y del giro hacia adelante desde cerca',
+      steps: [
+        'Revisa el agarre sin lanzar: dedo medio en una costura y dedo índice al lado.',
+        'En lanzamientos de sombra, con el mismo movimiento de brazo de la recta, revisa que las yemas de tus dedos pasen por encima de la bola hacia adelante.',
+        'Lanza solo unas pocas bolas desde cerca y pregunta a quien recibe por la dirección del giro y cómo cae.',
+        'Elige la altura que buscas y compara si puedes dejarla caer en el mismo lugar, más que hacerla quebrar mucho.'
+      ],
+      reps: '5 revisiones del agarre + 5 lanzamientos de sombra + 5 lanzamientos cortos',
+      goal: 'Sin torcer la muñeca, con un movimiento de brazo parecido al de la recta, dejas caer una bola con giro hacia adelante a la altura que buscas. Eso es OK.'
+    },
+    diagramCaption: 'Un lanzador derecho visto desde el receptor. La línea de puntos es la recta y la línea continua es la curva, más lenta y cayendo con un quiebre grande. Para quien lanza con la izquierda, la izquierda y la derecha se invierten.'
+  },
+  'pit-023': {
+    title: 'Slider: se desliza de lado al final (Suraida)',
+    symptoms: ['Tu slider se vuelve como una curva', 'Tu slider se te escapa por el centro', 'No sabes en qué se diferencian el slider y el cutter (recta cortada)'],
+    translation: 'Desde un agarre y un movimiento de brazo parecidos a los de la recta, el eje de giro se inclina y la bola se desliza de lado, quebrando un poco al final. Se mueve hacia el lado del guante.',
+    note: 'Para un lanzamiento con un quiebre más pequeño, más parecido a la recta, mira “Cutter (recta cortada): casi una recta, quiebra poco”.',
+    why: [
+      '[Agarre y giro] El dedo índice y el dedo medio van sobre las costuras, corridos un poco desde el agarre de la recta. Con la sensación de cortar el lado de la bola con las yemas de los dedos, el eje de giro se inclina y el deslizamiento de lado se junta con una pequeña caída.',
+      '[Diferencia con la recta] La velocidad se parece más a la de la recta que la de una curva, y empieza a quebrar más tarde, así que el bateador tiende a empezar el swing pensando que es una recta. Como el quiebre es pequeño, si entra por el centro te lo batean fuerte.',
+      '[Cuándo usarlo] Úsalo para salirte de la trayectoria de la recta al final, buscando el lado de afuera del bateador o la parte baja. Separa el lugar que buscas según sea para buscar un strike cantado o para que abaniquen sin contacto.',
+      '[En béisbol juvenil y de secundaria] En los torneos de Japón, si los lanzamientos quebrados están prohibidos o limitados, no los lances. La recta y el control van primero, practica dentro de tu conteo de lanzamientos planeado, no tuerzas fuerte la muñeca y no lances si tienes dolor o molestia.'
+    ],
+    misconception: 'El slider no se hace forzando la muñeca de lado para que quiebre. Mantén el movimiento del brazo igual que en la recta y cambia el eje de giro con el agarre corrido y con los dedos.',
+    drill: {
+      name: 'Revisión del deslizamiento de lado con el mismo movimiento',
+      steps: [
+        'Revisa el agarre: desde el agarre de la recta, corre solo un poco el dedo índice y el dedo medio.',
+        'En lanzamientos de sombra, revisa el mismo movimiento de brazo y el mismo punto de soltura que en la recta.',
+        'Lanza solo unas pocas bolas desde cerca y pregunta a quien recibe por el deslizamiento de lado y qué tan fácil se nota.',
+        'Elige el lugar que buscas y anota en qué se diferenció de las bolas que se escaparon por el centro.'
+      ],
+      reps: '5 revisiones del agarre + 5 lanzamientos de sombra + 5 lanzamientos cortos',
+      goal: 'Con el mismo movimiento de brazo que en la recta, lanzas al lugar que buscas una bola que se desliza de lado al final. Eso es OK.'
+    },
+    diagramCaption: 'Un lanzador derecho visto desde el receptor. La línea de puntos es la recta y la línea continua es el slider, parecido a la recta casi todo el camino y deslizándose de lado al final. Para quien lanza con la izquierda, la izquierda y la derecha se invierten.'
+  },
+  'pit-024': {
+    title: 'Cambio: mismo brazo, más lento y cae (Chenjiappu)',
+    symptoms: ['Se te afloja el brazo en el cambio', 'No logras crear diferencia de velocidad con la recta', 'Tu cambio flota y te lo batean'],
+    translation: 'Con el mismo movimiento de brazo que en la recta, un agarre más profundo y cosas así bajan la velocidad de la bola y rompen el tiempo del bateador. Es el cambio (cambio de velocidad). Como el giro es más débil que en la recta, tiende a caer un poco.',
+    note: 'Para un lanzamiento que cae de golpe, mira “Splitter (bola de tenedor): cae entre tus dedos”.',
+    why: [
+      '[Baja la velocidad con el agarre] Agarrar la bola profundo, en el fondo de la palma, o ponerle tres dedos, debilita la fuerza que sale de las yemas de los dedos. Crea la diferencia de velocidad con el agarre, no aflojando el movimiento del brazo.',
+      '[Diferencia con la recta] Se ve parecido a la recta, pero llega más tarde, así que el bateador tiende a empezar el swing temprano. Si la diferencia de velocidad es demasiado grande y la trayectoria flota, el bateador lo nota.',
+      '[Cuándo usarlo] Contra un bateador que ya le tomó el tiempo a la recta, úsalo como un lanzamiento que llega tarde por la misma trayectoria. Si logras que se hunda en la parte baja, puede salir un rodado o un swing al aire.',
+      '[En béisbol juvenil y de secundaria] En los torneos de Japón, si los lanzamientos quebrados están prohibidos o limitados, no los lances. El control de la recta va primero, practica dentro de tu conteo de lanzamientos planeado, no aflojes el brazo para lanzarlo y no lances si tienes dolor o molestia.'
+    ],
+    misconception: 'El cambio no es lanzar más lento moviendo el brazo despacio. Si el movimiento del brazo se afloja, el bateador lo nota y el control se rompe. La diferencia de velocidad se crea con el agarre.',
+    drill: {
+      name: 'Revisión de la diferencia de velocidad con el mismo movimiento',
+      steps: [
+        'Revisa sin lanzar un agarre más profundo que el de la recta.',
+        'En lanzamientos de sombra, revisa la misma velocidad del movimiento del brazo y el mismo punto de soltura que en la recta.',
+        'Desde cerca, alterna recta y cambio solo unas pocas veces, y pregunta a quien recibe si el movimiento se vio distinto.',
+        'Anota en qué se diferenciaron las bolas que flotaron y las que se hundieron, junto con la profundidad del agarre.'
+      ],
+      reps: '5 revisiones del agarre + 5 lanzamientos de sombra + 6 lanzamientos cortos',
+      goal: 'Sin aflojar el movimiento del brazo, lanzas en la parte baja una bola que llega más lenta que la recta. Eso es OK.'
+    },
+    diagramCaption: 'Visto desde el receptor. La línea de puntos es la recta y la línea continua es el cambio, que llega tarde desde el mismo movimiento de brazo y cae un poco.'
+  },
+'pit-025': {
+    title: 'Splitter (bola de tenedor): cae entre tus dedos (Foku)',
+    symptoms: ['Tu splitter no cae y se queda flotando', 'El agarre con los dedos muy abiertos no es estable', 'No sabes en qué se diferencian el splitter y el cambio'],
+    translation: 'Es un lanzamiento que se agarra con la bola entre el dedo índice y el dedo medio, con poco giro, para que caiga de golpe cerca del plato. La forma con un agarre menos profundo a veces se llama splitter.',
+    note: 'Para el lanzamiento que se hace más lento con el mismo movimiento del brazo, mira “Cambio: mismo brazo, más lento y cae”.',
+    why: [
+      '[El agarre y el giro] Como la bola queda entre dos dedos, el giro de las puntas de tus dedos casi no llega a la bola. Con tan poco giro, la gravedad hace que la bola caiga de golpe.',
+      '[La diferencia con la recta] Casi todo el camino se ve parecido a la recta y cae cerca del plato, así que quien batea tiende a abanicar sin contacto. Si empieza a caer muy pronto, es fácil dejarlo pasar como lanzamiento fuera de la zona.',
+      '[Cuándo usarlo] Se usa sobre todo para hacerlo caer bajo después de ir adelante en el conteo y buscar el swing al aire. Como lanzamiento para buscar strike, importa mucho que caiga siempre en el mismo lugar.',
+      '[Para el béisbol juvenil y de secundaria] No se recomienda para quienes están en primaria, y en secundaria primero habla con tu entrenador antes de intentarlo. El agarre con los dedos muy abiertos puede cargar los dedos y la muñeca. No fuerces la apertura de los dedos. En el béisbol juvenil de Japón, si un torneo prohíbe o limita los lanzamientos quebrados, no los lances. Primero va el control de la recta, practica dentro del conteo de lanzamientos que tengas planeado y no lances si tienes dolor o molestia.'
+    ],
+    misconception: 'El splitter no cae mejor entre más abras los dedos. Si los abres demasiado, el agarre pierde estabilidad y la bola se escapa o se queda flotando. Primero va un agarre que no fuerce tus dedos y que repita la misma caída.',
+    drill: {
+      name: 'Revisión de un agarre cómodo y de la caída',
+      steps: [
+        'Agarra la bola entre el dedo índice y el dedo medio y revisa que no estés forzando la apertura de los dedos.',
+        'Con lanzamientos de sombra, revisa el mismo movimiento del brazo y el mismo punto de soltura que en la recta.',
+        'Después de hablarlo con tu entrenador, lanza solo unos pocos tiros desde cerca y pregunta a quien recibe dónde empieza a caer.',
+        'Anota la diferencia entre los lanzamientos que flotaron y los que cayeron, junto con la profundidad del agarre.'
+      ],
+      reps: '5 revisiones del agarre + 5 lanzamientos de sombra + 5 tiros cortos',
+      goal: 'Sin forzar la apertura de los dedos, repites un lanzamiento que cae cerca del plato desde un movimiento parecido al de la recta. Eso es OK.'
+    },
+    diagramCaption: 'Visto desde el receptor. La línea punteada es la recta y la línea continua es el splitter: casi todo el camino se parece a la recta y cerca del plato cae de golpe.'
+  },
+  'pit-026': {
+    title: 'Recta de dos costuras: se mueve hacia el lado del brazo (Tsu shimu)',
+    symptoms: ['No sabes cómo es el agarre de la recta de dos costuras', 'No sabes en qué se diferencian este lanzamiento y la recta de dos costuras', 'Quieres un lanzamiento que se meta hacia adentro'],
+    translation: 'Es un lanzamiento casi a la velocidad de la recta que se mueve de lado hacia el lado del brazo y se hunde un poco. Si lanzas con la derecha, desde el receptor se ve que se mueve hacia la izquierda; si lanzas con la izquierda, hacia la derecha. Muchas veces se lanza con el agarre de dos costuras, con los dedos sobre las costuras.',
+    note: '',
+    why: [
+      '[El agarre y el giro] El dedo índice y el dedo medio van sobre las costuras, y el eje de giro se inclina, lo que crea el movimiento de lado. El lanzamiento que en Japón se conoce con otro nombre y la recta de dos costuras a veces se cruzan, pero no siempre son exactamente lo mismo.',
+      '[La diferencia con la recta] La velocidad es parecida a la de la recta y al final se mueve hacia el lado del brazo, así que quien batea tiende a no pegarle con la zona dulce del bate. Si el movimiento es grande, puede salir del lugar al que apuntabas y volverse un lanzamiento fuera de la zona o un pelotazo.',
+      '[Cuándo usarlo] Si lanzas con la derecha, mételo hacia las manos de quien batea a la derecha para encerrarlo por dentro o para que saque un rodado. Contra quien batea a la izquierda, se mueve alejándose. Si lo combinas con un lanzamiento que se aleja de quien batea a la derecha, esa persona tendrá que cuidar los dos lados.',
+      '[Para el béisbol juvenil y de secundaria] Si tratas de hacerlo quebrar a la fuerza usando mucho la pronación, puedes cargar el brazo. En el béisbol juvenil de Japón, si un torneo prohíbe o limita los lanzamientos quebrados, no los lances. Primero va el control de la recta, practica dentro del conteo de lanzamientos que tengas planeado y no lances si tienes dolor o molestia.'
+    ],
+    misconception: 'Este lanzamiento no se hace torciendo fuerte la muñeca al soltar la bola. La pronación ocurre de forma natural al terminar el lanzamiento; el movimiento de lado sale del agarre y de la inclinación del eje de giro.',
+    drill: {
+      name: 'Revisión del agarre sobre las costuras y del movimiento de lado',
+      steps: [
+        'Revisa el agarre con el dedo índice y el dedo medio sobre las costuras.',
+        'Con lanzamientos de sombra, revisa que puedas terminar el movimiento de forma natural, con el mismo movimiento del brazo que en la recta.',
+        'Lanza solo unos pocos tiros desde cerca y pregunta a quien recibe hacia dónde y cuánto se movió de lado.',
+        'Decide el lugar al que apuntas y anota la diferencia con los lanzamientos que se movieron demasiado y se salieron.'
+      ],
+      reps: '5 revisiones del agarre + 5 lanzamientos de sombra + 5 tiros cortos',
+      goal: 'Sin torcer fuerte la muñeca, lanzas al lugar que apuntaste un lanzamiento casi a la velocidad de la recta que se mueve hacia el lado del brazo. Eso es OK.'
+    },
+    diagramCaption: 'Un lanzador derecho visto desde el receptor. La línea punteada es la recta y la línea continua es la recta de dos costuras, que se mueve hacia el lado del brazo casi a la velocidad de la recta. Si lanzas con la izquierda, la izquierda y la derecha se invierten.'
+  },
+  'pit-027': {
+    title: 'Cutter (recta cortada): casi una recta, quiebra poco (Katto boru)',
+    symptoms: ['No sabes en qué se diferencian el cutter y el slider', 'Al tratar de quebrarlo poco, entra por el centro', 'Quieres un lanzamiento quebrado parecido a la recta'],
+    translation: 'Es un lanzamiento casi a la velocidad y por la trayectoria de la recta, que cerca del plato quiebra un poco de lado, hacia el lado del guante. Si lanzas con la derecha, desde el receptor se ve que se mueve hacia la derecha; si lanzas con la izquierda, hacia la izquierda.',
+    note: 'Para el lanzamiento que se desliza más de lado, mira “Slider: se desliza de lado al final”.',
+    why: [
+      '[El agarre y el giro] La forma básica mueve un poco el agarre de la recta y pone un poco más de fuerza en el dedo medio. El eje de giro se inclina un poco y eso crea un movimiento pequeño de lado.',
+      '[La diferencia con la recta] La velocidad y la trayectoria son parecidas a las de la recta, así que quien batea hace swing pensando que es recta y tiende a fallarle un poco a la zona dulce del bate. Como el quiebre es pequeño, si entra por el centro puede volverse un extrabase.',
+      '[Cuándo usarlo] Úsalo para salirte solo un poco de la trayectoria de la recta y encerrar por dentro a quien batea o hacer que le falle a la zona dulce del bate. No es un lanzamiento de quiebre grande; funciona en la esquina de la zona.',
+      '[Para el béisbol juvenil y de secundaria] En el béisbol juvenil de Japón, si un torneo prohíbe o limita los lanzamientos quebrados, no los lances. Primero va el control de la recta, practica dentro del conteo de lanzamientos que tengas planeado, no tuerzas la muñeca para hacerlo quebrar y no lances si tienes dolor o molestia.'
+    ],
+    misconception: 'El cutter no es solo un slider más pequeño. Su fuerza está en mantener la velocidad y la trayectoria parecidas a las de la recta; si tratas demasiado de hacerlo quebrar, pierde velocidad y se nota más fácil.',
+    drill: {
+      name: 'Revisión del agarre movido un poco desde la recta',
+      steps: [
+        'Revisa el agarre: desde el agarre de la recta, mueve la posición de los dedos solo un poco.',
+        'Con lanzamientos de sombra, revisa el mismo movimiento del brazo y el mismo punto de soltura que en la recta.',
+        'Desde cerca, alterna la recta y el cutter en solo unos pocos tiros y pregunta a quien recibe si se vio el movimiento pequeño de lado.',
+        'Decide la esquina de la zona a la que apuntas y anota la diferencia con los lanzamientos que entraron por el centro.'
+      ],
+      reps: '5 revisiones del agarre + 5 lanzamientos de sombra + 6 tiros cortos',
+      goal: 'Manteniendo una velocidad y un movimiento del brazo parecidos a los de la recta, lanzas un quiebre pequeño de lado a la esquina de la zona. Eso es OK.'
+    },
+    diagramCaption: 'Un lanzador derecho visto desde el receptor. La línea punteada es la recta y la línea continua es el cutter, que desde una trayectoria parecida a la de la recta quiebra un poco cerca del plato. Si lanzas con la izquierda, la izquierda y la derecha se invierten.'
+  },
+  'pit-031': {
+    title: 'Sinker (recta que cae): se hunde hacia el lado del brazo (Shinka)',
+    symptoms: ['No sabes en qué se diferencian el sinker y la recta de dos costuras', 'Quieres un lanzamiento que se hunda hacia el lado del brazo', 'Tu sinker solo quiebra de lado'],
+    translation: 'Es un lanzamiento que, casi a la velocidad de la recta, se mueve hacia el lado del brazo mientras se hunde hacia abajo. Si lanzas con la derecha, desde el receptor se ve que se mueve hacia abajo y a la izquierda; si lanzas con la izquierda, hacia abajo y a la derecha.',
+    note: 'Para el lanzamiento donde el movimiento de lado es lo principal, mira “Recta de dos costuras: se mueve hacia el lado del brazo”.',
+    why: [
+      'En la recta de dos costuras lo principal es el movimiento de lado; en el sinker, el hundimiento hacia abajo es más grande que el movimiento de lado. Los dos se mueven hacia el lado del brazo, así que sepáralos por la altura a la que apuntas y por cómo caen.',
+      'Desde un agarre parecido al de la recta de dos costuras, la forma de poner los dedos y el punto de soltura inclinan el eje de giro y crean el hundimiento. Si tuerces la muñeca para hundirlo, la bola se escapa o cargas el brazo.',
+      'Si lanzas con la derecha, húndelo hacia las manos de quien batea a la derecha para que saque un rodado, o déjalo alejarse y caer contra quien batea a la izquierda. Si el hundimiento es pequeño, entra por el centro y puede volverse un extrabase.',
+      'Puede cargar el hombro y el codo que todavía están creciendo, así que no trates de hundirlo a la fuerza usando mucho la pronación. En el béisbol juvenil de Japón, si un torneo prohíbe o limita los lanzamientos quebrados, no los lances. Primero va el control de la recta, practica dentro del conteo de lanzamientos que tengas planeado y no lances si tienes dolor o molestia.'
+    ],
+    misconception: 'El sinker no se hace torciendo la muñeca para hundir la bola. El hundimiento sale del agarre y de la inclinación del eje de giro. Tampoco es exactamente el mismo lanzamiento que la recta de dos costuras: sepáralos por si se mueven más de lado o más hacia abajo.',
+    drill: {
+      name: 'Revisión del hundimiento desde el agarre de dos costuras',
+      steps: [
+        'Revisa el agarre con el dedo índice y el dedo medio sobre las costuras.',
+        'Con lanzamientos de sombra, revisa que puedas terminar el movimiento de forma natural, con el mismo movimiento del brazo que en la recta.',
+        'Lanza solo unos pocos tiros desde cerca y pregunta a quien recibe si se movió más de lado o más hacia abajo.',
+        'Decide la altura a la que apuntas y anota la diferencia con los lanzamientos que no se hundieron y entraron por el centro.'
+      ],
+      reps: '5 revisiones del agarre + 5 lanzamientos de sombra + 5 tiros cortos',
+      goal: 'Sin torcer la muñeca, lanzas a la altura que apuntaste un lanzamiento que se hunde hacia el lado del brazo. Eso es OK.'
+    },
+    diagramCaption: 'Un lanzador derecho visto desde el receptor. La línea punteada es la recta y la línea continua es el sinker, que se mueve hacia el lado del brazo mientras se hunde hacia abajo. Si lanzas con la izquierda, la izquierda y la derecha se invierten.'
+  },
+'pit-028': {
+    title: 'Por encima y tres cuartos: el brazo sale por arriba o en diagonal alta (Oba suro to suri kuota)',
+    symptoms: ['Se te encogen los hombros cuando tratas de lanzar por encima (overhand)', 'No sabes cómo decidir el ángulo de tu brazo', 'No sabes en qué se diferencian tres cuartos y por encima'],
+    translation: 'Formas de lanzar en las que el brazo sale por encima de tu cabeza o en diagonal alta. El ángulo del brazo lo decide sobre todo cuánto inclinas el tronco de lado, no cuánto levantas el hombro. Cuanto más por encima lanzas, más inclinas el tronco hacia el lado del guante; de tres cuartos, con el brazo en diagonal alta, la inclinación es mediana.',
+    note: 'Para la forma en que el brazo sale por el lado, mira “Lateral (sidearm): el brazo sale por el lado del cuerpo”. Para la idea de la altura del codo, mira “Se te baja el codo”.',
+    why: [
+      'Si tratas de subir solo el brazo derecho hacia arriba, se te encogen los hombros, el codo queda por encima de la línea que une tus dos hombros y cuesta mover el brazo. Al inclinar el tronco hacia el lado del guante, la línea de los hombros misma se inclina, y el brazo sale por encima con el codo en la extensión de esa línea.',
+      'La diferencia es el tamaño del ángulo del brazo, y corresponde al tamaño de la inclinación del tronco. No es que una forma sea la correcta: el ángulo que te queda bien cambia según tu control, el movimiento de la bola y la sensación de tu cuerpo.',
+      'Cuanto más por encima sale el brazo, más llega la bola al receptor en ángulo de arriba hacia abajo, y se combina bien con los lanzamientos quebrados que caen en vertical. Pero si te inclinas de más, el cuerpo se cae de lado, se rompen la zancada y el giro, y el control se desordena.',
+      'Cuando cambies el ángulo, cambia solo un poco la inclinación del tronco y compara tu control y la sensación de tu cuerpo con pocos lanzamientos. No lo cambies de golpe en un juego; decídelo hablando con tu entrenador.'
+    ],
+    theoryCompare: {
+      traditional: 'Muchas veces se enseñaba a acercar solo la trayectoria del brazo a la vertical: “Tira hacia abajo desde arriba del todo”, “Sube el codo hasta junto a tu oreja”.',
+      modern: 'Cada vez se piensa más que el ángulo del brazo se crea con la inclinación lateral del tronco y que el codo se mantiene en la extensión de la línea de los dos hombros. Según el tamaño de la inclinación, por encima, tres cuartos y lateral cambian en una línea continua.',
+      verdict: 'En el béisbol juvenil y de secundaria, antes que buscar lanzar desde arriba del todo, lo primero es comprobar con pocos lanzamientos un tamaño de inclinación con el que no se te encojan los hombros y mantengas el control.'
+    },
+    misconception: 'Lanzar por encima no es levantar el brazo derecho hacia arriba y tirar. Es la forma en que la inclinación del tronco inclina la línea de los dos hombros y el brazo sale en su extensión. Y al revés: inclinarte más tampoco es siempre mejor.',
+    drill: {
+      name: 'Lanzamientos de sombra: revisa la inclinación del tronco y por dónde sale el brazo',
+      steps: [
+        'Sin bola, haz lanzamientos de sombra despacio con tu forma normal de lanzar.',
+        'Inclina el tronco hacia el lado del guante y revisa en un espejo o en video si tu codo queda en la extensión de la línea que une tus dos hombros.',
+        'Cambia solo un poco la inclinación y compara cómo cambia el ángulo por el que sale tu brazo.',
+        'Cuando se sienta más fácil, lanza solo unos pocos lanzamientos de cerca y compara tu control y la sensación de tu cuerpo.'
+      ],
+      reps: '5 lanzamientos de sombra + 5 lanzamientos cortos',
+      goal: 'Sin encoger los hombros, logras con la inclinación del tronco que el brazo salga por encima o en diagonal alta. Eso es OK.'
+    },
+    diagramCaption: 'Visto desde el receptor. A la izquierda, la parte alta del cuerpo queda derecha y solo el brazo sube derecho hacia arriba, así que se encogen los hombros. A la derecha, el tronco se inclina hacia el lado del guante y el codo y el brazo quedan en la extensión de la línea de los dos hombros. Con una inclinación mediana, es tres cuartos.'
+  },
+  'pit-020': {
+    title: 'Lateral (sidearm): el brazo sale por el lado del cuerpo (Saido suro)',
+    symptoms: ['No sabes si deberías cambiar a lanzar lateral (sidearm)', 'La bola se te queda alta cuando lanzas por el lado', 'Quieres saber si lanzar lateral es más suave para el hombro'],
+    translation: 'Una forma de lanzar en la que el brazo sale por el lado de tu cuerpo. El ángulo del brazo lo decide sobre todo cuánto inclinas el tronco de lado, no cuánto levantas el hombro. Quien lanza por encima inclina mucho el tronco hacia el lado del guante; quien lanza lateral se inclina poco y queda con la parte alta del cuerpo más derecha. El giro de tu pelvis y tu pecho y cómo cae tu pie de adelante deciden la trayectoria y el control de la bola.',
+    note: 'Para la idea del ángulo del brazo y la altura del codo, mira “Se te baja el codo”.',
+    why: [
+      '[No pongas solo el brazo de lado] Si dejas la misma inclinación del tronco y solo bajas el brazo hacia el lado, el codo tiende a bajarse y la bola a quedarse alta. Al hacer más pequeña la inclinación del tronco, creas la forma en que el brazo sale por el lado de manera natural.',
+      '[El movimiento de la bola y cómo se ve] Al salir por el lado, la bola puede verse como si se moviera de lado, y al bateador le puede costar más ver el punto de soltura. Pero si el control se rompe, la ventaja se hace pequeña.',
+      '[No siempre es menos carga] Que sea lateral no significa que sea suave para el hombro y el codo. La carga cambia según el ángulo del brazo, el orden del giro y cuánto lanzas.',
+      '[Compara antes de cambiar] Compara con tu forma actual de lanzar y comprueba tu control, el movimiento de la bola y la sensación de tu cuerpo con pocos lanzamientos. No lo cambies de golpe en un juego; decídelo hablando con tu entrenador.'
+    ],
+    theoryCompare: {
+      traditional: 'Muchas veces se juzgaba solo por el ángulo del brazo: “Si lanzas por el lado, al bateador le cuesta batear”, “Sube el codo y lanza por encima”.',
+      modern: 'Cada vez se mira el ángulo del brazo junto con lo pequeña que es la inclinación del tronco (qué tan derecha queda la parte alta del cuerpo), el giro de la pelvis y el pecho, y el punto de soltura.',
+      verdict: 'En el béisbol juvenil y de secundaria, antes que copiar un ángulo, lo primero es comprobar con pocos lanzamientos si es una forma de lanzar con la que mantienes el control y la sensación de tu cuerpo.'
+    },
+    misconception: 'Lanzar lateral no es bajar el codo y mover solo el brazo de lado. Y al revés: lanzar por encima tampoco es la única forma correcta. Lo importante es que el giro de todo tu cuerpo y el lugar por donde sale el brazo coincidan.',
+    drill: {
+      name: 'Lanzamientos de sombra: revisa la parte alta del cuerpo derecha y por dónde sale el brazo',
+      steps: [
+        'Sin bola, haz lanzamientos de sombra despacio con tu forma normal de lanzar.',
+        'Levanta la parte alta del cuerpo para hacer más pequeña la inclinación del tronco, y revisa el lugar por donde tu brazo sale de manera natural por el lado de tu cuerpo.',
+        'Después de que caiga tu pie de adelante, mira si tu pelvis y tu pecho giran y el brazo viene detrás.',
+        'Cuando se sienta más fácil, lanza solo unos pocos lanzamientos de cerca y compara tu control y la sensación de tu cuerpo.'
+      ],
+      reps: '5 lanzamientos de sombra + 5 lanzamientos cortos',
+      goal: 'No bajas solo el brazo hacia el lado: levantas la parte alta del cuerpo, haces pequeña la inclinación del tronco y lanzas al ritmo del giro. Eso es OK.'
+    },
+    diagramCaption: 'Visto desde el receptor. A la izquierda, el tronco sigue inclinado hacia el lado del guante y solo el brazo sale de lado, así que el codo queda más abajo que la línea que une los dos hombros. A la derecha, la parte alta del cuerpo se levanta, la inclinación del tronco se hace pequeña, y el codo y el brazo quedan en la extensión de la línea de los dos hombros.'
+  },
+  'pit-029': {
+    title: 'Submarino: el brazo sale por debajo (Anda suro)',
+    symptoms: ['No sabes si deberías cambiar a lanzar submarino', 'La bola se te queda alta cuando lanzas por debajo', 'No sabes la forma de lanzar desde un lugar bajo'],
+    translation: 'Una forma de lanzar en la que inclinas la parte alta del cuerpo hacia adelante y hacia el lado del brazo que lanza, y el brazo sale por debajo de tu cuerpo. Como el hombro mismo baja y lanzas desde un lugar bajo, la forma de inclinar el tronco, cómo cae tu pie de adelante y cómo usas las piernas y la cadera deciden la trayectoria y el control de la bola.',
+    note: 'Para la forma en que el brazo sale por el lado, mira “Lateral (sidearm): el brazo sale por el lado del cuerpo”. Para la forma en que sale por encima, mira “Por encima y tres cuartos: el brazo sale por arriba o en diagonal alta”.',
+    why: [
+      'Si la parte alta del cuerpo queda derecha y solo bajas el brazo, el codo queda más abajo que la línea que une tus dos hombros, lanzas solo con el brazo y la bola tiende a quedarse alta. Al inclinar el tronco hacia el lado del brazo que lanza, ese hombro baja y el brazo sale desde un lugar bajo (es la dirección contraria a inclinarse hacia el lado del guante cuando lanzas por encima). Al inclinar también la parte alta del cuerpo hacia adelante, el hombro baja más, y aun desde un lugar bajo puedes lanzar con todo el cuerpo.',
+      'Tu pie de adelante cae cerca de la línea hacia el receptor, y después de caer, tus rodillas y la articulación de tu cadera reciben el cuerpo, y el giro de tu pelvis y tu pecho manda el brazo hacia adelante. Si las piernas y la cadera se detienen, solo se cae la parte alta del cuerpo y el brazo llega tarde.',
+      'Como la bola llega hacia arriba desde un lugar bajo, al bateador le puede parecer que la bola sube. Pero si el control se rompe, se queda alta y se vuelve fácil de batear.',
+      'Primero aprende, con la forma básica de lanzar, el movimiento que protege el hombro y el codo (la forma en que el brazo sale en la extensión de la línea de los dos hombros), y después trabaja esto hablando con tu entrenador. No lo cambies de golpe en un juego ni lances mucho solo copiando lo que ves.'
+    ],
+    theoryCompare: {
+      traditional: 'Muchas veces se juzgaba solo por el ángulo del brazo: “Si lanzas por debajo, es suave para el hombro”, “Baja el brazo y recoge la bola desde abajo”.',
+      modern: 'Cada vez se mira en conjunto la forma de inclinar la parte alta del cuerpo hacia adelante y hacia el lado del brazo que lanza, el giro de la pelvis y el pecho, y la forma de recibir el cuerpo con el pie de adelante. La carga no la decide solo el ángulo.',
+      verdict: 'En el béisbol juvenil y de secundaria, lo primero es aprender con la forma básica de lanzar el movimiento que protege el hombro y el codo, y después trabajar esto hablando con tu entrenador.'
+    },
+    misconception: 'Lanzar submarino no es bajar el codo y recoger la bola desde abajo solo con el brazo. Y al revés: lanzar por debajo tampoco significa que sea suave para el hombro y el codo. La carga cambia según cómo uses tu cuerpo y cuánto lanzas.',
+    drill: {
+      name: 'Lanzamientos de sombra: revisa cómo inclinas la parte alta del cuerpo y el lugar bajo',
+      steps: [
+        'Sin bola, haz lanzamientos de sombra despacio con tu forma normal de lanzar.',
+        'Inclina la parte alta del cuerpo hacia adelante y hacia el lado del brazo que lanza, y revisa el lugar donde tu hombro baja y tu brazo sale de manera natural por debajo de tu cuerpo.',
+        'Después de que caiga tu pie de adelante, mira si tu pelvis y tu pecho giran y el brazo viene detrás.',
+        'Después de revisarlo con tu entrenador, lanza solo unos pocos lanzamientos de cerca y compara tu control y la sensación de tu cuerpo.'
+      ],
+      reps: '5 lanzamientos de sombra + 5 lanzamientos cortos',
+      goal: 'Sin bajar solo el brazo, inclinas la parte alta del cuerpo hacia el lado del brazo que lanza y lanzas con todo el cuerpo desde un lugar bajo. Eso es OK.'
+    },
+    diagramCaption: 'Visto desde el receptor. A la izquierda, la parte alta del cuerpo queda derecha y solo baja el brazo, así que el codo queda más abajo que la línea que une los dos hombros. A la derecha, la parte alta del cuerpo se inclina hacia el lado del brazo que lanza, el hombro baja y el brazo sale desde un lugar bajo.'
+  },
+  'pit-032': {
+    title: 'Posición de set y windup: las dos posturas para empezar a lanzar (Setto pojishon to waindoappu)',
+    symptoms: ['No sabes en qué se diferencian la posición de set (estirado) y el windup', 'No sabes cómo pararte cuando hay corredores', 'No sabes cuánto tiempo detenerte en la posición de set'],
+    translation: 'El windup es la postura en la que mueves las dos manos en grande para empezar a lanzar. La posición de set (estirado) es la postura en la que tu pie de pivote toca la placa del lanzador, apoyas tu pie libre, juntas las dos manos, te detienes por completo y desde ahí empiezas el lanzamiento o el tiro de pickoff.',
+    note: '',
+    why: [
+      'El windup tiene un movimiento grande y hace fácil crear el ritmo de lanzar, pero a cambio lleva tiempo hasta soltar la bola. La posición de set tiene un movimiento pequeño y puedes pasar tanto al lanzamiento como al tiro de pickoff.',
+      'Cuando hay corredores, necesitas responder al robo y tirar de pickoff. Desde la posición de set, después de detenerte por completo puedes elegir entre lanzar o tirar de pickoff, y al corredor le cuesta más salir robando.',
+      'Cuando juntes las dos manos, detente por completo antes de moverte a lo siguiente. No hay un número de segundos fijado, y si lanzas o tiras de pickoff sin detenerte, te pueden cantar balk. En la práctica, usar como guía la sensación de detenerte como 1 segundo hace que la parada se vea clara.',
+      'Sin corredores, puedes lanzar tanto desde el windup como desde la posición de set. Elige la postura con la que te sea más fácil crear tu ritmo: lanzar siempre con la misma postura y la misma pausa lleva a un buen control.'
+    ],
+    misconception: 'En la posición de set, juntar las dos manos no significa que puedas saltarte la parada. Detente por completo y después muévete. Y al revés: detenerte más tiempo tampoco es siempre mejor. Si la pausa es siempre la misma, el corredor le toma el tiempo, así que cambia el largo de la parada.',
+    drill: {
+      name: 'Revisión de las dos posturas y la parada completa',
+      steps: [
+        'Imagina que no hay corredores y haz lanzamientos de sombra despacio desde el windup.',
+        'Imagina que hay corredores y, en la posición de set, junta las dos manos y detente por completo. Usa 1 segundo como guía para practicar.',
+        'Después de la parada, revisa por separado el movimiento de lanzar y el movimiento del tiro de pickoff a primera base.',
+        'Lanza solo unos pocos lanzamientos de cerca y compara si tu control cambia entre las dos posturas.'
+      ],
+      reps: '5 lanzamientos de sombra de cada una + 5 lanzamientos cortos',
+      goal: 'Eliges la postura según la situación y, en la posición de set, te detienes por completo antes de moverte. Eso es OK.'
+    },
+    source: 'Fuente: Reglas Oficiales del Béisbol (OBR) 5.07(a)(1) (windup) y (2) (posición de set), y 6.02(a) (balk). Las reglas piden detenerse por completo, pero no fijan un número de segundos, como 1 segundo o más. El segundo de aquí es una guía para practicar. Revisado el 2026-12-22. Cuidado también con las reglas propias de cada torneo.'
   }
 };
