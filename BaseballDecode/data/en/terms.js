@@ -1282,7 +1282,7 @@ window.BD_TERMS_EN = {
   'tac-002': {
     title: 'First and third defense (Ranna ichi sanrui no shubi senjutsu)',
     symptoms: ['Throwing on the steal from first base lets the runner from third base score', 'You do not know the first-and-third defense signs', 'You make mistakes in rundowns'],
-    translation: 'With runners on first and third base, when the runner on first base starts (a delayed steal or double steal), you watch the runner on third base and pick one of three: fake a throw to hold the runner on third base, have the cutoff (the pitcher or a middle infielder) catch it partway and throw to third base, or throw all the way to second base.',
+    translation: 'With runners on first and third base, when the runner on first base starts (a delayed steal or double steal), you watch the runner on third base and pick one of three: fake a throw to hold the runner on third base, have the cutoff (the pitcher or a middle infielder) catch it partway and throw home or to third base, depending on the runner, or throw all the way to second base.',
     why: [
       '[Throwing straight to second base lets the runner from third base score] If the catcher lobs the throw to second base without thinking, the runner from third base scores while the ball is on its way.',
       '[The strong-team rule is the cut and the fake] In a close game, fake the throw and catch the runner from third base breaking out, or have the shortstop or second baseman cut the throw in front of second base and send it back home.'
