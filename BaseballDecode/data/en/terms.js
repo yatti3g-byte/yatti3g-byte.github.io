@@ -213,7 +213,7 @@ window.BD_TERMS_EN = {
       '[Catch to throw takes too long] If you catch standing still, you must build up your steps again from zero, and the out you could have made is gone.',
       '[You cannot throw hard] The momentum of your steps never reaches the throw, so it becomes an arm-only throw: wild, or weak.'
     ],
-    misconception: 'Small, busy steps in place mean nothing. What matters is the rhythm: your right foot lands as you catch, and your left foot can step toward first base in the next moment. One, two, three: throw.',
+    misconception: 'Small, busy steps in place mean nothing. What matters is the flow: come in with a right-left rhythm, catch almost as your left foot lands, and step your right foot toward first base right away. One, two, three: throw.',
     drill: {
       name: 'Right, left, throw rhythm roll catches',
       steps: [
@@ -224,7 +224,7 @@ window.BD_TERMS_EN = {
       reps: '15 times, 2 sets',
       goal: 'After the catch you never stop once, and you flow smoothly into your throwing steps.'
     },
-    diagramCaption: 'Seen from above. From the moment of the catch, your left foot (front foot) is already turning toward first base, so you can move into the throw in flow: that is OK.'
+    diagramCaption: 'Seen from above. Catch almost as your left foot lands, then step your right foot toward first base, so you can move into the throw in flow: that is OK.'
   },
   'fld-006': {
     title: 'The cutoff play: cut it or let it through (Chukei pure)',

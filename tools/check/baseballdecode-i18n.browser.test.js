@@ -159,6 +159,11 @@ test("BaseballDecode translated pages show their translated terms", async functi
             uiTexts: Object.values(window.BD_UI_STRINGS[entry.code] || {}),
             diagramTexts: Object.values(window.BD_DIAGRAM_LABELS[entry.code] || {}),
             badge: document.getElementById("total-count-badge").textContent,
+            headCountGap: (() => {
+              const badge = document.getElementById("total-count-badge");
+              const unit = badge.nextElementSibling;
+              return unit.getBoundingClientRect().left - badge.getBoundingClientRect().right;
+            })(),
             uiKeysJa: Object.keys(window.BD_UI_STRINGS.ja).sort(),
             uiKeys: Object.keys(window.BD_UI_STRINGS[entry.code] || {}).sort(),
             diagramKeysJa: Object.keys(window.BD_DIAGRAM_LABELS.ja).sort(),
@@ -199,6 +204,7 @@ test("BaseballDecode translated pages show their translated terms", async functi
           }
         }
         assert.equal(data.badge, String(data.ids.length), at + "語数の表示が合いません");
+        assert.ok(data.headCountGap > 1, at + "ヘッダーの語数の数と単位の間に空白がありません");
         assert.deepEqual(data.uiKeys, data.uiKeysJa, at + "画面の文言の key が ja とそろっていません");
         assert.deepEqual(data.diagramKeys, data.diagramKeysJa, at + "図の言葉の key が ja とそろっていません");
         if (rules.legend) assert.equal(data.legend, rules.legend, at + "図の凡例が合いません");

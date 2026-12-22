@@ -167,7 +167,7 @@
 | 昔と今の比較 | Then and now | Antes y ahora |
 | あわせて読む | Read together | Lee también |
 | 見返すカード | Review cards | Tarjetas para repasar |
-| 悩みから探す | Find by concern | Buscar por problema |
+| 悩みから探す | Find by concern | Problemas（タブ。見出しなどでは Buscar por problema） |
 | 絞り込み | Filter | Filtrar |
 | 自分のポジション | Your position | Tu posición |
 

@@ -214,7 +214,7 @@ window.BD_TERMS_ES = {
       '[De atrapar a tirar tarda demasiado] Si atrapas parado, tienes que armar tus pasos otra vez desde cero, y el out que podías hacer se va.',
       '[No puedes tirar fuerte] El impulso de tus pasos nunca llega al tiro, y se vuelve un tiro solo con el brazo: descontrolado, o débil.'
     ],
-    misconception: 'Pasitos rápidos en el lugar no sirven de nada. Lo importante es el ritmo: tu pie derecho cae cuando atrapas, y tu pie izquierdo puede dar el paso hacia primera en el momento siguiente. Uno, dos, tira.',
+    misconception: 'Pasitos rápidos en el lugar no sirven de nada. Lo importante es el flujo: entra con ritmo derecho-izquierdo, atrapa casi cuando cae tu pie izquierdo y da enseguida el paso con tu pie derecho hacia primera. Uno, dos y tres: tira.',
     drill: {
       name: 'Atrapar rodados con ritmo: derecho, izquierdo, tira',
       steps: [
@@ -225,7 +225,7 @@ window.BD_TERMS_ES = {
       reps: '15 veces, 2 series',
       goal: 'Después de atrapar no te paras ni una vez, y pasas con suavidad a tus pasos de tirar.'
     },
-    diagramCaption: 'Visto desde arriba. Desde el momento de atrapar, tu pie izquierdo (pie de adelante) ya se está volteando hacia primera, y puedes pasar al tiro en movimiento: eso es OK.'
+    diagramCaption: 'Visto desde arriba. Atrapa casi cuando cae tu pie izquierdo y da enseguida el paso con tu pie derecho hacia primera, para pasar al tiro en movimiento: eso es OK.'
   },
   'fld-006': {
     title: 'La jugada del cortador: cortarla o dejarla pasar (Chukei pure)',

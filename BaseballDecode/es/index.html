@@ -27,7 +27,7 @@
       <div class="bd-head-name">
         <h1>BaseballDecode<span class="bd-series-name">DugoutTools</span></h1>
       </div>
-      <button type="button" class="bd-head-count" onclick="openProgressModal()" aria-label="Ver qué incluye" data-i18n-aria="header.progressAria"><span id="total-count-badge">12</span><span data-i18n="header.wordUnit"> términos</span></button>
+      <button type="button" class="bd-head-count" onclick="openProgressModal()" aria-label="Ver qué incluye" data-i18n-aria="header.progressAria"><span id="total-count-badge">12</span><span data-i18n="header.wordUnit">términos</span></button>
       <a class="bd-help-link" href="./help.html" data-i18n="header.help">Cómo usar</a>
       <nav class="bd-lang" data-lang-switch aria-label="Idioma"></nav>
       <p class="bd-head-lead" data-i18n="header.lead">Un diccionario de béisbol que traduce las frases de los entrenadores a movimientos y ejercicios</p>
@@ -37,8 +37,8 @@
   <!-- 3つの入口タブバー（固定するのはここだけ） -->
   <nav class="bd-tabs" aria-label="Cambiar de vista" data-i18n-aria="tabs.navAria">
     <div class="bd-tabs-in" role="tablist">
-      <button id="tab-all" role="tab" aria-selected="true" onclick="switchTab('all')" class="bd-tab" data-i18n="tabs.all">Buscar por palabra</button>
-      <button id="tab-symptom" role="tab" aria-selected="false" onclick="switchTab('symptom')" class="bd-tab" data-i18n="tabs.symptom">Buscar por problema</button>
+      <button id="tab-all" role="tab" aria-selected="true" onclick="switchTab('all')" class="bd-tab" data-i18n="tabs.all">Palabras</button>
+      <button id="tab-symptom" role="tab" aria-selected="false" onclick="switchTab('symptom')" class="bd-tab" data-i18n="tabs.symptom">Problemas</button>
       <button id="tab-pinned" role="tab" aria-selected="false" onclick="switchTab('pinned')" class="bd-tab"><span data-i18n="tabs.pinned">Repasar</span><span id="pin-count-badge" class="bd-tab-badge">0</span></button>
     </div>
   </nav>
@@ -83,7 +83,7 @@
         </button>
         <div id="active-filters" class="bd-active no-scrollbar"></div>
         <div class="bd-sort" role="group" aria-label="Orden" data-i18n-aria="filter.sortAria">
-          <button type="button" onclick="setSortOrder('new')" data-sort="new" class="sort-pill bd-chip" aria-pressed="true" data-i18n="filter.sortNew">Más recientes primero</button>
+          <button type="button" onclick="setSortOrder('new')" data-sort="new" class="sort-pill bd-chip" aria-pressed="true" data-i18n="filter.sortNew">Recientes</button>
           <button type="button" onclick="setSortOrder('category')" data-sort="category" class="sort-pill bd-chip" aria-pressed="false" data-i18n="filter.sortCategory">Por categoría</button>
         </div>
       </div>
