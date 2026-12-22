@@ -8,7 +8,7 @@ window.BD_TERMS_ES = {
     title: 'Se te abre el cuerpo (Karada ga hiraku)',
     symptoms: ['Te encierran con el lanzamiento pegado', 'Muchos rodados jalados', 'No llegas al lanzamiento de afuera'],
     translation: 'Tu ombligo y tu pecho se voltean hacia el lanzador antes de que caiga tu pie de adelante (el pie del lado del lanzador).',
-    note: '',
+    note: 'Para la forma en que tu pie de adelante sale adelante y tus manos se quedan atrás, tirando en direcciones opuestas, mira “Separación (pie adelante, manos atrás): tu pie sale adelante y tus manos se quedan”.',
     why: [
       '[Se escapa tu fuerza] Es como una toalla que se desenrolla antes de exprimirla. El giro de tus piernas nunca llega al bate, bateas solo con los brazos y la bola no viaja.',
       '[El bate da la vuelta larga] Tu hombro de adelante se va hacia atrás primero, tus manos se alejan del cuerpo y el bate sale por fuera (swing de puerta). Te encierran por dentro y no llegas a la bola de afuera.'
@@ -35,7 +35,7 @@ window.BD_TERMS_ES = {
     title: 'Te vas hacia adelante (Mae ni tsukkomu)',
     symptoms: ['Te engañan los lanzamientos quebrados', 'Puros elevados cortos', 'Nunca ajustas el tiempo'],
     translation: 'Cuando tu pie de adelante da el paso y cae, tu cabeza y tu cadera se van hacia el lanzador con ese movimiento.',
-    note: '',
+    note: 'Cuando solo tu pie de adelante sale adelante y tus manos se quedan atrás, esa forma es “Separación (pie adelante, manos atrás): tu pie sale adelante y tus manos se quedan”. Sepárala de este error, donde tu cabeza y todo tu cuerpo se van adelante.',
     why: [
       '[Se acaba la distancia con la bola] Tu cabeza se mueve hacia adelante y la distancia entre tus ojos y la bola se acorta de golpe. El lanzamiento se ve más rápido y te encierra.',
       '[No ajustas al lanzamiento quebrado] Tu peso ya cayó hacia adelante y no puedes frenar. Con un lanzamiento lento haces swing al aire o sacas un rodado débil.'
@@ -78,7 +78,7 @@ window.BD_TERMS_ES = {
     title: 'Posición de carga (Toppu o tsukuru)',
     symptoms: ['Llegas tarde al lanzamiento', 'El swing se ve con olas', 'La bola no viaja'],
     translation: 'Cuando tu pie de adelante cae al suelo, tus manos ya están atrás, como a la altura de tu hombro de atrás y cerca de tu oreja de atrás, listas para el swing.',
-    note: '',
+    note: 'La posición de carga es dónde están tus manos en el momento en que cae tu pie de adelante. Para la forma en que tu pie de adelante sale adelante y tus manos se quedan atrás, mira “Separación (pie adelante, manos atrás): tu pie sale adelante y tus manos se quedan”.',
     why: [
       '[No hay distancia para acelerar] Si empiezas el swing sin esta posición, el bate tiene poca distancia para tomar velocidad y llegas tarde a una recta rápida.',
       '[No hay pausa para ajustar el tiempo] Si tus manos se mueven hacia adelante al mismo tiempo que cae tu pie de adelante, no queda pausa y solo puedes batear cada lanzamiento con el mismo tiempo.'
@@ -1442,7 +1442,7 @@ window.BD_TERMS_ES = {
     title: 'Batear con corredor en primera (Ichirui ni sosha ga iru toki no dasha no shigoto)',
     symptoms: ['Con corredor en primera, no sabes en qué debe pensar quien batea', 'Con corredor en primera, caes en el doble play', 'Con corredor en base, dudas qué debe hacer quien batea'],
     translation: 'Con corredor en primera, quien batea ayuda a que el corredor avance y evita el doble play, sin dejar de hacer su propio bateo.',
-    note: 'Esto es para un turno normal, sin seña. Para la seña de bateo y corrido, mira “Bateo y corrido: reglas para quien batea y quien corre”.',
+    note: 'Esto es para un turno normal, sin seña. Para la seña de bateo y corrido, mira “Bateo y corrido: reglas para quien batea y quien corre”. Para reducir el lanzamiento que buscas, mira “La selección de lanzamientos según el conteo y el lanzamiento que buscas”.',
     why: [
       '[Un batazo que ayuda a avanzar al corredor] Un hit hacia el lado derecho hace más fácil que el corredor de primera llegue a tercera. No fuerces demasiado la dirección: batea el lanzamiento que te llegue.',
       '[Evita el doble play] Un rodado de frente a un jugador de cuadro, sobre todo si va fuerte, se vuelve doble play con facilidad. Busca una línea baja o un batazo que pase hacia los jardines. Si sale un rodado, corre a toda velocidad hasta primera para evitar el doble play.',
@@ -1676,7 +1676,7 @@ window.BD_TERMS_ES = {
     title: 'Cómo se habla en un equipo fuerte: corto, temprano y concreto (Tsuyoi chimu no koekake)',
     symptoms: ['No sabes qué tienen de distinto los avisos con la voz de un equipo fuerte', 'Hay voces, pero el mensaje no llega a tus compañeros', 'Después de un error, las voces se detienen'],
     translation: 'Habla de forma que tus compañeros puedan decidir su siguiente movimiento: corto, temprano y concreto.',
-    note: '',
+    note: 'Para todo el trabajo de quien no está jugando, mira “La banca de un equipo fuerte: el trabajo de quien no está jugando”.',
     why: [
       '[Corto] Déjalo tan corto que se pueda actuar en el momento de escucharlo, como “¡Segunda!” o “¡Tira a home!”. Una explicación larga no llega en medio de la jugada. La explicación se da después de que la jugada se detiene.',
       '[Temprano, antes del lanzamiento] La cuenta de outs, dónde están los corredores y quién cubre cada base se ajustan con la voz antes del lanzamiento. Después de que sale el batazo ya es tarde, así que los avisos de la defensa van, en lo básico, antes del lanzamiento. El reparto de las coberturas también se ajusta en ese momento.',
@@ -1724,7 +1724,7 @@ window.BD_TERMS_ES = {
     title: 'Recta de cuatro costuras: va recta y se mantiene (Chokkyu)',
     symptoms: ['No sabes el agarre de la recta de cuatro costuras', 'Tu recta no lleva giro hacia atrás', 'Te batean la recta porque no se mantiene'],
     translation: 'Es un lanzamiento que va recto, con los dedos sobre las costuras y con backspin (giro hacia atrás), que hace que caiga menos. La velocidad y el quiebre de los lanzamientos quebrados se deciden comparándolos con esta recta.',
-    note: 'Para la relación entre la altura del codo y el giro, mira “Se te baja el codo”.',
+    note: 'Para cómo mirar el giro, mira “Tasa de giro y eje de giro: cómo gira la bola”. Para la relación entre la altura del codo y el giro, mira “Se te baja el codo”.',
     why: [
       'El agarre básico es el de la recta de cuatro costuras, con el dedo índice y el dedo medio sobre las costuras. Las yemas de los dedos agarran las costuras y el pulgar sostiene por debajo. Si agarras la bola demasiado profundo, cuesta darle giro.',
       'Mientras más giro hacia atrás lleve, menos cae por la gravedad, y al bateador le parece que se mantiene recta. Si el eje de giro se inclina, se mezcla giro de lado y la bola se mueve hacia el lado del brazo o cae.',
@@ -1749,7 +1749,7 @@ window.BD_TERMS_ES = {
     title: 'Curva: cae y quiebra mucho (Kabu)',
     symptoms: ['Tu curva no quiebra mucho', 'Tu curva se te escapa y flota alta', 'No sabes cuándo usar la curva'],
     translation: 'Es un lanzamiento en el que pones los dedos sobre la parte de arriba de la bola y le das giro hacia adelante (topspin). Va más lento que la recta y quiebra cayendo mucho, hacia el lado del guante y hacia abajo.',
-    note: '',
+    note: 'Para la relación entre la dirección del giro y el quiebre, mira “Tasa de giro y eje de giro: cómo gira la bola”, y para la combinación de tipos de lanzamiento, mira “Diseño de lanzamientos: la forma de cada lanzamiento y cómo combinarlos”.',
     why: [
       '[Agarre y giro] El agarre básico pone el dedo medio en una costura, el dedo índice al lado y el pulgar sosteniendo por debajo. Al soltar, las yemas de tus dedos pasan por encima de la bola hacia adelante, nace el giro hacia adelante y, junto con la gravedad, la bola cae mucho.',
       '[Diferencia con la recta] Va más lento que la recta y empieza a quebrar más temprano, así que al bateador le es más fácil notar la diferencia de trayectoria. Si se aleja mucho de la altura que buscas, es fácil que te la dejen pasar como lanzamiento fuera de la zona.',
@@ -1774,7 +1774,7 @@ window.BD_TERMS_ES = {
     title: 'Slider: se desliza de lado al final (Suraida)',
     symptoms: ['Tu slider se vuelve como una curva', 'Tu slider se te escapa por el centro', 'No sabes en qué se diferencian el slider y el cutter (recta cortada)'],
     translation: 'Desde un agarre y un movimiento de brazo parecidos a los de la recta, el eje de giro se inclina y la bola se desliza de lado, quebrando un poco al final. Se mueve hacia el lado del guante.',
-    note: 'Para un lanzamiento con un quiebre más pequeño, más parecido a la recta, mira “Cutter (recta cortada): casi una recta, quiebra poco”.',
+    note: 'Para la idea de deslizarlo mucho de lado, mira “Sweeper y quiebre vertical: cruzar la trayectoria del bate”. Para un lanzamiento con un quiebre más pequeño, más parecido a la recta, mira “Cutter (recta cortada): casi una recta, quiebra poco”.',
     why: [
       '[Agarre y giro] El dedo índice y el dedo medio van sobre las costuras, corridos un poco desde el agarre de la recta. Con la sensación de cortar el lado de la bola con las yemas de los dedos, el eje de giro se inclina y el deslizamiento de lado se junta con una pequeña caída.',
       '[Diferencia con la recta] La velocidad se parece más a la de la recta que la de una curva, y empieza a quebrar más tarde, así que el bateador tiende a empezar el swing pensando que es una recta. Como el quiebre es pequeño, si entra por el centro te lo batean fuerte.',
@@ -1799,7 +1799,7 @@ window.BD_TERMS_ES = {
     title: 'Cambio: mismo brazo, más lento y cae (Chenjiappu)',
     symptoms: ['Se te afloja el brazo en el cambio', 'No logras crear diferencia de velocidad con la recta', 'Tu cambio flota y te lo batean'],
     translation: 'Con el mismo movimiento de brazo que en la recta, un agarre más profundo y cosas así bajan la velocidad de la bola y rompen el tiempo del bateador. Es el cambio (cambio de velocidad). Como el giro es más débil que en la recta, tiende a caer un poco.',
-    note: 'Para un lanzamiento que cae de golpe, mira “Splitter (bola de tenedor): cae entre tus dedos”.',
+    note: 'Para la idea de combinarlo con la recta, mira “Diseño de lanzamientos: la forma de cada lanzamiento y cómo combinarlos”. Para un lanzamiento que cae de golpe, mira “Splitter (bola de tenedor): cae entre tus dedos”.',
     why: [
       '[Baja la velocidad con el agarre] Agarrar la bola profundo, en el fondo de la palma, o ponerle tres dedos, debilita la fuerza que sale de las yemas de los dedos. Crea la diferencia de velocidad con el agarre, no aflojando el movimiento del brazo.',
       '[Diferencia con la recta] Se ve parecido a la recta, pero llega más tarde, así que el bateador tiende a empezar el swing temprano. Si la diferencia de velocidad es demasiado grande y la trayectoria flota, el bateador lo nota.',
@@ -1824,7 +1824,7 @@ window.BD_TERMS_ES = {
     title: 'Splitter (bola de tenedor): cae entre tus dedos (Foku)',
     symptoms: ['Tu splitter no cae y se queda flotando', 'El agarre con los dedos muy abiertos no es estable', 'No sabes en qué se diferencian el splitter y el cambio'],
     translation: 'Es un lanzamiento que se agarra con la bola entre el dedo índice y el dedo medio, con poco giro, para que caiga de golpe cerca del plato. La forma con un agarre menos profundo a veces se llama splitter.',
-    note: 'Para el lanzamiento que se hace más lento con el mismo movimiento del brazo, mira “Cambio: mismo brazo, más lento y cae”.',
+    note: 'Para el lanzamiento que se hace más lento con el mismo movimiento del brazo, mira “Cambio: mismo brazo, más lento y cae”. Para cómo mirar la cantidad que lanzas y tu descanso, mira “Carga de lanzamientos: lo que lanzas y tu descanso juntos”.',
     why: [
       '[El agarre y el giro] Como la bola queda entre dos dedos, el giro de las puntas de tus dedos casi no llega a la bola. Con tan poco giro, la gravedad hace que la bola caiga de golpe.',
       '[La diferencia con la recta] Casi todo el camino se ve parecido a la recta y cae cerca del plato, así que quien batea tiende a abanicar sin contacto. Si empieza a caer muy pronto, es fácil dejarlo pasar como lanzamiento fuera de la zona.',
@@ -1849,7 +1849,7 @@ window.BD_TERMS_ES = {
     title: 'Recta de dos costuras: se mueve hacia el lado del brazo (Tsu shimu)',
     symptoms: ['No sabes cómo es el agarre de la recta de dos costuras', 'No sabes en qué se diferencian este lanzamiento y la recta de dos costuras', 'Quieres un lanzamiento que se meta hacia adentro'],
     translation: 'Es un lanzamiento casi a la velocidad de la recta que se mueve de lado hacia el lado del brazo y se hunde un poco. Si lanzas con la derecha, desde el receptor se ve que se mueve hacia la izquierda; si lanzas con la izquierda, hacia la derecha. Muchas veces se lanza con el agarre de dos costuras, con los dedos sobre las costuras.',
-    note: 'Para lo que significan la pronación y la supinación, mira “Palabras de giro: rotación interna, externa, pronación y supinación”.',
+    note: 'Para lo que significan la pronación y la supinación, mira “Palabras de giro: rotación interna, externa, pronación y supinación”. Para la relación con el eje de giro, mira “Tasa de giro y eje de giro: cómo gira la bola”.',
     why: [
       '[El agarre y el giro] El dedo índice y el dedo medio van sobre las costuras, y el eje de giro se inclina, lo que crea el movimiento de lado. El lanzamiento que en Japón se conoce con otro nombre y la recta de dos costuras a veces se cruzan, pero no siempre son exactamente lo mismo.',
       '[La diferencia con la recta] La velocidad es parecida a la de la recta y al final se mueve hacia el lado del brazo, así que quien batea tiende a no pegarle con la zona dulce del bate. Si el movimiento es grande, puede salir del lugar al que apuntabas y volverse un lanzamiento fuera de la zona o un pelotazo.',
@@ -1874,7 +1874,7 @@ window.BD_TERMS_ES = {
     title: 'Cutter (recta cortada): casi una recta, quiebra poco (Katto boru)',
     symptoms: ['No sabes en qué se diferencian el cutter y el slider', 'Al tratar de quebrarlo poco, entra por el centro', 'Quieres un lanzamiento quebrado parecido a la recta'],
     translation: 'Es un lanzamiento casi a la velocidad y por la trayectoria de la recta, que cerca del plato quiebra un poco de lado, hacia el lado del guante. Si lanzas con la derecha, desde el receptor se ve que se mueve hacia la derecha; si lanzas con la izquierda, hacia la izquierda.',
-    note: 'Para el lanzamiento que se desliza más de lado, mira “Slider: se desliza de lado al final”.',
+    note: 'Para el lanzamiento que se desliza más de lado, mira “Slider: se desliza de lado al final”. Para la idea de la combinación, mira “Diseño de lanzamientos: la forma de cada lanzamiento y cómo combinarlos”.',
     why: [
       '[El agarre y el giro] La forma básica mueve un poco el agarre de la recta y pone un poco más de fuerza en el dedo medio. El eje de giro se inclina un poco y eso crea un movimiento pequeño de lado.',
       '[La diferencia con la recta] La velocidad y la trayectoria son parecidas a las de la recta, así que quien batea hace swing pensando que es recta y tiende a fallarle un poco a la zona dulce del bate. Como el quiebre es pequeño, si entra por el centro puede volverse un extrabase.',
@@ -1899,7 +1899,7 @@ window.BD_TERMS_ES = {
     title: 'Sinker (recta que cae): se hunde hacia el lado del brazo (Shinka)',
     symptoms: ['No sabes en qué se diferencian el sinker y la recta de dos costuras', 'Quieres un lanzamiento que se hunda hacia el lado del brazo', 'Tu sinker solo quiebra de lado'],
     translation: 'Es un lanzamiento que, casi a la velocidad de la recta, se mueve hacia el lado del brazo mientras se hunde hacia abajo. Si lanzas con la derecha, desde el receptor se ve que se mueve hacia abajo y a la izquierda; si lanzas con la izquierda, hacia abajo y a la derecha.',
-    note: 'Para el lanzamiento donde el movimiento de lado es lo principal, mira “Recta de dos costuras: se mueve hacia el lado del brazo”.',
+    note: 'Para el lanzamiento donde el movimiento de lado es lo principal, mira “Recta de dos costuras: se mueve hacia el lado del brazo”. Para la relación con el eje de giro, mira “Tasa de giro y eje de giro: cómo gira la bola”.',
     why: [
       'En la recta de dos costuras lo principal es el movimiento de lado; en el sinker, el hundimiento hacia abajo es más grande que el movimiento de lado. Los dos se mueven hacia el lado del brazo, así que sepáralos por la altura a la que apuntas y por cómo caen.',
       'Desde un agarre parecido al de la recta de dos costuras, la forma de poner los dedos y el punto de soltura inclinan el eje de giro y crean el hundimiento. Si tuerces la muñeca para hundirlo, la bola se escapa o cargas el brazo.',
@@ -2039,7 +2039,7 @@ window.BD_TERMS_ES = {
     title: 'Separación cadera-hombros: la cadera gira primero (Kotsuban no kirikae)',
     symptoms: ['No sabes en qué se diferencia de abrir el cuerpo', 'Tu cadera y tus hombros giran juntos', 'Tratas de girar solo la cadera primero y tu parte alta se queda atrás demasiado'],
     translation: 'Justo antes y después de que cae tu pie de adelante, tu pelvis (tu cadera, donde va el cinturón) empieza a girar primero, y tu pecho y tus hombros la siguen un poco después. Esa diferencia entre hacia dónde apuntan tu cadera y tus hombros se llama separación cadera-hombros. No es torcer tu cadera a la fuerza para hacerla grande. Tampoco es la forma en que tu pie de adelante va hacia adelante y tus manos se quedan atrás: eso es otra cosa. Esto es solo la diferencia de tiempo entre el giro de tu cadera y el de tus hombros.',
-    note: 'Para el problema de que tu pecho se abra antes de que caiga tu pie de adelante, mira “Se te abre el cuerpo”.',
+    note: 'Para el problema de que tu pecho se abra antes de que caiga tu pie de adelante, mira “Se te abre el cuerpo”. La forma en que tu pie de adelante y tus manos tiran en direcciones opuestas es “Separación (pie adelante, manos atrás): tu pie sale adelante y tus manos se quedan”; sepárala de la diferencia de tiempo entre el giro de tu cadera y tus hombros.',
     why: [
       '[El orden pasa la fuerza] Cuando tu cadera gira primero y tu pecho, tus hombros, tus brazos y el bate la siguen en orden, la fuerza de tus piernas llega más fácil al bate. Para todo ese orden, mira “Cadena cinética: el orden para pasar la fuerza desde las piernas hasta el extremo”.',
       '[La caída del pie de adelante es la señal] Que tu pie de adelante reciba el suelo ayuda a que tu cadera gire. Si esa caída se desarma, tu cadera y tus hombros giran juntos, o solo tu parte alta se queda atrás.',
@@ -2276,7 +2276,7 @@ window.BD_TERMS_ES = {
     title: 'Cuando no entran los strikes: revisa una cosa a la vez (Sutoraiku ga hairanai toki no tatenaoshi)',
     symptoms: ['De repente ya no entran tus strikes', 'Siguen las bases por bolas y no sabes cómo arreglarlo', 'Cambias tu forma en cada lanzamiento'],
     translation: 'Cuando no entran los strikes, en vez de lanzar más bolas, revisas y recuperas una cosa a la vez: el lugar que buscas, cómo cae tu pie, el movimiento de tu brazo, el cansancio y demás.',
-    note: 'Para lo que hace la defensa, mira “La defensa cuando el lanzador no encuentra la zona de strike”.',
+    note: 'Si sigue el estado de no poder tirar a donde quieres, mira “Los yips: cuando ya no puedes tirar a donde quieres”. Para lo que hace la defensa, mira “La defensa cuando el lanzador no encuentra la zona de strike”.',
     why: [
       '[Primero busca un lugar más grande] Si buscas lugares muy finos, tu brazo se encoge y cuesta lanzar. Pon el guante del receptor más hacia el centro y dale prioridad a meter la bola en la zona de strike.',
       '[Cambia una cosa a la vez] Si cambias todo a la vez, dónde cae tu pie, tu mirada y el movimiento de tu brazo, no sabes qué funcionó. Elige una sola cosa y revísala con pocos lanzamientos.',
@@ -2449,5 +2449,472 @@ window.BD_TERMS_ES = {
       reps: '6 tiros a corta distancia',
       goal: 'Tu tiro no se desvía y el movimiento de atrapar a tirar queda corto y en orden. Eso es aprobado.'
     }
+  },
+  'bat-010': {
+    title: 'Blast Motion: un sensor de swing para el bate (Burasuto moshon)',
+    symptoms: ['No sabes cómo leer los números de velocidad de swing', 'No sabes qué es el ángulo de ataque del sensor del bate', 'Al tratar de subir el número, tu swing se hace demasiado grande'],
+    translation: 'Es una herramienta con un sensor pequeño puesto en el extremo del agarre del bate. Mide la velocidad de swing, el ángulo de ataque (el ángulo de la dirección en que avanza el bate al contacto), el tiempo hasta el contacto y más.',
+    note: 'El sensor en sí mira sobre todo el movimiento del bate hasta el contacto. Para la idea de la velocidad de salida y el ángulo de salida, mira “La zona del barril y el swing en el plano del lanzamiento”. (Los datos son de la información oficial de diciembre de 2026.)',
+    why: [
+      '[Lo que se puede medir] Puedes revisar qué tan rápido fue el bate y en qué dirección llegó a la bola, sin depender solo de tu sensación. Los datos que salen pueden cambiar según el modelo y la versión de la aplicación, así que revisa primero el nombre de cada dato y su unidad.',
+      '[Compara en las mismas condiciones] Compara con el mismo bate, la misma altura del tee y la misma forma de batear. Mira el valor del medio y cuánto varían en unos 5 swings, no el valor máximo de 1 vez. Así no te dejas llevar por 1 swing de suerte.',
+      '[No pongas como meta los números de personas adultas] Los números de profesionales y de personas adultas vienen de otro cuerpo, otro bate y otra velocidad de lanzamiento. En el béisbol juvenil y de secundaria, mira tu cambio desde la semana pasada o el mes pasado, junto con si aumentan tus líneas fuertes.',
+      '[No persigas solo el número] Si tratas de subir la velocidad de swing y tu swing se hace demasiado grande, se rompen el contacto y el momento de batear. El número es solo un dato para revisar si sale el batazo que buscabas.'
+    ],
+    misconception: 'Un número más alto no siempre es mejor bateo. Aunque tu swing sea rápido, si el punto de contacto, la dirección y el momento no coinciden, no sale hit. Al revés, aunque el número baje un poco, puede que estés avanzando si aumentan los batazos fuertes hacia la dirección que buscabas.',
+    drill: {
+      name: 'Revisión en tee mirando un solo número',
+      steps: [
+        'Decide un solo número para mirar (por ejemplo, la velocidad de swing o el ángulo de ataque).',
+        'Deja igual la altura del tee y la dirección que buscas, y batea 5 bolas con tu fuerza de siempre.',
+        'Anota el valor del medio, no el máximo, y también la dirección y la fuerza de tus batazos.',
+        'La próxima vez mide en las mismas condiciones y mira cómo cambiaron el número y tus batazos.'
+      ],
+      reps: '5 bolas en tee, 2 series',
+      goal: 'Puedes comparar tu propio cambio en las mismas condiciones, en vez de batear para subir el número. Eso es aprobar.'
+    }
+  },
+  'pit-011': {
+    title: 'TrackMan: medir la trayectoria de lanzamientos y batazos (Torakkuman)',
+    symptoms: ['No sabes qué muestran los números de TrackMan', 'No sabes cómo leer la tasa de giro y la cantidad de quiebre', 'Te desanimas al compararte con los números de profesionales'],
+    translation: 'Es un sistema de medición que usa radar y otras cosas para medir la trayectoria de los lanzamientos y de los batazos. Muestra la velocidad del lanzamiento, la tasa de giro y el eje de giro, el punto de soltura, la cantidad de quiebre vertical y horizontal, la velocidad de salida, el ángulo de salida y más. Los datos que salen cambian según el modelo y la forma de instalarlo.',
+    note: 'Para lo que significa el giro en sí, mira “Tasa de giro y eje de giro: cómo gira la bola”. (Los datos son de la información oficial de diciembre de 2026.)',
+    why: [
+      '[Medir lo que no se ve a simple vista] Puedes revisar con números qué tan rápido fue la bola, cómo giró, desde dónde salió y cuánto quebró. En los batazos también se ven la velocidad, el ángulo y la dirección.',
+      '[No decidas por 1 lanzamiento] Mira el valor del medio y cuánto varían cuando lanzas el mismo tipo de lanzamiento en las mismas condiciones. No cambies enseguida tu forma ni tu agarre porque 1 lanzamiento tuvo un número bueno o malo.',
+      '[Junta los números con lo que se ve] Aunque los números sean buenos, si el lanzamiento va a una zona fácil de batear, te lo batean. Si lees los números junto con la reacción de quien recibe y de quien batea, y con el resultado real, entiendes qué significan.',
+      '[No pongas como meta los números de personas adultas] La velocidad y la tasa de giro de profesionales vienen de otro cuerpo y otra bola. En el béisbol juvenil y de secundaria, úsalos como datos para ver tu propio cambio y no lances más de lo planeado solo para medir.'
+    ],
+    misconception: 'Un lanzamiento con buenos números no siempre es difícil de batear. Con la misma cantidad de quiebre, el resultado cambia según la zona, la combinación con el lanzamiento anterior y cómo lo vio quien batea. Los números muestran cómo es el lanzamiento, no el resultado del duelo en sí.',
+    drill: {
+      name: 'Revisión de registros en el bullpen eligiendo un número',
+      steps: [
+        'Antes de lanzar, decide un solo número para mirar (por ejemplo, la velocidad del lanzamiento o la cantidad de quiebre).',
+        'Haz tu bullpen de siempre dentro del conteo de lanzamientos planeado y no sumes lanzamientos solo para medir.',
+        'Al terminar, revisa el valor del medio y cuánto varían en el mismo tipo de lanzamiento.',
+        'Decide una sola cosa para corregir después y anota también cómo se vio desde el receptor.'
+      ],
+      reps: '1 revisión de registros dentro de los lanzamientos planeados',
+      goal: 'Puedes decir con palabras la tendencia del mismo tipo de lanzamiento, sin dejarte llevar por el número de 1 lanzamiento. Eso es aprobar.'
+    }
+  },
+  'pit-012': {
+    title: 'Rapsodo: medir el giro en el bullpen (Rapusodo)',
+    symptoms: ['No sabes qué puede medir Rapsodo', 'No sabes qué significan la eficiencia de giro y el giro tipo trompo (gyro)', 'Te parece que los números cambian según dónde lo pones'],
+    translation: 'Es una herramienta que combina una cámara y un radar, y se puede llevar al bullpen y a otros lugares para medir lanzamientos. Muestra la velocidad del lanzamiento, la tasa de giro, la dirección del giro, la eficiencia de giro (qué parte del giro se usa para el quiebre), la cantidad de quiebre y más. Los datos que salen cambian según el modelo.',
+    note: 'Para la diferencia con la medición que se instala en un estadio y lugares así, mira también “TrackMan: medir la trayectoria de lanzamientos y batazos”. (Los datos son de la información oficial de diciembre de 2026.)',
+    why: [
+      '[Revisar la forma de tu lanzamiento en el bullpen] Sin esperar el resultado de un juego, puedes revisar cómo giran y cómo quiebran tu recta y tus lanzamientos quebrados. Sirve como dato para pensar la combinación de tipos de lanzamiento.',
+      '[Deja iguales las condiciones de instalación] Si cambian el lugar donde lo pones, la distancia desde donde lanzas o la bola que usas, cuesta comparar. Anota las condiciones y compara números medidos en las mismas condiciones.',
+      '[No compares tal cual los números de aparatos distintos] Aunque un dato tenga el mismo nombre, la forma de medirlo o de calcularlo puede ser distinta en cada aparato. Cuando pongas al lado números de otro aparato, revisa si la definición es la misma.',
+      '[No lances de más solo para medir] No lances más de lo planeado ni sumes lanzamientos a toda fuerza solo porque quieres ver los números. En el béisbol juvenil y de secundaria, no busques tal cual los números de tasa de giro ni de eficiencia de personas adultas.'
+    ],
+    misconception: 'Una eficiencia de giro más alta no es mejor en todos los tipos de lanzamiento. En algunos tipos, la combinación de la dirección del giro y la eficiencia hace que deslizarse hacia el lado sea su punto fuerte. Decide la forma que buscas para cada tipo de lanzamiento.',
+    drill: {
+      name: 'Revisión de registros comparando un tipo de lanzamiento en las mismas condiciones',
+      steps: [
+        'Anota el lugar donde lo pones, la distancia y la bola que usas, y decide un número para mirar.',
+        'Dentro del conteo de lanzamientos planeado, lanza con tu fuerza de siempre el tipo de lanzamiento que quieres comparar.',
+        'Mira el valor del medio y cuánto varían, y júntalo con cómo se vio desde el receptor.',
+        'La próxima vez mide en las mismas condiciones y compara solo tu propio cambio.'
+      ],
+      reps: '1 revisión de registros de un tipo de lanzamiento dentro de los lanzamientos planeados',
+      goal: 'Dejas iguales las condiciones de instalación y puedes explicar el cambio de los números junto con cómo se vio el lanzamiento. Eso es aprobar.'
+    }
+  },
+  'pit-014': {
+    title: 'Tasa de giro y eje de giro: cómo gira la bola (Kaitensu)',
+    symptoms: ['No sabes qué tiene de bueno una tasa de giro alta', 'No sabes qué significan el eje de giro y su inclinación', 'Al tratar de subir la tasa de giro, tuerces la muñeca'],
+    translation: 'La tasa de giro es cuántas vueltas da la bola en 1 minuto (rpm). El eje de giro muestra en qué dirección gira la bola. El tamaño del quiebre se decide no solo por cuánta tasa de giro hay, sino también por la dirección del giro y por qué parte del giro se usa para el quiebre.',
+    why: [
+      '[Mira la cantidad y la dirección] Con la misma tasa de giro, si el eje de giro es distinto, puede salir una recta que cae menos o un lanzamiento que se desliza hacia el lado. Un solo número no decide la forma del lanzamiento.',
+      '[La relación con la velocidad del lanzamiento] Mientras más rápido va el lanzamiento, más cambia cómo se ve, aunque la tasa de giro sea la misma. No decidas quién es mejor comparando solo la tasa de giro entre quienes lanzan con distinta velocidad.',
+      '[La forma que se busca cambia según el tipo de lanzamiento] En la recta se busca que caiga menos; en los tipos slider, que se deslice hacia el lado. La forma de giro que se busca es distinta en cada tipo de lanzamiento. La forma con la eficiencia de giro más alta no siempre es la respuesta en todos los tipos.',
+      '[No pongas como meta los rpm de personas adultas] La tasa de giro de profesionales viene de otro cuerpo y otra velocidad de lanzamiento. En el béisbol juvenil y de secundaria, usa tu propia recta como base y mira cómo cambia con el agarre y la forma de poner los dedos.'
+    ],
+    theoryCompare: {
+      traditional: 'Muchas veces la forma de verse un lanzamiento se decía con palabras de sensación, como decir que tiene filo o que se estira al llegar.',
+      modern: 'Ahora se pueden medir la tasa de giro, el eje de giro y la eficiencia de giro, y explicar con números por qué un lanzamiento cae menos o se desliza hacia el lado.',
+      verdict: 'Los números no reemplazan tu sensación: van junto con tu sensación. Revisa si lo que se ve desde el receptor coincide con los números.'
+    },
+    misconception: 'Subir la tasa de giro no es torcer fuerte la muñeca al soltar ni manipular la bola con los dedos sin necesidad. Mantén el movimiento del brazo igual que en la recta y revisa con diferencias pequeñas en el agarre y en la forma de poner los dedos.',
+    drill: {
+      name: 'Lanzamientos cortos mirando cómo giran las costuras',
+      steps: [
+        'Ponte frente a quien recibe, a una distancia donde se vean las costuras de la bola.',
+        'Lanza solo unos pocos lanzamientos de recta y pregunta a quien recibe en qué dirección parece que giran las costuras.',
+        'Cambia el agarre solo un poco, lanza igual y compara cómo gira y cómo se ve el lanzamiento.',
+        'Revisa que no torciste la muñeca y que el movimiento del brazo fue igual que en la recta.'
+      ],
+      reps: '5 lanzamientos cortos',
+      goal: 'Puedes decir con palabras la inclinación del eje de giro, no solo cuánta tasa de giro hay. Eso es aprobar.'
+    }
+  },
+  'pit-009': {
+    title: 'Sweeper y quiebre vertical: cruzar la trayectoria del bate (Suipa to tate henka)',
+    symptoms: ['Tu slider coincide con la trayectoria del bate de quien batea y te lo batean fuerte', 'Tus lanzamientos quebrados botan en la tierra antes de home', 'No hay una diferencia clara entre tu recta y tus lanzamientos quebrados'],
+    translation: 'Es una técnica de lanzamiento para salir en ángulo recto de la trayectoria un poco hacia arriba de quien batea hoy (en el plano del lanzamiento): un sweeper que se desliza mucho hacia el lado, 40 a 50 cm o más, con poca caída, y una recta con giro vertical fuerte que cae menos de lo esperado (quiebre vertical).',
+    why: [
+      '[La idea de salir de la trayectoria en el plano del lanzamiento] Quien batea hoy hace el swing en una trayectoria un poco hacia arriba, así que un lanzamiento quebrado tradicional que cae en diagonal hacia abajo coincide fácil con la trayectoria del bate. Si ahí lanzas un sweeper que se desliza mucho en línea recta hacia el lado, o una recta alta que cae menos de lo esperado, puedes salir mucho de la zona dulce del bate.',
+      '[Si tuerces la muñeca para hacerlo quebrar, se te escapa] Tanto en el sweeper como en el slider, el movimiento del brazo queda igual que en la recta. Se controla con la sensación de cortar el lado de la bola con las yemas de los dedos (o de dejarla salir hacia el lado del pulgar) y con un blanco más alto, a la altura de la cintura a la rodilla.'
+    ],
+    theoryCompare: {
+      traditional: 'Era común enseñar: “Haz que todos los lanzamientos quebrados caigan fuerte en vertical hacia una zona baja” y “Tuerce la muñeca para hacerlo quebrar”.',
+      modern: 'Con la extensión de los datos de seguimiento (como Hawk-Eye), se supo que la combinación del quiebre horizontal (el sweeper), que cruza la trayectoria del swing de quien batea, y la recta alta de quiebre vertical, con una eficiencia de giro alta que parece saltar, produce muchos swings al aire.',
+      verdict: 'Esta es una idea de lanzamientos quebrados que se usa en el béisbol profesional de personas adultas. Si estás en primaria o en secundaria y tu muñeca y tu codo todavía están creciendo, no fuerces un quiebre grande. Si en tu torneo están prohibidos los lanzamientos quebrados, no los lances. Empieza lanzando con el mismo movimiento del brazo que en la recta, sin buscar una zona demasiado baja, hacia el centro de la zona de strike o un poco hacia el lado de afuera, en una zona alta.'
+    },
+    misconception: 'Tratar de hacerlo quebrar mucho torciendo la muñeca como una perilla de puerta al soltar pone una carga fuerte en la parte interna de tu codo. Además, el punto de soltura se mueve y el lanzamiento se te escapa. Mantén el movimiento del brazo 100% igual que en la recta.',
+    drill: {
+      name: 'Misma trayectoria que la recta: revisión de soltura tipo corte lanzando a la red',
+      steps: [
+        'Pon el dedo índice y el dedo medio sobre las costuras de la bola (un poco hacia afuera) y haz lanzamientos de sombra con el movimiento del brazo exactamente igual que en la recta.',
+        'Al soltar, revisa la sensación de que las yemas de tus dedos pasan por el lado de la bola, desde el lado del dedo meñique hacia el lado del pulgar, como un corte de karate, sin torcer la muñeca.',
+        'Al lanzar a la red (o al jugar a atrapar), busca no una zona baja, sino la altura de la cintura al cinturón de la otra persona, y aprende la altura que, después de quebrar, queda cerca de las rodillas.'
+      ],
+      reps: '10 lanzamientos de sombra + 10 lanzamientos cortos',
+      goal: 'El movimiento del brazo se ve exactamente igual en la recta y en el lanzamiento quebrado, y el lanzamiento se desliza hacia el lado desde la altura buscada y queda dentro de la zona de strike. Eso es aprobar.'
+    },
+    diagramCaption: 'El blanco del sweeper y el quiebre vertical. Frente a la trayectoria del bate un poco hacia arriba, sin torcer la muñeca y desde la misma trayectoria, sal de la zona dulce con un sweeper que se desliza mucho hacia el lado y una recta alta que no cae.'
+  },
+  'pit-013': {
+    title: 'Diseño de lanzamientos: la forma de cada lanzamiento y cómo combinarlos (Pitchi dezain)',
+    symptoms: ['Quieres aprender un lanzamiento quebrado nuevo, pero no sabes qué decidir primero', 'Tienes velocidad de lanzamiento, pero no logras swings al aire', 'Al sumar demasiados lanzamientos quebrados, se desordena tu control'],
+    translation: 'Es la idea de usar tu propia recta como base para decidir la diferencia de velocidad, la dirección del quiebre, qué tan igual es el punto de soltura y la zona que buscas, y así armar una combinación de tipos de lanzamiento que cueste distinguir a quien batea. Los aparatos de medición son solo una forma de revisar esa forma.',
+    note: 'Para la idea de pasar por la misma trayectoria hasta el punto de decisión de quien batea, mira “Efecto túnel (tunneling): la misma trayectoria hasta el punto de decisión”.',
+    why: [
+      '[La recta es la base] Si un lanzamiento quebrado es bueno o no se decide comparándolo con tu propia recta. Mira cómo se diferencian de la recta la diferencia de velocidad, la dirección del quiebre y el punto de soltura.',
+      '[Cambia una cosa a la vez] Si cambias todo a la vez, el agarre, la altura que buscas y la forma de poner los dedos, no sabes qué funcionó. Cambia una cosa y compara en las mismas condiciones.',
+      '[Funciona como combinación] Más que un solo lanzamiento que quiebre mucho, hace dudar a quien batea una combinación que se ve igual que la recta casi todo el camino y al final se mueve en otra dirección.',
+      '[Prioridades en el béisbol juvenil y de secundaria] Si en tu torneo están prohibidos los lanzamientos quebrados, no los lances. Primero logra el control de tu recta y el mismo movimiento del brazo que en la recta, y no fuerces la muñeca torciéndola para hacerlo quebrar.'
+    ],
+    theoryCompare: {
+      traditional: 'Muchas veces se enseñaba a competir con la sensación y con la cantidad de tipos: “Hazlo quebrar mucho”, “Suma más tipos de lanzamiento”.',
+      modern: 'Se mide la velocidad del lanzamiento, el giro, la cantidad de quiebre y el punto de soltura, y se extiende la idea de diseñar la diferencia con la recta y la combinación.',
+      verdict: 'En el béisbol juvenil y de secundaria, antes de copiar los tipos de lanzamiento de profesionales, primero deja estable la forma de un tipo de lanzamiento usando la recta como base y revísala dentro del conteo de lanzamientos planeado.'
+    },
+    misconception: 'El diseño de lanzamientos no es algo que no se pueda hacer sin aparatos de medición. También puedes diseñarlo con cómo se ve desde el receptor, la reacción de quien batea y si llegó a la zona que buscabas. Al revés, aunque los números sean buenos, un lanzamiento que no puedes controlar no se puede usar en un juego.',
+    drill: {
+      name: 'Revisión para distinguir la recta y un tipo de lanzamiento',
+      steps: [
+        'Decide la recta y un solo tipo de lanzamiento para comparar, y decide antes la zona que buscas.',
+        'Con lanzamientos de sombra, revisa si el movimiento del brazo y el punto de soltura de los dos tipos quedan iguales.',
+        'Lanza solo unos pocos lanzamientos desde cerca y pregunta a quien recibe si se vieron iguales casi todo el camino.',
+        'Decide una sola cosa para cambiar y déjala para la próxima vez.'
+      ],
+      reps: '5 lanzamientos de sombra + 5 lanzamientos cortos',
+      goal: 'Puedes explicar la diferencia con la recta con palabras: la diferencia de velocidad, la dirección del quiebre y qué tan fácil es distinguirlo. Eso es aprobar.'
+    }
+  },
+  'tac-011': {
+    title: 'Efecto túnel (tunneling): la misma trayectoria hasta el punto de decisión (Tonneringu riron)',
+    symptoms: ['Te leen los lanzamientos quebrados con facilidad', 'Se nota la diferencia entre la soltura de tu recta y la de tu lanzamiento quebrado', 'No logras que abaniquen sin contacto'],
+    translation: 'Es una técnica de pitcheo y de selección de lanzamientos: la recta y los lanzamientos quebrados (slider, cambio y demás) pasan por exactamente la misma trayectoria, la misma altura y el mismo movimiento del brazo hasta unos 7 a 8 m antes del plato (el punto del túnel, donde quien batea decide hacer swing o dejar pasar), y desde ahí se separan de golpe.',
+    why: [
+      '[Quien batea decide hacer swing 0.15 a 0.2 segundos después de que sueltas la bola] Para batear un lanzamiento rápido, el swing tiene que empezar antes de que la bola pase por el punto que está 7 a 8 m antes del plato (el punto del túnel). Si hasta ahí se ve con la misma trayectoria que la recta, quien batea piensa “¡Es una recta!”, empieza el swing y abanica sin contacto ante el lanzamiento quebrado que se mueve cerca del plato.',
+      '[El efecto crece con la combinación de lanzamientos] Por ejemplo, justo después de mostrar una recta alta (que se mueve en vertical), un sweeper que se desliza de lado desde la misma altura o un cambio que cae hacia abajo hacen que la vista de quien batea se equivoque por el efecto túnel.'
+    ],
+    theoryCompare: {
+      traditional: 'La selección de lanzamientos cambiaba el lugar y la altura que se buscaban según el tipo de lanzamiento: repartir el lugar y la altura en cada lanzamiento, tirar los lanzamientos quebrados a un lugar bajo desde el inicio.',
+      modern: 'En el béisbol de datos de otros países, el análisis de la trayectoria de la bola mostró que pasar distintos tipos de lanzamiento por la misma trayectoria durante buena parte del camino (el túnel), más que repartir los tipos de lanzamiento, sube mucho el porcentaje de swings sin contacto de quien batea.',
+      verdict: 'Esta idea nació del béisbol de datos de personas adultas. En el béisbol juvenil y de secundaria, antes que sumar tipos de lanzamiento, va primero lanzar la recta con el mismo movimiento del brazo hacia distintos lugares. También al lanzar quebrados, si por tratar de que quiebren cambia tu punto de soltura (la altura o el ancho), quien batea lo va a leer. Mantén la idea de soltar todos los tipos de lanzamiento desde la misma ventana (el punto de soltura) hacia la misma trayectoria. En los torneos de Japón, si los lanzamientos quebrados están prohibidos, no los lances.'
+    },
+    misconception: 'Si lanzas hacia el suelo desde el inicio un lanzamiento quebrado que va a botar bajo, la trayectoria ya es demasiado baja en el momento en que sueltas la bola, y quien batea lo lee enseguida como lanzamiento quebrado. Lo ideal es que el lanzamiento quebrado salga al principio a la misma altura que una recta en la zona de strike, y que quiebre y caiga después de salir del túnel.',
+    drill: {
+      name: 'La misma ventana, la misma trayectoria: práctica en parejas de recta y lanzamiento quebrado',
+      steps: [
+        'En la práctica de pitcheo, lanza una recta alta y pide a quien recibe (o usa una marca en la red) que recuerde la altura de la soltura y la primera parte de la trayectoria.',
+        'En el siguiente lanzamiento, lanza un slider (o un cambio) con exactamente el mismo movimiento del brazo y desde la misma ventana de altura, y pide que revisen si pasó por la misma trayectoria que la recta durante buena parte del camino.',
+        'Repite en parejas de 2 lanzamientos (por ejemplo, recta alta y después slider por la misma trayectoria), cuidando que tu punto de soltura no se mueva.'
+      ],
+      reps: '6 series de parejas de 2 lanzamientos',
+      goal: 'Quien recibe o quien hace de bateador dice que no supo si era recta o lanzamiento quebrado hasta que la bola llegó cerca. Eso es lograr el efecto túnel.'
+    },
+    diagramCaption: 'Diagrama de la trayectoria del efecto túnel. No trayectorias separadas desde el inicio, que quien batea lee (NG), sino la misma trayectoria hasta el punto del túnel, 7 a 8 m antes del plato, y que se separen cerca del plato (OK).'
+  },
+  'tac-004': {
+    title: 'La selección de lanzamientos según el conteo y el lanzamiento que buscas (Kaunto betsu no haikyu to dasha no neraidama no shiborikata)',
+    symptoms: ['Siempre te ponchan después de quedar atrás en el conteo', 'Dejas pasar un primer lanzamiento fácil de batear y te complicas', 'No puedes leer la selección de lanzamientos de la batería'],
+    translation: 'Según si el conteo favorece a quien batea (2-0, 3-1 y demás) o a quien lanza (0-2, 1-2 y demás), cambian mucho las probabilidades del tipo de lanzamiento y del lugar que tira la batería. Esta es esa regla, y cómo quien batea cambia el lanzamiento que busca.',
+    why: [
+      '[En conteos a favor de quien batea, viene la recta] Con 2 bolas y 0 strikes, o 3 bolas y 1 strike, quien lanza no quiere dar la base por bolas, así que sube mucho la probabilidad de una recta tirada para buscar un strike (en un lugar fácil de batear). Hacer un swing completo sin dudar en ese momento es la regla de quien batea fuerte.',
+      '[En conteos a favor de quien lanza (después de 2 strikes), aumentan las bolas] En 0-2 o 1-2, quien lanza busca el swing sin contacto con un lanzamiento quebrado que cae de la zona de strike hacia abajo, o con un anzuelo alto. Quien batea amplía un poco la zona y espera más atrás, para poder responder también a los lanzamientos quebrados.'
+    ],
+    theoryCompare: {
+      traditional: 'Los consejos eran más por sensación: haz swing a todo desde el primer lanzamiento, espera el lanzamiento que te gusta hasta llegar a 2 strikes.',
+      modern: 'En el béisbol de hoy (con análisis de datos), el promedio de bateo y el de extrabases según el conteo están claros en números. Lo normal es un enfoque en dos pasos: antes de 2 strikes, busca solo tu lugar y tu tipo de lanzamiento fuertes (tu zona), y después de 2 strikes cambia el enfoque (agarra el bate un poco más corto, piensa hacia el lado contrario).',
+      verdict: 'Cambia tu cabeza con claridad: con 0 a 1 strike, busca un solo lugar donde puedas hacer tu mejor swing. Con 2 strikes, pasa a un enfoque de contacto: evita el ponche y devuelve la bola fuerte hacia el lado contrario.'
+    },
+    misconception: 'Que te digan que esperes hasta 2 strikes no significa quedarte parado sin prepararte para batear. Si dejas pasar una recta por el centro en el primer lanzamiento, te complicas por tu cuenta. Esperar significa prepararte para batear y dejar pasar los lanzamientos que no son el que buscas.',
+    drill: {
+      name: 'Enfoque en dos pasos según el conteo: swings sin bola en un turno imaginado',
+      steps: [
+        'En los swings sin bola 1 a 5, imagina un conteo de 2 bolas y 0 strikes (a favor de quien batea) y haz un swing completo al 100%, jalando una recta de pegada a por el centro.',
+        'En los swings 6 a 10, imagina un conteo de 1 bola y 2 strikes (atrás en el conteo), agarra el bate un dedo más corto y haz un swing para devolver un lanzamiento quebrado de afuera en línea hacia el centro o el lado contrario.',
+        'Crea el hábito de cambiar con claridad, dentro de un mismo turno, entre buscar un solo lanzamiento y el enfoque después de quedar atrás.'
+      ],
+      reps: '5 swings de la primera mitad + 5 de la segunda mitad, 2 series',
+      goal: 'Antes del turno y después de 2 strikes, puedes cambiar con claridad en tu cabeza la zona que buscas y tu forma de batear. Eso es estar a la altura.'
+    },
+    diagramCaption: 'Enfoque según el conteo. En conteos a favor de quien batea (2-0, 3-1), busca una sola recta fácil de batear y haz un swing completo. En conteos a favor de quien lanza (0-2, 1-2), lee los anzuelos bajos y de afuera y ajusta hacia el lado contrario.'
+  },
+  'pit-019': {
+    title: 'Pitching Ninja: una cuenta que comparte video de pitcheo (Pitchingu ninja)',
+    symptoms: ['No sabes cómo mirar el video de Pitching Ninja', 'No sabes si puedes copiar el video de pitcheo profesional', 'Quieres saber qué muestra el video con lanzamientos sobrepuestos'],
+    translation: 'Es una palabra que se conoce como el nombre de una cuenta que comparte video corto de pitcheo, video con distintos tipos de lanzamiento sobrepuestos y demás. Puede servir como material para ver la trayectoria de la bola, los agarres y el movimiento de quien lanza.',
+    note: 'Para pensar las combinaciones de tipos de lanzamiento, mira “Diseño de lanzamientos: la forma de cada lanzamiento y cómo combinarlos”. Para la idea de pasar por la misma trayectoria durante buena parte del camino, mira “Efecto túnel (tunneling): la misma trayectoria hasta el punto de decisión”.',
+    why: [
+      '[Mira la diferencia en el video sobrepuesto] Al sobreponer la recta y un lanzamiento quebrado, se ve con facilidad cómo se ven iguales durante buena parte del camino y se separan al final. Sirve como material para ver lo difícil que es para quien batea distinguirlos.',
+      '[Sabe que es una escena recortada] En el video corto a veces solo se eligen los lanzamientos que salieron bien. No se puede ver la selección de lanzamientos de todo el juego, ni los lanzamientos que salieron mal.',
+      '[No copies tal cual el pitcheo de personas adultas] Quienes lanzan en el video tienen otro cuerpo, otra velocidad de lanzamiento y otra cantidad de práctica. Copiar solo el agarre o el ángulo del brazo puede llevarte a un movimiento que no le queda a tu cuerpo.',
+      '[Decide para qué miras] Elige un solo lugar que mirar, por ejemplo el punto de soltura o cómo se separan los lanzamientos. Después de mirar, deja en una sola cosa lo que vas a probar, y consúltalo con tu entrenador.'
+    ],
+    misconception: 'Un movimiento que se ve en video no siempre es la respuesta correcta para ti. El ángulo de la cámara también puede hacer que el brazo y la dirección del cuerpo se vean distintos. Míralo junto con tu propio video y con la revisión de tu entrenador.',
+    drill: {
+      name: 'Revisión de video eligiendo un solo lugar que mirar',
+      steps: [
+        'Antes de mirar el video de pitcheo, elige un solo lugar que mirar (por ejemplo, cómo se separan los lanzamientos).',
+        'Mira el video y anota en pocas palabras lo que notaste.',
+        'Separa lo que puedes probar en tu propio pitcheo de lo que no vas a copiar.',
+        'Elige una sola cosa para probar, y pruébala pocas veces después de revisarla con tu entrenador.'
+      ],
+      reps: '1 revisión de video',
+      goal: 'No copias el video tal cual, y puedes separar el propósito de mirar de lo que vas a probar. Eso es OK.'
+    }
+  },
+  'pit-015': {
+    title: 'Carga de lanzamientos: lo que lanzas y tu descanso juntos (Tokyu no futan)',
+    symptoms: ['No puedes juzgar si tu cantidad de práctica es demasiada', 'No sabes qué hacer con lanzar fuerte al día siguiente de un juego', 'No sabes si alcanza con contar los lanzamientos'],
+    translation: 'Es mirar juntas la carga y la recuperación: no solo los lanzamientos del juego, sino también el bullpen, el tiro largo, los tiros en la práctica de defensa, lanzar varios días seguidos, el sueño y la comida, y qué tan pesado se siente tu cuerpo. Un solo número no decide la seguridad.',
+    why: [
+      '[Cuenta también lo que no se ve] Solo con el conteo de lanzamientos del juego no se ve lo que lanzaste en el bullpen ni en la práctica de defensa. Si anotas juntos los días y la cantidad que lanzaste, y los días de descanso, puedes notar si la carga se carga hacia un lado.',
+      '[Evita un aumento de golpe] Si tu conteo de lanzamientos o tus lanzamientos a toda fuerza aumentan de golpe más de lo normal, a tu cuerpo le cuesta seguir el ritmo. Aumenta poco a poco y mira cómo se siente tu cuerpo al día siguiente.',
+      '[El descanso es parte de la práctica] Con tiempo para recuperarte, el efecto de la práctica se queda en tu cuerpo. Si sientes dolor o molestia, deja de lanzar y consulta a una persona adulta o a una institución médica.',
+      '[Las reglas ya decididas van primero] Si en los torneos de Japón o en tu equipo hay reglas decididas sobre el conteo de lanzamientos y el descanso, esas van primero. Aun dentro de ese rango, mira cómo se siente tu cuerpo y deja un margen.'
+    ],
+    theoryCompare: {
+      traditional: 'Era común la idea de hacer el hombro lanzando mucho, y de que más cantidad lleva a más fuerza.',
+      modern: 'Cada vez se anota más la cantidad y la fuerza de lo lanzado y los días de descanso, y se arma la práctica según el equilibrio entre la carga y la recuperación.',
+      verdict: 'En el béisbol juvenil y de secundaria, respeta los límites decididos, anota también lo que lanzas fuera de los juegos y decide primero tus días de descanso. Eso es lo importante.'
+    },
+    misconception: 'Descansar no te hace peor. Y estar dentro del límite del conteo de lanzamientos tampoco significa que puedas lanzar a toda fuerza todos los días. Mira juntas la cantidad, la fuerza y si los días van seguidos.',
+    drill: {
+      name: 'Revisión de tu registro: escribe lo que lanzaste en 1 semana',
+      steps: [
+        'En un calendario, escribe los días en que lanzaste en juegos, en el bullpen y en la práctica de defensa, y más o menos cuántos lanzamientos fueron.',
+        'Escribe en el mismo lugar tus días de descanso, qué tan pesado se sintió tu cuerpo y cómo dormiste.',
+        'Revisa si tus días de lanzar van seguidos, o si hay una semana con un aumento de golpe.',
+        'Decide primero los días de lanzar y los días de descanso de la semana siguiente, junto con tu entrenador o con tu familia.'
+      ],
+      reps: '1 revisión de tu registro (sin lanzar)',
+      goal: 'Puedes explicar la carga de 1 semana, incluido lo que lanzas fuera de los juegos, y decidir primero tus días de descanso. Eso es OK.'
+    }
+  },
+  'pit-016': {
+    title: 'Los yips: cuando ya no puedes tirar a donde quieres (Ippusu)',
+    symptoms: ['De repente ya no puedes tirar a donde quieres', 'Tu cuerpo se congela antes de tirar', 'Te da miedo tirar y no puedes tirar'],
+    translation: 'Es una palabra para un estado en el que el pitcheo o el tiro que antes salía, de repente ya no sale como quieres. La causa no siempre es una sola: pueden juntarse la forma de usar tu cuerpo, el cansancio, la ansiedad y demás.',
+    note: 'Para la forma general de recuperarte cuando no entran los strikes, mira “Cuando no entran los strikes: revisa una cosa a la vez”.',
+    why: [
+      '[No decidas la causa] Decidir que es solo la forma, o solo lo que sientes, puede llevarte a seguir con una respuesta que no te queda. Revisa junto con una persona adulta desde cuándo pasa, y a qué distancia y en qué escenas pasa.',
+      '[No obligues a tirar] Hacer tirar una y otra vez, frente a mucha gente, a quien no puede tirar, o culparle, puede hacer que se congele más. Primero reduce la cantidad y las escenas de tirar, y arma una forma de descansar con seguridad.',
+      '[Vuelve desde los movimientos que sí salen] Vuelve poco a poco desde una distancia en la que tirar no dé miedo, o desde movimientos que sí salen, como rodar la bola o entregarla en la mano. Decide cómo avanzar escuchando cómo se siente quien juega.',
+      '[Consulta a una persona adulta o especialista] Si dura mucho tiempo, si afecta la vida diaria o si hay una ansiedad fuerte, tu familia o tu entrenador consultan a una institución médica o a una persona especialista. Es importante no cargar con esto en soledad.'
+    ],
+    misconception: 'No es un tema de flojera ni de sentirte débil. Y al revés, tampoco es seguro que arreglar un solo lugar de la forma lo traiga de vuelta. No culpes el estado de no poder tirar: piensa primero en descansar y en consultar a alguien.',
+    drill: {
+      name: 'Revisión de los movimientos sin tirar y de a quién consultar',
+      steps: [
+        'Para la práctica de tirar y escribe, junto con una persona adulta, a qué distancia y en qué escenas te congelas.',
+        'Pregunta cómo se siente quien juega: si hay movimientos que salen sin ansiedad, como entregar la bola en la mano o rodarla.',
+        'Decide con tu familia o tu entrenador a quién consultar después, y qué vas a descansar en la práctica.',
+        'Al volver a la práctica de tirar, empieza con pocas repeticiones y una distancia corta, revisando cómo se siente quien juega.'
+      ],
+      reps: '1 registro y consulta (sin lanzar)',
+      goal: 'Sin obligarte a tirar, puedes compartir con una persona adulta tu estado y a quién consultar. Eso es OK.'
+    }
+  },
+  'pit-018': {
+    title: 'Pelotas plyo: pelotas de distinto peso para lanzar (Puraio boru)',
+    symptoms: ['No sabes si deberías usar pelotas plyo', 'Quieres saber si lanzar una bola pesada sube tu velocidad de lanzamiento', 'No sabes en qué se diferencia de la pliometría'],
+    translation: 'Es una práctica que usa bolas más pesadas o más ligeras que la bola normal, para dar un estímulo al movimiento de lanzar. Se trata aparte de la pliometría, la práctica de saltos, y se piensa directamente en la carga sobre tu hombro y tu codo.',
+    note: 'Para la práctica de saltos, mira “Pliometría (saltos): saltar y rebotar con el estiramiento y el regreso”. Para cómo mirar la cantidad que lanzaste, mira “Carga de lanzamientos: lo que lanzas y tu descanso juntos”.',
+    why: [
+      '[El peso cambia la carga] Con una bola pesada, la fuerza sobre tu hombro y tu codo cambia aunque el movimiento sea el mismo. También con una bola ligera, mover el brazo rápido puede aumentar la carga.',
+      '[No uses tal cual la práctica de personas adultas] Los pesos, las repeticiones y las formas de lanzar para jugadores adultos no le quedan tal cual a un cuerpo en crecimiento. No empieces solo por lo que se dice de que sube la velocidad de lanzamiento. Tampoco uses un peso que no le queda a tu edad.',
+      '[No lo hagas sin el manejo de tu entrenador] Si se usan o no, el peso, las repeticiones y los días de descanso los decide tu entrenador, que puede ver tu edad y tu cantidad de lanzamientos. No las compres por tu cuenta ni empieces a lanzar a tu manera, sin el manejo de tu entrenador.',
+      '[Cuéntalo junto con tus lanzamientos normales] Lo que lanzas con pelotas plyo también se anota como cantidad de práctica de lanzar. No lo sumes aparte del bullpen ni de los lanzamientos del juego.'
+    ],
+    theoryCompare: {
+      traditional: 'A veces se tomaban con la sensación de que lanzar bolas pesadas hace más fuerte el hombro.',
+      modern: 'Cada vez se maneja más el peso, las repeticiones, la dirección del lanzamiento, la edad y la cantidad de lanzamientos de quien juega, y se usan anotando la carga y los cambios.',
+      verdict: 'En el béisbol juvenil y de secundaria, primero pon en orden tu forma de lanzar con la bola normal y tu descanso. Las pelotas plyo, solo cuando tu entrenador juzgue que hacen falta.'
+    },
+    misconception: 'Usar pelotas plyo no siempre sube tu velocidad de lanzamiento. Y al revés, lanzar una bola pesada solo un poco tampoco significa siempre que la carga sea pequeña. La carga cambia con el peso, las repeticiones y la forma de lanzar.',
+    drill: {
+      name: 'Revisión de la carga, decidida con tu entrenador antes de usarlas',
+      steps: [
+        'Sin usar pelotas plyo, escribe tu cantidad de lanzamientos de esta semana y tus días de descanso.',
+        'Decide junto con tu entrenador el propósito de usarlas, el peso, las repeticiones y las condiciones para parar.',
+        'Si no se puede decidir, no las uses. Revisa el movimiento con lanzamientos de sombra con la bola normal.',
+        'Cuando las uses, anota el número de lanzamientos junto con tu cantidad normal de lanzamientos.'
+      ],
+      reps: '1 registro y consulta (sin lanzar pelotas plyo)',
+      goal: 'No empiezas a tu manera, y puedes decidir el propósito y la carga con tu entrenador. Eso es OK.'
+    }
+  },
+  'fld-013': {
+    title: 'Pliometría (saltos): saltar y rebotar con el estiramiento y el regreso (Puraio metorikusu)',
+    symptoms: ['No sabes cuánto entrenamiento de saltos hacer', 'Con la práctica de saltos se te sienten pesadas las rodillas y los tobillos', 'No sabes en qué se diferencian las pelotas plyo y el entrenamiento de saltos'],
+    translation: 'Es un entrenamiento para saltar y rebotar usando la reacción de tus músculos y tendones: al caer se estiran y enseguida se encogen.',
+    note: 'Se trata aparte de las pelotas plyo, que se lanzan. La carga en tu hombro y tu codo hay que pensarla aparte, en ese tema.',
+    why: [
+      '[Poco, con calidad] El entrenamiento de saltos no es practicar saltando mucho cuando ya tienes cansancio. Si tu postura al caer se desarma, ese día se termina ahí.',
+      '[Primero, la postura al caer] Alinear la dirección de tus rodillas y las puntas de tus pies, caer en silencio y poder parar va antes que saltar alto. Evita la forma en que tus rodillas se meten hacia adentro.',
+      '[En época de crecimiento, baja el estímulo] No compitas por la altura ni por las repeticiones. Un estímulo fuerte, como saltar desde una caja hacia abajo, no se hace sin el control de quien te entrena. En días en que tu cuerpo se siente pesado o tienes alguna molestia, descansa.',
+      '[Decide tus días de descanso] No es una práctica para hacer todos los días. Decide antes tus días de descanso, junto con la carga de lanzar y de los juegos. Para ver la carga, mira “Carga de lanzamientos: lo que lanzas y tu descanso juntos”.'
+    ],
+    misconception: 'No es que saltar más, o sentir más tensión en tus músculos, dé más efecto. El entrenamiento de saltos se aprende haciendo pocas repeticiones con buena postura y descansando suficiente.',
+    drill: {
+      name: 'Saltar poquito en el lugar y parar: revisar la caída',
+      steps: [
+        'Después de calentar un poco tu cuerpo, salta poquito en el lugar con los dos pies.',
+        'Cae en silencio con los dos pies, alinea la dirección de tus rodillas y las puntas de tus pies, y para 2 segundos.',
+        'Si el sonido al caer es fuerte, o tus rodillas se meten hacia adentro, baja la altura y hazlo otra vez.',
+        'Si tu postura se desarma, termina sin aumentar las repeticiones de ese día.'
+      ],
+      reps: '3 veces, 2 series',
+      goal: 'Más que saltar alto, tu postura para caer en silencio y parar queda alineada. Eso es aprobado.'
+    }
+  },
+  'fld-014': {
+    title: 'Aprendizaje diferencial: aprender cambiando mucho el movimiento cada vez (Difarensharu raningu)',
+    symptoms: ['Aunque repites la misma práctica, no te sale en el juego', 'Al tratar de fijar tu forma, tu movimiento se pone duro', 'No sabes cómo darle cambios a la práctica'],
+    translation: 'En su forma original, es un método de práctica en el que se mezclan a propósito, cada vez, movimientos muy distintos (incluidas posturas y formas de hacer el swing que normalmente no haces), sin repetir el mismo movimiento, para que tu cuerpo encuentre por sí mismo el movimiento que le queda. En el béisbol juvenil, para evitar lesiones, las personas adultas deciden el rango que se puede cambiar (postura, ritmo, herramientas, lugar al que apuntas, entre otros) y la fuerza, y se usa dentro de ese rango.',
+    why: [
+      '[En el juego, las condiciones cambian cada vez] La velocidad del lanzamiento, por dónde pasa y el estado del terreno cambian un poco cada vez. Practicar con cambios hace crecer tu capacidad de ajustarte a las condiciones.',
+      '[Decide antes el rango que se cambia] Las personas adultas deciden antes el rango que se cambia (postura, ritmo, herramientas, lugar al que apuntas, entre otros) y la fuerza, y dentro de ese rango se cambia mucho cada vez. Las posturas peligrosas y lanzar con toda tu fuerza no entran en el cambio.',
+      '[Pon en palabras la sensación que funcionó] Cuando te sale bien dentro de condiciones cambiadas, poner en palabras qué fue distinto hace más fácil repetirlo en el juego.',
+      '[Lo básico y la seguridad no se cambian] La revisión de los movimientos básicos y las reglas del conteo de lanzamientos y de la fuerza no se cambian. En la práctica de lanzar, no aumentes el conteo ni la fuerza para darle cambios.'
+    ],
+    theoryCompare: {
+      traditional: '“Repetir muchas veces la forma correcta y fijarla” era la idea central para aprender un movimiento.',
+      modern: 'También se está tomando la idea de que tu cuerpo encuentre por sí mismo el movimiento que le queda, dentro de condiciones que cambian cada vez.',
+      verdict: 'Combina la revisión de la forma básica con una práctica que cambia cada vez dentro del rango que decidieron las personas adultas. Lo importante es no irte solo hacia un lado.'
+    },
+    misconception: 'En su forma original se cambia mucho cada vez, pero en el béisbol juvenil no se puede cambiar cualquier cosa. Hazlo dentro del rango y la fuerza que decidieron las personas adultas, y deja la revisión de los movimientos básicos y de la seguridad.',
+    drill: {
+      name: 'Cambiar la altura del tee y el blanco: revisión',
+      steps: [
+        'Prepara el tee en 3 alturas, y que las personas adultas decidan el rango y la fuerza que se pueden cambiar.',
+        'Batea 2 bolas en cada altura, cambiando cada vez la altura y la dirección a la que apuntas, y revisa si puedes batear hacia tu blanco.',
+        'Anota la altura que te salió bien y la sensación de tu cuerpo en ese momento.',
+        'Al final, vuelve a tu altura de siempre y revisa si la sensación se queda.'
+      ],
+      reps: '6 bolas en el tee',
+      goal: 'Aunque cambien las condiciones, bateas hacia la dirección que apuntaste y puedes decir en palabras la sensación con la que te ajustaste. Eso es aprobado.'
+    }
+  },
+  'fld-015': {
+    title: 'Coordinación ojo-mano: ajustar tus manos y tu cuerpo a lo que ves (Hando ai kodineshon)',
+    symptoms: ['Tu mano no se ajusta al punto de caída de la bola', 'Empiezas a moverte tarde después de ver el batazo', 'La posición de tu guante se corre al atrapar'],
+    translation: 'Es la capacidad de mover tus manos, tus pies y tu cuerpo según la posición y la velocidad de la bola que ves con tus ojos. Al batear, atrapar y lanzar, es la base que conecta ver y moverte.',
+    note: 'Para el orden del cuerpo que pasa la fuerza, mira “Cadena cinética: el orden para pasar la fuerza desde las piernas hasta el extremo”. Para la forma de atrapar, mira “Mantén el guante vertical”.',
+    why: [
+      '[Solo ver no alcanza para atrapar] Aunque sepas la dirección del batazo, si el lugar donde sacas tu guante y el movimiento de tus pies no se ajustan, no la atrapas. Hay que convertir la información de tus ojos en movimiento de tu cuerpo.',
+      '[Predecir y corregir] Predice el punto de caída en la primera mitad del vuelo de la bola, y corrige la posición a medida que se acerca. Importan las dos cosas: seguir mirando la bola hasta el final y empezar a moverte temprano.',
+      '[Primero la precisión, antes que la velocidad] Si practicas desde el inicio con una bola rápida, es fácil que cierres los ojos o que tu cuerpo se quede duro. Empieza con una bola blanda o a una distancia corta, ajustándote con precisión.',
+      '[Sepáralo de un problema de la vista] Si ves la bola doble, o con un solo ojo te cuesta ver, no trates de resolverlo solo con el método de práctica. Avísale a una persona adulta y pide que lo revisen.'
+    ],
+    theoryCompare: {
+      traditional: 'Había muchas ideas de aprenderlo con la cantidad de experiencia: “mira bien y atrapa”, “haz muchas repeticiones y te acostumbras”.',
+      modern: 'Se está extendiendo la idea de revisar por separado dónde miras, la predicción y el movimiento de tus pies y tus manos, y de practicar cambiando poco a poco la velocidad de la bola y la distancia.',
+      verdict: 'En el béisbol juvenil y de secundaria, antes que recibir muchas bolas rápidas, va primero ajustarte con precisión a una velocidad segura e ir cambiando las condiciones poco a poco.'
+    },
+    misconception: 'No es una capacidad que se decida solo por el sentido con el que naciste. Al alinear dónde miras, tu posición de listo, tu primer paso y cómo sacas tu guante, se hace más fácil ajustarte. Al revés, usar una herramienta que entrena solo tus ojos no hace que tu defensa y tu bateo mejoren tal cual.',
+    drill: {
+      name: 'Ajustarte al punto de caída con una bola blanda: revisión',
+      steps: [
+        'Pide que te lancen una bola blanda, despacio, hacia el frente.',
+        'Predice el punto de caída de la bola, muévete un paso y atrápala frente a tu cuerpo con las dos manos o con tu guante.',
+        'Después, pide que te la lancen un poco hacia la izquierda y hacia la derecha, y mueve tus pies antes de sacar tu mano.',
+        'Cuando ya la atrapes con precisión, cambia solo un poco la distancia o la velocidad.'
+      ],
+      reps: '5 al frente + 5 a izquierda y derecha',
+      goal: 'Ves la bola, empiezas a moverte temprano y ajustas la posición de tu guante al punto de caída. Eso es aprobado.'
+    }
+  },
+  'fld-021': {
+    title: 'Rodados en los jardines: pararlos o salir al frente (Gaiya no goro no torikata)',
+    symptoms: ['El rodado en los jardines se te va por detrás y se vuelve extrabase', 'Con corredores, el manejo del rodado en los jardines se te hace tarde', 'Dudas si pararlo o salir al frente'],
+    translation: 'En los rodados en los jardines, cuando si se va por detrás se vuelve extrabase, va primero pararlo frente a tu cuerpo. Cuando hay corredores y no hay que dejar que apunten a home, sal al frente, atrápalo del lado del guante y ponte en forma de tirar enseguida. Qué forma usar se decide por los corredores, la cuenta de outs y la diferencia en el marcador.',
+    note: 'Para conectar el impulso en el tiro de regreso, mira “El tiro de regreso desde los jardines con crow hop”. Para decidir a dónde tirar, mira “A dónde tirar desde los jardines con corredor en segunda”.',
+    why: [
+      '[Cuándo pararlo] Cuando no hay corredores, o cuando si se va por detrás se vuelve extrabase, páralo frente a tu cuerpo, aunque pongas una rodilla en el suelo. Haz una pared con tu cuerpo para que no pase por debajo de tu guante. Aunque no la atrapes, si se para frente a ti, se queda en sencillo.',
+      '[Cuándo salir al frente] Cuando hay corredor en segunda y no hay que dejar que apunte a home, y en otras situaciones en las que quieres devolver la bola rápido, atrápala del lado del guante mientras sales al frente. Si la atrapas al lado de tu cuerpo, puedes llevar tu pie de pivote y entrar tal cual en la forma de tirar. Si el bote no se ajusta, no lo fuerces: cambia a la forma de pararlo frente a tu cuerpo.',
+      '[Decide según la situación] Qué forma usar se decide por los corredores, la cuenta de outs y la diferencia en el marcador. Al inicio del juego o con diferencia en el marcador, la forma de pararlo para evitar el extrabase; al final, por una carrera y con corredor en segunda, la forma de salir al frente. Así se decide antes del lanzamiento.',
+      '[Mira el bote] Aunque salgas al frente, cuando se espera un bote que salta alto o un bote irregular, va primero la forma de pararlo frente a tu cuerpo. Mira también el estado del terreno.'
+    ],
+    misconception: 'Los rodados en los jardines no siempre se atrapan saliendo al frente. Si sales al frente y se te va por detrás en una situación en la que eso se vuelve extrabase, dejas avanzar bases de más. Al revés, si con corredores pones la rodilla y lo paras cada vez, el tiro de regreso llega tarde y te anotan. Sepáralo según la situación.',
+    drill: {
+      name: 'Rodados en los jardines separados según la situación',
+      steps: [
+        'Quien entrena dice una situación: corredores, cuenta de outs y diferencia en el marcador.',
+        'Quien está en los jardines decide en voz alta: “¡Pararlo!” o “¡Salir al frente!”',
+        'Maneja, en la forma decidida, una bola que te ruedan desde una distancia corta.',
+        'En la situación de salir al frente, devuelve la bola suave a quien hace de cortador y revisa si ya estás en forma de tirar enseguida.'
+      ],
+      reps: '3 de cada forma',
+      goal: 'Separas la forma de pararlo y la forma de salir al frente según la situación, sin que se te vaya por detrás. Eso es aprobado.'
+    }
+  },
+  'tac-012': {
+    title: 'La banca de un equipo fuerte: el trabajo de quien no está jugando (Tsuyoi chimu no benchi)',
+    symptoms: ['No sabes qué tiene de distinto la banca de un equipo fuerte', 'No sabes qué hacer en la banca cuando no estás jugando', 'La banca está callada y no está dentro del juego'],
+    translation: 'Quien no está jugando se prepara para su siguiente turno, observa al otro equipo, prepara las herramientas y habla a sus compañeros, y así se vuelve fuerza del equipo.',
+    note: 'Para la calidad de los avisos con la voz en sí, mira “Cómo se habla en un equipo fuerte: corto, temprano y concreto”.',
+    why: [
+      '[Prepararte para tu siguiente turno] Cuando se acerca tu turno en el orden al bate, prepara tu casco y tu bate, y ajusta tu tiempo mirando los lanzamientos de quien lanza en el otro equipo. Quien puede entrar a defender deja su guante y su gorra donde pueda tomarlos enseguida. Buscarlos después de que te llaman para el flujo del juego.',
+      '[Observar al otro equipo] Anota o pasa a tus compañeros lo que se ve desde la banca: las costumbres de pickoff de quien lanza en el otro equipo, el tiro del receptor, cómo se corre la posición de la defensa, entre otros. Para ver las costumbres de quien lanza, mira también “Leer al lanzador: señales del pickoff y del movimiento rápido”.',
+      '[Preparar las herramientas y el lugar] Deja listo antes lo que se va a usar en la siguiente entrada: herramientas, bolas, toallas, entre otros. Después de que la jugada se para, recoger las bolas de foul y guardar los bates, siguiendo las indicaciones de las personas adultas, para que el juego no se pare, también es trabajo de la banca.',
+      '[Hablar a tus compañeros] Da avisos cortos, según la situación, a quien batea y a tus compañeros de la defensa. Qué decir, míralo en “Cómo se habla en un equipo fuerte: corto, temprano y concreto”. Si toda la banca alinea el mismo aviso, llega más fácil a quienes están jugando.'
+    ],
+    misconception: 'Estar en la banca no es estar descansando. Quien no está jugando también tiene trabajo. Al revés, dar solo una voz fuerte tampoco es el trabajo. Un equipo que puede prepararse para el siguiente turno y observar no se apura en los cambios ni en el turno de quien entra a batear de emergente.',
+    drill: {
+      name: 'Tarjetas de situación para decidir el reparto del trabajo en la banca',
+      steps: [
+        'Prepara tarjetas de situación con el orden al bate, la entrada y si hay corredores o no.',
+        'Quienes hacen de banca leen una tarjeta y deciden en voz alta qué van a hacer: preparar el siguiente turno al bate, observar al otro equipo, preparar las herramientas o dar avisos con la voz.',
+        'El reparto se decide entre toda la banca para que los trabajos no se crucen.',
+        'Haz en el lugar el movimiento de dejar listas las herramientas y da los avisos a tus compañeros.'
+      ],
+      reps: '8 tarjetas de situación',
+      goal: 'Mirando la situación, quien no está jugando puede decidir su trabajo sin dudar. Eso es aprobado.'
+    }
+  },
+  'bat-017': {
+    title: 'Separación (pie adelante, manos atrás): tu pie sale adelante y tus manos se quedan (Ware)',
+    symptoms: ['Tus manos salen adelante junto con tu paso', 'Sin estiramiento, llegas tarde al swing', 'Jalas tus manos demasiado hacia atrás tratando de crear la separación'],
+    translation: 'Cuando das el paso con tu pie de adelante, tu agarre (tus manos) se queda en su lugar, y tu pie de adelante y tus manos jalan en direcciones contrarias. Tu cuerpo se estira como una liga y guarda fuerza para el swing. Es la separación (pie adelante, manos atrás). No es la diferencia de tiempo entre el giro de tu cadera y el de tus hombros: eso es otra cosa.',
+    note: '“Posición de carga” es dónde están tus manos en el momento en que cae tu pie de adelante, y “Separación cadera-hombros: la cadera gira primero” es la diferencia de tiempo entre el giro de tu cadera y el de tus hombros. Para el error sin separación, en el que tu cabeza y todo tu cuerpo salen adelante, mira “Te vas hacia adelante”. Para el error en el que tu pecho mira hacia quien lanza antes de que caiga tu pie de adelante, mira “Se te abre el cuerpo”.',
+    why: [
+      '[Se crea el estiramiento] Mientras tu pie de adelante sale adelante y tus manos se quedan, la distancia entre tu hombro de adelante y tu agarre se abre, y el lado de tu espalda se tensa un poco. Como una liga estirada que regresa, se conecta con el giro después de la caída.',
+      '[Se crea una pausa] Como tus manos no salen adelante junto con tu pie, queda una pausa corta entre la caída y el inicio del swing. Así es más fácil cambiar cuándo empiezas, según la velocidad del lanzamiento.',
+      '[Sin separación, tus manos también salen] Si tu pie de adelante y tus manos avanzan juntos hacia adelante, se pierde el estiramiento y es fácil terminar bateando solo con los brazos. Si tu cabeza también se va adelante, se vuelve irte hacia adelante.',
+      '[No la hagas demasiado grande] Si jalas tus manos muy hacia atrás o arqueas tu espalda para hacer más grande la separación, el inicio del swing se atrasa y se pone apretado. Si sientes alguna molestia en tu hombro o en tu espalda baja, para la práctica y consulta a quien te entrena.'
+    ],
+    misconception: 'La separación no es un movimiento de jalar tus manos hacia atrás. Es la forma que queda como resultado de que tu pie de adelante sale adelante y tus manos se quedan en su lugar. Solo jalar tus manos hacia atrás no crea ese jale entre tu pie y tus manos.',
+    drill: {
+      name: 'Parar en el momento de la caída y mirar la separación',
+      steps: [
+        'Ponte en tu postura frente a un espejo, o en un lugar donde se pueda grabar video desde el lado. Revisa que no haya nadie cerca.',
+        'Da el paso con tu pie de adelante como siempre y para en el momento en que cae. Todavía no hagas el swing.',
+        'Mira si la distancia entre tu hombro de adelante y tu agarre se abrió, y si tus manos no salieron adelante junto con tu pie.',
+        'Si tus manos salieron adelante, hazlo despacio otra vez pensando en sacar solo tu pie de adelante, no en jalar tus manos.',
+        'Cuando entiendas la forma, batea en el tee con tu fuerza de siempre y revisa si después de la caída puedes empezar el swing de forma natural.'
+      ],
+      reps: '5 revisiones parando en la caída + 5 bolas en el tee',
+      goal: 'En el momento en que cae tu pie de adelante, la distancia entre tu hombro de adelante y tu agarre está abierta, y tu cabeza se queda sobre el centro de tus dos pies. Eso es aprobado.'
+    },
+    diagramCaption: 'Visto de lado. Tu pie de adelante sale hacia quien lanza y tu agarre se queda atrás. Las flechas apuntan en direcciones contrarias, y tu hombro de adelante y tu agarre jalan uno contra otro: eso es la separación (pie adelante, manos atrás).'
   },
 };

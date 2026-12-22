@@ -2,6 +2,7 @@
 
 訳すときは、この表の言い方にそろえます。表にない言葉を新しく決めたら、同じPRでこの表に足します。
 英語は data/en/terms.js で使っている言い方です。スペイン語は下書きで、ネイティブの確認はまだです（「要確認」の行は特に）。
+スペイン語版は日本語版の全語（119語）そろいましたが、ネイティブの確認はまだです。
 
 ## スペイン語版の決まり
 
@@ -462,6 +463,45 @@
 | 投手交代・休養 | pitching change / rest | cambio de lanzador / descanso | |
 | マウンド・傾斜 | mound / slope | montículo / pendiente | |
 | 掘れている所 | holes in the dirt | lugares con hoyos en la tierra | |
+
+## 最後の18語で決めた言葉
+
+| 日本語 | English | Español | メモ |
+|---|---|---|---|
+| スイングスピード | swing speed | velocidad de swing | |
+| アタックアングル | attack angle | ángulo de ataque | |
+| インパクトまでの時間 | time to contact | tiempo hasta el contacto | |
+| バットセンサー | bat sensor | sensor del bate | |
+| 真ん中あたりの値とばらつき | median and spread | el valor del medio y cuánto varían | |
+| 機種・アプリの版 | model / app version | modelo / versión de la aplicación | |
+| 計測システム・計測機器 | measuring system / device | sistema de medición / aparato de medición | レーダーは radar、カメラは cámara |
+| 変化量 | amount of break | cantidad de quiebre | 縦・横の変化は quiebre vertical / horizontal |
+| 回転効率 | spin efficiency | eficiencia de giro | ジャイロは giro tipo trompo (gyro)、rpm はそのまま |
+| 回転の向き | spin direction | dirección del giro | |
+| トラッキングデータ | tracking data | datos de seguimiento | |
+| 決断地点 | decision point | punto de decisión | トンネル地点は punto del túnel、同じ窓は la misma ventana |
+| 配球 | pitch selection | selección de lanzamientos | 打者有利・投手有利カウントは conteo a favor de quien batea / de quien lanza |
+| フルスイング | full swing | swing completo | 三振は ponche（te ponchan） |
+| 打率・長打率 | batting average / slugging | promedio de bateo / de extrabases | |
+| 2段階アプローチ | two-step approach | enfoque en dos pasos | |
+| 強打者 | strong hitter | quien batea fuerte | 男女どちらにも読める形 |
+| 重ねた映像 | overlaid video | video con lanzamientos sobrepuestos | 切り取られた場面は escena recortada |
+| 大人・医療機関 | adult / medical care | persona adulta / institución médica | 保護者は tu familia（要確認） |
+| 固まる（イップス） | freeze up | congelarse | 不安は ansiedad、手渡しは entregar la bola en la mano、転がすは rodar la bola |
+| 怠け・気持ちが弱い | lazy / weak-minded | flojera / sentirte débil | 責める言葉として出る所 |
+| 刺激 | stimulus | estímulo | 成長期の体は cuerpo en crecimiento |
+| 球速 | pitch velocity | velocidad de lanzamiento | |
+| 連日・睡眠・食事 | days in a row / sleep / food | días seguidos / el sueño y la comida | 記録確認は revisión de tu registro |
+| ディファレンシャル・ラーニング | differential learning | aprendizaje diferencial | |
+| ハンドアイコーディネーション | hand-eye coordination | coordinación ojo-mano | |
+| 腱 | tendon | tendón | 成長期は época de crecimiento |
+| 台（跳び降りる） | box | caja | 着地は caída（caer） |
+| 道具 | tools / equipment | herramientas | implementos とどちらか要確認 |
+| ヘルメット・帽子 | helmet / cap | casco / gorra | ファウルボールは bola de foul |
+| 代打 | pinch hitter | quien entra a batear de emergente | 男女どちらにも読める形 |
+| ゴム（のびたゴム） | stretched band | liga | ため・張りは estiramiento、間は pausa |
+| 視力の問題 | vision problem | problema de la vista | 二重に見えるは ver la bola doble |
+| 外野ゴロで前へ出る | charge the ground ball | salir al frente | 体の前で止めるは parar el rodado frente a tu cuerpo |
 
 ## 画面・図で決めた言葉
 
