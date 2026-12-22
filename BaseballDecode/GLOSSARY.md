@@ -428,6 +428,41 @@
 | 練習の目安 | practice guide | guía para practicar | |
 | スタートを切る（走者） | get a jump | salir robando | |
 
+## 8回目の16語で決めた言葉
+
+| 日本語 | English | Español | メモ |
+|---|---|---|---|
+| 骨盤 | pelvis | pelvis (tu cadera) | やさしい説明を添える |
+| 前腕 | forearm | antebrazo (desde el codo hasta la mano) | |
+| 回内・回外の説明 | pronation / supination | pronación (palma hacia abajo) / supinación (palma hacia arriba) | 専門用語の直後に説明 |
+| 内旋・外旋の説明 | internal / external rotation | rotación interna (hacia adentro) / externa (hacia afuera) | |
+| 重心 | center of mass | centro de masa (el centro de tu peso) | |
+| 靱帯 | ligament | ligamento | ひじの内側は banda que une los huesos de tu codo と説明 |
+| ショートアーム | short arm action | brazo corto y conectado | |
+| ノーステップ | no-step | sin paso (no-step) | |
+| 末端 | the end (hands / feet) | el extremo (las manos o los pies) | |
+| 軸足 | pivot foot | pie de pivote (el pie que toca la placa del lanzador) | |
+| ボークの説明 | balk | balk (un movimiento ilegal del lanzador) | 英語のまま＋説明 |
+| 反則投球 | illegal pitch | lanzamiento ilegal | 走者がいなければボールになるだけ |
+| 審判 | umpire | quien canta las bolas y los strikes | 男女どちらにも読める言いかえ。要確認 |
+| 片膝構え（ワンニー） | one-knee stance | postura con una rodilla | |
+| 中腰構え | crouch | postura agachada (lista para moverte) | |
+| 小指 | little finger | dedo meñique | |
+| 送球の目標 | target | blanco | |
+| 勢い（捕球の） | flow / momentum | impulso | |
+| 壁を作る（ブロッキング） | make a wall | hacer una pared | |
+| テークバック | takeback | recorrido del brazo hacia atrás | |
+| 投球のトップ | arm top position | posición alta del brazo (el top) | 打撃の posición de carga と区別 |
+| 腰（反らす対象） | lower back | espalda baja | |
+| 盗塁阻止・俊足 | stop steals / fast runner | evitar el robo / corredor rápido | |
+| 球威 | pitch power | fuerza del lanzamiento | |
+| ボールデッド・安全進塁 | dead ball / advance one base | la bola queda muerta / avanzar una base | |
+| 得点圏 | scoring position | posición de anotar | |
+| ストップウォッチ | stopwatch | cronómetro | |
+| 投手交代・休養 | pitching change / rest | cambio de lanzador / descanso | |
+| マウンド・傾斜 | mound / slope | montículo / pendiente | |
+| 掘れている所 | holes in the dirt | lugares con hoyos en la tierra | |
+
 ## 画面・図で決めた言葉
 
 | 日本語 | English | Español | メモ |
