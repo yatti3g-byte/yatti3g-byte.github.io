@@ -371,7 +371,7 @@ window.BD_TERMS_ES = {
       reps: '10 bolas, 2 series',
       goal: 'Sin voltear las muñecas, la bola sale con un backspin limpio y se estira lejos. Eso es estar en el plano del lanzamiento.'
     },
-    diagramCaption: 'El barril y el plano del lanzamiento. No recojas con las muñecas (NG). Con la inclinación lateral del lado del receptor y el giro temprano de la cabeza del bate, te quedas mucho tiempo sobre la trayectoria del lanzamiento y creas batazos fuertes de 26 a 30 grados (OK).'
+    diagramCaption: 'El barril y el plano del lanzamiento. No recojas con las muñecas (NG). Con la inclinación lateral del lado del receptor y el giro temprano de la cabeza del bate, te quedas sobre la trayectoria del lanzamiento por más distancia y creas batazos fuertes de 26 a 30 grados (OK).'
   },
   'pit-003': {
     title: 'El peso se te queda atrás (Taiju ga ushiro ni nokoru)',
@@ -576,5 +576,300 @@ window.BD_TERMS_ES = {
       goal: 'Sin dudar ni un momento quién es el cortador y quién cubre la base, con una línea recta como trazada con una regla y voces claras. Eso es OK.'
     },
     diagramCaption: 'Un tiro desde el jardín derecho a home, con primera base entrando de cortador. Desde el jardín izquierdo o el callejón entre izquierdo y central, el campocorto entra de cortador en los tiros a tercera, y tercera base en los tiros a home. Las voces de quien cubre la base (“¡Derecha! ¡Izquierda!” y “¡Corta! ¡Déjala pasar!”) mantienen a todo el mundo en una sola línea recta.'
+  },
+  'pos-007': {
+    title: 'El respaldo cambia con los outs y los corredores (Autokaunto to ranna no umu de kawaru bakkuappu no gensoku)',
+    symptoms: ['Los tiros malos dejan avanzar de más a los corredores', 'No sabes cómo cambia el lugar a cubrir según los outs y los corredores', 'Los jardineros y el lanzador no saben a dónde correr'],
+    translation: 'En el momento en que sale el batazo, quien defiende corre a ponerse detrás de la base a la que va el tiro (primera, segunda, tercera o home), en la línea que sigue el tiro. El respaldo básico detrás de primera y de tercera se hace siempre, y el cuidado de la base que puede costar una carrera cambia según los corredores.',
+    why: [
+      '[Detrás de primera, siempre: corre el jardinero derecho] Quien corre detrás de un tiro a primera es el jardinero derecho, y si no hay corredores, el receptor también va hacia allá. En un rodado hacia el lado de primera, el lanzador cubre la primera base. El respaldo detrás de primera se hace siempre, sin importar la cuenta de outs.',
+      '[Con corredores, cuida también la base que puede costar una carrera] Por ejemplo, con un out y corredor en primera, el jardinero central corre detrás del tiro a segunda del doble play, y el jardinero derecho corre detrás del tiro a primera. Si hay corredor en tercera, el lanzador corre detrás del tiro a home.'
+    ],
+    misconception: 'Si solo aprendes los lugares básicos detrás de las bases (el jardinero derecho detrás de primera, el jardinero izquierdo detrás de tercera), en un sencillo al jardín derecho con corredor en segunda, el tiro a home puede desviarse y no haber nadie detrás. Haz el respaldo básico siempre y, además, ponte en la línea detrás de la base que, si el corredor avanza, cuesta una carrera.',
+    drill: {
+      name: 'Práctica de voces en 3 segundos: ¿a dónde corres a respaldar ahora?',
+      steps: [
+        'El entrenador o quien lleva la voz de capitán grita una situación: “¡Un out, corredor en primera, rodado al campocorto!” “¡Dos outs, corredor en segunda, rodado entre tercera y el campocorto!” “¡Un out, corredor en tercera, elevado al jardín central!”',
+        'Cada quien, si no le toca fildear la bola, señala y dice en voz alta en 3 segundos a dónde corre a respaldar (por ejemplo: jardinero derecho detrás de primera, lanzador detrás de home, jardinero izquierdo detrás de tercera).',
+        'Sobre todo los jardineros (izquierdo, central y derecho) y el lanzador crean el hábito, en cada lanzamiento, de imaginar a dónde rebotaría un tiro malo y dar el primer paso hacia allá.'
+      ],
+      reps: '10 situaciones al azar',
+      goal: 'En el momento en que ves los outs y los corredores, la base que te toca cubrir te viene sola a la mente. Las carreras en contra bajan mucho.'
+    },
+    diagramCaption: '[Lo básico del respaldo y cómo cambia] El jardinero derecho corre siempre detrás del tiro a primera. Con corredores, cuida también la línea detrás del tiro del doble play o del tiro a home.'
+  },
+  'pos-011': {
+    title: 'Cobertura y respaldo del jardinero izquierdo (Refuto no kaba to bakkuappu)',
+    symptoms: ['No sabes cómo se mueve el jardinero izquierdo para cubrir', 'No hay nadie cuando el tiro a tercera se desvía', 'El jardinero izquierdo no sabe a dónde correr'],
+    translation: 'Es el movimiento del jardinero izquierdo cuando no le toca fildear la bola: corre a ponerse detrás del tiro a tercera o detrás de la línea de foul de tercera.',
+    note: 'Para las reglas generales del respaldo, mira “El respaldo cambia con los outs y los corredores”.',
+    why: [
+      '[Detrás del tiro a tercera] Cuando viene un tiro a tercera (desde los jardines o desde el cuadro), el jardinero izquierdo corre detrás de tercera, en la línea que sigue el tiro, detrás de la línea de foul de tercera. Aunque el tiro se desvíe, si el jardinero izquierdo lo para, puede evitar que el corredor anote.',
+      '[Detrás de la bola por la línea de tercera] En una bola que pasa junto a tercera base, el jardinero izquierdo la persigue y decide desde antes a qué base tirar para parar al corredor en segunda o en tercera. En una bola que va a buscar tercera base, el jardinero izquierdo corre a cubrir detrás.',
+      '[El reparto con el jardinero central] En una bola al callejón entre izquierdo y central, primero corre detrás de quien la atrapa para respaldar la bola, y después corre detrás de la base a la que va el tiro. Si la atrapa el jardinero central, el jardinero izquierdo cubre el lado de tercera. Si la atrapa el jardinero izquierdo, el jardinero central corre detrás.',
+      '[Cuando el tiro va a primera] Detrás de un tiro a primera que se desvía, el trabajo es sobre todo del jardinero derecho (si no hay corredores, el receptor también va detrás de primera, y el lanzador cubre la primera base). El jardinero izquierdo se queda del lado de tercera, con atención por si un corredor avanza a tercera.'
+    ],
+    misconception: 'Aunque la bola salga hacia el lado derecho, el jardinero izquierdo no tiene que quedarse quieto. Su trabajo es cubrir el lado de tercera. Al revés, si sigue persiguiendo la bola cuando debería estar detrás del tiro a tercera, no hay nadie cuando el tiro se desvía.',
+    drill: {
+      name: 'Tarjetas de situación: ¿a dónde corre el jardinero izquierdo?',
+      steps: [
+        'Prepara tarjetas de situación con la dirección del batazo, el lugar de los corredores y la base a la que va el tiro.',
+        'Quien hace de jardinero izquierdo lee una tarjeta y dice en voz alta a dónde corre: “Detrás de tercera”, “Detrás de la línea de foul de tercera” o “Me quedo del lado de tercera”.',
+        'Quienes hacen de jardinero central y de tercera base también dicen su trabajo en voz alta, y revisan que los tres trabajos no se crucen.',
+        'Camina hasta el lugar de verdad y revisa si tu lugar está en la línea que sigue el tiro.'
+      ],
+      reps: '8 tarjetas de situación',
+      goal: 'Al ver el batazo y la base a la que va el tiro, el jardinero izquierdo decide el lugar a cubrir sin dudar. Eso es OK.'
+    },
+    diagramCaption: 'Cuando viene un tiro a tercera, el jardinero izquierdo corre detrás de tercera, en la línea que sigue el tiro. Si para un tiro desviado, puede evitar que el corredor anote.'
+  },
+  'pos-012': {
+    title: 'Primera base como cortador: tiros desde el callejón entre central y derecho y desde el jardín derecho (Fasuto no kattoman)',
+    symptoms: ['No sabes cómo entra primera base de cortador', 'Nadie entra de cortador en el tiro desde el callejón entre central y derecho', 'El tiro desde el jardín derecho no llega a home'],
+    translation: 'Cuando un tiro desde el callejón entre central y derecho o desde el jardín derecho va hacia home, primera base se pone en la línea recta entre el jardinero y home, y con la voz del receptor cambia entre “¡Corta!” (pararlo en el corte) y “¡Déjala pasar!” (dejarlo seguir hasta home).',
+    note: 'Para lo básico del cortador, mira “La jugada del cortador: cortarla o dejarla pasar” y “El sistema del cortador en línea recta: cortarla o dejarla pasar”.',
+    why: [
+      '[Cuándo entra primera base] En los tiros a home desde el callejón entre central y derecho o desde el jardín derecho, primera base entra de cortador muchas veces. Segunda base cubre segunda o corre detrás del cortador, así que con primera base en la línea también se cuida que el bateador-corredor no avance a segunda.',
+      '[Párate en la línea recta] Primera base se para en la línea recta entre el jardinero y home y levanta las dos manos para que el jardinero vea dónde está. Ajusta la línea con las voces del receptor: “¡Derecha!” “¡Izquierda!” Si te acercas demasiado al jardinero, el cortador ya no sirve, así que guarda la distancia.',
+      '[Cortarla o dejarla pasar lo decide la voz del receptor] Primera base no ve bien dónde va el corredor, así que la decisión sigue la voz del receptor. Con “¡Déjala pasar!”, se quita del camino y deja pasar la bola. Con “¡Corta!”, la atrapa y tira a la base siguiente, como segunda.',
+      '[El reparto con la primera base] Cuando primera base entra de cortador, la primera base queda libre (muchas veces entra segunda base). Compártelo con todo el equipo desde antes: este trabajo es para parar al corredor en home, no para sacar el out en primera.'
+    ],
+    misconception: 'Primera base no siempre tiene que estar junto a la primera base. Cuando viene un tiro a home, su trabajo es entrar de cortador. Al revés, si deja la base en una jugada de out en primera, ese out se pierde. Decide el trabajo según la situación, desde antes.',
+    drill: {
+      name: 'Tarjetas de situación: ¿primera base va de cortador o a la base?',
+      steps: [
+        'Prepara tarjetas de situación con la dirección del batazo, el lugar de los corredores y la base a la que va el tiro.',
+        'Quien hace de primera base lee una tarjeta y decide en voz alta: “Entro de cortador” o “Cubro la primera base”.',
+        'En la situación de cortador, camina hasta la línea recta entre quien hace de jardinero y home, y levanta las dos manos para mostrar tu lugar.',
+        'Quien hace de receptor grita “¡Corta!” o “¡Déjala pasar!”, y quien hace de primera base cambia entre quitarse del camino y prepararse para atrapar.'
+      ],
+      reps: '8 tarjetas de situación',
+      goal: 'Al ver la situación, primera base decide su trabajo, se para en la línea y reacciona a la voz del receptor. Eso es OK.'
+    },
+    diagramCaption: 'Primera base entra en la línea del tiro del jardinero derecho a home, y cortarla o dejarla pasar sigue la voz del receptor. Segunda base entra en la primera base que queda libre.'
+  },
+  'pos-013': {
+    title: 'Cobertura del campocorto: segunda, tercera y cortador (Shoto no kaba)',
+    symptoms: ['No sabes cómo se mueve el campocorto para cubrir', 'No sabes quién cubre la segunda base', 'Nadie entra de cortador en el tiro desde el callejón entre izquierdo y central'],
+    translation: 'Cuando al campocorto no le toca fildear la bola, cambia según la dirección del batazo y los corredores: cubrir la segunda base, cubrir la tercera base, o entrar de cortador en el tiro desde el callejón entre izquierdo y central o desde el jardín izquierdo hacia tercera.',
+    note: 'Para las reglas generales de cómo se mueve el cuadro, mira “Los jugadores de cuadro se mueven a la vez”.',
+    why: [
+      '[Cubrir segunda] En un rodado hacia el lado de primera, o cuando segunda base persigue la bola, el campocorto entra a la segunda base. En la situación de doble play, decide el reparto con segunda base antes del lanzamiento.',
+      '[Cubrir tercera] Cuando tercera base persigue la bola, o sale hacia adelante para fildear un toque, el campocorto corre hasta la tercera base. Así no falta quien reciba el tiro a tercera.',
+      '[Cortador] En un tiro desde el callejón entre izquierdo y central o desde el jardín izquierdo hacia tercera, el campocorto se pone en la línea recta entre el jardinero y tercera. En un tiro a home desde el jardín izquierdo o el callejón entre izquierdo y central, tercera base entra de cortador muchas veces y el campocorto cubre la tercera base que queda libre. Las reglas de tu equipo pueden cambiar esto. Revísalo antes. Cortarla o dejarla pasar sigue la voz de tercera base o del receptor, que ven lo de atrás.',
+      '[El reparto con segunda base] Quién entra a segunda, el campocorto o segunda base, lo decide la dirección del batazo. Di tu trabajo en voz alta, para que no corran los dos a segunda ni se alejen los dos.'
+    ],
+    misconception: 'El trabajo del campocorto no es solo perseguir las bolas entre tercera y el campocorto. Cuando la bola sale hacia el otro lado, su trabajo es cubrir segunda o entrar de cortador. Al revés, si el campocorto también persigue la bola cuando tercera base salió hacia adelante, la tercera base queda libre.',
+    drill: {
+      name: 'Tarjetas de situación: ¿a dónde entra el campocorto?',
+      steps: [
+        'Prepara tarjetas de situación con la dirección del batazo, el lugar de los corredores y la base a la que va el tiro.',
+        'Quien hace de campocorto lee una tarjeta y dice en voz alta a dónde entra: “Cubrir segunda”, “Cubrir tercera” o “Cortador”.',
+        'Quienes hacen de segunda base y de tercera base también dicen su trabajo en voz alta, y revisan que los trabajos no se crucen.',
+        'Camina hasta el lugar de verdad y revisa si tu lugar está en la base o en la línea recta.'
+      ],
+      reps: '8 tarjetas de situación',
+      goal: 'Al ver el batazo y los corredores, el campocorto decide el lugar a cubrir sin dudar. Eso es OK.'
+    },
+    diagramCaption: 'El campocorto entra en la línea del tiro del jardinero izquierdo a tercera. Cortarla o dejarla pasar sigue la voz de tercera base o del receptor.'
+  },
+  'pos-014': {
+    title: 'Segunda base cubre: segunda, primera y cortador (Sekando no kaba)',
+    symptoms: ['No sabes cómo se mueve segunda base para cubrir', 'No sabes quién cubre la segunda base', 'Nadie entra de cortador en el tiro desde el callejón entre central y derecho'],
+    translation: 'Cuando a segunda base no le toca fildear la bola, cambia según la dirección del batazo y los corredores: cubrir la segunda base, cubrir la primera base, o entrar de cortador o en el tiro de relevo en un tiro desde el callejón entre central y derecho o desde el jardín derecho hacia segunda o tercera.',
+    note: 'Para el trabajo del campocorto, mira “Cobertura del campocorto: segunda, tercera y cortador”. Para las reglas generales de cómo se mueve el cuadro, mira “Los jugadores de cuadro se mueven a la vez”.',
+    why: [
+      '[Cubrir segunda] En un rodado hacia el lado de tercera, o cuando el campocorto persigue la bola, segunda base entra a la segunda base. En la situación de robo, decide antes del lanzamiento quién recibe el tiro del receptor.',
+      '[Cubrir primera] Cuando primera base persigue la bola, o entra de cortador en un tiro a home, segunda base puede correr hasta la primera base que queda libre. Así se cuida el avance del bateador-corredor.',
+      '[Cortador y tiro de relevo] En un extrabase al callejón entre central y derecho o al jardín derecho, segunda base se mete lejos en los jardines y entra en el tiro de relevo. En un sencillo, al tirar a tercera, el campocorto entra de cortador muchas veces. Las reglas de tu equipo pueden cambiar esto. Revísalo antes.',
+      '[El reparto con el campocorto] Quién entra a segunda lo decide la dirección del batazo. Di tu trabajo en voz alta, para que no corran los dos a segunda ni se alejen los dos.'
+    ],
+    misconception: 'El trabajo de segunda base no es solo perseguir las bolas entre primera y segunda. Cuando la bola sale hacia el otro lado, su trabajo es cubrir segunda o entrar de cortador. Al revés, si segunda base también persigue la bola cuando primera base salió hacia adelante, la primera base puede quedar libre.',
+    drill: {
+      name: 'Tarjetas de situación: ¿a dónde entra segunda base?',
+      steps: [
+        'Prepara tarjetas de situación con la dirección del batazo, el lugar de los corredores y la base a la que va el tiro.',
+        'Quien hace de segunda base lee una tarjeta y dice en voz alta a dónde entra: “Cubrir segunda”, “Cubrir primera” o “Cortador”.',
+        'Quienes hacen de campocorto y de primera base también dicen su trabajo en voz alta, y revisan que los trabajos no se crucen.',
+        'Camina hasta el lugar de verdad y revisa si tu lugar está en la base o en la línea recta.'
+      ],
+      reps: '8 tarjetas de situación',
+      goal: 'Al ver el batazo y los corredores, segunda base decide el lugar a cubrir sin dudar. Eso es OK.'
+    },
+    diagramCaption: 'Cuando el campocorto persigue un rodado hacia el lado de tercera, segunda base entra a la segunda base. Di en voz alta quién entra.'
+  },
+  'pos-015': {
+    title: 'Cobertura y respaldo del jardinero derecho (Raito no kaba to bakkuappu)',
+    symptoms: ['No sabes cómo se mueve el jardinero derecho para cubrir', 'No hay nadie cuando el tiro a primera se desvía', 'El jardinero derecho no sabe a dónde correr'],
+    translation: 'Es el movimiento del jardinero derecho cuando no le toca fildear la bola: corre a ponerse detrás del tiro a primera o detrás de la línea de foul de primera.',
+    note: 'Para las reglas generales del respaldo, mira “El respaldo cambia con los outs y los corredores”. Para el trabajo del jardinero izquierdo, mira “Cobertura y respaldo del jardinero izquierdo”.',
+    why: [
+      '[Detrás del tiro a primera] Cuando viene un tiro desde el cuadro a primera, el jardinero derecho corre detrás de primera, en la línea que sigue el tiro, detrás de la línea de foul de primera. Aunque el tiro se desvíe, si el jardinero derecho lo para, puede evitar que el bateador-corredor avance a segunda. Hazlo siempre, sin importar la cuenta de outs.',
+      '[Detrás de la bola por la línea de primera] En una bola que pasa junto a primera base, el jardinero derecho la persigue y decide desde antes a qué base tirar para parar al corredor. En una bola que va a buscar primera base, el jardinero derecho corre a cubrir detrás.',
+      '[El reparto con el jardinero central] En una bola al callejón entre central y derecho, primero corre detrás de quien la atrapa para respaldar la bola, y después corre detrás de la base a la que va el tiro. Si la atrapa el jardinero central, el jardinero derecho cubre el lado de primera. Si la atrapa el jardinero derecho, el jardinero central corre detrás.',
+      '[Cuando el tiro va a home] Al tirar a home desde el jardín derecho, primera base entra de cortador muchas veces. El jardinero derecho busca un tiro bajo y recto, y cortarla o dejarla pasar sigue la voz del receptor.'
+    ],
+    misconception: 'Aunque la bola salga hacia el lado izquierdo, el jardinero derecho no tiene que quedarse quieto. Su trabajo es cubrir el lado de primera. Al revés, si sigue persiguiendo la bola cuando debería estar detrás del tiro a primera, no hay nadie cuando el tiro se desvía.',
+    drill: {
+      name: 'Tarjetas de situación: ¿a dónde corre el jardinero derecho?',
+      steps: [
+        'Prepara tarjetas de situación con la dirección del batazo, el lugar de los corredores y la base a la que va el tiro.',
+        'Quien hace de jardinero derecho lee una tarjeta y dice en voz alta a dónde se mueve: “Detrás de primera”, “Detrás de la línea de foul de primera” o “Tirar a home”.',
+        'Quienes hacen de jardinero central y de primera base también dicen su trabajo en voz alta, y revisan que los trabajos no se crucen.',
+        'Camina hasta el lugar de verdad y revisa si tu lugar está en la línea que sigue el tiro.'
+      ],
+      reps: '8 tarjetas de situación',
+      goal: 'Al ver el batazo y la base a la que va el tiro, el jardinero derecho decide el lugar a cubrir sin dudar. Eso es OK.'
+    },
+    diagramCaption: 'Cuando viene un tiro desde el cuadro a primera, el jardinero derecho corre detrás de primera, en la línea que sigue el tiro. Hazlo siempre, sin importar la cuenta de outs.'
+  },
+  'pos-016': {
+    title: 'La cobertura del jardinero central y el trabajo en equipo en los jardines (Senta no kaba to gaiya no renkei)',
+    symptoms: ['No sabes cómo cubre el jardinero central', 'Los jardineros casi chocan en los callejones', 'No hay nadie cuando un tiro a segunda base se desvía'],
+    translation: 'El jardinero central corre detrás de los jardineros de los dos lados, se pone detrás del tiro a segunda base para respaldar y, con su voz, iguala la profundidad de todos los jardines y decide quién atrapa la bola.',
+    note: 'Para el trabajo del jardinero izquierdo y del jardinero derecho, mira “Cobertura y respaldo del jardinero izquierdo” y “Cobertura y respaldo del jardinero derecho”.',
+    why: [
+      '[Corre detrás de los dos lados] En una bola al callejón entre izquierdo y central o al callejón entre central y derecho, corre detrás de quien la atrapa y frena el avance siguiente si la bola se pasa. Cuando la atrapas tú, canta la bola temprano y fuerte para avisar que es tuya.',
+      '[Detrás del tiro a segunda base] Cuando la bola va a segunda base en un robo o en un tiro desde el cuadro, el jardinero central se mueve a la extensión de la línea del tiro, detrás de segunda. Si frena un tiro desviado, puede evitar que el corredor avance a tercera.',
+      '[Iguala la profundidad] Si el jardinero izquierdo, el central y el derecho están a profundidades distintas, las bolas se pasan más fácil por los callejones. El jardinero central mira hacia los dos lados y, con su voz, iguala la profundidad según el bateador y la situación.',
+      '[Decidan quién la atrapa, con la voz] Si dos jardineros persiguen la misma bola, pueden chocar. Quien la atrapa la canta fuerte, y la otra persona corre a cubrir detrás.'
+    ],
+    misconception: 'El jardinero central no solo persigue las bolas que van al centro. Cubrir detrás de los dos lados, respaldar detrás del tiro a segunda base y ajustar la profundidad también son su trabajo. Al revés, si trata de atrapar todas las bolas, su trabajo se cruza con el de los jardineros de los lados.',
+    drill: {
+      name: 'Tarjetas de situación: ¿hacia dónde corre el jardinero central?',
+      steps: [
+        'Prepara tarjetas de situación con la dirección del batazo, el lugar de los corredores y la base a la que va el tiro.',
+        'La persona que hace de jardinero central lee una tarjeta y dice en voz alta una de estas opciones: “Detrás del izquierdo”, “Detrás del derecho”, “Detrás de segunda” o “La atrapo yo”.',
+        'Las personas que hacen de jardinero izquierdo y derecho también dicen su trabajo en voz alta y revisan que los trabajos no se crucen.',
+        'Camina hasta el lugar de verdad y revisa si estás en la extensión de la línea del tiro o detrás de la bola.'
+      ],
+      reps: '8 tarjetas de situación',
+      goal: 'Al ver el batazo y la base a la que va el tiro, el jardinero central decide sin dudar dónde cubrir y quién atrapa la bola. Eso es OK.'
+    },
+    diagramCaption: 'Cuando el tiro va del receptor a segunda base, el jardinero central se mueve detrás de segunda, en la extensión de la línea del tiro. Si frena un tiro desviado, puede evitar que el corredor avance a tercera.'
+  },
+  'pos-017': {
+    title: 'El lanzador cubre la primera base (Toshu no ichirui besu kaba)',
+    symptoms: ['En un rodado hacia el lado de primera, el lanzador no sabe hacia dónde correr', 'Primera base persigue la bola y la primera base queda libre', 'El lanzador no puede recibir el tiro en primera mientras corre'],
+    translation: 'En un rodado hacia el lado de primera, cuando primera base persigue la bola y la primera base queda libre, el lanzador corre a la primera base y recibe el tiro.',
+    note: 'Para las reglas generales del cuadro en conjunto, mira “Los jugadores de cuadro se mueven a la vez”. Para el respaldo detrás del tiro a primera, mira también “Cobertura y respaldo del jardinero derecho”.',
+    why: [
+      '[Sal corriendo con el batazo] Cuando un rodado va hacia el lado de primera, el lanzador no espera a ver si primera base lo fildea. Primero sale corriendo hacia primera. Si llega tarde, no hay nadie para recibir el tiro.',
+      '[Decide el camino para correr] No corras derecho hacia la primera base. Corre hacia un punto de la línea de primera del lado de home, de 3 a 4 metros antes de la base. En los últimos pasos, corre pegado a la línea de primera y recibe el tiro mientras corres.',
+      '[Recibe el tiro y después pisa la base] Al recibir el tiro, pisa la esquina interna de la base (el lado de terreno bueno) y sigue de largo hacia el lado del cuadro (el lado de terreno bueno). No salgas hacia el lado por donde viene el bateador-corredor. No te pares sobre la base.',
+      '[Habla con primera base] Cuando primera base puede volver a la base sin ayuda, el lanzador no se mete a la fuerza: se pone detrás del tiro o se prepara para el avance siguiente. Digan en voz alta quién cubre la base.'
+    ],
+    misconception: 'El lanzador no se queda mirando desde la placa después de lanzar. En un rodado hacia el lado derecho, cubrir la primera base es su trabajo. Al revés, si el lanzador también entra a la base cuando primera base ya está ahí, los trabajos se cruzan.',
+    drill: {
+      name: 'Revisar el camino: rodado al lado derecho y cubrir primera',
+      steps: [
+        'Las personas que hacen de lanzador y de primera base toman sus lugares, imaginando un rodado hacia el lado de primera.',
+        'Cuando la persona que hace de primera base se mueve a perseguir la bola, la que hace de lanzador corre hacia la línea de primera del lado de home.',
+        'Corre hacia la línea de primera del lado de home, termina corriendo pegado a la línea en posición de recibir, pisa la esquina interna de la base y sal hacia el lado del cuadro.',
+        'Revisa también la decisión de no entrar, cuando la persona que hace de primera base puede volver a la base.'
+      ],
+      reps: '6 veces, caminando y trotando suave',
+      goal: 'Sal corriendo con el batazo, recibe el tiro mientras corres, pisa la esquina interna de la base y sal hacia el lado del cuadro. Eso es OK.'
+    },
+    diagramCaption: 'El lanzador corre hacia la línea de primera del lado de home, termina pegado a la línea, pisa la esquina interna de la base y sal hacia el lado del cuadro. Primera base persigue la bola.'
+  },
+  'pos-021': {
+    title: 'La cobertura de tercera base: tercera, cortador a home y después del toque (Sado no kaba)',
+    symptoms: ['No sabes cómo cubre tercera base', 'Nadie entra de cortador en el tiro de regreso desde el callejón entre izquierdo y central', 'La tercera base queda libre después de una jugada de toque'],
+    translation: 'Cuando tercera base no es quien fildea la bola, cambia según la situación: entra de cortador en el tiro de regreso a home desde el jardín izquierdo o el callejón entre izquierdo y central, cubre la tercera base y se prepara para el hueco de tercera después de salir al frente por un toque.',
+    note: 'Para el lado del campocorto en este reparto, mira también “Cobertura del campocorto: segunda, tercera y cortador”.',
+    why: [
+      '[Cortador en el tiro de regreso a home] Cuando el tiro de regreso a home viene del jardín izquierdo o del callejón entre izquierdo y central, tercera base se pone en la línea recta entre el jardinero y home. El campocorto cubre la tercera base que queda libre. Desde el jardín central, el callejón entre central y derecho o el jardín derecho, primera base suele entrar de cortador, y en ese caso tercera base se queda en tercera. Las reglas de tu equipo pueden cambiar esto, así que revísenlo antes. Cortarla o dejarla pasar sigue la voz del receptor.',
+      '[Cuando el tiro de regreso va a tercera] Cuando el tiro de regreso a tercera viene del jardín izquierdo o del callejón entre izquierdo y central, el campocorto entra de cortador y tercera base lo recibe en la tercera base. Entra a la base un poco antes de que llegue el tiro, ponte del lado del cuadro de la base (el lado de terreno bueno) y no bloquees el camino del corredor.',
+      '[Después de salir al frente por un toque] Cuando tercera base sale al frente a fildear un toque, la tercera base queda libre. Si el corredor de segunda va a avanzar a tercera, el campocorto suele cubrir tercera. Si ningún corredor va a tercera, el campocorto cubre segunda. Quién cubre tercera depende de los corredores y de la forma de defender, así que revisa antes las reglas de tu equipo.',
+      '[Muévete en pareja con el campocorto] En el tiro a home, tercera base entra de cortador y el campocorto cubre tercera. En el tiro a tercera, el campocorto entra de cortador y tercera base cubre tercera. Trabajan en pareja. Digan su trabajo en voz alta para que no entren los dos de cortador ni se queden los dos en la base.'
+    ],
+    misconception: 'Tercera base no siempre se queda en la tercera base. En el tiro de regreso a home desde el jardín izquierdo o el callejón entre izquierdo y central, entrar de cortador es su trabajo. Al revés, si tercera base también sale de cortador cuando el tiro viene a tercera, la tercera base queda libre. Decidan primero el trabajo según la base a la que va el tiro.',
+    drill: {
+      name: 'Tarjetas de situación: ¿hacia dónde entra tercera base?',
+      steps: [
+        'Prepara tarjetas de situación con la dirección del batazo, el lugar de los corredores y la base a la que va el tiro de regreso.',
+        'La persona que hace de tercera base lee una tarjeta y dice en voz alta una de estas opciones: “Cortador a home”, “La tercera base” o “Volver después del toque”.',
+        'La persona que hace de campocorto también dice su trabajo en voz alta y revisan que los trabajos no se crucen.',
+        'Camina hasta el lugar de verdad y revisa si estás en la línea recta o del lado del cuadro de la base.'
+      ],
+      reps: '8 tarjetas de situación',
+      goal: 'Al ver la base a la que va el tiro y a los corredores, tercera base y el campocorto deciden sus trabajos en pareja. Eso es OK.'
+    },
+    diagramCaption: 'Tercera base se pone en la línea del tiro de regreso del jardinero izquierdo a home, y el campocorto cubre la tercera base que queda libre. Cortarla o dejarla pasar sigue la voz del receptor.'
+  },
+  'pos-022': {
+    title: 'La cobertura y el respaldo del receptor (Kyatcha no kaba to bakkuappu)',
+    symptoms: ['No sabes cómo cubre el receptor', 'No hay nadie cuando un tiro a primera base se desvía', 'Con corredores en base, el receptor deja home libre'],
+    translation: 'El receptor cambia según la situación: en un rodado al cuadro sin corredores, corre detrás de primera; con corredores en base, no deja home libre; y cuando la tercera base queda libre, a veces cubre tercera.',
+    note: 'Para las reglas generales del respaldo, mira también “El respaldo cambia con los outs y los corredores”. Para el lado del jardinero derecho en este reparto, mira “Cobertura y respaldo del jardinero derecho”.',
+    why: [
+      '[Sin corredores: detrás de primera] Cuando el tiro va a primera en un rodado al cuadro, el jardinero derecho corre detrás de primera y, si no hay corredores, el receptor también se pone detrás de primera. Si frenan un tiro desviado, pueden evitar que el bateador-corredor avance a segunda. El receptor se quita la máscara y corre, para poder ver la bola y al corredor. En un rodado hacia el lado de primera, el lanzador cubre la primera base.',
+      '[Con corredores: no dejes home libre] Cuando un corredor de segunda o de tercera puede buscar anotar, el receptor se queda en home, recibe el tiro de regreso y dice con la voz si hay que cortarla o dejarla pasar. Si el receptor corre detrás de primera, home queda libre. El lanzador se pone detrás del tiro a home para respaldar.',
+      '[Cuando la tercera base queda libre] Cuando tercera base salió al frente, por un toque u otra jugada, y la tercera base queda libre mientras un corredor avanza a tercera, el receptor a veces cubre tercera. Quién entra depende del reparto con el campocorto. Las reglas de tu equipo pueden cambiar esto. Revísenlo antes, y no cubras tercera cuando un corredor viene hacia home.',
+      '[Di tu trabajo en voz alta] El receptor está en un lugar desde donde se ve todo el campo, así que di tu trabajo en voz alta. Decir “Voy detrás de primera” o “Me quedo en home” evita que tu trabajo se cruce con el del jardinero derecho y el del lanzador.'
+    ],
+    misconception: 'El receptor no siempre se queda en home. En un rodado al cuadro sin corredores, correr detrás de primera es su trabajo. Al revés, si deja home cuando un corredor puede buscar anotar, no queda nadie para recibir el tiro de regreso. Cambia según haya corredores o no.',
+    drill: {
+      name: 'Tarjetas de situación: ¿hacia dónde corre el receptor?',
+      steps: [
+        'Prepara tarjetas de situación con el lugar de los corredores, la cuenta de outs y la dirección del batazo.',
+        'La persona que hace de receptor lee una tarjeta y dice en voz alta una de estas opciones: “Detrás de primera”, “Me quedo en home” o “Cubro tercera”.',
+        'Las personas que hacen de jardinero derecho y de lanzador también dicen su trabajo en voz alta y revisan que los trabajos no se crucen.',
+        'Camina hasta el lugar de verdad y revisa si estás en la extensión de la línea del tiro.'
+      ],
+      reps: '8 tarjetas de situación',
+      goal: 'Al ver si hay corredores o no, el receptor decide su trabajo sin dudar y lo dice en voz alta. Eso es OK.'
+    },
+    diagramCaption: 'En un rodado al cuadro sin corredores, el jardinero derecho y el receptor se ponen en la extensión de la línea del tiro del campocorto a primera, detrás de la base. El receptor se quita la máscara y corre.'
+  },
+  'fld-019': {
+    title: 'Cómo atrapar elevados en los jardines (Gaiya no furai no torikata)',
+    symptoms: ['Tu primer paso llega tarde en un elevado a los jardines', 'Retrocedes de frente y se te cae el elevado', 'Los jardineros cantan la bola a la vez y casi chocan'],
+    translation: 'En un elevado a los jardines, gira con un primer paso que abre tu cuerpo hacia la bola (drop step, el paso de caída), no retrocedas de frente y corre derecho al punto donde va a caer la bola para atraparla. En una bola lejana, aparta la vista una vez, corre y vuelve a buscar la bola al final.',
+    note: 'Para la cobertura del jardinero central y el trabajo con la voz, mira “La cobertura del jardinero central y el trabajo en equipo en los jardines”.',
+    why: [
+      '[Abre tu cuerpo con el primer paso] En una bola sobre tu cabeza o detrás de ti, echa hacia atrás el pie del lado hacia donde va la bola y abre tu cuerpo (drop step), ponte de lado y sal corriendo. Retroceder de frente es lento, y los pies se te pueden enredar y hacerte caer. En una bola al frente, corre derecho hacia adelante.',
+      '[En una bola lejana, aparta la vista] Cuando el punto de caída está lejos, no sigas mirando la bola caminando de lado. Aparta la vista una vez y corre derecho hacia donde va a caer. Al acercarte, vuelve a buscar la bola y ajusta tu lugar en los últimos pasos. Antes de apartar la vista, calcula la dirección y la distancia.',
+      '[Decidan quién la atrapa, con la voz] Quien la atrapa la canta temprano y fuerte. Cuando se escucha esa voz, la otra persona cede y corre a cubrir detrás. Si las dos entran sin escuchar ninguna voz, pueden chocar. Decídanlo en equipo, por ejemplo: en una bola en duda, la voz del jardinero central va primero.',
+      '[La cerca y las demás personas que defienden] En una bola detrás de ti, avísense con la voz la distancia hasta la cerca. Cerca de la cerca, revisa la distancia con una mano y no entres a la fuerza. En una bola que no puedes atrapar, cambia a cubrir detrás y al tiro de regreso, y frena las bases extra.'
+    ],
+    misconception: 'No apartar nunca la vista de la bola no siempre es lo correcto. Si miras una bola lejana mientras retrocedes de frente, no llegas al punto de caída. Al revés, si apartas la vista en una bola cercana, la pierdes. Usa cada forma según la distancia.',
+    drill: {
+      name: 'Revisar el primer paso y la carrera al punto de caída',
+      steps: [
+        'Los jardineros se ponen en posición de listo y la persona que entrena dice la dirección del batazo: “Derecha y atrás”, “Izquierda y atrás” o “Al frente”.',
+        'Abre tu cuerpo con el drop step y trota suave hacia una señal (un cono) en el punto de caída.',
+        'Justo antes de la señal, vuelve a buscar una bola que la persona que entrena te tira suave y ponte en posición de atraparla.',
+        'En pareja, revisa también el movimiento en que quien la atrapa canta la bola y quien cede corre a cubrir detrás.'
+      ],
+      reps: '3 veces en cada dirección',
+      goal: 'No retrocedas de frente. Con un primer paso que abre tu cuerpo, corre derecho al punto de caída. Eso es OK.'
+    },
+    diagramCaption: 'Visto desde arriba. Retroceder de frente hace difícil llegar al punto de caída. Gira con un primer paso que abre tu cuerpo y corre derecho a donde va a caer la bola.'
+  },
+  'fld-020': {
+    title: 'El tiro de regreso desde los jardines con crow hop (Gaiya no henkyu)',
+    symptoms: ['Tu impulso no llega al tiro desde los jardines', 'Te paras después de atraparla y luego tiras, y el tiro de regreso llega tarde', 'Los tiros altos, en arco, no pasan por el cortador'],
+    translation: 'Después de atrapar la bola en los jardines, usa un salto pequeño que lleva tu pie de atrás (el pie del lado de tirar) hacia adelante (crow hop, el salto antes de tirar) para llevar el impulso de tu carrera al tiro sin pararte. Tira bajo y fuerte, por el cortador.',
+    note: 'Para la línea recta del cortador y cortarla o dejarla pasar, mira “El sistema del cortador en línea recta: cortarla o dejarla pasar” y “La jugada del cortador: cortarla o dejarla pasar”.',
+    why: [
+      '[No frenes tu impulso] Sigue avanzando con la atrapada y, con un salto pequeño que lleva tu pie de atrás (el pie del lado de tirar) hacia adelante, alinea tu cuerpo con el blanco. Pararte y tirar de nuevo pierde tiempo e impulso. No hace falta saltar grande. Hazlo pequeño y bajo.',
+      '[Tira bajo, por el cortador] No tires alto, en arco. Haz un tiro bajo que pase sobre la cabeza del cortador. Una altura en la que el cortador puede elegir cortarla o dejarla pasar es la medida. El blanco es la línea recta del cortador, más que la base misma.',
+      '[Primero la precisión] En el béisbol juvenil, devolver la bola con precisión al cortador va antes que tirar lejos. Forzar un tiro directo a una distancia que no alcanzas lo desvía y deja avanzar a los corredores. Conecta con seguridad con el cortador cercano.',
+      '[Mira a dónde vas a tirar antes de atraparla] Si antes de atraparla miras a dónde vas a tirar y dónde está el cortador, la dirección del crow hop ya queda decidida. Buscarlo después de atraparla frena el salto. Cortarla o dejarla pasar sigue la voz del receptor o de quien cubre la base.'
+    ],
+    misconception: 'El crow hop no es saltar grande para ganar impulso. Es un salto pequeño que alinea tus pies y la dirección de tu cuerpo. Al revés, tirar con toda tu fuerza solo con el impulso puede fallar al cortador y desviarse.',
+    drill: {
+      name: 'Revisar: atrapar, salto pequeño y tirar al cortador',
+      steps: [
+        'Atrapa una bola que te ruedan o te tiran suave desde una distancia corta.',
+        'Con un salto pequeño que lleva tu pie de atrás hacia adelante, alinea tu cuerpo con el blanco (la persona que hace de cortador).',
+        'Tira suave y bajo, a la altura del pecho de la persona que hace de cortador.',
+        'Mantén la distancia corta y revisa que el movimiento de atrapar a tirar nunca se pare.'
+      ],
+      reps: '6 veces',
+      goal: 'No frenes tu impulso y devuelve la bola con precisión a la altura del pecho de la persona que hace de cortador. Eso es OK.'
+    }
   }
 };

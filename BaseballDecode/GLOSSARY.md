@@ -276,6 +276,28 @@
 | 目標ベース | target base | base buscada | |
 | 左中間・右中間（分けて言うとき） | left-center / right-center gap | callejón entre izquierdo y central / callejón entre central y derecho | |
 
+## 3回目の12語で決めた言葉
+
+| 日本語 | English | Español | メモ |
+|---|---|---|---|
+| 場面カード | situation cards | tarjetas de situación | ドリルで繰り返し出る |
+| アウトカウント | out count | cuenta de outs | 1アウト un out、2アウト dos outs |
+| 送球の延長線上 | on the line behind the throw | en la extensión de la línea del tiro | バックアップの位置 |
+| 三塁線 | third-base line | línea de foul de tercera | 一塁線は línea de primera |
+| 失点 | runs allowed | carreras en contra / costar una carrera | |
+| （役の人）〜役 | the player in the ~ role | quien hace de ~ | 男女どちらにも読める形 |
+| キャプテン | captain | quien lleva la voz de capitán | 要確認（capitán / capitana を避けた形） |
+| カバー（名詞） | cover | cobertura | 動詞は cubrir la base |
+| 返球 | throw in / throw back | tiro de regreso | |
+| 声を出す（捕る担当） | call for the ball | cantar la bola | |
+| フェアの側 | fair side | lado de terreno bueno | |
+| マスク（捕手） | mask | máscara del receptor | |
+| ドロップステップ | drop step | drop step (paso de caída) | |
+| 落下点 | landing spot | punto de caída | |
+| フェンス | fence | cerca | |
+| コーン | cone | cono | |
+| 目を切る | take your eyes off the ball | apartar la vista (de la bola) | |
+
 ## 画面・図で決めた言葉
 
 | 日本語 | English | Español | メモ |
