@@ -624,17 +624,17 @@ window.BD_TERMS_ES = {
     diagramCaption: 'Cuando viene un tiro a tercera, el jardinero izquierdo corre detrás de tercera, en la línea que sigue el tiro. Si para un tiro desviado, puede evitar que el corredor anote.'
   },
   'pos-012': {
-    title: 'Primera base como cortador: tiros desde el callejón entre central y derecho y desde el jardín derecho (Fasuto no kattoman)',
+    title: 'Primera base como cortador: tiros desde el jardín central, el callejón entre central y derecho y el jardín derecho (Fasuto no kattoman)',
     symptoms: ['No sabes cómo entra primera base de cortador', 'Nadie entra de cortador en el tiro desde el callejón entre central y derecho', 'El tiro desde el jardín derecho no llega a home'],
-    translation: 'Cuando un tiro desde el callejón entre central y derecho o desde el jardín derecho va hacia home, primera base se pone en la línea recta entre el jardinero y home, y con la voz del receptor cambia entre “¡Corta!” (pararlo en el corte) y “¡Déjala pasar!” (dejarlo seguir hasta home).',
+    translation: 'Cuando un tiro desde el jardín central, el callejón entre central y derecho o el jardín derecho va hacia home, primera base se pone en la línea recta entre el jardinero y home, y con la voz del receptor cambia entre “¡Corta!” (pararlo en el corte) y “¡Déjala pasar!” (dejarlo seguir hasta home).',
     note: 'Para lo básico del cortador, mira “La jugada del cortador: cortarla o dejarla pasar” y “El sistema del cortador en línea recta: cortarla o dejarla pasar”.',
     why: [
-      '[Cuándo entra primera base] En los tiros a home desde el callejón entre central y derecho o desde el jardín derecho, primera base entra de cortador muchas veces. Segunda base cubre segunda o corre detrás del cortador, así que con primera base en la línea también se cuida que el bateador-corredor no avance a segunda.',
+      '[Cuándo entra primera base] En los tiros a home desde el jardín central, el callejón entre central y derecho o el jardín derecho, primera base entra de cortador muchas veces. Segunda base cubre segunda o corre detrás del cortador, así que con primera base en la línea también se cuida que el bateador-corredor no avance a segunda.',
       '[Párate en la línea recta] Primera base se para en la línea recta entre el jardinero y home y levanta las dos manos para que el jardinero vea dónde está. Ajusta la línea con las voces del receptor: “¡Derecha!” “¡Izquierda!” Si te acercas demasiado al jardinero, el cortador ya no sirve, así que guarda la distancia.',
       '[Cortarla o dejarla pasar lo decide la voz del receptor] Primera base no ve bien dónde va el corredor, así que la decisión sigue la voz del receptor. Con “¡Déjala pasar!”, se quita del camino y deja pasar la bola. Con “¡Corta!”, la atrapa y tira a la base siguiente, como segunda.',
       '[El reparto con la primera base] Cuando primera base entra de cortador, la primera base queda libre (muchas veces entra segunda base). Compártelo con todo el equipo desde antes: este trabajo es para parar al corredor en home, no para sacar el out en primera.'
     ],
-    misconception: 'Primera base no siempre tiene que estar junto a la primera base. Cuando viene un tiro a home desde el callejón entre central y derecho o desde el jardín derecho, su trabajo es entrar de cortador. Al revés, si deja la base en una jugada de out en primera, ese out se pierde. Decide el trabajo según la situación, desde antes.',
+    misconception: 'Primera base no siempre tiene que estar junto a la primera base. Cuando viene un tiro a home desde el jardín central, el callejón entre central y derecho o el jardín derecho, su trabajo es entrar de cortador. Al revés, si deja la base en una jugada de out en primera, ese out se pierde. Decide el trabajo según la situación, desde antes.',
     drill: {
       name: 'Tarjetas de situación: ¿primera base va de cortador o a la base?',
       steps: [

@@ -623,17 +623,17 @@ window.BD_TERMS_EN = {
     diagramCaption: 'When a throw comes to third base, the left fielder runs behind third base, on the line the throw travels. Stopping a wild throw can keep the runner from scoring.'
   },
   'pos-012': {
-    title: 'First baseman cutoff: throws from right-center and right field (Fasuto no kattoman)',
+    title: 'First baseman cutoff: throws from center, right-center, and right field (Fasuto no kattoman)',
     symptoms: ['You do not know how the first baseman takes the cutoff', 'Nobody takes the cutoff on a throw from right-center', 'Throws from right field do not reach home'],
-    translation: 'When a throw from right-center or right field heads home, the first baseman gets on the straight line between the outfielder and home plate, and on the call from the catcher, switches between "Cut!" (stop it at the cutoff) and "Let it go!" (let it through to home).',
+    translation: 'When a throw from center field, right-center, or right field heads home, the first baseman gets on the straight line between the outfielder and home plate, and on the call from the catcher, switches between "Cut!" (stop it at the cutoff) and "Let it go!" (let it through to home).',
     note: 'For cutoff basics, see "The cutoff play: cut it or let it through" and "The cutoff line: cut it or let it through".',
     why: [
-      '[When the first baseman takes it] On throws home from right-center or right field, the first baseman often takes the cutoff. The second baseman covers second base or runs behind the cutoff, so the first baseman on the line also guards against the batter-runner going to second.',
+      '[When the first baseman takes it] On throws home from center field, right-center, or right field, the first baseman often takes the cutoff. The second baseman covers second base or runs behind the cutoff, so the first baseman on the line also guards against the batter-runner going to second.',
       '[Stand on the straight line] The first baseman stands on the line between the outfielder and home plate and raises both hands so the outfielder can see them. They adjust the line with the calls from the catcher: "Right" and "Left". Getting too close to the outfielder makes the cutoff pointless, so keep some distance.',
       '[Cut or let go is the call from the catcher] The first baseman cannot see the runner well, so the decision follows the voice of the catcher. On "Let it go", they step aside and let the ball through. On "Cut", they catch it and throw to the next base, such as second base.',
       '[Sharing with first base] When the first baseman takes the cutoff, first base is empty (the second baseman often covers it). Share with everyone beforehand: this job is for stopping the runner at home, not for getting the out at first base.'
     ],
-    misconception: 'The first baseman is not always tied to first base. When a throw home comes from right-center or right field, taking the cutoff is the job. The other way around, leaving the base when the out is at first base loses that out. Decide the job by the situation first.',
+    misconception: 'The first baseman is not always tied to first base. When a throw home comes from center field, right-center, or right field, taking the cutoff is the job. The other way around, leaving the base when the out is at first base loses that out. Decide the job by the situation first.',
     drill: {
       name: 'Situation cards: cutoff or base for the first baseman',
       steps: [
