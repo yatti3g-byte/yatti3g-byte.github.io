@@ -349,7 +349,7 @@ window.BD_TERMS_EN = {
   'bat-008': {
     title: 'The barrel zone and the on-plane swing (Bareruzon to onpuren)',
     symptoms: ['Hard balls hit right at outfielders for outs', 'No extra-base hits', 'Trying to lift the ball and popping it up'],
-    translation: 'In adult pro baseball data, when exit speed (about 158 km/h or more) meets launch angle (about 26 to 30 degrees), the chance of extra bases jumps. Youth and junior-high players do not aim at those numbers themselves. To move toward that "barrel zone" idea, keep the bat on plane: slightly upward and matched to the pitch path, which comes down at about 5 to 10 degrees, for a long time.',
+    translation: 'In adult pro baseball data, when exit speed (about 158 km/h or more) meets launch angle (about 26 to 30 degrees), the chance of extra bases jumps. Youth and junior-high players do not aim at those numbers themselves. To move toward that "barrel zone" idea, keep the bat on plane: slightly upward and matched to the pitch path, which comes down at about 5 to 10 degrees, over a long stretch.',
     why: [
       '[Match the bat path and pitch path along a line] Chopping down crosses the ball at one point (1 to 2 cm). Enter parallel to the pitch path, with a side bend of the spine and an early bat turn, and you can drive through the back of the ball for longer.',
       '[Make the angle with your side, not your arms] Scooping up with your arms alone drops the barrel and pops the ball up. Shorten the catcher-side of your waist a little and turn with your trunk, and you get line drives to medium fly balls with strong backspin.'
@@ -363,8 +363,8 @@ window.BD_TERMS_EN = {
     drill: {
       name: 'Side-bend check, medium line-drive tee',
       steps: [
-        'From your stance, shorten the catcher-side of your waist by about one shoe width (tilt your spine a little toward the catcher) and dry swing keeping that angle.',
-        'Do not flip your wrists or scoop. Turn with your trunk only and swing through slightly upward (10 to 15 degrees).',
+        'From your stance, shorten the catcher-side of your waist by about one shoe length (tilt your spine a little toward the catcher) and dry swing keeping that angle.',
+        'Do not roll or manipulate your wrists, and do not scoop. Turn with your trunk only and swing through slightly upward (10 to 15 degrees).',
         'Hit through the slightly lower half of a belt-high tee ball and drive a hard line drive into the high part of the net.'
       ],
       reps: '10 balls, 2 sets',
@@ -468,10 +468,10 @@ window.BD_TERMS_EN = {
   },
   'fld-008': {
     title: 'Infielders moving together (Naiyashu no rendo)',
-    symptoms: ['The infield moves in pieces and panics', 'Nobody backs up a bad throw', 'You do not know how to step on second base for the double play'],
+    symptoms: ['The infield moves in pieces and panics', 'Nobody is covering when a throw goes bad', 'You do not know how to step on second base for the double play'],
     translation: 'The moment the ball is hit, not only the one player chasing it, but everyone else moves at the same time: (1) cover a base, (2) get behind the throw (back up), (3) get ready for the next base. It is a team play done all at once.',
     why: [
-      '[Not moving because it is not your ball costs runs] On a grounder to first, whether the pitcher or the first baseman covers first base, and whether the right fielder runs behind a throw to first, is the difference between an out and an error.',
+      '[Not moving because it is not your ball costs runs] On a grounder to first, whether the pitcher or the first baseman covers first base, and whether the right fielder runs behind a throw to first when it goes off line, is the difference between an out and an error.',
       '[The double-play pivot is safety first] Turning two at second base takes footwork that steps on the corner of the base and throws to first quickly, so you do not collide with the runner and get hurt.'
     ],
     misconception: 'You do not need to memorize 10 patterns of infield movement. The basic rules are only three: (1) watch where the ball goes, (2) cover the open base, (3) get behind the throw (right fielder for a throw to first, left fielder for a throw to third, pitcher for a throw home).',

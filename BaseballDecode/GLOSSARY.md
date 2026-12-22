@@ -210,6 +210,72 @@
 | トップスピード・合図 | top speed / signal | velocidad máxima / señal | |
 | 図の OK・NG | OK / NG | OK / NG | 英語版と同じ |
 
+## 2回目の13語で決めた言葉
+
+| 日本語 | English | Español | メモ |
+|---|---|---|---|
+| ダウンスイング | down swing | swing hacia abajo | |
+| レベル軌道 | level path | trayectoria nivelada | |
+| ティー | tee | tee | 置きティーも同じ |
+| ネット | net | red | |
+| バックスピン | backspin | backspin (giro hacia atrás) | 最初に1回説明 |
+| 目線の高さ | eye level | altura de tus ojos | |
+| 背骨 | spine | columna | |
+| 股関節・骨盤 | hip joint / pelvis | articulación de la cadera / pelvis | ふだんは cadera |
+| 並進運動 | forward motion | desplazamiento hacia adelante | 題名では movimiento hacia adelante |
+| 前足ブロック | front-foot block | bloqueo con el pie de adelante | |
+| フォースプレート | force plate | plataforma de fuerza | |
+| 親指の付け根 | base of the big toe | base del dedo gordo | |
+| つま先立ち | on the toe | sobre la punta del pie | |
+| 引っ張る | pull | jalar la bola | rodado jalado とそろえる |
+| 逆方向 | opposite field / the other way | lado contrario | |
+| 打点（ポイント） | contact point | punto de contacto | |
+| バットの面 | bat face | cara del bate | |
+| センター返し | hit back up the middle | batear hacia el centro | |
+| 進塁打 | move the runner over | bateo para avanzar al corredor | |
+| 詰まる・差し込まれる | get jammed | que te encierren (por dentro) | 既存12語でも使用 |
+| バレルゾーン | barrel zone | zona del barril | barril は上の表 |
+| 早期ヘッドターン | early bat turn | giro temprano de la cabeza del bate | |
+| バットのヘッド | barrel / bat head | cabeza del bate | barril と使い分け要確認 |
+| 中弾道 | medium trajectory | trayectoria media | |
+| 手首を返す・こねる | flip / manipulate the wrists | voltear / manipular las muñecas | |
+| シャドーピッチング | shadow throwing | lanzamientos de sombra | 既存12語でも使用 |
+| ヒップファースト | hips first | cadera primero | |
+| プレート | rubber | placa del lanzador | |
+| バイオメカニクス | biomechanics | biomecánica | |
+| お尻のポケット | hip pocket | bolsillo de la cadera | |
+| 三遊間 | hole on the third-base side | entre tercera y el campocorto | |
+| 二遊間 | middle infield / hole on the second-base side | centro del cuadro (entre segunda y el campocorto) | |
+| 人工芝 | artificial turf | césped artificial | |
+| 強豪校 | strong school teams | equipos escolares fuertes | |
+| 手の甲 | back of the hand | dorso de la mano | |
+| 送球のトップを作る | get to the throwing position | armar la posición de tirar | |
+| 打球 | batted ball | batazo | |
+| ハーフバウンド | in-between hop | bote intermedio | |
+| 落ち際 | as the ball drops | al caer | |
+| プルバック | pull-back step | paso hacia atrás (pull-back) | |
+| ゲッツーピボット | double-play pivot | pivote del doble play | |
+| ファウルグラウンド | foul territory | terreno de foul | |
+| ファウルライン | foul line | línea de foul | |
+| 単打 | single | sencillo | |
+| 二塁打・三塁打 | double / triple | doble / triple | |
+| 足首 | ankle | tobillo | |
+| 遠心力 | centrifugal force | fuerza centrífuga | |
+| バナナカーブ | banana curve | curva de banana | |
+| 頭から滑りこむ帰塁 | headfirst dive back to the base | lanzarse de cabeza al regresar | |
+| サイドステップ | side step | paso lateral | |
+| 浅い・深いフライ | shallow / deep fly ball | elevado cercano / elevado lejano | |
+| ハーフウェイ待機 | wait halfway between bases | esperar a medio camino entre bases | |
+| ノック | fungo | fungo | |
+| コール | call | cantar | 声を出して知らせること |
+| アライメント | alignment in a straight line | alineación en línea recta | |
+| 遠投 | long throw | tiro largo | |
+| ノーバウンドで | without a bounce | sin bote | |
+| 肩が強い | strong arm | de brazo fuerte | |
+| 声かけ（右・左・止まれ） | calls: right, left, stop | “¡Derecha! ¡Izquierda! ¡Alto!” | |
+| 目標ベース | target base | base buscada | |
+| 左中間・右中間（分けて言うとき） | left-center / right-center gap | callejón entre izquierdo y central / callejón entre central y derecho | |
+
 ## 画面・図で決めた言葉
 
 | 日本語 | English | Español | メモ |

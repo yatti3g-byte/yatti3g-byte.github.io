@@ -268,5 +268,313 @@ window.BD_TERMS_ES = {
       goal: 'Al salir, tu cuerpo nunca se balancea hacia atrás ni hacia arriba ni una vez. Sales volando en línea recta, en posición baja. Eso es OK.'
     },
     diagramCaption: 'Visto desde arriba. Inclina tu cuerpo usando tu pie derecho como eje, y cruza tu pie izquierdo hacia donde vas para un paso grande (crossover): eso es OK.'
+  },
+  'bat-005': {
+    title: 'Golpear desde arriba vs. trayectoria nivelada (Ue kara tatake vs furaiboru, reberu kido)',
+    symptoms: ['Rodados para out, una y otra vez', 'Puros elevados cortos', 'Sin batazos fuertes'],
+    translation: 'Es la diferencia entre bajar el bate en diagonal hacia el suelo (swing hacia abajo) y ponerlo un poco hacia arriba o nivelado, en el plano del lanzamiento, que baja unos 5 a 10 grados.',
+    why: [
+      '[El lanzamiento baja en diagonal] La bola viaja hacia abajo desde el montículo hasta home. Si golpeas desde arriba, solo se cruzan en un punto, y salen rodados o elevados cortos con facilidad.',
+      '[Velocidad y ángulo de salida crean extrabases] Los datos de hoy muestran que las líneas fuertes con ángulo de salida de 25 a 35 grados tienen la mayor probabilidad de hit y de extrabase.'
+    ],
+    theoryCompare: {
+      traditional: 'Lo principal era golpear la bola desde arriba por el camino más corto y sacar rodados, porque algo podía pasar.',
+      modern: 'Contra un lanzamiento que baja unos 5 a 10 grados, hoy lo principal es una trayectoria nivelada o un poco hacia arriba, de 10 a 15 grados, para encontrar la bola en una línea (una zona), no en un punto.',
+      verdict: '“Golpea desde arriba” sirve como imagen para corregir a quien pasa el bate por debajo dando la vuelta larga. Pero en el contacto, pasar el bate paralelo a la trayectoria del lanzamiento, un poco hacia arriba, es lo que más lejos manda la bola.'
+    },
+    misconception: 'Si tratas de hacer un swing hacia arriba bajando tu hombro de atrás y recogiendo la bola desde abajo, la cabeza del bate se cae y sale un elevado corto. El ángulo se crea solo con la inclinación de tu eje de giro (tu columna).',
+    drill: {
+      name: 'Ejercicio de líneas con tee a la altura de la cintura',
+      steps: [
+        'Pon el tee a la altura de tu cintura.',
+        'No golpees la mitad de abajo de la bola. Mete el bate desde justo detrás de la bola, un poco hacia arriba (unos 10 grados), y saca una línea.',
+        'Mete 10 líneas fuertes seguidas en la red, un poco más arriba de la altura de tus ojos.'
+      ],
+      reps: '10 bolas, 2 series',
+      goal: 'Una línea con backspin (giro hacia atrás) que se clava en la parte alta de la red: esa es la trayectoria ideal.'
+    },
+    diagramCaption: 'Visto de lado. Contra un lanzamiento que baja en diagonal, el swing hacia abajo lo cruza en un punto (NG). La trayectoria un poco hacia arriba, en el plano del lanzamiento, lo acompaña en una línea larga (OK).'
+  },
+  'bat-006': {
+    title: 'Dejar el peso atrás vs. girar sobre el pie de adelante (Jikuashi ni taiju o nokosu vs maeashi de kaisen suru)',
+    symptoms: ['La bola no viaja', 'Te vas hacia adelante', 'Te encierran por dentro'],
+    translation: 'Después del paso, es la diferencia de equilibrio entre girar dejando tu peso en tu pie de atrás y pisar fuerte el suelo con tu pie de adelante y girar tu cadera de golpe usando tu pierna de adelante como eje.',
+    why: [
+      '[El movimiento hacia adelante se vuelve giro] Tu cadera de adelante recibe de golpe tu fuerza hacia adelante y la frena (bloqueo). Ese freno se convierte en velocidad de giro.',
+      '[Demasiado peso atrás apaga el swing] Si queda demasiado peso en tu pie de atrás, tu eje de giro se inclina hacia atrás y empujas la bola con menos fuerza.'
+    ],
+    theoryCompare: {
+      traditional: 'Se enseñaba fuerte a dejar el 80% del peso en el pie de atrás y a poner el pie de adelante solo como apoyo, girando sobre todo con el pie de atrás.',
+      modern: 'Las mediciones con plataforma de fuerza muestran que, cuanto más fuerte batea una persona, más se mueve su peso al pie de adelante justo antes del contacto, hasta un 70 a 80%. Su pierna de adelante se pone firme y empuja el suelo hacia atrás, y así su cadera gira muy rápido.',
+      verdict: 'La respuesta es un cambio en dos pasos: deja tu peso atrás hasta que caiga tu pie de adelante (para no irte hacia adelante) y, en el momento en que cae, pon tu peso en tu cadera de adelante y gira de golpe.'
+    },
+    misconception: '“Poner el peso en el pie de adelante” no es lo mismo que irte hacia adelante. Tu cabeza se queda sobre el centro de tus dos pies, y solo tu cadera y la parte baja de tu cuerpo se ponen sobre tu cadera de adelante. Ese es el movimiento de peso correcto.',
+    drill: {
+      name: 'Swings sin bola con bloqueo del pie de adelante y terminación',
+      steps: [
+        'Da el paso desde tu postura normal. En el momento en que cae tu pie de adelante, pisa fuerte el suelo con la base del dedo gordo de ese pie.',
+        'Usa el empuje de vuelta del suelo, con tu rodilla de adelante poniéndose firme y recta, para girar tu cintura de golpe.',
+        'Al terminar el swing, quédate sobre la punta de tu pie de atrás, con el 80% de tu peso en tu pie de adelante, y aguanta 2 segundos.'
+      ],
+      reps: '10 swings, 2 series',
+      goal: 'Al terminar, tu peso está sobre tu cadera de adelante lo bastante para poder levantar un poco tu pie de atrás sin esfuerzo. Eso es OK.'
+    },
+    diagramCaption: 'Cómo se mueve tu peso. (1) Hasta caer, carga en tu pie de atrás para no irte hacia adelante. (2) Al caer, tu pierna de adelante se vuelve una pared y giras rápido. Ese es el estándar de hoy.'
+  },
+  'bat-007': {
+    title: 'Jalar la bola vs. batear al lado contrario (Hipparu vs gyakuhoko e nagasu)',
+    symptoms: ['No llegas al lanzamiento de afuera', 'Muchos rodados jalados', 'No logras avanzar al corredor'],
+    translation: 'Es el control del punto de contacto y de la cara del bate: girar temprano y encontrar la bola adelante para jalarla, o dejar que la bola llegue cerca de tu cuerpo, mantener la cara del bate y mandarla hacia el centro o al lado contrario.',
+    why: [
+      '[El punto de contacto es distinto] Si encuentras el lanzamiento pegado adelante (hacia el lanzador), sale jalado solo. Si dejas que el lanzamiento de afuera llegue profundo (hacia el receptor), sale al lado contrario solo.',
+      '[Forzarlo al lado contrario se vuelve batear solo con los brazos] Si empujas el lanzamiento de afuera solo con los brazos, sale un rodado débil. Si lo dejas llegar y lo llevas con el giro de tu tronco, también puedes sacar extrabases al lado contrario.'
+    ],
+    theoryCompare: {
+      traditional: 'Se decía mucho “piensa en batear hacia el centro en todo”, y batear al lado contrario se elogiaba como marca de buen bateo, con el contacto primero.',
+      modern: 'Los datos muestran que las bolas jaladas tienen mayor velocidad de salida promedio y más extrabases. Pero jalar a la fuerza hasta los lanzamientos de afuera hace subir mucho los outs por rodado. Por eso se separa por zona: el lanzamiento pegado y el fácil se jalan fuerte, y el de afuera se deja llegar y se manda en línea fuerte hacia el centro o al lado contrario.',
+      verdict: 'No batees todas las zonas igual. Usa la profundidad del punto de contacto: pegado adelante (jalar), de afuera atrás (lado contrario). Así batea el nivel profesional.'
+    },
+    misconception: 'Batear al lado contrario no es atrasar la cabeza del bate para solo tocar la bola. La fuerza de tu swing se queda al 100%. Solo dejas que la bola llegue un largo de zapato más atrás.',
+    drill: {
+      name: 'Bateo en tee con dos profundidades de contacto',
+      steps: [
+        'Pon el tee delante de las puntas de tu pie de adelante (como un lanzamiento pegado) y jala fuerte 5 bolas hacia el jardín izquierdo (hacia el jardín derecho si bateas por el lado izquierdo).',
+        'Luego baja el tee hasta delante de tu ombligo (como un lanzamiento de afuera). Deja llegar la bola y saca 5 líneas fuertes hacia el centro o al lado contrario.',
+        'En las dos posiciones, practica cambiar solo el tiempo de espera, sin cambiar la fuerza del swing.'
+      ],
+      reps: '5 adelante + 5 profundas por serie, 2 series',
+      goal: 'También con la bola profunda, sale una línea fuerte al lado contrario sin que te encierren. Eso es OK.'
+    },
+    diagramCaption: 'La profundidad del punto de contacto. El lanzamiento pegado se encuentra adelante y se jala. El de afuera se deja llegar profundo y se lleva hacia el centro o al lado contrario. El punto de contacto decide la dirección.'
+  },
+  'bat-008': {
+    title: 'La zona del barril y el swing en el plano del lanzamiento (Bareruzon to onpuren)',
+    symptoms: ['Batazos fuertes de frente a los jardineros, para out', 'Sin extrabases', 'Tratas de elevar y sale elevado corto'],
+    translation: 'En los datos del béisbol profesional de adultos, cuando la velocidad de salida (unos 158 km/h o más) se junta con el ángulo de salida (unos 26 a 30 grados), la probabilidad de extrabase sube de golpe. En categorías juveniles y de secundaria no se busca ese número en sí. Para acercarte a esa idea de la “zona del barril”, el bate va un poco hacia arriba y se queda sobre la trayectoria por más distancia del lanzamiento, que baja unos 5 a 10 grados (en el plano del lanzamiento).',
+    why: [
+      '[La trayectoria del bate y la del lanzamiento se juntan en una línea] Golpear desde arriba solo cruza la bola en un punto (1 a 2 cm). Si entras paralelo a la trayectoria del lanzamiento, con la inclinación lateral de tu columna y el giro temprano del bate, puedes empujar desde atrás de la bola por más distancia.',
+      '[El ángulo se hace con el costado, no con los brazos] Si recoges la bola desde abajo solo con los brazos, la cabeza del bate se cae y sale un elevado corto. Si acortas un poco el lado de tu cintura del lado del receptor y giras con todo tu tronco, salen líneas y batazos de trayectoria media con backspin fuerte.'
+    ],
+    theoryCompare: {
+      traditional: 'Lo principal era golpear desde arriba por el camino más corto, no elevar elevados y sacar rodados.',
+      modern: 'El análisis de datos de batazos, como Statcast, mostró que los batazos fuertes con ángulo de salida de 26 a 30 grados (barriles) son los que más se vuelven hits y extrabases. La trayectoria en el plano del lanzamiento se volvió el estándar en el mundo.',
+      verdict: 'Si tu velocidad de swing todavía no alcanza, no fuerces el ángulo (30 grados). Primero saca líneas fuertes (10 a 20 grados) en el plano del lanzamiento. Ese es el camino corto hacia el barril.'
+    },
+    misconception: 'Buscar el barril no es un swing grande hacia arriba buscando jonrón. Es un swing compacto: antes de sacar las manos hacia adelante, acuestas la cabeza del bate hacia el receptor, la pones en la trayectoria de giro y giras rápido contra la pared de tu pierna de adelante.',
+    drill: {
+      name: 'Revisión de la inclinación lateral y líneas de trayectoria media en tee',
+      steps: [
+        'Desde tu postura, acorta un poco el lado de tu cintura del lado del receptor, como un largo de zapato (inclina tu columna un poco hacia el receptor), y haz swings sin bola manteniendo ese ángulo.',
+        'Sin manipular con las muñecas ni recoger desde abajo, pasa el bate un poco hacia arriba (10 a 15 grados) solo con el giro de tu tronco.',
+        'Golpea a través de la mitad un poco baja de la bola en el tee, a la altura de tu cintura, y manda una línea fuerte a la parte alta de la red.'
+      ],
+      reps: '10 bolas, 2 series',
+      goal: 'Sin voltear las muñecas, la bola sale con un backspin limpio y se estira lejos. Eso es estar en el plano del lanzamiento.'
+    },
+    diagramCaption: 'El barril y el plano del lanzamiento. No recojas con las muñecas (NG). Con la inclinación lateral del lado del receptor y el giro temprano de la cabeza del bate, te quedas mucho tiempo sobre la trayectoria del lanzamiento y creas batazos fuertes de 26 a 30 grados (OK).'
+  },
+  'pit-003': {
+    title: 'El peso se te queda atrás (Taiju ga ushiro ni nokoru)',
+    symptoms: ['Muchas bolas que botan en la tierra', 'Sensación de lanzar solo con el brazo', 'No sale la velocidad'],
+    translation: 'Aun en el momento de soltar la bola, tu peso sigue del lado de tu pie de atrás, sin terminar de ponerse sobre la cadera de tu pie de la zancada (tu pie de adelante).',
+    why: [
+      '[La energía de la parte baja no llega] El movimiento hacia adelante que creaste empujando el suelo se para a la mitad, y terminas lanzando solo con la mano y el brazo.',
+      '[La trayectoria golpea hacia abajo] Mueves el brazo cayéndote hacia atrás, tu punto de soltura queda demasiado alto y la bola bota en la tierra antes de home con facilidad.'
+    ],
+    misconception: 'Si tomas al pie de la letra “apóyate firme en tu pie de atrás” y, después de levantar la pierna, tu cadera no se mueve hacia el receptor y te quedas en el lugar, tu peso se queda atrás. El pie de atrás no es para quedarte en el lugar: desliza tu cadera hacia el receptor.',
+    drill: {
+      name: 'Lanzamientos de sombra con terminación en un solo pie de adelante',
+      steps: [
+        'Haz lanzamientos de sombra con tu forma normal de lanzar.',
+        'Después de pasar el brazo, levanta por completo tu pie de atrás del suelo y quédate quieto solo sobre tu pie de adelante por 3 segundos.',
+        'Repite hasta poder aguantar 3 segundos sin tambalearte.'
+      ],
+      reps: '10 veces (aguanta 3 segundos), 2 series',
+      goal: 'Al terminar, si te quedas sobre tu pie de adelante sin moverte nada por 3 segundos, tu peso se movió 100% hacia adelante.'
+    },
+    diagramCaption: 'Visto de lado. Al soltar, tu cabeza ya llegó como sobre tu rodilla de adelante y tu pie de atrás se levanta un poco: eso es OK. Quedarte atrás es NG.'
+  },
+  'pit-005': {
+    title: 'Movimiento hacia adelante, cadera primero (Heishin undo to hippu fasuto)',
+    symptoms: ['No sale la velocidad', 'Lanzas solo con la parte de arriba', 'Punto de soltura inestable'],
+    translation: 'Desde el punto más alto al levantar tu pierna, antes de que se muevan la parte de arriba de tu cuerpo o tu brazo, empieza a moverte en línea recta hacia el receptor desde tu cadera (el lado de tu pelvis). Ese desplazamiento recto es el movimiento hacia adelante.',
+    why: [
+      '[La velocidad de avance es la base de la velocidad] Cuanto más rápido se mueve tu cadera desde la placa del lanzador hasta que cae tu pie de adelante, más grande es la energía de giro que viene después.',
+      '[Avanzas sin que tu cabeza se vaya hacia adelante] Al ir primero con tu cadera, tu columna se inclina un poco hacia atrás y te acercas a home manteniendo cerrada la parte de arriba de tu cuerpo.'
+    ],
+    theoryCompare: {
+      traditional: 'Se destacaba la fuerza de la pierna que empuja: empuja fuerte el suelo con tu pie de atrás, carga y sal de golpe.',
+      modern: 'En biomecánica, el orden más eficiente para la velocidad es empezar el movimiento hacia adelante dejando que tu cadera caiga hacia el receptor con la gravedad, y empujar el suelo con tu pie de atrás justo antes de caer. Eso es cadera primero.',
+      verdict: 'No saltes empujando en el lugar. Empieza a deslizarte hacia adelante desde tu cadera y empuja con tu pie de atrás al final. Esa es la forma de lanzar de hoy.'
+    },
+    misconception: 'Si al oír “ve primero con la cadera” sacas tu cadera hacia atrás, tu cintura se dobla y la fuerza se escapa. Tu cadera se desliza de lado, hacia el receptor.',
+    drill: {
+      name: 'Ejercicio de deslizamiento de lado, cadera primero',
+      steps: [
+        'Desde la posición de set, levanta un poco tu pie de adelante y quédate quieto 1 segundo en el lugar.',
+        'Dejando atrás tus hombros y tu cabeza, desliza suave el bolsillo de tu cadera (el derecho si lanzas con la izquierda, el izquierdo si lanzas con la derecha) hacia el receptor.',
+        'Cuando tu cadera avanzó dos largos de zapato, deja caer tu pie de adelante de forma natural y mueve tu brazo.'
+      ],
+      reps: '10 veces, 2 series',
+      goal: 'La parte de arriba de tu cuerpo no se va hacia adelante y tu cadera se acerca primero a home. Esa sensación es éxito.'
+    },
+    diagramCaption: 'Visto de lado. Dejando atrás tu cabeza y tu pecho, tu cadera (tu pelvis) empieza primero a moverse en línea recta hacia el receptor (cadera primero): eso es OK.'
+  },
+  'fld-004': {
+    title: 'Nunca uses el revés vs. atrapar con una mano hoy (Gyaku shinguru wa tsukau na vs gendai no wanhando hokyu)',
+    symptoms: ['No llegas a las bolas entre tercera y el campocorto ni entre segunda y el campocorto', 'Llegas, pero el tiro no alcanza', 'La bola rebota en el talón del guante'],
+    translation: 'En una bola rápida hacia el lado derecho de tu cuerpo (el lado contrario a tu guante), en vez de forzar el paso para ponerte de frente, pones el guante al revés (el dorso de tu mano hacia la bola) y atrapas con una mano.',
+    why: [
+      '[Tu alcance crece dos largos de zapato] Ponerte de frente pide un paso extra. En una bola a la que así no llegas a tiempo, con el revés tu guante llega por el camino más corto.',
+      '[De atrapar a tirar es más rápido] Si atrapas de revés en lo profundo entre tercera y el campocorto, te apoyas en tu pie derecho y pasas directo a un tiro fuerte a primera.'
+    ],
+    theoryCompare: {
+      traditional: 'En general se prohibía: ponte de frente a toda bola y atrapa con dos manos. Atrapar de revés se llamaba una jugada de pereza.',
+      modern: 'En el béisbol de hoy, con bolas bateadas más rápidas, sobre todo en césped artificial y cuadros duros, la regla en el nivel profesional y en equipos escolares fuertes es: las bolas a las que puedes ponerte de frente se atrapan de frente, y las que apenas no alcanzas de frente se toman desde el inicio de revés (con una mano), por el camino más corto.',
+      verdict: 'Usar una mano por pereza cuando podías ponerte de frente es NG. Convertir en out con el revés una bola a la que de frente no llegabas es una habilidad necesaria.'
+    },
+    misconception: 'Si atrapas de revés con la muñeca dura y sales a buscar la bola, rebota. Usa tu codo y tu muñeca suaves, y recibe la bola dejando que su fuerza se escape hacia atrás.',
+    drill: {
+      name: 'Ejercicio de atrapar de revés contra la pared',
+      steps: [
+        'Ponte de lado a una pared (mirando hacia el lado de primera) en posición baja.',
+        'Rueda la bola contra la pared y atrapa de revés la bola que pasa por tu lado derecho (por fuera de tu pie derecho).',
+        'En el momento de atrapar, apoya fuerte tu pie derecho en el suelo y sigue hasta armar la posición de tirar.'
+      ],
+      reps: '15 bolas, 2 series',
+      goal: 'Atrapas por fuera de tu pie derecho y cambias a tu forma de tirar sin parar. Eso es OK.'
+    },
+    diagramCaption: 'Visto desde arriba. Dar la vuelta larga para ponerte de frente llega tarde (NG). Entra por la línea más corta y atrapa de revés por fuera de tu pie derecho (OK).'
+  },
+  'fld-005': {
+    title: 'Ajusta el bote (Baundo o awaseru)',
+    symptoms: ['La bola te rebota en el bote intermedio', 'Los rodados te dan miedo y echas la cadera hacia atrás', 'No reaccionas al mal bote'],
+    translation: 'Atrapa la bola justo cuando toca el suelo y empieza a subir (el bote corto), o cuando baja desde su punto más alto (al caer). Mueve los pies para evitar el bote más peligroso, el bote intermedio: la bola subiendo a la altura de tu cintura.',
+    why: [
+      '[El bote intermedio no se puede leer] Una bola que va subiendo después de tocar el suelo cambia de camino con facilidad por el giro o por una piedra. Hasta en el béisbol profesional se falla en ese bote.',
+      '[Entra o espera un paso] Leer la fuerza de la bola y decidir si entras de frente a atrapar el bote corto o retrocedes un poco y esperas a que caiga: eso es defender bien.'
+    ],
+    misconception: 'Si te dicen que entres de frente a todos los rodados sin esperar, llegas a una distancia a medias, te metes en el bote intermedio y la bola te rebota. Si sientes que ese bote no te alcanza bien, dar un paso hacia atrás (pull-back) para ajustar el bote también es una técnica importante.',
+    drill: {
+      name: 'Práctica seguida de bote corto, de un solo bote',
+      steps: [
+        'Trabaja en pareja (o contra una pared): que te tiren bolas que boten una vez, justo a tus pies.',
+        'Justo con el sonido de la bola tocando el suelo, saca el guante casi pegado al suelo y atrapa la bola justo cuando empieza a subir.',
+        'Cuando te acostumbres, con botes un poco más lejos, alterna: un paso adelante para el bote corto y un paso atrás para atraparla al caer.'
+      ],
+      reps: '20 bolas, 2 series',
+      goal: 'No apartes la vista de la bola desde el momento en que toca el suelo, y saca el guante sin miedo hacia donde cae. Eso es OK.'
+    },
+    diagramCaption: 'El camino del bote. Atrapa la bola justo después de que toca el suelo (bote corto, OK) o al caer (OK), y evita el bote que más cambia de dirección, el bote intermedio (NG).'
+  },
+  'fld-008': {
+    title: 'Los jugadores de cuadro se mueven a la vez (Naiyashu no rendo)',
+    symptoms: ['El cuadro se mueve por partes y entra el apuro', 'Nadie cubre cuando el tiro sale mal', 'No sabes cómo pisar segunda en el doble play'],
+    translation: 'En el momento en que sale el batazo, no se mueve solo quien va por la bola. Todas las demás personas se mueven a la vez: (1) cubrir una base, (2) ponerse detrás del tiro para respaldar, (3) prepararse para la base siguiente. Es una jugada de equipo, todo al mismo tiempo.',
+    why: [
+      '[No moverte porque no es tu bola cuesta carreras] En un rodado hacia primera, marca la diferencia entre el out y el error quién cubre la base, el lanzador o primera base, y si el jardinero derecho corre detrás del tiro cuando este se desvía.',
+      '[El pivote del doble play: la seguridad primero] Para sacar el doble play en segunda, necesitas pisar la esquina de la base y tirar rápido a primera, con pasos que no te hagan chocar con el corredor ni lesionarte.'
+    ],
+    misconception: 'No tienes que memorizar 10 patrones de movimientos del cuadro. Las reglas básicas son solo tres: (1) mira hacia dónde va la bola, (2) cubre la base que queda libre, (3) ponte detrás del tiro para respaldar (el jardinero derecho si el tiro va a primera, el jardinero izquierdo si va a tercera, el lanzador si va a home).',
+    drill: {
+      name: 'Cuadro, lanzador y jardinero derecho: respaldar y cubrir el tiro a primera',
+      steps: [
+        'Los cuatro jugadores de cuadro, el lanzador y el jardinero derecho toman sus posiciones, como si viniera un rodado al campocorto o a segunda base.',
+        'Cuando sale el batazo, primera base cubre la primera, la otra persona del centro del cuadro cubre segunda, y el lanzador cubre la primera si la bola va hacia el lado de primera; si no, se pone detrás de tercera o de home, según hacia dónde vaya el tiro. El jardinero derecho corre detrás de la línea de foul de primera.',
+        'Como si el tiro se hubiera desviado, el jardinero derecho recoge la bola y tira a la base siguiente. Se hace la jugada completa, de principio a fin.'
+      ],
+      reps: '6 veces, 2 series',
+      goal: 'En el momento en que sale el batazo, cada quien corre a su trabajo sin dudar. Eso es OK.'
+    },
+    diagramCaption: 'Las reglas del cuadro en conjunto. Con el batazo, cada quien hace su trabajo a la vez: cubrir una base, respaldar detrás del tiro y prepararse para la base siguiente.'
+  },
+  'run-002': {
+    title: 'Abre la curva y gira cerrado (Fukurande mawaru)',
+    symptoms: ['No conviertes tu batazo en doble ni en triple', 'Pisas fuera de la base', 'No puedes buscar la base siguiente'],
+    translation: 'Desde 3 a 4 metros antes de la base, empieza a abrirte en curva hacia el terreno de foul (hacia afuera), pisa la esquina interna de la base con tu pie izquierdo para impulsarte y sal por la línea más corta hacia la base siguiente.',
+    why: [
+      '[Correr en línea recta abre demasiado el giro] Si corres derecho hacia la base y tratas de girar al llegar, la fuerza centrífuga te abre mucho hacia los jardines y pierdes de 1 a 2 metros.',
+      '[Puedes buscar la base siguiente sin frenar] Si haces la curva desde antes, puedes salir en línea recta hacia la base siguiente sin perder velocidad.'
+    ],
+    misconception: 'Si te dicen “pisa la esquina interna” y corres derecho hasta el último momento, y junto a la base tuerces el cuerpo de golpe para pisar la esquina, te tuerces el tobillo o pierdes velocidad. La curva empieza 3 pasos antes de la base.',
+    drill: {
+      name: 'Corrido en curva de banana',
+      steps: [
+        'Al correr de home a primera, imagina una línea que se abre hacia la derecha (el lado de foul) como dos pasos, desde unos 4 metros antes de la primera base. Poner una botella de plástico o un guante como señal ayuda.',
+        'Entra a la primera base desde afuera hacia adentro, pisa con tu pie izquierdo la esquina interna de la base (la esquina del lado del lanzador) y corre 3 pasos a toda velocidad hacia segunda.',
+        'Después de pisar, revisa que tu cuerpo no se vaya hacia los jardines (hacia el lado del jardinero derecho).'
+      ],
+      reps: '6 corridas',
+      goal: 'Después de pisar la primera, corres en línea recta hacia segunda sin abrirte hacia los jardines. Eso es perfecto.'
+    },
+    diagramCaption: 'Visto desde arriba. Ábrete hacia afuera antes de la base, impúlsate en la esquina interna y sal en línea recta hacia la base siguiente (un camino en forma de banana): eso es OK.'
+  },
+  'run-003': {
+    title: 'La medida de tu despegue y el regreso a la base (Rido no kijun to kirui no ishiki)',
+    symptoms: ['Te sacan out con el tiro de pickoff', 'No puedes tomar un despegue grande', 'Tu primer paso llega tarde'],
+    translation: 'Aléjate de la primera base de 3 a 3.5 pasos grandes (como 3.5 m). Mantén tu peso de forma que puedas salir hacia segunda en cualquier momento y, a la vez, regresar en 0.5 segundos o menos a la esquina trasera de la base (la del lado del jardinero derecho), primero con el pie o con tu mano derecha.',
+    why: [
+      '[La tranquilidad hace más grande tu despegue] Si conoces la distancia y la postura con las que siempre regresas a tiempo ante el tiro de pickoff, puedes tomar un despegue grande sin miedo.',
+      '[Busca la esquina para esquivar el toque] Si regresas al centro de la base, vas derecho al lugar donde espera el guante de quien defiende. Si regresas en posición baja a la esquina trasera, esquivas el toque con más facilidad. En el béisbol juvenil de Japón, algunos torneos prohíben lanzarse de cabeza al regresar; revisa las reglas de tu equipo y, como forma básica, regresa con el pie o con la mano.'
+    ],
+    misconception: 'Si regresas de pie, con el pie primero hacia el centro de la primera base, vas derecho al lugar donde espera el guante de primera base y te sacan out por toque. Busca siempre la esquina trasera de la base (la del lado del jardinero derecho).',
+    drill: {
+      name: 'Revisión: despegue de 3 pasos, regreso en un paso',
+      steps: [
+        'Con tu pie derecho en la primera base, da 3 pasos laterales grandes hacia segunda y para. Esa es la medida básica de tu despegue.',
+        'Desde ahí, como si viniera un tiro de pickoff, abre mucho tu pie izquierdo hacia primera y estira tu mano derecha hasta tocar la esquina de la primera base del lado del jardinero derecho. En el béisbol juvenil de Japón, algunos torneos prohíben lanzarse de cabeza al regresar; sigue las reglas de tu equipo.',
+        'Revisa si con un paso más el alcance de tu brazo llegas a la esquina de la base.'
+      ],
+      reps: '10 veces',
+      goal: 'Conoces con exactitud, para tu propio cuerpo, la distancia más lejana desde la que seguro regresas en un paso, contada en largos de tu zapato. Eso es OK.'
+    },
+    diagramCaption: 'Visto desde arriba. Para esquivar el toque de quien defiende, regresa por el camino más corto a la esquina trasera de la base (la del lado del jardinero derecho), no al frente: eso es OK.'
+  },
+  'run-004': {
+    title: 'Leer el batazo y el pisa y corre (Dakyu handan to tacchiappu no kijun)',
+    symptoms: ['Sales corriendo en una línea', 'Tu salida en el pisa y corre llega tarde', 'Tu salida para avanzar llega tarde'],
+    translation: 'En el momento en que sale el batazo, aléjate de la base solo 2 pasos (el segundo despegue) y lee la bola: rodado, línea o elevado. Si el elevado es cercano, espera a medio camino entre bases. Si el elevado es lejano, regresa enseguida a la base y sal en el momento en que lo atrapan. Esas son las reglas para decidir.',
+    why: [
+      '[Evita el doble play por salir de más] Si en una línea o en un elevado cercano corres a toda velocidad en el momento del batazo, atrapan la bola, no alcanzas a regresar y sale el doble play.',
+      '[A medio camino puedes ir para cualquier lado] En un elevado a los jardines que puede caer o pueden atrapar, si esperas cerca del centro entre las bases, tomas la base siguiente si cae y regresas a tu base si lo atrapan.'
+    ],
+    misconception: 'En el pisa y corre, si miras cómo el jardinero atrapa la bola y sales después de pensar “ya la atrapó”, llegas 0.3 segundos tarde. Inclina tu cuerpo hacia adelante desde 0.2 segundos antes de que la atrape, para que tu pie salga de la base en el momento en que la bola entra en el guante.',
+    drill: {
+      name: 'Canta el batazo al contacto: rodado, línea, elevado',
+      steps: [
+        'En la práctica de bateo del equipo o en la práctica con fungo, mira con atención el momento en que batea quien está al bate, aunque estés en la defensa o en la banca.',
+        'En el momento en que la bola toca el bate (antes de que caiga al suelo), grita fuerte: “¡Rodado!” “¡Línea!” “¡Elevado!”',
+        'Cuando te toque ser corredor, da solo 2 pasos en el momento del batazo. Si cantaste “rodado”, corre enseguida a toda velocidad. Si cantaste “línea”, para enseguida.'
+      ],
+      reps: '20 batazos en la práctica',
+      goal: 'Si puedes decir si es rodado o línea el 100% de las veces, antes de que lo atrape un jugador de cuadro, tu lectura está completa.'
+    },
+    diagramCaption: 'El cuadro de decisiones. Da 2 pasos en el momento del batazo y lee el ángulo de la bola: rodado, a correr; línea, regresa enseguida; elevado a los jardines que está en duda, espera a medio camino.'
+  },
+  'tac-009': {
+    title: 'El sistema del cortador en línea recta: cortarla o dejarla pasar (Chukei)',
+    symptoms: ['No se sabe quién entra de cortador ni dónde, y se quedan mirándose', 'Los tiros desde los jardines se desvían y los corredores avanzan', 'No puedes decidir si cortarla o dejarla pasar'],
+    translation: 'El jardinero, el cortador (campocorto, segunda base, tercera base o primera base) y quien cubre la base se ponen en línea recta, como trazada con una regla. Quien cubre la base detrás (o el receptor) da la orden, “¡Corta!” o “¡Déjala pasar!”, y decide si el tiro se para o sigue.',
+    why: [
+      '[La dirección del batazo y la base buscada deciden los trabajos] En un sencillo o un elevado, al tirar a tercera desde cualquier lado, el campocorto entra de cortador, tercera base cubre tercera y segunda base cubre segunda. En un extrabase que se va por un callejón, el jugador de cuadro del lado del batazo (el campocorto si es el callejón entre izquierdo y central, segunda base si es el callejón entre central y derecho) se mete lejos en los jardines y entra en el tiro de relevo. Al tirar a home, desde el jardín izquierdo o el callejón entre izquierdo y central, tercera base entra de cortador y el campocorto cubre tercera; desde el jardín central hasta el derecho, primera base entra de cortador. Los trabajos cambian según la base buscada, así que revísalos antes del lanzamiento. Las reglas de tu equipo pueden cambiar esto.',
+      '[El cortador es más rápido y más recto que un tiro largo directo] Un tiro bajo y fuerte al cortador llega antes que un tiro alto y largo desde los jardines, y en el camino también puede sacar out al bateador-corredor que va hacia segunda.'
+    ],
+    theoryCompare: {
+      traditional: 'A los jardineros de brazo fuerte se les pedía distancia: “Tira a home sin bote, sin usar al cortador”',
+      modern: 'En el béisbol de hoy, el sistema de relevo es lo normal. El cortador recibe el tiro de los jardines en un camino bajo y, con la orden del receptor o de tercera base, que están detrás, cambia: dejarla pasar, o cortarla y sacar out a otro corredor.',
+      verdict: 'El cortador no decide por su cuenta. La regla es reaccionar en 0.5 segundos a la voz de quien cubre la base (el receptor o tercera base), que ve todo lo de atrás: “¡Corta!” o “¡Déjala pasar!”'
+    },
+    misconception: 'Si el jugador de cuadro que entra de cortador se acerca demasiado al jardinero, el tiro después del corte se hace más largo y el cortador ya no sirve. Como regla básica, ponte justo a mitad de camino entre el jardinero y la base buscada, y ajusta tu lugar en la línea recta con las voces de quien cubre la base: “¡Derecha!” “¡Izquierda!”',
+    drill: {
+      name: 'Jardinero, cortador y quien cubre la base: alineación en línea recta y voces',
+      steps: [
+        'La persona que batea con el fungo manda bolas por turnos al callejón entre izquierdo y central, al jardín central y al callejón entre central y derecho.',
+        'En el momento en que sale el batazo, el cortador que tiene ese trabajo levanta las dos manos y se pone en la línea recta entre el jardinero y la base buscada (tercera o home). Quien cubre la base grita “¡Derecha! ¡Izquierda! ¡Alto!” para alinearlos.',
+        'Cuando viene el tiro de regreso, quien cubre la base ordena “¡Corta, a segunda!” o “¡Déjala pasar!”, y el cortador lo hace enseguida.'
+      ],
+      reps: 'Izquierda, centro y derecha: 4 bolas cada lado, 2 series',
+      goal: 'Sin dudar ni un momento quién es el cortador y quién cubre la base, con una línea recta como trazada con una regla y voces claras. Eso es OK.'
+    },
+    diagramCaption: 'Un tiro desde el jardín derecho a home, con primera base entrando de cortador. Desde el jardín izquierdo o el callejón entre izquierdo y central, el campocorto entra de cortador en los tiros a tercera, y tercera base en los tiros a home. Las voces de quien cubre la base (“¡Derecha! ¡Izquierda!” y “¡Corta! ¡Déjala pasar!”) mantienen a todo el mundo en una sola línea recta.'
   }
 };
