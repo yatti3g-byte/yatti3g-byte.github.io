@@ -717,12 +717,17 @@ test("BaseballDecode language switch links to the same page and keeps the hash",
       const nav = ja.page.locator("[data-lang-switch]").first();
       assert.equal(await nav.locator("strong").innerText(), "日本語");
       assert.equal(await nav.locator("strong").getAttribute("lang"), "ja");
-      assert.equal(await nav.locator("a").count(), 1);
+      assert.equal(await nav.locator("a").count(), 2);
       const enLink = nav.locator('a[data-lang="en"]');
       assert.equal(await enLink.innerText(), "English");
       assert.equal(await enLink.getAttribute("lang"), "en");
       assert.ok((await enLink.getAttribute("href")).endsWith("/BaseballDecode/en/#bat-017"),
         "開いている語のハッシュが英語版へのリンクに付いていません");
+      const esLink = nav.locator('a[data-lang="es"]');
+      assert.equal(await esLink.innerText(), "Español");
+      assert.equal(await esLink.getAttribute("lang"), "es");
+      assert.ok((await esLink.getAttribute("href")).endsWith("/BaseballDecode/es/#bat-017"),
+        "開いている語のハッシュがスペイン語版へのリンクに付いていません");
       const box = await enLink.boundingBox();
       assert.ok(box.height >= 44, "言語切りかえのタップ領域が44px未満です");
       // カードを開いている間はカード上部の切りかえを押すと、英語版の同じ語が開く
@@ -758,7 +763,8 @@ test("BaseballDecode language switch links to the same page and keeps the hash",
     // 使い方ページどうしも行き来できる
     for (const [path, current, other, suffix] of [
       ["/BaseballDecode/help.html", "日本語", "en", "/BaseballDecode/en/help.html"],
-      ["/BaseballDecode/en/help.html", "English", "ja", "/BaseballDecode/help.html"]
+      ["/BaseballDecode/en/help.html", "English", "ja", "/BaseballDecode/help.html"],
+      ["/BaseballDecode/es/help.html", "Español", "ja", "/BaseballDecode/help.html"]
     ]) {
       const help = await newPage(browser, origin, null, null, path);
       try {
@@ -780,7 +786,7 @@ test("BaseballDecode language switch links to the same page and keeps the hash",
     try {
       const hrefs = await portal.page.locator(".langs a")
         .evaluateAll((els) => els.map((e) => e.getAttribute("href")));
-      assert.deepEqual(hrefs, ["/form-note-en/", "/form-note-es/", "/BaseballDecode/en/"]);
+      assert.deepEqual(hrefs, ["/form-note-en/", "/form-note-es/", "/BaseballDecode/en/", "/BaseballDecode/es/"]);
       assert.deepEqual(portal.errors, []);
     } finally {
       await portal.context.close();

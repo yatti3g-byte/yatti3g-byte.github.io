@@ -54,7 +54,7 @@ window.BD_TERMS_EN = {
   },
   'bat-003': {
     title: 'Hitting with your arms only (Teuchi ni naru)',
-    symptoms: ['The ball does not carry', 'The bat stings your hands', 'Many pulled ground balls'],
+    symptoms: ['The ball does not carry', 'The bat breaks and your hands sting', 'Many pulled ground balls'],
     translation: 'Before your hips (your belt buckle) and ribs turn, you push the bat forward with your arms and wrists only.',
     why: [
       '[You cannot move a heavy bat] Your arm muscles are much smaller than your trunk and hip muscles. Bat speed stays low and the pitch overpowers you.',
@@ -82,7 +82,7 @@ window.BD_TERMS_EN = {
       '[No room to speed up] If you start the swing without this position, the bat has a short distance to accelerate, and you are late on a fast pitch.',
       '[No timing to adjust] If your hands move forward at the same time as your front foot lands, there is no pause, and every pitch must be swung at with the same timing.'
     ],
-    misconception: 'Pulling the bat far behind your back takes longer to start, and makes you late instead. Keep your hands above about where your back foot toe points.',
+    misconception: 'Pulling the bat far behind your back takes longer to start, and makes you late instead. Keep your hands roughly above the toe of your back foot.',
     drill: {
       name: 'Hips-first walk dry swings',
       steps: [
@@ -213,7 +213,7 @@ window.BD_TERMS_EN = {
       '[Catch to throw takes too long] If you catch standing still, you must build up your steps again from zero, and the out you could have made is gone.',
       '[You cannot throw hard] The momentum of your steps never reaches the throw, so it becomes an arm-only throw: wild, or weak.'
     ],
-    misconception: 'Small, busy steps in place mean nothing. What matters is the rhythm: your right foot lands as you catch, and your left foot can step toward first base in the next moment. One, two, throw.',
+    misconception: 'Small, busy steps in place mean nothing. What matters is the flow: come in with a right-left rhythm, catch almost as your left foot lands, and step your right foot toward first base right away. One, two, three: throw.',
     drill: {
       name: 'Right, left, throw rhythm roll catches',
       steps: [
@@ -224,28 +224,28 @@ window.BD_TERMS_EN = {
       reps: '15 times, 2 sets',
       goal: 'After the catch you never stop once, and you flow smoothly into your throwing steps.'
     },
-    diagramCaption: 'Seen from above. From the moment of the catch, your left foot (front foot) is already turning toward first base, so you can move into the throw in flow: that is OK.'
+    diagramCaption: 'Seen from above. Catch almost as your left foot lands, then step your right foot toward first base, so you can move into the throw in flow: that is OK.'
   },
   'fld-006': {
     title: 'The cutoff play: cut it or let it through (Chukei pure)',
     symptoms: ['Extra bases on throws from the outfield', 'Cutoff positions all over the place', 'Fumbling the ball at the cutoff'],
-    translation: 'On a throw from the outfield to home or third base, an infielder (the cutoff man) gets on the straight line between the outfielder and the target base. The voice of the player covering the next base, "Cut!" or "Let it go!", decides whether to stop the throw or let it through.',
+    translation: 'On a throw from the outfield to home or third base, an infielder (the cutoff player) gets on the straight line between the outfielder and the target base. The voice of the player covering the next base, "Cut!" or "Let it go!", decides whether to stop the throw or let it through.',
     why: [
-      '[The cutoff man cannot see behind] The infielder in the middle faces the outfielder, so they cannot see how far the runner has gone. The voice of the catcher or third baseman, who can see behind, is the lifeline.',
-      '[A wall against bad throws] If a strong throw from the outfield goes off line, a cutoff man on the straight line can catch it and throw out another runner.'
+      '[The cutoff player cannot see behind] The infielder in the middle faces the outfielder, so they cannot see how far the runner has gone. The voice of the catcher or third baseman, who can see behind, is the lifeline.',
+      '[A wall against bad throws] If a strong throw from the outfield goes off line, a cutoff player on the straight line can catch it and throw out another runner.'
     ],
     misconception: 'Catching the ball and then looking around to decide where to throw is too late. Decide before the ball comes: no call means let it through, and a "Cut!" call means catch it and throw to second base (or third base).',
     drill: {
       name: 'Three-player "Cut! Let it go!" voice cutoff drill',
       steps: [
-        'Three players line up straight: outfielder, cutoff man, and catcher (the caller).',
+        'Three players line up straight: outfielder, cutoff player, and catcher (the caller).',
         'As the outfielder throws, the caller shouts loudly: "Let it go!" or "Cut, second!"',
-        'The cutoff man shows a catching shape. On "Let it go", they step aside quickly and let the ball through. On "Cut", they catch with their left foot forward and step quickly toward second base.'
+        'The cutoff player shows a catching shape. On "Let it go", they step aside quickly and let the ball through. On "Cut", they catch with their left foot forward and step quickly toward second base.'
       ],
       reps: '10 balls, then switch, 2 sets',
       goal: 'Within 0.5 seconds of the call, you move without hesitation: let it through, or catch and throw to the next base.'
     },
-    diagramCaption: 'Seen from above. The cutoff man is on the straight line between the outfielder and home plate, and switches their move on the voice of the catcher, who sees behind: "Cut!" or "Let it go!"'
+    diagramCaption: 'Seen from above. The cutoff player is on the straight line between the outfielder and home plate, and switches their move on the voice of the catcher, who sees behind: "Cut!" or "Let it go!"'
   },
   'run-001': {
     title: 'Make your first step count (Ippome o kire)',

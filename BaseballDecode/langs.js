@@ -25,6 +25,17 @@ window.BD_LANGS = [
     formNote: '/form-note-en/',
     files: { terms: 'data/en/terms.js', ui: 'data/en/ui.js', diagramLabels: 'data/en/diagram-labels.js' },
     globals: { terms: 'BD_TERMS_EN', ui: 'BD_UI_STRINGS_EN', diagramLabels: 'BD_DIAGRAM_LABELS_EN' }
+  },
+  {
+    code: 'es',
+    label: 'Español',
+    segment: 'es/',
+    entry: 'es/index.html',
+    help: 'es/help.html',
+    storagePrefix: 'baseballdecode-es-',
+    formNote: '/form-note-es/',
+    files: { terms: 'data/es/terms.js', ui: 'data/es/ui.js', diagramLabels: 'data/es/diagram-labels.js' },
+    globals: { terms: 'BD_TERMS_ES', ui: 'BD_UI_STRINGS_ES', diagramLabels: 'BD_DIAGRAM_LABELS_ES' }
   }
 ];
 // 前の名前でも読めるようにする

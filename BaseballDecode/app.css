@@ -36,7 +36,8 @@ svg{display:block}
 .bd-head-in{max-width:48rem;margin:0 auto;padding:.5rem 1rem .375rem;display:flex;flex-wrap:wrap;align-items:center;column-gap:.625rem}
 .bd-head-name{min-width:0;flex:1}
 .bd-head-name h1{font-size:20px;font-weight:700;line-height:1.2;letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
-.bd-head-count{display:inline-flex;align-items:center;justify-content:center;padding:0 .5rem;font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bd-head-count{display:inline-flex;align-items:center;justify-content:center;gap:.25em;padding:0 .5rem;font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+html[lang="ja"] .bd-head-count{gap:0}
 .bd-help-link{white-space:nowrap}
 .bd-lang{display:flex;align-items:center;white-space:nowrap;font-size:13px}
 .bd-lang a,.bd-lang strong{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 3px}
@@ -46,14 +47,17 @@ svg{display:block}
 /* カードを開いている間も移れるよう、カード上部にも同じ切りかえを置く（緑の帯の上） */
 .bd-lang-on-green a,.bd-lang-on-green strong,.bd-lang-on-green .bd-lang-sep{color:#fff}
 .bd-head-lead{flex-basis:100%;padding:.125rem 0 .25rem;font-size:13px;color:var(--muted)}
-/* 狭い画面では、使い方リンクを説明文の行の右へ移して1行に収める */
+/* 狭い画面では、言語の切りかえと使い方リンクを2段目の左右に置き、
+   説明文は3段目に全幅で置く（3言語でも横にはみ出さない） */
 @media (max-width:480px){
 .bd-head-in{padding:.5rem .75rem .375rem;column-gap:.5rem}
 .bd-head-name h1{font-size:17px}
-.bd-head-count{padding:0 .25rem}
+.bd-head-name{flex:0 1 auto}
+.bd-head-count{padding:0 .25rem;margin-left:auto}
 .bd-lang{font-size:12px;order:4}
-.bd-head-lead{order:5;flex:1 1 200px;min-width:0}
-.bd-help-link{order:6;padding:0 2px}
+.bd-help-link{order:5;margin-left:auto;padding:0 2px}
+.bd-head-lead{order:6;flex-basis:100%;min-width:0}
+.bd-filterbar{flex-wrap:wrap}
 }
 /* タブ（固定） */
 .bd-tabs{position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--line)}

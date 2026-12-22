@@ -1,4 +1,4 @@
-# DugoutTools 共通仕様 v46（2026-12-20）
+# DugoutTools 共通仕様 v47（2026-12-22）
 
 リポジトリ `yatti3g-byte.github.io` の直下に置く。各アプリは直下のフォルダ（フォルダ名＝URLのパス。変えない）。アプリ固有の仕様と矛盾したらアプリ固有を優先し、その差分を §10 に書き足す。
 MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存データ・ファイル形式は壊さない（変えるときは移行処理を付ける）。
@@ -26,7 +26,7 @@ MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存�
 | shotfind | ShotFind | 本塁 | /ShotFind/ | ja | `shotfind-` | なし |
 | coachsync | CoachSync | なし | /CoachSync/ | ja | `coachsync_` | なし |
 | tapscorebook | TapScorebook | なし | /TapScorebook/ | ja | `tapscorebook_` | なし |
-| baseballdecode | BaseballDecode | なし | /BaseballDecode/ /BaseballDecode/en/ | ja en | `baseballdecode-` | なし |
+| baseballdecode | BaseballDecode | なし | /BaseballDecode/ /BaseballDecode/en/ /BaseballDecode/es/ | ja en es | `baseballdecode-` | なし |
 
 BaseballDecode の用語 id（bat-001 など）は公開したら変えない・消さない（ほかのアプリやURLから参照するため）。TapScorebook のプレーの id も同じ（公開したら変えない・消さない）
 
@@ -201,6 +201,6 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.a
 - 順番は、土台の整理（見た目を変えない）→ 英語を薄く公開 → スペイン語。全アプリ・全内容がそろうまで待たない
 - 新しい言語版は、原則として言語ごとのフォルダ複製にしない。1つのコードに言語別のデータを持ち、入口ページだけ言語別に分けて、URL・hreflang（§5）・og は言語ごとに持つ。FormNote の既存の言語別フォルダ（/form-note/ /form-note-en/ /form-note-es/）は今のままにし、無理に寄せない
 - まだ訳していない内容は、その言語の一覧に出さない（日本語を混ぜて出さない）。日本語版への追加は、翻訳を待たずに進めてよい
-- 保存キーは言語別にする（§6）。絞り込みなどの選択肢は表示文ではなくコードで保存し、コード化の前の保存値は読みかえる。BaseballDecode の日本語版の保存キーは今のまま（`baseballdecode-pinned` など）とし、新しい言語は `baseballdecode-en-` のように言語を入れる。見返すカードなどは言語ごとに別に持つ
+- 保存キーは言語別にする（§6）。絞り込みなどの選択肢は表示文ではなくコードで保存し、コード化の前の保存値は読みかえる。BaseballDecode の日本語版の保存キーは今のまま（`baseballdecode-pinned` など）とし、新しい言語は `baseballdecode-en-`・`baseballdecode-es-` のように言語を入れる。見返すカードなどは言語ごとに別に持つ
 - 画面の文言と図の中の文字は、対応表から取る形に寄せる（BaseballDecode の図は `DIAGRAM_LABELS`。README 参照）
 - 事実の誤りは、見つけたらすぐ直す。訳したあとの言語がある場合は、同じPRでその言語も直す

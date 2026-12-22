@@ -9,7 +9,7 @@ window.BD_UI_STRINGS_EN = {
   'common.pitchCountLink': 'Count your pitches (PitchCount) (Japanese only)',
   'common.quotedTitle': '{title}',
   'header.progressAria': 'See what is included',
-  'header.wordUnit': ' terms',
+  'header.wordUnit': 'terms',
   'header.help': 'How to use',
   'header.lead': 'A baseball dictionary that turns coaching words into body movements and practice',
   'tabs.navAria': 'Switch view',

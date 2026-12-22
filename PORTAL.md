@@ -1,4 +1,4 @@
-# DugoutTools ポータル仕様 v16（2026-12-21）
+# DugoutTools ポータル仕様 v17（2026-12-22）
 
 直下の `index.html`（https://yatti3g-byte.github.io/）。DUGOUTTOOLS.md に従い、ここに書いたことだけを足す。
 目的：初めて来た保護者・指導者が、数秒で自分の困りごとに合うアプリを見つけて開けること。
@@ -21,7 +21,7 @@
    - 困りごと（下の表。太字）
    - アプリ名（`--accent-text`・太字）、その下に §2 の一言説明（`--muted`）
    - 行と行の間をあけ、文字の塊に見えないようにする
-   - カード一覧のすぐ下に1行：「英語版のあるアプリもあります：FormNote（English・Español）、BaseballDecode（English）」（FormNote の English・Español はそれぞれ /form-note-en/・/form-note-es/、BaseballDecode の English は /BaseballDecode/en/ へのリンク。カードの中に置かず、2列でもカードの間に隙間を作らない）
+   - カード一覧のすぐ下に1行：「英語版のあるアプリもあります：FormNote（English・Español）、BaseballDecode（English・Español）」（FormNote の English・Español はそれぞれ /form-note-en/・/form-note-es/、BaseballDecode の English・Español はそれぞれ /BaseballDecode/en/・/BaseballDecode/es/ へのリンク。カードの中に置かず、2列でもカードの間に隙間を作らない）
 3. **データの扱い**：次の3つの小見出し（h3）に分けて書く＋末尾に小さく（13px・`--muted`）「{日付}に各アプリのコードで確認」。言い切りの安全表現（「完全に安全」など）を使わない。アプリの通信や外部の読み込みが変わったら、各アプリのコードで確かめて文と日付を直す
    - **端末の中で**：記録・写真・動画は、使っている端末のブラウザの中で処理・保存します。各アプリのコードに、それらをサーバーへ送る処理はありません。
    - **外に出るとき**：外に出るのは、共有ボタンで送ったとき、AIアプリやLINEに渡したとき、控えファイルを自分で送ったときだけです。
@@ -70,5 +70,5 @@
 
 ## 6. 確認（DUGOUTTOOLS.md §9 に加えて）
 - 375px 幅で、先頭と1枚目のカードが1画面に入る
-- 全リンク（7アプリ＋FormNote en/es＋BaseballDecode en＋note・GitHub・応援＋§3-5 の欄のリンク）が 200
+- 全リンク（7アプリ＋FormNote en/es＋BaseballDecode en/es＋note・GitHub・応援＋§3-5 の欄のリンク）が 200
 - 各アプリのページが変わっていない
