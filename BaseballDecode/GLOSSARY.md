@@ -534,3 +534,5 @@
 | 前足の着地 | front foot landing | caída del pie de adelante | |
 | ずれても打てる幅 | window for hitting | margen para batear | |
 | ボールを長く見ろ | watch the ball longer | mira la bola más tiempo | 目で追い続ける意味ではない |
+| フロントトス | front toss | tiro corto de frente | 前から軽く投げてもらうトス |
+| 防球ネット | protective screen | malla de protección | 投げる人は後ろから投げる |

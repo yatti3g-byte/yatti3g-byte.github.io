@@ -2930,9 +2930,9 @@ window.BD_TERMS_EN = {
     ],
     misconception: '\"Watch the ball longer\" does not mean following it with your eyes all the way to the bat. That is not possible. It means getting ready early so you can decide later when to start the swing. \"Get your timing\" also does not only mean lifting your foot in time with the pitcher.',
     drill: {
-      name: 'Fast-and-slow tee or toss: practice waiting',
+      name: 'Fast-and-slow toss: practice waiting',
       steps: [
-        'From the same stance, have fast and slow pitches thrown in no set order. A tee or a toss is fine.',
+        'From the same stance, have fast and slow pitches tossed lightly from in front of you (front toss) in no set order. The person tossing throws from behind a protective screen.',
         'Start moving early, land your front foot, wait a short moment, and then swing.',
         'Do not use a fixed \"1, 2, 3\" rhythm. Use \"1, 2-and, 3\" and change the length of the \"and\" to match the speed of the pitch.',
         'Have someone watch from the side to check that your head and body do not drift forward on slow pitches.'

@@ -2932,9 +2932,9 @@ window.BD_TERMS_ES = {
     ],
     misconception: '“Mira la bola más tiempo” no significa seguirla con tus ojos hasta que toca el bate. Eso no se puede. Significa prepararte temprano para poder decidir más tarde cuándo empezar el swing. “Agarra tu tiempo” tampoco significa solo levantar tu pie al ritmo de quien lanza.',
     drill: {
-      name: 'Tee o tiro corto rápido y lento: practica esperar',
+      name: 'Tiro corto rápido y lento: practica esperar',
       steps: [
-        'Desde la misma postura, que te tiren lanzamientos rápidos y lentos sin un orden fijo. Puede ser en el tee o con tiro corto.',
+        'Desde la misma postura, que te tiren suave desde el frente (tiro corto de frente) lanzamientos rápidos y lentos sin un orden fijo. Quien tira lo hace desde detrás de una malla de protección.',
         'Empieza a moverte temprano, deja caer tu pie de adelante, espera un momento corto y luego haz el swing.',
         'No uses un ritmo fijo de “1, 2, 3”. Usa “1, 2-y, 3” y cambia el largo del “y” según la velocidad del lanzamiento.',
         'Que alguien te mire de lado y revise que tu cabeza y tu cuerpo no se vayan adelante en los lanzamientos lentos.'
