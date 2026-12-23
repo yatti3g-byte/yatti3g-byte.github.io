@@ -72,6 +72,10 @@
         'text.batWareOk': '前足は前、手は残る',
         'text.batWareFoot': '前足',
         'text.batWareHands': '手',
+        'text.batTimingStart': '動き始め', 'text.batTimingLand': '着地',
+        'text.batTimingSwing': '振り出し', 'text.batTimingPause': '間',
+        'text.batTimingNg': '着地と同時に振り出す',
+        'text.batTimingOk': '着地のあとに間がある',
         'text.pitElbowNg': '両肩の線より肘が下がる',
         'text.pitElbowOk': '両肩と肘が一直線に並ぶ',
         'text.pitOpenDir': '▲ 捕手方向',
@@ -421,6 +425,36 @@
             <polygon points="252,82 244,86 252,90" fill="#285C43"/>
             <text x="272" y="80" text-anchor="middle" fill="#285C43" font-size="9" font-weight="bold">${L('text.batWareHands')}</text>
             <text x="300" y="160" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.batWareOk')}</text>
+          `;
+          break;
+
+        case 'bat-timing':
+          inner = `
+            <!-- 横から見た時間の流れ（左から右へ進む） -->
+            <line x1="28" y1="104" x2="172" y2="104" stroke="#88909C" stroke-width="2"/>
+            <polygon points="172,100 180,104 172,108" fill="#88909C"/>
+            <line x1="92" y1="96" x2="92" y2="112" stroke="#C93B3B" stroke-width="3"/>
+            <circle cx="92" cy="88" r="5" fill="#C93B3B"/>
+            <text x="92" y="76" text-anchor="middle" fill="#C93B3B" font-size="9" font-weight="bold">${L('text.batTimingStart')}</text>
+            <line x1="145" y1="96" x2="145" y2="112" stroke="#C93B3B" stroke-width="3"/>
+            <circle cx="145" cy="88" r="5" fill="#C93B3B"/>
+            <text x="145" y="76" text-anchor="middle" fill="#C93B3B" font-size="9" font-weight="bold">${L('text.batTimingLand')}</text>
+            <text x="145" y="130" text-anchor="middle" fill="#C93B3B" font-size="9" font-weight="bold">${L('text.batTimingSwing')}</text>
+            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.batTimingNg')}</text>
+            <line x1="228" y1="104" x2="372" y2="104" stroke="#88909C" stroke-width="2"/>
+            <polygon points="372,100 380,104 372,108" fill="#88909C"/>
+            <line x1="248" y1="96" x2="248" y2="112" stroke="#285C43" stroke-width="3"/>
+            <circle cx="248" cy="88" r="5" fill="#285C43"/>
+            <text x="248" y="76" text-anchor="middle" fill="#285C43" font-size="9" font-weight="bold">${L('text.batTimingStart')}</text>
+            <line x1="300" y1="96" x2="300" y2="112" stroke="#285C43" stroke-width="3"/>
+            <circle cx="300" cy="88" r="5" fill="#285C43"/>
+            <text x="300" y="76" text-anchor="middle" fill="#285C43" font-size="9" font-weight="bold">${L('text.batTimingLand')}</text>
+            <rect x="303" y="97" width="34" height="14" rx="4" fill="#B7D7C5"/>
+            <text x="320" y="130" text-anchor="middle" fill="#285C43" font-size="9" font-weight="bold">${L('text.batTimingPause')}</text>
+            <line x1="345" y1="96" x2="345" y2="112" stroke="#285C43" stroke-width="3"/>
+            <circle cx="345" cy="88" r="5" fill="#285C43"/>
+            <text x="345" y="76" text-anchor="middle" fill="#285C43" font-size="9" font-weight="bold">${L('text.batTimingSwing')}</text>
+            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.batTimingOk')}</text>
           `;
           break;
 
@@ -1724,7 +1758,7 @@ window.BD_DIAGRAM_TYPES = [
   'pit-fastball-path', 'pit-sinker-path',
   'pit-overhand-tilt', 'pit-underhand-tilt',
   'pos-third-cover', 'pos-catcher-backup', 'fld-outfield-fly',
-  'bat-bunt-direction', 'run-lead-2b3b', 'run-slide', 'bat-ware'
+  'bat-bunt-direction', 'run-lead-2b3b', 'run-slide', 'bat-ware', 'bat-timing'
 ];
 
 // 図の言葉の決まりに従う図の一覧（文字はすべて対応表 DIAGRAM_LABELS から取る）
@@ -1752,5 +1786,5 @@ window.BD_DIAGRAM_LABELED_TYPES = [
   'run-coach', 'tac-hitandrun', 'tac-pickoff-play', 'tac-3bcoach', 'run-1bcoach',
   'pit-quick', 'pit-balk', 'fld-catcher-block', 'fld-wholebody',
   'pit-shortarm', 'fld-framing', 'pit-rotation-terms',
-  'tac-count', 'pit-sweeper', 'tac-tunneling', 'bat-ware'
+  'tac-count', 'pit-sweeper', 'tac-tunneling', 'bat-ware', 'bat-timing'
 ];

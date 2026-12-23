@@ -2,7 +2,7 @@
 
 訳すときは、この表の言い方にそろえます。表にない言葉を新しく決めたら、同じPRでこの表に足します。
 英語は data/en/terms.js で使っている言い方です。スペイン語は下書きで、ネイティブの確認はまだです（「要確認」の行は特に）。
-スペイン語版は日本語版の全語（119語）そろいましたが、ネイティブの確認はまだです。
+スペイン語版は日本語版の全語（120語）そろいましたが、ネイティブの確認はまだです。
 
 ## スペイン語版の決まり
 
@@ -522,3 +522,17 @@
 | 直球（短い形）・曲がり | fastball / break | recta / quiebre | |
 | 図の選手記号 | R / D / Co / BC / On | R / D / Co / BC / En | 走者・守備・コーチャー・打者走者・ベースに付く |
 | 秒・バレル | seconds / barrel | s / barril | 例：0.2 s、Barril de 26-30 grados |
+
+## bat-018（タイミングと間）で決めた言葉
+
+| 日本語 | English | Español | メモ |
+|---|---|---|---|
+| タイミングを取れ | get your timing | agarra tu tiempo | 題名は Timing and a pause / Tiempo y pausa |
+| 間（ま） | pause (a moment to wait) | pausa (un momento para esperar) | 着地のあと、振り出す前の短い待ち |
+| 緩急 | fast and slow pitches | lanzamientos rápidos y lentos | 速い球と遅い球を混ぜる |
+| 振り出し | starting the swing | inicio del swing | 振り出すは empezar el swing |
+| 前足の着地 | front foot landing | caída del pie de adelante | |
+| ずれても打てる幅 | window for hitting | margen para batear | |
+| ボールを長く見ろ | watch the ball longer | mira la bola más tiempo | 目で追い続ける意味ではない |
+| フロントトス | front toss | tiro corto de frente | 前から軽く投げてもらうトス |
+| 防球ネット | protective screen | malla de protección | 投げる人は後ろから投げる |

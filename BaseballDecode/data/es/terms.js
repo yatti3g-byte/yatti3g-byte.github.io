@@ -8,7 +8,7 @@ window.BD_TERMS_ES = {
     title: 'Se te abre el cuerpo (Karada ga hiraku)',
     symptoms: ['Te encierran con el lanzamiento pegado', 'Muchos rodados jalados', 'No llegas al lanzamiento de afuera'],
     translation: 'Tu ombligo y tu pecho se voltean hacia el lanzador antes de que caiga tu pie de adelante (el pie del lado del lanzador).',
-    note: 'Para la forma en que tu pie de adelante sale adelante y tus manos se quedan atrás, tirando en direcciones opuestas, mira “Separación (pie adelante, manos atrás): tu pie sale adelante y tus manos se quedan”.',
+    note: 'Para la forma en que tu pie de adelante sale adelante y tus manos se quedan atrás, tirando en direcciones opuestas, mira “Separación (pie adelante, manos atrás): tu pie sale adelante y tus manos se quedan”. Para la pausa en la que puedes esperar después de la caída, mira “Tiempo y pausa: amplía tu margen para batear”.',
     why: [
       '[Se escapa tu fuerza] Es como una toalla que se desenrolla antes de exprimirla. El giro de tus piernas nunca llega al bate, bateas solo con los brazos y la bola no viaja.',
       '[El bate da la vuelta larga] Tu hombro de adelante se va hacia atrás primero, tus manos se alejan del cuerpo y el bate sale por fuera (swing de puerta). Te encierran por dentro y no llegas a la bola de afuera.'
@@ -35,7 +35,7 @@ window.BD_TERMS_ES = {
     title: 'Te vas hacia adelante (Mae ni tsukkomu)',
     symptoms: ['Te engañan los lanzamientos quebrados', 'Puros elevados cortos', 'Nunca ajustas el tiempo'],
     translation: 'Cuando tu pie de adelante da el paso y cae, tu cabeza y tu cadera se van hacia el lanzador con ese movimiento.',
-    note: 'Cuando solo tu pie de adelante sale adelante y tus manos se quedan atrás, esa forma es “Separación (pie adelante, manos atrás): tu pie sale adelante y tus manos se quedan”. Sepárala de este error, donde tu cabeza y todo tu cuerpo se van adelante.',
+    note: 'Cuando solo tu pie de adelante sale adelante y tus manos se quedan atrás, esa forma es “Separación (pie adelante, manos atrás): tu pie sale adelante y tus manos se quedan”. Sepárala de este error, donde tu cabeza y todo tu cuerpo se van adelante. Para empezar temprano y esperar después de la caída, mira “Tiempo y pausa: amplía tu margen para batear”.',
     why: [
       '[Se acaba la distancia con la bola] Tu cabeza se mueve hacia adelante y la distancia entre tus ojos y la bola se acorta de golpe. El lanzamiento se ve más rápido y te encierra.',
       '[No ajustas al lanzamiento quebrado] Tu peso ya cayó hacia adelante y no puedes frenar. Con un lanzamiento lento haces swing al aire o sacas un rodado débil.'
@@ -351,6 +351,7 @@ window.BD_TERMS_ES = {
     title: 'La zona del barril y el swing en el plano del lanzamiento (Bareruzon to onpuren)',
     symptoms: ['Batazos fuertes de frente a los jardineros, para out', 'Sin extrabases', 'Tratas de elevar y sale elevado corto'],
     translation: 'En los datos del béisbol profesional de adultos, cuando la velocidad de salida (unos 158 km/h o más) se junta con el ángulo de salida (unos 26 a 30 grados), la probabilidad de extrabase sube de golpe. En categorías juveniles y de secundaria no se busca ese número en sí. Para acercarte a esa idea de la “zona del barril”, el bate va un poco hacia arriba y se queda sobre la trayectoria por más distancia del lanzamiento, que baja unos 5 a 10 grados (en el plano del lanzamiento).',
+    note: 'Para prepararte de una forma que amplía tu margen aunque tu tiempo se desajuste un poco, mira “Tiempo y pausa: amplía tu margen para batear”.',
     why: [
       '[La trayectoria del bate y la del lanzamiento se juntan en una línea] Golpear desde arriba solo cruza la bola en un punto (1 a 2 cm). Si entras paralelo a la trayectoria del lanzamiento, con la inclinación lateral de tu columna y el giro temprano del bate, puedes empujar desde atrás de la bola por más distancia.',
       '[El ángulo se hace con el costado, no con los brazos] Si recoges la bola desde abajo solo con los brazos, la cabeza del bate se cae y sale un elevado corto. Si acortas un poco el lado de tu cintura del lado del receptor y giras con todo tu tronco, salen líneas y batazos de trayectoria media con backspin fuerte.'
@@ -2609,6 +2610,7 @@ window.BD_TERMS_ES = {
     title: 'Efecto túnel (tunneling): la misma trayectoria hasta el punto de decisión (Tonneringu riron)',
     symptoms: ['Te leen los lanzamientos quebrados con facilidad', 'Se nota la diferencia entre la soltura de tu recta y la de tu lanzamiento quebrado', 'No logras que abaniquen sin contacto'],
     translation: 'Es una técnica de pitcheo y de selección de lanzamientos: la recta y los lanzamientos quebrados (slider, cambio y demás) pasan por exactamente la misma trayectoria, la misma altura y el mismo movimiento del brazo hasta unos 7 a 8 m antes del plato (el punto del túnel, donde quien batea decide hacer swing o dejar pasar), y desde ahí se separan de golpe.',
+    note: 'Para cómo quien batea crea una pausa después de la caída y retrasa distinguir las trayectorias, mira “Tiempo y pausa: amplía tu margen para batear”.',
     why: [
       '[Quien batea decide hacer swing 0.15 a 0.2 segundos después de que sueltas la bola] Para batear un lanzamiento rápido, el swing tiene que empezar antes de que la bola pase por el punto que está 7 a 8 m antes del plato (el punto del túnel). Si hasta ahí se ve con la misma trayectoria que la recta, quien batea piensa “¡Es una recta!”, empieza el swing y abanica sin contacto ante el lanzamiento quebrado que se mueve cerca del plato.',
       '[El efecto crece con la combinación de lanzamientos] Por ejemplo, justo después de mostrar una recta alta (que se mueve en vertical), un sweeper que se desliza de lado desde la misma altura o un cambio que cae hacia abajo hacen que la vista de quien batea se equivoque por el efecto túnel.'
@@ -2895,7 +2897,7 @@ window.BD_TERMS_ES = {
     title: 'Separación (pie adelante, manos atrás): tu pie sale adelante y tus manos se quedan (Ware)',
     symptoms: ['Tus manos salen adelante junto con tu paso', 'Sin estiramiento, llegas tarde al swing', 'Jalas tus manos demasiado hacia atrás tratando de crear la separación'],
     translation: 'Cuando das el paso con tu pie de adelante, tu agarre (tus manos) se queda en su lugar, y tu pie de adelante y tus manos jalan en direcciones contrarias. Tu cuerpo se estira como una liga y guarda fuerza para el swing. Es la separación (pie adelante, manos atrás). No es la diferencia de tiempo entre el giro de tu cadera y el de tus hombros: eso es otra cosa.',
-    note: '“Posición de carga” es dónde están tus manos en el momento en que cae tu pie de adelante, y “Separación cadera-hombros: la cadera gira primero” es la diferencia de tiempo entre el giro de tu cadera y el de tus hombros. Para el error sin separación, en el que tu cabeza y todo tu cuerpo salen adelante, mira “Te vas hacia adelante”. Para el error en el que tu pecho mira hacia quien lanza antes de que caiga tu pie de adelante, mira “Se te abre el cuerpo”.',
+    note: '“Posición de carga” es dónde están tus manos en el momento en que cae tu pie de adelante, y “Separación cadera-hombros: la cadera gira primero” es la diferencia de tiempo entre el giro de tu cadera y el de tus hombros. Para el error sin separación, en el que tu cabeza y todo tu cuerpo salen adelante, mira “Te vas hacia adelante”. Para el error en el que tu pecho mira hacia quien lanza antes de que caiga tu pie de adelante, mira “Se te abre el cuerpo”. Para crear una pausa después de la caída, mira “Tiempo y pausa: amplía tu margen para batear”.',
     why: [
       '[Se crea el estiramiento] Mientras tu pie de adelante sale adelante y tus manos se quedan, la distancia entre tu hombro de adelante y tu agarre se abre, y el lado de tu espalda se tensa un poco. Como una liga estirada que regresa, se conecta con el giro después de la caída.',
       '[Se crea una pausa] Como tus manos no salen adelante junto con tu pie, queda una pausa corta entre la caída y el inicio del swing. Así es más fácil cambiar cuándo empiezas, según la velocidad del lanzamiento.',
@@ -2916,5 +2918,30 @@ window.BD_TERMS_ES = {
       goal: 'En el momento en que cae tu pie de adelante, la distancia entre tu hombro de adelante y tu agarre está abierta, y tu cabeza se queda sobre el centro de tus dos pies. Eso es aprobado.'
     },
     diagramCaption: 'Visto de lado. Tu pie de adelante sale hacia quien lanza y tu agarre se queda atrás. Las flechas apuntan en direcciones contrarias, y tu hombro de adelante y tu agarre jalan uno contra otro: eso es la separación (pie adelante, manos atrás).'
+  },
+  'bat-018': {
+    title: 'Tiempo y pausa: amplía tu margen para batear (Taimingu o tore)',
+    symptoms: ['Llegas tarde a los lanzamientos rápidos', 'Tu cuerpo se va adelante en los lanzamientos lentos', 'Un cambio de velocidad te desajusta'],
+    translation: 'No levantes tu pie con prisa solo para seguir a quien lanza. Empieza a moverte temprano y crea una pausa (un momento para esperar después de que cae tu pie de adelante, antes de empezar el swing). Así amplías tu margen para batear lanzamientos rápidos y lentos.',
+    note: 'Para la forma en el momento de la caída, mira “Separación (pie adelante, manos atrás): tu pie sale adelante y tus manos se quedan”. Para mantener el bate en la trayectoria del lanzamiento, mira “La zona del barril y el swing en el plano del lanzamiento”.',
+    why: [
+      '[Empezar tarde no deja tiempo para esperar] Si empiezas tarde, solo alcanzar un lanzamiento rápido ya te exige todo, y en un lanzamiento lento o con quiebre tu cuerpo se va adelante. Cuando tu cabeza y todo tu cuerpo se van adelante, eso es “Te vas hacia adelante”.',
+      '[La pausa después de la caída es tu tiempo para ajustar] Una pausa corta (un momento para esperar) entre la caída de tu pie de adelante y el inicio del swing te deja ver la velocidad del lanzamiento y luego ajustar cuándo empiezas. Es la misma pausa que crea la separación.',
+      '[Seguir la trayectoria amplía tu margen] Con un swing que se mantiene mucho tiempo en la trayectoria del lanzamiento (en el plano del lanzamiento), puedes hacer contacto aunque tu tiempo se desajuste un poco.',
+      '[Prepárate para el lanzamiento rápido] La idea básica es estar listo a tiempo para un lanzamiento rápido y resolver el lento esperando. Ajustarte al lanzamiento lento y luego llegar tarde al rápido es más difícil de corregir.'
+    ],
+    misconception: '“Mira la bola más tiempo” no significa seguirla con tus ojos hasta que toca el bate. Eso no se puede. Significa prepararte temprano para poder decidir más tarde cuándo empezar el swing. “Agarra tu tiempo” tampoco significa solo levantar tu pie al ritmo de quien lanza.',
+    drill: {
+      name: 'Tiro corto rápido y lento: practica esperar',
+      steps: [
+        'Desde la misma postura, que te tiren suave desde el frente (tiro corto de frente) lanzamientos rápidos y lentos sin un orden fijo. Quien tira lo hace desde detrás de una malla de protección.',
+        'Empieza a moverte temprano, deja caer tu pie de adelante, espera un momento corto y luego haz el swing.',
+        'No uses un ritmo fijo de “1, 2, 3”. Usa “1, 2-y, 3” y cambia el largo del “y” según la velocidad del lanzamiento.',
+        'Que alguien te mire de lado y revise que tu cabeza y tu cuerpo no se vayan adelante en los lanzamientos lentos.'
+      ],
+      reps: '10 lanzamientos mezclando rápidos y lentos × 2 series',
+      goal: 'En los lanzamientos lentos, tu cuerpo no se va adelante y puedes esperar después de que cae tu pie de adelante antes de hacer el swing. Eso es aprobado.'
+    },
+    diagramCaption: 'El tiempo avanza de izquierda a derecha, visto de lado. A la izquierda, el inicio es tarde y el swing empieza cuando cae el pie de adelante, así que no hay tiempo para esperar. A la derecha, el inicio es temprano y hay una pausa después de la caída, así que el swing puede ajustarse a la velocidad del lanzamiento.'
   },
 };

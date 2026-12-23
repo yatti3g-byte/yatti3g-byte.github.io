@@ -7,7 +7,7 @@ window.BD_TERMS_EN = {
     title: 'Your body opens up (Karada ga hiraku)',
     symptoms: ['Getting jammed inside', 'Many pulled ground balls', 'Cannot reach the outside pitch'],
     translation: 'Your belly button and chest turn to face the pitcher before your front foot (the foot toward the pitcher) lands.',
-    note: 'For the shape where your front foot goes forward while your hands stay back and pull against it, see "Separation: front foot goes, hands stay".',
+    note: 'For the shape where your front foot goes forward while your hands stay back and pull against it, see "Separation: front foot goes, hands stay". For the pause you can wait in after landing, see "Timing and a pause: widen your window".',
     why: [
       '[Your power leaks away] It is like a towel coming untwisted before you wring it. The turn of your legs never reaches the bat, so you swing with your arms only and the ball does not carry.',
       '[The bat takes the long way around] Your front shoulder pulls back first, so your hands move away from your body and the bat comes from outside (a door swing). You get jammed inside and cannot reach outside.'
@@ -34,7 +34,7 @@ window.BD_TERMS_EN = {
     title: 'Lunging forward (Mae ni tsukkomu)',
     symptoms: ['Fooled by off-speed pitches', 'Nothing but pop flies', 'Timing never matches'],
     translation: 'As your front foot steps and lands, your head and hips drift toward the pitcher with it.',
-    note: 'When only your front foot goes forward and your hands stay back, that shape is "Separation: front foot goes, hands stay". Keep it apart from this mistake, where your head and whole body drift forward.',
+    note: 'When only your front foot goes forward and your hands stay back, that shape is "Separation: front foot goes, hands stay". Keep it apart from this mistake, where your head and whole body drift forward. For starting early and waiting after landing, see \"Timing and a pause: widen your window\".',
     why: [
       '[The distance to the ball collapses] Your head moves forward, so the distance between your eyes and the ball shrinks fast. The pitch looks quicker and jams you.',
       '[You cannot adjust to off-speed pitches] Your weight has already fallen forward, so you cannot brake. A slow pitch makes you swing and miss, or hit a weak ground ball.'
@@ -350,6 +350,7 @@ window.BD_TERMS_EN = {
     title: 'The barrel zone and the on-plane swing (Bareruzon to onpuren)',
     symptoms: ['Hard balls hit right at outfielders for outs', 'No extra-base hits', 'Trying to lift the ball and popping it up'],
     translation: 'In adult pro baseball data, when exit speed (about 158 km/h or more) meets launch angle (about 26 to 30 degrees), the chance of extra bases jumps. Youth and junior-high players do not aim at those numbers themselves. To move toward that "barrel zone" idea, keep the bat on plane: slightly upward and matched to the pitch path, which comes down at about 5 to 10 degrees, over a long stretch.',
+    note: 'For getting ready in a way that widens your window even when timing is a little off, see "Timing and a pause: widen your window".',
     why: [
       '[Match the bat path and pitch path along a line] Chopping down crosses the ball at one point (1 to 2 cm). Enter parallel to the pitch path, with a side bend of the spine and an early bat turn, and you can drive through the back of the ball for longer.',
       '[Make the angle with your side, not your arms] Scooping up with your arms alone drops the barrel and pops the ball up. Shorten the catcher-side of your waist a little and turn with your trunk, and you get line drives to medium fly balls with strong backspin.'
@@ -2607,6 +2608,7 @@ window.BD_TERMS_EN = {
     title: 'Tunneling: same path until the decision point (Tonneringu riron)',
     symptoms: ['Batters read your breaking balls easily', 'Your fastball and breaking ball releases give it away', 'You cannot get swings and misses'],
     translation: 'The fastball and breaking balls (slider, changeup, and more) pass through exactly the same path, height, and arm swing until about 7 to 8 meters in front of home plate (the tunnel point, where the batter decides to swing or take), and then split apart sharply from there.',
+    note: 'For how a batter makes a pause after landing and delays telling the paths apart, see "Timing and a pause: widen your window".',
     why: [
       '[Batters decide to swing 0.15 to 0.2 seconds after release] To hit a fast pitch, the swing must start before the ball passes 7 to 8 meters in front of home plate (the tunnel point). If it looks like the same path as the fastball until there, the batter thinks it is a fastball and starts swinging, and misses the breaking ball that moves near the plate.',
       '[The effect grows with the pitch combination] For example, right after showing a high fastball (vertical break), a sweeper sliding sideways from the same height, or a changeup dropping low, makes the batter’s eyes misread it through the tunnel effect.'
@@ -2893,7 +2895,7 @@ window.BD_TERMS_EN = {
     title: 'Separation: front foot goes, hands stay (Ware)',
     symptoms: ['Your hands move forward with your step', 'No stretch, so you are late', 'You pull your hands back too far to make separation'],
     translation: 'As you stride with your front foot, your hands stay where they are, so your front foot and hands pull in opposite directions. Your body stretches like a rubber band and stores power for the swing. This is stride separation.',
-    note: '"Getting to the launch position" is where your hands are when your front foot lands, and "Hip-shoulder separation: hips turn first" is the timing gap between your hips and shoulders turning. For the mistake with no separation, where your head and whole body drift forward, see "Lunging forward". For your chest facing the pitcher before your front foot lands, see "Your body opens up".',
+    note: '"Getting to the launch position" is where your hands are when your front foot lands, and "Hip-shoulder separation: hips turn first" is the timing gap between your hips and shoulders turning. For the mistake with no separation, where your head and whole body drift forward, see "Lunging forward". For your chest facing the pitcher before your front foot lands, see "Your body opens up". For making a pause after landing, see "Timing and a pause: widen your window".',
     why: [
       '[It creates stretch] While your front foot goes forward and your hands stay, the distance between your front shoulder and your hands opens, and your back stretches a little. Like a stretched rubber band coming back, it leads into the turn after landing.',
       '[It creates a pause] Because your hands do not go forward with your foot, a short pause remains between landing and starting the swing. That makes it easier to change when you start, to match the speed of the pitch.',
@@ -2914,5 +2916,30 @@ window.BD_TERMS_EN = {
       goal: 'At front-foot landing, the distance between your front shoulder and your hands has opened, and your head stays over the middle of your feet. That is a pass.'
     },
     diagramCaption: 'Seen from the side. Your front foot goes toward the pitcher and your hands stay back. The arrows point in opposite directions, and your front shoulder and hands pull against each other: that is separation.'
+  },
+  'bat-018': {
+    title: 'Timing and a pause: widen your window (Taimingu o tore)',
+    symptoms: ['You are late on fast pitches', 'Your body drifts forward on slow pitches', 'A change of pitch speed throws you off'],
+    translation: 'Do not hurry to lift your foot just to match the pitcher. Start moving early and make a pause (a moment to wait after your front foot lands, before you start the swing). That widens the window for hitting both fast and slow pitches.',
+    note: 'For the shape at landing, see "Separation: front foot goes, hands stay". For keeping the bat on the path of the pitch, see "The barrel zone and the on-plane swing".',
+    why: [
+      '[Starting late leaves no time to wait] If you start late, just catching up to a fast pitch takes all you have, and on a slow pitch or a breaking ball your body drifts forward. When your head and whole body drift forward, that is "Lunging forward".',
+      '[The pause after landing is your adjusting time] A short pause (a moment to wait) between your front foot landing and starting the swing lets you see the speed of the pitch and then time the swing. It is the same pause that separation creates.',
+      '[Staying on the path widens the window] With a swing that stays on the path of the pitch for a long time (on-plane), you can still make contact even when your timing is a little off.',
+      '[Get ready for the fast pitch] The basic idea is to be ready in time for a fast pitch and handle a slow pitch by waiting. Timing yourself to the slow pitch and then being late on the fast one is harder to fix.'
+    ],
+    misconception: '\"Watch the ball longer\" does not mean following it with your eyes all the way to the bat. That is not possible. It means getting ready early so you can decide later when to start the swing. \"Get your timing\" also does not only mean lifting your foot in time with the pitcher.',
+    drill: {
+      name: 'Fast-and-slow toss: practice waiting',
+      steps: [
+        'From the same stance, have fast and slow pitches tossed lightly from in front of you (front toss) in no set order. The person tossing throws from behind a protective screen.',
+        'Start moving early, land your front foot, wait a short moment, and then swing.',
+        'Do not use a fixed \"1, 2, 3\" rhythm. Use \"1, 2-and, 3\" and change the length of the \"and\" to match the speed of the pitch.',
+        'Have someone watch from the side to check that your head and body do not drift forward on slow pitches.'
+      ],
+      reps: '10 pitches mixing fast and slow × 2 sets',
+      goal: 'On slow pitches, your body does not drift forward and you can wait after your front foot lands before swinging. That is a pass.'
+    },
+    diagramCaption: 'Time moving from left to right, seen from the side. On the left, the start is late and the swing starts as the front foot lands, so there is no time to wait. On the right, the start is early and there is a pause after landing, so the swing can match the speed of the pitch.'
   }
 };
