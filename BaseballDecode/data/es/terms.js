@@ -2963,7 +2963,7 @@ window.BD_TERMS_ES = {
     drill: {
       name: 'Batear sin tocar la pared',
       steps: [
-        'Ponte en tu postura a más o menos un bate de distancia de una pared. Revisa que no haya nadie cerca.',
+        'Ponte de frente a una pared (la pared queda del lado de home), apoya el extremo del agarre en tu abdomen y párate donde la punta del bate justo llega a la pared. Revisa que no haya nadie cerca.',
         'Haz el swing despacio y mira si la punta del bate tocaría la pared. Si tus manos se alejan de tu cuerpo, la punta se acerca a la pared.',
         'Mantén tus manos pasando cerca de tu cuerpo y acércate poco a poco a tu velocidad normal.',
         'No golpees fuerte la pared. Si estás a punto de tocarla, detente y ponte un poco más lejos.'

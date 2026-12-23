@@ -76,6 +76,7 @@
         'text.batTimingSwing': '振り出し', 'text.batTimingPause': '間',
         'text.batTimingNg': '着地と同時に振り出す',
         'text.batTimingOk': '着地のあとに間がある',
+        'text.batElbowDir': '▲ 投手方向',
         'text.batElbowNg': '手が離れ外から遠回り',
         'text.batElbowOk': '手が体の近くを通る',
         'text.fldGripNg': '縫い目にかからない',
@@ -464,45 +465,45 @@
 
         case 'bat-elbow-path':
           inner = `
-            <text x="100" y="26" text-anchor="middle" fill="#5A606A" font-size="9">${L('text.batOpenDir')}</text>
-            <text x="300" y="26" text-anchor="middle" fill="#5A606A" font-size="9">${L('text.batOpenDir')}</text>
-            <!-- NG: 上から見て、手が体から離れ外から遠回りする -->
-            <ellipse cx="72" cy="100" rx="15" ry="32" fill="#FFFFFF" stroke="#C93B3B" stroke-width="2.5"/>
-            <circle cx="72" cy="100" r="9" fill="#22252A"/>
-            <path d="M 58 70 Q 150 34 158 92" fill="none" stroke="#C93B3B" stroke-width="3" stroke-dasharray="5 3"/>
-            <polygon points="158,92 148,88 152,80" fill="#C93B3B"/>
-            <circle cx="58" cy="70" r="6" fill="#C93B3B"/>
-            <line x1="58" y1="70" x2="34" y2="42" stroke="#C93B3B" stroke-width="3"/>
-            <text x="100" y="156" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.batElbowNg')}</text>
-            <!-- OK: 手が体の近くを通る -->
-            <ellipse cx="272" cy="100" rx="15" ry="32" fill="#FFFFFF" stroke="#285C43" stroke-width="2.5"/>
-            <circle cx="272" cy="100" r="9" fill="#22252A"/>
-            <path d="M 258 70 Q 292 62 340 92" fill="none" stroke="#285C43" stroke-width="3" stroke-dasharray="5 3"/>
-            <polygon points="348,92 338,90 342,82" fill="#285C43"/>
-            <circle cx="258" cy="70" r="6" fill="#285C43"/>
-            <line x1="258" y1="70" x2="234" y2="42" stroke="#285C43" stroke-width="3"/>
-            <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.batElbowOk')}</text>
+            <text x="126" y="26" text-anchor="middle" fill="#5A606A" font-size="9">${L('text.batElbowDir')}</text>
+            <text x="326" y="26" text-anchor="middle" fill="#5A606A" font-size="9">${L('text.batElbowDir')}</text>
+            <!-- NG: 上から見て、手が体から大きく離れ、外へふくらんでから前へ出る（上が投手方向） -->
+            <ellipse cx="64" cy="100" rx="15" ry="34" fill="#FFFFFF" stroke="#C93B3B" stroke-width="2.5"/>
+            <circle cx="64" cy="100" r="9" fill="#22252A"/>
+            <line x1="79" y1="100" x2="160" y2="100" stroke="#88909C" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <path d="M 88 134 Q 168 118 162 78 Q 158 54 128 46" fill="none" stroke="#C93B3B" stroke-width="3.5" stroke-dasharray="5 3"/>
+            <polygon points="120,42 132,42 126,32" fill="#C93B3B"/>
+            <circle cx="88" cy="134" r="6" fill="#C93B3B"/>
+            <line x1="88" y1="134" x2="104" y2="150" stroke="#C93B3B" stroke-width="3"/>
+            <text x="100" y="164" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.batElbowNg')}</text>
+            <!-- OK: 手が体のすぐ近くを通ってから前へ出る -->
+            <ellipse cx="264" cy="100" rx="15" ry="34" fill="#FFFFFF" stroke="#285C43" stroke-width="2.5"/>
+            <circle cx="264" cy="100" r="9" fill="#22252A"/>
+            <line x1="279" y1="100" x2="294" y2="100" stroke="#88909C" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <path d="M 288 134 Q 298 100 292 46" fill="none" stroke="#285C43" stroke-width="3.5" stroke-dasharray="5 3"/>
+            <polygon points="286,42 298,42 292,32" fill="#285C43"/>
+            <circle cx="288" cy="134" r="6" fill="#285C43"/>
+            <line x1="288" y1="134" x2="304" y2="150" stroke="#285C43" stroke-width="3"/>
+            <text x="300" y="164" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.batElbowOk')}</text>
           `;
           break;
 
         case 'fld-grip-seams':
           inner = `
-            <!-- NG: 指が縫い目にかからない -->
-            <circle cx="100" cy="96" r="44" fill="#FFFFFF" stroke="#22252A" stroke-width="2"/>
-            <path d="M 76 60 Q 92 96 76 132" fill="none" stroke="#C93B3B" stroke-width="2"/>
-            <path d="M 124 60 Q 108 96 124 132" fill="none" stroke="#C93B3B" stroke-width="2"/>
-            <ellipse cx="92" cy="70" rx="8" ry="28" fill="#F2C49B" stroke="#22252A" stroke-width="1.5" transform="rotate(-12 92 70)"/>
-            <ellipse cx="110" cy="70" rx="8" ry="28" fill="#F2C49B" stroke="#22252A" stroke-width="1.5" transform="rotate(12 110 70)"/>
+            <!-- NG: 横向きの馬てい形の縫い目にかからず、つるつるの所を押さえる -->
+            <circle cx="100" cy="94" r="44" fill="#FFFFFF" stroke="#22252A" stroke-width="2"/>
+            <ellipse cx="92" cy="76" rx="8" ry="16" fill="#F2C49B" stroke="#22252A" stroke-width="1.5"/>
+            <ellipse cx="112" cy="76" rx="8" ry="16" fill="#F2C49B" stroke="#22252A" stroke-width="1.5"/>
+            <path d="M 78 58 L 108 58 Q 130 58 130 76 Q 130 94 108 94 L 78 94" fill="none" stroke="#C93B3B" stroke-width="2.5"/>
             <ellipse cx="100" cy="138" rx="16" ry="8" fill="#F2C49B" stroke="#22252A" stroke-width="1.5"/>
-            <text x="100" y="162" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.fldGripNg')}</text>
-            <!-- OK: 人差し指と中指が縫い目にかかる -->
-            <circle cx="300" cy="96" r="44" fill="#FFFFFF" stroke="#22252A" stroke-width="2"/>
-            <path d="M 276 60 Q 292 96 276 132" fill="none" stroke="#285C43" stroke-width="2"/>
-            <path d="M 324 60 Q 308 96 324 132" fill="none" stroke="#285C43" stroke-width="2"/>
-            <ellipse cx="282" cy="70" rx="8" ry="28" fill="#F2C49B" stroke="#22252A" stroke-width="1.5" transform="rotate(-12 282 70)"/>
-            <ellipse cx="318" cy="70" rx="8" ry="28" fill="#F2C49B" stroke="#22252A" stroke-width="1.5" transform="rotate(12 318 70)"/>
+            <text x="100" y="164" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.fldGripNg')}</text>
+            <!-- OK: フォーシーム。人差し指と中指が馬てい形の縫い目を横切ってかかり、親指は下から添える -->
+            <circle cx="300" cy="94" r="44" fill="#FFFFFF" stroke="#22252A" stroke-width="2"/>
+            <ellipse cx="292" cy="62" rx="8" ry="26" fill="#F2C49B" stroke="#22252A" stroke-width="1.5"/>
+            <ellipse cx="312" cy="62" rx="8" ry="26" fill="#F2C49B" stroke="#22252A" stroke-width="1.5"/>
+            <path d="M 278 58 L 308 58 Q 330 58 330 76 Q 330 94 308 94 L 278 94" fill="none" stroke="#285C43" stroke-width="2.5"/>
             <ellipse cx="300" cy="138" rx="16" ry="8" fill="#F2C49B" stroke="#22252A" stroke-width="1.5"/>
-            <text x="300" y="162" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.fldGripOk')}</text>
+            <text x="300" y="164" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.fldGripOk')}</text>
           `;
           break;
 

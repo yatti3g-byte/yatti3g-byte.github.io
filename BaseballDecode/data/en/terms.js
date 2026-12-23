@@ -2961,7 +2961,7 @@ window.BD_TERMS_EN = {
     drill: {
       name: 'Swing without hitting the wall',
       steps: [
-        'Take your stance about one bat length from a wall. Check that nobody is nearby.',
+        'Face a wall (the wall is on the home-plate side), put the end of the grip against your belly, and stand where the end of the bat just reaches the wall. Check that nobody is nearby.',
         'Swing slowly and watch whether the barrel of the bat would hit the wall. If your hands drift away from your body, the barrel gets closer to the wall.',
         'Keep your hands passing close to your body and come closer to your normal speed a little at a time.',
         'Do not hit the wall hard. If you are about to hit it, stop and stand a little farther away.'

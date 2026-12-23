@@ -74,6 +74,7 @@ window.BD_DIAGRAM_LABELS_ES = {
   'text.batTimingSwing': 'Swing', 'text.batTimingPause': 'Pausa',
   'text.batTimingNg': 'Tarde: sin pausa',
   'text.batTimingOk': 'Temprano, con pausa',
+  'text.batElbowDir': '▲ Lanzador',
   'text.batElbowNg': 'Manos lejos, rodeo',
   'text.batElbowOk': 'Manos cerca del cuerpo',
   'text.fldGripNg': 'Fuera de las costuras',

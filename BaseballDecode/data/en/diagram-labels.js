@@ -72,6 +72,7 @@ window.BD_DIAGRAM_LABELS_EN = {
   'text.batTimingSwing': 'Swing', 'text.batTimingPause': 'Pause',
   'text.batTimingNg': 'Late start, no wait',
   'text.batTimingOk': 'Early start, then wait',
+  'text.batElbowDir': '▲ Pitcher',
   'text.batElbowNg': 'Hands drift, long way',
   'text.batElbowOk': 'Hands stay close',
   'text.fldGripNg': 'Off the seams',
