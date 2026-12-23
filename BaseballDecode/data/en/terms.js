@@ -7,7 +7,7 @@ window.BD_TERMS_EN = {
     title: 'Your body opens up (Karada ga hiraku)',
     symptoms: ['Getting jammed inside', 'Many pulled ground balls', 'Cannot reach the outside pitch'],
     translation: 'Your belly button and chest turn to face the pitcher before your front foot (the foot toward the pitcher) lands.',
-    note: 'For the shape where your front foot goes forward while your hands stay back and pull against it, see "Separation: front foot goes, hands stay". For the pause you can wait in after landing, see "Timing and a pause: widen your window".',
+    note: 'For the shape where your front foot goes forward while your hands stay back and pull against it, see "Separation: front foot goes, hands stay". For the pause you can wait in after landing, see "Timing and a pause: widen your window". For keeping the distance between your back elbow and your body, see \"Keep your elbow close\".',
     why: [
       '[Your power leaks away] It is like a towel coming untwisted before you wring it. The turn of your legs never reaches the bat, so you swing with your arms only and the ball does not carry.',
       '[The bat takes the long way around] Your front shoulder pulls back first, so your hands move away from your body and the bat comes from outside (a door swing). You get jammed inside and cannot reach outside.'
@@ -56,6 +56,7 @@ window.BD_TERMS_EN = {
     title: 'Hitting with your arms only (Teuchi ni naru)',
     symptoms: ['The ball does not carry', 'The bat breaks and your hands sting', 'Many pulled ground balls'],
     translation: 'Before your hips (your belt buckle) and ribs turn, you push the bat forward with your arms and wrists only.',
+    note: 'For keeping the distance between your back elbow and your body, see \"Keep your elbow close\".',
     why: [
       '[You cannot move a heavy bat] Your arm muscles are much smaller than your trunk and hip muscles. Bat speed stays low and the pitch overpowers you.',
       '[The swing path changes every time] When your hands steer the bat, its height changes on every swing, so you rarely hit the ball on the sweet spot.'
@@ -146,6 +147,7 @@ window.BD_TERMS_EN = {
     title: 'Whip your arm (Ude o fure)',
     symptoms: ['Aiming the ball and getting hit', 'Weak pitches from worrying about control', 'Many pitches in the dirt'],
     translation: 'Let your shoulder and elbow stay loose like a whip, and after you release the ball, do not slow down. Your throwing arm finishes outside your opposite knee.',
+    note: 'For keeping the distance between your back elbow and your body, see \"Keep your elbow close\".',
     why: [
       '[The ball loses spin] If you brake at release because you worry about control, your fingers cannot flick the ball. It becomes an easy pitch to hit.',
       '[Control gets worse, not better] The braking muscles that try to stop your arm change the timing of your fingers on every pitch.'
@@ -209,6 +211,7 @@ window.BD_TERMS_EN = {
     title: 'Use your feet to field it, step and throw (Ashi o tsukatte tore)',
     symptoms: ['Throws miss the target', 'A slow transfer', 'Throws sail away'],
     translation: 'Do not stop both feet and reach out to catch. Step toward your throw, right foot then left foot (for a right-handed thrower), and catch without stopping your momentum.',
+    note: 'For putting your fingers across the seams, see \"Grip across the seams\".',
     why: [
       '[Catch to throw takes too long] If you catch standing still, you must build up your steps again from zero, and the out you could have made is gone.',
       '[You cannot throw hard] The momentum of your steps never reaches the throw, so it becomes an arm-only throw: wild, or weak.'
@@ -324,6 +327,7 @@ window.BD_TERMS_EN = {
     title: 'Pull it vs. go the other way (Hipparu vs gyakuhoko e nagasu)',
     symptoms: ['Cannot reach the outside pitch', 'Many rolled-over ground balls', 'Cannot move the runner over'],
     translation: 'It is about contact point and bat-face control: turning early to meet the ball out front and pull it, or letting the ball travel close to your body, keeping the bat face, and driving it to center or the opposite field.',
+    note: 'For getting ready in a way that widens your window even when timing is a little off, see \"Timing and a pause: widen your window\". For choking up with two strikes, see \"With two strikes, choke up\".',
     why: [
       '[The contact point is different] Meet an inside pitch out front (toward the pitcher) and it pulls naturally. Let an outside pitch travel deep (toward the catcher) and it goes the other way naturally.',
       '[Forcing it the other way becomes arms only] Pushing an outside pitch out with your arms alone makes a weak ground ball. Let it travel and carry it with your trunk turn, and you can hit for extra bases the other way too.'
@@ -350,7 +354,7 @@ window.BD_TERMS_EN = {
     title: 'The barrel zone and the on-plane swing (Bareruzon to onpuren)',
     symptoms: ['Hard balls hit right at outfielders for outs', 'No extra-base hits', 'Trying to lift the ball and popping it up'],
     translation: 'In adult pro baseball data, when exit speed (about 158 km/h or more) meets launch angle (about 26 to 30 degrees), the chance of extra bases jumps. Youth and junior-high players do not aim at those numbers themselves. To move toward that "barrel zone" idea, keep the bat on plane: slightly upward and matched to the pitch path, which comes down at about 5 to 10 degrees, over a long stretch.',
-    note: 'For getting ready in a way that widens your window even when timing is a little off, see "Timing and a pause: widen your window".',
+    note: 'For getting ready in a way that widens your window even when timing is a little off, see "Timing and a pause: widen your window". For keeping the distance between your back elbow and your body, see \"Keep your elbow close\".',
     why: [
       '[Match the bat path and pitch path along a line] Chopping down crosses the ball at one point (1 to 2 cm). Enter parallel to the pitch path, with a side bend of the spine and an early bat turn, and you can drive through the back of the ball for longer.',
       '[Make the angle with your side, not your arms] Scooping up with your arms alone drops the barrel and pops the ball up. Shorten the catcher-side of your waist a little and turn with your trunk, and you get line drives to medium fly balls with strong backspin.'
@@ -1963,7 +1967,7 @@ window.BD_TERMS_EN = {
     title: 'Four-seam fastball: straight and true (Chokkyu)',
     symptoms: ['Not sure about the four-seam grip', 'No backspin on your fastball', 'Your fastball does not carry and gets hit'],
     translation: 'A pitch thrown with the fingers on the seams, with backspin that keeps it from dropping, going straight. The speed and break of breaking balls are set by comparison with this fastball.',
-    note: 'For how to look at spin, see "Spin rate and spin axis: how the ball rotates". For the idea behind elbow height and spin, see "Your elbow drops".',
+    note: 'For how to look at spin, see "Spin rate and spin axis: how the ball rotates". For the idea behind elbow height and spin, see "Your elbow drops". For putting your fingers across the seams, see \"Grip across the seams\".',
     why: [
       'The basic grip is the four-seam grip, index and middle fingers on the seams. The finger pads catch the seams and the thumb supports from below. A grip that is too deep makes spin hard to apply.',
       'The more backspin, the smaller the drop from gravity, and to the batter it looks like it carries straight. If the spin axis tilts, sideways spin mixes in and the ball moves to the arm side or drops.',
@@ -2067,7 +2071,7 @@ window.BD_TERMS_EN = {
     title: 'No-step hitting and hip rotation (Nosuteppu to hippu roteshon)',
     symptoms: ['Your step throws your timing off', 'You are told hip rotation but do not know how to use your hips', 'Lifting your front foot makes your body drift forward'],
     translation: 'No-step hitting means you do not lift your front foot high. You take a small step, or shift your weight on the spot. Hip rotation is turning your pelvis after that to pass power from your legs to your chest, arms, and bat.',
-    note: 'For the time gap between hips and chest starting to turn, see "Hip-shoulder separation: hips turn first". For the whole order of passing power, see "Kinetic chain: power from the ground to the end".',
+    note: 'For the time gap between hips and chest starting to turn, see "Hip-shoulder separation: hips turn first". For the whole order of passing power, see "Kinetic chain: power from the ground to the end". For choking up with two strikes, see \"With two strikes, choke up\".',
     why: [
       '[Timing is easier to repeat] If how high and how long you lift your front foot changes every time, the landing and the start of the swing shift too. A smaller step means fewer moves to match to the pitch.',
       '[Turn from the hips] Once your front foot catches the ground, move your pelvis so your belt turns toward the pitcher. Turning only your chest or arms first leads to hitting with your arms only.',
@@ -2381,7 +2385,7 @@ window.BD_TERMS_EN = {
     title: 'The transfer: glove to throwing hand (Handoringu)',
     symptoms: ['After the catch, changing the ball to your throwing hand takes time', 'You cannot find the ball inside your glove', 'Your throwing grip changes every time'],
     translation: 'The whole movement from catching the ball to passing it to your throwing hand and gripping it again. You stop it with your glove, pass it near your body to your throwing hand, and put your fingers on the seams to get ready to throw.',
-    note: 'For throwing quickly after the pass, see "Quick release: catch and throw fast". For the catch shape, see "Keep your glove upright".',
+    note: 'For throwing quickly after the pass, see "Quick release: catch and throw fast". For the catch shape, see "Keep your glove upright". For putting your fingers across the seams, see \"Grip across the seams\".',
     why: [
       '[Separate catching and passing] First stop the ball with your glove, then bring your throwing hand close to the glove and pass it. Trying to throw before you catch makes you bobble it or shift your grip.',
       '[Pass near your body] If your glove and throwing hand are far from your body, the pass distance gets long. Passing near your chest makes moving into the throwing pose easier.',
@@ -2429,7 +2433,7 @@ window.BD_TERMS_EN = {
     title: 'Quick release: catch and throw fast (Kuikku ririsu)',
     symptoms: ['From catch to throw is slow', 'Hurrying makes the throw miss', 'Runners steal on the catcher’s throw to second'],
     translation: 'After catching the ball, throwing quickly without pulling your arm far back. You line up the pass, foot direction, and arm swing short, and cut the time to the throw.',
-    note: 'For the movement up to passing to your throwing hand, see "The transfer: glove to throwing hand". For the catcher throwing pose, see "Catcher blocking and throwing to second".',
+    note: 'For the movement up to passing to your throwing hand, see "The transfer: glove to throwing hand". For the catcher throwing pose, see "Catcher blocking and throwing to second". For putting your fingers across the seams, see \"Grip across the seams\".',
     why: [
       '[Shorten the pass] Bring your glove and throwing hand close and pass near your chest. If searching for the ball takes long, making the arm swing faster does not make the whole thing faster.',
       '[Point your feet first] Think about where you throw before you catch, and with the step after the catch, face your chest and toes to the target. If your feet do not face it, you throw with only your shoulder.',
@@ -2635,6 +2639,7 @@ window.BD_TERMS_EN = {
     title: 'Pitch selection by count: what to look for (Kaunto betsu no haikyu to dasha no neraidama no shiborikata)',
     symptoms: ['You always strike out after getting behind in the count', 'You take a hittable first pitch and make it hard on yourself', 'You cannot read the battery pitch calling'],
     translation: 'Depending on whether the count favors the batter (2-0, 3-1, and so on) or the pitcher (0-2, 1-2, and so on), the chances of the pitch type and location the battery throws change a lot. This is that pattern, and how the batter switches what to look for.',
+    note: 'For choking up with two strikes, see \"With two strikes, choke up\".',
     why: [
       '[In batter counts, the fastball comes] At 2 balls and 0 strikes, or 3 balls and 1 strike, the pitcher does not want a walk, so the chance of a fastball thrown to get a strike (in a hittable spot) jumps up. Taking a full swing without hesitating there is the strong hitter rule.',
       '[In pitcher counts (after 2 strikes), balls increase] At 0-2 or 1-2, the pitcher aims for a swing and miss with a breaking ball dropping from the strike zone to below it, or a high pitch to chase. The batter widens the zone a little and waits deeper so they can handle breaking balls too.'
@@ -2921,7 +2926,7 @@ window.BD_TERMS_EN = {
     title: 'Timing and a pause: widen your window (Taimingu o tore)',
     symptoms: ['You are late on fast pitches', 'Your body drifts forward on slow pitches', 'A change of pitch speed throws you off'],
     translation: 'Do not hurry to lift your foot just to match the pitcher. Start moving early and make a pause (a moment to wait after your front foot lands, before you start the swing). That widens the window for hitting both fast and slow pitches.',
-    note: 'For the shape at landing, see "Separation: front foot goes, hands stay". For keeping the bat on the path of the pitch, see "The barrel zone and the on-plane swing".',
+    note: 'For the shape at landing, see "Separation: front foot goes, hands stay". For keeping the bat on the path of the pitch, see "The barrel zone and the on-plane swing". For choking up with two strikes, see \"With two strikes, choke up\".',
     why: [
       '[Starting late leaves no time to wait] If you start late, just catching up to a fast pitch takes all you have, and on a slow pitch or a breaking ball your body drifts forward. When your head and whole body drift forward, that is "Lunging forward".',
       '[The pause after landing is your adjusting time] A short pause (a moment to wait) between your front foot landing and starting the swing lets you see the speed of the pitch and then time the swing. It is the same pause that separation creates.',
@@ -2941,5 +2946,78 @@ window.BD_TERMS_EN = {
       goal: 'On slow pitches, your body does not drift forward and you can wait after your front foot lands before swinging. That is a pass.'
     },
     diagramCaption: 'Time moving from left to right, seen from the side. On the left, the start is late and the swing starts as the front foot lands, so there is no time to wait. On the right, the start is early and there is a pause after landing, so the swing can match the speed of the pitch.'
+  },
+  'bat-019': {
+    title: 'Keep your elbow close (Waki o shimero)',
+    symptoms: ['Getting jammed on inside pitches', 'The bat takes the long way around from outside', 'Your hands drift away from your body as you start'],
+    translation: 'It does not mean squeezing your arm against your body with no gap under it. It means keeping the distance between your back elbow and your body, so your hands do not drift away and take the long way around as you start the swing.',
+    note: 'For swinging with your arms only, see \"Hitting with your arms only\". For your chest turning to the pitcher too soon, see \"Your body opens up\". For keeping the bat on the path of the pitch, see \"The barrel zone and the on-plane swing\". The same idea for the glove side in pitching connects to \"Whip your arm\".',
+    why: [
+      '[The long way around gets you jammed] If your hands drift away from your body early, the bat comes around from outside (a door swing). You get jammed inside and you are late.',
+      '[Close to the body is the shortest way] If your back elbow passes close to your body, your hands come out close to your body by the shortest way, and the barrel of the bat runs after them.',
+      '[Pitching uses the same words] In pitching, coaches also say to keep the glove side close. It means not throwing your glove far away from your body, but pulling it in front of your chest so your upper body turns steadily. As in hitting, it does not mean sticking your arm to your body.'
+    ],
+    misconception: 'It does not mean squeezing under your arm and locking it stiff. Your arm shrinks in, the swing gets small, and you cannot swing hard. What you keep tight is the path of your hands, not the force in your arm.',
+    drill: {
+      name: 'Swing without hitting the wall',
+      steps: [
+        'Take your stance about one bat length from a wall. Check that nobody is nearby.',
+        'Swing slowly and watch whether the barrel of the bat would hit the wall. If your hands drift away from your body, the barrel gets closer to the wall.',
+        'Keep your hands passing close to your body and come closer to your normal speed a little at a time.',
+        'Do not hit the wall hard. If you are about to hit it, stop and stand a little farther away.'
+      ],
+      reps: '5 slow + 5 at normal speed',
+      goal: 'You swing without hitting the wall, with your hands passing close to your body. That is a pass.'
+    },
+    diagramCaption: 'Seen from above. On the left, your hands drift away from your body and the bat takes the long way around from outside. On the right, you keep the distance between your back elbow and your body, and your hands pass close to your body.'
+  },
+  'bat-020': {
+    title: 'With two strikes, choke up (Oikomaretara batto o mijikaku mote)',
+    symptoms: ['You take close pitches with two strikes', 'You are late once you are behind in the count', 'You strike out often'],
+    translation: 'With two strikes, you put not striking out first and change how you hit a little. Choke up a little (hold the bat a little shorter), make your leg lift smaller, and swing at pitches close to the strike zone to foul them off. That widens the window for making contact even when your timing is a little off.',
+    note: 'For the shape where you can wait after landing, see \"Timing and a pause: widen your window\". For hitting without lifting your front foot, see \"No-step hitting and hip rotation\". For choosing the direction you hit, see \"Pull it vs. go the other way\". For how the pitcher thinks, see \"Pitch selection by count: what to look for\".',
+    why: [
+      '[Choking up makes the bat easier to handle] Choke up a little (about one or two finger widths is a guide for practice) and the bat is easier to handle, so you can start the swing later and still be on time. It is the same idea as the pause where you can wait in timing.',
+      '[Make your leg lift smaller] Make your leg lift smaller, or use a no-step swing, and your head and eyes move less.',
+      '[Swing at close pitches] If you take a close pitch, you strike out. Swing at pitches close to the strike zone, foul them off, and wait for the next pitch.',
+      '[Hit hard toward center] Think of hitting hard toward center, and both outside and inside pitches are easier to handle.'
+    ],
+    misconception: 'It does not mean a weak swing that only tries to touch the ball. Even if you make the swing smaller, keep the strength of the swing.',
+    drill: {
+      name: 'Front toss as if you have two strikes',
+      steps: [
+        'Take your stance as if you have two strikes. Choke up a little and make your leg lift smaller.',
+        'Hit front toss, tossed lightly from in front of you. The person tossing throws from behind a protective screen.',
+        'Swing at every pitch close to the strike zone. On close pitches, it is fine to foul the ball off.',
+        'Have someone check that you are hitting hard toward center and that the strength of your swing has not dropped.'
+      ],
+      reps: '10 pitches × 2 sets',
+      goal: 'You do not take close pitches, and you swing without weakly trying only to touch the ball. That is a pass.'
+    }
+  },
+  'fld-022': {
+    title: 'Grip across the seams (Nuime ni yubi o kakero)',
+    symptoms: ['Your throws drift sideways', 'Your throws lose speed on the way', 'Your grip changes every time'],
+    translation: 'Put your index and middle fingers across the seams, rest your thumb underneath, and grip with your fingertips (a four-seam grip). The ball gets clean backspin (spin that lifts it), and your throws reach the target straight more easily.',
+    note: 'For passing the ball from your glove to your throwing hand, see \"The transfer: glove to throwing hand\". For throwing quickly after the catch, see \"Quick release: catch and throw fast\". For the pitcher’s fastball grip, see \"Four-seam fastball: straight and true\". For the basics of fielding, see \"Use your feet to field it, step and throw\".',
+    why: [
+      '[The spin lines up] When your fingers are on the seams, your fingertips can push the ball out as you let go, and the spin lines up.',
+      '[A tilted axis makes it drift] With a grip that is not on the seams, the spin axis tilts, and your throw can drift sideways or lose speed on the way.',
+      '[Do not grip with your palm] If you grip flat with your palm, you cannot use your wrist, and you tend to throw relying on your elbow.',
+      '[Three fingers are fine while your hands are small] While your hands are small, you may grip with three fingers: middle, index, and ring. The shape of gripping with your fingertips is the same.'
+    ],
+    misconception: 'It does not mean looking at your grip and fixing it every time in a game. It means being able to find the seams by feel while you move the ball from your glove to your throwing hand.',
+    drill: {
+      name: 'Find the seams without looking',
+      steps: [
+        'Move the ball in your glove to your throwing hand without looking.',
+        'Find the seams by feel and put your index and middle fingers across them. Rest your thumb underneath.',
+        'Once you have the grip, look and check that your fingers are on the seams.',
+        'Then throw in catch at a close distance and have someone check whether the spin lines up.'
+      ],
+      reps: '10 grip changes + 10 throws at a close distance',
+      goal: 'You can put your fingers on the seams without looking, and the spin on your throws lines up. That is a pass.'
+    },
+    diagramCaption: 'The grip on the ball. On the left, the fingers are not on the seams. On the right, the index and middle fingers are across the seams and the thumb rests underneath.'
   }
 };

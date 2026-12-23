@@ -2,7 +2,7 @@
 
 訳すときは、この表の言い方にそろえます。表にない言葉を新しく決めたら、同じPRでこの表に足します。
 英語は data/en/terms.js で使っている言い方です。スペイン語は下書きで、ネイティブの確認はまだです（「要確認」の行は特に）。
-スペイン語版は日本語版の全語（120語）そろいましたが、ネイティブの確認はまだです。
+スペイン語版は日本語版の全語（123語）そろいましたが、ネイティブの確認はまだです。
 
 ## スペイン語版の決まり
 
@@ -536,3 +536,19 @@
 | ボールを長く見ろ | watch the ball longer | mira la bola más tiempo | 目で追い続ける意味ではない |
 | フロントトス | front toss | tiro corto de frente | 前から軽く投げてもらうトス |
 | 防球ネット | protective screen | malla de protección | 投げる人は後ろから投げる |
+
+## bat-019・bat-020・fld-022 で決めた言葉
+
+| 日本語 | English | Español | メモ |
+|---|---|---|---|
+| 脇を締めろ | keep your elbow close | mantén el codo cerca del cuerpo | 腕を体に押しつける意味ではない |
+| ドアスイング | door swing | swing de puerta | バットが外から遠回りする |
+| 手の通り道 | path of your hands | camino de tus manos | 締めるのは通り道で、腕の力ではない |
+| 追い込まれる | behind in the count / with two strikes | ir atrás en el conteo / con dos strikes | 題名は With two strikes / Con dos strikes |
+| バットを短く持つ | choke up | agarrar el bate más corto | 指1〜2本分ほどは練習の目安 |
+| 際どい球 | close pitch | lanzamiento pegado | ストライクに近い球 |
+| ファウルにする | foul it off | mandarlo de foul | 次の球を待つため |
+| 縫い目に指をかける | grip across the seams | agarrar la bola por las costuras | 人差し指と中指を縫い目に |
+| 指先で握る | grip with your fingertips | agarrar con las yemas de los dedos | 手のひらでべったり握らない |
+| 回転の軸が傾く | the spin axis tilts | el eje de giro se inclina | 送球がそれる原因 |
+| 握りかえ | grip change | cambio de agarre | 見ないで縫い目を探す |

@@ -8,7 +8,7 @@ window.BD_TERMS_ES = {
     title: 'Se te abre el cuerpo (Karada ga hiraku)',
     symptoms: ['Te encierran con el lanzamiento pegado', 'Muchos rodados jalados', 'No llegas al lanzamiento de afuera'],
     translation: 'Tu ombligo y tu pecho se voltean hacia el lanzador antes de que caiga tu pie de adelante (el pie del lado del lanzador).',
-    note: 'Para la forma en que tu pie de adelante sale adelante y tus manos se quedan atrás, tirando en direcciones opuestas, mira “Separación (pie adelante, manos atrás): tu pie sale adelante y tus manos se quedan”. Para la pausa en la que puedes esperar después de la caída, mira “Tiempo y pausa: amplía tu margen para batear”.',
+    note: 'Para la forma en que tu pie de adelante sale adelante y tus manos se quedan atrás, tirando en direcciones opuestas, mira “Separación (pie adelante, manos atrás): tu pie sale adelante y tus manos se quedan”. Para la pausa en la que puedes esperar después de la caída, mira “Tiempo y pausa: amplía tu margen para batear”. Para mantener la distancia entre tu codo de atrás y tu cuerpo, mira “Mantén el codo cerca del cuerpo”.',
     why: [
       '[Se escapa tu fuerza] Es como una toalla que se desenrolla antes de exprimirla. El giro de tus piernas nunca llega al bate, bateas solo con los brazos y la bola no viaja.',
       '[El bate da la vuelta larga] Tu hombro de adelante se va hacia atrás primero, tus manos se alejan del cuerpo y el bate sale por fuera (swing de puerta). Te encierran por dentro y no llegas a la bola de afuera.'
@@ -57,6 +57,7 @@ window.BD_TERMS_ES = {
     title: 'Batear solo con los brazos (Teuchi ni naru)',
     symptoms: ['La bola no viaja', 'Se rompe el bate y te hormiguean las manos', 'Muchos rodados jalados'],
     translation: 'Antes de que giren tu cadera (la hebilla de tu cinturón) y tus costillas, empujas el bate hacia adelante solo con la fuerza de tus brazos y tus muñecas.',
+    note: 'Para mantener la distancia entre tu codo de atrás y tu cuerpo, mira “Mantén el codo cerca del cuerpo”.',
     why: [
       '[No puedes mover un bate pesado] Los músculos de tus brazos son mucho más pequeños que los de tu tronco y tu cadera. La velocidad del bate no sube y el lanzamiento te gana.',
       '[La trayectoria cambia cada vez] Si tus manos guían el bate, su altura cambia en cada swing y casi nunca le pegas a la bola con la zona dulce del bate.'
@@ -147,6 +148,7 @@ window.BD_TERMS_ES = {
     title: 'Suelta el brazo como un látigo (Ude o fure)',
     symptoms: ['Apuntas la bola y te batean', 'Lanzamientos débiles por cuidar el control', 'Muchas bolas que botan en la tierra'],
     translation: 'Deja tu hombro y tu codo sueltos como un látigo, y después de soltar la bola no frenes. Tu brazo de lanzar termina por fuera de tu rodilla contraria.',
+    note: 'Para mantener la distancia entre tu codo de atrás y tu cuerpo, mira “Mantén el codo cerca del cuerpo”.',
     why: [
       '[La bola pierde tasa de giro] Si frenas al soltar la bola por cuidar el control, tus dedos no pueden darle el golpe final. Se vuelve un lanzamiento fácil de batear.',
       '[El control empeora, no mejora] Los músculos que frenan para parar tu brazo cambian el momento en que tus dedos sueltan la bola en cada lanzamiento.'
@@ -210,6 +212,7 @@ window.BD_TERMS_ES = {
     title: 'Usa los pies para fildear, da el paso y tira (Ashi o tsukatte tore)',
     symptoms: ['Los tiros no dan en el blanco', 'Transferencia lenta', 'Los tiros se van descontrolados'],
     translation: 'No pares los dos pies y estires el brazo para atrapar en el lugar. Da pasos hacia donde vas a tirar, pie derecho y luego pie izquierdo (si tiras con la derecha), y atrapa sin parar tu impulso.',
+    note: 'Para poner tus dedos sobre las costuras, mira “Agarra la bola por las costuras”.',
     why: [
       '[De atrapar a tirar tarda demasiado] Si atrapas parado, tienes que armar tus pasos otra vez desde cero, y el out que podías hacer se va.',
       '[No puedes tirar fuerte] El impulso de tus pasos nunca llega al tiro, y se vuelve un tiro solo con el brazo: descontrolado, o débil.'
@@ -325,6 +328,7 @@ window.BD_TERMS_ES = {
     title: 'Jalar la bola vs. batear al lado contrario (Hipparu vs gyakuhoko e nagasu)',
     symptoms: ['No llegas al lanzamiento de afuera', 'Muchos rodados jalados', 'No logras avanzar al corredor'],
     translation: 'Es el control del punto de contacto y de la cara del bate: girar temprano y encontrar la bola adelante para jalarla, o dejar que la bola llegue cerca de tu cuerpo, mantener la cara del bate y mandarla hacia el centro o al lado contrario.',
+    note: 'Para prepararte de una forma que amplía tu margen aunque tu tiempo se desajuste un poco, mira “Tiempo y pausa: amplía tu margen para batear”. Para agarrar el bate más corto con dos strikes, mira “Con dos strikes, agarra el bate más corto”.',
     why: [
       '[El punto de contacto es distinto] Si encuentras el lanzamiento pegado adelante (hacia el lanzador), sale jalado solo. Si dejas que el lanzamiento de afuera llegue profundo (hacia el receptor), sale al lado contrario solo.',
       '[Forzarlo al lado contrario se vuelve batear solo con los brazos] Si empujas el lanzamiento de afuera solo con los brazos, sale un rodado débil. Si lo dejas llegar y lo llevas con el giro de tu tronco, también puedes sacar extrabases al lado contrario.'
@@ -351,7 +355,7 @@ window.BD_TERMS_ES = {
     title: 'La zona del barril y el swing en el plano del lanzamiento (Bareruzon to onpuren)',
     symptoms: ['Batazos fuertes de frente a los jardineros, para out', 'Sin extrabases', 'Tratas de elevar y sale elevado corto'],
     translation: 'En los datos del béisbol profesional de adultos, cuando la velocidad de salida (unos 158 km/h o más) se junta con el ángulo de salida (unos 26 a 30 grados), la probabilidad de extrabase sube de golpe. En categorías juveniles y de secundaria no se busca ese número en sí. Para acercarte a esa idea de la “zona del barril”, el bate va un poco hacia arriba y se queda sobre la trayectoria por más distancia del lanzamiento, que baja unos 5 a 10 grados (en el plano del lanzamiento).',
-    note: 'Para prepararte de una forma que amplía tu margen aunque tu tiempo se desajuste un poco, mira “Tiempo y pausa: amplía tu margen para batear”.',
+    note: 'Para prepararte de una forma que amplía tu margen aunque tu tiempo se desajuste un poco, mira “Tiempo y pausa: amplía tu margen para batear”. Para mantener la distancia entre tu codo de atrás y tu cuerpo, mira “Mantén el codo cerca del cuerpo”.',
     why: [
       '[La trayectoria del bate y la del lanzamiento se juntan en una línea] Golpear desde arriba solo cruza la bola en un punto (1 a 2 cm). Si entras paralelo a la trayectoria del lanzamiento, con la inclinación lateral de tu columna y el giro temprano del bate, puedes empujar desde atrás de la bola por más distancia.',
       '[El ángulo se hace con el costado, no con los brazos] Si recoges la bola desde abajo solo con los brazos, la cabeza del bate se cae y sale un elevado corto. Si acortas un poco el lado de tu cintura del lado del receptor y giras con todo tu tronco, salen líneas y batazos de trayectoria media con backspin fuerte.'
@@ -1725,7 +1729,7 @@ window.BD_TERMS_ES = {
     title: 'Recta de cuatro costuras: va recta y se mantiene (Chokkyu)',
     symptoms: ['No sabes el agarre de la recta de cuatro costuras', 'Tu recta no lleva giro hacia atrás', 'Te batean la recta porque no se mantiene'],
     translation: 'Es un lanzamiento que va recto, con los dedos sobre las costuras y con backspin (giro hacia atrás), que hace que caiga menos. La velocidad y el quiebre de los lanzamientos quebrados se deciden comparándolos con esta recta.',
-    note: 'Para cómo mirar el giro, mira “Tasa de giro y eje de giro: cómo gira la bola”. Para la relación entre la altura del codo y el giro, mira “Se te baja el codo”.',
+    note: 'Para cómo mirar el giro, mira “Tasa de giro y eje de giro: cómo gira la bola”. Para la relación entre la altura del codo y el giro, mira “Se te baja el codo”. Para poner tus dedos sobre las costuras, mira “Agarra la bola por las costuras”.',
     why: [
       'El agarre básico es el de la recta de cuatro costuras, con el dedo índice y el dedo medio sobre las costuras. Las yemas de los dedos agarran las costuras y el pulgar sostiene por debajo. Si agarras la bola demasiado profundo, cuesta darle giro.',
       'Mientras más giro hacia atrás lleve, menos cae por la gravedad, y al bateador le parece que se mantiene recta. Si el eje de giro se inclina, se mezcla giro de lado y la bola se mueve hacia el lado del brazo o cae.',
@@ -2069,7 +2073,7 @@ window.BD_TERMS_ES = {
     title: 'Bateo sin paso y rotación de la cadera (Nosuteppu to hippu roteshon)',
     symptoms: ['Tu paso te desajusta el tiempo', 'Te dicen rotación de la cadera y no sabes cómo usar tu cadera', 'Al levantar tu pie de adelante, tu cuerpo se va hacia adelante'],
     translation: 'Batear sin paso es una postura en la que no levantas mucho tu pie de adelante: das un paso pequeño o pasas tu peso en el mismo lugar. La rotación de la cadera es girar tu pelvis (tu cadera, donde va el cinturón) después de eso, para pasar la fuerza de tus piernas a tu pecho, tus brazos y el bate.',
-    note: 'Para la diferencia de tiempo entre el giro de tu cadera y el de tu pecho, mira “Separación cadera-hombros: la cadera gira primero”. Para todo el orden de pasar la fuerza, mira “Cadena cinética: el orden para pasar la fuerza desde las piernas hasta el extremo”.',
+    note: 'Para la diferencia de tiempo entre el giro de tu cadera y el de tu pecho, mira “Separación cadera-hombros: la cadera gira primero”. Para todo el orden de pasar la fuerza, mira “Cadena cinética: el orden para pasar la fuerza desde las piernas hasta el extremo”. Para agarrar el bate más corto con dos strikes, mira “Con dos strikes, agarra el bate más corto”.',
     why: [
       '[El tiempo se repite más fácil] Si lo alto y el tiempo que levantas tu pie de adelante cambian cada vez, la caída y el inicio del swing también se mueven. Con un paso más pequeño, hay menos movimientos que ajustar al lanzamiento.',
       '[Gira desde la cadera] Cuando tu pie de adelante recibe el suelo, mueve tu pelvis (tu cadera) para que tu cinturón gire hacia el lanzador. Si giras primero solo tu pecho o tus brazos, terminas bateando solo con los brazos.',
@@ -2383,7 +2387,7 @@ window.BD_TERMS_ES = {
     title: 'La transferencia: del guante a la mano de tirar (Handoringu)',
     symptoms: ['Después de atrapar, cambiar la bola a tu mano de tirar te toma tiempo', 'No encuentras la bola dentro de tu guante', 'Tu agarre para tirar cambia cada vez'],
     translation: 'Todo el movimiento desde atrapar la bola hasta pasarla a tu mano de tirar y agarrarla otra vez. La paras con tu guante, la pasas cerca de tu cuerpo a tu mano de tirar y pones tus dedos en las costuras para preparar el tiro.',
-    note: 'Para tirar rápido después del pase, mira “Soltar rápido: atrapar y tirar enseguida”. Para la forma de atrapar, mira “Mantén el guante vertical”.',
+    note: 'Para tirar rápido después del pase, mira “Soltar rápido: atrapar y tirar enseguida”. Para la forma de atrapar, mira “Mantén el guante vertical”. Para poner tus dedos sobre las costuras, mira “Agarra la bola por las costuras”.',
     why: [
       '[Separa atrapar y pasar] Primero para la bola con tu guante, y después acerca tu mano de tirar al guante y pásala. Tratar de tirar antes de atrapar hace que se te escape la bola o que se mueva tu agarre.',
       '[Pasa cerca de tu cuerpo] Si tu guante y tu mano de tirar están lejos de tu cuerpo, la distancia del pase se hace larga. Pasar cerca de tu pecho hace más fácil entrar en la postura de tirar.',
@@ -2431,7 +2435,7 @@ window.BD_TERMS_ES = {
     title: 'Soltar rápido: atrapar y tirar enseguida (Kuikku ririsu)',
     symptoms: ['De atrapar a tirar tardas mucho', 'Al apurarte, el tiro se desvía', 'Te roban la base en el tiro del receptor a segunda'],
     translation: 'Después de atrapar la bola, tirar rápido sin llevar tu brazo muy hacia atrás: soltar rápido (quick release). Ordenas en corto el pase, la dirección de tus pies y el movimiento de tu brazo, y acortas el tiempo hasta el tiro.',
-    note: 'Para el movimiento hasta pasar la bola a tu mano de tirar, mira “La transferencia: del guante a la mano de tirar”. Para la postura del receptor al tirar, mira “Bloquear y tirar a segunda: el receptor”.',
+    note: 'Para el movimiento hasta pasar la bola a tu mano de tirar, mira “La transferencia: del guante a la mano de tirar”. Para la postura del receptor al tirar, mira “Bloquear y tirar a segunda: el receptor”. Para poner tus dedos sobre las costuras, mira “Agarra la bola por las costuras”.',
     why: [
       '[Acorta el pase] Acerca tu guante y tu mano de tirar y pasa la bola cerca de tu pecho. Si buscar la bola toma mucho tiempo, hacer más rápido el movimiento de tu brazo no hace más rápido todo el conjunto.',
       '[Apunta primero tus pies] Piensa hacia dónde vas a tirar desde antes de atrapar, y con el paso después de atrapar, voltea tu pecho y las puntas de tus pies hacia el blanco. Si tus pies no miran hacia allá, terminas tirando solo con el hombro.',
@@ -2637,6 +2641,7 @@ window.BD_TERMS_ES = {
     title: 'La selección de lanzamientos según el conteo y el lanzamiento que buscas (Kaunto betsu no haikyu to dasha no neraidama no shiborikata)',
     symptoms: ['Siempre te ponchan después de quedar atrás en el conteo', 'Dejas pasar un primer lanzamiento fácil de batear y te complicas', 'No puedes leer la selección de lanzamientos de la batería'],
     translation: 'Según si el conteo favorece a quien batea (2-0, 3-1 y demás) o a quien lanza (0-2, 1-2 y demás), cambian mucho las probabilidades del tipo de lanzamiento y del lugar que tira la batería. Esta es esa regla, y cómo quien batea cambia el lanzamiento que busca.',
+    note: 'Para agarrar el bate más corto con dos strikes, mira “Con dos strikes, agarra el bate más corto”.',
     why: [
       '[En conteos a favor de quien batea, viene la recta] Con 2 bolas y 0 strikes, o 3 bolas y 1 strike, quien lanza no quiere dar la base por bolas, así que sube mucho la probabilidad de una recta tirada para buscar un strike (en un lugar fácil de batear). Hacer un swing completo sin dudar en ese momento es la regla de quien batea fuerte.',
       '[En conteos a favor de quien lanza (después de 2 strikes), aumentan las bolas] En 0-2 o 1-2, quien lanza busca el swing sin contacto con un lanzamiento quebrado que cae de la zona de strike hacia abajo, o con un anzuelo alto. Quien batea amplía un poco la zona y espera más atrás, para poder responder también a los lanzamientos quebrados.'
@@ -2923,7 +2928,7 @@ window.BD_TERMS_ES = {
     title: 'Tiempo y pausa: amplía tu margen para batear (Taimingu o tore)',
     symptoms: ['Llegas tarde a los lanzamientos rápidos', 'Tu cuerpo se va adelante en los lanzamientos lentos', 'Un cambio de velocidad te desajusta'],
     translation: 'No levantes tu pie con prisa solo para seguir a quien lanza. Empieza a moverte temprano y crea una pausa (un momento para esperar después de que cae tu pie de adelante, antes de empezar el swing). Así amplías tu margen para batear lanzamientos rápidos y lentos.',
-    note: 'Para la forma en el momento de la caída, mira “Separación (pie adelante, manos atrás): tu pie sale adelante y tus manos se quedan”. Para mantener el bate en la trayectoria del lanzamiento, mira “La zona del barril y el swing en el plano del lanzamiento”.',
+    note: 'Para la forma en el momento de la caída, mira “Separación (pie adelante, manos atrás): tu pie sale adelante y tus manos se quedan”. Para mantener el bate en la trayectoria del lanzamiento, mira “La zona del barril y el swing en el plano del lanzamiento”. Para agarrar el bate más corto con dos strikes, mira “Con dos strikes, agarra el bate más corto”.',
     why: [
       '[Empezar tarde no deja tiempo para esperar] Si empiezas tarde, solo alcanzar un lanzamiento rápido ya te exige todo, y en un lanzamiento lento o con quiebre tu cuerpo se va adelante. Cuando tu cabeza y todo tu cuerpo se van adelante, eso es “Te vas hacia adelante”.',
       '[La pausa después de la caída es tu tiempo para ajustar] Una pausa corta (un momento para esperar) entre la caída de tu pie de adelante y el inicio del swing te deja ver la velocidad del lanzamiento y luego ajustar cuándo empiezas. Es la misma pausa que crea la separación.',
@@ -2944,4 +2949,77 @@ window.BD_TERMS_ES = {
     },
     diagramCaption: 'El tiempo avanza de izquierda a derecha, visto de lado. A la izquierda, el inicio es tarde y el swing empieza cuando cae el pie de adelante, así que no hay tiempo para esperar. A la derecha, el inicio es temprano y hay una pausa después de la caída, así que el swing puede ajustarse a la velocidad del lanzamiento.'
   },
+  'bat-019': {
+    title: 'Mantén el codo cerca del cuerpo (Waki o shimero)',
+    symptoms: ['Te atas con los lanzamientos pegados', 'El bate da la vuelta por fuera', 'Tus manos se alejan de tu cuerpo al empezar el swing'],
+    translation: 'No significa apretar tu brazo contra tu cuerpo sin dejar espacio debajo. Significa mantener la distancia entre tu codo de atrás y tu cuerpo, para que tus manos no se alejen y den la vuelta larga al empezar el swing.',
+    note: 'Para batear solo con los brazos, mira “Batear solo con los brazos”. Para cuando tu pecho gira hacia el lanzador demasiado pronto, mira “Se te abre el cuerpo”. Para mantener el bate en la trayectoria del lanzamiento, mira “La zona del barril y el swing en el plano del lanzamiento”. La misma idea del lado del guante al lanzar se conecta con “Suelta el brazo como un látigo”.',
+    why: [
+      '[La vuelta larga te ata] Si tus manos se alejan de tu cuerpo temprano, el bate viene por fuera dando la vuelta (swing de puerta). Te atas con el lanzamiento pegado y llegas tarde.',
+      '[Cerca del cuerpo es el camino más corto] Si tu codo de atrás pasa cerca de tu cuerpo, tus manos salen cerca de tu cuerpo por el camino más corto, y la punta del bate corre detrás de ellas.',
+      '[Al lanzar se usan las mismas palabras] Al lanzar también se dice que mantengas cerca el lado del guante. Significa no tirar tu guante lejos de tu cuerpo, sino traerlo frente a tu pecho para que la parte alta de tu cuerpo gire con estabilidad. Como al batear, no significa pegar tu brazo a tu cuerpo.'
+    ],
+    misconception: 'No significa apretar debajo de tu brazo y dejarlo duro. Tu brazo se encoge, el swing se hace pequeño y no puedes batear fuerte. Lo que mantienes cerrado es el camino de tus manos, no la fuerza de tu brazo.',
+    drill: {
+      name: 'Batear sin tocar la pared',
+      steps: [
+        'Ponte en tu postura a más o menos un bate de distancia de una pared. Revisa que no haya nadie cerca.',
+        'Haz el swing despacio y mira si la punta del bate tocaría la pared. Si tus manos se alejan de tu cuerpo, la punta se acerca a la pared.',
+        'Mantén tus manos pasando cerca de tu cuerpo y acércate poco a poco a tu velocidad normal.',
+        'No golpees fuerte la pared. Si estás a punto de tocarla, detente y ponte un poco más lejos.'
+      ],
+      reps: '5 despacio + 5 a velocidad normal',
+      goal: 'Haces el swing sin tocar la pared, con tus manos pasando cerca de tu cuerpo. Eso es aprobar.'
+    },
+    diagramCaption: 'Visto desde arriba. A la izquierda, tus manos se alejan de tu cuerpo y el bate da la vuelta larga por fuera. A la derecha, mantienes la distancia entre tu codo de atrás y tu cuerpo, y tus manos pasan cerca de tu cuerpo.'
+  },
+  'bat-020': {
+    title: 'Con dos strikes, agarra el bate más corto (Oikomaretara batto o mijikaku mote)',
+    symptoms: ['Dejas pasar lanzamientos pegados con dos strikes', 'Llegas tarde cuando vas atrás en el conteo', 'Te ponchas seguido'],
+    translation: 'Con dos strikes, pones primero no poncharte y cambias un poco tu forma de batear. Agarras el bate un poco más corto, haces más pequeño el levantamiento de tu pie y haces swing a los lanzamientos cerca de la zona de strike para mandarlos de foul. Así amplías tu margen para hacer contacto aunque tu tiempo se desajuste un poco.',
+    note: 'Para la forma en que puedes esperar después de la caída, mira “Tiempo y pausa: amplía tu margen para batear”. Para batear sin levantar tu pie de adelante, mira “Bateo sin paso y rotación de la cadera”. Para elegir la dirección de tu batazo, mira “Jalar la bola vs. batear al lado contrario”. Para cómo piensa quien lanza, mira “La selección de lanzamientos según el conteo y el lanzamiento que buscas”.',
+    why: [
+      '[Agarrar más corto facilita manejar el bate] Si agarras el bate un poco más corto (uno o dos dedos más o menos es una guía para practicar), el bate se maneja más fácil y puedes empezar el swing más tarde y aun así llegar a tiempo. Es la misma idea de la pausa para esperar en el tiempo.',
+      '[Haz más pequeño el levantamiento de tu pie] Si haces más pequeño el levantamiento de tu pie, o bateas sin paso, tu cabeza y tus ojos se mueven menos.',
+      '[Haz swing a los lanzamientos pegados] Si dejas pasar un lanzamiento pegado, te ponchas. Haz swing a los lanzamientos cerca de la zona de strike, mándalos de foul y espera el siguiente lanzamiento.',
+      '[Batea fuerte hacia el centro] Piensa en batear fuerte hacia el centro, y tanto los lanzamientos de afuera como los pegados se manejan más fácil.'
+    ],
+    misconception: 'No significa un swing débil que solo busca tocar la bola. Aunque hagas el swing más pequeño, mantén la fuerza del swing.',
+    drill: {
+      name: 'Tiro corto de frente como si tuvieras dos strikes',
+      steps: [
+        'Ponte en tu postura como si tuvieras dos strikes. Agarra el bate un poco más corto y haz más pequeño el levantamiento de tu pie.',
+        'Batea el tiro corto de frente, que te tiran suave desde el frente. Quien tira lo hace desde detrás de una malla de protección.',
+        'Haz swing a todos los lanzamientos cerca de la zona de strike. En los lanzamientos pegados, está bien mandarlos de foul.',
+        'Que alguien revise que bateas fuerte hacia el centro y que la fuerza de tu swing no bajó.'
+      ],
+      reps: '10 lanzamientos × 2 series',
+      goal: 'No dejas pasar los lanzamientos pegados y haces swing sin buscar débilmente solo tocar la bola. Eso es aprobar.'
+    }
+  },
+  'fld-022': {
+    title: 'Agarra la bola por las costuras (Nuime ni yubi o kakero)',
+    symptoms: ['Tus tiros se van de lado', 'Tus tiros pierden fuerza en el camino', 'Tu agarre cambia cada vez'],
+    translation: 'Pon tus dedos índice y medio sobre las costuras, apoya tu pulgar por debajo y agarra con las yemas de los dedos (agarre de recta de cuatro costuras). La bola lleva un giro limpio hacia atrás (giro que la levanta) y tus tiros llegan rectos más fácil.',
+    note: 'Para pasar la bola de tu guante a tu mano de tirar, mira “La transferencia: del guante a la mano de tirar”. Para tirar rápido después de atrapar, mira “Soltar rápido: atrapar y tirar enseguida”. Para el agarre de la recta de quien lanza, mira “Recta de cuatro costuras: va recta y se mantiene”. Para lo básico de fildear, mira “Usa los pies para fildear, da el paso y tira”.',
+    why: [
+      '[El giro se ordena] Cuando tus dedos están en las costuras, las yemas de los dedos pueden empujar la bola al soltarla y el giro se ordena.',
+      '[Un eje inclinado la desvía] Con un agarre que no está en las costuras, el eje de giro se inclina y tu tiro puede irse de lado o perder fuerza en el camino.',
+      '[No agarres con la palma] Si agarras plano con tu palma, no puedes usar tu muñeca y tiendes a tirar apoyándote en tu codo.',
+      '[Tres dedos está bien mientras tus manos son pequeñas] Mientras tus manos son pequeñas, puedes agarrar con tres dedos: medio, índice y anular. La forma de agarrar con las yemas de los dedos es la misma.'
+    ],
+    misconception: 'No significa mirar tu agarre y corregirlo cada vez en un juego. Significa poder buscar las costuras con la sensación de tus dedos mientras pasas la bola de tu guante a tu mano de tirar.',
+    drill: {
+      name: 'Buscar las costuras sin mirar',
+      steps: [
+        'Pasa la bola que está en tu guante a tu mano de tirar sin mirar.',
+        'Busca las costuras con la sensación de tus dedos y pon tus dedos índice y medio sobre ellas. Apoya tu pulgar por debajo.',
+        'Cuando tengas el agarre, mira y revisa que tus dedos estén en las costuras.',
+        'Después tira en un juego de atrapar a corta distancia y que alguien revise si el giro se ordena.'
+      ],
+      reps: '10 cambios de agarre + 10 tiros a corta distancia',
+      goal: 'Puedes poner tus dedos en las costuras sin mirar y el giro de tus tiros se ordena. Eso es aprobar.'
+    },
+    diagramCaption: 'El agarre de la bola. A la izquierda, los dedos no están en las costuras. A la derecha, los dedos índice y medio están sobre las costuras y el pulgar se apoya por debajo.'
+  }
 };
