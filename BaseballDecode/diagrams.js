@@ -76,6 +76,11 @@
         'text.batTimingSwing': '振り出し', 'text.batTimingPause': '間',
         'text.batTimingNg': '着地と同時に振り出す',
         'text.batTimingOk': '着地のあとに間がある',
+        'text.batElbowDir': '▲ 投手方向',
+        'text.batElbowNg': '手が離れ外から遠回り',
+        'text.batElbowOk': '手が体の近くを通る',
+        'text.fldGripNg': '縫い目にかからない',
+        'text.fldGripOk': '縫い目に指をかける',
         'text.pitElbowNg': '両肩の線より肘が下がる',
         'text.pitElbowOk': '両肩と肘が一直線に並ぶ',
         'text.pitOpenDir': '▲ 捕手方向',
@@ -455,6 +460,50 @@
             <circle cx="345" cy="88" r="5" fill="#285C43"/>
             <text x="345" y="76" text-anchor="middle" fill="#285C43" font-size="9" font-weight="bold">${L('text.batTimingSwing')}</text>
             <text x="300" y="156" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.batTimingOk')}</text>
+          `;
+          break;
+
+        case 'bat-elbow-path':
+          inner = `
+            <text x="126" y="26" text-anchor="middle" fill="#5A606A" font-size="9">${L('text.batElbowDir')}</text>
+            <text x="326" y="26" text-anchor="middle" fill="#5A606A" font-size="9">${L('text.batElbowDir')}</text>
+            <!-- NG: 上から見て、手が体から大きく離れ、外へふくらんでから前へ出る（上が投手方向） -->
+            <ellipse cx="64" cy="100" rx="15" ry="34" fill="#FFFFFF" stroke="#C93B3B" stroke-width="2.5"/>
+            <circle cx="64" cy="100" r="9" fill="#22252A"/>
+            <line x1="79" y1="100" x2="160" y2="100" stroke="#88909C" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <path d="M 88 134 Q 168 118 162 78 Q 158 54 128 46" fill="none" stroke="#C93B3B" stroke-width="3.5" stroke-dasharray="5 3"/>
+            <polygon points="120,42 132,42 126,32" fill="#C93B3B"/>
+            <circle cx="88" cy="134" r="6" fill="#C93B3B"/>
+            <line x1="88" y1="134" x2="104" y2="150" stroke="#C93B3B" stroke-width="3"/>
+            <text x="100" y="164" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.batElbowNg')}</text>
+            <!-- OK: 手が体のすぐ近くを通ってから前へ出る -->
+            <ellipse cx="264" cy="100" rx="15" ry="34" fill="#FFFFFF" stroke="#285C43" stroke-width="2.5"/>
+            <circle cx="264" cy="100" r="9" fill="#22252A"/>
+            <line x1="279" y1="100" x2="294" y2="100" stroke="#88909C" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <path d="M 288 134 Q 298 100 292 46" fill="none" stroke="#285C43" stroke-width="3.5" stroke-dasharray="5 3"/>
+            <polygon points="286,42 298,42 292,32" fill="#285C43"/>
+            <circle cx="288" cy="134" r="6" fill="#285C43"/>
+            <line x1="288" y1="134" x2="304" y2="150" stroke="#285C43" stroke-width="3"/>
+            <text x="300" y="164" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.batElbowOk')}</text>
+          `;
+          break;
+
+        case 'fld-grip-seams':
+          inner = `
+            <!-- NG: 横向きの馬てい形の縫い目にかからず、つるつるの所を押さえる -->
+            <circle cx="100" cy="94" r="44" fill="#FFFFFF" stroke="#22252A" stroke-width="2"/>
+            <ellipse cx="92" cy="76" rx="8" ry="16" fill="#F2C49B" stroke="#22252A" stroke-width="1.5"/>
+            <ellipse cx="112" cy="76" rx="8" ry="16" fill="#F2C49B" stroke="#22252A" stroke-width="1.5"/>
+            <path d="M 78 58 L 108 58 Q 130 58 130 76 Q 130 94 108 94 L 78 94" fill="none" stroke="#C93B3B" stroke-width="2.5"/>
+            <ellipse cx="100" cy="138" rx="16" ry="8" fill="#F2C49B" stroke="#22252A" stroke-width="1.5"/>
+            <text x="100" y="164" text-anchor="middle" fill="#C93B3B" font-size="10" font-weight="bold">${L('text.fldGripNg')}</text>
+            <!-- OK: フォーシーム。人差し指と中指が馬てい形の縫い目を横切ってかかり、親指は下から添える -->
+            <circle cx="300" cy="94" r="44" fill="#FFFFFF" stroke="#22252A" stroke-width="2"/>
+            <ellipse cx="292" cy="62" rx="8" ry="26" fill="#F2C49B" stroke="#22252A" stroke-width="1.5"/>
+            <ellipse cx="312" cy="62" rx="8" ry="26" fill="#F2C49B" stroke="#22252A" stroke-width="1.5"/>
+            <path d="M 278 58 L 308 58 Q 330 58 330 76 Q 330 94 308 94 L 278 94" fill="none" stroke="#285C43" stroke-width="2.5"/>
+            <ellipse cx="300" cy="138" rx="16" ry="8" fill="#F2C49B" stroke="#22252A" stroke-width="1.5"/>
+            <text x="300" y="164" text-anchor="middle" fill="#285C43" font-size="10" font-weight="bold">${L('text.fldGripOk')}</text>
           `;
           break;
 
@@ -1758,7 +1807,8 @@ window.BD_DIAGRAM_TYPES = [
   'pit-fastball-path', 'pit-sinker-path',
   'pit-overhand-tilt', 'pit-underhand-tilt',
   'pos-third-cover', 'pos-catcher-backup', 'fld-outfield-fly',
-  'bat-bunt-direction', 'run-lead-2b3b', 'run-slide', 'bat-ware', 'bat-timing'
+  'bat-bunt-direction', 'run-lead-2b3b', 'run-slide', 'bat-ware', 'bat-timing',
+  'bat-elbow-path', 'fld-grip-seams'
 ];
 
 // 図の言葉の決まりに従う図の一覧（文字はすべて対応表 DIAGRAM_LABELS から取る）
@@ -1786,5 +1836,6 @@ window.BD_DIAGRAM_LABELED_TYPES = [
   'run-coach', 'tac-hitandrun', 'tac-pickoff-play', 'tac-3bcoach', 'run-1bcoach',
   'pit-quick', 'pit-balk', 'fld-catcher-block', 'fld-wholebody',
   'pit-shortarm', 'fld-framing', 'pit-rotation-terms',
-  'tac-count', 'pit-sweeper', 'tac-tunneling', 'bat-ware', 'bat-timing'
+  'tac-count', 'pit-sweeper', 'tac-tunneling', 'bat-ware', 'bat-timing',
+  'bat-elbow-path', 'fld-grip-seams'
 ];
