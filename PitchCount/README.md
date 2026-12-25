@@ -15,7 +15,7 @@
 
 - `index.html` アプリの入口（画面の土台と、各ファイルの読み込み）
 - `app.css` 画面の見た目
-- `app.js` アプリの動き（画面の文言は `UI_STRINGS.ja` と `t()`）
+- `app.js` アプリの動き（画面の文言は `UI_STRINGS.ja` と `t()`、ルールの表示の文と出典は `RULE_TEXT.ja`）
 - `langs.js` 使える言語の一覧（今は日本語だけ）
 - `I18N.md` 多言語化の計画
 - `help.html` 使い方ページ

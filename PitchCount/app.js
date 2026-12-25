@@ -346,12 +346,29 @@ const RULE_TEXT={
 window.PC_RULE_MISSING_TEXT=[];
 window.PC_RULE_TEXT=RULE_TEXT;window.PC_RULES=RULES;
 const missRule=k=>{if(window.PC_RULE_MISSING_TEXT.indexOf(k)<0)window.PC_RULE_MISSING_TEXT.push(k);};
-const RT=RULE_TEXT[UI_LANG]||(missRule(UI_LANG),RULE_TEXT.ja);
-// この言語で出すルールの id（計算のないものは出さない）
-const RULE_IDS=(Array.isArray(RT.order)?RT.order:[]).filter(id=>RULES[id]);
-function rText(id){const x=RT.rules&&RT.rules[id];if(x)return x;missRule(UI_LANG+':'+id);return (RULE_TEXT.ja.rules[id])||{name:id,short:id,desc:''};}
-// 区分のコードから区分名
-function clsText(id,code){const c=rText(id).classes;if(c&&typeof c[code]==='string')return c[code];missRule(UI_LANG+':'+id+':'+code);const j=RULE_TEXT.ja.rules[id];return j&&j.classes&&j.classes[code]||code;}
+const isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+const okText=x=>typeof x==='string'&&x!=='';
+const okList=x=>Array.isArray(x)&&x.length>0&&x.every(okText);
+// その言語の表を項目ごとに確かめる。表が丸ごとない（オブジェクトでない）ときと、項目が欠けている・空のときは、
+// 記録して日本語の項目に倒す（「（undefinedに確認）」や空の出典一覧、出すルール0件にしない）
+const RT=(()=>{const J=RULE_TEXT.ja,raw=RULE_TEXT[UI_LANG],whole=isObj(raw);if(!whole)missRule(UI_LANG);const x=whole?raw:{};
+  const pick=(f,ok)=>{if(ok(x[f]))return x[f];if(whole)missRule(UI_LANG+':'+f);return J[f];};
+  return {checked:pick('checked',okText),sources:pick('sources',okList),order:pick('order',okList),rules:pick('rules',isObj)};})();
+// この言語で出すルールの id（計算のないものは出さない。同じ id を2回書いても1回だけ出す）
+const uniqIds=o=>o.filter((id,i)=>RULES[id]&&o.indexOf(id)===i);
+// 計算のあるルールが1つもない order は、記録して日本語の順番に倒す
+const RULE_IDS=uniqIds(RT.order).length?uniqIds(RT.order):(missRule(UI_LANG+':order'),uniqIds(RULE_TEXT.ja.order));
+// ルールごとの文も項目ごとに確かめ、欠けた項目は記録して日本語に倒す（日本語にもないルールは id を名前にする）
+const RT_CACHE={};
+function rText(id){if(RT_CACHE[id])return RT_CACHE[id];
+  const J=RULE_TEXT.ja.rules[id]||{},has=isObj(RT.rules[id]),x=has?RT.rules[id]:{};if(!has)missRule(UI_LANG+':'+id);
+  const pick=(f,ok,fb)=>{if(ok(x[f]))return x[f];if(has)missRule(UI_LANG+':'+id+':'+f);return ok(J[f])?J[f]:fb;};
+  const out={name:pick('name',okText,id),short:pick('short',okText,id),desc:pick('desc',okText,''),classes:isObj(x.classes)?x.classes:null};
+  // 「自分で決める」の上限の行は入力から作るので、lines は要らない
+  out.lines=id==='custom'?[]:pick('lines',okList,[]);
+  return RT_CACHE[id]=out;}
+// 区分のコードから区分名（空の名前も欠けとして扱う）
+function clsText(id,code){const c=rText(id).classes;if(c&&okText(c[code]))return c[code];missRule(UI_LANG+':'+id+':'+code);const j=RULE_TEXT.ja.rules[id];return j&&j.classes&&okText(j.classes[code])?j.classes[code]:code;}
 
 let D={v:1,rule:'',custom:{day:'',two:'',week:''},players:[],outings:[],live:null};
 let noStore=false,broken=0;   // broken：1＝読めない保存データを別のキーに残した／2＝残せなかったので、上書きしないよう保存を止めている
