@@ -160,8 +160,9 @@ test("PitchCount の t() の key がすべて UI_STRINGS.ja にあり、使わ�
   assert.ok(start >= 0 && jaStart > start && jaEnd > jaStart, "app.js に UI_STRINGS.ja の表が見つからない");
   // 表の書き方は「1行に1つ、'key':'文',」（単一引用符）に決める。外れた行（1行に2つ・ダブルクォート・
   // 文字列のつなぎ合わせなど）があったら失敗にする。こうすると、行頭の key だけを数えれば重複を見逃さない
-  const rows = src.slice(jaStart + "ja:{".length, jaEnd).split("\n").filter(line => line.trim());
-  const ROW = /^    '([a-zA-Z0-9.]+)':'(?:[^'\\]|\\.)*',?$/;
+  // 字下げの数・コロンの前後の空白・行末のコメント・コメントだけの行は許す（段階3で表を足しやすくするため）
+  const rows = src.slice(jaStart + "ja:{".length, jaEnd).split("\n").filter(line => line.trim() && !/^\s*\/\//.test(line));
+  const ROW = /^\s*'([a-zA-Z0-9._-]+)'\s*:\s*'(?:[^'\\]|\\.)*'\s*,?\s*(?:\/\/.*)?$/;
   assert.deepEqual(rows.filter(line => !ROW.test(line)), [], "UI_STRINGS.ja の書き方（1行に1つ、'key':'文',）から外れた行がある");
   const keys = rows.map(line => ROW.exec(line)[1]);
   const table = new Set(keys);
