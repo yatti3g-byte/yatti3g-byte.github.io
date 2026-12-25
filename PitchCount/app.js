@@ -347,7 +347,8 @@ window.PC_RULE_MISSING_TEXT=[];
 window.PC_RULE_TEXT=RULE_TEXT;window.PC_RULES=RULES;
 const missRule=k=>{if(window.PC_RULE_MISSING_TEXT.indexOf(k)<0)window.PC_RULE_MISSING_TEXT.push(k);};
 const isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
-const okText=x=>typeof x==='string'&&x!=='';
+// 空白だけの文も欠けとして扱う
+const okText=x=>typeof x==='string'&&x.trim()!=='';
 const okList=x=>Array.isArray(x)&&x.length>0&&x.every(okText);
 // その言語の表を項目ごとに確かめる。表が丸ごとない（オブジェクトでない）ときと、項目が欠けている・空のときは、
 // 記録して日本語の項目に倒す（「（undefinedに確認）」や空の出典一覧、出すルール0件にしない）
@@ -355,13 +356,16 @@ const RT=(()=>{const J=RULE_TEXT.ja,raw=RULE_TEXT[UI_LANG],whole=isObj(raw);if(!
   const pick=(f,ok)=>{if(ok(x[f]))return x[f];if(whole)missRule(UI_LANG+':'+f);return J[f];};
   return {checked:pick('checked',okText),sources:pick('sources',okList),order:pick('order',okList),rules:pick('rules',isObj)};})();
 // この言語で出すルールの id（計算のないものは出さない。同じ id を2回書いても1回だけ出す）
-const uniqIds=o=>o.filter((id,i)=>RULES[id]&&o.indexOf(id)===i);
+// RULES に自分で持っている id だけを「計算がある」とする（constructor・toString などの継承した値を拾わない）。
+// 計算のない id は記録して落とす
+const hasRule=id=>Object.prototype.hasOwnProperty.call(RULES,id);
+const uniqIds=(o,lang)=>o.filter((id,i)=>{if(!hasRule(id)){if(lang)missRule(lang+':order:'+id);return false;}return o.indexOf(id)===i;});
 // 計算のあるルールが1つもない order は、記録して日本語の順番に倒す
-const RULE_IDS=uniqIds(RT.order).length?uniqIds(RT.order):(missRule(UI_LANG+':order'),uniqIds(RULE_TEXT.ja.order));
+const RULE_IDS=uniqIds(RT.order,UI_LANG).length?uniqIds(RT.order):(missRule(UI_LANG+':order'),uniqIds(RULE_TEXT.ja.order));
 // ルールごとの文も項目ごとに確かめ、欠けた項目は記録して日本語に倒す（日本語にもないルールは id を名前にする）
 const RT_CACHE={};
 function rText(id){if(RT_CACHE[id])return RT_CACHE[id];
-  const J=RULE_TEXT.ja.rules[id]||{},has=isObj(RT.rules[id]),x=has?RT.rules[id]:{};if(!has)missRule(UI_LANG+':'+id);
+  const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);const J=own(RULE_TEXT.ja.rules,id)?RULE_TEXT.ja.rules[id]:{},has=own(RT.rules,id)&&isObj(RT.rules[id]),x=has?RT.rules[id]:{};if(!has)missRule(UI_LANG+':'+id);
   const pick=(f,ok,fb)=>{if(ok(x[f]))return x[f];if(has)missRule(UI_LANG+':'+id+':'+f);return ok(J[f])?J[f]:fb;};
   const out={name:pick('name',okText,id),short:pick('short',okText,id),desc:pick('desc',okText,''),classes:isObj(x.classes)?x.classes:null};
   // 「自分で決める」の上限の行は入力から作るので、lines は要らない
