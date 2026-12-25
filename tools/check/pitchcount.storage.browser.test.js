@@ -4,6 +4,7 @@
 // - 読めない保存データ（壊れた JSON・形の違う JSON・空の文字）は、元の文字のまま pitchcount-v1.broken に残し、知らせを出して新しく始める
 // - 保存できないときは「この画面では保存できません」を出す
 // - 控えで置き換える前の記録を pitchcount-v1.before-restore に残す
+// - 起動時に localStorage を使えないとき・.broken に残せないとき・置き換える前の記録を残せないときの守り
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { chromium } from "playwright";
@@ -19,24 +20,28 @@ const VALID = {
   live: null
 };
 
-async function open(context, url, { raw, noModule, failWrite } = {}) {
+async function open(context, url, { raw, noModule, failWrite, failKeys, noStorage } = {}) {
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   if (noModule) await page.route(/\/shared\/storage\.v1\.js$/, route => route.fulfill({ status: 404, body: "" }));
-  await page.addInitScript(([key, value, fail]) => {
-    if (sessionStorage.getItem("seeded")) return;
-    sessionStorage.setItem("seeded", "1");
-    localStorage.clear();
-    if (value !== null) localStorage.setItem(key, value);
-    if (fail) {
+  // failKeys：そのキーへの書き込みだけ失敗させる。noStorage：localStorage そのものを使えなくする（プライベートブラウズの一部など）
+  const fails = failKeys || (failWrite ? [KEY] : []);
+  await page.addInitScript(([key, value, failList, blocked]) => {
+    if (!sessionStorage.getItem("seeded")) {
+      sessionStorage.setItem("seeded", "1");
+      localStorage.clear();
+      if (value !== null) localStorage.setItem(key, value);
+    }
+    if (failList.length) {
       const set = Storage.prototype.setItem;
       Storage.prototype.setItem = function (k, v) {
-        if (k === key) throw new DOMException("full", "QuotaExceededError");
+        if (failList.includes(k)) throw new DOMException("full", "QuotaExceededError");
         return set.call(this, k, v);
       };
     }
-  }, [KEY, raw === undefined ? null : raw, !!failWrite]);
+    if (blocked) Object.defineProperty(window, "localStorage", { configurable: true, get() { throw new DOMException("denied", "SecurityError"); } });
+  }, [KEY, raw === undefined ? null : raw, fails, !!noStorage]);
   await page.clock.install({ time: NOW });
   await page.goto(url);
   await page.waitForSelector("#main section, #main .plist, #main .rules");
@@ -86,6 +91,44 @@ test("PitchCount の保存（DTStorage と、部品がないときの予備）",
         await page.locator('.consult [data-act="cq"][data-v="ace"]').click();
         assert.match(await page.locator("#toast").innerText(), /この画面では保存できません。閉じると記録が消えます/, `${label}：保存できないときの知らせ`);
         assert.match(await page.locator("body").innerText(), /この画面では記録を保存できません/, `${label}：保存できないときの帯`);
+        assert.deepEqual(errors, [], `${label}：ブラウザのエラー`);
+        await page.close();
+      }
+
+      // 起動時に localStorage を使えないときは、保存できない帯を出して動く
+      {
+        const { page, errors } = await open(context, url, { raw: JSON.stringify(VALID), noModule, noStorage: true });
+        assert.match(await page.locator("body").innerText(), /この画面では記録を保存できません。閉じると消えます。/, `${label}：localStorage を使えないときの帯`);
+        assert.deepEqual(errors, [], `${label}：localStorage を使えないときのブラウザのエラー`);
+        await page.close();
+      }
+
+      // 読めない保存データを .broken に残せないときは、知らせを出して保存を止める（元の保存データを上書きしない）
+      {
+        const raw = "{bad json";
+        const { page, errors } = await open(context, url, { raw, noModule, failKeys: [KEY + ".broken"] });
+        assert.match(await page.locator("body").innerText(), /保存していた記録を読めませんでした。記録を消さないよう、この画面では保存しません。/, `${label}：.broken に残せないときの帯`);
+        // 新しく始めたのでルールは未選択。ルールを選ぶと、投手のいない画面に投手の追加の欄が出る
+        await page.locator('#main [data-act="rule"][data-v="gakudo"]').click();
+        await page.locator("#np-name").fill("新しい投手");
+        await page.locator('#main [data-form="addp"] button.primary').click();
+        assert.match(await page.locator("#main").innerText(), /新しい投手/, `${label}：保存を止めても画面では使える`);
+        assert.equal(await stored(page, KEY), raw, `${label}：保存を止めたのに、元の保存データを上書きした`);
+        assert.equal(await stored(page, KEY + ".broken"), null, `${label}：.broken ができている`);
+        assert.deepEqual(errors, [], `${label}：ブラウザのエラー`);
+        await page.close();
+      }
+
+      // 置き換える前の記録を残せないときは、控えから戻さない
+      {
+        const { page, errors } = await open(context, url, { raw: JSON.stringify(VALID), noModule, failKeys: [KEY + ".before-restore"] });
+        const backup = { app: "PitchCount", v: 1, at: Date.now(), data: { ...VALID, players: [{ id: "q1", name: "控えの投手", no: "9", cls: "" }], outings: [] } };
+        await page.locator('[role="tab"][data-act="tab"][data-v="settings"]').click();
+        await page.locator("#imp").setInputFiles({ name: "pitchcount.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(backup)) });
+        await page.locator('#sheet [data-act="yes"]').click();
+        assert.match(await page.locator("#toast").innerText(), /いまの記録を残せなかったので、控えからは戻していません/, `${label}：置き換える前の記録を残せないときの知らせ`);
+        assert.deepEqual(JSON.parse(await stored(page, KEY)).players.map(p => p.name), ["先発"], `${label}：置き換える前の記録を残せないのに、控えから戻した`);
+        assert.equal(await stored(page, KEY + ".before-restore"), null, `${label}：.before-restore ができている`);
         assert.deepEqual(errors, [], `${label}：ブラウザのエラー`);
         await page.close();
       }
