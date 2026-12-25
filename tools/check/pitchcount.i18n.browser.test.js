@@ -50,6 +50,41 @@ async function capture(page, url, data) {
     }
   }
   out.body = await page.locator("body").innerText();
+  // シート（確認・編集）の中身：段階2で文言を表に移したため、開いたときの画面も比べる
+  out.sheets = {};
+  const SHEETS = [
+    ["history", '[data-act="addo"]'], ["history", '[data-act="edito"]'], ["count", '[data-act="adj"]'],
+    ["settings", '[data-act="wipe"]'], ["board", 'details summary', '[data-act="editp"]']
+  ];
+  for (const [tab, ...clicks] of SHEETS) {
+    const tabButton = page.locator(`[role="tab"][data-act="tab"][data-v="${tab}"]`);
+    if (!(await tabButton.count())) continue;
+    await tabButton.click();
+    let ok = true;
+    for (const sel of clicks) {
+      const target = page.locator("#main " + sel).first();
+      if (!(await target.count())) { ok = false; break; }
+      await target.click();
+    }
+    if (!ok) continue;
+    out.sheets[clicks.join(" ")] = await page.locator("#sheet").innerHTML();
+    const close = page.locator('#sheet [data-act="close"]').first();
+    if (await close.count()) await close.click();
+  }
+  // AI相談の文：相談の種類ごとと、名前を伏せないとき
+  out.consult = {};
+  const boardTab = page.locator('[role="tab"][data-act="tab"][data-v="board"]');
+  if (await boardTab.count()) await boardTab.click();
+  if (await page.locator(".consult").count()) {
+    for (const kind of ["ace", "share", "free", "plan"]) {
+      await page.locator(`.consult [data-act="cq"][data-v="${kind}"]`).click();
+      if (kind === "free") await page.locator("#cq-free").fill("田中は日曜に投げられる？");
+      out.consult[kind] = await page.locator("#cq-text").inputValue();
+    }
+    await page.locator("#cq-hide").uncheck();
+    out.consult.shown = await page.locator("#cq-text").inputValue();
+    await page.locator("#cq-hide").check();
+  }
   const shareBoard = page.locator('[data-act="tab"][data-v="board"]');
   if (await shareBoard.count()) {
     await shareBoard.first().click();
@@ -73,6 +108,29 @@ async function capture(page, url, data) {
     }
   }
   return out;
+}
+
+// 投手のいない画面を見てから、チュートリアルを最後まで進めて、各カードの文を集める
+async function captureTour(page, url, data) {
+  await page.goto(url + "?fixture=" + encodeURIComponent(JSON.stringify(data)));
+  await page.waitForSelector("#main section");
+  const out = { empty: {}, tour: [] };
+  for (const tab of TABS) {
+    await page.locator(`[role="tab"][data-act="tab"][data-v="${tab}"]`).click();
+    out.empty[tab] = await page.locator("#main").innerHTML();
+  }
+  await page.locator('[role="tab"][data-act="tab"][data-v="board"]').click();
+  await page.locator('#main [data-act="tour"]').first().click();
+  for (let i = 0; i < 20; i++) {
+    await page.waitForSelector("#tour .tcard");
+    out.tour.push(await page.locator("#tour .tcard").innerHTML());
+    const nextButton = page.locator('#tour [data-act="tnext"]');
+    if (!(await nextButton.count())) break;
+    await nextButton.click();
+  }
+  out.main = await page.locator("#main").innerHTML();
+  // 見本の投手の id は開くたびに変わるので、比べる前にそろえる
+  return JSON.parse(JSON.stringify(out).replace(/data-id=\\"[A-Za-z0-9_-]+\\"/g, 'data-id=\\"x\\"'));
 }
 
 const TYPES = {
@@ -145,6 +203,22 @@ test("PitchCount の日本語版の画面が、main の版と同じ", { timeout:
       const data = fixture(rule, cls);
       const [expected, actual] = await Promise.all([capture(before, baselineUrl, data), capture(after, currentUrl, data)]);
       assert.deepEqual(actual, expected, `PitchCount の画面が変わった（rule=${rule || "なし"} cls=${cls || "なし"}）`);
+      assert.deepEqual(await after.evaluate(() => window.PC_UI_MISSING_STRINGS || []), [], "画面の文言の表に欠けた key がある");
+      await before.close();
+      await after.close();
+    }
+    // 投手のいない画面と、見本で体験する（チュートリアル）の案内の文
+    for (const rule of ["gakudo", "little"]) {
+      const before = await context.newPage();
+      const after = await context.newPage();
+      before.on("pageerror", error => errors.push(`base: ${error.message}`));
+      after.on("pageerror", error => errors.push(`changed: ${error.message}`));
+      await before.clock.install({ time: NOW });
+      await after.clock.install({ time: NOW });
+      const data = { v: 1, rule, custom: { day: "", two: "", week: "" }, players: [], outings: [], live: null };
+      const [expected, actual] = await Promise.all([captureTour(before, baselineUrl, data), captureTour(after, currentUrl, data)]);
+      assert.deepEqual(actual, expected, `投手のいない画面かチュートリアルが変わった（rule=${rule}）`);
+      assert.deepEqual(await after.evaluate(() => window.PC_UI_MISSING_STRINGS || []), [], "画面の文言の表に欠けた key がある");
       await before.close();
       await after.close();
     }
