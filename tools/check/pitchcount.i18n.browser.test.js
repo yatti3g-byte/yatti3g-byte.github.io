@@ -158,7 +158,12 @@ test("PitchCount の t() の key がすべて UI_STRINGS.ja にあり、使わ�
   const jaStart = src.indexOf("ja:{", start);
   const jaEnd = src.indexOf("\n  }\n};", jaStart);
   assert.ok(start >= 0 && jaStart > start && jaEnd > jaStart, "app.js に UI_STRINGS.ja の表が見つからない");
-  const keys = [...src.slice(jaStart, jaEnd).matchAll(/^\s*'([^']+)':/gm)].map(m => m[1]);
+  // 表の書き方は「1行に1つ、'key':'文',」（単一引用符）に決める。外れた行（1行に2つ・ダブルクォート・
+  // 文字列のつなぎ合わせなど）があったら失敗にする。こうすると、行頭の key だけを数えれば重複を見逃さない
+  const rows = src.slice(jaStart + "ja:{".length, jaEnd).split("\n").filter(line => line.trim());
+  const ROW = /^    '([a-zA-Z0-9.]+)':'(?:[^'\\]|\\.)*',?$/;
+  assert.deepEqual(rows.filter(line => !ROW.test(line)), [], "UI_STRINGS.ja の書き方（1行に1つ、'key':'文',）から外れた行がある");
+  const keys = rows.map(line => ROW.exec(line)[1]);
   const table = new Set(keys);
   // 表の中で同じ key を2回書くと、あとの文が前の文を黙って上書きするので、重複も失敗にする
   assert.deepEqual(keys.filter((k, i) => keys.indexOf(k) !== i).sort(), [], "UI_STRINGS.ja の中で同じ key が重複している");
