@@ -5,6 +5,7 @@
 // すべて main の版から出す。そうしないと、段階2・3で main の入口が今の版の app.js を読んでしまい、違いを見つけられない。
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import http from "node:http";
 import { test } from "node:test";
 import { chromium } from "playwright";
@@ -50,6 +51,41 @@ async function capture(page, url, data) {
     }
   }
   out.body = await page.locator("body").innerText();
+  // シート（確認・編集）の中身：段階2で文言を表に移したため、開いたときの画面も比べる
+  out.sheets = {};
+  const SHEETS = [
+    ["history", '[data-act="addo"]'], ["history", '[data-act="edito"]'], ["count", '[data-act="adj"]'],
+    ["settings", '[data-act="wipe"]'], ["board", 'details summary', '[data-act="editp"]']
+  ];
+  for (const [tab, ...clicks] of SHEETS) {
+    const tabButton = page.locator(`[role="tab"][data-act="tab"][data-v="${tab}"]`);
+    if (!(await tabButton.count())) continue;
+    await tabButton.click();
+    let ok = true;
+    for (const sel of clicks) {
+      const target = page.locator("#main " + sel).first();
+      if (!(await target.count())) { ok = false; break; }
+      await target.click();
+    }
+    if (!ok) continue;
+    out.sheets[clicks.join(" ")] = await page.locator("#sheet").innerHTML();
+    const close = page.locator('#sheet [data-act="close"]').first();
+    if (await close.count()) await close.click();
+  }
+  // AI相談の文：相談の種類ごとと、名前を伏せないとき
+  out.consult = {};
+  const boardTab = page.locator('[role="tab"][data-act="tab"][data-v="board"]');
+  if (await boardTab.count()) await boardTab.click();
+  if (await page.locator(".consult").count()) {
+    for (const kind of ["ace", "share", "free", "plan"]) {
+      await page.locator(`.consult [data-act="cq"][data-v="${kind}"]`).click();
+      if (kind === "free") await page.locator("#cq-free").fill("田中は日曜に投げられる？");
+      out.consult[kind] = await page.locator("#cq-text").inputValue();
+    }
+    await page.locator("#cq-hide").uncheck();
+    out.consult.shown = await page.locator("#cq-text").inputValue();
+    await page.locator("#cq-hide").check();
+  }
   const shareBoard = page.locator('[data-act="tab"][data-v="board"]');
   if (await shareBoard.count()) {
     await shareBoard.first().click();
@@ -75,6 +111,29 @@ async function capture(page, url, data) {
   return out;
 }
 
+// 投手のいない画面を見てから、チュートリアルを最後まで進めて、各カードの文を集める
+async function captureTour(page, url, data) {
+  await page.goto(url + "?fixture=" + encodeURIComponent(JSON.stringify(data)));
+  await page.waitForSelector("#main section");
+  const out = { empty: {}, tour: [] };
+  for (const tab of TABS) {
+    await page.locator(`[role="tab"][data-act="tab"][data-v="${tab}"]`).click();
+    out.empty[tab] = await page.locator("#main").innerHTML();
+  }
+  await page.locator('[role="tab"][data-act="tab"][data-v="board"]').click();
+  await page.locator('#main [data-act="tour"]').first().click();
+  for (let i = 0; i < 20; i++) {
+    await page.waitForSelector("#tour .tcard");
+    out.tour.push(await page.locator("#tour .tcard").innerHTML());
+    const nextButton = page.locator('#tour [data-act="tnext"]');
+    if (!(await nextButton.count())) break;
+    await nextButton.click();
+  }
+  out.main = await page.locator("#main").innerHTML();
+  // 見本の投手の id は開くたびに変わるので、比べる前にそろえる
+  return JSON.parse(JSON.stringify(out).replace(/data-id=\\"[A-Za-z0-9_-]+\\"/g, 'data-id=\\"x\\"'));
+}
+
 const TYPES = {
   ".html": "text/html; charset=utf-8", ".js": "application/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg"
@@ -90,6 +149,37 @@ function baselineFile(baseRef, pathname) {
     return null;
   }
 }
+
+// 画面を開かずに、app.js の中で使う key と UI_STRINGS.ja の表を突き合わせる。
+// 比べるテストで開かないトーストや確認シート（試合終了・投手削除・控えの読み込みなど）の key の打ち間違いも捕まえる
+test("PitchCount の t() の key がすべて UI_STRINGS.ja にあり、使わない key がない", () => {
+  const src = readFileSync(new URL("../../PitchCount/app.js", import.meta.url), "utf8");
+  const start = src.indexOf("const UI_STRINGS={");
+  const jaStart = src.indexOf("ja:{", start);
+  const jaEnd = src.indexOf("\n  }\n};", jaStart);
+  assert.ok(start >= 0 && jaStart > start && jaEnd > jaStart, "app.js に UI_STRINGS.ja の表が見つからない");
+  // 表の書き方は「1行に1つ、'key':'文',」（単一引用符）に決める。外れた行（1行に2つ・ダブルクォート・
+  // 文字列のつなぎ合わせなど）があったら失敗にする。こうすると、行頭の key だけを数えれば重複を見逃さない
+  // 字下げの数・コロンの前後の空白・行末のコメント・コメントだけの行は許す（段階3で表を足しやすくするため）
+  const rows = src.slice(jaStart + "ja:{".length, jaEnd).split("\n").filter(line => line.trim() && !/^\s*\/\//.test(line));
+  const ROW = /^\s*'([a-zA-Z0-9._-]+)'\s*:\s*'(?:[^'\\]|\\.)*'\s*,?\s*(?:\/\/.*)?$/;
+  assert.deepEqual(rows.filter(line => !ROW.test(line)), [], "UI_STRINGS.ja の書き方（1行に1つ、'key':'文',）から外れた行がある");
+  const keys = rows.map(line => ROW.exec(line)[1]);
+  const table = new Set(keys);
+  // 表の中で同じ key を2回書くと、あとの文が前の文を黙って上書きするので、重複も失敗にする
+  assert.deepEqual(keys.filter((k, i) => keys.indexOf(k) !== i).sort(), [], "UI_STRINGS.ja の中で同じ key が重複している");
+  // t() の定義の行（function t(key,vars)）は呼び出しではないので、確かめる前に外す
+  const code = (src.slice(0, start) + src.slice(jaEnd)).replace(/\bfunction t\(key,vars\)/, "function t__def()");
+  assert.ok(!/\bfunction t\(/.test(code), "t() の定義が見つからないか、形が変わった（定義の行を外す処理を直す）");
+  const used = new Set([...code.matchAll(/\bt\('([^']+)'/g)].map(m => m[1]));
+  // banWhy() は t(b.key) で呼ぶので、ban={key:'…'} の key も使うものに入れる
+  for (const m of code.matchAll(/\bkey:'([^']+)'/g)) used.add(m[1]);
+  // 文字の key 以外で t() を呼んでいる所は、banWhy() の t(b.key) だけ（ほかに増えたら、ここで分かる）
+  const dynamic = [...code.matchAll(/\bt\((?!')([^,)]*)/g)].map(m => m[1]);
+  assert.deepEqual(dynamic, ["b.key"], "文字でない key で t() を呼んでいる所が増えた");
+  assert.deepEqual([...used].filter(k => !table.has(k)).sort(), [], "UI_STRINGS.ja にない key を使っている");
+  assert.deepEqual([...table].filter(k => !used.has(k)).sort(), [], "UI_STRINGS.ja にあって、どこでも使っていない key");
+});
 
 test("PitchCount の日本語版の画面が、main の版と同じ", { timeout: 5 * 60 * 1000 }, async function () {
   const baseRef = process.env.GITHUB_REF === "refs/heads/main"
@@ -145,6 +235,22 @@ test("PitchCount の日本語版の画面が、main の版と同じ", { timeout:
       const data = fixture(rule, cls);
       const [expected, actual] = await Promise.all([capture(before, baselineUrl, data), capture(after, currentUrl, data)]);
       assert.deepEqual(actual, expected, `PitchCount の画面が変わった（rule=${rule || "なし"} cls=${cls || "なし"}）`);
+      assert.deepEqual(await after.evaluate(() => window.PC_UI_MISSING_STRINGS || []), [], "画面の文言の表に欠けた key がある");
+      await before.close();
+      await after.close();
+    }
+    // 投手のいない画面と、見本で体験する（チュートリアル）の案内の文
+    for (const rule of ["gakudo", "little"]) {
+      const before = await context.newPage();
+      const after = await context.newPage();
+      before.on("pageerror", error => errors.push(`base: ${error.message}`));
+      after.on("pageerror", error => errors.push(`changed: ${error.message}`));
+      await before.clock.install({ time: NOW });
+      await after.clock.install({ time: NOW });
+      const data = { v: 1, rule, custom: { day: "", two: "", week: "" }, players: [], outings: [], live: null };
+      const [expected, actual] = await Promise.all([captureTour(before, baselineUrl, data), captureTour(after, currentUrl, data)]);
+      assert.deepEqual(actual, expected, `投手のいない画面かチュートリアルが変わった（rule=${rule}）`);
+      assert.deepEqual(await after.evaluate(() => window.PC_UI_MISSING_STRINGS || []), [], "画面の文言の表に欠けた key がある");
       await before.close();
       await after.close();
     }
