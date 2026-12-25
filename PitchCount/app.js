@@ -1,5 +1,5 @@
 {
-const KEY='pitchcount-v1',CHECKED='2026年11月26日';
+const KEY='pitchcount-v1';
 const $=(s,r)=>(r||document).querySelector(s);
 /* ---------- 画面の文言（言語ごとの表。日本語はここ、ほかの言語は言語別のデータから読む） ---------- */
 // 言語の一覧は langs.js（PC_LANGS）。読みこめないときは日本語だけで動く
@@ -97,6 +97,7 @@ const UI_STRINGS={
     'history.lead':'練習試合や数え忘れた登板もここで入れると、7日間の合計に入ります。',
     'history.empty':'まだ登板の記録はありません',
     'settings.rules':'球数ルール',
+    'rules.sourcesTitle':'ルールの出典（{checked}に確認）',
     'custom.blank':'空欄は「制限なし」です。',
     'custom.day':'1日',
     'custom.two':'連続2日',
@@ -125,7 +126,6 @@ const UI_STRINGS={
     'cq.rule.org':'- 団体：{name}',
     'cq.rule.custom':'- 上限：1日{day}、連続2日{two}、1週間{week}',
     'cq.none':'なし',
-    'cq.rule.limit':'- 上限：{desc}',
     'cq.rule.window':'- 1日はその日の合計（1日2試合なら2試合の合計）。連続2日は前日とその日の合計。1週間はその日を含む直近7日間の合計。',
     'cq.rule.finish':'- 試合中に上限に達したら、その打者の打撃が終わるまでは投げられる。',
     'cq.anon':'投手{x}',
@@ -298,19 +298,60 @@ const addDays=(s,n)=>DT&&DT.addDays&&DT.addDays(s,n)||(()=>{const d=localDate(s)
 const md=s=>{const d=localDate(s);return d?t('date.md',{m:d.getMonth()+1,d:d.getDate(),w:t('date.weekdays').split(',')[d.getDay()]}):'';};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 
-/* ---------- 団体ごとの球数ルール（数字はアプリの中でも確認できるように出典を付ける） ---------- */
+/* ---------- 団体ごとの球数ルール：上限の計算（言語に共通。表示の文は下の RULE_TEXT） ---------- */
+// classes は区分のコード（保存データの p.cls）。区分の名前は RULE_TEXT の classes から取る
 const LLREST=n=>n>=66?4:n>=51?3:n>=36?2:n>=21?1:0;
 const RULES={
-  gakudo:{name:'学童（全日本軟式野球連盟）',desc:'1日70球・1週間210球（4年生以下は60球・180球）',finish:true,balk:true,
-    classes:[['','5・6年生'],['low','4年生以下']],lim:p=>p.cls==='low'?{day:60,week:180}:{day:70,week:210}},
-  chu:{name:'中学軟式（全日本軟式野球連盟 少年部）',desc:'1日100球・1週間350球',finish:true,balk:true,lim:()=>({day:100,week:350})},
-  koko:{name:'高校（日本高等学校野球連盟）',desc:'1週間500球（対象は公式大会。アプリは直近7日間で計算）',finish:true,lim:()=>({week:500})},
-  boys:{name:'ボーイズリーグ（日本少年野球連盟）',desc:'1日80球・連続2日で120球。連続2日で80球を超えたら3日目は投げられない。3連投は1日40球まで、4連投は禁止',lim:()=>({day:80,two:120,boys:true})},
-  little:{name:'リトルリーグ',desc:'1日85球（マイナー75球、インターメディエート95球）と休養日',finish:true,
-    classes:[['major','メジャー（小5〜中1前半）'],['minor','マイナー（小4以下）'],['inter','インターメディエート']],
-    lim:p=>({day:p.cls==='minor'?75:p.cls==='inter'?95:85,rest:LLREST})},
-  custom:{name:'自分で決める',desc:'1日・連続2日・1週間の上限を入力（大会ルールやチームの約束）',lim:()=>({day:+D.custom.day||0,two:+D.custom.two||0,week:+D.custom.week||0})}
+  gakudo:{finish:true,balk:true,classes:['','low'],lim:p=>p.cls==='low'?{day:60,week:180}:{day:70,week:210}},
+  chu:{finish:true,balk:true,lim:()=>({day:100,week:350})},
+  koko:{finish:true,lim:()=>({week:500})},
+  boys:{lim:()=>({day:80,two:120,boys:true})},
+  little:{finish:true,classes:['major','minor','inter'],lim:p=>({day:p.cls==='minor'?75:p.cls==='inter'?95:85,rest:LLREST})},
+  custom:{lim:()=>({day:+D.custom.day||0,two:+D.custom.two||0,week:+D.custom.week||0})}
 };
+/* ---------- ルールの表示の文（言語ごとの表。数字は出典で確かめ、出典と確認日を設定の画面に出す） ---------- */
+// order：その言語で出すルールの id と順番（英語版・スペイン語版は各言語圏のルールだけを出す。I18N.md「決定済み」の1）
+// rules：名前（name）・短い名前（short。見出しと共有の文）・説明（desc）・区分名（classes）・AI相談に渡す上限の行（lines）
+// sources：出典の一覧（HTML）。checked：確認日
+const RULE_TEXT={
+  ja:{
+    checked:'2026年11月26日',
+    order:['gakudo','chu','koko','boys','little','custom'],
+    rules:{
+      gakudo:{name:'学童（全日本軟式野球連盟）',short:'学童',desc:'1日70球・1週間210球（4年生以下は60球・180球）',
+        classes:{'':'5・6年生',low:'4年生以下'},
+        lines:['- 上限：1日70球・1週間210球。4年生以下は1日60球・1週間180球']},
+      chu:{name:'中学軟式（全日本軟式野球連盟 少年部）',short:'中学軟式',desc:'1日100球・1週間350球',
+        lines:['- 上限：1日100球・1週間350球']},
+      koko:{name:'高校（日本高等学校野球連盟）',short:'高校',desc:'1週間500球（対象は公式大会。アプリは直近7日間で計算）',
+        lines:['- 上限：1週間500球（対象は公式大会。アプリは直近7日間で計算）']},
+      boys:{name:'ボーイズリーグ（日本少年野球連盟）',short:'ボーイズリーグ',desc:'1日80球・連続2日で120球。連続2日で80球を超えたら3日目は投げられない。3連投は1日40球まで、4連投は禁止',
+        lines:['- 上限：1日80球、連続する2日間で120球','- 連続する2日間で80球を超えたら、3日目は投げられない。3日続けて投げる日は、その日40球まで。4日続けて投げることはできない']},
+      little:{name:'リトルリーグ',short:'リトルリーグ',desc:'1日85球（マイナー75球、インターメディエート95球）と休養日',
+        classes:{major:'メジャー（小5〜中1前半）',minor:'マイナー（小4以下）',inter:'インターメディエート'},
+        lines:['- 1日の上限：メジャー85球、マイナー75球、インターメディエート95球','- 休養日：1日に21〜35球で1日、36〜50球で2日、51〜65球で3日、66球以上で4日（20球以下は休養日なし）。たとえば土曜に40球なら、日・月が休みで火曜から投げられる']},
+      custom:{name:'自分で決める',short:'自分で決める',desc:'1日・連続2日・1週間の上限を入力（大会ルールやチームの約束）'}
+    },
+    sources:[
+      '学童・中学軟式：全日本軟式野球連盟「2026年 競技者必携改訂について」。学童部は1週間210球以内（4年生以下180球）が新設、少年部は1週間350球以内を追加。 <a href="https://jsbb.or.jp/docs/ef12bb25f222e15e423c170cdf1cc501576ca00d.pdf">PDF</a>',
+      '高校：日本高野連は「1週間500球」を2025年度から正式な高校野球特別規則にしました。規定では、登板中に500球に達したら、その打者との対戦が終わるまで投げられ、降板した投手は再登板できません。アプリは500球に達した投手を「投げられない」と表示し、選ぶときに確認を出しますが、再登板を止めはしません。対象は公式大会で、1週間は大会の日程で数えます（アプリは直近7日間の参考値）。',
+      'ボーイズ：2022年のガイドライン。1日80球、連続する2日間で120球以内。連続2日間で80球を超えたら3日目は投球禁止、3連投は1日40球以内、4連投は禁止。',
+      'リトルリーグ：1日の上限はメジャー85球・マイナー75球・インターメディエート95球。休養日は世界リトルリーグの規定（21〜35球で1日、36〜50球で2日、51〜65球で3日、66球以上で4日）で計算しています。',
+      '「1週間」は、その日を含む直近7日間で計算しています。大会によって数え方や上限が違うことがあるので、大会要項を確かめてください。'
+    ]
+  }
+};
+{const e=LANGS.find(x=>x.code===UI_LANG);if(UI_LANG!=='ja')RULE_TEXT[UI_LANG]=(e&&e.rules&&window[e.rules])||null;}
+// その言語の表がない・ルールの文が欠けているときは記録する（テストで空であることを確かめる）。表示は日本語に倒す
+window.PC_RULE_MISSING_TEXT=[];
+window.PC_RULE_TEXT=RULE_TEXT;window.PC_RULES=RULES;
+const missRule=k=>{if(window.PC_RULE_MISSING_TEXT.indexOf(k)<0)window.PC_RULE_MISSING_TEXT.push(k);};
+const RT=RULE_TEXT[UI_LANG]||(missRule(UI_LANG),RULE_TEXT.ja);
+// この言語で出すルールの id（計算のないものは出さない）
+const RULE_IDS=(Array.isArray(RT.order)?RT.order:[]).filter(id=>RULES[id]);
+function rText(id){const x=RT.rules&&RT.rules[id];if(x)return x;missRule(UI_LANG+':'+id);return (RULE_TEXT.ja.rules[id])||{name:id,short:id,desc:''};}
+// 区分のコードから区分名
+function clsText(id,code){const c=rText(id).classes;if(c&&typeof c[code]==='string')return c[code];missRule(UI_LANG+':'+id+':'+code);const j=RULE_TEXT.ja.rules[id];return j&&j.classes&&j.classes[code]||code;}
 
 let D={v:1,rule:'',custom:{day:'',two:'',week:''},players:[],outings:[],live:null};
 let noStore=false,broken=0;   // broken：1＝読めない保存データを別のキーに残した／2＝残せなかったので、上書きしないよう保存を止めている
@@ -326,7 +367,7 @@ function cleanData(d){
     .map(o=>{const x={id:okId(o.id)?o.id:uid(),pid:o.pid,date:o.date,n:o.n,opp:String(o.opp||'').slice(0,20)};if(okId(o.sid))x.sid=o.sid;if(o.sample)x.sample=true;return x;});
   const num=v=>{const n=parseInt(v,10);return n>0?String(Math.min(999,n)):'';},c=d.custom||{};
   const L=d.live,live=L&&okId(L.id)&&realDay(L.date)?{id:L.id,date:L.date,opp:String(L.opp||'').slice(0,20),cur:ids.has(L.cur)?L.cur:null,hist:(Array.isArray(L.hist)?L.hist:[]).filter(x=>ids.has(x)),...(L.sample?{sample:true}:{})}:null;
-  const out={v:1,rule:RULES[d.rule]?d.rule:'',custom:{day:num(c.day),two:num(c.two),week:num(c.week)},players,outings,live};
+  const out={v:1,rule:RULE_IDS.indexOf(d.rule)>=0?d.rule:'',custom:{day:num(c.day),two:num(c.two),week:num(c.week)},players,outings,live};
   if(d.cq&&Array.isArray(d.cq.games))out.cq={q:String(d.cq.q||'plan'),games:d.cq.games.filter(g=>g&&realDay(g.d)).map(g=>({d:g.d,n:[1,2,3].indexOf(+g.n)>=0?+g.n:1,m:String(g.m||'').slice(0,12)})),
     feel:String(d.cq.feel||'').slice(0,80),free:String(d.cq.free||'').slice(0,300),hide:d.cq.hide!==false,ex:(Array.isArray(d.cq.ex)?d.cq.ex:[]).filter(x=>ids.has(x))};
   return out;
@@ -339,7 +380,7 @@ const ui={view:D.live?'count':'board',date:today(),sheet:null};
 
 function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('show'),2800);}
 function vib(p){try{navigator.vibrate&&navigator.vibrate(p);}catch(e){}}
-const rule=()=>RULES[D.rule]||null;
+const rule=()=>RULE_IDS.indexOf(D.rule)>=0?RULES[D.rule]:null;
 const pl=id=>D.players.find(p=>p.id===id);
 const label=p=>p?(p.no?'#'+p.no+' ':'')+p.name:t('player.deleted');
 
@@ -396,13 +437,13 @@ function render(){
   if(ui.tour)requestAnimationFrame(tourPlace);
   if(ui.view==='count'&&D.live)keepAwake();else releaseWake();
 }
-function shortRule(){const R=rule();return R?R.name.replace(/（.*$/,''):'';}
+function shortRule(){return rule()?rText(D.rule).short:'';}
 
 function setupRule(){
   return '<section class="card"><h2>'+t('setup.title')+'</h2><p class="muted">'+t('setup.lead')+'</p></section>'+ruleList();
 }
 function ruleList(){
-  return '<p class="muted">'+t('rules.note')+'</p><div class="rules">'+Object.keys(RULES).map(k=>'<button class="rule'+(D.rule===k?' on':'')+'" data-act="rule" data-v="'+k+'"><b>'+esc(RULES[k].name)+'</b><small>'+esc(RULES[k].desc)+'</small></button>').join('')+'</div>';
+  return '<p class="muted">'+t('rules.note')+'</p><div class="rules">'+RULE_IDS.map(k=>'<button class="rule'+(D.rule===k?' on':'')+'" data-act="rule" data-v="'+k+'"><b>'+esc(rText(k).name)+'</b><small>'+esc(rText(k).desc)+'</small></button>').join('')+'</div>';
 }
 
 function board(){
@@ -423,10 +464,10 @@ function board(){
 }
 function meter(i){const r=Math.min(1,i.u/i.l),lv=i.u>=i.l?'over':r>=.8?'warn':'ok';
   return '<div class="mt '+lv+'"><span>'+i.k+'</span><i><span style="width:'+(r*100).toFixed(0)+'%"></span></i><b>'+i.u+' / '+i.l+'</b></div>';}
-function clsLabel(p){const R=rule();if(!R||!R.classes)return '';const c=R.classes.find(c=>c[0]===(p.cls||''))||R.classes[0];return c[1];}
+function clsLabel(p){const R=rule();if(!R||!R.classes)return '';const code=R.classes.indexOf(p.cls||'')>=0?(p.cls||''):R.classes[0];return clsText(D.rule,code);}
 function clsName(p){const c=clsLabel(p);return c?t('cls.sep')+c:'';}
 function clsSelect(v,id){const R=rule();if(!R||!R.classes)return '';
-  return '<label class="fld">'+t('player.class')+'<select id="'+id+'">'+R.classes.map(c=>'<option value="'+c[0]+'"'+(c[0]===(v||R.classes[0][0])?' selected':'')+'>'+c[1]+'</option>').join('')+'</select></label>';}
+  return '<label class="fld">'+t('player.class')+'<select id="'+id+'">'+R.classes.map(c=>'<option value="'+c+'"'+(c===(v||R.classes[0])?' selected':'')+'>'+clsText(D.rule,c)+'</option>').join('')+'</select></label>';}
 function playerForm(){
   return '<form class="card" data-form="addp" style="display:flex;flex-direction:column;gap:8px"><div class="grid2" style="grid-template-columns:5.5em minmax(0,1fr)"><label class="fld">'+t('player.no')+'<input id="np-no" inputmode="numeric" maxlength="4"></label><label class="fld">'+t('player.name')+'<input id="np-name" maxlength="16" required></label></div>'+clsSelect('','np-cls')+'<button class="btn primary">'+t('player.add')+'</button></form>';
 }
@@ -499,12 +540,7 @@ function history(){
 function settings(){
   let h='<h2>'+t('settings.rules')+'</h2>'+ruleList();
   if(D.rule==='custom')h+='<form class="card" data-form="custom" style="display:flex;flex-direction:column;gap:8px"><p class="muted">'+t('custom.blank')+'</p><div class="grid2" style="grid-template-columns:repeat(3,minmax(0,1fr))"><label class="fld">'+t('custom.day')+'<input id="cu-day" inputmode="numeric" value="'+esc(D.custom.day)+'"></label><label class="fld">'+t('custom.two')+'<input id="cu-two" inputmode="numeric" value="'+esc(D.custom.two)+'"></label><label class="fld">'+t('custom.week')+'<input id="cu-week" inputmode="numeric" value="'+esc(D.custom.week)+'"></label></div><button class="btn primary">'+t('common.save')+'</button></form>';
-  h+='<section class="card"><h2>ルールの出典（'+CHECKED+'に確認）</h2><ul class="src">'+
-    '<li>学童・中学軟式：全日本軟式野球連盟「2026年 競技者必携改訂について」。学童部は1週間210球以内（4年生以下180球）が新設、少年部は1週間350球以内を追加。 <a href="https://jsbb.or.jp/docs/ef12bb25f222e15e423c170cdf1cc501576ca00d.pdf">PDF</a></li>'+
-    '<li>高校：日本高野連は「1週間500球」を2025年度から正式な高校野球特別規則にしました。規定では、登板中に500球に達したら、その打者との対戦が終わるまで投げられ、降板した投手は再登板できません。アプリは500球に達した投手を「投げられない」と表示し、選ぶときに確認を出しますが、再登板を止めはしません。対象は公式大会で、1週間は大会の日程で数えます（アプリは直近7日間の参考値）。</li>'+
-    '<li>ボーイズ：2022年のガイドライン。1日80球、連続する2日間で120球以内。連続2日間で80球を超えたら3日目は投球禁止、3連投は1日40球以内、4連投は禁止。</li>'+
-    '<li>リトルリーグ：1日の上限はメジャー85球・マイナー75球・インターメディエート95球。休養日は世界リトルリーグの規定（21〜35球で1日、36〜50球で2日、51〜65球で3日、66球以上で4日）で計算しています。</li>'+
-    '<li>「1週間」は、その日を含む直近7日間で計算しています。大会によって数え方や上限が違うことがあるので、大会要項を確かめてください。</li></ul></section>';
+  h+='<section class="card"><h2>'+t('rules.sourcesTitle',{checked:RT.checked})+'</h2><ul class="src">'+(RT.sources||[]).map(x=>'<li>'+x+'</li>').join('')+'</ul></section>';
   h+='<section class="card" style="display:flex;flex-direction:column;gap:8px"><h2>'+t('settings.data')+'</h2><p class="muted">'+t('settings.dataLeadHtml')+'</p>'+
     '<div class="row"><button class="btn" data-act="export">'+t('data.export')+'</button><label class="btn" style="display:flex;align-items:center;justify-content:center">'+t('data.import')+'<input type="file" accept="application/json,.json" id="imp" hidden></label></div>'+
     '<button class="btn danger" data-act="wipe">'+t('data.wipe')+'</button></section>';
@@ -526,12 +562,9 @@ function cq(){if(!D.cq||!Array.isArray(D.cq.games))D.cq={q:'plan',games:nextWeek
   D.cq.games=D.cq.games.filter(g=>g&&g.d&&g.d>=today());if(!D.cq.games.length)D.cq.games=nextWeekend();return D.cq;}
 const letter=i=>{let s='';i++;while(i>0){i--;s=String.fromCharCode(65+i%26)+s;i=Math.floor(i/26);}return s;};
 function ruleLines(){const R=rule(),L=[];if(!R)return L;
-  L.push(t('cq.rule.org',{name:R.name}));
+  L.push(t('cq.rule.org',{name:rText(D.rule).name}));
   if(D.rule==='custom'){const c=D.custom;const cv=v=>v?t('unit.pitches',{n:v}):t('cq.none');L.push(t('cq.rule.custom',{day:cv(c.day),two:cv(c.two),week:cv(c.week)}));}
-  else if(D.rule==='gakudo')L.push('- 上限：1日70球・1週間210球。4年生以下は1日60球・1週間180球');
-  else if(D.rule==='boys')L.push('- 上限：1日80球、連続する2日間で120球','- 連続する2日間で80球を超えたら、3日目は投げられない。3日続けて投げる日は、その日40球まで。4日続けて投げることはできない');
-  else if(D.rule==='little')L.push('- 1日の上限：メジャー85球、マイナー75球、インターメディエート95球','- 休養日：1日に21〜35球で1日、36〜50球で2日、51〜65球で3日、66球以上で4日（20球以下は休養日なし）。たとえば土曜に40球なら、日・月が休みで火曜から投げられる');
-  else L.push(t('cq.rule.limit',{desc:R.desc}));
+  else L.push(...(rText(D.rule).lines||[]));
   L.push(t('cq.rule.window'));
   if(R.finish)L.push(t('cq.rule.finish'));
   return L;}
@@ -603,7 +636,7 @@ function cqSend(){
 function sampleAdd(){
   if(D.players.some(p=>p.sample))return;
   const cl=(rule()&&rule().classes)||null,mk=(name,no,c)=>({id:uid(),name,no,cls:c||'',sample:true});
-  const a=mk(t('sample.p1'),'1',cl?cl[0][0]:''),b=mk(t('sample.p2'),'10',cl?cl[0][0]:''),c=mk(t('sample.p3'),'11',cl&&cl[1]?cl[1][0]:''),td=today(),L=lim(b);
+  const a=mk(t('sample.p1'),'1',cl?cl[0]:''),b=mk(t('sample.p2'),'10',cl?cl[0]:''),c=mk(t('sample.p3'),'11',cl&&cl[1]?cl[1]:''),td=today(),L=lim(b);
   D.players.push(a,b,c);
   D.outings.push({id:uid(),pid:a.id,date:addDays(td,-3),n:50,opp:t('sample.game'),sample:true},{id:uid(),pid:a.id,date:addDays(td,-1),n:45,opp:t('sample.game'),sample:true},
     {id:uid(),pid:b.id,date:td,n:L.day||L.week||80,opp:t('sample.game'),sample:true},{id:uid(),pid:c.id,date:addDays(td,-2),n:35,opp:t('sample.game'),sample:true});
@@ -691,7 +724,7 @@ document.addEventListener('visibilitychange',()=>{if(D.live&&ui.view==='count')k
 document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id,v=b.dataset.v;
   if(a==='tab'){ui.view=v;render();scrollTo(0,0);}
-  else if(a==='rule'){D.rule=v;save();if(ui.view!=='settings')ui.view='board';toast(t('toast.ruleSet',{name:RULES[v].name}));render();}
+  else if(a==='rule'){D.rule=v;save();if(ui.view!=='settings')ui.view='board';toast(t('toast.ruleSet',{name:rText(v).name}));render();}
   else if(a==='day'){ui.date=v==='0'?today():addDays(ui.date,+v);render();}
   else if(a==='pick'){document.querySelectorAll('[data-act="pick"]').forEach(x=>x.classList.toggle('on',x===b));ui.pick=id;
     const p=pl(id),dt=($('#st-date')||{}).value||today(),s=stat(p,dt);if(s.blocked)toast(t('toast.pickBlocked',{who:label(p),why:why(p,s,dt)||t('why.limit')}));}

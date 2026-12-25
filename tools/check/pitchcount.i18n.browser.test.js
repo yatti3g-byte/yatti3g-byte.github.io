@@ -111,6 +111,30 @@ async function capture(page, url, data) {
   return out;
 }
 
+// ページの中で、ルールの表示の文（RULE_TEXT）が、その言語で出すルールについてそろっているかを調べる。
+// 開いた画面で使わなかった文（ほかのルールの区分名など）の欠けもここで捕まえる
+function ruleTextProblems() {
+  const out = [...(window.PC_RULE_MISSING_TEXT || [])];
+  const all = window.PC_RULE_TEXT || {}, rules = window.PC_RULES || {};
+  for (const [lang, table] of Object.entries(all)) {
+    if (!table) { out.push(lang + ": 表がない"); continue; }
+    if (typeof table.checked !== "string" || !table.checked) out.push(lang + ": 確認日がない");
+    if (!Array.isArray(table.sources) || !table.sources.length) out.push(lang + ": 出典がない");
+    const order = Array.isArray(table.order) ? table.order : [];
+    if (!order.length) out.push(lang + ": 出すルールがない");
+    if (order.indexOf("custom") < 0) out.push(lang + ": 「自分で決める」がない");
+    for (const id of order) {
+      const r = (table.rules || {})[id];
+      if (!rules[id]) { out.push(lang + ":" + id + ": 計算がない"); continue; }
+      if (!r) { out.push(lang + ":" + id + ": 文がない"); continue; }
+      for (const f of ["name", "short", "desc"]) if (typeof r[f] !== "string" || !r[f]) out.push(lang + ":" + id + ": " + f + " がない");
+      if (id !== "custom" && !(Array.isArray(r.lines) && r.lines.length)) out.push(lang + ":" + id + ": lines がない");
+      for (const code of rules[id].classes || []) if (!r.classes || typeof r.classes[code] !== "string") out.push(lang + ":" + id + ": 区分 " + (code || "（空）") + " の名前がない");
+    }
+  }
+  return out;
+}
+
 // 投手のいない画面を見てから、チュートリアルを最後まで進めて、各カードの文を集める
 async function captureTour(page, url, data) {
   await page.goto(url + "?fixture=" + encodeURIComponent(JSON.stringify(data)));
@@ -236,6 +260,7 @@ test("PitchCount の日本語版の画面が、main の版と同じ", { timeout:
       const [expected, actual] = await Promise.all([capture(before, baselineUrl, data), capture(after, currentUrl, data)]);
       assert.deepEqual(actual, expected, `PitchCount の画面が変わった（rule=${rule || "なし"} cls=${cls || "なし"}）`);
       assert.deepEqual(await after.evaluate(() => window.PC_UI_MISSING_STRINGS || []), [], "画面の文言の表に欠けた key がある");
+      assert.deepEqual(await after.evaluate(ruleTextProblems), [], "ルールの表示の文（RULE_TEXT）に欠けがある");
       await before.close();
       await after.close();
     }
