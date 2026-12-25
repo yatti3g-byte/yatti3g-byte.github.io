@@ -33,8 +33,9 @@ const CASES = {
     { name: "LL12", cls: "u12", outings: [], expect: "あと85球" },
     { name: "LL14", cls: "u14", outings: [], expect: "あと95球" },
     { name: "LL16", cls: "u16", outings: [], expect: "あと95球" },
-    // 知らない区分（日本語版の major など）は、先頭の区分（6〜8歳）として扱う
-    { name: "LLunknown", cls: "major", outings: [], expect: "あと50球" },
+    // 知らない区分（日本語版の学童の low など）は、先頭の区分（6〜8歳）として扱う
+    // （日本語版のリトルリーグの前の部門 major・minor・inter は、読み込むときにリトル年齢の区分に読みかえる）
+    { name: "LLunknown", cls: "low", outings: [], expect: "あと50球" },
     // 14歳以下の休養日：5/1 に 66球 → 4日休み → 5/6 から
     { name: "LL12rest66", cls: "u12", outings: [["2026-05-01", 66]], expect: /投げられない（5\/6\(水\)から）/ },
     // 5/1 に 65球 → 3日休み → 5/5 から
@@ -140,6 +141,62 @@ test("PitchCount の英語版のルール（Little League・Pitch Smart）の計
       }
       await page.close();
     }
+    assert.deepEqual(errors, [], "ブラウザのエラー");
+  } finally {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});
+
+// 日本語版のリトルリーグ（日本リトルリーグ野球協会。世界リトルリーグの規定を使う）：リトル年齢で上限、3日続けて投げない。
+// 前の部門のコード（major・minor・inter）の保存データは、同じ上限のリトル年齢の区分に読みかえ、知らせを出して保存し直す
+const JP_LITTLE = [
+  { name: "J12", cls: "u12", outings: [], expect: "あと85球" },
+  { name: "J10", cls: "u10", outings: [], expect: "あと75球" },
+  { name: "J8", cls: "u8", outings: [], expect: "あと50球" },
+  { name: "J14", cls: "u14", outings: [], expect: "あと95球" },
+  { name: "Junknown", cls: "", outings: [], expect: "あと85球" }, // 区分なしは先頭（11〜12歳）
+  { name: "Jmajor", cls: "major", outings: [], expect: "あと85球", now: "u12" },
+  { name: "Jminor", cls: "minor", outings: [], expect: "あと75球", now: "u10" },
+  { name: "Jinter", cls: "inter", outings: [], expect: "あと95球", now: "u14" },
+  { name: "Jrest66", cls: "u12", outings: [["2026-05-01", 66]], expect: /投げられない（5\/6\(水\)から）/ },
+  { name: "Jrest20", cls: "u12", outings: [["2026-05-02", 20]], expect: "あと85球" },
+  { name: "Jconsec", cls: "u12", outings: [["2026-05-01", 10], ["2026-05-02", 10]], expect: /投げられない（5\/4\(月\)から）/ },
+  { name: "Jgap", cls: "u10", outings: [["2026-04-30", 10], ["2026-05-02", 10]], expect: "あと75球" }
+];
+
+test("PitchCount の日本語版のリトルリーグ（リトル年齢・3日続けて投げない・前の部門の読みかえ）", { timeout: 5 * 60 * 1000 }, async () => {
+  const server = await startServer(ROOT);
+  const url = `http://127.0.0.1:${server.address().port}/PitchCount/`;
+  const browser = await chromium.launch();
+  try {
+    const context = await browser.newContext({ timezoneId: "Asia/Tokyo", viewport: { width: 375, height: 844 }, serviceWorkers: "block" });
+    const page = await context.newPage();
+    const errors = [];
+    page.on("pageerror", error => errors.push(error.message));
+    await page.addInitScript(value => { if (!sessionStorage.getItem("seeded")) { sessionStorage.setItem("seeded", "1"); localStorage.setItem("pitchcount-v1", value); } },
+      JSON.stringify(fixture("little", JP_LITTLE)));
+    await page.clock.install({ time: NOW });
+    await page.goto(url);
+    await page.waitForSelector("#main section");
+    // 前の部門を読みかえた知らせ
+    assert.match(await page.locator("body").innerText(), /リトルリーグの区分を、部門（メジャー・マイナー・インターメディエート）から、規定どおりのリトル年齢に変えました/);
+    // 読みかえた区分を保存し直している
+    const saved = JSON.parse(await page.evaluate(() => localStorage.getItem("pitchcount-v1")));
+    for (const c of JP_LITTLE) assert.equal(saved.players.find(p => p.name === c.name).cls, c.now || c.cls, `${c.name} の保存した区分`);
+    await page.locator('#main [data-act="shareBoard"]').click();
+    const text = await page.locator("#sheet textarea").inputValue();
+    for (const c of JP_LITTLE) {
+      const line = text.split("\n").find(l => l.startsWith(c.name + "："));
+      assert.ok(line, `${c.name} の行がない\n${text}`);
+      const state = line.slice(c.name.length + 1);
+      if (typeof c.expect === "string") assert.equal(state, c.expect, c.name);
+      else assert.match(state, c.expect, c.name);
+    }
+    // 開き直すと、もう知らせは出ない（保存し直したため）
+    await page.reload();
+    await page.waitForSelector("#main section");
+    assert.doesNotMatch(await page.locator("body").innerText(), /規定どおりのリトル年齢に変えました/);
     assert.deepEqual(errors, [], "ブラウザのエラー");
   } finally {
     await browser.close();

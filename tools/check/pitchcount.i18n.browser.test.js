@@ -36,8 +36,32 @@ function fixture(rule, cls) {
 
 const CASES = [
   ["gakudo", ""], ["gakudo", "low"], ["chu", ""], ["koko", ""], ["boys", ""],
-  ["little", "major"], ["little", "minor"], ["little", "inter"], ["custom", ""], ["", ""]
+  ["little", "u12"], ["little", "u10"], ["little", "u8"], ["little", "u14"], ["custom", ""], ["", ""]
 ];
+// 日本語版のリトルリーグは、部門（major・minor・inter）からリトル年齢（u12・u10・u8・u14）に直した（事実の誤りの修正）。
+// 比べる元（main）がまだ部門の版のときは、リトルリーグの画面は違うのが正しいので比べない。
+// 元がリトル年齢の版になったら（このPRのマージのあと）、自動でまた比べる。リトルリーグの数字は pitchcount.rules.browser.test.js で確かめる
+const isLittleAgeBase = baseRef => { const b = baselineFile(baseRef, "/PitchCount/app.js"); return !!b && String(b).includes("LLJP_CLS"); };
+// 比べる元がまだ部門の版のときは、ほかのルールの画面でも、ルールの一覧のリトルリーグの説明と出典の一行だけが違う。
+// その2つを、それぞれのページの表から取って同じ印に置きかえてから比べる（ほかの違いは今までどおり捕まえる）
+async function maskLittle(page, captured) {
+  const parts = await page.evaluate(() => {
+    const ja = window.PC_RULE_TEXT && window.PC_RULE_TEXT.ja;
+    if (ja) return [ja.rules.little.desc, ja.sources.find(x => x.startsWith("リトルリーグ："))];
+    // 比べる元（段階3の前の版など）に表がないときは、画面の文から探す
+    return [];
+  });
+  let text = JSON.stringify(captured);
+  for (const part of parts.filter(Boolean)) {
+    // 画面の HTML の形、文字だけ（innerText。リンクのタグを外した形）の両方を置きかえる
+    const plain = part.replace(/<[^>]+>/g, "");
+    for (const form of [part, plain]) text = text.split(JSON.stringify(form).slice(1, -1)).join("[リトルリーグの文]");
+    // HTML の中では & や " が実体参照になっていることがある
+    const html = part.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+    text = text.split(JSON.stringify(html).slice(1, -1)).join("[リトルリーグの文]");
+  }
+  return JSON.parse(text);
+}
 
 async function capture(page, url, data) {
   await page.goto(url + "?fixture=" + encodeURIComponent(JSON.stringify(data)));
@@ -255,7 +279,9 @@ test("PitchCount の日本語版の画面が、main の版と同じ", { timeout:
       if (value) localStorage.setItem("pitchcount-v1", value);
     });
     const errors = [];
+    const littleComparable = isLittleAgeBase(baseRef);
     for (const [rule, cls] of CASES) {
+      if (rule === "little" && !littleComparable) continue;
       const before = await context.newPage();
       const after = await context.newPage();
       before.on("pageerror", error => errors.push(`base: ${error.message}`));
@@ -263,7 +289,8 @@ test("PitchCount の日本語版の画面が、main の版と同じ", { timeout:
       await before.clock.install({ time: NOW });
       await after.clock.install({ time: NOW });
       const data = fixture(rule, cls);
-      const [expected, actual] = await Promise.all([capture(before, baselineUrl, data), capture(after, currentUrl, data)]);
+      let [expected, actual] = await Promise.all([capture(before, baselineUrl, data), capture(after, currentUrl, data)]);
+      if (!littleComparable) [expected, actual] = await Promise.all([maskLittle(before, expected), maskLittle(after, actual)]);
       assert.deepEqual(actual, expected, `PitchCount の画面が変わった（rule=${rule || "なし"} cls=${cls || "なし"}）`);
       assert.deepEqual(await after.evaluate(() => window.PC_UI_MISSING_STRINGS || []), [], "画面の文言の表に欠けた key がある");
       assert.deepEqual(await after.evaluate(ruleTextProblems), [], "ルールの表示の文（RULE_TEXT）に欠けがある");
@@ -272,6 +299,7 @@ test("PitchCount の日本語版の画面が、main の版と同じ", { timeout:
     }
     // 投手のいない画面と、見本で体験する（チュートリアル）の案内の文
     for (const rule of ["gakudo", "little"]) {
+      if (rule === "little" && !littleComparable) continue;
       const before = await context.newPage();
       const after = await context.newPage();
       before.on("pageerror", error => errors.push(`base: ${error.message}`));
@@ -279,7 +307,8 @@ test("PitchCount の日本語版の画面が、main の版と同じ", { timeout:
       await before.clock.install({ time: NOW });
       await after.clock.install({ time: NOW });
       const data = { v: 1, rule, custom: { day: "", two: "", week: "" }, players: [], outings: [], live: null };
-      const [expected, actual] = await Promise.all([captureTour(before, baselineUrl, data), captureTour(after, currentUrl, data)]);
+      let [expected, actual] = await Promise.all([captureTour(before, baselineUrl, data), captureTour(after, currentUrl, data)]);
+      if (!littleComparable) [expected, actual] = await Promise.all([maskLittle(before, expected), maskLittle(after, actual)]);
       assert.deepEqual(actual, expected, `投手のいない画面かチュートリアルが変わった（rule=${rule}）`);
       assert.deepEqual(await after.evaluate(() => window.PC_UI_MISSING_STRINGS || []), [], "画面の文言の表に欠けた key がある");
       await before.close();
@@ -288,12 +317,12 @@ test("PitchCount の日本語版の画面が、main の版と同じ", { timeout:
     // ほかの言語の表が一部だけ欠けているとき・表がオブジェクトでないときに、記録して日本語に倒れることを確かめる。
     // 入口の lang を en にし、langs.js に en の行と、壊れた表を足したページで開く（UI の文言は en の表がないので日本語に倒れる）
     const BROKEN = {
-      partial: { rules: { little: { name: "Little League", lines: ["", "x"], classes: { major: "Majors", minor: "" } }, custom: { name: "Custom" } } },
+      partial: { rules: { little: { name: "Little League", lines: ["", "x"], classes: { u12: "Ages 11-12", u10: "" } }, custom: { name: "Custom" } } },
       text: "not a table",
       empty: {},
       badOrder: { checked: "2026-12-25", sources: ["src"], order: ["nope", "nope"], rules: {} },
       spaces: { checked: " ", sources: [" "], order: ["constructor", "little", "toString", "custom"],
-        rules: { little: { name: " ", short: " ", desc: " ", lines: [" "], classes: { major: " ", minor: " ", inter: " " } }, custom: { name: "Custom", short: " ", desc: " " } } }
+        rules: { little: { name: " ", short: " ", desc: " ", lines: [" "], classes: { u12: " ", u10: " ", u8: " ", u14: " " } }, custom: { name: "Custom", short: " ", desc: " " } } }
     };
     for (const [name, table] of Object.entries(BROKEN)) {
       const page = await context.newPage();
@@ -308,7 +337,7 @@ test("PitchCount の日本語版の画面が、main の版と同じ", { timeout:
           `\nwindow.PC_TEST_RULES=${JSON.stringify(table)};window.PC_LANGS.push({code:'en',ui:null,rules:'PC_TEST_RULES'});` });
       });
       await page.clock.install({ time: NOW });
-      const data = fixture("little", "minor");
+      const data = fixture("little", "u10");
       await capture(page, currentUrl, data);
       const missing = await page.evaluate(() => window.PC_RULE_MISSING_TEXT);
       await page.locator('[role="tab"][data-act="tab"][data-v="settings"]').click();
@@ -322,14 +351,14 @@ test("PitchCount の日本語版の画面が、main の版と同じ", { timeout:
       assert.ok(await page.locator("#main .rules .rule").count() > 0, `壊れた表（${name}）で出すルールが0件`);
       assert.ok(await page.locator("#main .src li").count() > 0, `壊れた表（${name}）で出典が0件`);
       if (name === "partial") {
-        for (const key of ["en:checked", "en:sources", "en:order", "en:little:short", "en:little:desc", "en:little:lines", "en:little:minor", "en:custom:short"]) {
+        for (const key of ["en:checked", "en:sources", "en:order", "en:little:short", "en:little:desc", "en:little:lines", "en:little:u10", "en:custom:short"]) {
           assert.ok(missing.includes(key), `壊れた表（partial）で ${key} が記録されていない: ${missing.join(", ")}`);
         }
-        assert.match(consultText, /- 1日の上限：メジャー85球/, "lines が欠けたとき、AI相談の上限の行が日本語に倒れていない");
+        assert.match(consultText, /- 1日の上限（リトル年齢）：8歳以下50球/, "lines が欠けたとき、AI相談の上限の行が日本語に倒れていない");
       }
       if (name === "text" || name === "empty") assert.ok(missing.includes(name === "text" ? "en" : "en:checked"), `壊れた表（${name}）の記録: ${missing.join(", ")}`);
       if (name === "spaces") {
-        for (const key of ["en:checked", "en:sources", "en:order:constructor", "en:order:toString", "en:little:name", "en:little:short", "en:little:desc", "en:little:lines", "en:little:minor", "en:custom:short", "en:custom:desc"]) {
+        for (const key of ["en:checked", "en:sources", "en:order:constructor", "en:order:toString", "en:little:name", "en:little:short", "en:little:desc", "en:little:lines", "en:little:u10", "en:custom:short", "en:custom:desc"]) {
           assert.ok(missing.includes(key), `空白だけの表（spaces）で ${key} が記録されていない: ${missing.join(", ")}`);
         }
         const ids = await page.evaluate(() => [...document.querySelectorAll("#main .rules .rule")].map(b => b.dataset.v));
