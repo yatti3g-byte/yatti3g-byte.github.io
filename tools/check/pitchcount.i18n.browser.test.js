@@ -1,5 +1,5 @@
 // PitchCount の多言語化（PitchCount/I18N.md）の各段階で、日本語版の画面が変わらないことを確かめる。
-// main（変更の前）の PitchCount/index.html と、今の PitchCount を同じ保存データ・同じ時刻で開き、
+// main（変更の前）の版の PitchCount と、今の PitchCount を同じ保存データ・同じ時刻で開き、
 // 4つのタブの画面・ページ全体の文・登板可否の共有の文・試合終了の共有の文・AI相談の文を並べ比べる。
 // main の版のサーバーは、PitchCount/ の中のファイル（入口・app.css・app.js、のちの langs.js や言語別データ）を
 // すべて main の版から出す。そうしないと、段階2・3で main の入口が今の版の app.js を読んでしまい、違いを見つけられない。
