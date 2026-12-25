@@ -16,6 +16,7 @@ const UI_STRINGS={
     'limit.week':'7日間',
     'limit.three':'3連投',
     'ban.fourth':'前の3日間続けて投げているので、4連投になる{date}は投げられません',
+    'ban.consec3':'前の2日間続けて投げているので、3日続けて投げることになる{date}は投げられません',
     'ban.third':'前の2日間で{n}球（80球超）投げているので、3日目の{date}は投げられません',
     'why.rest':'{n}球投げた（{d}）ので休養日が必要。{from}から投げられます',
     'why.nextFrom':'。次は{d}から',
@@ -300,13 +301,25 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 
 /* ---------- 団体ごとの球数ルール：上限の計算（言語に共通。表示の文は下の RULE_TEXT） ---------- */
 // classes は区分のコード（保存データの p.cls）。区分の名前は RULE_TEXT の classes から取る
-const LLREST=n=>n>=66?4:n>=51?3:n>=36?2:n>=21?1:0;
+// 休養日の日数：1日に投げた球数から。a 球以上で1日、b 球以上で2日、c 球以上で3日、d 球以上で4日
+const RESTBY=(a,b,c,d)=>n=>n>=d?4:n>=c?3:n>=b?2:n>=a?1:0;
+const LLREST=RESTBY(21,36,51,66);     // リトルリーグ（14歳以下）・Pitch Smart（14歳以下）
+const REST16=RESTBY(31,46,61,76);     // Little League・Pitch Smart の15〜16歳
+const REST18=RESTBY(31,46,61,81);     // Pitch Smart の17〜18歳
+// 年齢の区分（英語版の Little League・Pitch Smart）。1日の上限は区分で決まる。知らない区分は先頭の区分として扱う
+const AGE_DAY={u8:50,u10:75,u12:85,u14:95,u16:95,u18:105};
+const ageCls=(p,classes)=>classes.indexOf(p.cls)>=0?p.cls:classes[0];
+const LLUS_CLS=['u8','u10','u12','u14','u16'],PS_CLS=['u8','u10','u12','u14','u16','u18'];
 const RULES={
   gakudo:{finish:true,balk:true,classes:['','low'],lim:p=>p.cls==='low'?{day:60,week:180}:{day:70,week:210}},
   chu:{finish:true,balk:true,lim:()=>({day:100,week:350})},
   koko:{finish:true,lim:()=>({week:500})},
   boys:{lim:()=>({day:80,two:120,boys:true})},
   little:{finish:true,classes:['major','minor','inter'],lim:p=>({day:p.cls==='minor'?75:p.cls==='inter'?95:85,rest:LLREST})},
+  // 英語版：Little League Baseball Regulation VI（リーグ年齢で上限。15〜16歳は休養日の数え方が違う。3日続けて投げない）
+  llus:{finish:true,classes:LLUS_CLS,lim:p=>{const c=ageCls(p,LLUS_CLS);return {day:AGE_DAY[c],rest:c==='u16'?REST16:LLREST,no3:true};}},
+  // 英語版：Pitch Smart（MLB・USA Baseball の目安。17〜18歳まで。3日続けて投げない）
+  pitchsmart:{classes:PS_CLS,lim:p=>{const c=ageCls(p,PS_CLS);return {day:AGE_DAY[c],rest:c==='u18'?REST18:c==='u16'?REST16:LLREST,no3:true};}},
   custom:{lim:()=>({day:+D.custom.day||0,two:+D.custom.two||0,week:+D.custom.week||0})}
 };
 /* ---------- ルールの表示の文（言語ごとの表。数字は出典で確かめ、出典と確認日を設定の画面に出す） ---------- */
@@ -424,7 +437,7 @@ const pl=id=>D.players.find(p=>p.id===id);
 const label=p=>p?(p.no?'#'+p.no+' ':'')+p.name:t('player.deleted');
 
 /* ---------- 計算 ---------- */
-function lim(p){const R=rule();if(!R)return {day:0,two:0,week:0,rest:null};const L=R.lim(p);return {day:L.day||0,two:L.two||0,week:L.week||0,rest:L.rest||null,boys:!!L.boys};}
+function lim(p){const R=rule();if(!R)return {day:0,two:0,week:0,rest:null};const L=R.lim(p);return {day:L.day||0,two:L.two||0,week:L.week||0,rest:L.rest||null,boys:!!L.boys,no3:!!L.no3};}
 function used(pid,a,b){let s=0;for(const o of D.outings)if(o.pid===pid&&o.date>=a&&o.date<=b)s+=o.n;return s;}
 function stat(p,date){
   const L=lim(p),items=[];
@@ -441,6 +454,8 @@ function stat(p,date){
     if(d1&&d2&&d3)ban={key:'ban.fourth'};
     else if(d1&&d2&&d1+d2>80)ban={key:'ban.third',n:d1+d2};
     else if(d1&&d2){const x={k:t('limit.three'),u:used(p.id,date,date),l:40};x.r=x.l-x.u;items.push(x);if(!bind||x.r<bind.r)bind=x;}}
+  // Little League・Pitch Smart：前の2日間続けて投げていたら、3日続けて投げることになるので投げられない（球数に関係なく）
+  if(L.no3&&!ban&&used(p.id,addDays(date,-1),addDays(date,-1))&&used(p.id,addDays(date,-2),addDays(date,-2)))ban={key:'ban.consec3'};
   const rem=bind?Math.max(0,bind.r):Infinity;
   return {items,bind,rem,rest,ban,blocked:!!rest||!!ban||rem<=0,dayU:used(p.id,date,date)};
 }
