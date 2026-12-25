@@ -393,10 +393,28 @@ function cleanData(d){
     feel:String(d.cq.feel||'').slice(0,80),free:String(d.cq.free||'').slice(0,300),hide:d.cq.hide!==false,ex:(Array.isArray(d.cq.ex)?d.cq.ex:[]).filter(x=>ids.has(x))};
   return out;
 }
+/* ---------- 保存の読み書き：shared/storage.v1.js（DTStorage）を使う。読みこめないときは今までどおり localStorage を直接使う ---------- */
+const store=window.DTStorage&&typeof window.DTStorage.scope==='function'?window.DTStorage.scope('pitchcount-'):null;
+// 読む：{ok:true,value} か {ok:false,reason:'missing'|'broken'|'unavailable',raw}（DTStorage と同じ形）
+function readData(key,validate){
+  if(store)return store.read(key,{validate});
+  let raw=null;try{raw=localStorage.getItem(key);}catch(e){return {ok:false,reason:'unavailable',raw:null};}
+  if(raw===null)return {ok:false,reason:'missing',raw:null};
+  try{const value=JSON.parse(raw);return validate&&!validate(value)?{ok:false,reason:'broken',raw}:{ok:true,value};}catch(e){return {ok:false,reason:'broken',raw};}
+}
+// 書く：JSON にして保存し、読み直して同じなら true
+function writeData(key,value){
+  if(store)return store.write(key,value);
+  try{const text=JSON.stringify(value);localStorage.setItem(key,text);return localStorage.getItem(key)===text;}catch(e){return false;}
+}
+// 読めなかった保存データは、元の文字のまま残す（JSON に包まない。TapScore の BRK と同じ）
+function writeRaw(key,raw){try{localStorage.setItem(key,raw);return localStorage.getItem(key)===raw;}catch(e){return false;}}
 // 保存データが読めないとき（壊れている・形が違う）は、消さずに KEY+'.broken' へ残してから新しく始める。残せないときは保存を止める（黙って上書きしない）
-try{const raw=localStorage.getItem(KEY);if(raw!=null){let v=null;try{v=cleanData(JSON.parse(raw));}catch(_){}
-  if(v)D=v;else{try{localStorage.setItem(KEY+'.broken',raw);broken=1;}catch(_){broken=2;}}}}catch(e){noStore=true;}
-function save(){if(broken===2)return;try{localStorage.setItem(KEY,JSON.stringify(D));if(noStore){noStore=false;render();}}catch(e){noStore=true;toast(t('save.fail'));}}
+{const r=readData(KEY,x=>!!cleanData(x));
+  if(r.ok)D=cleanData(r.value);
+  else if(r.reason==='unavailable')noStore=true;
+  else if(r.reason==='broken')broken=writeRaw(KEY+'.broken',r.raw)?1:2;}
+function save(){if(broken===2)return;if(writeData(KEY,D)){if(noStore){noStore=false;render();}}else{noStore=true;toast(t('save.fail'));}}
 const ui={view:D.live?'count':'board',date:today(),sheet:null};
 
 function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('show'),2800);}
@@ -836,7 +854,7 @@ document.addEventListener('change',e=>{
     const skip=(d.data.players.length-c.players.length)+((d.data.outings||[]).length-c.outings.length);
     confirmSheet(t('import.confirm',{p:c.players.length,o:c.outings.length})+(skip?t('import.skip',{n:skip}):''),t('import.yes'),()=>{
       // 置き換える前の記録を1つだけ残しておく。残せないときは置き換えない（黙って消さない）
-      try{localStorage.setItem(KEY+'.before-restore',JSON.stringify(D));}catch(_){toast(t('import.keepFail'));return;}
+      if(!writeData(KEY+'.before-restore',D)){toast(t('import.keepFail'));return;}
       D=c;save();ui.view='board';toast(t('import.done'));render();},true);};
   fr.readAsText(e.target.files[0]);e.target.value='';
 });
