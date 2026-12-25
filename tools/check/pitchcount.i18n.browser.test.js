@@ -1,6 +1,8 @@
 // PitchCount の多言語化（PitchCount/I18N.md）の各段階で、日本語版の画面が変わらないことを確かめる。
 // main（変更の前）の PitchCount/index.html と、今の PitchCount を同じ保存データ・同じ時刻で開き、
-// 4つのタブの画面・ページ全体の文・共有の文・AI相談の文を並べ比べる。
+// 4つのタブの画面・ページ全体の文・登板可否の共有の文・試合終了の共有の文・AI相談の文を並べ比べる。
+// main の版のサーバーは、PitchCount/ の中のファイル（入口・app.css・app.js、のちの langs.js や言語別データ）を
+// すべて main の版から出す。そうしないと、段階2・3で main の入口が今の版の app.js を読んでしまい、違いを見つけられない。
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import http from "node:http";
@@ -33,7 +35,7 @@ function fixture(rule, cls) {
 
 const CASES = [
   ["gakudo", ""], ["gakudo", "low"], ["chu", ""], ["koko", ""], ["boys", ""],
-  ["little", "major"], ["little", "minor"], ["custom", ""], ["", ""]
+  ["little", "major"], ["little", "minor"], ["little", "inter"], ["custom", ""], ["", ""]
 ];
 
 async function capture(page, url, data) {
@@ -58,23 +60,57 @@ async function capture(page, url, data) {
       await page.locator('#sheet [data-act="close"]').click();
     }
   }
+  // 最後に試合を終えて、試合終了の共有の文（gameText()）を比べる（状態が変わるので最後に行う）
+  const countTab = page.locator('[role="tab"][data-act="tab"][data-v="count"]');
+  if (await countTab.count()) {
+    await countTab.click();
+    const finish = page.locator('[data-act="finish"]');
+    if (await finish.count()) {
+      await finish.click();
+      await page.locator('#sheet [data-act="yes"]').click();
+      out.game = await page.locator("#sheet textarea").inputValue();
+      await page.locator('#sheet [data-act="close"]').click();
+    }
+  }
   return out;
+}
+
+const TYPES = {
+  ".html": "text/html; charset=utf-8", ".js": "application/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg"
+};
+
+// main の版の PitchCount/ の中のファイルを返す。main の版にないファイルは null（404 にする）
+function baselineFile(baseRef, pathname) {
+  let rel = decodeURIComponent(pathname.slice(1));
+  if (rel.endsWith("/")) rel += "index.html";
+  try {
+    return execFileSync("git", ["show", `${baseRef}:${rel}`], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 });
+  } catch {
+    return null;
+  }
 }
 
 test("PitchCount の日本語版の画面が、main の版と同じ", { timeout: 5 * 60 * 1000 }, async function () {
   const baseRef = process.env.GITHUB_REF === "refs/heads/main"
     ? "HEAD^"
     : `origin/${process.env.GITHUB_BASE_REF || "main"}`;
-  const baseline = execFileSync("git", ["show", `${baseRef}:PitchCount/index.html`], { cwd: ROOT, encoding: "utf8" });
   const currentServer = await startServer(ROOT);
   const currentOrigin = `http://127.0.0.1:${currentServer.address().port}`;
-  // main の版のページだけを差しかえ、そのほか（shared/ など）は今の版から出す
+  // PitchCount/ の中は main の版から出し、そのほか（shared/ など）は今の版から出す（共通部品の変更は、このテストの対象外）
   const baselineServer = http.createServer(async (req, res) => {
     try {
       const pathname = new URL(req.url, "http://localhost").pathname;
-      if (pathname === "/PitchCount/" || pathname === "/PitchCount/index.html") {
-        res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" });
-        res.end(baseline);
+      if (pathname.startsWith("/PitchCount/")) {
+        const body = baselineFile(baseRef, pathname);
+        if (!body) {
+          res.writeHead(404, { "cache-control": "no-store" });
+          res.end("not in base");
+          return;
+        }
+        const ext = (pathname.endsWith("/") ? ".html" : pathname.slice(pathname.lastIndexOf(".")));
+        res.writeHead(200, { "content-type": TYPES[ext] || "application/octet-stream", "cache-control": "no-store" });
+        res.end(body);
         return;
       }
       const upstream = await fetch(currentOrigin + req.url);
