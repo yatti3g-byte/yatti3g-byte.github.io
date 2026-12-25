@@ -5,6 +5,7 @@
 // すべて main の版から出す。そうしないと、段階2・3で main の入口が今の版の app.js を読んでしまい、違いを見つけられない。
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import http from "node:http";
 import { test } from "node:test";
 import { chromium } from "playwright";
@@ -148,6 +149,26 @@ function baselineFile(baseRef, pathname) {
     return null;
   }
 }
+
+// 画面を開かずに、app.js の中で使う key と UI_STRINGS.ja の表を突き合わせる。
+// 比べるテストで開かないトーストや確認シート（試合終了・投手削除・控えの読み込みなど）の key の打ち間違いも捕まえる
+test("PitchCount の t() の key がすべて UI_STRINGS.ja にあり、使わない key がない", () => {
+  const src = readFileSync(new URL("../../PitchCount/app.js", import.meta.url), "utf8");
+  const start = src.indexOf("const UI_STRINGS={");
+  const jaStart = src.indexOf("ja:{", start);
+  const jaEnd = src.indexOf("\n  }\n};", jaStart);
+  assert.ok(start >= 0 && jaStart > start && jaEnd > jaStart, "app.js に UI_STRINGS.ja の表が見つからない");
+  const table = new Set([...src.slice(jaStart, jaEnd).matchAll(/^\s*'([^']+)':/gm)].map(m => m[1]));
+  const code = src.slice(0, start) + src.slice(jaEnd);
+  const used = new Set([...code.matchAll(/\bt\('([^']+)'/g)].map(m => m[1]));
+  // banWhy() は t(b.key) で呼ぶので、ban={key:'…'} の key も使うものに入れる
+  for (const m of code.matchAll(/\bkey:'([^']+)'/g)) used.add(m[1]);
+  // 文字の key 以外で t() を呼んでいる所は、banWhy() の t(b.key) だけ（ほかに増えたら、ここで分かる）
+  const dynamic = [...code.matchAll(/\bt\((?!')([^,)]*)/g)].map(m => m[1]).filter(arg => arg !== "key");
+  assert.deepEqual(dynamic, ["b.key"], "文字でない key で t() を呼んでいる所が増えた");
+  assert.deepEqual([...used].filter(k => !table.has(k)).sort(), [], "UI_STRINGS.ja にない key を使っている");
+  assert.deepEqual([...table].filter(k => !used.has(k)).sort(), [], "UI_STRINGS.ja にあって、どこでも使っていない key");
+});
 
 test("PitchCount の日本語版の画面が、main の版と同じ", { timeout: 5 * 60 * 1000 }, async function () {
   const baseRef = process.env.GITHUB_REF === "refs/heads/main"
