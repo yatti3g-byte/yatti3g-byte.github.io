@@ -158,13 +158,18 @@ test("PitchCount の t() の key がすべて UI_STRINGS.ja にあり、使わ�
   const jaStart = src.indexOf("ja:{", start);
   const jaEnd = src.indexOf("\n  }\n};", jaStart);
   assert.ok(start >= 0 && jaStart > start && jaEnd > jaStart, "app.js に UI_STRINGS.ja の表が見つからない");
-  const table = new Set([...src.slice(jaStart, jaEnd).matchAll(/^\s*'([^']+)':/gm)].map(m => m[1]));
-  const code = src.slice(0, start) + src.slice(jaEnd);
+  const keys = [...src.slice(jaStart, jaEnd).matchAll(/^\s*'([^']+)':/gm)].map(m => m[1]);
+  const table = new Set(keys);
+  // 表の中で同じ key を2回書くと、あとの文が前の文を黙って上書きするので、重複も失敗にする
+  assert.deepEqual(keys.filter((k, i) => keys.indexOf(k) !== i).sort(), [], "UI_STRINGS.ja の中で同じ key が重複している");
+  // t() の定義の行（function t(key,vars)）は呼び出しではないので、確かめる前に外す
+  const code = (src.slice(0, start) + src.slice(jaEnd)).replace(/\bfunction t\(key,vars\)/, "function t__def()");
+  assert.ok(!/\bfunction t\(/.test(code), "t() の定義が見つからないか、形が変わった（定義の行を外す処理を直す）");
   const used = new Set([...code.matchAll(/\bt\('([^']+)'/g)].map(m => m[1]));
   // banWhy() は t(b.key) で呼ぶので、ban={key:'…'} の key も使うものに入れる
   for (const m of code.matchAll(/\bkey:'([^']+)'/g)) used.add(m[1]);
   // 文字の key 以外で t() を呼んでいる所は、banWhy() の t(b.key) だけ（ほかに増えたら、ここで分かる）
-  const dynamic = [...code.matchAll(/\bt\((?!')([^,)]*)/g)].map(m => m[1]).filter(arg => arg !== "key");
+  const dynamic = [...code.matchAll(/\bt\((?!')([^,)]*)/g)].map(m => m[1]);
   assert.deepEqual(dynamic, ["b.key"], "文字でない key で t() を呼んでいる所が増えた");
   assert.deepEqual([...used].filter(k => !table.has(k)).sort(), [], "UI_STRINGS.ja にない key を使っている");
   assert.deepEqual([...table].filter(k => !used.has(k)).sort(), [], "UI_STRINGS.ja にあって、どこでも使っていない key");
