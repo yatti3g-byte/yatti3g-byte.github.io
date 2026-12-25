@@ -111,6 +111,36 @@ async function capture(page, url, data) {
   return out;
 }
 
+// ページの中で、ルールの表示の文（RULE_TEXT）が、その言語で出すルールについてそろっているかを調べる。
+// 開いた画面で使わなかった文（ほかのルールの区分名など）の欠けもここで捕まえる
+function ruleTextProblems() {
+  const out = [...(window.PC_RULE_MISSING_TEXT || [])];
+  // 空白だけの文も欠けとして扱う
+  const okText = x => typeof x === "string" && x.trim() !== "";
+  const own = (o, k) => !!o && Object.prototype.hasOwnProperty.call(o, k);
+  const all = window.PC_RULE_TEXT || {}, rules = window.PC_RULES || {};
+  for (const [lang, table] of Object.entries(all)) {
+    if (!table) { out.push(lang + ": 表がない"); continue; }
+    if (!okText(table.checked)) out.push(lang + ": 確認日がない");
+    if (!Array.isArray(table.sources) || !table.sources.length) out.push(lang + ": 出典がない");
+    else table.sources.forEach((x, i) => { if (!okText(x)) out.push(lang + ": 出典 " + i + " が空"); });
+    const order = Array.isArray(table.order) ? table.order : [];
+    if (!order.length) out.push(lang + ": 出すルールがない");
+    order.forEach((id, i) => { if (order.indexOf(id) !== i) out.push(lang + ":" + id + ": order に重複"); });
+    if (order.indexOf("custom") < 0) out.push(lang + ": 「自分で決める」がない");
+    for (const id of order) {
+      const r = own(table.rules, id) ? table.rules[id] : null;
+      if (!own(rules, id)) { out.push(lang + ":" + id + ": 計算がない"); continue; }
+      if (!r) { out.push(lang + ":" + id + ": 文がない"); continue; }
+      for (const f of ["name", "short", "desc"]) if (!okText(r[f])) out.push(lang + ":" + id + ": " + f + " がない");
+      if (id !== "custom" && !(Array.isArray(r.lines) && r.lines.length)) out.push(lang + ":" + id + ": lines がない");
+      if (Array.isArray(r.lines)) r.lines.forEach((x, i) => { if (!okText(x)) out.push(lang + ":" + id + ": lines " + i + " が空"); });
+      for (const code of rules[id].classes || []) if (!r.classes || !okText(r.classes[code])) out.push(lang + ":" + id + ": 区分 " + (code || "（空）") + " の名前がない");
+    }
+  }
+  return out;
+}
+
 // 投手のいない画面を見てから、チュートリアルを最後まで進めて、各カードの文を集める
 async function captureTour(page, url, data) {
   await page.goto(url + "?fixture=" + encodeURIComponent(JSON.stringify(data)));
@@ -236,6 +266,7 @@ test("PitchCount の日本語版の画面が、main の版と同じ", { timeout:
       const [expected, actual] = await Promise.all([capture(before, baselineUrl, data), capture(after, currentUrl, data)]);
       assert.deepEqual(actual, expected, `PitchCount の画面が変わった（rule=${rule || "なし"} cls=${cls || "なし"}）`);
       assert.deepEqual(await after.evaluate(() => window.PC_UI_MISSING_STRINGS || []), [], "画面の文言の表に欠けた key がある");
+      assert.deepEqual(await after.evaluate(ruleTextProblems), [], "ルールの表示の文（RULE_TEXT）に欠けがある");
       await before.close();
       await after.close();
     }
@@ -253,6 +284,59 @@ test("PitchCount の日本語版の画面が、main の版と同じ", { timeout:
       assert.deepEqual(await after.evaluate(() => window.PC_UI_MISSING_STRINGS || []), [], "画面の文言の表に欠けた key がある");
       await before.close();
       await after.close();
+    }
+    // ほかの言語の表が一部だけ欠けているとき・表がオブジェクトでないときに、記録して日本語に倒れることを確かめる。
+    // 入口の lang を en にし、langs.js に en の行と、壊れた表を足したページで開く（UI の文言は en の表がないので日本語に倒れる）
+    const BROKEN = {
+      partial: { rules: { little: { name: "Little League", lines: ["", "x"], classes: { major: "Majors", minor: "" } }, custom: { name: "Custom" } } },
+      text: "not a table",
+      empty: {},
+      badOrder: { checked: "2026-12-25", sources: ["src"], order: ["nope", "nope"], rules: {} },
+      spaces: { checked: " ", sources: [" "], order: ["constructor", "little", "toString", "custom"],
+        rules: { little: { name: " ", short: " ", desc: " ", lines: [" "], classes: { major: " ", minor: " ", inter: " " } }, custom: { name: "Custom", short: " ", desc: " " } } }
+    };
+    for (const [name, table] of Object.entries(BROKEN)) {
+      const page = await context.newPage();
+      page.on("pageerror", error => errors.push(`broken ${name}: ${error.message}`));
+      await page.route(/\/PitchCount\/(index\.html)?(\?.*)?$/, async route => {
+        const response = await route.fetch();
+        route.fulfill({ response, body: (await response.text()).replace('<html lang="ja">', '<html lang="en">') });
+      });
+      await page.route(/\/PitchCount\/langs\.js$/, async route => {
+        const response = await route.fetch();
+        route.fulfill({ response, body: (await response.text()) +
+          `\nwindow.PC_TEST_RULES=${JSON.stringify(table)};window.PC_LANGS.push({code:'en',ui:null,rules:'PC_TEST_RULES'});` });
+      });
+      await page.clock.install({ time: NOW });
+      const data = fixture("little", "minor");
+      await capture(page, currentUrl, data);
+      const missing = await page.evaluate(() => window.PC_RULE_MISSING_TEXT);
+      await page.locator('[role="tab"][data-act="tab"][data-v="settings"]').click();
+      const settingsText = await page.locator("#main").innerText();
+      await page.locator('[role="tab"][data-act="tab"][data-v="board"]').click();
+      const consultText = await page.locator("#cq-text").inputValue();
+      assert.ok(missing.length > 0, `壊れた表（${name}）の欠けが記録されていない`);
+      assert.ok(!/undefined/.test(settingsText + consultText), `壊れた表（${name}）で undefined が出た`);
+      assert.match(settingsText, /2026年11月26日|2026-12-25/, `壊れた表（${name}）で確認日が出ない`);
+      await page.locator('[role="tab"][data-act="tab"][data-v="settings"]').click();
+      assert.ok(await page.locator("#main .rules .rule").count() > 0, `壊れた表（${name}）で出すルールが0件`);
+      assert.ok(await page.locator("#main .src li").count() > 0, `壊れた表（${name}）で出典が0件`);
+      if (name === "partial") {
+        for (const key of ["en:checked", "en:sources", "en:order", "en:little:short", "en:little:desc", "en:little:lines", "en:little:minor", "en:custom:short"]) {
+          assert.ok(missing.includes(key), `壊れた表（partial）で ${key} が記録されていない: ${missing.join(", ")}`);
+        }
+        assert.match(consultText, /- 1日の上限：メジャー85球/, "lines が欠けたとき、AI相談の上限の行が日本語に倒れていない");
+      }
+      if (name === "text" || name === "empty") assert.ok(missing.includes(name === "text" ? "en" : "en:checked"), `壊れた表（${name}）の記録: ${missing.join(", ")}`);
+      if (name === "spaces") {
+        for (const key of ["en:checked", "en:sources", "en:order:constructor", "en:order:toString", "en:little:name", "en:little:short", "en:little:desc", "en:little:lines", "en:little:minor", "en:custom:short", "en:custom:desc"]) {
+          assert.ok(missing.includes(key), `空白だけの表（spaces）で ${key} が記録されていない: ${missing.join(", ")}`);
+        }
+        const ids = await page.evaluate(() => [...document.querySelectorAll("#main .rules .rule")].map(b => b.dataset.v));
+        assert.deepEqual(ids, ["little", "custom"], "order の未知の id（constructor・toString）が出すルールに入った");
+      }
+      if (name === "badOrder") assert.ok(missing.includes("en:order"), `order に計算のあるルールがないときの記録: ${missing.join(", ")}`);
+      await page.close();
     }
     assert.deepEqual(errors, [], "ブラウザのエラー");
     await context.close();
