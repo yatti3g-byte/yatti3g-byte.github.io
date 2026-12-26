@@ -80,6 +80,8 @@ async function capture(page, url) {
     return html.slice(html.indexOf("</style>"));
   }));
   out.ids = ids;
+  out.states = await page.evaluate(STATES);
+  out.uiMissing = await page.evaluate(() => window.TS_UI_MISSING_STRINGS ? window.TS_UI_MISSING_STRINGS.slice() : []);
   out.engine = await page.evaluate(ENGINE_FUZZ);
   out.texts = await page.evaluate(TEXTS);
   return out;
@@ -107,6 +109,36 @@ const TEXTS = () => {
   const keep = [ui.recovered, ui.recoveredWhy];
   for (const why of ["missing", "broken"]) { ui.recovered = Date.UTC(2026, 4, 3, 1, 2, 3); ui.recoveredWhy = why; out.dates.push(banners()); }
   [ui.recovered, ui.recoveredWhy] = keep;
+  return out;
+};
+
+// 画面をめぐるだけでは出ない状態（段階3）：知らせ（バナー）の各状態、控えファイルの知らせ、トップ画面の削除の画面・「ほかの試合も見る」・
+// チームで共有しているとき・閲覧だけのとき。最後に呼ぶ（試合を足し、保存の値も変える）
+const STATES = () => {
+  const out = { banners: [], backup: [], home: [] };
+  const keep = Object.assign({}, ui);
+  const flags = [
+    { legacyConflict: true }, { save: "error", local: false, unsavedGid: "x" }, { save: "error", local: true },
+    { recovered: 1778000000000, recoveredWhy: "missing" }, { recovered: 1778000000000, recoveredWhy: "broken" }, { recovered: -1 },
+    { keepBroken: true }, { migrationFailed: true }, { noStore: true }, { failed: true }, { stale: true }, { canWrite: false }
+  ];
+  for (const f of flags) { Object.assign(ui, f); out.banners.push(banners()); Object.keys(ui).forEach(k => { ui[k] = keep[k]; }); Object.keys(f).forEach(k => { if (!(k in keep)) delete ui[k]; }); }
+  // 控えファイルの知らせ：サンプルでない試合を足し、控えをとった日を変える
+  const src = games[Object.keys(games)[0]];
+  for (let i = 0; i < 14; i++) games["zz" + i] = Object.assign(JSON.parse(JSON.stringify(src)), { sample: false, upd: Date.now() - i, created: i + 1 });
+  // 記録中の試合（いちばん上の大きなカード）・試合前の試合・先攻後攻が未定の試合
+  games.zzlive = Object.assign(JSON.parse(JSON.stringify(src)), { sample: false, created: 100, ev: src.ev.slice(0, 12) });
+  games.zznew = Object.assign(JSON.parse(JSON.stringify(src)), { sample: false, created: 50, ev: [] });
+  games.zztbd = Object.assign(JSON.parse(JSON.stringify(src)), { sample: false, created: 51, ev: [], tbd: true });
+  // 自チームの名簿（サンプルでないクラブを2つ）
+  CLUBS.push(Object.assign(JSON.parse(JSON.stringify(CLUBS[0])), { sample: false, id: "zc1" }), Object.assign(JSON.parse(JSON.stringify(CLUBS[0])), { sample: false, id: "zc2" }));
+  out.backup.push(backupNote());
+  for (const ago of [0, 3]) { localStorage.setItem("tapscore-lastbak", JSON.stringify(Date.now() - ago * 86400000 - 1000)); out.backup.push(backupNote()); }
+  localStorage.setItem("tapscore-lastbak", JSON.stringify(Date.now() + 1000)); out.backup.push(backupNote());
+  // トップ画面
+  for (const f of [{}, { delMode: true }, { allGames: true }, { local: false }, { canWrite: false }, { loading: true }]) {
+    Object.assign(ui, f); out.home.push(viewHome()); Object.keys(ui).forEach(k => { ui[k] = keep[k]; }); Object.keys(f).forEach(k => { if (!(k in keep)) delete ui[k]; });
+  }
   return out;
 };
 
@@ -201,6 +233,9 @@ test("TapScore の日本語版の画面と書き出しの本文が、main の版
     // main の版には言葉の表がないので、表に足りない項目の記録は今の版だけで確かめる（空であること）
     assert.deepEqual(actual.engine.missing, [], "日本語の言葉の表に足りない項目がある");
     actual.engine.missing = expected.engine.missing;
+    // 画面の文言の表（段階3）も同じ：表にない key を使っていない
+    assert.deepEqual(actual.uiMissing, [], "画面の文言の表に足りない key がある");
+    actual.uiMissing = expected.uiMissing;
     assert.deepEqual(actual, expected, "TapScore の画面か書き出しの本文が、main の版と違う");
     assert.deepEqual(errors, [], "ブラウザのエラー");
   } finally {

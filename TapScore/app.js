@@ -319,6 +319,74 @@ function replay(g){
   return S;
 }
 /*ENGINE-END*/
+// 画面の文言（言語ごとの表。TapScore/I18N.md 段階3）。日本語はここに置く。ほかの言語は、のちに言語別のデータ（window.TS_UI_<言語>）から読む。
+// {name} は値を入れる所。HTMLのタグは表に入れず、画面を作る関数の側に置く。段階3は画面ごとにPRを分けて、ここに足していく。
+// 引く関数は ut()（UI text の略）。TapScore では t を、先攻・後攻（0・1）の変数の名前に広く使っているため。
+const UI_STRINGS={
+  ja:{
+    // 知らせ（バナー）
+    'banner.legacyConflict':'以前の保存先に、別の記録が残っています。消さずに残しています。',
+    'banner.legacyExport':'以前の記録を控えファイルに書き出す',
+    'banner.unsavedTitle':'入れた記録を保存できていません（閲覧のみの共有設定です）。',
+    'banner.unsavedBody':'画面を閉じると消えるので、試合をHTMLで保存して残してください。共有した人に「編集できる」設定を頼むと、続けて記録できます。',
+    'banner.unsavedSave':'この試合をHTMLで保存',
+    'banner.saveErrorTitle':'記録をこの端末に保存できていません。',
+    'banner.saveErrorBody':'ブラウザの空き容量不足やプライベートモードが原因のことがあります。自動でやり直していますが、画面を閉じる前に「控えファイルを作る」で控えを残してください。',
+    'banner.saveRetry':'もう一度保存',
+    'banner.recovered':'保存データが{why}ため、自動保存の予備（{when}）から戻しました。それより後の記録が足りないときは、控えファイルがあれば「ファイルを開く」で戻してください。',
+    'banner.recoveredMissing':'見つからなかった','banner.recoveredBroken':'壊れていた',
+    'banner.unreadable':'保存データを読み込めませんでした。記録のファイルがあれば、トップ画面の「ファイルを開く」で控えファイルを開くと戻せます。',
+    'banner.keepBroken':'保存データが壊れていて、別に残すこともできませんでした。元のデータを上書きしないよう、この画面では保存しません。端末の空き容量を確かめて、開き直してください。',
+    'banner.migrationFailed':'以前の記録を新しい保存先へ移せませんでした。端末の空き容量を確認してください。古い記録は削除せず残しています。',
+    'banner.noStore':'このブラウザでは記録を保存できません（プライベートモードなど）。通常のモードで開いてください。',
+    'banner.sharedFailed':'共有データを読み込めませんでした。ページを開き直してください。',
+    'banner.sharedStale':'共有データにまだ接続できていません。表示が古い可能性があります。',
+    'banner.readOnly':'閲覧モードです。記録は編集できるメンバーが行います。',
+    // 控えファイルの知らせ
+    'backup.make':'控えファイルを作る',
+    'backup.today':'今日','backup.daysAgo':'{n}日前',
+    'backup.okNote':'控えファイル：{when}に作成（そのあとの変更はありません）',
+    'backup.changedSince':'控えファイルを作った日（{when}）のあと、{n}試合の記録が変わっています。',
+    'backup.none':'まだ控えファイルがありません（{n}試合）。',
+    'backup.why':'記録はこのスマホに自動で保存されています。スマホをなくしたときのために、控えファイルを作っておきましょう。',
+    // 試合のカード
+    'game.live':'記録中 {inning}','game.beforeTbd':'試合前・先攻後攻未定','game.before':'試合前',
+    'game.continue':'続きを記録する ›','game.delete':'削除','game.deleteLabel':'{away} 対 {home} を削除',
+    // トップ画面
+    'home.tagline':'野球のスコアを、スマホのタップで記録する',
+    'home.demoKicker':'はじめての方へ','home.demoTitle':'1分で、AI相談まで体験','home.demoStart':'体験をはじめる',
+    'home.demoNote':'サンプルの選手を使います（あとで消せます）',
+    'home.startNow':'すぐに試合の記録を始める','home.newGame':'新しい試合を始める',
+    'home.tourTitle':'はじめての方へ：チュートリアル',
+    'home.tourBody':'サンプルの試合を使って、画面のどこを見れば何がわかるかを案内します。どれも1分ほどです。',
+    'home.karte':'選手カルテ ›','home.karteSample':'（サンプル）',
+    'home.karteBody':'{players}人・{games}試合分の成績、成長の推移、AIに相談',
+    'home.roster':'名簿を登録する ›','home.rosterBody':'選手ごとの成績（選手カルテ）が貯まり、打順も名前を押すだけで入ります',
+    'home.loading':'読み込み中…','home.noGames':'まだ試合がありません。',
+    'home.games':'試合','home.deleteDone':'削除を終える','home.deleteMode':'試合を削除する',
+    'home.moreGames':'ほかの試合も見る（あと{n}試合）',
+    'home.rosterBackup':'名簿と控え','home.ownRoster':'自チームの名簿',
+    'home.ownRosterClubs':'{n}クラブ・','home.ownRosterPlayers':'{n}人',
+    'home.backupSub':'全試合と名簿を1つのファイルに',
+    'home.open':'ファイルを開く','home.openSub':'控えファイル・送られてきた試合・名簿',
+    'home.other':'そのほか','home.sampleDelete':'サンプルの試合と名簿を消す',
+    'home.tours':'チュートリアル','home.help':'使い方・Q&A',
+    'home.footLocal':'記録はこのスマホの中にだけ保存されます（サーバーには送りません）。',
+    'home.footShared':'記録はチームで共有されます。'
+  }
+};
+// 表示の言語：ページの lang（言葉の表 ENGINE_LANG と同じ決め方）。ほかの言語の表がまだないときは日本語
+const UI_LANG=ENGINE_LANG;
+if(UI_LANG!=='ja'&&!UI_STRINGS[UI_LANG])UI_STRINGS[UI_LANG]=window['TS_UI_'+UI_LANG]||{};
+// 表にない key を使ったら記録する（テストで空であることを確かめる）。表示は日本語に倒す
+window.TS_UI_MISSING_STRINGS=[];
+function ut(key,vars){
+  let text=(UI_STRINGS[UI_LANG]||UI_STRINGS.ja)[key];
+  if(typeof text!=='string'){
+    if(window.TS_UI_MISSING_STRINGS.indexOf(key)<0)window.TS_UI_MISSING_STRINGS.push(key);
+    text=UI_STRINGS.ja[key];if(typeof text!=='string')return key;}
+  return vars?tf(text,vars):text;
+}
 
 const $=(s,r)=>(r||document).querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -531,9 +599,10 @@ async function openAnyFile(f){if(!f)return;let t='';try{t=await f.text();}catch(
   ui.gid=null;ui.view='roster';ui.rd=null;render();readRosterFile(f);}
 function backupNote(){if(!ui.local)return '';const t=lastBackup(),n=unbacked();
   const d=t?localDaysBetween(ymd(t),today()):-1;
-  if(!n&&t)return '<p class="bknote ok">控えファイル：'+(d<=0?'今日':d+'日前')+'に作成（そのあとの変更はありません）</p>';
+  const when=d<=0?ut('backup.today'):ut('backup.daysAgo',{n:d});
+  if(!n&&t)return '<p class="bknote ok">'+ut('backup.okNote',{when})+'</p>';
   if(!n)return '';
-  return '<div class="bknote warn"><b>'+(t?'控えファイルを作った日（'+(d<=0?'今日':d+'日前')+'）のあと、'+n+'試合の記録が変わっています。':'まだ控えファイルがありません（'+n+'試合）。')+'</b>記録はこのスマホに自動で保存されています。スマホをなくしたときのために、控えファイルを作っておきましょう。<button class="btn primary" data-act="backup">控えファイルを作る</button></div>';}
+  return '<div class="bknote warn"><b>'+(t?ut('backup.changedSince',{when,n}):ut('backup.none',{n}))+'</b>'+ut('backup.why')+'<button class="btn primary" data-act="backup">'+ut('backup.make')+'</button></div>';}
 function backupBlob(gameData=games){return new Blob([JSON.stringify({app:'TapScore',kind:'backup',v:2,at:Date.now(),games:gameData,roster:{v:1,clubs:clubsOut(CLUBS)}},null,1)],{type:'application/json'});}
 async function saveLegacyBackup(){
   // The legacy game value is parsed only to build an export; it is never rewritten or removed here.
@@ -1175,59 +1244,59 @@ function createGame(away,home,date,name,inn,rt,mode,tbd){
 /* ---------- views ---------- */
 function banners(){
   let h='';
-  if(ui.legacyConflict)h+='<div class="banner"><b>以前の保存先に、別の記録が残っています。消さずに残しています。</b><div class="row"><button class="btn" data-act="backup-legacy">以前の記録を控えファイルに書き出す</button></div></div>';
-  if(ui.save==='error'&&!ui.local&&ui.unsavedGid)h+='<div class="banner err"><b>入れた記録を保存できていません（閲覧のみの共有設定です）。</b>画面を閉じると消えるので、試合をHTMLで保存して残してください。共有した人に「編集できる」設定を頼むと、続けて記録できます。<div class="row"><button class="btn" data-act="save-unsaved">この試合をHTMLで保存</button></div></div>';
-  else if(ui.save==='error')h+='<div class="banner err"><b>記録をこの端末に保存できていません。</b>ブラウザの空き容量不足やプライベートモードが原因のことがあります。自動でやり直していますが、画面を閉じる前に「控えファイルを作る」で控えを残してください。<div class="row"><button class="btn" data-act="backup">控えファイルを作る</button><button class="btn" data-act="save-retry">もう一度保存</button></div></div>';
-  if(ui.recovered>0)h+='<p class="banner">保存データが'+(ui.recoveredWhy==='missing'?'見つからなかった':'壊れていた')+'ため、自動保存の予備（'+ET.dateTime(new Date(ui.recovered))+'）から戻しました。それより後の記録が足りないときは、控えファイルがあれば「ファイルを開く」で戻してください。</p>';
-  else if(ui.recovered<0)h+='<p class="banner">保存データを読み込めませんでした。記録のファイルがあれば、トップ画面の「ファイルを開く」で控えファイルを開くと戻せます。</p>';
-  if(ui.keepBroken)h+='<p class="banner">保存データが壊れていて、別に残すこともできませんでした。元のデータを上書きしないよう、この画面では保存しません。端末の空き容量を確かめて、開き直してください。</p>';
-  if(ui.migrationFailed)h+='<p class="banner">以前の記録を新しい保存先へ移せませんでした。端末の空き容量を確認してください。古い記録は削除せず残しています。</p>';
-  if(ui.noStore)h+='<p class="banner">このブラウザでは記録を保存できません（プライベートモードなど）。通常のモードで開いてください。</p>';
-  if(ui.failed)h+='<p class="banner">共有データを読み込めませんでした。ページを開き直してください。</p>';
-  else if(ui.stale)h+='<p class="banner">共有データにまだ接続できていません。表示が古い可能性があります。</p>';
-  if(!ui.canWrite)h+='<p class="banner">閲覧モードです。記録は編集できるメンバーが行います。</p>';
+  if(ui.legacyConflict)h+='<div class="banner"><b>'+ut('banner.legacyConflict')+'</b><div class="row"><button class="btn" data-act="backup-legacy">'+ut('banner.legacyExport')+'</button></div></div>';
+  if(ui.save==='error'&&!ui.local&&ui.unsavedGid)h+='<div class="banner err"><b>'+ut('banner.unsavedTitle')+'</b>'+ut('banner.unsavedBody')+'<div class="row"><button class="btn" data-act="save-unsaved">'+ut('banner.unsavedSave')+'</button></div></div>';
+  else if(ui.save==='error')h+='<div class="banner err"><b>'+ut('banner.saveErrorTitle')+'</b>'+ut('banner.saveErrorBody')+'<div class="row"><button class="btn" data-act="backup">'+ut('backup.make')+'</button><button class="btn" data-act="save-retry">'+ut('banner.saveRetry')+'</button></div></div>';
+  if(ui.recovered>0)h+='<p class="banner">'+ut('banner.recovered',{why:ut(ui.recoveredWhy==='missing'?'banner.recoveredMissing':'banner.recoveredBroken'),when:ET.dateTime(new Date(ui.recovered))})+'</p>';
+  else if(ui.recovered<0)h+='<p class="banner">'+ut('banner.unreadable')+'</p>';
+  if(ui.keepBroken)h+='<p class="banner">'+ut('banner.keepBroken')+'</p>';
+  if(ui.migrationFailed)h+='<p class="banner">'+ut('banner.migrationFailed')+'</p>';
+  if(ui.noStore)h+='<p class="banner">'+ut('banner.noStore')+'</p>';
+  if(ui.failed)h+='<p class="banner">'+ut('banner.sharedFailed')+'</p>';
+  else if(ui.stale)h+='<p class="banner">'+ut('banner.sharedStale')+'</p>';
+  if(!ui.canWrite)h+='<p class="banner">'+ut('banner.readOnly')+'</p>';
   return h;
 }
 function gameCard(id,cls){
   const g=games[id],S=replayRO(g);
-  const st=S.ended?'<span class="pill done">'+endLabel(S)+'</span>':((g.ev||[]).length?'<span class="pill live">記録中 '+ET.inning(S.inn,S.half)+'</span>':(g.tbd?'<span class="pill">試合前・先攻後攻未定</span>':'<span class="pill">試合前</span>'));
+  const st=S.ended?'<span class="pill done">'+endLabel(S)+'</span>':((g.ev||[]).length?'<span class="pill live">'+ut('game.live',{inning:ET.inning(S.inn,S.half)})+'</span>':(g.tbd?'<span class="pill">'+ut('game.beforeTbd')+'</span>':'<span class="pill">'+ut('game.before')+'</span>'));
   const memo=gameMemo(g);
   return '<li class="gitem'+(cls?' '+cls:'')+'"><button class="gcard" data-act="open" data-id="'+esc(id)+'"><span class="meta">'+esc(fmtDate(g.date))+(memo?'　'+esc(memo):'')+'</span>'+st+
-    '<span class="teams"><span>'+esc(S.teams[0])+'</span><b>'+S.R[0]+' – '+S.R[1]+'</b><span>'+esc(S.teams[1])+'</span></span>'+(cls==='hero'?'<span class="go">続きを記録する ›</span>':'')+'</button>'+
-    (ui.canWrite&&cls!=='hero'&&ui.delMode?'<button class="gdel" data-act="del" data-id="'+esc(id)+'" aria-label="'+esc(S.teams[0]+' 対 '+S.teams[1])+' を削除">削除</button>':'')+'</li>';}
+    '<span class="teams"><span>'+esc(S.teams[0])+'</span><b>'+S.R[0]+' – '+S.R[1]+'</b><span>'+esc(S.teams[1])+'</span></span>'+(cls==='hero'?'<span class="go">'+ut('game.continue')+'</span>':'')+'</button>'+
+    (ui.canWrite&&cls!=='hero'&&ui.delMode?'<button class="gdel" data-act="del" data-id="'+esc(id)+'" aria-label="'+esc(ut('game.deleteLabel',{away:S.teams[0],home:S.teams[1]}))+'">'+ut('game.delete')+'</button>':'')+'</li>';}
 // トップ画面：刺さる機能（記録中の試合・新しい試合・選手カルテ）ほど上に大きく、使う回数の少ないものは下の「そのほか」に畳む
 function viewHome(){
-  let h='<header class="mast"><button class="savest" data-act="save-retry"></button><div class="apphead"><svg class="applogo" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect class="lb" x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)"/><rect class="lb" x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)"/><rect class="lh" x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)"/><path class="lp" d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z"/></svg><h1>TapScore<span class="series-tag">DugoutTools</span></h1></div><p>野球のスコアを、スマホのタップで記録する</p></header>'+banners();
+  let h='<header class="mast"><button class="savest" data-act="save-retry"></button><div class="apphead"><svg class="applogo" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect class="lb" x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)"/><rect class="lb" x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)"/><rect class="lh" x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)"/><path class="lp" d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z"/></svg><h1>TapScore<span class="series-tag">DugoutTools</span></h1></div><p>'+ut('home.tagline')+'</p></header>'+banners();
   h+=backupNote();
   const ids=Object.keys(games).sort((a,b)=>(games[b].created||0)-(games[a].created||0));
   const live=ui.loading?[]:ids.filter(id=>{const g=games[id];if(!(g.ev||[]).length)return false;return !replayRO(g).ended;});
   if(live.length)h+='<ul class="games">'+gameCard(live[0],'hero')+'</ul>';
   const first=ui.canWrite&&!ui.loading&&!ids.some(id=>!games[id].sample);
-  if(first)h+='<section class="democard"><p class="dk">はじめての方へ</p><h2>1分で、AI相談まで体験</h2>'+
-    '<button class="btn primary wide" data-act="demo">体験をはじめる</button><small>サンプルの選手を使います（あとで消せます）</small></section>';
-  if(ui.canWrite)h+='<button class="btn '+(first?'':'primary ')+'wide" data-act="new">'+(first?'すぐに試合の記録を始める':'新しい試合を始める')+'</button>';
+  if(first)h+='<section class="democard"><p class="dk">'+ut('home.demoKicker')+'</p><h2>'+ut('home.demoTitle')+'</h2>'+
+    '<button class="btn primary wide" data-act="demo">'+ut('home.demoStart')+'</button><small>'+ut('home.demoNote')+'</small></section>';
+  if(ui.canWrite)h+='<button class="btn '+(first?'':'primary ')+'wide" data-act="new">'+(first?ut('home.startNow'):ut('home.newGame'))+'</button>';
   if(ui.canWrite&&!ui.loading&&!first){const seen=storedTruthy(KEYS.tourSeen);
-    if(!seen)h+='<div class="tourcard"><p><b>はじめての方へ：チュートリアル</b><br>サンプルの試合を使って、画面のどこを見れば何がわかるかを案内します。どれも1分ほどです。</p>'+tourList()+'</div>';}
+    if(!seen)h+='<div class="tourcard"><p><b>'+ut('home.tourTitle')+'</b><br>'+ut('home.tourBody')+'</p>'+tourList()+'</div>';}
   // 選手カルテ：名簿があれば大きなカード、なければ名簿の登録へ
   const ka=karteTeams(),kt=ka.some(x=>!x.c.sample)?ka.filter(x=>!x.c.sample):ka,kn=kt.reduce((a,x)=>a+x.t.players.filter(p=>p.name&&!p.left).length,0);
   if(!ui.loading){
     if(kn){const ng=ids.filter(id=>(gameLines(id)||[]).some(L=>kt.some(x=>x.t.id===L.team))).length;
-      h+='<button class="kcard" data-act="players"><span class="kt">選手カルテ ›</span><span class="kd">'+(kt.every(x=>x.c.sample)?'（サンプル）':'')+kn+'人・'+ng+'試合分の成績、成長の推移、AIに相談</span></button>';}
-    if(ui.canWrite&&(!kn||kt.every(x=>x.c.sample)))h+='<button class="kcard sub" data-act="roster"><span class="kt">名簿を登録する ›</span><span class="kd">選手ごとの成績（選手カルテ）が貯まり、打順も名前を押すだけで入ります</span></button>';}
+      h+='<button class="kcard" data-act="players"><span class="kt">'+ut('home.karte')+'</span><span class="kd">'+(kt.every(x=>x.c.sample)?ut('home.karteSample'):'')+ut('home.karteBody',{players:kn,games:ng})+'</span></button>';}
+    if(ui.canWrite&&(!kn||kt.every(x=>x.c.sample)))h+='<button class="kcard sub" data-act="roster"><span class="kt">'+ut('home.roster')+'</span><span class="kd">'+ut('home.rosterBody')+'</span></button>';}
   // 試合一覧（スマホの縦画面で長くならないよう、最初は10試合）
   const rest=ids.filter(id=>id!==live[0]);
-  if(ui.loading)h+='<p class="empty">読み込み中…</p>';
-  else if(!ids.length)h+='<p class="empty">まだ試合がありません。</p>';
+  if(ui.loading)h+='<p class="empty">'+ut('home.loading')+'</p>';
+  else if(!ids.length)h+='<p class="empty">'+ut('home.noGames')+'</p>';
   else if(rest.length){const N=10,show=ui.allGames?rest:rest.slice(0,N);
-    h+='<div class="ghead"><h2>試合</h2>'+(ui.canWrite?'<button class="link" data-act="del-mode">'+(ui.delMode?'削除を終える':'試合を削除する')+'</button>':'')+'</div><ul class="games'+(ui.delMode?' delmode':'')+'">'+show.map(id=>gameCard(id)).join('')+'</ul>'+(rest.length>N&&!ui.allGames?'<button class="btn wide" data-act="all-games">ほかの試合も見る（あと'+(rest.length-N)+'試合）</button>':'');}
+    h+='<div class="ghead"><h2>'+ut('home.games')+'</h2>'+(ui.canWrite?'<button class="link" data-act="del-mode">'+(ui.delMode?ut('home.deleteDone'):ut('home.deleteMode'))+'</button>':'')+'</div><ul class="games'+(ui.delMode?' delmode':'')+'">'+show.map(id=>gameCard(id)).join('')+'</ul>'+(rest.length>N&&!ui.allGames?'<button class="btn wide" data-act="all-games">'+ut('home.moreGames',{n:rest.length-N})+'</button>':'');}
   if(ui.canWrite){
-    h+='<h2>名簿と控え</h2>'+(kn&&!kt.every(x=>x.c.sample)?'<button class="btn wide filebtn" data-act="roster">自チームの名簿<small>'+(CLUBS.filter(c=>!c.sample).length>1?CLUBS.filter(c=>!c.sample).length+'クラブ・':'')+kn+'人</small></button>':'')+
-      (ui.local?'<div class="row"><button class="btn filebtn" data-act="backup">控えファイルを作る<small>全試合と名簿を1つのファイルに</small></button><label class="btn filebtn" for="fin">ファイルを開く<small>控えファイル・送られてきた試合・名簿</small></label><input id="fin" type="file" accept=".json,.html,.htm,.csv,.txt,application/json,text/html,text/csv" hidden></div>':'')+
-      (sampleCount()?'<details class="more home"><summary>そのほか</summary>'+
-        '<button class="link danger" data-act="sample-del">サンプルの試合と名簿を消す</button>'+
+    h+='<h2>'+ut('home.rosterBackup')+'</h2>'+(kn&&!kt.every(x=>x.c.sample)?'<button class="btn wide filebtn" data-act="roster">'+ut('home.ownRoster')+'<small>'+(CLUBS.filter(c=>!c.sample).length>1?ut('home.ownRosterClubs',{n:CLUBS.filter(c=>!c.sample).length}):'')+ut('home.ownRosterPlayers',{n:kn})+'</small></button>':'')+
+      (ui.local?'<div class="row"><button class="btn filebtn" data-act="backup">'+ut('backup.make')+'<small>'+ut('home.backupSub')+'</small></button><label class="btn filebtn" for="fin">'+ut('home.open')+'<small>'+ut('home.openSub')+'</small></label><input id="fin" type="file" accept=".json,.html,.htm,.csv,.txt,application/json,text/html,text/csv" hidden></div>':'')+
+      (sampleCount()?'<details class="more home"><summary>'+ut('home.other')+'</summary>'+
+        '<button class="link danger" data-act="sample-del">'+ut('home.sampleDelete')+'</button>'+
       '</details>':'');}
-  h+='<div class="row helprow"><button class="btn" data-act="tours">チュートリアル</button><a class="btn helpl2" href="help.html">使い方・Q&A</a></div>';
-  h+='<p class="foot">'+(ui.local?'記録はこのスマホの中にだけ保存されます（サーバーには送りません）。':'記録はチームで共有されます。')+'</p>';
+  h+='<div class="row helprow"><button class="btn" data-act="tours">'+ut('home.tours')+'</button><a class="btn helpl2" href="help.html">'+ut('home.help')+'</a></div>';
+  h+='<p class="foot">'+(ui.local?ut('home.footLocal'):ut('home.footShared'))+'</p>';
   return h;
 }
 // LINE速報：自チームの情報を中心に（スコア・回・自チームの得点の入ったプレー・自チームの直前の打席／投手の球数）
