@@ -203,3 +203,90 @@ test("PitchCount の日本語版のリトルリーグ（リトル年齢・3日�
     await new Promise(resolve => server.close(resolve));
   }
 });
+
+// 読みかえの知らせの出し方：ルールがリトルリーグでなくても、起動時に読みかえたら出す。
+// 控えは、実際に置き換えたときだけ出す（確認で取り消したとき・置き換える前の記録を残せずに戻さなかったときは出さない）
+test("PitchCount のリトルリーグの区分の読みかえの知らせ（ルールによらず・控えを取り消したときは出さない）", { timeout: 5 * 60 * 1000 }, async () => {
+  const server = await startServer(ROOT);
+  const url = `http://127.0.0.1:${server.address().port}/PitchCount/`;
+  const browser = await chromium.launch();
+  const NOTICE = /規定どおりのリトル年齢に変えました/;
+  const OLD = [{ name: "旧メジャー", cls: "major", outings: [] }, { name: "旧マイナー", cls: "minor", outings: [] }];
+  const NEW = [{ name: "今の投手", cls: "u12", outings: [] }];
+  const backup = { app: "PitchCount", kind: "backup", v: 1, at: 0, data: fixture("little", OLD) };
+  async function open(context, data, failKeys = []) {
+    const page = await context.newPage();
+    const errors = [];
+    page.on("pageerror", error => errors.push(error.message));
+    await page.addInitScript(([value, fails]) => {
+      if (!sessionStorage.getItem("seeded")) { sessionStorage.setItem("seeded", "1"); localStorage.setItem("pitchcount-v1", value); }
+      if (fails.length) {
+        const set = Storage.prototype.setItem;
+        Storage.prototype.setItem = function (k, v) { if (fails.includes(k)) throw new DOMException("full", "QuotaExceededError"); return set.call(this, k, v); };
+      }
+    }, [JSON.stringify(data), failKeys]);
+    await page.clock.install({ time: NOW });
+    await page.goto(url);
+    await page.waitForSelector("#main section");
+    return { page, errors };
+  }
+  const body = page => page.locator("body").innerText();
+  async function chooseBackup(page) {
+    await page.locator('[role="tab"][data-act="tab"][data-v="settings"]').click();
+    await page.locator("#imp").setInputFiles({ name: "pitchcount.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(backup)) });
+    await page.waitForSelector("#sheet [data-act=\"yes\"]");
+  }
+  try {
+    const context = await browser.newContext({ timezoneId: "Asia/Tokyo", viewport: { width: 375, height: 844 }, serviceWorkers: "block" });
+
+    // 学童を選んでいる状態で、前の部門のコードの保存データを開く → 知らせが出て、読みかえて保存し直す
+    {
+      const { page, errors } = await open(context, fixture("gakudo", OLD));
+      assert.match(await body(page), NOTICE, "リトルリーグ以外のルールで開いたときに、読みかえの知らせが出ない");
+      const saved = JSON.parse(await page.evaluate(() => localStorage.getItem("pitchcount-v1")));
+      assert.deepEqual(saved.players.map(p => p.cls), ["u12", "u10"], "読みかえた区分を保存していない");
+      await page.reload();
+      await page.waitForSelector("#main section");
+      assert.doesNotMatch(await body(page), NOTICE, "保存し直したのに、開き直すと知らせが出る");
+      assert.deepEqual(errors, []);
+      await page.close();
+    }
+    // 控えを読んで、確認で取り消す → 知らせは出ない
+    {
+      const { page, errors } = await open(context, fixture("little", NEW));
+      assert.doesNotMatch(await body(page), NOTICE);
+      await chooseBackup(page);
+      await page.locator('#sheet [data-act="close"]').click();
+      // 画面を描き直してから見る（帯は描き直したときに出るため）
+      await page.locator('[role="tab"][data-act="tab"][data-v="board"]').click();
+      assert.doesNotMatch(await body(page), NOTICE, "控えを取り消したのに、読みかえの知らせが出た");
+      assert.deepEqual(errors, []);
+      await page.close();
+    }
+    // 置き換える前の記録を残せずに戻さなかった → 知らせは出ない
+    {
+      const { page, errors } = await open(context, fixture("little", NEW), ["pitchcount-v1.before-restore"]);
+      await chooseBackup(page);
+      await page.locator('#sheet [data-act="yes"]').click();
+      assert.match(await page.locator("#toast").innerText(), /控えからは戻していません/);
+      await page.locator('[role="tab"][data-act="tab"][data-v="board"]').click();
+      assert.doesNotMatch(await body(page), NOTICE, "控えから戻さなかったのに、読みかえの知らせが出た");
+      assert.deepEqual(errors, []);
+      await page.close();
+    }
+    // 実際に置き換えた → 知らせが出る
+    {
+      const { page, errors } = await open(context, fixture("little", NEW));
+      await chooseBackup(page);
+      await page.locator('#sheet [data-act="yes"]').click();
+      assert.match(await body(page), NOTICE, "前の部門のコードの控えに置き換えたのに、知らせが出ない");
+      const saved = JSON.parse(await page.evaluate(() => localStorage.getItem("pitchcount-v1")));
+      assert.deepEqual(saved.players.map(p => p.cls), ["u12", "u10"]);
+      assert.deepEqual(errors, []);
+      await page.close();
+    }
+  } finally {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});

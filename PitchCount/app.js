@@ -395,10 +395,13 @@ function rText(id){if(RT_CACHE[id])return RT_CACHE[id];
 function clsText(id,code){const c=rText(id).classes;if(c&&okText(c[code]))return c[code];missRule(UI_LANG+':'+id+':'+code);const j=RULE_TEXT.ja.rules[id];return j&&j.classes&&okText(j.classes[code])?j.classes[code]:code;}
 
 let D={v:1,rule:'',custom:{day:'',two:'',week:''},players:[],outings:[],live:null};
-let noStore=false,broken=0,clsMoved=false;   // clsMoved：リトルリーグの区分を部門からリトル年齢に読みかえた   // broken：1＝読めない保存データを別のキーに残した／2＝残せなかったので、上書きしないよう保存を止めている
+let noStore=false,broken=0,clsMoved=false;   // broken：1＝読めない保存データを別のキーに残した／2＝残せなかったので、上書きしないよう保存を止めている
+// clsMoved：リトルリーグの区分を部門からリトル年齢に読みかえた。起動時の読み込みと、控えで実際に置き換えたときだけ立てる（cleanData は立てない）
 // 保存データ・控えファイルの中身を確かめて、使える形だけを取り出す（壊れた行は捨てる）
 // 投手の区分：リトルリーグの前の部門のコードは、リトル年齢の区分に読みかえる（読みかえたら知らせる）
-function clsNow(c){if(typeof c!=='string')return '';if(Object.prototype.hasOwnProperty.call(LITTLE_OLD,c)){clsMoved=true;return LITTLE_OLD[c];}return c;}
+function clsNow(c){if(typeof c!=='string')return '';return Object.prototype.hasOwnProperty.call(LITTLE_OLD,c)?LITTLE_OLD[c]:c;}
+// 元のデータに、読みかえる前の部門のコードを持つ投手がいるか（読みかえの知らせを出すかどうか）
+const hasOldCls=d=>!!d&&Array.isArray(d.players)&&d.players.some(p=>p&&typeof p.cls==='string'&&Object.prototype.hasOwnProperty.call(LITTLE_OLD,p.cls));
 function cleanData(d){
   if(!d||typeof d!=='object'||!Array.isArray(d.players))return null;
   const okId=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,40}$/.test(x),seen=new Set();
@@ -433,7 +436,7 @@ function writeData(key,value){
 function writeRaw(key,raw){try{localStorage.setItem(key,raw);return localStorage.getItem(key)===raw;}catch(e){return false;}}
 // 保存データが読めないとき（壊れている・形が違う）は、消さずに KEY+'.broken' へ残してから新しく始める。残せないときは保存を止める（黙って上書きしない）
 {const r=readData(KEY,x=>!!cleanData(x));
-  if(r.ok)D=cleanData(r.value);
+  if(r.ok){D=cleanData(r.value);clsMoved=hasOldCls(r.value);}
   else if(r.reason==='unavailable')noStore=true;
   else if(r.reason==='broken')broken=writeRaw(KEY+'.broken',r.raw)?1:2;}
 function save(){if(broken===2)return;if(writeData(KEY,D)){if(noStore){noStore=false;render();}}else{noStore=true;toast(t('save.fail'));}}
@@ -491,7 +494,8 @@ function render(){
     '<nav class="tabs" role="tablist">'+tabs.map(tb=>'<button role="tab" data-act="tab" data-v="'+tb[0]+'" aria-selected="'+(ui.view===tb[0])+'">'+tb[1]+(tb[0]==='count'&&D.live?' ●':'')+'</button>').join('')+'</nav>';
   if(noStore)h+='<p class="banner">'+t('banner.noStore')+'</p>';
   if(broken===1)h+='<p class="banner">'+t('banner.broken1')+'</p>';
-  if(clsMoved&&D.rule==='little')h+='<p class="banner">'+t('banner.littleAge')+'</p>';
+  // ルールによらず出す（読みかえと保存し直しはルールによらず行うので、そのときに知らせる）
+  if(clsMoved)h+='<p class="banner">'+t('banner.littleAge')+'</p>';
   if(broken===2)h+='<p class="banner">'+t('banner.broken2')+'</p>';
   if(D.players.some(p=>p.sample)&&!ui.tour)h+='<div class="samplebar"><span>'+t('sample.bar')+'</span><button class="btn sm" data-act="sdel">'+t('sample.del')+'</button></div>';
   if(!D.rule&&ui.view!=='settings')h+=setupRule();
@@ -882,7 +886,7 @@ document.addEventListener('change',e=>{
     confirmSheet(t('import.confirm',{p:c.players.length,o:c.outings.length})+(skip?t('import.skip',{n:skip}):''),t('import.yes'),()=>{
       // 置き換える前の記録を1つだけ残しておく。残せないときは置き換えない（黙って消さない）
       if(!writeData(KEY+'.before-restore',D)){toast(t('import.keepFail'));return;}
-      D=c;save();ui.view='board';toast(t('import.done'));render();},true);};
+      D=c;if(hasOldCls(d.data))clsMoved=true;save();ui.view='board';toast(t('import.done'));render();},true);};
   fr.readAsText(e.target.files[0]);e.target.value='';
 });
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet();});
