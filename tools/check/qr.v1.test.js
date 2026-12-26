@@ -20,7 +20,7 @@ const ROOT = path.join(__dirname, "..", "..");
 // - FormNote 3言語: location.origin + location.pathname（index.html は除く）
 //   なので、公開URLでは次の形になる
 const PAGES = [
-  { name: "TapScore", file: "TapScore/index.html", url: "https://yatti3g-byte.github.io/TapScore/" },
+  { name: "TapScore", file: "TapScore/app.js", url: "https://yatti3g-byte.github.io/TapScore/" },
   { name: "CoachSync", file: "CoachSync/index.html", url: "https://yatti3g-byte.github.io/CoachSync/" },
   { name: "FormNote (ja)", file: "form-note/index.html", url: "https://yatti3g-byte.github.io/form-note/" },
   { name: "FormNote (en)", file: "form-note-en/index.html", url: "https://yatti3g-byte.github.io/form-note-en/" },
