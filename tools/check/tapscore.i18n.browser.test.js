@@ -81,8 +81,34 @@ async function capture(page, url) {
   }));
   out.ids = ids;
   out.engine = await page.evaluate(ENGINE_FUZZ);
+  out.texts = await page.evaluate(TEXTS);
   return out;
 }
+
+// 画面をめぐるだけでは出てこない文（段階2b）：LINE速報の文、AI相談の文（試合・チーム・選手）、共有画像に描く文字、日付の表示。
+// 共有画像は、canvas に書いた文字（fillText）を順に集めて比べる
+const TEXTS = () => {
+  const out = { line: {}, game: {}, image: {}, team: {}, player: {}, dates: [] };
+  for (const id of Object.keys(games).sort()) {
+    const g = games[id], S = replay(g);
+    out.line[id] = lineText(g, S);
+    out.game[id] = [gameConsultText(id, { hide: true }), gameConsultText(id, { hide: false })];
+    const drawn = [], c = document.createElement("canvas").getContext("2d"), fill = c.fillText.bind(c);
+    c.fillText = (t, ...rest) => { drawn.push(String(t)); return fill(t, ...rest); };
+    drawResult(c, resultModel(g, S), false);
+    out.image[id] = drawn;
+  }
+  for (const club of CLUBS) for (const team of club.teams) {
+    out.team[team.id] = [teamConsultText(team.id, { hide: true }), teamConsultText(team.id, { hide: false })];
+    for (const pl of team.players) out.player[pl.id] = CQ.map(q => consultText(pl.id, { q: q.k, hide: false, free: "自由" }));
+  }
+  for (const d of ["2026-05-03", "2026-12-31", "1999-01-09", "", "x"]) out.dates.push(fmtDate(d), md(d));
+  // 自動保存の予備から戻したときの知らせ（保存した日時を出す）
+  const keep = [ui.recovered, ui.recoveredWhy];
+  for (const why of ["missing", "broken"]) { ui.recovered = Date.UTC(2026, 4, 3, 1, 2, 3); ui.recoveredWhy = why; out.dates.push(banners()); }
+  [ui.recovered, ui.recoveredWhy] = keep;
+  return out;
+};
 
 // 試合の記録の計算（replay）が作る文を、決まった乱数で作った多くの試合で並べ比べる（段階2：表示の言葉を言語の表へ移す）。
 // 見本の試合に出てこない場面（交代・タイブレーク・打ち切り・勝利投手の注記・名前のない打者など）も通るように、出来事を混ぜて作る
@@ -100,14 +126,14 @@ const ENGINE_FUZZ = () => {
     if (k < 50) return { t: "hbp" };
     if (k < 72) return { t: "bip", res: pick(RESS), f: rnd(10), b: rnd(5), r: { 1: rnd(5), 2: rnd(5), 3: rnd(5) }, q: rnd(4) === 0, rbi: rnd(5) ? undefined : rnd(3) };
     if (k < 82) { const from = 1 + rnd(3); return { t: "run", from, to: pick([0, 0, 4, from + 1, 3]), k: pick(["SB", "WP", "PB", "BK", "ADV", "CS", "PO", undefined]) }; }
-    if (k < 85) return { t: "sub", tm: rnd(2), i: rnd(9), n: rnd(3) ? "代" + rnd(9) : "", p: rnd(11) };
+    if (k < 85) return { t: "sub", tm: rnd(2), i: rnd(9), n: rnd(3) ? "代" + rnd(99) : "", p: rnd(3) ? rnd(11) : 0 }; // p:0 は代打・代走
     if (k < 89) return rnd(2) ? { t: "pc", tm: rnd(2), i: rnd(9) } : { t: "pc", tm: rnd(2), n: rnd(2) ? "救" + rnd(9) : "", keep: rnd(3) === 0 };
     if (k < 91) return { t: "bat", tm: rnd(2), i: rnd(9) };
     if (k < 93) return rnd(2) ? { t: "drop", tm: rnd(2) } : { t: "add", tm: rnd(2), n: rnd(2) ? "追" + rnd(9) : "", p: rnd(11) };
     if (k < 96) return { t: "tb", n: pick([2, 3]) };
     return { t: "cut" };
   };
-  const out = { games: [], resText: [], names: [] };
+  const out = { games: [], resText: [], names: [], models: [] };
   for (let n = 0; n < 400; n++) {
     const ev = [];
     const len = 20 + rnd(260);
@@ -120,6 +146,8 @@ const ENGINE_FUZZ = () => {
       pas: [0, 1].map(t => [...S.bst[t].values()].map(r => r.n + ":" + r.pas.map(x => x.lbl).join(","))),
       pst: [0, 1].map(t => [...S.pst[t].keys()])
     });
+    // 成績表と書き出しの元になる表（守備の表記の「走」「打」、回の表示、見出し）
+    { const M = resultModel(g, S); delete M.S; out.models.push(JSON.stringify(M)); }
   }
   for (const r of RESS) for (let f = 0; f <= 10; f++) out.resText.push(resText(r, f));
   for (let i = 0; i < 12; i++) out.names.push(pname({ n: "" }, i), shortName(pname({ n: "" }, i)), shortName("名前不明（x番）"));
