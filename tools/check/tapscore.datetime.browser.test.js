@@ -247,6 +247,17 @@ test("TapScore date handling matches main across local dates, times, timezones, 
         res.end(baseline);
         return;
       }
+      // TapScore を入口・app.css・app.js に分けたので、入口以外の TapScore/ の中のファイルも main の版から出す
+      // （そうしないと、main の入口が今の版の app.js を読んでしまい、違いを見つけられない）
+      if (pathname.startsWith("/TapScore/")) {
+        let body = null;
+        try { body = execFileSync("git", ["show", `${baseRef}:${decodeURIComponent(pathname.slice(1))}`], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 }); } catch {}
+        if (!body) { res.writeHead(404, { "cache-control": "no-store" }); res.end("not in base"); return; }
+        const type = pathname.endsWith(".js") ? "application/javascript; charset=utf-8" : pathname.endsWith(".css") ? "text/css; charset=utf-8" : "application/octet-stream";
+        res.writeHead(200, { "content-type": type, "cache-control": "no-store" });
+        res.end(body);
+        return;
+      }
       const upstream = await fetch(currentOrigin + req.url);
       res.writeHead(upstream.status, {
         "content-type": upstream.headers.get("content-type") || "application/octet-stream",

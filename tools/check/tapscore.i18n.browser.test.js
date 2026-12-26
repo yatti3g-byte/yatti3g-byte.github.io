@@ -1,0 +1,231 @@
+// TapScore の多言語化（TapScore/I18N.md）の各段階で、日本語版の画面が変わらないことを確かめる（Brief #135）。
+// main（変更の前）の版の TapScore と、今の TapScore を、同じ時刻・同じ乱数で開き、
+// ホーム・見本（「体験をはじめる」）の選手のカルテ・見本の試合の各タブ・名簿の画面と、書き出した試合のHTMLの本文を並べ比べる。
+// main の版のサーバーは、TapScore/ の中のファイルをすべて main の版から出す（入口が今の版の app.js を読まないように）。
+// あわせて、書き出した試合のHTMLを通信なしで単独で開いたときに、色の変数（shared/tokens.v1.css）が効いていることを確かめる。
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import http from "node:http";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+import { test } from "node:test";
+import { chromium } from "playwright";
+import { startServer } from "./server.mjs";
+
+const ROOT = new URL("../../", import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1");
+const NOW = new Date("2026-05-03T03:00:00Z"); // 日本時間 2026-05-03（日）12:00
+const TYPES = {
+  ".html": "text/html; charset=utf-8", ".js": "application/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg"
+};
+
+// main の版の TapScore/ の中のファイルを返す。main の版にないファイルは null（404 にする）
+function baselineFile(baseRef, pathname) {
+  let rel = decodeURIComponent(pathname.slice(1));
+  if (rel.endsWith("/")) rel += "index.html";
+  try {
+    return execFileSync("git", ["show", `${baseRef}:${rel}`], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 });
+  } catch {
+    return null;
+  }
+}
+
+// 乱数を固定する（見本のデータの id や並びを、2つの版でそろえる）
+const SEED_RANDOM = () => {
+  let seed = 20260503;
+  Math.random = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+};
+
+async function capture(page, url) {
+  const out = {};
+  await page.goto(url);
+  await page.waitForSelector("#main *");
+  out.homeEmpty = await page.locator("#main").innerHTML();
+  // 見本を入れる（選手のカルテが開く）
+  await page.locator('#main [data-act="demo"]').click();
+  await page.waitForTimeout(200);
+  out.karte = await page.locator("#main").innerHTML();
+  out.karteText = await page.locator("body").innerText();
+  // ホーム（見本の試合が並ぶ）
+  await page.goto(url);
+  await page.waitForSelector("#main *");
+  out.home = await page.locator("#main").innerHTML();
+  // 見本の試合ごとに、4つのタブ
+  const ids = await page.locator('#main [data-act="open"]').evaluateAll(list => [...new Set(list.map(b => b.dataset.id))]);
+  out.games = {};
+  for (const id of ids) {
+    await page.goto(url);
+    await page.waitForSelector("#main *");
+    await page.locator(`#main [data-act="open"][data-id="${id}"]`).first().click();
+    await page.waitForSelector('#main [role="tab"][data-act="tab"]');
+    out.games[id] = {};
+    for (const tab of ["score", "log", "stats", "lineup"]) {
+      await page.locator(`#main [role="tab"][data-act="tab"][data-tab="${tab}"]`).click();
+      out.games[id][tab] = await page.locator("#main").innerHTML();
+    }
+  }
+  // 名簿
+  await page.goto(url);
+  await page.waitForSelector("#main *");
+  if (await page.locator('#main [data-act="roster"]').count()) {
+    await page.locator('#main [data-act="roster"]').first().click();
+    out.roster = await page.locator("#main").innerHTML();
+  }
+  // 書き出した試合のHTML：本文（<style> のあと）を比べる。CSS の集め方は段階1で変えた（下の別のテストで確かめる）
+  out.exports = await page.evaluate(() => Object.keys(games).sort().map(id => {
+    const html = resultDocHTML(id, games[id]);
+    return html.slice(html.indexOf("</style>"));
+  }));
+  out.ids = ids;
+  return out;
+}
+
+function baseRefOf() {
+  return process.env.GITHUB_REF === "refs/heads/main" ? "HEAD^" : `origin/${process.env.GITHUB_BASE_REF || "main"}`;
+}
+
+test("TapScore の日本語版の画面と書き出しの本文が、main の版と同じ", { timeout: 6 * 60 * 1000 }, async () => {
+  const baseRef = baseRefOf();
+  const currentServer = await startServer(ROOT);
+  const currentOrigin = `http://127.0.0.1:${currentServer.address().port}`;
+  // TapScore/ の中は main の版から出し、そのほか（shared/ など）は今の版から出す
+  const baselineServer = http.createServer(async (req, res) => {
+    try {
+      const pathname = new URL(req.url, "http://localhost").pathname;
+      if (pathname.startsWith("/TapScore/")) {
+        const body = baselineFile(baseRef, pathname);
+        if (!body) { res.writeHead(404, { "cache-control": "no-store" }); res.end("not in base"); return; }
+        const ext = pathname.endsWith("/") ? ".html" : pathname.slice(pathname.lastIndexOf("."));
+        res.writeHead(200, { "content-type": TYPES[ext] || "application/octet-stream", "cache-control": "no-store" });
+        res.end(body);
+        return;
+      }
+      const upstream = await fetch(currentOrigin + req.url);
+      res.writeHead(upstream.status, { "content-type": upstream.headers.get("content-type") || "application/octet-stream", "cache-control": "no-store" });
+      res.end(Buffer.from(await upstream.arrayBuffer()));
+    } catch (error) {
+      res.writeHead(500); res.end(String(error));
+    }
+  });
+  await new Promise(resolve => baselineServer.listen(0, "127.0.0.1", resolve));
+  const browser = await chromium.launch();
+  try {
+    const errors = [];
+    const results = [];
+    for (const [name, url] of [["base", `http://127.0.0.1:${baselineServer.address().port}/TapScore/`], ["current", `${currentOrigin}/TapScore/`]]) {
+      const context = await browser.newContext({ timezoneId: "Asia/Tokyo", viewport: { width: 375, height: 844 }, serviceWorkers: "block" });
+      await context.addInitScript(SEED_RANDOM);
+      const page = await context.newPage();
+      page.on("pageerror", error => errors.push(`${name}: ${error.message}`));
+      await page.clock.setFixedTime(NOW); // 時刻を止める（見本の id に時刻が入るため、2つの版でそろえる）
+      results.push(await capture(page, url));
+      await context.close();
+    }
+    const [expected, actual] = results;
+    assert.ok(expected.ids.length > 0, "見本の試合が見つからない（テストの前提が崩れた）");
+    assert.deepEqual(actual, expected, "TapScore の画面か書き出しの本文が、main の版と違う");
+    assert.deepEqual(errors, [], "ブラウザのエラー");
+  } finally {
+    await browser.close();
+    await new Promise(resolve => baselineServer.close(resolve));
+    await new Promise(resolve => currentServer.close(resolve));
+  }
+});
+
+test("TapScore の書き出した試合のHTMLを、通信なしで単独で開いても色の変数が効く", { timeout: 3 * 60 * 1000 }, async () => {
+  const server = await startServer(ROOT);
+  const url = `http://127.0.0.1:${server.address().port}/TapScore/`;
+  const browser = await chromium.launch();
+  try {
+    const context = await browser.newContext({ timezoneId: "Asia/Tokyo", viewport: { width: 375, height: 844 }, serviceWorkers: "block", colorScheme: "light" });
+    const page = await context.newPage();
+    await page.clock.install({ time: NOW });
+    await page.goto(url);
+    await page.waitForSelector("#main *");
+    await page.locator('#main [data-act="demo"]').click();
+    await page.waitForTimeout(200);
+    const docs = await page.evaluate(() => Object.keys(games).map(id => resultDocHTML(id, games[id])));
+    assert.ok(docs.length > 0);
+    // アプリの画面の色（比べる元）
+    const appColors = await page.evaluate(() => ({ paper: getComputedStyle(document.body).backgroundColor, ink: getComputedStyle(document.body).color }));
+    const dir = mkdtempSync(join(tmpdir(), "tapscore-export-"));
+    const file = join(dir, "game.html");
+    writeFileSync(file, docs[0]);
+    // 書き出したファイルを、通信をすべて止めて開く
+    const offline = await browser.newContext({ colorScheme: "light", offline: true });
+    const doc = await offline.newPage();
+    const requests = [];
+    doc.on("request", r => { if (!r.url().startsWith("file:")) requests.push(r.url()); });
+    await doc.goto(pathToFileURL(file).href);
+    const colors = await doc.evaluate(() => ({
+      paper: getComputedStyle(document.body).backgroundColor,
+      ink: getComputedStyle(document.body).color,
+      token: getComputedStyle(document.documentElement).getPropertyValue("--paper").trim()
+    }));
+    assert.equal(colors.token, "#f6f5f0", "書き出したファイルに shared/tokens.v1.css の色の変数（--paper）が入っていない");
+    assert.equal(colors.paper, appColors.paper, "書き出したファイルの地の色が、アプリの画面と違う");
+    assert.equal(colors.ink, appColors.ink, "書き出したファイルの文字の色が、アプリの画面と違う");
+    assert.equal(colors.paper, "rgb(246, 245, 240)");
+    assert.deepEqual(requests, [], "書き出したファイルが外のファイルを読みに行った");
+    await offline.close();
+    await context.close();
+  } finally {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});
+
+// オフラインの控え（sw.js）：通信できないときは TapScore の控えの中だけから探す（§8）。
+// 同じドメインのほかのアプリのキャッシュに同じ URL があっても、それを出さない。入口・app.css・app.js を控えに持つ
+test("TapScore の sw.js は、通信できないとき自分の控えだけから出す", { timeout: 3 * 60 * 1000 }, async () => {
+  const server = await startServer(ROOT);
+  // service worker は安全な場所（localhost）でだけ動く。TapScore も localhost のときだけ登録する
+  const origin = `http://localhost:${server.address().port}`;
+  const browser = await chromium.launch();
+  try {
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    await page.goto(origin + "/TapScore/");
+    await page.waitForSelector("#main *");
+    const ready = await page.evaluate(async () => {
+      const reg = await navigator.serviceWorker.ready;
+      return { scope: reg.scope, script: (reg.active || reg.waiting || reg.installing).scriptURL };
+    });
+    assert.equal(ready.scope, origin + "/TapScore/");
+    assert.equal(ready.script, origin + "/TapScore/sw.js");
+    const cached = await page.evaluate(async () => {
+      const keys = await caches.keys();
+      const mine = keys.filter(k => k.startsWith("tapscore-"));
+      const c = await caches.open(mine[0]);
+      return { mine, urls: (await c.keys()).map(r => new URL(r.url).pathname) };
+    });
+    assert.equal(cached.mine.length, 1, "TapScore の控えが1つでない");
+    for (const p of ["/TapScore/", "/TapScore/index.html", "/TapScore/app.css", "/TapScore/app.js"]) {
+      assert.ok(cached.urls.includes(p), `控えに ${p} がない`);
+    }
+    // ほかのアプリのキャッシュに、TapScore の控えにない URL を入れておく
+    await page.evaluate(async () => {
+      const other = await caches.open("formnote-test");
+      await other.put("/TapScore/not-in-tapscore.txt", new Response("from another app", { headers: { "content-type": "text/plain" } }));
+    });
+    // ページが service worker の管理下になるまで開き直す
+    await page.reload();
+    await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+    await context.setOffline(true);
+    const res = await page.evaluate(async () => {
+      const r = await fetch("/TapScore/not-in-tapscore.txt");
+      return { status: r.status, text: (await r.text()).slice(0, 200) };
+    });
+    assert.notEqual(res.text, "from another app", "通信できないときに、ほかのアプリのキャッシュから出した");
+    assert.match(res.text, /<!DOCTYPE html>/i, "通信できないときの予備（TapScore の入口）が出ない");
+    // 入口も控えから開ける
+    await page.reload();
+    await page.waitForSelector("#main *");
+    await context.close();
+  } finally {
+    await browser.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});
