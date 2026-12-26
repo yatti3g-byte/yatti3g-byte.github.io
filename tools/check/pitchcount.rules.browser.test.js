@@ -109,7 +109,8 @@ test("PitchCount の英語版のルール（Little League・Pitch Smart）の計
     const context = await browser.newContext({ timezoneId: "Asia/Tokyo", viewport: { width: 375, height: 844 }, serviceWorkers: "block" });
     await context.addInitScript(() => {
       const value = new URLSearchParams(location.search).get("fixture");
-      if (value) localStorage.setItem("pitchcount-v1", value);
+      // 日本語版は pitchcount-v1、試験用の英語の行は pitchcount-en-v1 に保存する（保存キーは言語ごと）
+      if (value) for (const key of ["pitchcount-v1", "pitchcount-en-v1"]) localStorage.setItem(key, value);
     });
     const errors = [];
     for (const [rule, cases] of Object.entries(CASES)) {
@@ -122,14 +123,14 @@ test("PitchCount の英語版のルール（Little League・Pitch Smart）の計
       await page.route(/\/PitchCount\/langs\.js$/, async route => {
         const response = await route.fetch();
         route.fulfill({ response, body: (await response.text()) +
-          `\nwindow.PC_TEST_RULES=${JSON.stringify(TEST_RULES)};window.PC_LANGS.push({code:'en',ui:null,rules:'PC_TEST_RULES'});` });
+          `\nwindow.PC_TEST_RULES=${JSON.stringify(TEST_RULES)};window.PC_LANGS.push({code:'en',storageKey:'pitchcount-en-v1',ui:null,rules:'PC_TEST_RULES'});` });
       });
       await page.clock.install({ time: NOW });
       await page.goto(url + "?fixture=" + encodeURIComponent(JSON.stringify(fixture(rule, cases))));
       await page.waitForSelector("#main section");
       assert.deepEqual(await page.evaluate(() => window.PC_RULE_MISSING_TEXT), [], `${rule}：試験用のルールの表に欠けがある`);
       // ルールが選ばれていること（英語版の order にあるので、未選択に戻らない）
-      assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("pitchcount-v1")).rule), rule);
+      assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("pitchcount-en-v1")).rule), rule);
       await page.locator('#main [data-act="shareBoard"]').click();
       const text = await page.locator("#sheet textarea").inputValue();
       for (const c of cases) {

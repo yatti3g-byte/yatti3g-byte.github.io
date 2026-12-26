@@ -1,10 +1,16 @@
 {
-const KEY='pitchcount-v1';
 const $=(s,r)=>(r||document).querySelector(s);
 /* ---------- 画面の文言（言語ごとの表。日本語はここ、ほかの言語は言語別のデータから読む） ---------- */
 // 言語の一覧は langs.js（PC_LANGS）。読みこめないときは日本語だけで動く
 const LANGS=Array.isArray(window.PC_LANGS)&&window.PC_LANGS.length?window.PC_LANGS:[{code:'ja'}];
 const UI_LANG=(()=>{const l=String(document.documentElement.lang||'ja').toLowerCase().split('-')[0];return LANGS.some(x=>x.code===l)?l:'ja';})();
+// この言語の一覧の行（なければ日本語の決まり）
+const LANG_ENTRY=LANGS.find(x=>x.code===UI_LANG)||{code:'ja'};
+// 保存キー：言語の一覧の storageKey から決める（日本語は今のまま pitchcount-v1。ほかの言語は pitchcount-<言語>-v1）。
+// 接頭辞 pitchcount- で始まらない値は使わない（§6。ほかのアプリの保存を読み書きしない）
+const KEY=(()=>{const k=LANG_ENTRY.storageKey;if(typeof k==='string'&&/^pitchcount-[a-z0-9-]+$/.test(k))return k;return UI_LANG==='ja'?'pitchcount-v1':'pitchcount-'+UI_LANG+'-v1';})();
+// 共有の仕方：'line'＝LINEで送るボタン（日本語版）、ほかは端末の共有（使えない端末はコピー）
+const SHARE_MODE=(LANG_ENTRY.share||(UI_LANG==='ja'?'line':'native'))==='line'?'line':'native';
 const UI_STRINGS={
   ja:{
     'date.weekdays':'日,月,火,水,木,金,土',
@@ -110,6 +116,8 @@ const UI_STRINGS={
     'data.export':'控えを作る',
     'data.import':'控えで置き換える',
     'data.wipe':'すべての記録を消す',
+    'lang.title':'言語',
+    'lang.note':'記録は言語ごとに別に保存します。ほかの言語の画面では、この記録は出ません。',
     'settings.help':'使い方',
     'settings.helpPage':'使い方ページ',
     'settings.tour':'チュートリアル',
@@ -222,15 +230,17 @@ const UI_STRINGS={
     'tour.next':'次へ',
     'share.title':'共有する',
     'share.line':'LINEで送る',
+    'share.native':'ほかのアプリで送る',
     'share.copy':'コピー',
     'common.close':'閉じる',
     'share.boardHead':'【登板可否】{d}',
     'share.item':'{who}：{state}',
     'share.from':'（{d}から）',
-    'share.boardFoot':'（{rule}のルール・PitchCount）',
+    'share.boardFoot':'（{rule}のルール · PitchCountで記録 · DugoutTools）',
+    'share.footCustom':'（自分で決めた上限 · PitchCountで記録 · DugoutTools）',
+    'share.footNone':'（PitchCountで記録 · DugoutTools）',
     'share.gameHead':'【球数】{d}',
     'share.next':'（次は{d}から{max}）',
-    'share.gameFoot':'（PitchCount）',
     'toast.ruleSet':'{name}のルールにしました',
     'toast.pickBlocked':'{who}はこの日は投げられません：{why}',
     'toast.cur':'{who}：この日{n}球・{state}',
@@ -273,6 +283,7 @@ const UI_STRINGS={
     'import.skip':'（読めない記録{n}件は入れません）',
     'import.yes':'置き換える',
     'import.keepFail':'いまの記録を残せなかったので、控えからは戻していません。端末の空き容量を確かめてください',
+    'import.ruleReset':'控えから戻しました。控えのルールはこの画面では使えないため、ルールを未選択にしました。ルールと投手の区分を選び直してください',
     'import.done':'控えから戻しました',
     'cls.sep':'・'
   }
@@ -615,6 +626,11 @@ function settings(){
     '<div class="row"><button class="btn" data-act="export">'+t('data.export')+'</button><label class="btn" style="display:flex;align-items:center;justify-content:center">'+t('data.import')+'<input type="file" accept="application/json,.json" id="imp" hidden></label></div>'+
     '<button class="btn danger" data-act="wipe">'+t('data.wipe')+'</button></section>';
   h+='<section class="card" style="display:flex;flex-direction:column;gap:8px"><h2>'+t('settings.help')+'</h2><div class="row"><a class="btn" href="help.html" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink)">'+t('settings.helpPage')+'</a><button class="btn" data-act="tour">'+t('settings.tour')+'</button></div>'+(D.players.some(p=>p.sample)?'<button class="btn" data-act="sdel">'+t('sample.delData')+'</button>':'')+'</section>';
+  // 言語の切りかえ（言語が2つ以上あるときだけ）。記録は言語ごとに別に保存する（I18N.md「決定済み」の9）
+  const others=LANGS.filter(x=>x.code!==UI_LANG&&typeof x.label==='string');
+  if(others.length)h+='<section class="card" style="display:flex;flex-direction:column;gap:8px"><h2>'+t('lang.title')+'</h2><div class="row">'+
+    others.map(x=>'<a class="btn" lang="'+esc(x.code)+'" hreflang="'+esc(x.code)+'" href="/PitchCount/'+esc(String(x.segment||''))+'" style="display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink)">'+esc(x.label)+'</a>').join('')+
+    '</div><p class="muted">'+t('lang.note')+'</p></section>';
   return h;
 }
 
@@ -777,13 +793,17 @@ function closeSheet(){$('#sheet').hidden=true;$('#sheet').innerHTML='';ui.sheet=
 function confirmSheet(msg,yes,fn,danger){ui.sheet={fn};sheet('<h3>'+esc(msg)+'</h3><div class="row"><button class="btn" data-act="close">'+t('common.cancel')+'</button><button class="btn '+(danger?'danger':'primary')+'" data-act="yes">'+esc(yes)+'</button></div>');}
 function shareSheet(text){
   ui.sheet={text};
-  sheet('<h3>'+t('share.title')+'</h3><textarea rows="8" readonly>'+esc(text)+'</textarea><div class="row"><a class="btn linebtn" href="https://line.me/R/share?text='+encodeURIComponent(text)+'" target="_blank" rel="noopener">'+t('share.line')+'</a><button class="btn" data-act="copy">'+t('share.copy')+'</button></div><button class="btn" data-act="close">'+t('common.close')+'</button>');
+  const send=SHARE_MODE==='line'?'<a class="btn linebtn" href="https://line.me/R/share?text='+encodeURIComponent(text)+'" target="_blank" rel="noopener">'+t('share.line')+'</a>'
+    :'<button class="btn primary" data-act="nshare">'+t('share.native')+'</button>';
+  sheet('<h3>'+t('share.title')+'</h3><textarea rows="8" readonly>'+esc(text)+'</textarea><div class="row">'+send+'<button class="btn" data-act="copy">'+t('share.copy')+'</button></div><button class="btn" data-act="close">'+t('common.close')+'</button>');
 }
 
 function boardText(d){return t('share.boardHead',{d:md(d)})+'\n'+D.players.map(p=>{const s=stat(p,d);
-  return t('share.item',{who:label(p),state:s.blocked?t('state.blocked')+(s.rest?t('share.from',{d:md(s.rest.from)}):(()=>{const n=next(p,d);return n?t('share.from',{d:md(n.d)}):'';})()):remText(s)});}).join('\n')+'\n'+t('share.boardFoot',{rule:shortRule()});}
+  return t('share.item',{who:label(p),state:s.blocked?t('state.blocked')+(s.rest?t('share.from',{d:md(s.rest.from)}):(()=>{const n=next(p,d);return n?t('share.from',{d:md(n.d)}):'';})()):remText(s)});}).join('\n')+'\n'+shareFoot();}
 function gameText(L){return t('share.gameHead',{d:md(L.date)})+(L.opp?' '+t('game.vs',{opp:L.opp}):'')+'\n'+D.outings.filter(o=>o.sid===L.id).map(o=>{const p=pl(o.pid),s=stat(p,L.date),n=next(p,L.date);
-  return label(p)+' '+t('unit.pitches',{n:o.n})+(n?t('share.next',{d:md(n.d),max:n.rem===Infinity?'':t('rem.max',{n:n.rem})}):'');}).join('\n')+'\n'+t('share.gameFoot');}
+  return label(p)+' '+t('unit.pitches',{n:o.n})+(n?t('share.next',{d:md(n.d),max:n.rem===Infinity?'':t('rem.max',{n:n.rem})}):'');}).join('\n')+'\n'+shareFoot();}
+// 共有の文の最後の行（§7）：どのルールで数えたか＋「PitchCountで記録 · DugoutTools」。URL は入れない
+function shareFoot(){if(!rule())return t('share.footNone');if(D.rule==='custom')return t('share.footCustom');return t('share.boardFoot',{rule:shortRule()});}
 
 let wake=null;
 async function keepAwake(){try{if(!navigator.wakeLock||wake||document.visibilityState!=='visible')return;wake=await navigator.wakeLock.request('screen');wake.addEventListener('release',()=>{wake=null;});}catch(e){}}
@@ -825,6 +845,12 @@ document.addEventListener('click',async e=>{
       const ok=await window.DTShare.copy(ui.sheet.text,{fallbackElement:ta});
       toast(ok?t('toast.copied'):t('toast.selected'));
     }else{try{await navigator.clipboard.writeText(ui.sheet.text);toast(t('toast.copied'));}catch(_){ta.select();toast(t('toast.selected'));}}}
+  // 端末の共有（英語版など）：共有できないときはコピーする
+  else if(a==='nshare'){const text=ui.sheet&&ui.sheet.text;if(!text)return;
+    if(window.DTShare&&typeof window.DTShare.share==='function'){const r=await window.DTShare.share({text});if(r==='shared'||r==='cancelled')return;}
+    else if(navigator.share){try{await navigator.share({text});return;}catch(e2){if(e2&&e2.name==='AbortError')return;}}
+    const ok=window.DTShare&&typeof window.DTShare.copy==='function'?await window.DTShare.copy(text,{fallbackElement:$('#sheet textarea')}):await copyText(text);
+    toast(ok?t('toast.copied'):t('toast.selected'));}
   else if(a==='close')closeSheet();
   else if(a==='yes'){const f=ui.sheet&&ui.sheet.fn;closeSheet();f&&f();}
   else if(a==='editp'){const p=pl(id);ui.sheet={pid:id};
@@ -841,7 +867,7 @@ document.addEventListener('click',async e=>{
   else if(a==='eook'){const o=D.outings.find(x=>x.id===ui.sheet.oid),n=parseInt($('#eo-n').value,10),d=$('#eo-date').value;if(!(n>0&&n<=300)||!d){toast(t('toast.needDateN'));return;}
     o.n=n;o.opp=$('#eo-opp').value.trim();if(!(D.live&&o.sid===D.live.id))o.date=d;save();closeSheet();render();}
   else if(a==='delo'){const oid=ui.sheet.oid;confirmSheet(t('confirm.delOuting'),t('common.delete'),()=>{const o=D.outings.find(x=>x.id===oid);D.outings=D.outings.filter(x=>x.id!==oid);if(D.live&&o)D.live.hist=D.live.hist.filter(x=>x!==o.pid||o.sid!==D.live.id);save();render();},true);}
-  else if(a==='export'){const txt=JSON.stringify({app:'PitchCount',v:1,at:Date.now(),data:D}),name='pitchcount-'+today()+'.json';
+  else if(a==='export'){const txt=JSON.stringify({app:'PitchCount',kind:'backup',v:1,at:Date.now(),data:D}),name='pitchcount-'+today()+'.json';
     // スマホ：TapScore と同じく共有画面（Googleドライブ・iCloud・LINEのKeepなど）へ送る
     // iframe の中では共有しない・タッチ端末だけ共有（今までどおりの判定）
     if(window.self===window.top&&matchMedia('(pointer:coarse)').matches){const f=new File([txt],name,{type:'application/json'});
@@ -880,13 +906,16 @@ document.addEventListener('change',e=>{
     ui.cqEdited=null;cqRefresh();return;}
   if(e.target.id!=='imp'||!e.target.files[0])return;const fr=new FileReader();
   fr.onload=()=>{let d=null;try{d=JSON.parse(fr.result);}catch(_){}
-    const c=d&&d.app==='PitchCount'?cleanData(d.data):null;
+    // §6 の控え：kind が 'backup' のもの。kind のない前の控えも読む
+    const c=d&&d.app==='PitchCount'&&(d.kind==null||d.kind==='backup')?cleanData(d.data):null;
     if(!c){toast(t('import.notBackup'));return;}
     const skip=(d.data.players.length-c.players.length)+((d.data.outings||[]).length-c.outings.length);
     confirmSheet(t('import.confirm',{p:c.players.length,o:c.outings.length})+(skip?t('import.skip',{n:skip}):''),t('import.yes'),()=>{
       // 置き換える前の記録を1つだけ残しておく。残せないときは置き換えない（黙って消さない）
       if(!writeData(KEY+'.before-restore',D)){toast(t('import.keepFail'));return;}
-      D=c;if(hasOldCls(d.data))clsMoved=true;save();ui.view='board';toast(t('import.done'));render();},true);};
+      // 控えのルールがこの言語版で使えないとき（ほかの言語版の控えなど）は、ルールを未選択にしたことを知らせる
+      const ruleReset=typeof d.data.rule==='string'&&d.data.rule!==''&&c.rule==='';
+      D=c;if(hasOldCls(d.data))clsMoved=true;save();ui.view='board';toast(ruleReset?t('import.ruleReset'):t('import.done'));render();},true);};
   fr.readAsText(e.target.files[0]);e.target.value='';
 });
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet();});
@@ -894,6 +923,6 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#sheet
 addEventListener('resize',()=>{if(ui.tour)tourPlace();});addEventListener('scroll',()=>{if(ui.tour)tourPlace();},{passive:true});
 render();
 // 一度開いたら、電波がない球場でも開き直せるように（https の公開ページだけ。claude.ai のプレビューでは使わない）
-try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.self===window.top)navigator.serviceWorker.register('sw.js').catch(()=>{});}catch(e){}
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.self===window.top)navigator.serviceWorker.register('/PitchCount/sw.js',{scope:'/PitchCount/'}).catch(()=>{});}catch(e){}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});}catch(e){}
 }
