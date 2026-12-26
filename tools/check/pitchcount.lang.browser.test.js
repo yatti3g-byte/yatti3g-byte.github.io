@@ -1,7 +1,7 @@
 // PitchCount の言語ごとの決まり（多言語化の段階4-2の土台）を確かめる。
 // - 共有の文の最後の行（§7）：「（{ルール名}のルール · PitchCountで記録 · DugoutTools）」、自分で決めたとき、URL を入れない
 // - 保存キーは言語ごと（langs.js の storageKey。pitchcount- で始まらない値は使わない）
-// - 共有の仕方：日本語は LINE、ほかの言語は端末の共有（使えない端末はコピー）
+// - 共有の仕方：日本語は LINE、ほかの言語は端末の共有（使えない端末はコピー。共有が済んだとき・取り消したときはコピーしない）
 // - 言語が2つ以上あるときだけ、設定に言語の切りかえと「記録は言語ごとに別に保存します」を出す
 // - 控え：kind:"backup" を付ける。kind のない前の控えも読む。ほかの kind は読まない。
 //   この言語版で使えないルールの控えは、ルールを未選択にして知らせる
@@ -134,6 +134,23 @@ test("PitchCount の言語ごとの決まり（共有の文・保存キー・共
       const text = await shareText(page);
       assert.equal(text.split("\n").at(-1), "（Little Leagueのルール · PitchCountで記録 · DugoutTools）", "英語版の共有の文（文言はまだ日本語に倒れる）");
       assert.equal(await page.locator("#sheet .linebtn").count(), 0, "英語版に LINE のボタンを出さない");
+      // 端末の共有が済んだとき・取り消したときは、コピーに倒れない。共有できないとき（unsupported）だけコピーする
+      for (const [result, copies] of [["shared", 0], ["cancelled", 0], ["unsupported", 1]]) {
+        await page.evaluate(r => {
+          window.__copies = 0;
+          window.__share = window.__share || window.DTShare.share;
+          window.__copy = window.__copy || window.DTShare.copy;
+          window.DTShare.share = async () => r;
+          window.DTShare.copy = async () => { window.__copies++; return true; };
+          document.querySelector("#toast").textContent = "";
+        }, result);
+        await page.locator('#sheet [data-act="nshare"]').click();
+        if (copies) await waitToast(page, /コピーしました/, `共有が ${result} のとき`);
+        else await page.waitForTimeout(300);
+        assert.equal(await page.evaluate(() => window.__copies), copies, `共有が ${result} のときのコピーの回数`);
+        if (!copies) assert.equal(await page.locator("#toast").textContent(), "", `共有が ${result} のときに知らせを出した`);
+      }
+      await page.evaluate(() => { window.DTShare.share = window.__share; window.DTShare.copy = window.__copy; });
       // navigator.share のない端末（このブラウザ）ではコピーする
       await page.evaluate(() => { delete Navigator.prototype.share; });
       await page.locator('#sheet [data-act="nshare"]').click();

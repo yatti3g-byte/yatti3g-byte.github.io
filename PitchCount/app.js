@@ -626,7 +626,7 @@ function settings(){
     '<div class="row"><button class="btn" data-act="export">'+t('data.export')+'</button><label class="btn" style="display:flex;align-items:center;justify-content:center">'+t('data.import')+'<input type="file" accept="application/json,.json" id="imp" hidden></label></div>'+
     '<button class="btn danger" data-act="wipe">'+t('data.wipe')+'</button></section>';
   h+='<section class="card" style="display:flex;flex-direction:column;gap:8px"><h2>'+t('settings.help')+'</h2><div class="row"><a class="btn" href="help.html" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink)">'+t('settings.helpPage')+'</a><button class="btn" data-act="tour">'+t('settings.tour')+'</button></div>'+(D.players.some(p=>p.sample)?'<button class="btn" data-act="sdel">'+t('sample.delData')+'</button>':'')+'</section>';
-  // 言語の切りかえ（言語が2つ以上あるときだけ）。記録は言語ごとに別に保存する（I18N.md「決定済み」の9）
+  // 言語の切りかえ（言語が2つ以上あるときだけ）。記録は言語ごとに別に保存する（I18N.md「決定済み」の10）
   const others=LANGS.filter(x=>x.code!==UI_LANG&&typeof x.label==='string');
   if(others.length)h+='<section class="card" style="display:flex;flex-direction:column;gap:8px"><h2>'+t('lang.title')+'</h2><div class="row">'+
     others.map(x=>'<a class="btn" lang="'+esc(x.code)+'" hreflang="'+esc(x.code)+'" href="/PitchCount/'+esc(String(x.segment||''))+'" style="display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink)">'+esc(x.label)+'</a>').join('')+

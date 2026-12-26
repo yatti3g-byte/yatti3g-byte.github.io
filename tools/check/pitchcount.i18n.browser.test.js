@@ -43,7 +43,7 @@ const CASES = [
 // 元がリトル年齢の版になったら（このPRのマージのあと）、自動でまた比べる。リトルリーグの数字は pitchcount.rules.browser.test.js で確かめる
 // 共有の文の最後の行は、§7 の形（「（{ルール名}のルール · PitchCountで記録 · DugoutTools）」など）に変えた。
 // 比べる元（main）がまだ前の形（「（…のルール・PitchCount）」「（PitchCount）」）のときは、最後の行だけを外して比べる。
-// 元が新しい形になったら（このPRのマージのあと）、自動で最後の行も比べる。新しい形そのものは pitchcount.rules.browser.test.js で確かめる
+// 元が新しい形になったら（このPRのマージのあと）、自動で最後の行も比べる。新しい形そのものは pitchcount.lang.browser.test.js で確かめる
 const isShareFootBase = baseRef => { const b = baselineFile(baseRef, "/PitchCount/app.js"); return !!b && String(b).includes("share.footNone"); };
 const dropLastLine = text => typeof text === "string" ? text.split("\n").slice(0, -1).join("\n") : text;
 const isLittleAgeBase = baseRef => { const b = baselineFile(baseRef, "/PitchCount/app.js"); return !!b && String(b).includes("LLJP_CLS"); };
