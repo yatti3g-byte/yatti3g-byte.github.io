@@ -29,6 +29,7 @@ const browser = spawnSync(process.execPath, [
   "storage-migration.browser.test.js",
   "tapscore.storage.browser.test.js",
   "tapscore.datetime.browser.test.js",
+  "tapscore.i18n.browser.test.js",
   "share-apps.browser.test.js",
   "ai-consult-share.browser.test.js",
   "share-rest.browser.test.js",

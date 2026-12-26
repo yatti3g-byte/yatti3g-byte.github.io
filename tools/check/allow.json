@@ -3,13 +3,13 @@
   "allow": [
     {
       "check": "storage-key",
-      "file": "TapScore/index.html",
+      "file": "TapScore/app.js",
       "match": "\"team-scorebook-games",
       "reason": "§6 の移し替え：TapScore の前の名前のときの保存キー。読んで tapscore-games-v1 に移し、消す（書けなかったときだけ旧キーを使い続ける）"
     },
     {
       "check": "storage-key",
-      "file": "TapScore/index.html",
+      "file": "TapScore/app.js",
       "match": "\"scorebook-roster-v2\"",
       "reason": "§6 の移し替え：前の版の名簿のキー。読んで tapscore-clubs-v1 に移し、消す"
     },
