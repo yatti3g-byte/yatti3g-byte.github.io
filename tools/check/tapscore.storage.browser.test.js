@@ -616,3 +616,24 @@ test("screenshot comparison tolerates rendering noise but rejects real differenc
     await browser.close();
   }
 });
+
+// 保存の読み書きを1か所にまとめる（TapScore/I18N.md。言語ごとの保存キーを持つ前の準備）。
+// localStorage をじかに触るのは「storage」の節（validGames の前まで）だけ。保存キーは KEYS・LEGACY_KEYS の表からだけ作る
+test("TapScore touches localStorage only in its storage section, and builds keys only from the key table", async function () {
+  const { readFileSync } = await import("node:fs");
+  const src = readFileSync(new URL("../../TapScore/app.js", import.meta.url), "utf8");
+  const code = src.replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, " ")).replace(/(^|[^:'"\\])\/\/[^\n]*/g, "$1");
+  const start = code.indexOf("function rawGet("), end = code.indexOf("function validGames(");
+  assert.ok(start > 0 && end > start, "storage section not found");
+  const outside = [];
+  for (const m of code.matchAll(/\blocalStorage\s*\./g)) {
+    if (m.index < start || m.index > end) outside.push(code.slice(0, m.index).split("\n").length);
+  }
+  assert.deepEqual(outside, [], "localStorage is used outside the storage section (lines)");
+  // 保存キーの文字（'tapscore-…' や前のキー）を、表の外に直書きしない。
+  // ほかに出てよいのは、保存キーではないもの：書き出しHTMLの要素の id（tapscore-game）と、保存するファイルの名前の頭（控え・画像・HTML）
+  const literals = [...code.matchAll(/'(tapscore-[a-z0-9-]*|team-scorebook-games|scorebook-roster-v2)'/g)].map(m => m[1]);
+  const notKeys = ["tapscore-game", "tapscore-records-", "tapscore-previous-records-", "tapscore-", "tapscore-"]; // 最後の2つ：画像・HTMLのファイル名
+  assert.deepEqual(literals.sort(), ["tapscore-", "team-scorebook-games", "scorebook-roster-v2"].concat(notKeys).sort(),
+    "a storage key is written outside KEYS / LEGACY_KEYS");
+});

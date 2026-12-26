@@ -327,10 +327,16 @@ const ui={gid:null,tab:'score',mode:'idle',pend:null,rs:null,sheet:null,conf:nul
 let games={};
 const store={db:null};
 const dirty={},busy={};
-const NEW_LS='tapscore-games-v1',LEGACY_LS='team-scorebook-games';
+// 保存キーの一覧（§2・§6）。すべてこの接頭辞で始める。言語版を足すときは、ここの接頭辞を言語ごとにする（tapscore-en- など。TapScore/I18N.md）
+const STORE_PREFIX='tapscore-';
+const KEYS={games:STORE_PREFIX+'games-v1',clubs:STORE_PREFIX+'clubs-v1',prefs:STORE_PREFIX+'prefs',lastBackup:STORE_PREFIX+'lastbak',
+  tourSeen:STORE_PREFIX+'tour-seen',toursSeen:STORE_PREFIX+'tours-seen'};
+// 前の名前・前の版のときのキー（§6 の移し替え。読んで新しいキーに移し、消す）。日本語版だけが持っていたもの
+const LEGACY_KEYS={games:'team-scorebook-games',clubs:'scorebook-roster-v2'};
+const NEW_LS=KEYS.games,LEGACY_LS=LEGACY_KEYS.games;
 let LS=NEW_LS,BAK=LS+'.bak',BRK=LS+'.broken';
 const LEGACY_BAK=LEGACY_LS+'.bak';
-const localStorageScope=window.DTStorage&&typeof window.DTStorage.scope==='function'?window.DTStorage.scope('tapscore-'):null;
+const localStorageScope=window.DTStorage&&typeof window.DTStorage.scope==='function'?window.DTStorage.scope(STORE_PREFIX):null;
 const SAMPLE_SEED=[3,7];
 const STORY_SEED=6973;
 const DT=window.DTDateTime;
@@ -355,13 +361,19 @@ function newId(){return 'g'+Date.now().toString(36)+Math.random().toString(36).s
 function canInput(){return ui.canWrite&&ui.S&&!ui.S.ended;}
 
 /* ---------- storage ---------- */
+// 端末への保存の読み書きは、すべてこの節の関数を通す（localStorage をじかに触るのはこの節だけ）。
+// JSON の読み書きは shared/storage.v1.js（DTStorage）を使う。DTStorage を使わないのは次のときだけ：
+// ・DTStorage が読めなかったとき（§6：shared/ の部品がなくても本体が動くように）
+// ・接頭辞の外にある前のキー（LEGACY_KEYS）を読んで移すとき（DTStorage は接頭辞の外のキーを扱わない）
+// ・中身をそのまま（JSON に直さず）写すとき（読めないデータの写し .broken、取り込みの取り消し、前のキーからの移し替え）
+function rawGet(key){try{return {ok:true,value:localStorage.getItem(key)};}catch(e){return {ok:false,value:null};}}
 function readStoredJson(key,legacyKey,validate){
-  if(localStorageScope&&key.indexOf('tapscore-')===0){
+  if(localStorageScope&&key.indexOf(STORE_PREFIX)===0){
     const result=localStorageScope.read(key,{validate});
     if(result.reason==='broken'&&result.raw==='')return {ok:false,reason:'missing',raw:null};
     if(result.reason!=='missing'||!legacyKey)return result;
     // Keep reading the prior backup key until a verified current backup replaces it.
-    let legacyRaw=null;try{legacyRaw=localStorage.getItem(legacyKey);}catch(e){return {ok:false,reason:'unavailable',raw:null};}
+    const lr=rawGet(legacyKey);if(!lr.ok)return {ok:false,reason:'unavailable',raw:null};const legacyRaw=lr.value;
     if(legacyRaw===null||legacyRaw==='')return result;
     try{
       const value=JSON.parse(legacyRaw);
@@ -370,10 +382,10 @@ function readStoredJson(key,legacyKey,validate){
     }catch(e){return {ok:false,reason:'broken',raw:legacyRaw};}
   }
   // The legacy-key and missing-module paths retain the previous guarded read behavior.
-  let raw=null;try{raw=localStorage.getItem(key);}catch(e){return {ok:false,reason:'unavailable',raw:null};}
+  let got=rawGet(key);if(!got.ok)return {ok:false,reason:'unavailable',raw:null};let raw=got.value;
   if(raw===null&&legacyKey){
     // Legacy backup keys are read as raw strings to avoid rewriting existing backup bytes.
-    try{raw=localStorage.getItem(legacyKey);}catch(e){return {ok:false,reason:'unavailable',raw:null};}
+    got=rawGet(legacyKey);if(!got.ok)return {ok:false,reason:'unavailable',raw:null};raw=got.value;
   }
   if(raw===null)return {ok:false,reason:'missing',raw:null};
   if(raw==='')return {ok:false,reason:'missing',raw:null};
@@ -384,7 +396,7 @@ function readStoredJson(key,legacyKey,validate){
   }catch(e){return {ok:false,reason:'broken',raw:raw};}
 }
 function writeStoredJson(key,value){
-  if(localStorageScope&&key.indexOf('tapscore-')===0)return localStorageScope.write(key,value);
+  if(localStorageScope&&key.indexOf(STORE_PREFIX)===0)return localStorageScope.write(key,value);
   // This is the original guarded fallback when the shared module is unavailable or the key is legacy.
   try{
     const text=JSON.stringify(value);
@@ -393,9 +405,7 @@ function writeStoredJson(key,value){
     return localStorage.getItem(key)===text;
   }catch(e){return false;}
 }
-function readRawKey(key){
-  try{return {ok:true,value:localStorage.getItem(key)};}catch(e){return {ok:false,value:null};}
-}
+const readRawKey=rawGet;
 // Raw helpers are limited to byte-preserving legacy migration and import rollback.
 function writeRawKey(key,value){
   try{localStorage.setItem(key,value);return localStorage.getItem(key)===value;}catch(e){return false;}
@@ -403,6 +413,8 @@ function writeRawKey(key,value){
 function removeRawKey(key){
   try{localStorage.removeItem(key);return localStorage.getItem(key)===null;}catch(e){return false;}
 }
+// 消すだけで、消えたかを読み直さない（前のキーを移したあとの片づけ。今までと同じ確かめ方）
+function rawRemoveTry(key){try{localStorage.removeItem(key);return true;}catch(e){return false;}}
 function validGames(value){return !!value&&typeof value==='object'&&!Array.isArray(value);}
 function storedTruthy(key){
   const result=readStoredJson(key);
@@ -410,23 +422,21 @@ function storedTruthy(key){
 }
 function migrateLocalStorage(){
   // Legacy migration intentionally moves the original serialized bytes without JSON re-encoding.
-  let oldValue=null,newValue=null;
-  try{oldValue=localStorage.getItem(LEGACY_LS);newValue=localStorage.getItem(NEW_LS);}
-  catch(e){LS=LEGACY_LS;ui.noStore=true;ui.migrationFailed=true;}
-  if(!ui.noStore){
+  const o=rawGet(LEGACY_LS),n=o.ok?rawGet(NEW_LS):o;
+  if(!o.ok||!n.ok){LS=LEGACY_LS;ui.noStore=true;ui.migrationFailed=true;}
+  else{
+    const oldValue=o.value,newValue=n.value;
     if(newValue!==null){
       LS=NEW_LS;
       if(oldValue!==null){
-        if(oldValue===newValue){try{localStorage.removeItem(LEGACY_LS);}catch(e){ui.migrationFailed=true;}}
+        if(oldValue===newValue){if(!rawRemoveTry(LEGACY_LS))ui.migrationFailed=true;}
         else ui.legacyConflict=true;
       }
     }else if(oldValue!==null){
-      try{
-        localStorage.setItem(NEW_LS,oldValue);
-        if(localStorage.getItem(NEW_LS)!==oldValue)throw new Error('verify');
+      if(writeRawKey(NEW_LS,oldValue)){
         LS=NEW_LS;
-        try{localStorage.removeItem(LEGACY_LS);}catch(e){ui.migrationFailed=true;}
-      }catch(e){LS=LEGACY_LS;ui.migrationFailed=true;}
+        if(!rawRemoveTry(LEGACY_LS))ui.migrationFailed=true;
+      }else{LS=LEGACY_LS;ui.migrationFailed=true;}
     }else LS=NEW_LS;
   }
   BAK=LS+'.bak';BRK=LS+'.broken';
@@ -491,7 +501,7 @@ async function flush(id){
 window.addEventListener('beforeunload',e=>{if(ui.save&&ui.save!=='ok'){e.preventDefault();e.returnValue='';}});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&ui.save==='error'){if(ui.local)saveLocal();}});
 // バックアップ：スマホでは共有画面（Googleドライブ・iCloud・LINEなど）へ、パソコンではダウンロード
-const BAKKEY='tapscore-lastbak';
+const BAKKEY=KEYS.lastBackup;
 function lastBackup(){const result=readStoredJson(BAKKEY);return result.ok?+result.value||0:0;}
 function markBackup(){writeStoredJson(BAKKEY,Date.now());}
 async function saveBackup(){
@@ -709,8 +719,8 @@ function swapSides(g){
 const sideName=(g,t)=>g&&g.tbd?(t?'相手':'自チーム'):(t?'後攻':'先攻');
 function keepNg(){const o=$('#ng-own'),p=$('#ng-opp');if(o)ui.ng.own=o.value;if(p)ui.ng.opp=p.value;}
 // 前回の回数・入力のしかた・自チームを覚えておき、新しい試合の初期値にする
-function prefs(){const result=readStoredJson('tapscore-prefs');let v=result.ok?result.value:{};if(!v)v={};return {inn:[5,6,7,9].indexOf(+v.inn)>=0?+v.inn:7,mode:v.mode==='pa'?'pa':'pitch',team:String(v.team||''),own:String(v.own||''),plim:Math.max(0,Math.min(300,+v.plim||0)),formUrl:String(v.formUrl||'')};}
-function setPrefs(o){writeStoredJson('tapscore-prefs',Object.assign(prefs(),o));}
+function prefs(){const result=readStoredJson(KEYS.prefs);let v=result.ok?result.value:{};if(!v)v={};return {inn:[5,6,7,9].indexOf(+v.inn)>=0?+v.inn:7,mode:v.mode==='pa'?'pa':'pitch',team:String(v.team||''),own:String(v.own||''),plim:Math.max(0,Math.min(300,+v.plim||0)),formUrl:String(v.formUrl||'')};}
+function setPrefs(o){writeStoredJson(KEYS.prefs,Object.assign(prefs(),o));}
 function applyEdit(ev,msg){
   const g=games[ui.gid];if(!g||!ui.canWrite)return;
   ui.editBackup={gid:ui.gid,ev:g.ev};g.ev=ev;g.upd=Date.now();ui.redo=[];closeSheet();save(ui.gid);toast(msg);render();
@@ -904,8 +914,8 @@ function importReaderFile(file){
 /* ---------- 自チームの名簿 ----------
    クラブ1つ分 = {id, clubName, aliases:[別の書き方], opponents:[対戦相手], teams:[{id,name,players:[{number,name,nick}]}]}
    （id以外はスコアブック読み取りアプリの名簿と同じ形）。CLUBS はその配列。 */
-const LEGACY_RKEY='scorebook-roster-v2';
-let CKEY='tapscore-clubs-v1';
+const LEGACY_RKEY=LEGACY_KEYS.clubs;
+let CKEY=KEYS.clubs;
 // 複数のクラブを持てる。1クラブ分は読み取りアプリの名簿と同じ形（＋id）なので、CSVの書き出し・読み込みはクラブ単位で互換。
 let CLUBS=[];
 const digits=v=>String(v==null?'':v).replace(/\D/g,'');
@@ -963,7 +973,7 @@ function normClubs(d){
 function loadRoster(){
   let ok=false,mig=false,legacy=false;try{const result=readStoredJson(CKEY);const v=result.ok?result.value:null;if(v&&Array.isArray(v.clubs)){mig=v.clubs.some(c=>!Array.isArray(c.teams)||c.teams.length!==1||String((c.teams[0]||{}).name||'').trim());CLUBS=normClubs(v);ok=true;}}catch(e){}
   // The old roster key is converted by the existing migration below; keep its raw read and removal.
-  if(!ok){try{const raw=localStorage.getItem(LEGACY_RKEY);if(raw!==null){CLUBS=normClubs(JSON.parse(raw));legacy=true;}else CLUBS=[];}catch(e){CLUBS=[];}}   // 以前の1クラブ形式から引き継ぐ
+  if(!ok){try{const raw=rawGet(LEGACY_RKEY).value;if(raw!=null){CLUBS=normClubs(JSON.parse(raw));legacy=true;}else CLUBS=[];}catch(e){CLUBS=[];}}   // 以前の1クラブ形式から引き継ぐ
   if(ensureIds(CLUBS)||mig||!ok){const saved=saveRoster(CLUBS);if(legacy){if(saved){if(!removeRawKey(LEGACY_RKEY))ui.migrationFailed=true;}else{CKEY=LEGACY_RKEY;ui.migrationFailed=true;}}}   // IDのない選手・旧キーの名簿を、クラブ単位にして保存
   ROSTER_V++;
 }
@@ -1196,7 +1206,7 @@ function viewHome(){
   if(first)h+='<section class="democard"><p class="dk">はじめての方へ</p><h2>1分で、AI相談まで体験</h2>'+
     '<button class="btn primary wide" data-act="demo">体験をはじめる</button><small>サンプルの選手を使います（あとで消せます）</small></section>';
   if(ui.canWrite)h+='<button class="btn '+(first?'':'primary ')+'wide" data-act="new">'+(first?'すぐに試合の記録を始める':'新しい試合を始める')+'</button>';
-  if(ui.canWrite&&!ui.loading&&!first){const seen=storedTruthy('tapscore-tour-seen');
+  if(ui.canWrite&&!ui.loading&&!first){const seen=storedTruthy(KEYS.tourSeen);
     if(!seen)h+='<div class="tourcard"><p><b>はじめての方へ：チュートリアル</b><br>サンプルの試合を使って、画面のどこを見れば何がわかるかを案内します。どれも1分ほどです。</p>'+tourList()+'</div>';}
   // 選手カルテ：名簿があれば大きなカード、なければ名簿の登録へ
   const ka=karteTeams(),kt=ka.some(x=>!x.c.sample)?ka.filter(x=>!x.c.sample):ka,kn=kt.reduce((a,x)=>a+x.t.players.filter(p=>p.name&&!p.left).length,0);
@@ -3016,7 +3026,7 @@ TOURS.after={t:'試合が終わったら',d:'試合の終え方・成績を送�
   {go:{v:'home'},el:()=>$('[data-act="backup"]'),t:'控えファイルを作る',b:'記録はスマホに自動で保存されています。ときどき控えファイルを作っておけば、スマホをなくしても戻せます。'},
   {go:{v:'home'},el:()=>null,t:'試合のあとは以上です',b:'次の試合は「新しい試合を始める」から。自チームと打順は前の試合から入れられます。'}]};
 const TOUR_KEYS=['demo','view','input','subs','after','prep','karte','ai'];
-function toursSeen(){const result=readStoredJson('tapscore-tours-seen');return result.ok&&result.value?result.value:{};}
+function toursSeen(){const result=readStoredJson(KEYS.toursSeen);return result.ok&&result.value?result.value:{};}
 function tourList(){const seen=toursSeen();
   return '<ul class="tours">'+TOUR_KEYS.map(k=>{const T=TOURS[k];return '<li><button class="tourbtn" data-act="tour-go" data-v="'+k+'"><b>'+esc(T.t)+(seen[k]?'<span class="seen">見た</span>':'')+'</b><small>'+esc(T.d)+'（約'+T.m+'分）</small></button></li>';}).join('')+'</ul>';}
 // サンプルの試合（途中・終了）と名簿を用意する。ない分だけ作る
@@ -3029,7 +3039,7 @@ function tourCtx(){
   return {live:find(false),done:find(true),tid,pid};}
 function tourStart(key){closeSheet();const T=TOURS[key||'view'];if(!T)return;ui.tourKey=key||'view';ui.tourCtx=key==='demo'?{tid:sampleTeam(),pid:ensureStory()}:tourCtx();ui.tourAt='';ui.tour=0;tourShow();}
 function tourEnd(){const key=ui.tourKey;ui.tour=null;const o=$('#tour');if(o)o.remove();
-  if(writeStoredJson('tapscore-tour-seen',1)){const s=toursSeen();s[key]=1;writeStoredJson('tapscore-tours-seen',s);}
+  if(writeStoredJson(KEYS.tourSeen,1)){const s=toursSeen();s[key]=1;writeStoredJson(KEYS.toursSeen,s);}
   if(key==='demo'){ui.ret=null;render();return;}   // 体験のあとは、そのままカルテ（送るボタンの所）に
   if(key==='view'||key==='input'||key==='subs'){ui.view='';if(ui.tourCtx&&games[ui.tourCtx.live]){ui.gid=ui.tourCtx.live;ui.tab='score';}}else{ui.gid=null;ui.view='';}
   ui.ret=null;render();window.scrollTo(0,0);}
