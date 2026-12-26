@@ -80,6 +80,7 @@ async function capture(page, url) {
     return html.slice(html.indexOf("</style>"));
   }));
   out.ids = ids;
+  out.record = await page.evaluate(RECORD);
   out.states = await page.evaluate(STATES);
   out.uiMissing = await page.evaluate(() => window.TS_UI_MISSING_STRINGS ? window.TS_UI_MISSING_STRINGS.slice() : []);
   out.engine = await page.evaluate(ENGINE_FUZZ);
@@ -109,6 +110,42 @@ const TEXTS = () => {
   const keep = [ui.recovered, ui.recoveredWhy];
   for (const why of ["missing", "broken"]) { ui.recovered = Date.UTC(2026, 4, 3, 1, 2, 3); ui.recoveredWhy = why; out.dates.push(banners()); }
   [ui.recovered, ui.recoveredWhy] = keep;
+  return out;
+};
+
+// 記録の画面の各状態（段階3-2）：1球ごと・打席の結果だけの入力の画面を、試合の途中のいろいろな所で作る。
+// 投球数の上限（近い・ちょうど・超えた）、野手を選ぶ画面、途中に追加している所、先攻・後攻の選択、閲覧だけのとき、経過のタブ、戻るボタンの行き先の名前
+const RECORD = () => {
+  const out = [];
+  const keep = Object.assign({}, ui), restore = () => { Object.keys(ui).forEach(k => { if (!(k in keep)) delete ui[k]; else ui[k] = keep[k]; }); Object.assign(ui, keep); };
+  const id0 = Object.keys(games).sort()[0], src = games[id0];
+  const game = (mode, n, extra) => Object.assign(JSON.parse(JSON.stringify(src)), { mode, ev: src.ev.slice(0, n) }, extra || {});
+  const view = g => { const S = replay(g); return [scoreTab(g, S), lastText(g, S), logTab(g, S), fixBtn(g)]; };
+  for (const mode of ["", "pa"]) {
+    for (const n of [0, 1, 2, 3, 7, 15, 40, 80, src.ev.length]) {
+      const g = game(mode, n), S = replay(g);
+      out.push(view(g));
+      for (const lim of [S.np + 20, S.np + 5, S.np, Math.max(1, S.np - 3)]) out.push(view(Object.assign({}, g, { plim: lim })));
+    }
+  }
+  // 直前の記録の1行は、どの見本の試合も最初から最後まで1つずつ
+  for (const id of Object.keys(games).sort()) { const g0 = games[id]; for (let n = 0; n <= g0.ev.length; n++) { const g = Object.assign({}, g0, { ev: g0.ev.slice(0, n) }); out.push(lastText(g, replay(g))); } }
+  // 経過に残らない記録が最後のとき（誰もいない塁からの進塁、知らない種類の記録）
+  for (const e of [{ t: "run", from: 3, to: 4, k: "SB" }, { t: "zz" }]) { const g = game("", 0); g.ev.push(e); out.push(lastText(g, replay(g))); }
+  ui.gid = id0;
+  // 野手を選ぶ画面・途中に追加している所・先攻後攻の選択・閲覧だけ
+  ui.mode = "place"; ui.pend = { res: "GO", f: 0, b: 0, r: {} }; out.push(view(game("", 10))); restore();
+  ui.gid = id0; ui.ins = 5; ui.insN = 2; out.push(view(game("", 5))); restore();
+  out.push(view(game("", 0, { tbd: true })), view(game("pa", 0, { tbd: true })));
+  ui.canWrite = false; out.push(view(game("", 20))); restore();
+  ui.gid = id0; ui.editBackup = { gid: id0 }; out.push(logTab(src, replay(src))); restore();
+  // 振り逃げが選べない場面の説明
+  const P = { bases: { 1: { i: 0 } }, outs: 1 };
+  out.push(kdEditNote(P, { t: "pa", k: "KD" }), kdEditNote(P, { t: "pa", k: "K" }));
+  // 試合の画面（上の帯・タブ）。閲覧だけのとき・記録のタブ以外
+  for (const f of [{}, { canWrite: false }]) for (const tab of ["score", "log"]) { Object.assign(ui, f, { gid: id0, tab, view: "" }); out.push(viewGame()); restore(); }
+  for (const r of [{ gid: id0, tab: "score" }, { gid: id0, tab: "stats" }, { view: "players", pid: "x" }, { view: "players" }, { view: "roster" }, { view: "" }])
+    for (const cw of [true, false]) { ui.canWrite = cw; out.push(routeLabel(r)); restore(); }
   return out;
 };
 
@@ -230,6 +267,8 @@ test("TapScore の日本語版の画面と書き出しの本文が、main の版
     }
     const [expected, actual] = results;
     assert.ok(expected.ids.length > 0, "見本の試合が見つからない（テストの前提が崩れた）");
+    // 段階3-2で直した誤字：投球数の上限にちょうど届いたときの「上限80球をに到達」→「上限80球に到達」（見た目の変化はこれだけ）
+    Object.assign(expected, JSON.parse(JSON.stringify(expected).replaceAll("球をに到達", "球に到達")));
     // main の版には言葉の表がないので、表に足りない項目の記録は今の版だけで確かめる（空であること）
     assert.deepEqual(actual.engine.missing, [], "日本語の言葉の表に足りない項目がある");
     actual.engine.missing = expected.engine.missing;
