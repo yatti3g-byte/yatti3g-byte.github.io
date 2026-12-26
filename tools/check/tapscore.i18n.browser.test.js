@@ -81,6 +81,7 @@ async function capture(page, url) {
   }));
   out.ids = ids;
   out.record = await page.evaluate(RECORD);
+  out.sheets = await page.evaluate(SHEETS);
   out.states = await page.evaluate(STATES);
   out.uiMissing = await page.evaluate(() => window.TS_UI_MISSING_STRINGS ? window.TS_UI_MISSING_STRINGS.slice() : []);
   out.engine = await page.evaluate(ENGINE_FUZZ);
@@ -110,6 +111,131 @@ const TEXTS = () => {
   const keep = [ui.recovered, ui.recoveredWhy];
   for (const why of ["missing", "broken"]) { ui.recovered = Date.UTC(2026, 4, 3, 1, 2, 3); ui.recoveredWhy = why; out.dates.push(banners()); }
   [ui.recovered, ui.recoveredWhy] = keep;
+  return out;
+};
+
+// 入力の選択画面と、記録の操作の知らせ・確認の文（段階3-2b）。選択画面は状態を作って renderSheet() で描き、
+// 知らせ（toast）は toast を差しかえて集める。操作はボタンの処理（acts）を直接呼ぶ
+const SHEETS = async () => {
+  const out = { sheets: [], toasts: [] };
+  const keep = Object.assign({}, ui);
+  const restore = () => { Object.keys(ui).forEach(k => { if (!(k in keep)) delete ui[k]; else ui[k] = keep[k]; }); };
+  const realToast = toast;
+  toast = m => { out.toasts.push(String(m)); };
+  const sheet = () => { renderSheet(); const h = document.getElementById("sheet").innerHTML; return h; };
+  const id0 = Object.keys(games).sort()[0], src = games[id0];
+  const gid = "zzsheet";
+  const make = (n, extra) => { games[gid] = Object.assign(JSON.parse(JSON.stringify(src)), { sample: false, ev: src.ev.slice(0, n) }, extra || {}); ui.gid = gid; ui.tab = "score"; ui.S = replay(games[gid]); return games[gid]; };
+  const el = (dataset, value) => ({ dataset, value, classList: { toggle() {} } });
+  try {
+    // 打球の結果・併殺の打球・投球数の上限・試合の終了・その他
+    for (const n of [3, 20, 60]) {
+      make(n);
+      ui.pend = null; ui.sheet = "res"; out.sheets.push(sheet());
+      ui.pend = { pre: 1, f: 6, res: "GO" }; out.sheets.push(sheet());
+      ui.sheet = "dpk"; out.sheets.push(sheet());
+      for (const plim of [undefined, 70]) { games[gid].plim = plim; ui.sheet = "plim"; out.sheets.push(sheet()); }
+      for (const w of ["reg", "time", "rain"]) { ui.endWhy = w; ui.sheet = "end"; out.sheets.push(sheet()); }
+      for (const redo of [[], [1]]) for (const local of [true, false]) for (const mode of ["pitch", "pa"]) {
+        games[gid].mode = mode; ui.redo = redo; ui.local = local; ui.sheet = "more"; out.sheets.push(sheet()); }
+      restore();
+    }
+    make(0); ui.sheet = "more"; ui.redo = []; out.sheets.push(sheet()); restore();
+    // 打球のあとの走者の確認（併殺・タッチアップ・同じ塁に2人）
+    for (const n of [2, 5, 9, 14, 30]) {
+      const g = make(n), S = ui.S;
+      for (const res of ["GO", "FO", "LO", "1B", "DP"]) {
+        const d = defaults(res, S.bases);
+        ui.pend = { res, f: 6, b: d.b, r: d.r }; ui.sheet = "adv"; out.sheets.push(sheet());
+        ui.pend = { res, f: 6, b: d.b, r: d.r, dp: 1 }; out.sheets.push(sheet());
+        ui.pend = { res, f: 6, b: 1, r: { 1: 1, 2: 2, 3: 3 } }; out.sheets.push(sheet());
+      }
+      // 走者の動き（進めない所へのドラッグの説明も）
+      for (const [from, to] of [[0, null], [1, null], [1, 4], [2, 3], [3, 4], [1, 3]]) { ui.rs = null; ui.sheet = null; openRun(from, to); if (ui.sheet === "run") out.sheets.push(sheet()); }
+      restore();
+    }
+    // 三塁に走者がいて2アウト未満の場面のフライ（タッチアップの説明）
+    for (let n = 0, found = 0; n < src.ev.length && found < 2; n++) {
+      make(n); const S = ui.S; if (!S.bases[3] || S.outs >= 2) continue; found++;
+      const d = defaults("FO", S.bases); ui.pend = { res: "FO", f: 8, b: d.b, r: d.r }; ui.sheet = "adv"; out.sheets.push(sheet()); restore();
+    }
+    // 新しい試合
+    for (const ng of [{ team: "" }, { team: "", own: "自分", opp: "相手" }]) { ui.ng = ng; ui.sheet = "new"; out.sheets.push(sheet()); restore(); }
+    // 勝敗・セーブ・ホールド（勝ちがある試合と、引き分けの試合）
+    for (const id of Object.keys(games).sort().slice(0, 4)) {
+      ui.gid = id; ui.S = replay(games[id]); ui.dec = { W: "", L: "", S: "", H: [] }; ui.sheet = "dec"; out.sheets.push(sheet()); restore(); }
+    make(0); ui.S = Object.assign(replay(games[gid]), { win: -1 }); ui.dec = { W: "", L: "", S: "", H: [] }; ui.sheet = "dec"; out.sheets.push(sheet()); restore();
+    // 試合の設定（先攻後攻が未定・記録があるとき）
+    for (const [n, tbd] of [[0, false], [0, true], [10, false]]) {
+      const g = make(n, tbd ? { tbd: true } : {});
+      ui.gs = { mode: "pitch", inn: 7, plim: 70, t0: g.teams[0], t1: g.teams[1], date: "2026-05-03", name: "大会" }; ui.sheet = "gset"; out.sheets.push(sheet()); restore(); }
+    // 記録の訂正：見本の試合のすべての記録と、ほかの種類の記録
+    const g = make(src.ev.length);
+    g.ev.push({ t: "pa", k: "BB" }, { t: "pa", k: "K" }, { t: "sub", tm: 0, i: 2, n: "代打", p: 0 }, { t: "add", tm: 0, n: "追加", p: 7 }, { t: "pc", tm: 1, n: "新投手" }, { t: "pc", tm: 1, i: 3 }, { t: "tb", n: 2 }, { t: "bat", tm: 0, i: 2 });
+    ui.S = replay(g); ui.canWrite = true;
+    for (let ei = 0; ei < g.ev.length; ei++) { ui.sheet = null; ui.ed = null; acts.edit(el({ ei: String(ei) })); if (ui.sheet === "edit") out.sheets.push(sheet()); }
+    restore();
+    // 確認の画面の枠
+    for (const conf of [{ msg: "確認", yes: "はい" }, { msg: "確認", yes: "はい", no: "いいえ", alt: "別" }]) { ui.conf = conf; ui.sheet = "confirm"; out.sheets.push(sheet()); }
+    restore();
+    // 知らせ（toast）と確認の文
+    make(0, { tbd: true });
+    acts["side-set"](el({ v: "1" }));
+    make(0); ui.gs = { mode: "pa", inn: 6, plim: 0, t0: "", t1: "", date: "2026-05-03", name: "" }; ui.sheet = "gset"; renderSheet();
+    acts["gs-swap"]();
+    document.getElementById("gs-away").value = ""; document.getElementById("gs-home").value = ""; acts["gs-ok"]();
+    out.toasts.push(JSON.stringify(games[gid].teams));
+    for (const v of ["70", "0"]) acts["pl-set"](el({ v }));
+    acts["mode-flip"](); acts["mode-flip"]();
+    ui.save = "ok"; acts["save-retry"]();
+    // 保存できないとき（save と saveLocal を一時的に差しかえる）
+    { const realSave = save, realLocal = saveLocal;
+      try {
+        save = () => false; acts["pl-set"](el({ v: "70" }));
+        make(0); ui.gs = { mode: "pa", inn: 6, plim: 0, t0: "", t1: "", date: "2026-05-03", name: "" }; ui.sheet = "gset"; renderSheet(); acts["gs-ok"]();
+        save = realSave;
+        for (const ok of [true, false]) { saveLocal = () => { ui.save = ok ? "ok" : "error"; return ok; }; ui.save = "error"; ui.local = true; acts["save-retry"](); }
+      } finally { save = realSave; saveLocal = realLocal; }
+      // チームで共有していて、閲覧のみの設定になったとき
+      const realDb = store.db;
+      try {
+        store.db = { doc: () => ({ set: () => Promise.reject({ code: "invalid_argument" }) }) };
+        make(1); ui.local = false; dirty[gid] = true; await flush(gid);
+      } finally { store.db = realDb; restore(); }
+    }
+    const g2 = make(30); ui.canWrite = true;
+    acts.edit(el({ ei: "10" })); acts["ed-save"](); acts["ed-undo"]();
+    acts.edit(el({ ei: "12" })); acts["ins-here"](); endInsert();
+    ui.ins = 5; ui.insN = 2; endInsert();
+    acts.edit(el({ ei: "12" })); acts["ed-del"]();
+    // 振り逃げにできない場面での訂正
+    const g3 = make(0); g3.ev.push({ t: "pa", k: "BB" }, { t: "pa", k: "KD" }); ui.S = replay(g3); acts.edit(el({ ei: "1" })); acts["ed-save"]();
+    for (const id of Object.keys(games).sort().slice(0, 3)) { ui.gid = id; ui.S = replay(games[id]); const w = ui.S.win, names = w < 0 ? [] : [...ui.S.pst[w].keys()];
+      ui.dec = { W: names[0] || "", L: "", S: names[0] || "", H: [] }; acts["dec-ok"](); ui.dec = { W: "", L: "", S: "", H: [] }; acts["dec-ok"](); acts["dec-auto"](); }
+    restore();
+    // 試合の削除の確認
+    make(10); ui.canWrite = true; acts.del(el({ id: gid })); out.toasts.push(ui.conf && ui.conf.msg, ui.conf && ui.conf.yes); closeSheet();
+    games[gid].teams = []; acts.del(el({ id: gid })); out.toasts.push(ui.conf && ui.conf.msg); closeSheet();
+    // 新しい試合を作る（打順の案内）
+    ui.ng = { team: "" }; ui.sheet = "new"; renderSheet(); acts["new-ok"](); out.toasts.push(JSON.stringify((games[ui.gid] || {}).teams));
+    // 先攻・後攻を決めて作る試合（いまの画面からは作らないが、関数には残っている）
+    createGame("A", "B", "2026-05-03", "", 7, ["", ""], "pitch", false);
+    // サヨナラ・回の終わりの確認（作った場面で）
+    make(0); ui.tab = "score"; ui.ins = null;
+    const sc = (half, inn, R, outs) => ({ half, inn, R, outs: outs || 0, log: [], ended: false });
+    for (const [b, a] of [[sc(1, 7, [3, 3]), sc(1, 7, [3, 4])], [sc(0, 7, [1, 2]), sc(1, 7, [1, 2])], [sc(1, 7, [2, 1]), sc(0, 8, [2, 1])]]) {
+      ui.conf = null; feedback(b, a); if (ui.conf) out.toasts.push(ui.conf.msg, ui.conf.yes); closeSheet(); }
+    // 打球のあとの知らせ（チェンジ・アウト・得点）と、試合終了の確認
+    for (const id of Object.keys(games).sort().slice(0, 3)) {
+      const G = games[id];
+      for (let n = 1; n < G.ev.length; n++) {
+        const b = replay(Object.assign({}, G, { ev: G.ev.slice(0, n - 1) })), a = replay(Object.assign({}, G, { ev: G.ev.slice(0, n) }));
+        ui.gid = id; ui.tab = "score"; ui.ins = null; ui.conf = null; feedback(b, a); if (ui.conf) out.toasts.push(ui.conf.msg, ui.conf.yes); closeSheet();
+      }
+    }
+  } finally {
+    toast = realToast; delete games[gid]; restore(); closeSheet();
+  }
   return out;
 };
 
