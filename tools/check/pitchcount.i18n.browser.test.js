@@ -41,6 +41,11 @@ const CASES = [
 // 日本語版のリトルリーグは、部門（major・minor・inter）からリトル年齢（u12・u10・u8・u14）に直した（事実の誤りの修正）。
 // 比べる元（main）がまだ部門の版のときは、リトルリーグの画面は違うのが正しいので比べない。
 // 元がリトル年齢の版になったら（このPRのマージのあと）、自動でまた比べる。リトルリーグの数字は pitchcount.rules.browser.test.js で確かめる
+// 共有の文の最後の行は、§7 の形（「（{ルール名}のルール · PitchCountで記録 · DugoutTools）」など）に変えた。
+// 比べる元（main）がまだ前の形（「（…のルール・PitchCount）」「（PitchCount）」）のときは、最後の行だけを外して比べる。
+// 元が新しい形になったら（このPRのマージのあと）、自動で最後の行も比べる。新しい形そのものは pitchcount.lang.browser.test.js で確かめる
+const isShareFootBase = baseRef => { const b = baselineFile(baseRef, "/PitchCount/app.js"); return !!b && String(b).includes("share.footNone"); };
+const dropLastLine = text => typeof text === "string" ? text.split("\n").slice(0, -1).join("\n") : text;
 const isLittleAgeBase = baseRef => { const b = baselineFile(baseRef, "/PitchCount/app.js"); return !!b && String(b).includes("LLJP_CLS"); };
 // 比べる元がまだ部門の版のときは、ほかのルールの画面でも、ルールの一覧のリトルリーグの説明と出典の一行だけが違う。
 // その2つを、それぞれのページの表から取って同じ印に置きかえてから比べる（ほかの違いは今までどおり捕まえる）
@@ -276,10 +281,12 @@ test("PitchCount の日本語版の画面が、main の版と同じ", { timeout:
     const context = await browser.newContext({ timezoneId: "Asia/Tokyo", viewport: { width: 375, height: 844 }, serviceWorkers: "block" });
     await context.addInitScript(() => {
       const value = new URLSearchParams(location.search).get("fixture");
-      if (value) localStorage.setItem("pitchcount-v1", value);
+      // 日本語版は pitchcount-v1、試験用の英語の行は pitchcount-en-v1 に保存する（保存キーは言語ごと）
+      if (value) for (const key of ["pitchcount-v1", "pitchcount-en-v1"]) localStorage.setItem(key, value);
     });
     const errors = [];
     const littleComparable = isLittleAgeBase(baseRef);
+    const footComparable = isShareFootBase(baseRef);
     for (const [rule, cls] of CASES) {
       if (rule === "little" && !littleComparable) continue;
       const before = await context.newPage();
@@ -291,6 +298,7 @@ test("PitchCount の日本語版の画面が、main の版と同じ", { timeout:
       const data = fixture(rule, cls);
       let [expected, actual] = await Promise.all([capture(before, baselineUrl, data), capture(after, currentUrl, data)]);
       if (!littleComparable) [expected, actual] = await Promise.all([maskLittle(before, expected), maskLittle(after, actual)]);
+      if (!footComparable) for (const x of [expected, actual]) { x.share = dropLastLine(x.share); x.game = dropLastLine(x.game); }
       assert.deepEqual(actual, expected, `PitchCount の画面が変わった（rule=${rule || "なし"} cls=${cls || "なし"}）`);
       assert.deepEqual(await after.evaluate(() => window.PC_UI_MISSING_STRINGS || []), [], "画面の文言の表に欠けた key がある");
       assert.deepEqual(await after.evaluate(ruleTextProblems), [], "ルールの表示の文（RULE_TEXT）に欠けがある");
@@ -334,7 +342,7 @@ test("PitchCount の日本語版の画面が、main の版と同じ", { timeout:
       await page.route(/\/PitchCount\/langs\.js$/, async route => {
         const response = await route.fetch();
         route.fulfill({ response, body: (await response.text()) +
-          `\nwindow.PC_TEST_RULES=${JSON.stringify(table)};window.PC_LANGS.push({code:'en',ui:null,rules:'PC_TEST_RULES'});` });
+          `\nwindow.PC_TEST_RULES=${JSON.stringify(table)};window.PC_LANGS.push({code:'en',storageKey:'pitchcount-en-v1',ui:null,rules:'PC_TEST_RULES'});` });
       });
       await page.clock.install({ time: NOW });
       const data = fixture("little", "u10");
