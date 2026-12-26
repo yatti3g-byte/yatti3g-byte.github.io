@@ -32,6 +32,7 @@ const UI_STRINGS={
     'tab.settings':'設定',
     'nav.help':'使い方',
     'banner.noStore':'この画面では記録を保存できません。閉じると消えます。',
+    'banner.littleAge':'リトルリーグの区分を、部門（メジャー・マイナー・インターメディエート）から、規定どおりのリトル年齢に変えました。今までと同じ上限になる区分に置きかえています（メジャー→11〜12歳、マイナー→9〜10歳、インターメディエート→13〜14歳）。投手ごとに区分を確かめてください。たとえばメジャーでもリトル年齢10歳なら1日75球、8歳以下なら50球です。',
     'banner.broken1':'保存していた記録を読めなかったため、新しく始めました。読めなかった記録は消さずに、この端末に別に残してあります。',
     'banner.broken2':'保存していた記録を読めませんでした。記録を消さないよう、この画面では保存しません。閉じると、ここで入力した内容は消えます。',
     'sample.bar':'見本のデータが入っています',
@@ -308,6 +309,11 @@ const REST16=RESTBY(31,46,61,76);     // Little League・Pitch Smart の15〜16�
 const REST18=RESTBY(31,46,61,81);     // Pitch Smart の17〜18歳
 // 年齢の区分（英語版の Little League・Pitch Smart）。1日の上限は区分で決まる。知らない区分は先頭の区分として扱う
 const AGE_DAY={u8:50,u10:75,u12:85,u14:95,u16:95,u18:105};
+// 日本語版のリトルリーグ：リトル年齢で上限（世界リトルリーグの規定を日本リトルリーグ野球協会も使う）。
+// 並びは、前の部門（メジャー・マイナー・インターメディエート）と同じく、よく使う区分を先にする（知らない区分と新しい投手は先頭の11〜12歳）
+const LLJP_CLS=['u12','u10','u8','u14'];
+// 前の部門のコードを、同じ上限になるリトル年齢の区分に読みかえる（メジャー85球→11〜12歳、マイナー75球→9〜10歳、インターメディエート95球→13〜14歳）
+const LITTLE_OLD={major:'u12',minor:'u10',inter:'u14'};
 const ageCls=(p,classes)=>classes.indexOf(p.cls)>=0?p.cls:classes[0];
 const LLUS_CLS=['u8','u10','u12','u14','u16'],PS_CLS=['u8','u10','u12','u14','u16','u18'];
 const RULES={
@@ -315,7 +321,8 @@ const RULES={
   chu:{finish:true,balk:true,lim:()=>({day:100,week:350})},
   koko:{finish:true,lim:()=>({week:500})},
   boys:{lim:()=>({day:80,two:120,boys:true})},
-  little:{finish:true,classes:['major','minor','inter'],lim:p=>({day:p.cls==='minor'?75:p.cls==='inter'?95:85,rest:LLREST})},
+  // リトルリーグ（日本）：リトル年齢で上限。休養日は14歳以下の数え方。3日続けて投げない
+  little:{finish:true,classes:LLJP_CLS,lim:p=>({day:AGE_DAY[ageCls(p,LLJP_CLS)],rest:LLREST,no3:true})},
   // 英語版：Little League Baseball Regulation VI（リーグ年齢で上限。15〜16歳は休養日の数え方が違う。3日続けて投げない）
   llus:{finish:true,classes:LLUS_CLS,lim:p=>{const c=ageCls(p,LLUS_CLS);return {day:AGE_DAY[c],rest:c==='u16'?REST16:LLREST,no3:true};}},
   // 英語版：Pitch Smart（MLB・USA Baseball の目安。17〜18歳まで。3日続けて投げない）
@@ -340,16 +347,16 @@ const RULE_TEXT={
         lines:['- 上限：1週間500球（対象は公式大会。アプリは直近7日間で計算）']},
       boys:{name:'ボーイズリーグ（日本少年野球連盟）',short:'ボーイズリーグ',desc:'1日80球・連続2日で120球。連続2日で80球を超えたら3日目は投げられない。3連投は1日40球まで、4連投は禁止',
         lines:['- 上限：1日80球、連続する2日間で120球','- 連続する2日間で80球を超えたら、3日目は投げられない。3日続けて投げる日は、その日40球まで。4日続けて投げることはできない']},
-      little:{name:'リトルリーグ',short:'リトルリーグ',desc:'1日85球（マイナー75球、インターメディエート95球）と休養日',
-        classes:{major:'メジャー（小5〜中1前半）',minor:'マイナー（小4以下）',inter:'インターメディエート'},
-        lines:['- 1日の上限：メジャー85球、マイナー75球、インターメディエート95球','- 休養日：1日に21〜35球で1日、36〜50球で2日、51〜65球で3日、66球以上で4日（20球以下は休養日なし）。たとえば土曜に40球なら、日・月が休みで火曜から投げられる']},
+      little:{name:'リトルリーグ',short:'リトルリーグ',desc:'リトル年齢で1日50〜95球（11〜12歳は85球）と休養日。3日続けては投げられない',
+        classes:{u12:'リトル年齢11〜12歳',u10:'リトル年齢9〜10歳',u8:'リトル年齢8歳以下',u14:'リトル年齢13〜14歳'},
+        lines:['- 1日の上限（リトル年齢）：8歳以下50球、9〜10歳75球、11〜12歳85球、13〜14歳95球','- 休養日：1日に21〜35球で1日、36〜50球で2日、51〜65球で3日、66球以上で4日（20球以下は休養日なし）。たとえば土曜に40球なら、日・月が休みで火曜から投げられる','- 3日続けて投げることはできない（20球以下の日も数える）']},
       custom:{name:'自分で決める',short:'自分で決める',desc:'1日・連続2日・1週間の上限を入力（大会ルールやチームの約束）'}
     },
     sources:[
       '学童・中学軟式：全日本軟式野球連盟「2026年 競技者必携改訂について」。学童部は1週間210球以内（4年生以下180球）が新設、少年部は1週間350球以内を追加。 <a href="https://jsbb.or.jp/docs/ef12bb25f222e15e423c170cdf1cc501576ca00d.pdf">PDF</a>',
       '高校：日本高野連は「1週間500球」を2025年度から正式な高校野球特別規則にしました。規定では、登板中に500球に達したら、その打者との対戦が終わるまで投げられ、降板した投手は再登板できません。アプリは500球に達した投手を「投げられない」と表示し、選ぶときに確認を出しますが、再登板を止めはしません。対象は公式大会で、1週間は大会の日程で数えます（アプリは直近7日間の参考値）。',
       'ボーイズ：2022年のガイドライン。1日80球、連続する2日間で120球以内。連続2日間で80球を超えたら3日目は投球禁止、3連投は1日40球以内、4連投は禁止。',
-      'リトルリーグ：1日の上限はメジャー85球・マイナー75球・インターメディエート95球。休養日は世界リトルリーグの規定（21〜35球で1日、36〜50球で2日、51〜65球で3日、66球以上で4日）で計算しています。',
+      'リトルリーグ：日本リトルリーグ野球協会は、世界リトルリーグの公認規定・競技規則を使っています（協会「リトルリーグ内規（2024年）」）。1日の上限はリトル年齢で決まり、8歳以下50球・9〜10歳75球・11〜12歳85球・13〜14歳95球。休養日は21〜35球で1日、36〜50球で2日、51〜65球で3日、66球以上で4日。どんな場合も3日続けて投げることはできません（世界リトルリーグ Regulation VI、リトルリーグ信越連盟「2024年度 大会規則」。この項目は2026年12月26日に確認）。 <a href="https://www.littleleague.org/playing-rules/pitch-count/">Regulation VI</a>',
       '「1週間」は、その日を含む直近7日間で計算しています。大会によって数え方や上限が違うことがあるので、大会要項を確かめてください。'
     ]
   }
@@ -388,14 +395,19 @@ function rText(id){if(RT_CACHE[id])return RT_CACHE[id];
 function clsText(id,code){const c=rText(id).classes;if(c&&okText(c[code]))return c[code];missRule(UI_LANG+':'+id+':'+code);const j=RULE_TEXT.ja.rules[id];return j&&j.classes&&okText(j.classes[code])?j.classes[code]:code;}
 
 let D={v:1,rule:'',custom:{day:'',two:'',week:''},players:[],outings:[],live:null};
-let noStore=false,broken=0;   // broken：1＝読めない保存データを別のキーに残した／2＝残せなかったので、上書きしないよう保存を止めている
+let noStore=false,broken=0,clsMoved=false;   // broken：1＝読めない保存データを別のキーに残した／2＝残せなかったので、上書きしないよう保存を止めている
+// clsMoved：リトルリーグの区分を部門からリトル年齢に読みかえた。起動時の読み込みと、控えで実際に置き換えたときだけ立てる（cleanData は立てない）
 // 保存データ・控えファイルの中身を確かめて、使える形だけを取り出す（壊れた行は捨てる）
+// 投手の区分：リトルリーグの前の部門のコードは、リトル年齢の区分に読みかえる（読みかえたら知らせる）
+function clsNow(c){if(typeof c!=='string')return '';return Object.prototype.hasOwnProperty.call(LITTLE_OLD,c)?LITTLE_OLD[c]:c;}
+// 元のデータに、読みかえる前の部門のコードを持つ投手がいるか（読みかえの知らせを出すかどうか）
+const hasOldCls=d=>!!d&&Array.isArray(d.players)&&d.players.some(p=>p&&typeof p.cls==='string'&&Object.prototype.hasOwnProperty.call(LITTLE_OLD,p.cls));
 function cleanData(d){
   if(!d||typeof d!=='object'||!Array.isArray(d.players))return null;
   const okId=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,40}$/.test(x),seen=new Set();
   const realDay=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&!!localDate(x);
   const players=d.players.filter(p=>p&&okId(p.id)&&!seen.has(p.id)&&seen.add(p.id)&&typeof p.name==='string'&&p.name.trim())
-    .map(p=>({id:p.id.slice(0,40),name:p.name.trim().slice(0,16),no:String(p.no==null?'':p.no).slice(0,4),cls:typeof p.cls==='string'?p.cls:'',...(p.sample?{sample:true}:{})}));
+    .map(p=>({id:p.id.slice(0,40),name:p.name.trim().slice(0,16),no:String(p.no==null?'':p.no).slice(0,4),cls:clsNow(p.cls),...(p.sample?{sample:true}:{})}));
   const ids=new Set(players.map(p=>p.id));
   const outings=(Array.isArray(d.outings)?d.outings:[]).filter(o=>o&&ids.has(o.pid)&&realDay(o.date)&&Number.isInteger(o.n)&&o.n>0&&o.n<=300)
     .map(o=>{const x={id:okId(o.id)?o.id:uid(),pid:o.pid,date:o.date,n:o.n,opp:String(o.opp||'').slice(0,20)};if(okId(o.sid))x.sid=o.sid;if(o.sample)x.sample=true;return x;});
@@ -424,10 +436,12 @@ function writeData(key,value){
 function writeRaw(key,raw){try{localStorage.setItem(key,raw);return localStorage.getItem(key)===raw;}catch(e){return false;}}
 // 保存データが読めないとき（壊れている・形が違う）は、消さずに KEY+'.broken' へ残してから新しく始める。残せないときは保存を止める（黙って上書きしない）
 {const r=readData(KEY,x=>!!cleanData(x));
-  if(r.ok)D=cleanData(r.value);
+  if(r.ok){D=cleanData(r.value);clsMoved=hasOldCls(r.value);}
   else if(r.reason==='unavailable')noStore=true;
   else if(r.reason==='broken')broken=writeRaw(KEY+'.broken',r.raw)?1:2;}
 function save(){if(broken===2)return;if(writeData(KEY,D)){if(noStore){noStore=false;render();}}else{noStore=true;toast(t('save.fail'));}}
+// 区分を読みかえたら、すぐ保存する（次に開いたときは知らせない）
+if(clsMoved&&!noStore)save();
 const ui={view:D.live?'count':'board',date:today(),sheet:null};
 
 function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('show'),2800);}
@@ -480,6 +494,8 @@ function render(){
     '<nav class="tabs" role="tablist">'+tabs.map(tb=>'<button role="tab" data-act="tab" data-v="'+tb[0]+'" aria-selected="'+(ui.view===tb[0])+'">'+tb[1]+(tb[0]==='count'&&D.live?' ●':'')+'</button>').join('')+'</nav>';
   if(noStore)h+='<p class="banner">'+t('banner.noStore')+'</p>';
   if(broken===1)h+='<p class="banner">'+t('banner.broken1')+'</p>';
+  // ルールによらず出す（読みかえと保存し直しはルールによらず行うので、そのときに知らせる）
+  if(clsMoved)h+='<p class="banner">'+t('banner.littleAge')+'</p>';
   if(broken===2)h+='<p class="banner">'+t('banner.broken2')+'</p>';
   if(D.players.some(p=>p.sample)&&!ui.tour)h+='<div class="samplebar"><span>'+t('sample.bar')+'</span><button class="btn sm" data-act="sdel">'+t('sample.del')+'</button></div>';
   if(!D.rule&&ui.view!=='settings')h+=setupRule();
@@ -870,7 +886,7 @@ document.addEventListener('change',e=>{
     confirmSheet(t('import.confirm',{p:c.players.length,o:c.outings.length})+(skip?t('import.skip',{n:skip}):''),t('import.yes'),()=>{
       // 置き換える前の記録を1つだけ残しておく。残せないときは置き換えない（黙って消さない）
       if(!writeData(KEY+'.before-restore',D)){toast(t('import.keepFail'));return;}
-      D=c;save();ui.view='board';toast(t('import.done'));render();},true);};
+      D=c;if(hasOldCls(d.data))clsMoved=true;save();ui.view='board';toast(t('import.done'));render();},true);};
   fr.readAsText(e.target.files[0]);e.target.value='';
 });
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet();});
