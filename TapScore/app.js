@@ -372,7 +372,44 @@ const UI_STRINGS={
     'home.other':'そのほか','home.sampleDelete':'サンプルの試合と名簿を消す',
     'home.tours':'チュートリアル','home.help':'使い方・Q&A',
     'home.footLocal':'記録はこのスマホの中にだけ保存されます（サーバーには送りません）。',
-    'home.footShared':'記録はチームで共有されます。'
+    'home.footShared':'記録はチームで共有されます。',
+    // 試合の画面（上の帯・タブ・戻る）
+    'game.backTo':'{where}へ戻る','game.miniScore':'{away} {r0} 対 {r1} {home}','game.lineNews':'LINE速報',
+    'game.innings':'{n}回制','game.settings':'⚙ 試合の設定',
+    'tab.record':'記録','tab.live':'速報','tab.log':'経過','tab.stats':'成績','tab.lineup':'打順',
+    'nav.game':'試合（{tab}）','nav.karte':'選手カルテ','nav.players':'選手一覧','nav.roster':'名簿','nav.games':'試合一覧',
+    // スコアボードとグラウンド図
+    'board.label':'スコアボード','board.total':'計','board.hits':'安','board.errors':'失',
+    'field.label':'グラウンド図。守備位置と走者',
+    // 記録の画面
+    'rec.insTitle':'途中に追加しています','rec.insFrom':'{inning}　{n}番 {who}の打席から（追加 {count}件）','rec.insDone':'追加を終える',
+    'rec.bsoLabel':'ボール{b} ストライク{s} ','rec.outsLabel':'アウト{o}',
+    'rec.limitOver':'上限{lim}球を{over}超え','rec.limitOverBy':'{n}球','rec.limitReached':'上限{lim}球に到達','rec.limitNear':'上限まであと{n}球',
+    'rec.pitchesLabel':'投球数{n}球。押すと上限を設定','rec.pitchesUnit':'球','rec.pitchesInning':'（この回 {n}{lim}）','rec.pitchesLimit':'・上限{lim}','rec.limitSet':'上限',
+    'rec.batter':'打者','rec.pitcher':'投手','rec.batterNow':'{n}番 {who}','rec.batterPos':'（{pos}）',
+    'rec.share':'記録係を交代する・途中経過を送る','rec.undoEnd':'試合終了を取り消す',
+    'rec.sideTitle':'先攻・後攻を選んでください','rec.sideBody':'打順はそのまま引き継がれます。{inn}回・{how}で記録します（',
+    'rec.sideBodyEnd':'）。','rec.modePa':'打席の結果だけ','rec.modePitch':'1球ごと','rec.change':'変える',
+    'rec.sideAway':'{team}が先攻','rec.sideHome':'{team}が後攻',
+    'rec.placeHint':'：打球が飛んだ方向の野手をタップ（アウトなら捕った野手）。上の図で野手をドラッグすると、打球の位置も残せます。',
+    'rec.placeGrid':'打球の方向の野手','rec.placeCancel':'やめる','rec.placeSkip':'野手を記録しない',
+    'rec.undo':'↩ 取り消し','rec.runner':'盗塁・進塁','rec.subs':'選手交代','rec.more':'その他','rec.fix':'直す',
+    'rec.q2B':'二塁打','rec.q3B':'三塁打','rec.qHR':'本塁打','rec.qFC':'野選','rec.qSAC':'犠打','rec.qSF':'犠飛','rec.qDP':'併殺','rec.qKD':'振り逃げ',
+    'rec.qBB':'四球','rec.qHBP':'死球','rec.qE':'失策','rec.qLO':'ライナー','rec.q1B':'単打','rec.qGO':'ゴロ','rec.qFO':'フライ','rec.qK':'三振',
+    'rec.hbp':'死球','rec.kd':'振り逃げ','rec.hit':'打った','rec.hitInPlay':'打った（インプレー）',
+    'rec.ball':'ボール','rec.strike':'ストライク','rec.looking':'見逃し','rec.swinging':'空振り','rec.foul':'ファウル',
+    // 直前の記録（入力の上の1行）
+    'last.startPa':'打席の結果を押してください。打球は、図の野手をタップしても入力できます。',
+    'last.startPitch':'最初の1球からどうぞ。打球は、図の野手をタップすると早く入力できます。',
+    'last.prefix':'直前：','last.paWho':'{n}番 {who}','last.subSep':'。','last.runs':'（+{n}点）','last.record':'記録','last.count':'　カウント {b}-{s}',
+    'pitch.B':'ボール','pitch.C':'見逃しストライク','pitch.S':'空振りストライク','pitch.F':'ファウル',
+    // 振り逃げが選べないとき
+    'kd.why':'一塁に走者がいて{outs}アウトなので、振り逃げは選べません（一塁が空いているか、2アウトのときだけ）。',
+    'kd.bad':'この場面では振り逃げは成り立ちません。{why}ほかの結果に直してください。',
+    // 経過
+    'seq.B':'ボール','seq.C':'見逃し','seq.S':'空振り','seq.F':'ファウル','seq.X':'打','seq.D':'死球','seq.first':'初球打ち',
+    'log.empty':'まだ記録がありません。','log.hint':'記録をタップすると訂正できます。','log.undoEdit':'直前の訂正を取り消す',
+    'log.half':'{inning}　{team}の攻撃','log.runs':'+{n}点（{who}）','log.who':'{n}番 {who}','log.rbi':'　打点{n}','log.runWho':'{who}：{text}'
   }
 };
 // 表示の言語：ページの lang（言葉の表 ENGINE_LANG と同じ決め方）。ほかの言語の表がまだないときは日本語
@@ -1319,9 +1356,9 @@ function lineCell(S,t,i){const v=S.line[t][i];if(v!=null)return v;
   return (S.ended&&t===1&&i===last-1&&S.line[0][i]!=null&&S.R[1]>S.R[0])?'X':'';}
 function regInn(g){const v=+(g&&g.inn);return v>=1&&v<=12?Math.floor(v):7;}
 function boardHTML(g,S){
-  const last=Math.max(S.line[0].length,S.line[1].length,1),n=S.ended?last:Math.max(regInn(g),S.inn,last);let h='<section class="board" aria-label="スコアボード"><div class="bscroll"><table><thead><tr><th></th>';
+  const last=Math.max(S.line[0].length,S.line[1].length,1),n=S.ended?last:Math.max(regInn(g),S.inn,last);let h='<section class="board" aria-label="'+ut('board.label')+'"><div class="bscroll"><table><thead><tr><th></th>';
   for(let i=1;i<=n;i++)h+='<th>'+i+'</th>';
-  h+='<th class="tot">計</th><th>安</th><th>失</th></tr></thead><tbody>';
+  h+='<th class="tot">'+ut('board.total')+'</th><th>'+ut('board.hits')+'</th><th>'+ut('board.errors')+'</th></tr></thead><tbody>';
   [0,1].forEach(t=>{
     h+='<tr class="'+(!S.ended&&S.half===t?'atbat':'')+'"><th class="tname" scope="row">'+esc(S.teams[t])+'</th>';
     for(let i=0;i<n;i++){const v=S.line[t][i];const now=!S.ended&&S.half===t&&S.inn===i+1;
@@ -1338,7 +1375,7 @@ function fieldBase(){
   return h;
 }
 function fieldSVG(S){
-  let h='<svg id="field" class="field'+(ui.mode==='place'?' placing':'')+'" viewBox="0 0 300 286" role="img" aria-label="グラウンド図。守備位置と走者">'+fieldBase();
+  let h='<svg id="field" class="field'+(ui.mode==='place'?' placing':'')+'" viewBox="0 0 300 286" role="img" aria-label="'+ut('field.label')+'">'+fieldBase();
   for(let p=1;p<=9;p++)h+='<g class="tok fld" data-f="'+p+'" transform="translate('+FP[p][0]+','+FP[p][1]+')"><circle r="13"/><text dy="4.5">'+POS[p]+'</text></g>';
   if(!S.ended){
     h+='<g class="tok bat" transform="translate(124,252)"><circle r="12"/><text dy="4.5">'+(S.cur.i+1)+'</text></g>';
@@ -1348,40 +1385,40 @@ function fieldSVG(S){
   return h+'</svg>';
 }
 function lamps(cls,on,total){let h='';for(let i=0;i<total;i++)h+='<i class="lamp '+cls+(i<on?' on':'')+'"></i>';return h;}
-const PK={B:'ボール',C:'見逃しストライク',S:'空振りストライク',F:'ファウル'};
+const PK={B:ut('pitch.B'),C:ut('pitch.C'),S:ut('pitch.S'),F:ut('pitch.F')};
 function fixBtn(g){if(ui.ins!=null)return '';const n=(g.ev||[]).length,e=n?g.ev[n-1]:null;
-  return e&&(e.t==='bip'||e.t==='run'||e.t==='pa')?'<button class="fixlast" data-act="edit" data-ei="'+(n-1)+'">直す</button>':'';}
+  return e&&(e.t==='bip'||e.t==='run'||e.t==='pa')?'<button class="fixlast" data-act="edit" data-ei="'+(n-1)+'">'+ut('rec.fix')+'</button>':'';}
 function lastText(g,S){
-  const n=(g.ev||[]).length;if(!n)return quickMode(g)?'打席の結果を押してください。打球は、図の野手をタップしても入力できます。':'最初の1球からどうぞ。打球は、図の野手をタップすると早く入力できます。';
+  const n=(g.ev||[]).length;if(!n)return quickMode(g)?ut('last.startPa'):ut('last.startPitch');
   const l=S.log[S.log.length-1];
-  if(l&&l.ei===n-1)return '直前：'+(l.who?(l.k==='pa'?(l.i+1)+'番 '+shortName(l.who):l.who)+' ':'')+l.text+(l.sub?'。'+l.sub:'')+(l.runs?'（+'+l.runs+'点）':'');
-  const e=g.ev[n-1];return '直前：'+(e.t==='p'?PK[e.k]:'記録')+'　カウント '+S.b+'-'+S.s;
+  if(l&&l.ei===n-1)return ut('last.prefix')+(l.who?(l.k==='pa'?ut('last.paWho',{n:l.i+1,who:shortName(l.who)}):l.who)+' ':'')+l.text+(l.sub?ut('last.subSep')+l.sub:'')+(l.runs?ut('last.runs',{n:l.runs}):'');
+  const e=g.ev[n-1];return ut('last.prefix')+(e.t==='p'?PK[e.k]:ut('last.record'))+ut('last.count',{b:S.b,s:S.s});
 }
 function scoreTab(g,S){
   const bt=S.half,pl=S.lu[bt][S.cur.i];
-  let h=(ui.ins!=null?'<div class="insbar"><span><b>途中に追加しています</b>'+ET.inning(S.inn,bt)+'　'+(S.cur.i+1)+'番 '+esc(S.cur.n)+'の打席から（追加 '+(ui.insN||0)+'件）</span><button class="btn primary" data-act="ins-done">追加を終える</button></div>':'')+
+  let h=(ui.ins!=null?'<div class="insbar"><span><b>'+ut('rec.insTitle')+'</b>'+ut('rec.insFrom',{inning:ET.inning(S.inn,bt),n:S.cur.i+1,who:esc(S.cur.n),count:ui.insN||0})+'</span><button class="btn primary" data-act="ins-done">'+ut('rec.insDone')+'</button></div>':'')+
     '<div class="fwrap">'+fieldSVG(S)+'</div><div class="dock">';
   const Q=quickMode(g),midCount=S.b+S.s>0;
   h+='<section class="status"><div class="inn">'+(S.ended?ET.ended:ET.inning(S.inn,bt))+'</div>'+
-    '<div class="bso" aria-label="'+(Q&&!midCount?'':'ボール'+S.b+' ストライク'+S.s+' ')+'アウト'+S.outs+'">'+(Q&&!midCount?'':'<span class="g"><b>B</b>'+lamps('b',S.b,3)+'</span><span class="g"><b>S</b>'+lamps('s',S.s,2)+'</span>')+'<span class="g"><b>O</b>'+lamps('o',S.outs,2)+'</span></div>';
+    '<div class="bso" aria-label="'+(Q&&!midCount?'':ut('rec.bsoLabel',{b:S.b,s:S.s}))+ut('rec.outsLabel',{o:S.outs})+'">'+(Q&&!midCount?'':'<span class="g"><b>B</b>'+lamps('b',S.b,3)+'</span><span class="g"><b>S</b>'+lamps('s',S.s,2)+'</span>')+'<span class="g"><b>O</b>'+lamps('o',S.outs,2)+'</span></div>';
   // 投球数の上限：近づいたら残りの球数、超えたら超えた球数を出す（その試合の、いまの投手の球数）
   const lim=+g.plim||0,rest=lim-S.np;
-  const pw=Q||!lim?'':rest<=0?'<span class="plw over" role="status">上限'+lim+'球を'+(rest<0?(-rest)+'球':'')+(rest<0?'超え':'に到達')+'</span>':rest<=10?'<span class="plw near" role="status">上限まであと'+rest+'球</span>':'';
-  const npb=Q?'':'<button class="npbtn" data-act="plim" aria-label="投球数'+S.np+'球。押すと上限を設定"><b>'+S.np+'</b>球<small class="ni">（この回 '+S.npInn+(lim&&rest>10?'・上限'+lim:'')+'）</small>'+pw+(lim?'':'<span class="plset">上限</span>')+'</button>';
-  if(!S.ended)h+='<div class="duel"><div><small>打者</small>'+(S.cur.i+1)+'番 '+esc(pl.n||'名前不明')+(POS[pl.p]?'（'+POS[pl.p]+'）':'')+'</div><div><small>投手</small>'+esc(S.pitcher)+' '+npb+'</div></div>';
+  const pw=Q||!lim?'':rest<=0?'<span class="plw over" role="status">'+(rest<0?ut('rec.limitOver',{lim,over:ut('rec.limitOverBy',{n:-rest})}):ut('rec.limitReached',{lim}))+'</span>':rest<=10?'<span class="plw near" role="status">'+ut('rec.limitNear',{n:rest})+'</span>':'';
+  const npb=Q?'':'<button class="npbtn" data-act="plim" aria-label="'+ut('rec.pitchesLabel',{n:S.np})+'"><b>'+S.np+'</b>'+ut('rec.pitchesUnit')+'<small class="ni">'+ut('rec.pitchesInning',{n:S.npInn,lim:lim&&rest>10?ut('rec.pitchesLimit',{lim}):''})+'</small>'+pw+(lim?'':'<span class="plset">'+ut('rec.limitSet')+'</span>')+'</button>';
+  if(!S.ended)h+='<div class="duel"><div><small>'+ut('rec.batter')+'</small>'+ut('rec.batterNow',{n:S.cur.i+1,who:esc(pl.n||ET.unknownShort)})+(POS[pl.p]?ut('rec.batterPos',{pos:POS[pl.p]}):'')+'</div><div><small>'+ut('rec.pitcher')+'</small>'+esc(S.pitcher)+' '+npb+'</div></div>';
   h+='</section>';
-  const shareBtn=ui.local?'<button class="btn" data-act="share">記録係を交代する・途中経過を送る</button>':'';
-  if(S.ended){h+='<div class="row">'+(ui.canWrite?'<button class="btn" data-act="undo">試合終了を取り消す</button>':'')+shareBtn+'</div></div>';return h;}
+  const shareBtn=ui.local?'<button class="btn" data-act="share">'+ut('rec.share')+'</button>':'';
+  if(S.ended){h+='<div class="row">'+(ui.canWrite?'<button class="btn" data-act="undo">'+ut('rec.undoEnd')+'</button>':'')+shareBtn+'</div></div>';return h;}
   if(g.tbd&&ui.canWrite&&!(g.ev||[]).length){
-    h+='<div class="place"><p><b>先攻・後攻を選んでください</b><br>打順はそのまま引き継がれます。'+regInn(g)+'回・'+(quickMode(g)?'打席の結果だけ':'1球ごと')+'で記録します（<button class="inl" data-act="gset">変える</button>）。</p><div class="row"><button class="btn" data-act="side-set" data-v="0">'+esc(S.teams[0])+'が先攻</button><button class="btn" data-act="side-set" data-v="1">'+esc(S.teams[0])+'が後攻</button></div></div></div>';
+    h+='<div class="place"><p><b>'+ut('rec.sideTitle')+'</b><br>'+ut('rec.sideBody',{inn:regInn(g),how:quickMode(g)?ut('rec.modePa'):ut('rec.modePitch')})+'<button class="inl" data-act="gset">'+ut('rec.change')+'</button>'+ut('rec.sideBodyEnd')+'</p><div class="row"><button class="btn" data-act="side-set" data-v="0">'+ut('rec.sideAway',{team:esc(S.teams[0])})+'</button><button class="btn" data-act="side-set" data-v="1">'+ut('rec.sideHome',{team:esc(S.teams[0])})+'</button></div></div></div>';
     return h;
   }
   if(!ui.canWrite)return h+'</div>';
   if(ui.mode==='place'){
     const fb=p=>'<button data-act="place-f" data-f="'+p+'">'+POS[p]+'</button>';
-    h+='<div class="place"><p><b>'+esc(pendLabel(ui.pend))+'</b>：打球が飛んだ方向の野手をタップ（アウトなら捕った野手）。上の図で野手をドラッグすると、打球の位置も残せます。</p>'+
-      '<div class="fgrid" aria-label="打球の方向の野手"><div>'+fb(7)+fb(8)+fb(9)+'</div><div>'+fb(5)+fb(6)+fb(4)+fb(3)+'</div><div>'+fb(1)+fb(2)+'</div></div>'+
-      '<div class="row"><button class="btn" data-act="place-cancel">やめる</button><button class="btn" data-act="place-skip">野手を記録しない</button></div></div></div>';
+    h+='<div class="place"><p><b>'+esc(pendLabel(ui.pend))+'</b>'+ut('rec.placeHint')+'</p>'+
+      '<div class="fgrid" aria-label="'+ut('rec.placeGrid')+'"><div>'+fb(7)+fb(8)+fb(9)+'</div><div>'+fb(5)+fb(6)+fb(4)+fb(3)+'</div><div>'+fb(1)+fb(2)+'</div></div>'+
+      '<div class="row"><button class="btn" data-act="place-cancel">'+ut('rec.placeCancel')+'</button><button class="btn" data-act="place-skip">'+ut('rec.placeSkip')+'</button></div></div></div>';
     return h;
   }
   const hasRun=[1,2,3].some(k=>S.bases[k]),n=(g.ev||[]).length;
@@ -1390,23 +1427,23 @@ function scoreTab(g,S){
       if((code==='DP'||code==='SAC'||code==='FC')&&!hasRun)dis=true;if(code==='DP'&&S.outs>=2)dis=true;if(code==='SF'&&(!S.bases[3]||S.outs>=2))dis=true;
       return '<button class="btn qb '+(cls||'')+(span?' span2':'')+'" data-act="qres" data-res="'+code+'"'+(dis?' disabled':'')+'>'+label+'</button>';};
     h+='<div class="lastrow"><p class="last" role="status">'+esc(lastText(g,S))+'</p>'+fixBtn(g)+'<button class="savest" data-act="save-retry"></button></div><div class="pad qpad">'+
-      '<button class="btn sm" data-act="undo"'+((ui.ins!=null?ui.insN:n)?'':' disabled')+'>↩ 取り消し</button><button class="btn sm" data-act="runner"'+(hasRun?'':' disabled')+'>盗塁・進塁</button>'+
-      '<button class="btn sm" data-act="subs">選手交代</button><button class="btn sm" data-act="more">その他</button>'+
+      '<button class="btn sm" data-act="undo"'+((ui.ins!=null?ui.insN:n)?'':' disabled')+'>'+ut('rec.undo')+'</button><button class="btn sm" data-act="runner"'+(hasRun?'':' disabled')+'>'+ut('rec.runner')+'</button>'+
+      '<button class="btn sm" data-act="subs">'+ut('rec.subs')+'</button><button class="btn sm" data-act="more">'+ut('rec.more')+'</button>'+
       // 回数の少ない結果は上の小さい段、よく使う結果ほど下の大きい段（親指に近い）
-      rb('2B','二塁打','hitb rare')+rb('3B','三塁打','hitb rare')+rb('HR','本塁打','hitb rare')+rb('FC','野選','onb rare')+
-      rb('SAC','犠打','rare')+rb('SF','犠飛','rare')+rb('DP','併殺','rare')+'<button class="btn qb rare" data-act="kd"'+(kdOk(S)?'':' disabled')+'>振り逃げ</button>'+
-      rb('BB','四球','onb')+rb('HBP','死球','onb')+rb('E','失策','onb')+rb('LO','ライナー')+
-      rb('1B','単打','hitb big')+rb('GO','ゴロ','big')+rb('FO','フライ','big')+rb('K','三振','big')+'</div></div>';
+      rb('2B',ut('rec.q2B'),'hitb rare')+rb('3B',ut('rec.q3B'),'hitb rare')+rb('HR',ut('rec.qHR'),'hitb rare')+rb('FC',ut('rec.qFC'),'onb rare')+
+      rb('SAC',ut('rec.qSAC'),'rare')+rb('SF',ut('rec.qSF'),'rare')+rb('DP',ut('rec.qDP'),'rare')+'<button class="btn qb rare" data-act="kd"'+(kdOk(S)?'':' disabled')+'>'+ut('rec.qKD')+'</button>'+
+      rb('BB',ut('rec.qBB'),'onb')+rb('HBP',ut('rec.qHBP'),'onb')+rb('E',ut('rec.qE'),'onb')+rb('LO',ut('rec.qLO'))+
+      rb('1B',ut('rec.q1B'),'hitb big')+rb('GO',ut('rec.qGO'),'big')+rb('FO',ut('rec.qFO'),'big')+rb('K',ut('rec.qK'),'big')+'</div></div>';
     return h;
   }
   h+='<div class="lastrow"><p class="last" role="status">'+esc(lastText(g,S))+'</p>'+fixBtn(g)+'<button class="savest" data-act="save-retry"></button></div><div class="pad">'+
-    '<button class="btn sm" data-act="undo"'+((ui.ins!=null?ui.insN:n)?'':' disabled')+'>↩ 取り消し</button><button class="btn sm" data-act="runner"'+(hasRun?'':' disabled')+'>盗塁・進塁</button>'+
-    '<button class="btn sm" data-act="subs">選手交代</button><button class="btn sm" data-act="more">その他</button>'+
-    '<button class="btn hbpb" data-act="hbp">死球</button>'+(S.s===2?'<button class="btn hbpb" data-act="kd"'+(kdOk(S)?'':' disabled')+'>振り逃げ</button><button class="btn bip span2" data-act="bip">打った</button>':'<button class="btn bip span3" data-act="bip">打った（インプレー）</button>')+
-    '<button class="btn pb k-b" data-act="pitch" data-k="B"><b>ボール</b></button>'+
-    '<button class="btn pb k-s" data-act="pitch" data-k="C"><small>見逃し</small><b>ストライク</b></button>'+
-    '<button class="btn pb k-s" data-act="pitch" data-k="S"><small>空振り</small><b>ストライク</b></button>'+
-    '<button class="btn pb k-s" data-act="pitch" data-k="F"><b>ファウル</b></button></div></div>';
+    '<button class="btn sm" data-act="undo"'+((ui.ins!=null?ui.insN:n)?'':' disabled')+'>'+ut('rec.undo')+'</button><button class="btn sm" data-act="runner"'+(hasRun?'':' disabled')+'>'+ut('rec.runner')+'</button>'+
+    '<button class="btn sm" data-act="subs">'+ut('rec.subs')+'</button><button class="btn sm" data-act="more">'+ut('rec.more')+'</button>'+
+    '<button class="btn hbpb" data-act="hbp">'+ut('rec.hbp')+'</button>'+(S.s===2?'<button class="btn hbpb" data-act="kd"'+(kdOk(S)?'':' disabled')+'>'+ut('rec.kd')+'</button><button class="btn bip span2" data-act="bip">'+ut('rec.hit')+'</button>':'<button class="btn bip span3" data-act="bip">'+ut('rec.hitInPlay')+'</button>')+
+    '<button class="btn pb k-b" data-act="pitch" data-k="B"><b>'+ut('rec.ball')+'</b></button>'+
+    '<button class="btn pb k-s" data-act="pitch" data-k="C"><small>'+ut('rec.looking')+'</small><b>'+ut('rec.strike')+'</b></button>'+
+    '<button class="btn pb k-s" data-act="pitch" data-k="S"><small>'+ut('rec.swinging')+'</small><b>'+ut('rec.strike')+'</b></button>'+
+    '<button class="btn pb k-s" data-act="pitch" data-k="F"><b>'+ut('rec.foul')+'</b></button></div></div>';
   return h;
 }
 // 振り逃げができるのは、一塁が空いているか2アウトのとき
@@ -1414,26 +1451,26 @@ function kdOk(S){return !S.bases[1]||S.outs===2;}
 // 訂正の画面で、振り逃げが選べない・成り立たないときの説明（P＝その記録の直前の場面）
 function kdEditBad(d){return !!d&&d.e.t==='pa'&&d.e.k==='KD'&&!kdOk(d.pre);}
 function kdEditNote(P,e){if(kdOk(P))return '';
-  const why='一塁に走者がいて'+P.outs+'アウトなので、振り逃げは選べません（一塁が空いているか、2アウトのときだけ）。';
-  return e.t==='pa'&&e.k==='KD'?'<p class="warn">この場面では振り逃げは成り立ちません。'+why+'ほかの結果に直してください。</p>':'<p class="sum">'+why+'</p>';}
+  const why=ut('kd.why',{outs:P.outs});
+  return e.t==='pa'&&e.k==='KD'?'<p class="warn">'+ut('kd.bad',{why})+'</p>':'<p class="sum">'+why+'</p>';}
 function quickMode(g){return !!g&&g.mode==='pa';}
-const SEQ={B:['b','ボール'],C:['s','見逃し'],S:['s','空振り'],F:['s','ファウル'],X:['x','打'],D:['d','死球']};
-function seqHTML(q){if(q.length===1&&q[0]==='X')return '<i class="pt x">初球打ち</i>';return q.map(c=>SEQ[c]?'<i class="pt '+SEQ[c][0]+'">'+SEQ[c][1]+'</i>':'').join('');}
+const SEQ={B:['b',ut('seq.B')],C:['s',ut('seq.C')],S:['s',ut('seq.S')],F:['s',ut('seq.F')],X:['x',ut('seq.X')],D:['d',ut('seq.D')]};
+function seqHTML(q){if(q.length===1&&q[0]==='X')return '<i class="pt x">'+ut('seq.first')+'</i>';return q.map(c=>SEQ[c]?'<i class="pt '+SEQ[c][0]+'">'+SEQ[c][1]+'</i>':'').join('');}
 function logTab(g,S){
-  if(!S.log.length)return '<p class="empty">まだ記録がありません。</p>';
+  if(!S.log.length)return '<p class="empty">'+ut('log.empty')+'</p>';
   const ed=ui.canWrite;
-  let h=ed?'<p class="hint">記録をタップすると訂正できます。</p>':'';
-  if(ed&&ui.editBackup&&ui.editBackup.gid===ui.gid)h+='<button class="btn wide" data-act="ed-undo">直前の訂正を取り消す</button>';
+  let h=ed?'<p class="hint">'+ut('log.hint')+'</p>':'';
+  if(ed&&ui.editBackup&&ui.editBackup.gid===ui.gid)h+='<button class="btn wide" data-act="ed-undo">'+ut('log.undoEdit')+'</button>';
   h+='<ul class="log">';let key='';
   for(let i=S.log.length-1;i>=0;i--){
     const e=S.log[i],k=e.inn+'-'+e.half;
-    if(k!==key&&e.k!=='end'){key=k;h+='<li class="half">'+ET.inning(e.inn,e.half)+'　'+esc(S.teams[e.half])+'の攻撃</li>';}
+    if(k!==key&&e.k!=='end'){key=k;h+='<li class="half">'+ut('log.half',{inning:ET.inning(e.inn,e.half),team:esc(S.teams[e.half])})+'</li>';}
     const can=ed&&e.k!=='end';
     const o=cls=>can?'<li><button class="'+cls+'" data-act="edit" data-ei="'+e.ei+'">':'<li class="'+cls+'">',c=can?'</button></li>':'</li>';
-    const plus=e.runs?'<span class="plus">+'+e.runs+'点（'+esc(e.sc)+'）</span>':'<span></span>';
-    if(e.k==='pa')h+=o('pa'+(e.hit?' hit':''))+'<span><span class="who">'+(e.i+1)+'番 '+esc(shortName(e.who))+'</span>　<span class="what">'+esc(e.text)+'</span>'+(e.rbi?'　打点'+e.rbi:'')+(e.sub?'<span class="mv">'+esc(e.sub)+'</span>':'')+'</span>'+plus+
+    const plus=e.runs?'<span class="plus">'+ut('log.runs',{n:e.runs,who:esc(e.sc)})+'</span>':'<span></span>';
+    if(e.k==='pa')h+=o('pa'+(e.hit?' hit':''))+'<span><span class="who">'+ut('log.who',{n:e.i+1,who:esc(shortName(e.who))})+'</span>　<span class="what">'+esc(e.text)+'</span>'+(e.rbi?ut('log.rbi',{n:e.rbi}):'')+(e.sub?'<span class="mv">'+esc(e.sub)+'</span>':'')+'</span>'+plus+
       '<span class="seq">'+seqHTML(e.seq)+'</span>'+c;
-    else if(e.k==='run')h+=o('ev')+'<span>'+esc(e.who)+'：'+esc(e.text)+'</span>'+plus+c;
+    else if(e.k==='run')h+=o('ev')+'<span>'+ut('log.runWho',{who:esc(e.who),text:esc(e.text)})+'</span>'+plus+c;
     else h+=o('ev')+'<span>'+esc(e.text)+'</span><span></span>'+c;
   }
   return h+'</ul>';
@@ -1856,9 +1893,9 @@ function viewGame(){
   if(ui.ins!=null&&ui.tab!=='score'&&!(ui.tab==='lineup'&&ui.luFrom==='score'))endInsert();
   const g0=games[ui.gid],g=ui.ins!=null?Object.assign({},g0,{ev:(g0.ev||[]).slice(0,ui.ins)}):g0;const S=replay(g);ui.S=S;
   const rec=ui.tab==='score',at=t=>(!S.ended&&S.half===t)?' class="atb"':'';
-  let h=rec?'<nav class="top"><button class="back" data-act="home" aria-label="'+esc(navLabel())+'へ戻る">‹</button><div class="mini" aria-label="'+esc(S.teams[0])+' '+S.R[0]+' 対 '+S.R[1]+' '+esc(S.teams[1])+'"><span'+at(0)+'>'+esc(S.teams[0])+'</span><b>'+S.R[0]+'</b><i>–</i><b>'+S.R[1]+'</b><span'+at(1)+'>'+esc(S.teams[1])+'</span></div><button class="linebtn" data-act="line">LINE速報</button></nav>'+banners()
-    :'<nav class="top"><button class="back" data-act="home">‹ '+esc(navLabel())+'</button><div class="gset"><span class="gmeta">'+esc(fmtDate(g.date))+(gameMemo(g)?'　'+esc(gameMemo(g)):'')+'</span><span class="gsub"><button class="savest" data-act="save-retry"></button><button class="linebtn" data-act="line">LINE速報</button><button class="gbtn" data-act="gset"'+(ui.canWrite?'':' disabled')+'>'+regInn(g)+'回制'+(ui.canWrite?'　<b>⚙ 試合の設定</b>':'')+'</button></span></div></nav>'+banners()+boardHTML(g,S);
-  const tabs=[['score',ui.canWrite?'記録':'速報'],['log','経過'],['stats','成績'],['lineup','打順']];
+  let h=rec?'<nav class="top"><button class="back" data-act="home" aria-label="'+esc(ut('game.backTo',{where:navLabel()}))+'">‹</button><div class="mini" aria-label="'+esc(ut('game.miniScore',{away:S.teams[0],r0:S.R[0],r1:S.R[1],home:S.teams[1]}))+'"><span'+at(0)+'>'+esc(S.teams[0])+'</span><b>'+S.R[0]+'</b><i>–</i><b>'+S.R[1]+'</b><span'+at(1)+'>'+esc(S.teams[1])+'</span></div><button class="linebtn" data-act="line">'+ut('game.lineNews')+'</button></nav>'+banners()
+    :'<nav class="top"><button class="back" data-act="home">‹ '+esc(navLabel())+'</button><div class="gset"><span class="gmeta">'+esc(fmtDate(g.date))+(gameMemo(g)?'　'+esc(gameMemo(g)):'')+'</span><span class="gsub"><button class="savest" data-act="save-retry"></button><button class="linebtn" data-act="line">'+ut('game.lineNews')+'</button><button class="gbtn" data-act="gset"'+(ui.canWrite?'':' disabled')+'>'+ut('game.innings',{n:regInn(g)})+(ui.canWrite?'　<b>'+ut('game.settings')+'</b>':'')+'</button></span></div></nav>'+banners()+boardHTML(g,S);
+  const tabs=[['score',ui.canWrite?TABN.score:ut('tab.live')],['log',TABN.log],['stats',TABN.stats],['lineup',TABN.lineup]];
   h+='<div class="tabs" role="tablist">'+tabs.map(t=>'<button role="tab" data-act="tab" data-tab="'+t[0]+'" aria-selected="'+(ui.tab===t[0])+'">'+t[1]+'</button>').join('')+'</div>';
   h+=ui.tab==='log'?logTab(g,S):ui.tab==='stats'?statsTab(g,S):ui.tab==='lineup'?lineupTab(g,S):scoreTab(g,S);
   return h;
@@ -1868,7 +1905,7 @@ function viewGame(){
    ブラウザの戻る（Androidの戻るボタン・iPhoneのスワイプ）は、直前のタブ→直前の画面→試合一覧の順にさかのぼる。
    左上の戻るボタンは「来た画面」へ（同じ試合のタブはとばす）。1球ごとの入力は履歴に入れない。 */
 const NAV={ready:false,on:false,hi:0,list:[],key:'',skip:false};
-const TABN={score:'記録',log:'経過',stats:'成績',lineup:'打順'};
+const TABN={score:ut('tab.record'),log:ut('tab.log'),stats:ut('tab.stats'),lineup:ut('tab.lineup')};
 function routeOf(){if(ui.gid)return {gid:ui.gid,tab:ui.tab||'score'};const pv=ui.pv||{};
   return ui.view==='players'?{view:'players',pid:pv.pid||null,team:pv.team||'',sq:pv.sq||''}:{view:ui.view||''};}
 function routeKey(r){return r.gid?'g:'+r.gid+':'+r.tab:r.view==='players'?'p:'+(r.pid||''):'v:'+(r.view||'');}
@@ -1886,8 +1923,8 @@ function navTrack(){if(!NAV.ready)return;const r=routeOf(),k=routeKey(r);
 function navTarget(){const cur=screenKey(routeOf());
   for(let j=NAV.hi-1;j>=0;j--){const r=NAV.list[j];if(!r)return null;if(r.gid&&!games[r.gid])continue;if(screenKey(r)!==cur)return j;}return null;}
 function navParent(){const r=routeOf();return r.view==='players'&&r.pid?{view:'players',pid:null,team:r.team,sq:r.sq}:{view:''};}
-function routeLabel(r){if(r.gid)return '試合（'+(r.tab==='score'&&!ui.canWrite?'速報':TABN[r.tab]||'記録')+'）';
-  if(r.view==='players')return r.pid?'選手カルテ':'選手一覧';return r.view==='roster'?'名簿':'試合一覧';}
+function routeLabel(r){if(r.gid)return ut('nav.game',{tab:r.tab==='score'&&!ui.canWrite?ut('tab.live'):TABN[r.tab]||TABN.score});
+  if(r.view==='players')return r.pid?ut('nav.karte'):ut('nav.players');return r.view==='roster'?ut('nav.roster'):ut('nav.games');}
 function navLabel(){const j=navTarget();return routeLabel(j!=null?NAV.list[j]:navParent());}
 // 履歴の項目 r の画面にする。i があれば履歴をさかのぼった（足さない）、なければ新しく進む
 function navApply(r,i){ui.mode='idle';ui.pend=null;ui.luDraft=null;ui.luFrom='';ui.luFix=false;ui.cq=null;ui.ret=null;closeSheet();
@@ -1914,7 +1951,7 @@ function render(){
   ui.needRender=false;
   const m=$('#main');
   if(ui.gid&&!games[ui.gid]){
-    if(ui.loading){m.innerHTML='<p class="empty">読み込み中…</p>';return;}
+    if(ui.loading){m.innerHTML='<p class="empty">'+ut('home.loading')+'</p>';return;}
     ui.gid=null;ui.mode='idle';ui.pend=null;closeSheet();
   }
   navTrack();
