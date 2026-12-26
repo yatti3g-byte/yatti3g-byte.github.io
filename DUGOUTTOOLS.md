@@ -179,7 +179,7 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.a
 - PR では自動の確認（check。`tools/check`、GitHub Actions の `.github/workflows/check.yml`）が通ること。失敗があるときはマージしない。例外は `tools/check/allow.json` に理由つきで書く。暗い画面での目視など、自動で見られないものは今までどおり人が確かめる
 
 ## 10. 現状の差分（触るときに直す。直したら行を消す）
-- TapScore・CoachSync の保存処理を `shared/storage.v1.js` に置きかえる（アプリを触るときに対応）
+- CoachSync の保存処理を `shared/storage.v1.js` に置きかえる（アプリを触るときに対応）
 - CoachSync 以外の日付・時刻の置きかえ（候補：ほかのアプリの現地日付計算）
 - BaseballDecode のカード本文は辞典としての文体（常体・長文）で、§9の「です・ます。短く」と差がある（触るときに少しずつ合わせる）
 
