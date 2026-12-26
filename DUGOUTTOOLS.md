@@ -1,4 +1,4 @@
-# DugoutTools 共通仕様 v48（2026-12-26）
+# DugoutTools 共通仕様 v49（2026-12-26）
 
 リポジトリ `yatti3g-byte.github.io` の直下に置く。各アプリは直下のフォルダ（フォルダ名＝URLのパス。変えない）。アプリ固有の仕様と矛盾したらアプリ固有を優先し、その差分を §10 に書き足す。
 MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存データ・ファイル形式は壊さない（変えるときは移行処理を付ける）。
@@ -21,7 +21,7 @@ MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存�
 | id | 名前 | 塁 | URL（https://yatti3g-byte.github.io/…） | 言語 | 保存キー接頭辞 | sw |
 |---|---|---|---|---|---|---|
 | tapscore | TapScore | 一塁 | /TapScore/ | ja | `tapscore-` | あり |
-| pitchcount | PitchCount | 二塁 | /PitchCount/ | ja | `pitchcount-` | あり |
+| pitchcount | PitchCount | 二塁 | /PitchCount/ /PitchCount/en/ | ja en | `pitchcount-`（英語版は `pitchcount-en-`） | あり |
 | formnote | FormNote | 三塁 | /form-note/ /form-note-en/ /form-note-es/ | ja en es | `formnote-<lang>-` | なし |
 | shotfind | ShotFind | 本塁 | /ShotFind/ | ja | `shotfind-` | なし |
 | coachsync | CoachSync | なし | /CoachSync/ | ja | `coachsync_` | なし |

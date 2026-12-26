@@ -123,7 +123,7 @@ test("PitchCount の英語版のルール（Little League・Pitch Smart）の計
       await page.route(/\/PitchCount\/langs\.js$/, async route => {
         const response = await route.fetch();
         route.fulfill({ response, body: (await response.text()) +
-          `\nwindow.PC_TEST_RULES=${JSON.stringify(TEST_RULES)};window.PC_LANGS.push({code:'en',storageKey:'pitchcount-en-v1',ui:null,rules:'PC_TEST_RULES'});` });
+          `\nwindow.PC_TEST_RULES=${JSON.stringify(TEST_RULES)};window.PC_LANGS=window.PC_LANGS.filter(x=>x.code!=='en');window.PC_LANGS.push({code:'en',storageKey:'pitchcount-en-v1',ui:null,rules:'PC_TEST_RULES'});` });
       });
       await page.clock.install({ time: NOW });
       await page.goto(url + "?fixture=" + encodeURIComponent(JSON.stringify(fixture(rule, cases))));

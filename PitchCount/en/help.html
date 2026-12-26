@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PitchCount help | Youth baseball pitch counter (Little League, Pitch Smart)</title>
+<meta name="theme-color" content="#f6f5f0">
+<meta name="description" content="How to use PitchCount, a free youth baseball pitch counter: choosing Little League rules or Pitch Smart guidelines, counting during a game, reading who can pitch, asking AI about pitcher usage, and backing up your data.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PitchCount help | Youth baseball pitch counter">
+<meta property="og:description" content="How to use PitchCount, a free youth baseball pitch counter.">
+<meta property="og:url" content="https://yatti3g-byte.github.io/PitchCount/en/help.html">
+<link rel="canonical" href="https://yatti3g-byte.github.io/PitchCount/en/help.html">
+<link rel="alternate" hreflang="ja" href="https://yatti3g-byte.github.io/PitchCount/help.html">
+<link rel="alternate" hreflang="en" href="https://yatti3g-byte.github.io/PitchCount/en/help.html">
+<link rel="alternate" hreflang="x-default" href="https://yatti3g-byte.github.io/PitchCount/help.html">
+<meta property="og:image" content="https://yatti3g-byte.github.io/PitchCount/en/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="/shared/tokens.v1.css">
+<style>
+/* PitchCount 本体と同じ色・文字。1段組みで、上から読めば使えるようになる順に並べる（日本語版の使い方ページと同じ形） */
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 var(--font);-webkit-text-size-adjust:100%;overflow-x:clip}
+main{max-width:640px;margin:0 auto;padding:16px 16px 56px}
+a{color:var(--accent)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+.top a{font-weight:700;text-decoration:none}
+h1{font-size:30px;line-height:1.2;margin:0}
+.apphead{display:flex;align-items:center;gap:8px}
+.apphead .series-tag{display:block;font-size:12px;color:var(--muted);font-weight:400;line-height:1.3}
+.applogo{flex:none}.applogo .lb{fill:#cfe3d6}.applogo .lh{fill:#2f7d4f}.applogo .lp{fill:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .applogo .lb{fill:#33423a}:root:not([data-theme=light]) .applogo .lh{fill:#58b87e}}
+:root[data-theme=dark] .applogo .lb{fill:#33423a}:root[data-theme=dark] .applogo .lh{fill:#58b87e}
+.apphead{margin:18px 0 6px}
+.apphead .series-tag{font-size:13px}
+.lead{color:var(--muted);margin:0 0 16px}
+h2{font-size:20px;line-height:1.4;margin:36px 0 10px;padding-top:14px;border-top:2px solid var(--line)}
+h3{font-size:16px;margin:18px 0 4px}
+p{margin:0 0 10px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;padding:0;list-style:none}
+.toc a{display:inline-block;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 12px;font-size:14px;text-decoration:none;font-weight:700}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:s}
+.steps li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 52px;position:relative;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:800;display:grid;place-items:center}
+.steps b{display:block}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.note{background:var(--wn);border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0}
+ul.dots{margin:0 0 10px;padding-left:20px}
+ul.dots li{margin:2px 0}
+.lamps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}
+.lamps div{border-radius:12px;padding:10px;text-align:center;font-weight:700;font-size:14px;color:var(--accent-ink);background:var(--accent)}
+.lamps div:nth-child(2){background:var(--lamp-s);color:#2a2104}.lamps div:nth-child(3){background:var(--hit);color:var(--on-color)}
+.lamps small{display:block;font-weight:500;font-size:12px}
+dl{margin:0}dt{font-weight:700;margin-top:14px}dd{margin:2px 0 0}
+.go{display:block;text-align:center;background:var(--accent);color:var(--accent-ink);border-radius:12px;padding:14px;font-weight:700;text-decoration:none;margin:28px 0 10px}
+.foot{font-size:13px;color:var(--muted);text-align:center}
+.foot a{color:var(--muted)}
+kbd{font-family:inherit;font-size:14px;font-weight:700;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;background:var(--surface);white-space:nowrap}
+/* 英語版の文字（DUGOUTTOOLS.md §4） */
+:root{--font:system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif}
+</style>
+
+</head>
+<body>
+<main>
+<div class="top"><a href="index.html">‹ Open PitchCount</a><span class="foot">Free, no sign-up</span></div>
+<div class="apphead"><svg class="applogo" width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><rect class="lh" x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)"/><rect class="lb" x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)"/><rect class="lb" x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)"/><path class="lp" d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z"/></svg><h1>PitchCount help<span class="series-tag">DugoutTools</span></h1></div>
+<p class="lead">During a game, just tap once per pitch. Based on your league's limits, the app works out how many more pitches each pitcher can throw today and when they can pitch again.</p>
+<ul class="toc">
+  <li><a href="#start">Get started</a></li><li><a href="#count">Count a game</a></li><li><a href="#board">Who can pitch</a></li>
+  <li><a href="#history">History</a></li><li><a href="#ai">Ask AI</a></li><li><a href="#data">Your data</a></li><li><a href="#faq">Questions</a></li>
+</ul>
+
+<h2 id="start">Get started in 3 steps</h2>
+<ol class="steps">
+  <li><b>Choose your rules</b>Choose Little League (Regulation VI) or Pitch Smart (MLB and USA Baseball guidelines). For tournament rules or your team's own limits, choose "Custom limits" and enter the numbers.</li>
+  <li><b>Add your pitchers</b>A name and jersey number is all you need. Pick each pitcher's age group too (for example, "League age 9-10"); the limits depend on it.</li>
+  <li><b>Count a game</b>On the "Count" tab, choose the starting pitcher and tap "Start counting". Then tap once for every pitch.</li>
+</ol>
+<p class="note">New here? Before you add pitchers, try <b>"Try it with sample data (1 min)"</b>. It walks you through the screens and counting with 3 sample pitchers. You can delete the sample later in one step, and replay the tour any time from Settings.</p>
+
+<h2 id="count">Count a game</h2>
+<h3>Tap once per pitch</h3>
+<p>Tap the big button once for every pitch. The number on the button is how many pitches this pitcher has thrown in this game. If your finger hits it twice, a second tap within 0.4 seconds is not counted.</p>
+<div class="lamps"><div>Green<small>Room to go</small></div><div>Yellow<small>80% of the limit</small></div><div>Red<small>Limit reached</small></div></div>
+<p>At 80% of the limit and at the limit, the color changes and the phone vibrates (vibration works on Android only; on iPhone you see the color and message).</p>
+<h3>Made a mistake?</h3>
+<ul class="dots">
+  <li><kbd>Undo 1 pitch</kbd> removes the last pitch. Tap again to remove the one before it.</li>
+  <li><kbd>Fix the count</kbd> lets you type the number of pitches for this game, for example to match the scorebook.</li>
+</ul>
+<h3>Pitching changes</h3>
+<p>Tap a pitcher's name above the button. Each pitcher's count is kept separately. If you choose a pitcher who can't pitch that day, you are asked to confirm.</p>
+<h3>Going over the limit</h3>
+<p>PitchCount records the pitches that were actually thrown. It keeps counting after the limit is reached, so pitches to finish the current batter are recorded as they happened. It shows how many pitches over, such as "Reached the Daily limit of 85 pitches and is 3 over".</p>
+<h3>End game</h3>
+<p>Tap <kbd>End game</kbd> to get a summary of each pitcher's count and the next day they can pitch. Use <kbd>Share with another app</kbd> or <kbd>Copy</kbd> to send it to your team. While you count, the screen stays on.</p>
+
+<h2 id="board">Reading "Who can pitch"</h2>
+<p>Each pitcher has a card showing, in large type, how many more pitches they can throw that day.</p>
+<div class="card">
+  <ul class="dots">
+    <li><b>The big number</b> is how many pitches are left that day, under the strictest limit that applies.</li>
+    <li><b>The meters</b> show how far the pitcher is toward each limit.</li>
+    <li><b>Can't pitch</b>: on days a pitcher has reached a limit, needs rest, or would pitch a 3rd day in a row, the card turns red and shows the reason and when they can pitch again (and how many pitches).</li>
+  </ul>
+</div>
+<p>Use <kbd>◀</kbd> <kbd>▶</kbd> at the top to change the date and see who can throw how many pitches tomorrow or on the weekend. <kbd>Share</kbd> sends that day's list.</p>
+
+<h2 id="history">History (add or fix later)</h2>
+<p>The "History" tab lists outings by date. Tap one to change the pitch count, date or opponent, or to delete it.</p>
+<p>To add an outing you forgot to count, or one from another record, use <kbd>Add an outing by hand</kbd>. It counts toward totals such as rest days.</p>
+
+<h2 id="ai">Ask AI about pitcher usage</h2>
+<p>At the bottom of "Who can pitch". Before a weekend of games, it builds a question to ask an AI such as ChatGPT or Claude which pitchers should pitch in which game, and about how many pitches.</p>
+<ol class="steps">
+  <li><b>Choose what to ask</b>For example, "Plan pitchers for upcoming games" or "Save a pitcher for a big game". You can also write your own.</li>
+  <li><b>Add the upcoming games</b>Dates, number of games (doubleheaders work too), and a note such as "semifinal".</li>
+  <li><b>Leave out pitchers who won't pitch</b>Tap a pitcher to leave them out. The question only says they are not pitching, without a reason.</li>
+  <li><b>Send it</b>Tap <kbd>Copy the question and send it to an AI app</kbd> and choose your AI app. If no share screen appears, the question is copied, so paste it.</li>
+</ol>
+<p>Limits and rest days are numbers the app has already calculated, so the AI is less likely to suggest going over a limit by mistake. With "Hide player names" checked, names are sent as "Pitcher A" and so on.</p>
+<p class="note"><b>If a pitcher has any pain or discomfort in the shoulder or elbow, don't ask AI — don't let them pitch.</b> Check the AI's plan on "Who can pitch" before you use it.</p>
+
+<h2 id="data">Your data</h2>
+<h3>Where it runs</h3>
+<p>All pitch counting and the checks for whether a pitcher can pitch happen in your phone's browser.</p>
+<h3>What is saved on this device</h3>
+<ul class="dots">
+  <li>Your pitchers, outings, chosen rules, and the schedule and conditions for the AI question are saved in this browser.</li>
+  <li>Records are saved separately for each language. The English and Japanese versions do not share records.</li>
+  <li>A backup file is created only when you make one.</li>
+  <li>If saved records can't be read, they are kept separately on this device instead of being deleted, and the app starts fresh.</li>
+  <li>Clearing your browser data also deletes your records, so make a backup file.</li>
+</ul>
+<h3>When it connects to the internet</h3>
+<ul class="dots">
+  <li>The app itself is downloaded when you open the page. Once opened, it works with no signal.</li>
+  <li>When you share a record, give the AI question to an AI app, or send a backup file, the content goes to whoever you chose.</li>
+</ul>
+<h3>Backup files</h3>
+<ul class="dots">
+  <li><b>Make a backup</b>: <kbd>Make a backup</kbd> in Settings puts your records in one file. On a phone, a share screen opens; save it to Google Drive, iCloud, or similar. If you clear your browser data or lose your phone, you can restore from the backup.</li>
+  <li><b>Replace with a backup</b>: choose a file with <kbd>Replace with a backup</kbd> in Settings, and the records on this phone are <b>replaced</b> by the backup (they are not merged). Your records from before the replacement are also kept, just in case.</li>
+</ul>
+
+<h2 id="faq">Questions</h2>
+<dl>
+  <dt>Do pickoff throws and balks count?</dt>
+  <dd>Pickoff throws and throws to fielders don't count. Whether pitches on a balk count depends on your league; check your tournament rules.</dd>
+  <dt>How is "1 week" counted?</dt>
+  <dd>It's the total for the last 7 days including that day (used with custom limits).</dd>
+  <dt>My tournament's rules are different.</dt>
+  <dd>Follow your tournament rules first. If the numbers differ, choose "Custom limits" in Settings and enter daily, 2-day and weekly limits.</dd>
+  <dt>Is Pitch Smart a rule?</dt>
+  <dd>No. Pitch Smart is a set of recommended guidelines from MLB and USA Baseball. Little League's pitch count rules follow the same numbers for players 16 and under. PitchCount shows Pitch Smart as guidelines and Little League as rules.</dd>
+  <dt>What is "league age"?</dt>
+  <dd>Little League sets limits by league age, which is based on a player's age on a set date each year, not their age today. Check your league for each player's league age.</dd>
+  <dt>Does it work at fields with no signal?</dt>
+  <dd>Yes, once you have opened it. Records are saved on your phone.</dd>
+  <dt>Can I put it on my home screen?</dt>
+  <dd>On iPhone, use "Add to Home Screen" from Safari's share button. On Android, use "Add to Home screen" from the Chrome menu. It then opens like an app.</dd>
+  <dt>Can two phones see the same records?</dt>
+  <dd>No. Records are saved on each phone. When you change phones, use "Make a backup" on the old phone and "Replace with a backup" on the new one. After "End game", you can share each game's counts.</dd>
+  <dt>Where can I see the sources for the rules?</dt>
+  <dd>"Sources for the rules" in Settings lists where each rule comes from and the date we checked it.</dd>
+</dl>
+
+<a class="go" href="index.html">Open PitchCount</a>
+<div id="dt-series" data-version="1.0"></div>
+</main>
+<script src="/shared/series.js" defer></script>
+</body>
+</html>
