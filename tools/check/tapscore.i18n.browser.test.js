@@ -2,6 +2,7 @@
 // main（変更の前）の版の TapScore と、今の TapScore を、同じ時刻・同じ乱数で開き、
 // ホーム・見本（「体験をはじめる」）の選手のカルテ・見本の試合の各タブ・名簿の画面と、書き出した試合のHTMLの本文を並べ比べる。
 // main の版のサーバーは、TapScore/ の中のファイルをすべて main の版から出す（入口が今の版の app.js を読まないように）。
+// 試合の記録の計算（replay）が作る文も、決まった乱数で作った多くの試合で比べる（段階2）。
 // あわせて、書き出した試合のHTMLを通信なしで単独で開いたときに、色の変数（shared/tokens.v1.css）が効いていることを確かめる。
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -79,8 +80,52 @@ async function capture(page, url) {
     return html.slice(html.indexOf("</style>"));
   }));
   out.ids = ids;
+  out.engine = await page.evaluate(ENGINE_FUZZ);
   return out;
 }
+
+// 試合の記録の計算（replay）が作る文を、決まった乱数で作った多くの試合で並べ比べる（段階2：表示の言葉を言語の表へ移す）。
+// 見本の試合に出てこない場面（交代・タイブレーク・打ち切り・勝利投手の注記・名前のない打者など）も通るように、出来事を混ぜて作る
+const ENGINE_FUZZ = () => {
+  let seed = 7;
+  const rnd = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return Math.floor(seed / 2147483648 * n); };
+  const pick = a => a[rnd(a.length)];
+  const RESS = ["1B", "2B", "3B", "HR", "GO", "FO", "LO", "DP", "SAC", "SF", "E", "FC"];
+  // 投手が打順にいない（DH）並びも混ぜる（既定の投手名の文を通す）
+  const lineup = () => [8, 6, 4, 3, 5, 7, 9, 2, rnd(4) ? 1 : 10].map((p, i) => ({ n: rnd(4) ? "選手" + i : "", p }));
+  const event = () => {
+    const k = rnd(100);
+    if (k < 40) return { t: "p", k: pick(["B", "B", "C", "S", "F"]) };
+    if (k < 47) return { t: "pa", k: pick(["BB", "HBP", "K", "KL", "KS", "KD"]), pk: rnd(2) ? pick(["B", "C", "S"]) : undefined };
+    if (k < 50) return { t: "hbp" };
+    if (k < 72) return { t: "bip", res: pick(RESS), f: rnd(10), b: rnd(5), r: { 1: rnd(5), 2: rnd(5), 3: rnd(5) }, q: rnd(4) === 0, rbi: rnd(5) ? undefined : rnd(3) };
+    if (k < 82) { const from = 1 + rnd(3); return { t: "run", from, to: pick([0, 0, 4, from + 1, 3]), k: pick(["SB", "WP", "PB", "BK", "ADV", "CS", "PO", undefined]) }; }
+    if (k < 85) return { t: "sub", tm: rnd(2), i: rnd(9), n: rnd(3) ? "代" + rnd(9) : "", p: rnd(11) };
+    if (k < 89) return rnd(2) ? { t: "pc", tm: rnd(2), i: rnd(9) } : { t: "pc", tm: rnd(2), n: rnd(2) ? "救" + rnd(9) : "", keep: rnd(3) === 0 };
+    if (k < 91) return { t: "bat", tm: rnd(2), i: rnd(9) };
+    if (k < 93) return rnd(2) ? { t: "drop", tm: rnd(2) } : { t: "add", tm: rnd(2), n: rnd(2) ? "追" + rnd(9) : "", p: rnd(11) };
+    if (k < 96) return { t: "tb", n: pick([2, 3]) };
+    return { t: "cut" };
+  };
+  const out = { games: [], resText: [], names: [] };
+  for (let n = 0; n < 400; n++) {
+    const ev = [];
+    const len = 20 + rnd(260);
+    for (let i = 0; i < len; i++) ev.push(event());
+    if (rnd(5)) ev.push({ t: "end", why: pick(["reg", "time", "cold", "rain", "other", "xx"]) });
+    const g = { lu: [lineup(), lineup()], teams: rnd(3) ? ["A", "B"] : [], sp: rnd(2) ? ["", "先発X"] : undefined, ev };
+    const S = replay(g);
+    out.games.push({
+      log: S.log, end: endLabel(S), dec: S.dec, note: S.decNote, pit: S.pit, teams: S.teams,
+      pas: [0, 1].map(t => [...S.bst[t].values()].map(r => r.n + ":" + r.pas.map(x => x.lbl).join(","))),
+      pst: [0, 1].map(t => [...S.pst[t].keys()])
+    });
+  }
+  for (const r of RESS) for (let f = 0; f <= 10; f++) out.resText.push(resText(r, f));
+  for (let i = 0; i < 12; i++) out.names.push(pname({ n: "" }, i), shortName(pname({ n: "" }, i)), shortName("名前不明（x番）"));
+  out.missing = window.TS_ENGINE_MISSING ? window.TS_ENGINE_MISSING.slice() : [];
+  return out;
+};
 
 function baseRefOf() {
   return process.env.GITHUB_REF === "refs/heads/main" ? "HEAD^" : `origin/${process.env.GITHUB_BASE_REF || "main"}`;
@@ -125,6 +170,9 @@ test("TapScore の日本語版の画面と書き出しの本文が、main の版
     }
     const [expected, actual] = results;
     assert.ok(expected.ids.length > 0, "見本の試合が見つからない（テストの前提が崩れた）");
+    // main の版には言葉の表がないので、表に足りない項目の記録は今の版だけで確かめる（空であること）
+    assert.deepEqual(actual.engine.missing, [], "日本語の言葉の表に足りない項目がある");
+    actual.engine.missing = expected.engine.missing;
     assert.deepEqual(actual, expected, "TapScore の画面か書き出しの本文が、main の版と違う");
     assert.deepEqual(errors, [], "ブラウザのエラー");
   } finally {
