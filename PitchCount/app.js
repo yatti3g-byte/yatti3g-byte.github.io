@@ -241,6 +241,7 @@ const UI_STRINGS={
     'share.footNone':'（PitchCountで記録 · DugoutTools）',
     'share.gameHead':'【球数】{d}',
     'share.next':'（次は{d}から{max}）',
+    'share.nextNone':'（次は{d}から）',
     'toast.ruleSet':'{name}のルールにしました',
     'toast.pickBlocked':'{who}はこの日は投げられません：{why}',
     'toast.cur':'{who}：この日{n}球・{state}',
@@ -285,7 +286,8 @@ const UI_STRINGS={
     'import.keepFail':'いまの記録を残せなかったので、控えからは戻していません。端末の空き容量を確かめてください',
     'import.ruleReset':'控えから戻しました。控えのルールはこの画面では使えないため、ルールを未選択にしました。ルールと投手の区分を選び直してください',
     'import.done':'控えから戻しました',
-    'cls.sep':'・'
+    'cls.sep':'・',
+    'sep.space':'　'
   }
 };
 {const e=LANGS.find(x=>x.code===UI_LANG);if(UI_LANG!=='ja')UI_STRINGS[UI_LANG]=(e&&e.ui&&window[e.ui])||{};}
@@ -501,7 +503,7 @@ const banWhy=(b,date)=>t(b.key,{n:b.n,date:md(date)});
 /* ---------- 画面 ---------- */
 function render(){
   const tabs=[['board',t('tab.board')],['count',t('tab.count')],['history',t('tab.history')],['settings',t('tab.settings')]];
-  let h='<header class="mast"><div class="apphead"><svg class="applogo" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect class="lh" x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)"/><rect class="lb" x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)"/><rect class="lb" x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)"/><path class="lp" d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z"/></svg><h1>PitchCount<span class="series-tag">DugoutTools</span></h1></div><small>'+(rule()?esc(shortRule())+'　':'')+'<a class="helpl" href="help.html" target="_blank" rel="noopener">'+t('nav.help')+'</a></small></header>'+
+  let h='<header class="mast"><div class="apphead"><svg class="applogo" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect class="lh" x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)"/><rect class="lb" x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)"/><rect class="lb" x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)"/><path class="lp" d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z"/></svg><h1>PitchCount<span class="series-tag">DugoutTools</span></h1></div><small>'+(rule()?esc(shortRule())+t('sep.space'):'')+'<a class="helpl" href="help.html" target="_blank" rel="noopener">'+t('nav.help')+'</a></small></header>'+
     '<nav class="tabs" role="tablist">'+tabs.map(tb=>'<button role="tab" data-act="tab" data-v="'+tb[0]+'" aria-selected="'+(ui.view===tb[0])+'">'+tb[1]+(tb[0]==='count'&&D.live?' ●':'')+'</button>').join('')+'</nav>';
   if(noStore)h+='<p class="banner">'+t('banner.noStore')+'</p>';
   if(broken===1)h+='<p class="banner">'+t('banner.broken1')+'</p>';
@@ -801,7 +803,7 @@ function shareSheet(text){
 function boardText(d){return t('share.boardHead',{d:md(d)})+'\n'+D.players.map(p=>{const s=stat(p,d);
   return t('share.item',{who:label(p),state:s.blocked?t('state.blocked')+(s.rest?t('share.from',{d:md(s.rest.from)}):(()=>{const n=next(p,d);return n?t('share.from',{d:md(n.d)}):'';})()):remText(s)});}).join('\n')+'\n'+shareFoot();}
 function gameText(L){return t('share.gameHead',{d:md(L.date)})+(L.opp?' '+t('game.vs',{opp:L.opp}):'')+'\n'+D.outings.filter(o=>o.sid===L.id).map(o=>{const p=pl(o.pid),s=stat(p,L.date),n=next(p,L.date);
-  return label(p)+' '+t('unit.pitches',{n:o.n})+(n?t('share.next',{d:md(n.d),max:n.rem===Infinity?'':t('rem.max',{n:n.rem})}):'');}).join('\n')+'\n'+shareFoot();}
+  return label(p)+' '+t('unit.pitches',{n:o.n})+(n?(n.rem===Infinity?t('share.nextNone',{d:md(n.d)}):t('share.next',{d:md(n.d),max:t('rem.max',{n:n.rem})})):'');}).join('\n')+'\n'+shareFoot();}
 // 共有の文の最後の行（§7）：どのルールで数えたか＋「PitchCountで記録 · DugoutTools」。URL は入れない
 function shareFoot(){if(!rule())return t('share.footNone');if(D.rule==='custom')return t('share.footCustom');return t('share.boardFoot',{rule:shortRule()});}
 
@@ -863,7 +865,7 @@ document.addEventListener('click',async e=>{
   else if(a==='aook'){const n=parseInt($('#ao-n').value,10),d=$('#ao-date').value;if(!(n>0&&n<=300)||!d){toast(t('toast.needDateN'));return;}
     D.outings.push({id:uid(),pid:$('#ao-p').value,date:d,n,opp:$('#ao-opp').value.trim()});save();closeSheet();toast(t('toast.added'));render();}
   else if(a==='edito'){const o=D.outings.find(x=>x.id===id);if(!o)return;ui.sheet={oid:id};
-    sheet('<h3>'+esc(label(pl(o.pid)))+'　'+md(o.date)+'</h3><div class="grid2"><label class="fld">'+t('field.date')+'<input type="date" id="eo-date" value="'+o.date+'"></label><label class="fld">'+t('field.pitches')+'<input id="eo-n" type="number" inputmode="numeric" min="1" max="300" value="'+o.n+'"></label></div><label class="fld">'+t('field.opp')+'<input id="eo-opp" maxlength="20" value="'+esc(o.opp||'')+'"></label><div class="row"><button class="btn" data-act="close">'+t('common.cancel')+'</button><button class="btn primary" data-act="eook">'+t('common.save')+'</button></div><button class="btn danger" data-act="delo">'+t('outing.delete')+'</button>');}
+    sheet('<h3>'+esc(label(pl(o.pid)))+t('sep.space')+md(o.date)+'</h3><div class="grid2"><label class="fld">'+t('field.date')+'<input type="date" id="eo-date" value="'+o.date+'"></label><label class="fld">'+t('field.pitches')+'<input id="eo-n" type="number" inputmode="numeric" min="1" max="300" value="'+o.n+'"></label></div><label class="fld">'+t('field.opp')+'<input id="eo-opp" maxlength="20" value="'+esc(o.opp||'')+'"></label><div class="row"><button class="btn" data-act="close">'+t('common.cancel')+'</button><button class="btn primary" data-act="eook">'+t('common.save')+'</button></div><button class="btn danger" data-act="delo">'+t('outing.delete')+'</button>');}
   else if(a==='eook'){const o=D.outings.find(x=>x.id===ui.sheet.oid),n=parseInt($('#eo-n').value,10),d=$('#eo-date').value;if(!(n>0&&n<=300)||!d){toast(t('toast.needDateN'));return;}
     o.n=n;o.opp=$('#eo-opp').value.trim();if(!(D.live&&o.sid===D.live.id))o.date=d;save();closeSheet();render();}
   else if(a==='delo'){const oid=ui.sheet.oid;confirmSheet(t('confirm.delOuting'),t('common.delete'),()=>{const o=D.outings.find(x=>x.id===oid);D.outings=D.outings.filter(x=>x.id!==oid);if(D.live&&o)D.live.hist=D.live.hist.filter(x=>x!==o.pid||o.sid!==D.live.id);save();render();},true);}

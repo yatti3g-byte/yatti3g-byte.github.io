@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PitchCount | Free youth baseball pitch counter with Little League and Pitch Smart limits</title>
+<meta name="theme-color" content="#f6f5f0">
+<meta name="description" content="A free pitch counter for youth baseball. Tap once per pitch and see how many pitches are left today and when each pitcher can pitch again, under Little League rules or Pitch Smart guidelines. No sign-up.">
+<link rel="canonical" href="https://yatti3g-byte.github.io/PitchCount/en/">
+<link rel="alternate" hreflang="ja" href="https://yatti3g-byte.github.io/PitchCount/">
+<link rel="alternate" hreflang="en" href="https://yatti3g-byte.github.io/PitchCount/en/">
+<link rel="alternate" hreflang="x-default" href="https://yatti3g-byte.github.io/PitchCount/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PitchCount | Youth baseball pitch counter">
+<meta property="og:description" content="Tap once per pitch. See how many pitches are left today and when each pitcher can pitch again, under your league's limits. Free, no sign-up, and your data stays on your device.">
+<meta property="og:url" content="https://yatti3g-byte.github.io/PitchCount/en/">
+<meta property="og:image" content="https://yatti3g-byte.github.io/PitchCount/en/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"PitchCount","alternateName":"Youth baseball pitch counter","url":"https://yatti3g-byte.github.io/PitchCount/en/","applicationCategory":"SportsApplication","operatingSystem":"Web","inLanguage":"en","description":"Counts each pitcher's pitches in youth baseball and shows how many are left and when they can pitch again, under Little League rules or Pitch Smart guidelines.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isPartOf":{"@type":"WebSite","name":"DugoutTools","url":"https://yatti3g-byte.github.io/"}}
+</script>
+<link rel="stylesheet" href="/shared/tokens.v1.css">
+<script src="/shared/share.v1.js"></script>
+<link rel="stylesheet" href="/PitchCount/app.css">
+<style>:root{--font:system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif}</style>
+</head>
+<body>
+<noscript><p style="max-width:540px;margin:16px auto;padding:0 16px">PitchCount needs JavaScript. Please turn it on in your browser settings.</p></noscript>
+<main id="main"></main>
+<section class="about" aria-labelledby="about-h">
+<h2 id="about-h">Count pitches, protect young arms</h2>
+<p>PitchCount is a free web app for youth baseball. Tap once for every pitch, and it works out how many more pitches each pitcher can throw today and when they can pitch again. Choose Little League rules (daily limits by league age, rest days, and no pitching on 3 days in a row), the Pitch Smart guidelines from MLB and USA Baseball (including ages 17-18), or set your own limits for a tournament or your team.</p>
+<h3>When it helps</h3>
+<ul>
+<li>In the dugout, when you want a reliable pitch count for each pitcher, separate from the scorebook</li>
+<li>Before a weekend of games or a tournament, when you plan who can pitch and how much</li>
+<li>As a parent, when you want to keep a record of your child's outings</li>
+</ul>
+<h3>Questions</h3>
+<p><b>Do I need to install anything or sign up?</b> No. Open it in your phone's browser. Once opened, it also works at fields with no signal.</p>
+<p><b>What if a pitcher goes over the limit?</b> PitchCount keeps counting and shows how many pitches over. Finishing the current batter is recorded as it happened.</p>
+<p>See the <a href="help.html">help page</a> for how to read the screens, ask AI about pitcher usage, and back up your data.</p>
+</section>
+<div class="dtwrap"><div id="dt-series" data-version="1.0"></div></div>
+<div id="sheet" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/shared/datetime.v1.js"></script>
+<script src="/shared/storage.v1.js"></script>
+<script src="/PitchCount/langs.js"></script>
+<script src="/PitchCount/data/en/ui.js"></script>
+<script src="/PitchCount/data/en/rules.js"></script>
+<script src="/PitchCount/app.js"></script>
+<script src="/shared/series.js" defer></script>
+</body>
+</html>

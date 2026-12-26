@@ -1,5 +1,5 @@
 // PitchCount の使える言語の一覧（1か所にまとめる）。
-// 今は日本語だけ。英語・スペイン語を足すときは、この一覧に1行足し、
+// 日本語と英語。スペイン語を足すときは、この一覧に1行足し、
 // data/<言語>/ui.js（画面の文言）・data/<言語>/rules.js（ルールの表示の文と出典。ui・rules に、その表を入れた
 // window の名前を書く）と <言語>/ に入口ページを置きます（I18N.md の段階4・5）。
 // 日本語は元の言語のため、画面の文言は app.js の UI_STRINGS.ja、ルールの文は RULE_TEXT.ja にあります。
@@ -17,5 +17,15 @@ window.PC_LANGS = [
     share: 'line',
     ui: null,
     rules: null
+  },
+  {
+    code: 'en',
+    label: 'English',
+    segment: 'en/',
+    entry: 'en/index.html',
+    help: 'en/help.html',
+    storageKey: 'pitchcount-en-v1',
+    ui: 'PC_UI_EN',
+    rules: 'PC_RULES_EN'
   }
 ];

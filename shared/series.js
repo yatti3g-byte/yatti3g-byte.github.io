@@ -31,7 +31,7 @@
       ja: '1球ずつタップして記録するスコアブック',
       en: 'A scorebook you keep one tap per pitch',
       es: 'Anotador de béisbol, un toque por lanzamiento' },
-    { name: 'PitchCount', path: '/PitchCount/', langs: ['ja'],
+    { name: 'PitchCount', path: { ja: '/PitchCount/', en: '/PitchCount/en/' }, langs: ['ja', 'en'],
       ja: '投げた球を1球ずつ記録し、制限まであと何球かを出す',
       en: "Logs every pitch thrown and shows how many are left under your league's limit",
       es: 'Registra cada lanzamiento y muestra cuántos quedan según el límite de tu liga' },

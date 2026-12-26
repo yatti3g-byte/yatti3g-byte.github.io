@@ -9,14 +9,16 @@
 - AIに起用を相談：予定の試合と残り球数から、ChatGPT・Claudeなどに貼る相談文を作る
 - 登録なし。データは端末のブラウザの中だけに保存
 
-公開ページ：https://yatti3g-byte.github.io/PitchCount/
+公開ページ：https://yatti3g-byte.github.io/PitchCount/（英語版：https://yatti3g-byte.github.io/PitchCount/en/ 。英語版のルールは Little League・Pitch Smart・自分で設定）
 
 ## ファイル
 
 - `index.html` アプリの入口（画面の土台と、各ファイルの読み込み）
 - `app.css` 画面の見た目
 - `app.js` アプリの動き（画面の文言は `UI_STRINGS.ja` と `t()`、ルールの表示の文と出典は `RULE_TEXT.ja`）
-- `langs.js` 使える言語の一覧（今は日本語だけ）
+- `langs.js` 使える言語の一覧（日本語・英語）
+- `data/en/ui.js` 英語の画面の文言、`data/en/rules.js` 英語版のルールの文と出典
+- `en/index.html`・`en/help.html`・`en/og.jpg` 英語版の入口・使い方ページ・プレビュー画像
 - `I18N.md` 多言語化の計画
 - `help.html` 使い方ページ
 - `sw.js` 一度開いたら電波がなくても開けるようにする

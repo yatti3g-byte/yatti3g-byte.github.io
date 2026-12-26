@@ -786,7 +786,8 @@ test("BaseballDecode language switch links to the same page and keeps the hash",
     try {
       const hrefs = await portal.page.locator(".langs a")
         .evaluateAll((els) => els.map((e) => e.getAttribute("href")));
-      assert.deepEqual(hrefs, ["/form-note-en/", "/form-note-es/", "/BaseballDecode/en/", "/BaseballDecode/es/"]);
+      // 並びは DUGOUTTOOLS.md §2 の台帳の順（PORTAL.md §3）
+      assert.deepEqual(hrefs, ["/PitchCount/en/", "/form-note-en/", "/form-note-es/", "/BaseballDecode/en/", "/BaseballDecode/es/"]);
       assert.deepEqual(portal.errors, []);
     } finally {
       await portal.context.close();

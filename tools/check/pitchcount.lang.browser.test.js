@@ -28,7 +28,7 @@ const data = (rule, extra = {}) => ({
   live: null, ...extra
 });
 
-async function open(context, url, { lang = "ja", seed = {}, enEntry = {} } = {}) {
+async function open(context, url, { lang = "ja", seed = {}, enEntry = {}, onlyJa = false } = {}) {
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
@@ -38,13 +38,20 @@ async function open(context, url, { lang = "ja", seed = {}, enEntry = {} } = {})
       route.fulfill({ response, body: (await response.text()).replace('<html lang="ja">', '<html lang="en">') });
     });
   }
+  // 言語が1つ（日本語だけ）のときの画面を見るために、langs.js から en の行を外す
+  if (onlyJa) {
+    await page.route(/\/PitchCount\/langs\.js$/, async route => {
+      const response = await route.fetch();
+      route.fulfill({ response, body: (await response.text()) + "\nwindow.PC_LANGS=window.PC_LANGS.filter(x=>x.code!=='en');" });
+    });
+  }
   // 日本語の画面でも、言語が2つあるときの言語の切りかえを見るために、en の行を足す
   if (lang === "en" || enEntry.addToJa) {
     const entry = { code: "en", label: "English", segment: "en/", storageKey: "pitchcount-en-v1", ui: null, rules: "PC_TEST_RULES", ...enEntry };
     delete entry.addToJa;
     await page.route(/\/PitchCount\/langs\.js$/, async route => {
       const response = await route.fetch();
-      route.fulfill({ response, body: (await response.text()) + `\nwindow.PC_TEST_RULES=${JSON.stringify(EN_RULES)};window.PC_LANGS.push(${JSON.stringify(entry)});` });
+      route.fulfill({ response, body: (await response.text()) + `\nwindow.PC_TEST_RULES=${JSON.stringify(EN_RULES)};window.PC_LANGS=window.PC_LANGS.filter(x=>x.code!=='en');window.PC_LANGS.push(${JSON.stringify(entry)});` });
     });
   }
   await page.addInitScript(values => {
@@ -84,9 +91,9 @@ test("PitchCount の言語ごとの決まり（共有の文・保存キー・共
   try {
     const context = await browser.newContext({ timezoneId: "Asia/Tokyo", viewport: { width: 375, height: 844 }, serviceWorkers: "block" });
 
-    // 日本語：共有の文の最後の行、LINE のボタン、言語が1つなので言語の切りかえは出ない
+    // 日本語：共有の文の最後の行、LINE のボタン、言語が1つ（langs.js から en を外す）なら言語の切りかえは出ない
     {
-      const { page, errors } = await open(context, url, { seed: { "pitchcount-v1": data("gakudo") } });
+      const { page, errors } = await open(context, url, { seed: { "pitchcount-v1": data("gakudo") }, onlyJa: true });
       const text = await shareText(page);
       assert.equal(text.split("\n").at(-1), "（学童のルール · PitchCountで記録 · DugoutTools）", "登板可否の共有の文の最後の行");
       assert.doesNotMatch(text, /https?:/, "共有の文に URL を入れない");
