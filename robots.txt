@@ -1,4 +1,5 @@
 User-agent: *
+Disallow: /BRAND.md
 Disallow: /DUGOUTTOOLS.md
 Disallow: /PORTAL.md
 Disallow: /CLAUDE.md

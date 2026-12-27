@@ -12,6 +12,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { startServer } from "./server.mjs";
 import { checkCode, readPrefixes } from "./code.mjs";
+import { checkApps, checkAppsLive } from "./apps.mjs";
 import { checkPages, pagesFromSitemap, VIEWS } from "./pages.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -30,6 +31,8 @@ const CODE_CHECKS = [
   ["storage-key", "保存キー"], ["try", "try の外（警告）"],
 ];
 
+const APP_CHECKS = [["apps", "アプリ台帳"]];
+
 // ---- 例外（allow.json） ----
 const allow = JSON.parse(fs.readFileSync(path.join(HERE, "allow.json"), "utf8"));
 for (const a of [...(allow.allow || []), ...(allow.contrastExclude || [])]) {
@@ -46,9 +49,13 @@ function allowed(f) {
 }
 
 // ---- 実行 ----
-let pageFindings = [], codeFindings = [], files = [], pages = [];
+let pageFindings = [], codeFindings = [], appFindings = [], apps = [], files = [], pages = [];
 const prefixes = readPrefixes(ROOT);
-if (doCode) ({ findings: codeFindings, files } = checkCode(ROOT));
+if (doCode) {
+  ({ findings: codeFindings, files } = checkCode(ROOT));
+  ({ findings: appFindings, apps } = checkApps(ROOT));
+  if (doPages && !only.length) appFindings.push(...await checkAppsLive(ROOT, apps)); // 公開中のページを見る
+}
 if (doPages) {
   pages = pagesFromSitemap(ROOT).filter(p => !only.length || only.includes(p.path));
   const server = await startServer(ROOT);
@@ -71,7 +78,7 @@ if (doPages) {
   }
   pageFindings = [...m.values()].map(f => ({ ...f, view: f.views.length === VIEWS.length ? "すべての表示" : f.views.join("・") }));
 }
-const all = [...pageFindings, ...codeFindings];
+const all = [...pageFindings, ...codeFindings, ...appFindings];
 for (const f of all) f.allowed = f.level !== "info" && allowed(f);
 const fails = all.filter(f => f.level === "fail" && !f.allowed);
 const warns = all.filter(f => f.level === "warn" && !f.allowed);
@@ -107,8 +114,9 @@ if (doCode) {
   }
   md.push(`| ほかの ${files.filter(f => !codeFindings.some(x => x.file === f)).length} ファイル | ${CODE_CHECKS.map(() => "✅").join(" | ")} |`, "");
 }
+if (doCode) md.push(`### アプリ台帳（apps.json。${apps.length} 本）`, "", cell(appFindings), "");
 const where = f => f.file ? `\`${f.file}:${f.line}\`` : `\`${f.page}\`${f.view ? ` ${f.view}` : ""}`;
-const label = id => (PAGE_CHECKS.find(c => c[0] === id) || CODE_CHECKS.find(c => c[0] === id) || [id, id])[1];
+const label = id => (PAGE_CHECKS.find(c => c[0] === id) || CODE_CHECKS.find(c => c[0] === id) || APP_CHECKS.find(c => c[0] === id) || [id, id])[1];
 function details(title, list, open) {
   if (!list.length) return;
   md.push(`<details${open ? " open" : ""}><summary>${title}（${list.length} 件）</summary>`, "");

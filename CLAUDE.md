@@ -1,5 +1,17 @@
-# DugoutTools（yatti3g-byte.github.io）
-@DUGOUTTOOLS.md
+# yatti3g-byte.github.io（ymonota-labのトップページと、DugoutTools）
+
+## 先に読むもの
+触る場所に合わせて、作業の前に全文を読む。当てはまる行が複数あれば、どれも読む。
+
+| 触る場所 | 読む文書 |
+|---|---|
+| どこでも | `BRAND.md`（全アプリ共通の決まり） |
+| 野球アプリのフォルダ（`TapScore/`・`PitchCount/`・`form-note/`・`form-note-en/`・`form-note-es/`・`ShotFind/`・`CoachSync/`・`TapScorebook/`・`BaseballDecode/`）、`shared/`、`tools/check/` | `DUGOUTTOOLS.md`（DugoutToolsだけの決まり） |
+| 直下の `index.html`・`og.jpg`・`favicon.svg`・`apple-touch-icon.png`・sitemap | `PORTAL.md` と `DUGOUTTOOLS.md`（今のトップページはDugoutToolsのページでもあるため） |
+| `apps.json` | `BRAND.md` §6 |
+
+- `DUGOUTTOOLS.md` は野球アプリのための決まり。StudyDeskなど、ほかのアプリに当てはめない
+- 下に出てくる §8・§9・§10 は、`DUGOUTTOOLS.md` の番号
 
 ## 構成
 - 直下のフォルダ＝アプリ。公開URL＝https://yatti3g-byte.github.io/{フォルダ}/。フォルダ名を変えない
@@ -8,12 +20,12 @@
 
 ## 作業の決まり
 - 変更はブランチを切ってPRで出す。main に直接 push しない
-- 頼まれたアプリのフォルダだけを変える。`DUGOUTTOOLS.md`・`CLAUDE.md`・`shared/` は頼まれたときだけ変える
+- 頼まれたアプリのフォルダだけを変える。`BRAND.md`・`DUGOUTTOOLS.md`・`CLAUDE.md`・`shared/` は頼まれたときだけ変える
 - sw.js のあるアプリは、中身を変えたら `CACHE` の版を上げる（§8）
 - §10 の項目を直したら、その行を消す（同じPRで）
 - PR を出す前に `tools/check` で `npm run check` を通す（GitHub Actions の check も同じ確認。失敗があるときはマージしない）
 - PRの説明に、変えたこと・§9 リリース前の確認の結果を書く
-- 直下の index.html（ポータル）を触るときは PORTAL.md も読む
+- アプリの名前・一言説明・URL・言語を変えたら、`apps.json` も同じPRで直す（`tools/check` が、ずれを失敗にする）
 
 ## AI どうしの分担
 
@@ -23,4 +35,4 @@
 - **1つのアプリで同時に作る AI は1つ。** muse・Grok などの指摘は参考で、直すかどうかは持ち主が決める。Claude・ChatGPT・muse・Grok はマージしない。
 - **秘密のことは Issue・PR に書かない。** このリポジトリは公開されている。
 
-## アプリ固有の決まり（共通仕様より優先。必要になったら書き足す）
+## アプリ固有の決まり（共通仕様より優先。ただし `BRAND.md` §1 は上書きできない。必要になったら書き足す）
