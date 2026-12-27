@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DugoutTools｜少年野球・中学野球で使える無料アプリ7本（スコア・球数・フォーム）</title><meta name="theme-color" content="#f6f5f0">
+<meta name="description" content="少年野球・中学野球の保護者と指導者のための、無料・登録なしのアプリ7本。試合のスコア、球数の記録、フォームの確認、写真探し、練習メニュー作り、スコアの書き方、野球用語を、困りごとから選べます。">
+<meta property="og:type" content="website"><meta property="og:title" content="DugoutTools"><meta property="og:description" content="少年野球・中学野球の保護者と指導者のための、無料・登録なしのアプリ7本。試合のスコア、球数の記録、フォームの確認、写真探し、練習メニュー作り、スコアの書き方、野球用語を、困りごとから選べます。">
+<meta property="og:url" content="https://yatti3g-byte.github.io/DugoutTools/"><link rel="canonical" href="https://yatti3g-byte.github.io/DugoutTools/"><meta property="og:image" content="https://yatti3g-byte.github.io/DugoutTools/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="/shared/tokens.v1.css">
+<script src="/shared/share.v1.js"></script>
+<style>
+/* DugoutTools の専用ページ（PORTAL.md §7）。色・部品は DUGOUTTOOLS.md §4 */
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.6}
+main{max-width:720px;margin:0 auto;padding:20px 16px 32px}
+a{color:var(--accent-text)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h2{font-size:16px;margin:28px 0 10px}
+h2+.sub{margin:-6px 0 12px;font-size:14px;color:var(--muted)}
+
+/* 先頭：マーク＋名前＋紹介文＋チップ */
+.top{display:flex;align-items:center;gap:12px}
+.top h1{font-size:24px;line-height:1.2;margin:0}
+.lead{margin:10px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:13px;color:var(--muted);background:var(--surface)}
+.applogo{flex:none}.applogo .on{fill:#2f7d4f}.applogo .plate{fill:#1f2a22}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .applogo .on{fill:#58b87e}:root:not([data-theme="light"]) .applogo .plate{fill:#e8ede9}}
+:root[data-theme="dark"] .applogo .on{fill:#58b87e}:root[data-theme="dark"] .applogo .plate{fill:#e8ede9}
+
+/* 困りごとから探す：カード全体が1つのリンク */
+.apps{list-style:none;margin:0;padding:0;display:grid;gap:10px;align-items:stretch}
+@media (min-width:600px){.apps{grid-template-columns:1fr 1fr}}
+.apps li{display:flex}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+a.card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;flex:1;padding:14px 16px 16px;color:var(--ink);text-decoration:none}
+a.card:hover{border-color:var(--accent)}
+.card .when{display:inline-block;padding:1px 10px;border-radius:99px;background:var(--accent2);color:var(--accent-text);font-size:12px;font-weight:700;line-height:1.7}
+.card .q{display:block;font-weight:700;font-size:16px;line-height:1.45}
+.card .app{display:block;font-size:14px;line-height:1.55;color:var(--muted)}
+.card .app b{display:block;color:var(--accent-text);font-size:15px}
+.langs{margin:10px 0 0;font-size:14px;color:var(--muted)}
+.langs a{display:inline-block;min-height:44px;padding:11px 4px;font-weight:700}
+
+.data{display:grid;gap:14px}
+.data h3{font-size:15px;margin:0 0 2px}
+.data p{margin:0}
+.data .note{margin-top:6px;font-size:13px;color:var(--muted)}
+.checked{margin:6px 0 0;font-size:13px;color:var(--muted)}
+
+.about-links{display:flex;gap:16px;margin:8px 0 0;padding:0;list-style:none}
+.about-links a{display:inline-block;padding:10px 0}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="top">
+    <svg class="applogo" width="48" height="48" viewBox="0 0 64 64" aria-hidden="true"><rect class="on" x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)"/><rect class="on" x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)"/><rect class="on" x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)"/><path class="plate" d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z"/></svg>
+    <h1>DugoutTools</h1>
+  </div>
+  <p class="lead">少年野球・中学野球の現場で使える、無料・登録なしの道具</p>
+  <ul class="chips"><li class="chip">ブラウザで使える</li><li class="chip">記録は端末に保存</li></ul>
+</header>
+
+<section aria-labelledby="h-find">
+  <h2 id="h-find">困りごとから探す</h2>
+  <p class="sub">登録なしで、開いたらすぐ使えます。</p>
+  <ul class="apps">
+    <li><a class="card" href="/TapScore/"><span class="when">試合中</span><span class="q">試合のスコアをスマホでつけたい</span><span class="app"><b>TapScore</b> 1球ずつタップして記録するスコアブック</span></a></li>
+    <li><a class="card" href="/PitchCount/"><span class="when">試合中</span><span class="q">投手の球数を、1球ずつ記録したい</span><span class="app"><b>PitchCount</b> 投げた球を1球ずつ記録し、制限まであと何球かを出す</span></a></li>
+    <li><a class="card" href="/form-note/"><span class="when">練習後</span><span class="q">打ち方・投げ方を見比べたい</span><span class="app"><b>FormNote</b> 打撃・投球のフォームを、2画面比較・コマ送り・角度測定で確認</span></a></li>
+    <li><a class="card" href="/ShotFind/"><span class="when">写真整理</span><span class="q">チームの写真から、わが子を探したい</span><span class="app"><b>ShotFind</b> チームの試合写真から、わが子の写真を探す</span></a></li>
+    <li><a class="card" href="/CoachSync/"><span class="when">練習前日</span><span class="q">練習を班に分けて、同時に回したい</span><span class="app"><b>CoachSync</b> 同時に進める練習メニューを組み立てる</span></a></li>
+    <li><a class="card" href="/TapScorebook/"><span class="when">迷ったとき</span><span class="q">スコアブックの書き方が分からない</span><span class="app"><b>TapScorebook</b> 迷ったプレーの記号と書き方を、場面から引けるガイド</span></a></li>
+    <li><a class="card" href="/BaseballDecode/"><span class="when">練習のあと</span><span class="q">コーチに言われた言葉の意味が分からない</span><span class="app"><b>BaseballDecode</b> 指導の言葉を、体の動きと練習に訳す野球用語辞典</span></a></li>
+  </ul>
+  <p class="langs">英語版のあるアプリもあります：PitchCount（<a href="/PitchCount/en/" lang="en">English</a>）、FormNote（<a href="/form-note-en/" lang="en">English</a>・<a href="/form-note-es/" lang="es">Español</a>）、BaseballDecode（<a href="/BaseballDecode/en/" lang="en">English</a>・<a href="/BaseballDecode/es/" lang="es">Español</a>）</p>
+</section>
+
+<section aria-labelledby="h-data">
+  <h2 id="h-data">データの扱い</h2>
+  <div class="data">
+    <section aria-labelledby="h-data-in"><h3 id="h-data-in">端末の中で</h3>
+      <p>記録・写真・動画は、使っている端末のブラウザの中で処理・保存します。各アプリのコードに、それらをサーバーへ送る処理はありません。</p></section>
+    <section aria-labelledby="h-data-out"><h3 id="h-data-out">外に出るとき</h3>
+      <p>外に出るのは、共有ボタンで送ったとき、AIアプリやLINEに渡したとき、控えファイルを自分で送ったときだけです。</p>
+      <p class="note">※ShotFind は、ページを開くときに、顔を見分ける部品とモデルを外部の配信元（jsDelivr）から読み込みます（ダウンロードのみ）。ページは GitHub Pages で配信しています。GitHub は、セキュリティのために閲覧者のIPアドレスを記録します。</p></section>
+    <section aria-labelledby="h-data-no"><h3 id="h-data-no">使っていないもの</h3>
+      <p>アクセス解析・広告・Cookie は使っていません。</p></section>
+  </div>
+  <p class="checked">2026年12月13日に各アプリのコードで確認</p>
+</section>
+
+<section aria-labelledby="h-about">
+  <h2 id="h-about">DugoutToolsについて</h2>
+  <p>少年野球の現場の小さな不便を、ひとつずつ道具にしている個人開発のシリーズです。開発の話は note に書いています。</p>
+  <p><a href="https://note.com/hearty_quokka171/n/n3125e677fe2a" target="_blank" rel="noopener">野球の「ちょっと不便」を、自分で解決してみる。DugoutToolsを作っています。</a></p>
+  <ul class="about-links"><li><a href="https://note.com/hearty_quokka171" target="_blank" rel="noopener">note</a></li><li><a href="https://github.com/yatti3g-byte" target="_blank" rel="noopener">GitHub</a></li></ul>
+</section>
+
+
+<div id="dt-series" data-parts="foot"></div>
+</main>
+<script src="/shared/series.js" defer></script>
+</body>
+</html>

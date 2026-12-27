@@ -118,10 +118,11 @@ test("紹介ボタンの共有・コピーが DTShare と予備処理の両方�
   const browser = await chromium.launch();
   let scenes = 0;
   try {
-    for (const [name, scenario, expected] of portalScenarios) {
+    // ポータルと DugoutTools の専用ページは、どちらも専用ページの URL を送る
+    for (const seriesPage of ["/", "/DugoutTools/"]) for (const [name, scenario, expected] of portalScenarios) {
       for (const partAbsent of [false, true]) {
-        const label = `ポータル ${name}（部品${partAbsent ? "なし" : "あり"}）`;
-        const r = await runScene(browser, origin, "/", scenario, partAbsent);
+        const label = `${seriesPage} ${name}（部品${partAbsent ? "なし" : "あり"}）`;
+        const r = await runScene(browser, origin, seriesPage, scenario, partAbsent);
         scenes++;
         assert.equal(r.hasDTShare, !partAbsent, label);
         assert.deepEqual(r.errors, [], label);
@@ -131,7 +132,7 @@ test("紹介ボタンの共有・コピーが DTShare と予備処理の両方�
           // 共有は click の流れの中で始まり、本文に URL は入らない
           assert.deepEqual(r.syncCalls, ["share"], label);
           assert.equal(r.calls.share[0].title, "DugoutTools", label);
-          assert.equal(r.calls.share[0].url, "https://yatti3g-byte.github.io/", label);
+          assert.equal(r.calls.share[0].url, "https://yatti3g-byte.github.io/DugoutTools/", label);
           assert.ok(r.calls.share[0].text, label);
           assert.ok(!r.calls.share[0].text.includes("https://"), label);
         }
@@ -141,7 +142,7 @@ test("紹介ボタンの共有・コピーが DTShare と予備処理の両方�
           if (!expected.shareCalls) assert.deepEqual(r.syncCalls, ["clipboard"], label);
           const [text, url] = r.calls.clipboard[0].split("\n");
           assert.ok(text, label);
-          assert.equal(url, "https://yatti3g-byte.github.io/", label);
+          assert.equal(url, "https://yatti3g-byte.github.io/DugoutTools/", label);
           if (expected.shareCalls) {
             assert.equal(text, r.calls.share[0].text, label);
             // コピーは共有の結果（失敗）を受けてから。共有と同時には始めない

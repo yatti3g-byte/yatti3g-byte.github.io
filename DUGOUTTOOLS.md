@@ -1,4 +1,4 @@
-# DugoutTools 共通仕様 v49（2026-12-26）
+# DugoutTools 共通仕様 v50（2026-12-27）
 
 リポジトリ `yatti3g-byte.github.io` の直下に置く。各アプリは直下のフォルダ（フォルダ名＝URLのパス。変えない）。アプリ固有の仕様と矛盾したらアプリ固有を優先し、その差分を §10 に書き足す。
 MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存データ・ファイル形式は壊さない（変えるときは移行処理を付ける）。
@@ -55,7 +55,7 @@ note 記事（使い方ページ・ポータルからリンクする。別タブ
 | ShotFind | 何百枚の試合写真から、自分の子どもを探す。AIで見つける少年野球の写真整理 | https://note.com/hearty_quokka171/n/n0710e1d2f323 |
 | シリーズ（ポータル） | 野球の「ちょっと不便」を、自分で解決してみる。DugoutToolsを作っています。 | https://note.com/hearty_quokka171/n/n3125e677fe2a |
 - 使い方ページのないアプリ（TapScorebook）は、本体のページ下部、シリーズ一覧の前に「noteの記事」を置く
-- 記事を足すときは、この表と、そのアプリの使い方ページ（ja）の「noteの記事」に足す（シリーズの記事はポータルの「DugoutToolsについて」と PORTAL.md §3-4）
+- 記事を足すときは、この表と、そのアプリの使い方ページ（ja）の「noteの記事」に足す（シリーズの記事はポータルとDugoutToolsの専用ページの「DugoutToolsについて」と PORTAL.md §3-4）
 
 ## 3. ロゴ
 シンボル＝内野（三つの塁＋本塁）。viewBox 64×64。アプリの塁だけ `on`、他の塁は `off`、本塁は `plate`（本塁のアプリは本塁が `on`）。シリーズ用は全塁 `on`。
@@ -118,7 +118,7 @@ note 記事（使い方ページ・ポータルからリンクする。別タブ
   3. 応援（§1 の説明の一文＋リンク）
 - 応援リンクは1ページに1つ（series.js が出す）。ページに独自の応援欄を作らない
 - 一覧とフッターは /shared/series.js が描く。各ページには `<div id="dt-series" data-version="X.Y"></div>` と `<script src="/shared/series.js" defer></script>` だけを置き、手書きしない
-- `data-parts="foot"` を付けると、一覧の欄を出さず、フッター（1行目・紹介ボタン・応援）だけを出す（ポータルのように、ページ自身がアプリを並べるとき）。アプリのフォルダの外のページ（ポータル）では、紹介ボタンは「📣 DugoutToolsを紹介する」になる
+- `data-parts="foot"` を付けると、一覧の欄を出さず、フッター（1行目・紹介ボタン・応援）だけを出す（ポータルのように、ページ自身がアプリを並べるとき）。アプリのフォルダの外のページ（ポータルとDugoutToolsの専用ページ）では、紹介ボタンは「📣 DugoutToolsを紹介する」になる
 - 使い方ページ（MUST）：はじめる手順 → 主な機能 → データの扱い（§6 の3つの見出し） → よくある質問 → noteの記事（そのアプリの記事があるときだけ。ja のページだけ。§2 の「note 記事」の表から） → シリーズ一覧（一言説明つき） → フッター
 - 外部リンクは `target="_blank" rel="noopener"`
 
@@ -150,7 +150,7 @@ note 記事（使い方ページ・ポータルからリンクする。別タブ
   - 計算できる数字（上限・残り球数など）はアプリが計算して渡し、AIに計算させない
 - 共有する画像：下に帯（地 #14201c、マーク、`{App}で記録 · DugoutTools`、URL、QRコード）。参考実装：FormNote の `withCredit()` と `qrMatrix()`
 - 記録の共有文（LINEなど）の最後の行：`（{App}で記録 · DugoutTools）`。URLは入れない。どのルール・形式で記録したかを添えるときは、前に ` · ` でつないでよい（PitchCount：`（学童のルール · PitchCountで記録 · DugoutTools）`、自分で決めた上限は `（自分で決めた上限 · PitchCountで記録 · DugoutTools）`）
-- 紹介の文（フッターの紹介ボタン。series.js が出す）：「{App}：{§2 の一言説明}。無料・登録なしで、ブラウザで使えます。」＋改行＋そのアプリの公開URL（言語版は自分の言語のURL）。ポータルは §1 の紹介文＋ポータルのURL。共有・コピーは shared/share.v1.js（DTShare）を使う
+- 紹介の文（フッターの紹介ボタン。series.js が出す）：「{App}：{§2 の一言説明}。無料・登録なしで、ブラウザで使えます。」＋改行＋そのアプリの公開URL（言語版は自分の言語のURL）。ポータルとDugoutToolsの専用ページは §1 の紹介文＋専用ページのURL（`/DugoutTools/`）。共有・コピーは shared/share.v1.js（DTShare）を使う
   - 紹介の文にはURLを入れる。記録の共有文には入れない
   - 記録・写真・名前など、利用者のデータは一切入れない
   - `navigator.share({title,text,url})`。使えない端末はクリップボードにコピーして「コピーしました」を出す
@@ -193,7 +193,7 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.a
 2. §3 のロゴで `favicon.svg`・`apple-touch-icon.png` を作る
 3. §4 のトークン、§5 の `<head>`・フッター・使い方ページ、§6 の保存の決まり、§9 のリリース前の確認を満たす
 4. shared/series.js の APPS に1行足す（全アプリの一覧とフッターに出る）
-5. ポータルのカード（PORTAL.md §3 の表）にも足す
+5. ポータルとDugoutToolsの専用ページのカード（PORTAL.md §3 の表）にも足す
 6. アプリのフォルダに sitemap.xml を作り（各URLに lastmod）、直下の sitemap.xml に1行足す
 7. この文書の版と日付を上げる
 

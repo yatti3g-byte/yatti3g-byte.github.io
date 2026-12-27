@@ -138,14 +138,14 @@
     return null;
   }
 
-  // 紹介する中身：アプリならその名前・一言説明・公開URL（その言語の版）。ほかはシリーズ（ポータル）
+  // 紹介する中身：アプリならその名前・一言説明・公開URL（その言語の版）。ほか（ポータルと /DugoutTools/）はシリーズ。送るのは /DugoutTools/ の URL
   function shareInfo(el) {
     var lang = pageLang(), T = TEXT[lang], me = currentApp();
     if (me) {
       return { label: T.share, title: me.name, text: me.name + T.sep + me[lang].replace(/[。.]$/, '') + T.end + T.pitch,
                url: SITE + pathOf(me, lang) };
     }
-    return { label: TEXT.ja.shareSeries, title: 'DugoutTools', text: TEXT.ja.lead, url: SITE + '/' };
+    return { label: TEXT.ja.shareSeries, title: 'DugoutTools', text: TEXT.ja.lead, url: SITE + '/DugoutTools/' };
   }
 
   // shared/share.v1.js が読み込めないときの予備（今までのコピー処理）

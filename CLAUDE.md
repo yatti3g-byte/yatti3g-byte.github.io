@@ -7,6 +7,7 @@
 |---|---|
 | どこでも | `BRAND.md`（全アプリ共通の決まり） |
 | 野球アプリのフォルダ（`TapScore/`・`PitchCount/`・`form-note/`・`form-note-en/`・`form-note-es/`・`ShotFind/`・`CoachSync/`・`TapScorebook/`・`BaseballDecode/`）、`shared/`、`tools/check/` | `DUGOUTTOOLS.md`（DugoutToolsだけの決まり） |
+| `DugoutTools/`（シリーズの専用ページ） | `PORTAL.md` §7 と `DUGOUTTOOLS.md` |
 | 直下の `index.html`・`og.jpg`・`favicon.svg`・`apple-touch-icon.png`・sitemap | `PORTAL.md` と `DUGOUTTOOLS.md`（今のトップページはDugoutToolsのページでもあるため） |
 | `apps.json` | `BRAND.md` §6 |
 
@@ -14,7 +15,7 @@
 - 下に出てくる §8・§9・§10 は、`DUGOUTTOOLS.md` の番号
 
 ## 構成
-- 直下のフォルダ＝アプリ。公開URL＝https://yatti3g-byte.github.io/{フォルダ}/。フォルダ名を変えない
+- 直下のフォルダ＝アプリ（`DugoutTools/` だけは、シリーズの専用ページ）。公開URL＝https://yatti3g-byte.github.io/{フォルダ}/。フォルダ名を変えない
 - `.nojekyll` を消さない。main にマージすると数分で公開される
 - 野球以外のアプリ（ThinkTrace など）は別リポジトリ。ここに入れない
 

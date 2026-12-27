@@ -1,4 +1,4 @@
-# ymonota-lab 共通仕様 v1（2026-12-27）
+# ymonota-lab 共通仕様 v2（2026-12-27）
 
 全アプリ（別リポジトリのものも含む）に共通する決まり。野球アプリだけの決まりは `DUGOUTTOOLS.md`、トップページは `PORTAL.md`、StudyDeskは [ThinkTrace の docs/BRAND.md](https://github.com/yatti3g-byte/ThinkTrace/blob/main/docs/BRAND.md) に書く。
 
@@ -54,6 +54,7 @@
 | `status` | `public`（公開中）・`prototype`（試作版として公開中） |
 | `repo` | ソースのあるリポジトリ |
 
+- `series` の `page`：シリーズの専用ページ。あるときだけ書く（今は DugoutTools の `/DugoutTools/` だけ）
 - 一言説明の原本：DugoutToolsは `DUGOUTTOOLS.md` §2、StudyDeskは ThinkTrace の `shared/series-nav.js`。台帳をそれに合わせる。シリーズに入らないアプリは台帳が原本
 - ずれは `tools/check` が見つける（くわしくは `tools/check/README.md`）
 - 今のトップページは台帳を読まない。台帳から一覧を書き出すのは段階3から。「ビルドを使わない」決まりの例外は、その書き出しだけにする

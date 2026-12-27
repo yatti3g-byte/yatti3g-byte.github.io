@@ -7,7 +7,7 @@
     {"id": "play", "name": "遊ぶ"}
   ],
   "series": [
-    {"id": "dugouttools", "name": "DugoutTools", "category": "baseball"},
+    {"id": "dugouttools", "name": "DugoutTools", "category": "baseball", "page": "/DugoutTools/"},
     {"id": "studydesk", "name": "StudyDesk", "category": "learn"}
   ],
   "apps": [
