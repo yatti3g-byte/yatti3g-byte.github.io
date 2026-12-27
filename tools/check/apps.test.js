@@ -20,6 +20,7 @@ function sandbox(t, { edit = d => d, files = {} } = {}) {
   const put = (f, s) => { fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true }); fs.writeFileSync(path.join(dir, f), s); };
   for (const f of ["DUGOUTTOOLS.md", "CLAUDE.md", "shared/series.js", ".claude/rules/dugouttools.md"]) put(f, fs.readFileSync(path.join(ROOT, f), "utf8"));
   for (const a of real.apps) if (a.repo === "yatti3g-byte.github.io") for (const u of Object.values(a.url)) put(`${u.slice(1)}index.html`, "");
+  for (const s of real.series) if (s.page) put(`${s.page.slice(1)}index.html`, "");
   const data = structuredClone(real);
   put("apps.json", JSON.stringify(edit(data) || data, null, 2));
   for (const [f, fn] of Object.entries(files)) put(f, fn(fs.existsSync(path.join(dir, f)) ? fs.readFileSync(path.join(dir, f), "utf8") : ""));
@@ -42,6 +43,10 @@ const cases = [
   ["原本にないアプリ", { edit: d => { app(d, "geodrill").series = "dugouttools"; app(d, "geodrill").category = "baseball"; } }, /GeoDrill が DUGOUTTOOLS\.md §2 にありません/],
   ["並び順", { edit: d => { d.apps.unshift(d.apps.splice(1, 1)[0]); } }, /並び順が/],
   ["新しいフォルダの足し忘れ", { files: { "NewApp/index.html": () => "" } }, /フォルダ NewApp\/ が台帳にありません/],
+  ["シリーズの専用ページの書き忘れ", { edit: d => { delete d.series[0].page; } }, /フォルダ DugoutTools\/ が台帳にありません/],
+  ["シリーズの専用ページがない", { edit: d => { d.series[0].page = "/Nothing/"; } }, /DugoutTools の専用ページがありません：\/Nothing\//],
+  ["シリーズの専用ページの形", { edit: d => { d.series[0].page = "DugoutTools"; } }, /専用ページは \/フォルダ\/ の形で書きます/],
+  ["シリーズの専用ページとアプリの重なり", { edit: d => { d.series[0].page = "/TapScore/"; } }, /アプリと重なっています：\/TapScore\//],
   ["項目の抜け", { edit: d => { delete app(d, "linkchain").audience; } }, /LinkChain に項目がありません：audience/],
   ["分類のまちがい", { edit: d => { app(d, "taprhythm").category = "health"; } }, /TapRhythm の分類がまちがっています/],
   ["シリーズと分類の食いちがい", { edit: d => { app(d, "thinktrace").category = "play"; } }, /シリーズの分類とちがいます/],

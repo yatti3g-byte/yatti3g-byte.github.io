@@ -119,8 +119,16 @@ export function checkApps(root) {
   compare(readLedger(read(root, "DUGOUTTOOLS.md")), baseball, "DUGOUTTOOLS.md §2", fail);
   compare(readSeriesJs(read(root, "shared/series.js")), baseball, "shared/series.js", fail);
 
+  // シリーズの専用ページ（あるときだけ）。アプリではないが、公開しているフォルダとして認める
+  const seriesPages = data.series.filter(s => s.page !== undefined);
+  for (const s of seriesPages) {
+    if (typeof s.page !== "string" || !/^\/[\w-]+\/$/.test(s.page)) fail(null, `${s.name} の専用ページは /フォルダ/ の形で書きます：${s.page}`);
+    else if (!fs.existsSync(path.join(root, s.page, "index.html"))) fail(null, `${s.name} の専用ページがありません：${s.page}`);
+    else if (seen.url.has(s.page)) fail(null, `${s.name} の専用ページの URL が、アプリと重なっています：${s.page}`);
+  }
+
   // このリポジトリの公開フォルダが、台帳から抜けていないか
-  const listed = new Set(ok.filter(a => a.repo === THIS_REPO).flatMap(a => Object.values(a.url).map(u => u.split("/")[1])));
+  const listed = new Set([...ok.filter(a => a.repo === THIS_REPO).flatMap(a => Object.values(a.url)), ...seriesPages.map(s => String(s.page))].map(u => u.split("/")[1]));
   for (const e of fs.readdirSync(root, { withFileTypes: true })) {
     if (e.isDirectory() && !e.name.startsWith(".") && fs.existsSync(path.join(root, e.name, "index.html")) && !listed.has(e.name)) fail(null, `フォルダ ${e.name}/ が台帳にありません`);
   }

@@ -1,4 +1,4 @@
-# DugoutTools ポータル仕様 v18（2026-12-25）
+# DugoutTools ポータル仕様 v19（2026-12-27）
 
 直下の `index.html`（https://yatti3g-byte.github.io/）。DUGOUTTOOLS.md に従い、ここに書いたことだけを足す。
 目的：初めて来た保護者・指導者が、数秒で自分の困りごとに合うアプリを見つけて開けること。
@@ -45,7 +45,7 @@
      - パスワードを設定してください。（ゲーム）— 条件をクリアしていく言葉のゲーム — `/password-game/`
    - **載せ方の決まり**：DugoutTools のカード（2）より小さく、目立たない見た目（`.card-sm`）にする。画像・おすすめ文・宣伝の言葉を足さない。データの扱いの欄（3）より前に置かない。**これらのアプリは DugoutTools ではない。** 各アプリのページの題名・`og:title`・見出しに「DugoutTools」を付けない（シリーズの一つに見えてしまうため）。ポータルのカード文言にも DugoutTools を付けない。
    - **入れないもの**：これらのアプリを `shared/series.js`（DugoutToolsのアプリ一覧・フッター）、DUGOUTTOOLS.md §2 の台帳、各アプリのページ、sitemap.xml には入れない。各アプリは別リポジトリ（CLAUDE.md）で、ここはリンクだけ。アプリを足す・消すときは、この欄と PORTAL.md を同じPRで直す。
-6. **フッター**：`<div id="dt-series" data-parts="foot"></div>` ＋ `/shared/series.js`（フッター1行目「DugoutTools」、紹介ボタン「📣 DugoutToolsを紹介する」（§1 の紹介文＋ポータルのURLを送る。共有・コピーは `/shared/share.v1.js`（DTShare）を使い、読みこめないときは series.js の従来処理で動く。DUGOUTTOOLS.md §7）、応援の行（説明の一文＋リンク。DUGOUTTOOLS.md §1）だけを出す。アプリは2のカードで並べているので、series.js の一覧は出さない。応援リンクはこの1つだけ。ポータルで手書きしない）
+6. **フッター**：`<div id="dt-series" data-parts="foot"></div>` ＋ `/shared/series.js`（フッター1行目「DugoutTools」、紹介ボタン「📣 DugoutToolsを紹介する」（§1 の紹介文＋DugoutToolsの専用ページ（§7）のURLを送る。共有・コピーは `/shared/share.v1.js`（DTShare）を使い、読みこめないときは series.js の従来処理で動く。DUGOUTTOOLS.md §7）、応援の行（説明の一文＋リンク。DUGOUTTOOLS.md §1）だけを出す。アプリは2のカードで並べているので、series.js の一覧は出さない。応援リンクはこの1つだけ。ポータルで手書きしない）
 
 | アプリ | 困りごと | 使う場面 |
 |---|---|---|
@@ -72,3 +72,13 @@
 - 375px 幅で、先頭と1枚目のカードが1画面に入る
 - 全リンク（7アプリ＋PitchCount en＋FormNote en/es＋BaseballDecode en/es＋note・GitHub・応援＋§3-5 の欄のリンク）が 200
 - 各アプリのページが変わっていない
+
+## 7. DugoutToolsの専用ページ（`DugoutTools/index.html`）
+https://yatti3g-byte.github.io/DugoutTools/ 。段階3で直下のページを全アプリの一覧に変えたあとも、野球の保護者・指導者が「困りごとから探す」を使えるようにするページ。§1〜§6 に従い、次だけがちがう。
+- 載せるのは §3 の 1〜4 と 6。**5「DugoutTools以外に作っているもの」は載せない**（野球のページとして目的をはっきりさせるため）
+- `favicon.svg`・`apple-touch-icon.png`・`og.jpg` は `DugoutTools/` に置く（直下の画像は、段階3で変わるため）
+- title：`DugoutTools｜少年野球・中学野球で使える無料アプリ7本（スコア・球数・フォーム）`。本数はアプリを足したら直す（description も）
+- description / og:description：`少年野球・中学野球の保護者と指導者のための、無料・登録なしのアプリ7本。試合のスコア、球数の記録、フォームの確認、写真探し、練習メニュー作り、スコアの書き方、野球用語を、困りごとから選べます。`
+- canonical・og:url：このページのURL
+- 段階3までは、カード・データの扱い・DugoutToolsについてを直すとき、**直下のページとこのページを同じPRで直す**
+- sw.js と保存キーを持たない。sitemap は直下の `sitemap-portal.xml` に書く

@@ -9,6 +9,7 @@ paths:
   - "CoachSync/**"
   - "TapScorebook/**"
   - "BaseballDecode/**"
+  - "DugoutTools/**"
   - "shared/**"
   - "tools/check/**"
   - "index.html"
