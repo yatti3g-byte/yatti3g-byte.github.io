@@ -1,0 +1,224 @@
+{
+  "$comment": "ymonota-lab の全アプリの台帳。決まりは BRAND.md §6。ずれは tools/check が見つける。",
+  "categories": [
+    {"id": "baseball", "name": "野球"},
+    {"id": "learn", "name": "学ぶ"},
+    {"id": "life", "name": "暮らす"},
+    {"id": "play", "name": "遊ぶ"}
+  ],
+  "series": [
+    {"id": "dugouttools", "name": "DugoutTools", "category": "baseball"},
+    {"id": "studydesk", "name": "StudyDesk", "category": "learn"}
+  ],
+  "apps": [
+    {
+      "id": "tapscore",
+      "name": "TapScore",
+      "tagline": "1球ずつタップして記録するスコアブック",
+      "url": {"ja": "/TapScore/"},
+      "category": "baseball",
+      "series": "dugouttools",
+      "audience": "保護者・指導者",
+      "status": "public",
+      "repo": "yatti3g-byte.github.io"
+    },
+    {
+      "id": "pitchcount",
+      "name": "PitchCount",
+      "tagline": "投げた球を1球ずつ記録し、制限まであと何球かを出す",
+      "url": {"ja": "/PitchCount/", "en": "/PitchCount/en/"},
+      "category": "baseball",
+      "series": "dugouttools",
+      "audience": "指導者・保護者",
+      "status": "public",
+      "repo": "yatti3g-byte.github.io"
+    },
+    {
+      "id": "formnote",
+      "name": "FormNote",
+      "tagline": "打撃・投球のフォームを、2画面比較・コマ送り・角度測定で確認",
+      "url": {"ja": "/form-note/", "en": "/form-note-en/", "es": "/form-note-es/"},
+      "category": "baseball",
+      "series": "dugouttools",
+      "audience": "選手・保護者・指導者",
+      "status": "public",
+      "repo": "yatti3g-byte.github.io"
+    },
+    {
+      "id": "shotfind",
+      "name": "ShotFind",
+      "tagline": "チームの試合写真から、わが子の写真を探す",
+      "url": {"ja": "/ShotFind/"},
+      "category": "baseball",
+      "series": "dugouttools",
+      "audience": "保護者",
+      "status": "public",
+      "repo": "yatti3g-byte.github.io"
+    },
+    {
+      "id": "coachsync",
+      "name": "CoachSync",
+      "tagline": "同時に進める練習メニューを組み立てる",
+      "url": {"ja": "/CoachSync/"},
+      "category": "baseball",
+      "series": "dugouttools",
+      "audience": "指導者",
+      "status": "public",
+      "repo": "yatti3g-byte.github.io"
+    },
+    {
+      "id": "tapscorebook",
+      "name": "TapScorebook",
+      "tagline": "迷ったプレーの記号と書き方を、場面から引けるガイド",
+      "url": {"ja": "/TapScorebook/"},
+      "category": "baseball",
+      "series": "dugouttools",
+      "audience": "初心者・保護者",
+      "status": "public",
+      "repo": "yatti3g-byte.github.io"
+    },
+    {
+      "id": "baseballdecode",
+      "name": "BaseballDecode",
+      "tagline": "指導の言葉を、体の動きと練習に訳す野球用語辞典",
+      "url": {"ja": "/BaseballDecode/", "en": "/BaseballDecode/en/", "es": "/BaseballDecode/es/"},
+      "category": "baseball",
+      "series": "dugouttools",
+      "audience": "選手・保護者・指導者",
+      "status": "public",
+      "repo": "yatti3g-byte.github.io"
+    },
+    {
+      "id": "thinktrace",
+      "name": "ThinkTrace",
+      "tagline": "どこに注目すれば解けるかを練習する問題",
+      "url": {"ja": "/ThinkTrace/"},
+      "category": "learn",
+      "series": "studydesk",
+      "audience": "英検5級・4級・3級を学ぶ中学生",
+      "status": "public",
+      "repo": "ThinkTrace"
+    },
+    {
+      "id": "threestep",
+      "name": "ThreeStep",
+      "tagline": "1回3文ずつ、英文を読む練習",
+      "url": {"ja": "/ThinkTrace/reading/"},
+      "category": "learn",
+      "series": "studydesk",
+      "audience": "英検5級・4級・3級を学ぶ中学生",
+      "status": "public",
+      "repo": "ThinkTrace"
+    },
+    {
+      "id": "wordsphere",
+      "name": "WordSphere",
+      "tagline": "A〜Zの26文字で英単語をつづるクイズ",
+      "url": {"ja": "/ThinkTrace/sphere/"},
+      "category": "learn",
+      "series": "studydesk",
+      "audience": "英検5級・4級・3級を学ぶ中学生",
+      "status": "public",
+      "repo": "ThinkTrace"
+    },
+    {
+      "id": "wordnexus",
+      "name": "WordNexus",
+      "tagline": "9枚の文字でいちばん長い英単語を作るパズル",
+      "url": {"ja": "/ThinkTrace/nexus/"},
+      "category": "learn",
+      "series": "studydesk",
+      "audience": "英検5級・4級・3級を学ぶ中学生",
+      "status": "public",
+      "repo": "ThinkTrace"
+    },
+    {
+      "id": "groupbundle",
+      "name": "GroupBundle",
+      "tagline": "16個の英単語を4つのなかまに分けるパズル",
+      "url": {"ja": "/ThinkTrace/bundle/"},
+      "category": "learn",
+      "series": "studydesk",
+      "audience": "英検5級・4級・3級を学ぶ中学生",
+      "status": "public",
+      "repo": "ThinkTrace"
+    },
+    {
+      "id": "squareknot",
+      "name": "SquareKnot",
+      "tagline": "12文字をしりとりで使い切る英単語パズル",
+      "url": {"ja": "/ThinkTrace/knot/"},
+      "category": "learn",
+      "series": "studydesk",
+      "audience": "英検5級・4級・3級を学ぶ中学生",
+      "status": "public",
+      "repo": "ThinkTrace"
+    },
+    {
+      "id": "cluebridge",
+      "name": "ClueBridge",
+      "tagline": "2つのヒントの両方とつながる英単語を選ぶパズル",
+      "url": {"ja": "/ThinkTrace/bridge/"},
+      "category": "learn",
+      "series": "studydesk",
+      "audience": "英検5級・4級・3級を学ぶ中学生",
+      "status": "public",
+      "repo": "ThinkTrace"
+    },
+    {
+      "id": "geodrill",
+      "name": "GeoDrill",
+      "tagline": "地図で覚える中学の世界地理",
+      "url": {"ja": "/GeoDrill/"},
+      "category": "learn",
+      "series": null,
+      "audience": "中学生",
+      "status": "public",
+      "repo": "GeoDrill"
+    },
+    {
+      "id": "linkchain",
+      "name": "LinkChain",
+      "tagline": "中学の6教科をつながりで覚える一問一答",
+      "url": {"ja": "/LinkChain/"},
+      "category": "learn",
+      "series": null,
+      "audience": "中学生",
+      "status": "public",
+      "repo": "LinkChain"
+    },
+    {
+      "id": "taprhythm",
+      "name": "TapRhythm",
+      "tagline": "習慣の記録",
+      "url": {"ja": "/TapRhythm/"},
+      "category": "life",
+      "series": null,
+      "audience": "毎日の習慣を記録したい人",
+      "status": "public",
+      "repo": "TapRhythm"
+    },
+    {
+      "id": "tsukaikire",
+      "name": "そのお金、使い切れ",
+      "tagline": "巨額のお金を使い切る買い物ゲーム",
+      "url": {"ja": "/tsukaikire/"},
+      "category": "play",
+      "series": null,
+      "audience": "だれでも",
+      "status": "public",
+      "repo": "tsukaikire"
+    },
+    {
+      "id": "password-game",
+      "name": "パスワードを設定してください。",
+      "tagline": "条件をクリアしていく言葉のゲーム",
+      "url": {"ja": "/password-game/"},
+      "category": "play",
+      "series": null,
+      "audience": "だれでも",
+      "status": "public",
+      "repo": "password-game"
+    }
+  ]
+}
