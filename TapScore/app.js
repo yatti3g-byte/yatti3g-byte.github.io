@@ -568,7 +568,64 @@ const UI_STRINGS={
     'tr.uPa':'打席','tr.uSwing':'スイング','tr.uAb':'打数','tr.uBf':'人',
     'tr.needTwo':'{d}。2試合以上になると推移が見えます。','tr.label':'{name}の推移。{n}試合。最新の試合 {last}、直近3試合 {recent}',
     'tr.read':'<b>{date} 対{opp}</b>　{name} {v}（{n}{unit}）　直近{rg}試合 <b>{r}</b>（{rn}{unit}）',
-    'tr.legend':'点：その試合　線：直近3試合をまとめた値{goal}。{d}。','tr.legendGoal':'　縦線：課題に取り組み始めた日'
+    'tr.legend':'点：その試合　線：直近3試合をまとめた値{goal}。{d}。','tr.legendGoal':'　縦線：課題に取り組み始めた日',
+    // 保存の状態（試合の画面の上）
+    'save.stOk':'✓ 保存済み','save.stSaving':'保存中…','save.stError':'⚠ 保存できていません',
+    // 控えファイル
+    'bk.shareTitle':'TapScoreの記録','bk.sent':'記録のファイルを送りました。ドライブやLINEのKeepなどに保存しておいてください','bk.saved':'記録のファイルを保存しました','bk.failed':'保存できませんでした',
+    'bk.legacyReadFail':'以前の記録を読み込めませんでした','bk.legacyMakeFail':'以前の記録を控えファイルにできませんでした','bk.legacyTitle':'TapScoreの以前の記録',
+    'bk.legacySent':'以前の記録を送りました。ドライブなどに保存してください','bk.legacySaved':'以前の記録を控えファイルに保存しました','bk.legacyFailed':'以前の記録を保存できませんでした',
+    'file.readFail':'ファイルを読めませんでした','file.notTapScore':'TapScoreのファイルではないようです','file.notBackup':'TapScoreの控えファイルではないようです',
+    'rb.allIn':'すべて入っていました','rb.allInKeep':'（この端末の方が新しい試合が{n}件あります）','rb.cantCheck':'変更前の記録を確認できなかったため、控えを戻しませんでした',
+    'rb.rollbackFail':'控えの復元に失敗し、変更前の状態へ戻せませんでした。記録を確認してください','rb.writeFail':'控えファイルを開けませんでした（ブラウザの空き容量など）。何も変えていません',
+    'rb.rosterFail':'名簿を戻せませんでした。何も変えていません','rb.added':'{n}試合を追加しました','rb.updated':'{n}試合を続きの記録に更新しました',
+    'rb.forked':'{n}試合は別々に進んでいたので、両方残しました（「別の記録」）','rb.roster':'名簿に{n}人を追加しました','rb.sep':'。','rb.keep':'（この端末の方が新しい{n}試合はそのまま）',
+    'fork.suffix':'（別の記録）','game.removeFail':'削除できませんでした',
+    // 試合の読み込み（TapScoreで保存した試合・読み取りの結果のHTML）
+    'imp.tooBig':'ファイルが大きすぎます','imp.htmlBroken':'TapScoreのHTMLですが、内容を読み取れませんでした',
+    'imp.cannotOpen':'開けないファイルでした。TapScoreの控えファイルか、TapScoreで保存した試合のファイルを選んでください',
+    'imp.teamN':'チーム{n}','imp.oppDefault':'相手チーム',
+    'imp.wOuts':'{inning}：アウトが3つを超えるため、{name}の「{lbl}」を失策での出塁として入れました','imp.wCut':'{inning}：アウトの記録が3つに足りないままチェンジにしました',
+    'imp.wRuns':'{inning}：得点が合いません（読み取り {read}点／取り込み後 {got}点）','imp.wMissing':'片方のチームの打撃記録がないため、そのチームの攻撃は「記録なしでチェンジ」として入れました',
+    'imp.title':'読み込みました','imp.sum':'打席の結果・打順・交代・得点を取り込みました。「経過」で記録をタップすると訂正できます。',
+    'imp.limits':'取り込めないもの・推定したもの','imp.noPitch':'球数は読み取り結果にないため、打席の結果だけを入れています（投球数は空欄）。続きは「打席の結果だけ」の入力で記録できます。',
+    'imp.runners':'走者の進み方は、打点と生還の印から推定しています。','imp.more':'ほか{n}件','imp.ok':'経過を確認する',
+    // 名簿の画面
+    'roster.title':'自チームの名簿','roster.lead':'背番号と名前を登録しておくと、打順や投手の入力で選べます。クラブはいくつでも登録できます。',
+    'roster.clubs':'クラブ','roster.noClubName':'（クラブ名なし）','roster.addClub':'＋ クラブを追加',
+    'roster.clubName':'クラブ名','roster.clubPh':'例：〇〇少年野球クラブ','roster.alias':'別の書き方（複数なら読点「、」で区切る）','roster.aliasPh':'例：〇〇クラブ、〇〇野球部','roster.aliasSep':'、',
+    'roster.opp':'対戦相手のチーム（1行に1チーム）','roster.oppPh':'例：△△ジュニア',
+    'roster.squads':'チーム（試合ごとに選ぶ区分）','roster.squadsNote':'選手はクラブで1つの名簿です。Aチーム・Bチームなどは、試合を作るときに選びます。選手がどのチームで出ても、同じ選手の成績にまとまります。',
+    'roster.sqDel':'{name}を消す','roster.sqPh':'例：Aチーム、低学年','roster.sqLabel':'チームの名前','roster.sqAdd':'＋ チームを追加',
+    'roster.dupTitle':'「{name}」が{n}人います','roster.dupItem':'背番号{no}','roster.dupSq':'・{sq}','roster.dupSep':'／',
+    'roster.dupBody':'（{list}）。同じ子なら1人にまとめると、成績もまとまります。兄弟など別の子なら、別名（下の名前）を入れて区別してください。','roster.dupMerge':'同じ子なので1人にまとめる',
+    'roster.hNo':'背番号','roster.hName':'名前（姓）','roster.hNick':'別名（下の名前など）','roster.nth':'{n}人目',
+    'roster.noLabel':'{who}の背番号','roster.nameLabel':'{who}の名前','roster.nickLabel':'{who}の別名','roster.left':'退団・卒団','roster.unleave':'戻す','roster.leave':'退団','roster.delLabel':'{who}を削除',
+    'roster.rowsNote':'試合の記録がある選手は削除できません。「退団」にすると、成績は残したまま、新しい試合の打順の候補から外れます。','roster.addRow':'＋ 選手を追加',
+    'roster.more':'クラブ名・別の書き方・対戦相手','roster.export':'このクラブの名簿をCSVで保存','roster.delClub':'このクラブを削除','roster.save':'名簿を保存',
+    'roster.import':'CSVの名簿を読み込む','roster.importSub':'「チーム,背番号,名前（姓）,別名」の列があるCSV',
+    'roster.foot':'CSVはクラブごとです。表計算ソフトで作るときは、1行目を「チーム,背番号,名前（姓）,別名（下の名前など）」にしてください。読み込むと、ファイル名（名簿_クラブ名_日付.csv）のクラブ名で、同じクラブがあればそこに入れ（同じ名前の選手は背番号などを更新、新しい選手は追加、CSVにない選手は消しません）、なければ新しいクラブとして追加します。「別の書き方」はCSVに入らないため、必要なら入れ直してください。名簿はこの端末のブラウザに保存されます。',
+    // 名簿の読み込み
+    'rf.added':'{n}人を追加しました（今の名簿にいる選手はそのまま）。確認して「名簿を保存」を押してください','rf.allIn':'読み込んだ名簿の選手は、すべて入っていました',
+    'rf.notRoster':'名簿のファイルとして読めませんでした（「チーム,背番号,名前（姓）,別名」の列があるCSVを選んでください）',
+    'rf.what':'{teams}チーム・{n}人','rf.whatOpp':'・対戦相手{n}件','rf.noClub':'クラブ名なし',
+    'rf.filled':'「{club}」に読み込みました（追加{add}人・更新{up}人。CSVにない選手は残しています）。確認して「名簿を保存」を押してください',
+    'rf.ask':'ファイル名からクラブ名がわかりませんでした。読み込んだ名簿（{what}）を、表示中の「{club}」に入れますか？（同じ名前の選手は更新、新しい選手は追加。いまの選手は消しません）',
+    'rf.askYes':'このクラブに入れる','rf.askNo':'新しいクラブとして追加',
+    // 名簿の操作
+    'rs.leaveAsk':'名簿の変更を保存せずに戻りますか？','rs.leaveYes':'保存せずに戻る',
+    'rs.clubUsed':'試合の記録がある選手がいるため、このクラブは削除できません','rs.delClubAsk':'「{club}」（{teams}チーム・{n}人）を名簿から削除しますか？','rs.delYes':'削除する',
+    'rs.teamUsed':'試合の記録がある選手がいるため、このチームは削除できません。選手を「退団」にしてください','rs.noTeamName':'呼び名なし','rs.delTeamAsk':'「{team}」（{n}人）を名簿から削除しますか？',
+    'rs.rowUsed':'試合の記録があるため削除できません。「退団」にしてください','rs.sqDeleted':'チームの区分を消しました（これまでの試合の区分はそのまま残ります）',
+    'rs.mergeAsk':'「{name}」の2人を1人にまとめますか？試合の成績・課題もまとめます（背番号は{no}を残します）。','rs.mergeYes':'1人にまとめる','rs.merged':'1人にまとめました。「名簿を保存」で確定します',
+    'rs.thisPlayer':'この選手','rs.leftDone':'{name}を退団・卒団にしました（成績は残ります。「名簿を保存」で確定）','rs.backDone':'{name}を在籍に戻しました',
+    'rs.namedPlayer':'「{name}」','rs.numberedPlayer':'背番号{no}の選手','rs.nameRequired':'{who}は試合の記録があるため、名前を空にできません。やめる場合は「退団」にしてください',
+    'rs.dupClub':'クラブ名「{name}」が2つあります','rs.dupNo':'{where}：背番号{no}が2人います（{a}・{b}）',
+    'rs.gamesSaveFail':'名簿を保存できませんでした（試合の記録を保存できません）','rs.saveFail':'名簿を保存できませんでした（ブラウザの空き容量など）。入力はそのまま残っています',
+    'rs.saved':'名簿を保存しました（{clubs}クラブ・{teams}チーム・{n}人）','rs.exported':'「{club}」の名簿をCSVで書き出しました','rs.exportClub':'クラブ','rs.exportFail':'書き出せませんでした',
+    // サンプルを消す
+    'sample.delAsk':'サンプルの試合（{n}試合）とサンプルの名簿を消しますか？自分で入れた試合と名簿は消えません。','sample.delYes':'サンプルを消す',
+    'sample.rosterFail':'消せませんでした（保存できません）','sample.gamesFail':'試合を消せませんでした（保存できません）','sample.deleted':'サンプルを消しました'
   }
 };
 // 表示の言語：ページの lang（言葉の表 ENGINE_LANG と同じ決め方）。ほかの言語の表がまだないときは日本語
@@ -707,7 +764,7 @@ function migrateLocalStorage(){
 }
 function setSave(st){if(ui.save===st)return;const was=ui.save;ui.save=st;paintSave();if(was==='error'||st==='error')render();}
 function paintSave(){
-  const t={ok:'✓ 保存済み',saving:'保存中…',error:'⚠ 保存できていません'}[ui.save||'ok'];
+  const t={ok:ut('save.stOk'),saving:ut('save.stSaving'),error:ut('save.stError')}[ui.save||'ok'];
   document.querySelectorAll('.savest').forEach(el=>{el.textContent=t;el.dataset.st=ui.save||'ok';});
 }
 function loadLocal(){
@@ -773,23 +830,23 @@ async function saveBackup(){
   if(!(window.claude&&window.claude.use)){const f=new File([blob],name,{type:'application/json'});
     if(window.DTShare&&typeof window.DTShare.share==='function'){
       // 共有はボタンを押したその流れの中で始める。送れたときだけ「送った」扱いにする
-      const r=await window.DTShare.share({files:[f],title:'TapScoreの記録'});
-      if(r==='shared'){markBackup();toast('記録のファイルを送りました。ドライブやLINEのKeepなどに保存しておいてください');return true;}
+      const r=await window.DTShare.share({files:[f],title:ut('bk.shareTitle')});
+      if(r==='shared'){markBackup();toast(ut('bk.sent'));return true;}
       if(r==='cancelled')return false;
       // unsupported・failed は今までどおりファイル保存に進む
     }else if(navigator.canShare){try{
-      if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'TapScoreの記録'});markBackup();toast('記録のファイルを送りました。ドライブやLINEのKeepなどに保存しておいてください');return true;}}
+      if(navigator.canShare({files:[f]})){await navigator.share({files:[f],title:ut('bk.shareTitle')});markBackup();toast(ut('bk.sent'));return true;}}
       catch(e){if(e&&e.name==='AbortError')return false;}}}
-  const r=await saveFile(blob,name);if(r){markBackup();toast('記録のファイルを保存しました');return true;}if(r===false)toast('保存できませんでした');return false;}
+  const r=await saveFile(blob,name);if(r){markBackup();toast(ut('bk.saved'));return true;}if(r===false)toast(ut('bk.failed'));return false;}
 // 最後のバックアップより後に、記録が変わった試合があるか
 function unbacked(){const t=lastBackup();return Object.keys(games).filter(id=>{const g=games[id];return g&&!g.sample&&(g.ev||[]).length&&(g.upd||0)>t;}).length;}
 // 「ファイルを開く」：控えファイル（JSON）・試合のファイル（HTML）・名簿（CSV）を中身で見分ける。使う人は種類を気にしなくてよい
-async function openAnyFile(f){if(!f)return;let t='';try{t=await f.text();}catch(e){toast('ファイルを読めませんでした');return;}
+async function openAnyFile(f){if(!f)return;let t='';try{t=await f.text();}catch(e){toast(ut('file.readFail'));return;}
   const head=t.slice(0,2000).trim();
   if(/^[{[]/.test(head)){let d=null;try{d=JSON.parse(t);}catch(e){}
     if(d&&d.app==='TapScore'&&d.games)return restoreBackup(f);
     if(d&&(d.clubs||(d.app==='TapScore'&&d.roster))){ui.view='roster';ui.rd=null;render();return readRosterFile(f);}
-    toast('TapScoreのファイルではないようです');return;}
+    toast(ut('file.notTapScore'));return;}
   if(/<html|<!doctype/i.test(head))return importReaderFile(f);
   // それ以外は名簿（CSV）として
   ui.gid=null;ui.view='roster';ui.rd=null;render();readRosterFile(f);}
@@ -803,33 +860,33 @@ function backupBlob(gameData=games){return new Blob([JSON.stringify({app:'TapSco
 async function saveLegacyBackup(){
   // The legacy game value is parsed only to build an export; it is never rewritten or removed here.
   let oldGames=null;try{const raw=readRawKey(LEGACY_LS);oldGames=raw.value===null?null:JSON.parse(raw.value);}
-  catch(e){toast('以前の記録を読み込めませんでした');return false;}
-  if(!oldGames||typeof oldGames!=='object'||Array.isArray(oldGames)){toast('以前の記録を控えファイルにできませんでした');return false;}
+  catch(e){toast(ut('bk.legacyReadFail'));return false;}
+  if(!oldGames||typeof oldGames!=='object'||Array.isArray(oldGames)){toast(ut('bk.legacyMakeFail'));return false;}
   const name='tapscore-previous-records-'+today()+'.json',blob=backupBlob(oldGames);
   if(!(window.claude&&window.claude.use)){const file=new File([blob],name,{type:'application/json'});
     if(window.DTShare&&typeof window.DTShare.share==='function'){
-      const r=await window.DTShare.share({files:[file],title:'TapScoreの以前の記録'});
-      if(r==='shared'){toast('以前の記録を送りました。ドライブなどに保存してください');return true;}
+      const r=await window.DTShare.share({files:[file],title:ut('bk.legacyTitle')});
+      if(r==='shared'){toast(ut('bk.legacySent'));return true;}
       if(r==='cancelled')return false;
     }else if(navigator.canShare){try{
-      if(navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'TapScoreの以前の記録'});toast('以前の記録を送りました。ドライブなどに保存してください');return true;}}
+      if(navigator.canShare({files:[file]})){await navigator.share({files:[file],title:ut('bk.legacyTitle')});toast(ut('bk.legacySent'));return true;}}
       catch(e){if(e&&e.name==='AbortError')return false;}}}
   const result=await saveFile(blob,name);
-  if(result){toast('以前の記録を控えファイルに保存しました');return true;}
-  if(result===false)toast('以前の記録を保存できませんでした');
+  if(result){toast(ut('bk.legacySaved'));return true;}
+  if(result===false)toast(ut('bk.legacyFailed'));
   return false;
 }
 function cleanGame(g){
   if(!g||!Array.isArray(g.ev)||g.ev.length>5000||!Array.isArray(g.teams))return null;
   return {tbd:g.tbd?true:undefined,inn:regInn(g),mode:g.mode==='pa'?'pa':undefined,rt:Array.isArray(g.rt)?[String(g.rt[0]||''),String(g.rt[1]||'')]:undefined,sp:Array.isArray(g.sp)?[String(g.sp[0]||'').slice(0,20),String(g.sp[1]||'').slice(0,20)]:undefined,decFix:g.decFix&&typeof g.decFix==='object'?g.decFix:undefined,
-    plim:+g.plim>0?Math.min(300,+g.plim):undefined,name:String(g.name||'').slice(0,30),date:String(g.date||'').slice(0,10),teams:[String(g.teams[0]||'先攻').slice(0,20),String(g.teams[1]||'後攻').slice(0,20)],
+    plim:+g.plim>0?Math.min(300,+g.plim):undefined,name:String(g.name||'').slice(0,30),date:String(g.date||'').slice(0,10),teams:[String(g.teams[0]||ET.away).slice(0,20),String(g.teams[1]||ET.home).slice(0,20)],
     lu:Array.isArray(g.lu)?g.lu.slice(0,2):[defaultLineup(),defaultLineup()],ev:g.ev,created:+g.created||Date.now(),upd:+g.upd||Date.now(),sample:g.sample?true:undefined};
 }
 function restoreBackup(file){
-  if(!file)return;const fr=new FileReader();fr.onerror=()=>toast('ファイルを読めませんでした');
+  if(!file)return;const fr=new FileReader();fr.onerror=()=>toast(ut('file.readFail'));
   fr.onload=()=>{
     let d=null;try{d=JSON.parse(String(fr.result||''));}catch(e){}
-    if(!d||d.app!=='TapScore'||!d.games||typeof d.games!=='object'){toast('TapScoreの控えファイルではないようです');return;}
+    if(!d||d.app!=='TapScore'||!d.games||typeof d.games!=='object'){toast(ut('file.notBackup'));return;}
     // 試合：端末にない試合は追加。両方にある試合は、更新時刻が新しい方を残す（古いバックアップで新しい記録を上書きしない）
     const next=Object.assign({},games);let add=0,upd=0,keep=0,fork=0;
     Object.keys(d.games).forEach(id=>{if(!/^[\w-]{1,40}$/.test(id))return;const c=cleanGame(d.games[id]);if(!c)return;
@@ -842,12 +899,12 @@ function restoreBackup(file){
       else if((c.upd||0)>(o.upd||0)){next[id]=c;upd++;}else keep++;});   // 記録は同じで設定（日付・チーム名など）だけ違う：新しい方
     // 名簿：端末にある選手を優先し、バックアップにしかない選手だけ足す
     const m=d.roster?mergeClubs(CLUBS,normClubs(d.roster)):{clubs:CLUBS,added:0};
-    if(!add&&!upd&&!fork&&!m.added){toast('すべて入っていました'+(keep?'（この端末の方が新しい試合が'+keep+'件あります）':''));return;}
+    if(!add&&!upd&&!fork&&!m.added){toast(ut('rb.allIn')+(keep?ut('rb.allInKeep',{n:keep}):''));return;}
     // まとめて書き込み、途中で失敗したら何も変えない
     if(ui.local){let og=null,or=null,hadOg=false,hadOr=false;
       // Capture raw bytes so a failed multi-key import can restore the exact original strings.
       const oldGame=readRawKey(LS),oldRoster=readRawKey(CKEY);
-      if(!oldGame.ok||!oldRoster.ok){toast('変更前の記録を確認できなかったため、控えを戻しませんでした');return;}
+      if(!oldGame.ok||!oldRoster.ok){toast(ut('rb.cantCheck'));return;}
       og=oldGame.value;or=oldRoster.value;hadOg=og!==null;hadOr=or!==null;
       let ok=writeStoredJson(LS,next);
       if(ok&&m.added)ok=writeStoredJson(CKEY,{v:1,clubs:clubsOut(m.clubs)});
@@ -855,19 +912,19 @@ function restoreBackup(file){
           const restoredGames=hadOg?writeRawKey(LS,og):removeRawKey(LS);
           const restoredRoster=!m.added||(hadOr?writeRawKey(CKEY,or):removeRawKey(CKEY));
           if(!restoredGames||!restoredRoster)throw 0;
-        }catch(e){toast('控えの復元に失敗し、変更前の状態へ戻せませんでした。記録を確認してください');return;}
-        toast('控えファイルを開けませんでした（ブラウザの空き容量など）。何も変えていません');return;}
+        }catch(e){toast(ut('rb.rollbackFail'));return;}
+        toast(ut('rb.writeFail'));return;}
       games=next;if(m.added){CLUBS=normClubs({clubs:clubsOut(m.clubs)});ROSTER_V++;}setSave('ok');}
-    else{if(m.added&&!saveRoster(m.clubs)){toast('名簿を戻せませんでした。何も変えていません');return;}
+    else{if(m.added&&!saveRoster(m.clubs)){toast(ut('rb.rosterFail'));return;}
       Object.keys(next).forEach(id=>{if(next[id]!==games[id]){games[id]=next[id];save(id);}});}
-    toast([add?add+'試合を追加しました':'',upd?upd+'試合を続きの記録に更新しました':'',fork?fork+'試合は別々に進んでいたので、両方残しました（「別の記録」）':'',m.added?'名簿に'+m.added+'人を追加しました':''].filter(Boolean).join('。')+(keep?'（この端末の方が新しい'+keep+'試合はそのまま）':''));render();
+    toast([add?ut('rb.added',{n:add}):'',upd?ut('rb.updated',{n:upd}):'',fork?ut('rb.forked',{n:fork}):'',m.added?ut('rb.roster',{n:m.added}):''].filter(Boolean).join(ut('rb.sep'))+(keep?ut('rb.keep',{n:keep}):''));render();
   };
   fr.readAsText(file);
 }
 async function removeGame(id){
   delete games[id];
   if(ui.local){saveLocal();return;}
-  try{await store.db.doc('games/'+id).delete();}catch(e){toast('削除できませんでした');}
+  try{await store.db.doc('games/'+id).delete();}catch(e){toast(ut('game.removeFail'));}
 }
 async function boot(){
   navInit();
@@ -924,7 +981,7 @@ async function importFromHash(){
 function evRel(mine,theirs){const a=mine||[],b=theirs||[],n=Math.min(a.length,b.length);let i=0;
   while(i<n&&JSON.stringify(a[i])===JSON.stringify(b[i]))i++;
   if(i===a.length&&i===b.length)return {k:'same',common:i};if(i===a.length)return {k:'newer',common:i};if(i===b.length)return {k:'older',common:i};return {k:'fork',common:i};}
-function forkCopy(id,g){const nid=newId(),c=JSON.parse(JSON.stringify(g));c.name=(String(c.name||'')+'（別の記録）').slice(0,30);c.created=Date.now();return [nid,c];}
+function forkCopy(id,g){const nid=newId(),c=JSON.parse(JSON.stringify(g));c.name=(String(c.name||'')+ut('fork.suffix')).slice(0,30);c.created=Date.now();return [nid,c];}
 function receiveGame(d){
   const g=d&&d.g,id=d&&String(d.id||'');
   if(!g||!/^[\w-]{1,40}$/.test(id)||!Array.isArray(g.ev)||g.ev.length>5000||!Array.isArray(g.teams))return false;
@@ -1057,6 +1114,8 @@ function storyInsight(pid){const f=findPlayer(pid);if(!f||!f.p.gupd)return '';co
   return '課題に取り組む前の'+pre.length+'打席と後の'+post.length+'打席で、打率は'+r(a0)+'→'+r(a1)+(a1===a0?'と同じ':Math.abs(a1-a0)<0.06?'とほぼ同じ':'')+'。でも、追い込まれてからの三振は'+k0[0]+'/'+k0[1]+'打席→'+k1[0]+'/'+k1[1]+'打席、1打席の球数は'+ppa(pre)+'→'+ppa(post)+'球。';}
 
 /* ---------- import: HTML saved by the scorebook-reader app ---------- */
+// 読み取りの結果のHTML（日本語のページ）の守備位置の字は、表示の言語に関係なく日本語の表で引く
+const READER_POS=ENGINE_TEXT.ja.pos;
 function parseReaderHTML(text){
   const doc=new DOMParser().parseFromString(text,'text/html');
   const cards=[...doc.querySelectorAll('.card.tb')].filter(c=>c.querySelector('.pw .pwrow'));
@@ -1066,7 +1125,7 @@ function parseReaderHTML(text){
   const sb=doc.getElementById('sb');
   const sbRows=sb?[...sb.querySelectorAll('tr')].slice(1).map(tr=>{const c=[...tr.children].map(tx);return {name:c[0],cells:c.slice(1,-3)};}):[];
   const pill=(el,inn)=>{
-    const c=el.classList,lbl=own(el).slice(0,8),fm=/[投捕一二三遊左中右]/.exec(lbl),f=fm?POS.indexOf(fm[0]):0;
+    const c=el.classList,lbl=own(el).slice(0,8),fm=/[投捕一二三遊左中右]/.exec(lbl),f=fm?READER_POS.indexOf(fm[0]):0;
     const p={inn,lbl,f,rbi:Math.max(0,Math.min(4,parseInt(tx(el.querySelector('.rb')),10)||0)),run:!!el.querySelector('.rn')};
     if(c.contains('ro'))p.kind='ro';
     else if(c.contains('hit')){p.kind='bip';p.res=/本/.test(lbl)?'HR':/三塁打|3/.test(lbl)?'3B':/二塁打|2/.test(lbl)?'2B':'1B';}
@@ -1076,7 +1135,7 @@ function parseReaderHTML(text){
     return p;};
   let N=sbRows.reduce((a,r)=>Math.max(a,r.cells.length),0);
   const teams=cards.slice(0,2).map((card,ci)=>{
-    const m=/^(.*?)(?:（(.*)）)?の打撃成績/.exec(tx(card.querySelector('h2')));const name=((m&&(m[2]||m[1]))||('チーム'+(ci+1))).slice(0,20);
+    const m=/^(.*?)(?:（(.*)）)?の打撃成績/.exec(tx(card.querySelector('h2')));const name=((m&&(m[2]||m[1]))||ut('imp.teamN',{n:ci+1})).slice(0,20);
     const rows=[];let last=0;
     card.querySelectorAll('.pw .pwrow').forEach(row=>{
       if(row.classList.contains('pwh')||row.classList.contains('pwt'))return;
@@ -1090,12 +1149,12 @@ function parseReaderHTML(text){
   if(teams.length===2){const a=sbRows.findIndex(r=>r.name===teams[0].name),b=sbRows.findIndex(r=>r.name===teams[1].name);
     if(a===1||b===0){side[1]=teams[0];side[0]=teams[1];}else{side[0]=teams[0];side[1]=teams[1];}}
   else{const a=sbRows.length===2?sbRows.findIndex(r=>r.name===teams[0].name):0,s=a===1?1:0;side[s]=teams[0];
-    side[1-s]={name:((sbRows[1-s]&&sbRows[1-s].name)||'相手チーム').slice(0,20),rows:[],pit:[],missing:true};}
+    side[1-s]={name:((sbRows[1-s]&&sbRows[1-s].name)||ut('imp.oppDefault')).slice(0,20),rows:[],pit:[],missing:true};}
   return {title:tx(doc.getElementById('ttl')).slice(0,30),meta:tx(doc.getElementById('meta')),N:Math.max(1,Math.min(15,N)),side,
     sb:[0,1].map(t=>{const r=sbRows.find(q=>q.name===side[t].name);return r?r.cells:null;})};
 }
 function readerToGame(P){
-  const warn=[],ev=[],N=P.N,posOf=s=>{if(/指|DH/i.test(s||''))return 10;const m=/[投捕一二三遊左中右]/.exec(s||'');return m?POS.indexOf(m[0]):0;};
+  const warn=[],ev=[],N=P.N,posOf=s=>{if(/指|DH/i.test(s||''))return 10;const m=/[投捕一二三遊左中右]/.exec(s||'');return m?READER_POS.indexOf(m[0]):0;};
   // lineups: one slot per batting order; the first row of an order is the starter, later rows are substitutes
   const slots=[0,1].map(t=>{const T=P.side[t],max=T.rows.reduce((a,r)=>Math.max(a,r.order),0)||9,out=Array.from({length:max},()=>[]);
     T.rows.forEach(r=>out[r.order-1].push(r));return out;});
@@ -1127,7 +1186,7 @@ function readerToGame(P){
       let kind=p.kind,res=p.res,d=null,pred=0;
       if(kind==='K')pred=1;
       else if(kind==='bip'){if(res==='DP'&&(outs>=2||![1,2,3].some(k=>bases[k])))res='GO';d=defaults(res,bases);pred=(d.b===0?1:0)+Object.keys(d.r).filter(k=>d.r[k]===0).length;}
-      if(pred&&outs+pred>=3&&more>0){warn.push(hn(h)+'：アウトが3つを超えるため、'+p.name+'の「'+p.lbl+'」を失策での出塁として入れました');kind='bip';res='E';d=defaults('E',bases);pred=0;}
+      if(pred&&outs+pred>=3&&more>0){warn.push(ut('imp.wOuts',{inning:hn(h),name:p.name,lbl:p.lbl}));kind='bip';res='E';d=defaults('E',bases);pred=0;}
       if(pred&&outs+pred>=3)flush();
       if(kind==='walk'||kind==='hbp'){
         ev.push({t:'pa',k:kind==='hbp'?'HBP':'BB'});
@@ -1148,29 +1207,29 @@ function readerToGame(P){
       }
     });
     if(outs<3)flush();
-    if(hi<lastH){const S=replay(g);if(!S.ended&&S.half===t&&S.inn===h.i){ev.push({t:'cut'});if(!P.side[t].missing&&list.length)warn.push(hn(h)+'：アウトの記録が3つに足りないままチェンジにしました');}}
+    if(hi<lastH){const S=replay(g);if(!S.ended&&S.half===t&&S.inn===h.i){ev.push({t:'cut'});if(!P.side[t].missing&&list.length)warn.push(ut('imp.wCut',{inning:hn(h)}));}}
   });
   ev.push({t:'end'});
   const S=replay(g);
   [0,1].forEach(t=>{if(!P.sb[t])return;P.sb[t].forEach((c,i)=>{if(!/^\d+$/.test(c))return;const got=S.line[t][i]||0;
-    if(+c!==got)warn.push(ET.inning((i+1),t)+'：得点が合いません（読み取り '+c+'点／取り込み後 '+got+'点）');});});
-  if(P.side[0].missing||P.side[1].missing)warn.push('片方のチームの打撃記録がないため、そのチームの攻撃は「記録なしでチェンジ」として入れました');
+    if(+c!==got)warn.push(ut('imp.wRuns',{inning:ET.inning((i+1),t),read:c,got}));});});
+  if(P.side[0].missing||P.side[1].missing)warn.push(ut('imp.wMissing'));
   return {g,warn};
 }
 function importReaderFile(file){
   if(!file)return;
-  if(file.size>4e6){toast('ファイルが大きすぎます');return;}
+  if(file.size>4e6){toast(ut('imp.tooBig'));return;}
   const fr=new FileReader();
-  fr.onerror=()=>toast('ファイルを読めませんでした');
+  fr.onerror=()=>toast(ut('file.readFail'));
   fr.onload=()=>{
     const text=String(fr.result||'');
     if(/id="tapscore-game"/.test(text)){
       let d=null;try{const el=new DOMParser().parseFromString(text,'text/html').getElementById('tapscore-game');d=JSON.parse(el.textContent);}catch(e){}
-      if(!d||d.app!=='TapScore'||!receiveGame(d))toast('TapScoreのHTMLですが、内容を読み取れませんでした');
+      if(!d||d.app!=='TapScore'||!receiveGame(d))toast(ut('imp.htmlBroken'));
       return;
     }
     let out;try{out=readerToGame(parseReaderHTML(text));}
-    catch(e){toast('開けないファイルでした。TapScoreの控えファイルか、TapScoreで保存した試合のファイルを選んでください');return;}
+    catch(e){toast(ut('imp.cannotOpen'));return;}
     const id=newId();games[id]=out.g;ui.gid=id;ui.tab='log';ui.redo=[];ui.luDraft=null;ui.mode='idle';save(id);
     ui.impWarn=out.warn;render();openSheet('imp');window.scrollTo(0,0);
   };
@@ -1250,8 +1309,8 @@ const teamCount=()=>CLUBS.reduce((a,c)=>a+c.teams.length,0);
 const allTeams=()=>CLUBS.flatMap(c=>c.teams.map(t=>({c,t})));
 const findTeam=id=>{if(!id)return null;for(const c of CLUBS){const t=c.teams.find(x=>x.id===id);if(t)return {c,t};if(c.oldTeams&&c.oldTeams[id]!=null&&c.teams[0])return {c,t:c.teams[0]};}return null;};
 const rTeam=id=>{const f=findTeam(id);return f?f.t:null;};
-const teamLabel=id=>{const f=findTeam(id);if(!f)return '';return f.c.clubName||'自チーム';};
-const gameName=id=>{const f=findTeam(id);return f?(String(f.c.clubName||'').trim()||String(f.t.name||'').trim()||'自チーム'):'';};
+const teamLabel=id=>{const f=findTeam(id);if(!f)return '';return f.c.clubName||ut('lu.clubNoName');};
+const gameName=id=>{const f=findTeam(id);return f?(String(f.c.clubName||'').trim()||String(f.t.name||'').trim()||ut('lu.clubNoName')):'';};
 const oppNames=()=>{const set=new Set();CLUBS.forEach(c=>{c.opponents.forEach(o=>set.add(o));if(c.clubName)set.add(c.clubName);});return [...set];};
 function rosterList(id,teamId){const t=rTeam(teamId);if(!t)return '';
   return '<datalist id="'+id+'">'+t.players.filter(p=>p.name&&!p.left).map(p=>'<option value="'+esc(p.name)+'">'+(digits(p.number)?ut('lu.optNo',{no:digits(p.number)}):'')+(p.nick?ut('lu.optNick',{nick:esc(p.nick)}):'')+'</option>').join('')+'</datalist>';}
@@ -1295,15 +1354,20 @@ function stampAll(){let ch=[];Object.keys(games).forEach(id=>{if(stampGame(games
 // 読み取りアプリの「名簿を書き出す（CSV）」と同じ形式：
 //   見出し行「チーム,背番号,名前（姓）,別名（下の名前など）」、選手1人1行、対戦相手は「【相手チーム】,,チーム名,」、
 //   UTF-8（BOM付き）・改行CRLF、ファイル名「名簿_クラブ名_YYYYMMDD.csv」（クラブ名はファイル名にだけ入る）
-const OPP_MARK='【相手チーム】';
+// 名簿のCSVの形（ファイルの形なので、画面の言葉の表には入れず、言語を変えても今は同じにする）。
+// 1行目の見出し・対戦相手の印・ファイル名の頭は、読み込むときにこの字で見分けている。ほかの言語でどうするかは
+// TapScore/I18N.md の論点8（取り込みの互換）で決める
+const ROSTER_CSV={head:['チーム','背番号','名前（姓）','別名（下の名前など）'],opp:'【相手チーム】',prefix:'名簿_',noClub:'チーム',
+  re:{head:/名前|背番号/,team:/チーム/,number:/背番号|番号/,name:/名前|氏名/,nick:/別名|下の名前/,file:/^名簿_(.+)_\d{8}(?:\s*\(\d+\))?\.csv$/i}};
+const OPP_MARK=ROSTER_CSV.opp;
 function csvCell(v){v=String(v==null?'':v);return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
 function rosterCSV(R){
-  const rows=[['チーム','背番号','名前（姓）','別名（下の名前など）']];
+  const rows=[ROSTER_CSV.head.slice()];
   R.teams.forEach(t=>t.players.filter(p=>p.name).forEach(p=>rows.push([p.sq||t.name||'',p.number||'',p.name,p.nick||''])));
   (R.opponents||[]).forEach(o=>rows.push([OPP_MARK,'',o,'']));
   return '﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
 }
-function rosterFileName(c){return '名簿_'+(c.clubName||'チーム')+'_'+today().replace(/-/g,'')+'.csv';}
+function rosterFileName(c){return ROSTER_CSV.prefix+(c.clubName||ROSTER_CSV.noClub)+'_'+today().replace(/-/g,'')+'.csv';}
 function parseCSV(text){
   const rows=[];let row=[],cell='',q=false;
   for(let i=0;i<text.length;i++){const c=text[i];
@@ -1318,15 +1382,15 @@ function rosterFromCSV(text,fileName){
   const rows=parseCSV(text.replace(/^﻿/,''));if(!rows.length)return null;
   // columns are found by their headings, so a sheet edited in Excel with columns moved still reads
   let col={team:0,number:1,name:2,nick:3},start=0;const h=rows[0].map(x=>String(x).trim());
-  if(h.some(x=>/名前|背番号/.test(x))){start=1;const f=re=>h.findIndex(x=>re.test(x));
-    col={team:f(/チーム/),number:f(/背番号|番号/),name:f(/名前|氏名/),nick:f(/別名|下の名前/)};if(col.name<0)return null;}
+  if(h.some(x=>ROSTER_CSV.re.head.test(x))){start=1;const f=re=>h.findIndex(x=>re.test(x));
+    col={team:f(ROSTER_CSV.re.team),number:f(ROSTER_CSV.re.number),name:f(ROSTER_CSV.re.name),nick:f(ROSTER_CSV.re.nick)};if(col.name<0)return null;}
   const get=(r,k)=>col[k]>=0?String(r[col[k]]==null?'':r[col[k]]).trim():'';
   const R={clubName:'',aliases:[],opponents:[],teams:[]},byName={};
   rows.slice(start).forEach(r=>{const team=get(r,'team'),name=get(r,'name');if(!name)return;
     if(team===OPP_MARK){if(R.opponents.indexOf(name)<0)R.opponents.push(name);return;}
     let t=byName[team];if(!t){t={id:'t'+(R.teams.length+1),name:team,players:[]};byName[team]=t;R.teams.push(t);}
     t.players.push({number:digits(get(r,'number')),name,nick:get(r,'nick')});});
-  const m=/^名簿_(.+)_\d{8}(?:\s*\(\d+\))?\.csv$/i.exec(String(fileName||''));if(m&&m[1]!=='チーム')R.clubName=m[1];
+  const m=ROSTER_CSV.re.file.exec(String(fileName||''));if(m&&m[1]!==ROSTER_CSV.noClub)R.clubName=m[1];
   return R;
 }
 // 名簿を合わせる：同じクラブ（id か名前）・同じチーム（id か名前）・同じ選手（id か同じチームの同じ名前）は、
@@ -1366,7 +1430,7 @@ function usedPids(){const s=new Set();
 function decodeText(buf){try{return new TextDecoder('utf-8',{fatal:true}).decode(buf);}catch(e){}
   try{return new TextDecoder('shift_jis').decode(buf);}catch(e){return new TextDecoder().decode(buf);}}
 function readRosterFile(file){
-  if(!file)return;const fr=new FileReader();fr.onerror=()=>toast('ファイルを読めませんでした');
+  if(!file)return;const fr=new FileReader();fr.onerror=()=>toast(ut('file.readFail'));
   fr.onload=()=>{
     const text=decodeText(fr.result).replace(/^﻿/,'');let r=null,all=null;
     if(/^\s*[{[]/.test(text)){let d=null;try{d=JSON.parse(text);}catch(e){}if(d&&d.app==='TapScore'&&d.roster)d=d.roster;
@@ -1374,19 +1438,19 @@ function readRosterFile(file){
     else r=rosterFromCSV(text,file.name);
     const D=ui.rd;
     if(all&&all.length){const m=mergeClubs(D,all);ui.rd=m.clubs;ui.rdDirty=true;render();
-      toast(m.added?m.added+'人を追加しました（今の名簿にいる選手はそのまま）。確認して「名簿を保存」を押してください':'読み込んだ名簿の選手は、すべて入っていました');return;}
-    if(!r||!r.teams.length){toast('名簿のファイルとして読めませんでした（「チーム,背番号,名前（姓）,別名」の列があるCSVを選んでください）');return;}
-    const n=r.teams.reduce((a,t)=>a+t.players.length,0),what=r.teams.length+'チーム・'+n+'人'+(r.opponents.length?'・対戦相手'+r.opponents.length+'件':'');
+      toast(m.added?ut('rf.added',{n:m.added}):ut('rf.allIn'));return;}
+    if(!r||!r.teams.length){toast(ut('rf.notRoster'));return;}
+    const n=r.teams.reduce((a,t)=>a+t.players.length,0),what=ut('rf.what',{teams:r.teams.length,n})+(r.opponents.length?ut('rf.whatOpp',{n:r.opponents.length}):'');
     const cur=D.find(c=>c.id===ui.rdClub);
     const same=r.clubName?D.find(c=>c.clubName===r.clubName||c.aliases.indexOf(r.clubName)>=0):null;
     const fillInto=c=>{ // 置きかえない：同じ名前の選手はIDを残して更新、新しい選手だけ追加、CSVにない選手は消さない
       const k=applyCSV(c,r);ui.rdClub=c.id;ui.rdTeam=(c.teams.find(x=>x.name===(r.teams[0]||{}).name)||c.teams[0]||{}).id||'';ui.rdDirty=true;render();
-      toast('「'+(c.clubName||'クラブ名なし')+'」に読み込みました（追加'+k.add+'人・更新'+k.up+'人。CSVにない選手は残しています）。確認して「名簿を保存」を押してください');};
+      toast(ut('rf.filled',{club:c.clubName||ut('rf.noClub'),add:k.add,up:k.up}));};
     const addNew=()=>{const c=Object.assign(normClub({},uid('c')),{clubName:r.clubName});D.push(c);fillInto(c);};
     if(same)fillInto(same);
     else if(cur&&!cur.clubName&&!clubPlayers(cur))fillInto(cur);
     else if(r.clubName)addNew();
-    else{ui.conf={msg:'ファイル名からクラブ名がわかりませんでした。読み込んだ名簿（'+what+'）を、表示中の「'+((cur&&cur.clubName)||'クラブ名なし')+'」に入れますか？（同じ名前の選手は更新、新しい選手は追加。いまの選手は消しません）',yes:'このクラブに入れる',no:'新しいクラブとして追加',fn(){fillInto(cur);},nofn:addNew};openSheet('confirm');}
+    else{ui.conf={msg:ut('rf.ask',{what,club:(cur&&cur.clubName)||ut('rf.noClub')}),yes:ut('rf.askYes'),no:ut('rf.askNo'),fn(){fillInto(cur);},nofn:addNew};openSheet('confirm');}
   };
   fr.readAsArrayBuffer(file);
 }
@@ -1395,40 +1459,40 @@ function viewRoster(){
     ui.rd.forEach(c=>{if(!c.teams.length)c.teams=[{id:uid('t'),name:'',players:[]}];});
     const f=ui.rd.find(c=>!c.sample);ui.rdClub=f.id;ui.rdTeam=(f.teams[0]||{}).id||'';ui.rdDirty=false;ui.rdUsed=usedPids();}
   const D=ui.rd,R=D.find(c=>c.id===ui.rdClub)||D[0],t=R?R.teams[0]||null:null;
-  let h='<nav class="top"><button class="back" data-act="rs-back">‹ '+esc(navLabel())+'</button></nav><header class="mast"><h1>自チームの名簿</h1><p>背番号と名前を登録しておくと、打順や投手の入力で選べます。クラブはいくつでも登録できます。</p></header>'+
-    '<h2>クラブ</h2><div class="chips">'+D.map(c=>'<button class="chip'+(c===R?' on':'')+'" data-act="rs-club" data-v="'+esc(c.id)+'">'+esc(c.clubName||'（クラブ名なし）')+(c.sample?'（サンプル）':'')+'</button>').join('')+'<button class="chip" data-act="rs-addclub">＋ クラブを追加</button></div>';
+  let h='<nav class="top"><button class="back" data-act="rs-back">‹ '+esc(navLabel())+'</button></nav><header class="mast"><h1>'+ut('roster.title')+'</h1><p>'+ut('roster.lead')+'</p></header>'+
+    '<h2>'+ut('roster.clubs')+'</h2><div class="chips">'+D.map(c=>'<button class="chip'+(c===R?' on':'')+'" data-act="rs-club" data-v="'+esc(c.id)+'">'+esc(c.clubName||ut('roster.noClubName'))+(c.sample?ut('lu.sample'):'')+'</button>').join('')+'<button class="chip" data-act="rs-addclub">'+ut('roster.addClub')+'</button></div>';
   if(!R)return h;
-  const clubF='<label class="fld" for="rs-club"><span>クラブ名</span><input id="rs-club" data-rs="club" maxlength="30" placeholder="例：〇〇少年野球クラブ" value="'+esc(R.clubName)+'"></label>'+
-    '<label class="fld" for="rs-alias"><span>別の書き方（複数なら読点「、」で区切る）</span><input id="rs-alias" data-rs="alias" placeholder="例：〇〇クラブ、〇〇野球部" value="'+esc(R.aliases.join('、'))+'"></label>'+
-    '<label class="fld" for="rs-opp"><span>対戦相手のチーム（1行に1チーム）</span><textarea id="rs-opp" data-rs="opp" rows="4" placeholder="例：△△ジュニア">'+esc(R.opponents.join('\n'))+'</textarea></label>';
-  const squadF='<h2>チーム（試合ごとに選ぶ区分）</h2><p class="hint">選手はクラブで1つの名簿です。Aチーム・Bチームなどは、試合を作るときに選びます。選手がどのチームで出ても、同じ選手の成績にまとまります。</p>'+
-    '<div class="chips">'+R.squads.map((q,i)=>'<span class="chip sqchip">'+esc(q)+'<button class="sqdel" data-act="rs-sq-del" data-i="'+i+'" aria-label="'+esc(q)+'を消す">✕</button></span>').join('')+'</div>'+
-    '<div class="row sqadd"><input id="rs-sq" maxlength="12" placeholder="例：Aチーム、低学年" aria-label="チームの名前"><button class="btn" data-act="rs-sq-add">＋ チームを追加</button></div>';
+  const clubF='<label class="fld" for="rs-club"><span>'+ut('roster.clubName')+'</span><input id="rs-club" data-rs="club" maxlength="30" placeholder="'+ut('roster.clubPh')+'" value="'+esc(R.clubName)+'"></label>'+
+    '<label class="fld" for="rs-alias"><span>'+ut('roster.alias')+'</span><input id="rs-alias" data-rs="alias" placeholder="'+ut('roster.aliasPh')+'" value="'+esc(R.aliases.join(ut('roster.aliasSep')))+'"></label>'+
+    '<label class="fld" for="rs-opp"><span>'+ut('roster.opp')+'</span><textarea id="rs-opp" data-rs="opp" rows="4" placeholder="'+ut('roster.oppPh')+'">'+esc(R.opponents.join('\n'))+'</textarea></label>';
+  const squadF='<h2>'+ut('roster.squads')+'</h2><p class="hint">'+ut('roster.squadsNote')+'</p>'+
+    '<div class="chips">'+R.squads.map((q,i)=>'<span class="chip sqchip">'+esc(q)+'<button class="sqdel" data-act="rs-sq-del" data-i="'+i+'" aria-label="'+esc(ut('roster.sqDel',{name:q}))+'">✕</button></span>').join('')+'</div>'+
+    '<div class="row sqadd"><input id="rs-sq" maxlength="12" placeholder="'+ut('roster.sqPh')+'" aria-label="'+ut('roster.sqLabel')+'"><button class="btn" data-act="rs-sq-add">'+ut('roster.sqAdd')+'</button></div>';
   h+='<div class="clubbox">';
   if(t){
     // 同じ名前の選手が2人いる：同じ子ならまとめる（以前のA・B別の名簿から移した場合など）
     const dupN={};t.players.forEach(p=>{if(p.name)(dupN[p.name]=dupN[p.name]||[]).push(p);});
     Object.keys(dupN).filter(n=>dupN[n].length>1).forEach(n=>{const a=dupN[n];
-      h+='<div class="dupnote"><b>「'+esc(n)+'」が'+a.length+'人います</b>（'+a.map(p=>'背番号'+(digits(p.number)||'なし')+(p.sq?'・'+esc(p.sq):'')).join('／')+'）。同じ子なら1人にまとめると、成績もまとまります。兄弟など別の子なら、別名（下の名前）を入れて区別してください。'+
-        '<button class="btn" data-act="rs-merge" data-a="'+esc(a[0].id||'')+'" data-b="'+esc(a[1].id||'')+'">同じ子なので1人にまとめる</button></div>';});
-    h+='<div class="tscroll"><table class="stats rtab"><thead><tr><th>背番号</th><th>名前（姓）</th><th>別名（下の名前など）</th><th></th></tr></thead><tbody>'+
-      t.players.map((p,i)=>{const used=!!(p.id&&ui.rdUsed&&ui.rdUsed.has(p.id)),lbl=esc((p.name||((i+1)+'人目'))+'');
-        return '<tr'+(p.left?' class="gone"':'')+'><td><input data-rs="number" data-i="'+i+'" inputmode="numeric" maxlength="3" aria-label="'+lbl+'の背番号" value="'+esc(p.number)+'"></td><td><input data-rs="name" data-i="'+i+'" maxlength="20" aria-label="'+lbl+'の名前" value="'+esc(p.name)+'">'+(p.left?'<small class="lt">退団・卒団</small>':'')+'</td><td><input data-rs="nick" data-i="'+i+'" maxlength="20" aria-label="'+lbl+'の別名" value="'+esc(p.nick)+'"></td><td>'+
-          (used?'<button class="rleave" data-act="rs-leave" data-i="'+i+'">'+(p.left?'戻す':'退団')+'</button>':'<button class="rdel" data-act="rs-delrow" data-i="'+i+'" aria-label="'+lbl+'を削除">✕</button>')+'</td></tr>';}).join('')+
-      '</tbody></table></div><p class="hint">試合の記録がある選手は削除できません。「退団」にすると、成績は残したまま、新しい試合の打順の候補から外れます。</p><div class="row"><button class="btn" data-act="rs-addrow">＋ 選手を追加</button></div>';
+      h+='<div class="dupnote"><b>'+ut('roster.dupTitle',{name:esc(n),n:a.length})+'</b>'+ut('roster.dupBody',{list:a.map(p=>ut('roster.dupItem',{no:digits(p.number)||ut('sheet.none')})+(p.sq?ut('roster.dupSq',{sq:esc(p.sq)}):'')).join(ut('roster.dupSep'))})+
+        '<button class="btn" data-act="rs-merge" data-a="'+esc(a[0].id||'')+'" data-b="'+esc(a[1].id||'')+'">'+ut('roster.dupMerge')+'</button></div>';});
+    h+='<div class="tscroll"><table class="stats rtab"><thead><tr><th>'+ut('roster.hNo')+'</th><th>'+ut('roster.hName')+'</th><th>'+ut('roster.hNick')+'</th><th></th></tr></thead><tbody>'+
+      t.players.map((p,i)=>{const used=!!(p.id&&ui.rdUsed&&ui.rdUsed.has(p.id)),lbl=esc((p.name||ut('roster.nth',{n:i+1}))+'');
+        return '<tr'+(p.left?' class="gone"':'')+'><td><input data-rs="number" data-i="'+i+'" inputmode="numeric" maxlength="3" aria-label="'+ut('roster.noLabel',{who:lbl})+'" value="'+esc(p.number)+'"></td><td><input data-rs="name" data-i="'+i+'" maxlength="20" aria-label="'+ut('roster.nameLabel',{who:lbl})+'" value="'+esc(p.name)+'">'+(p.left?'<small class="lt">'+ut('roster.left')+'</small>':'')+'</td><td><input data-rs="nick" data-i="'+i+'" maxlength="20" aria-label="'+ut('roster.nickLabel',{who:lbl})+'" value="'+esc(p.nick)+'"></td><td>'+
+          (used?'<button class="rleave" data-act="rs-leave" data-i="'+i+'">'+(p.left?ut('roster.unleave'):ut('roster.leave'))+'</button>':'<button class="rdel" data-act="rs-delrow" data-i="'+i+'" aria-label="'+ut('roster.delLabel',{who:lbl})+'">✕</button>')+'</td></tr>';}).join('')+
+      '</tbody></table></div><p class="hint">'+ut('roster.rowsNote')+'</p><div class="row"><button class="btn" data-act="rs-addrow">'+ut('roster.addRow')+'</button></div>';
   }
   // 選手の一覧を上に。チーム（区分）、めったに直さないクラブ名・対戦相手などは下（クラブ名が空のときは開いておく）
-  h+=squadF+'<details class="more clubmore"'+(R.clubName?'':' open')+'><summary>クラブ名・別の書き方・対戦相手</summary>'+clubF+'</details>'+
-    '<div class="row"><button class="btn" data-act="rs-export"'+(clubPlayers(R)?'':' disabled')+'>このクラブの名簿をCSVで保存</button></div>'+
-    '<button class="link danger" data-act="rs-delclub">このクラブを削除</button></div>'+
-    '<button class="btn primary wide" data-act="rs-save">名簿を保存</button>'+
-    '<label class="btn wide filebtn" for="rsin">CSVの名簿を読み込む<small>「チーム,背番号,名前（姓）,別名」の列があるCSV</small></label><input id="rsin" type="file" accept=".csv,text/csv,.json,application/json" hidden>'+
-    '<p class="foot">CSVはクラブごとです。表計算ソフトで作るときは、1行目を「チーム,背番号,名前（姓）,別名（下の名前など）」にしてください。読み込むと、ファイル名（名簿_クラブ名_日付.csv）のクラブ名で、同じクラブがあればそこに入れ（同じ名前の選手は背番号などを更新、新しい選手は追加、CSVにない選手は消しません）、なければ新しいクラブとして追加します。「別の書き方」はCSVに入らないため、必要なら入れ直してください。名簿はこの端末のブラウザに保存されます。</p>';
+  h+=squadF+'<details class="more clubmore"'+(R.clubName?'':' open')+'><summary>'+ut('roster.more')+'</summary>'+clubF+'</details>'+
+    '<div class="row"><button class="btn" data-act="rs-export"'+(clubPlayers(R)?'':' disabled')+'>'+ut('roster.export')+'</button></div>'+
+    '<button class="link danger" data-act="rs-delclub">'+ut('roster.delClub')+'</button></div>'+
+    '<button class="btn primary wide" data-act="rs-save">'+ut('roster.save')+'</button>'+
+    '<label class="btn wide filebtn" for="rsin">'+ut('roster.import')+'<small>'+ut('roster.importSub')+'</small></label><input id="rsin" type="file" accept=".csv,text/csv,.json,application/json" hidden>'+
+    '<p class="foot">'+ut('roster.foot')+'</p>';
   return h;
 }
 // 新しい試合で選べる自チーム：クラブ（とその区分）。値は「名簿のID|区分」
 function ownOptions(){const C=CLUBS.filter(c=>c.teams[0]&&c.teams[0].players.some(p=>p.name)),real=C.filter(c=>!c.sample),L=real.length?real:C,multi=L.length>1,out=[];
-  L.forEach(c=>{const id=c.teams[0].id,nm=c.clubName||'自チーム';if(c.squads.length)c.squads.forEach(q=>out.push({v:id+'|'+q,l:(multi?nm+' ':'')+q}));else out.push({v:id+'|',l:nm});});return out;}
+  L.forEach(c=>{const id=c.teams[0].id,nm=c.clubName||ut('lu.clubNoName');if(c.squads.length)c.squads.forEach(q=>out.push({v:id+'|'+q,l:(multi?nm+' ':'')+q}));else out.push({v:id+'|',l:nm});});return out;}
 function ownName(v){const [id,sq]=String(v||'').split('|');const n=gameName(id);return n?(n+(sq?' '+sq:'')):'';}
 function createGame(away,home,date,name,inn,rt,mode,tbd){
   const id=newId();
@@ -2104,7 +2168,7 @@ function navStay(i){NAV.hi=i;NAV.list.length=i+1;const r=routeOf();NAV.hi++;NAV.
 function navPop(e){const st=e.state;if(!st||!(st.ts>=0))return;const i=st.ts,r=NAV.list[i]||st.r;
   if(ui.tour!=null){navStay(i);tourEnd();return;}
   if(ui.sheet){navStay(i);closeSheet();return;}   // 開いている選択画面を閉じるだけ
-  if(ui.view==='roster'&&ui.rdDirty){navStay(i);ui.conf={msg:'名簿の変更を保存せずに戻りますか？',yes:'保存せずに戻る',fn(){ui.rdDirty=false;navBack();}};openSheet('confirm');return;}
+  if(ui.view==='roster'&&ui.rdDirty){navStay(i);ui.conf={msg:ut('rs.leaveAsk'),yes:ut('rs.leaveYes'),fn(){ui.rdDirty=false;navBack();}};openSheet('confirm');return;}
   navApply(r,i);}
 function render(){
   ui.needRender=false;
@@ -2194,10 +2258,10 @@ function renderSheet(){
       (can?'<button class="btn" data-act="img-save">端末に保存</button><button class="btn primary" data-act="img-share">LINEなどで送る</button>':'<button class="btn primary" data-act="img-save">端末に保存</button>')+'</div>';
   }else if(ui.sheet==='imp'){
     const w=ui.impWarn||[];
-    h+='<h3>読み込みました</h3><p class="sum">打席の結果・打順・交代・得点を取り込みました。「経過」で記録をタップすると訂正できます。</p>'+
-      '<h4>取り込めないもの・推定したもの</h4><ul class="notes"><li>球数は読み取り結果にないため、打席の結果だけを入れています（投球数は空欄）。続きは「打席の結果だけ」の入力で記録できます。</li><li>走者の進み方は、打点と生還の印から推定しています。</li>'+
-      w.slice(0,12).map(x=>'<li class="warnli">'+esc(x)+'</li>').join('')+(w.length>12?'<li>ほか'+(w.length-12)+'件</li>':'')+'</ul>'+
-      '<button class="btn primary" data-act="sheet-close">経過を確認する</button>';
+    h+='<h3>'+ut('imp.title')+'</h3><p class="sum">'+ut('imp.sum')+'</p>'+
+      '<h4>'+ut('imp.limits')+'</h4><ul class="notes"><li>'+ut('imp.noPitch')+'</li><li>'+ut('imp.runners')+'</li>'+
+      w.slice(0,12).map(x=>'<li class="warnli">'+esc(x)+'</li>').join('')+(w.length>12?'<li>'+ut('imp.more',{n:w.length-12})+'</li>':'')+'</ul>'+
+      '<button class="btn primary" data-act="sheet-close">'+ut('imp.ok')+'</button>';
   }else if(ui.sheet==='dec'){
     const d=ui.dec,w=S.win,names=t=>t<0?[]:[...S.pst[t].keys()];
     const pick=(key,t,label)=>'<h4>'+label+'</h4><div class="chips">'+['',...names(t)].map(n=>'<button class="chip'+((d[key]||'')===n?' on':'')+'" data-act="dec-pick" data-k="'+key+'" data-v="'+esc(n)+'">'+(n?esc(n):ut('sheet.none'))+'</button>').join('')+'</div>';
@@ -2448,10 +2512,10 @@ const acts={
   demo(){const pid=ensureStory();if(!pid){toast('サンプルを入れられませんでした');return;}endInsert();ui.gid=null;ui.view='players';ui.pv={team:sampleTeam(),pid,edit:false,sq:''};
     ui.cq={scope:'player',key:pid,q:'grow',free:'',feel:'',hide:true};ui.trB='obp';render();window.scrollTo(0,0);tourStart('demo');},
   'sample-del'(){const ids=Object.keys(games).filter(id=>games[id]&&games[id].sample);
-    ui.conf={msg:'サンプルの試合（'+ids.length+'試合）とサンプルの名簿を消しますか？自分で入れた試合と名簿は消えません。',yes:'サンプルを消す',fn(){
-      const L=normClubs({clubs:clubsOut(CLUBS)}).filter(c=>!c.sample);if(!saveRoster(L)){toast('消せませんでした（保存できません）');return;}
-      ids.forEach(id=>{delete games[id];});if(ui.local){if(!saveLocal()){toast('試合を消せませんでした（保存できません）');return;}}else ids.forEach(id=>removeGame(id));
-      toast('サンプルを消しました');render();}};openSheet('confirm');},
+    ui.conf={msg:ut('sample.delAsk',{n:ids.length}),yes:ut('sample.delYes'),fn(){
+      const L=normClubs({clubs:clubsOut(CLUBS)}).filter(c=>!c.sample);if(!saveRoster(L)){toast(ut('sample.rosterFail'));return;}
+      ids.forEach(id=>{delete games[id];});if(ui.local){if(!saveLocal()){toast(ut('sample.gamesFail'));return;}}else ids.forEach(id=>removeGame(id));
+      toast(ut('sample.deleted'));render();}};openSheet('confirm');},
   tours(){openSheet('tours');},
   'all-games'(){ui.allGames=true;render();},
   'save-unsaved'(){const id=ui.unsavedGid;if(!games[id])return;const keep=ui.gid;ui.gid=id;acts['save-html']();ui.gid=keep;},
@@ -2536,41 +2600,41 @@ const acts={
   'k-open'(el){ui.cq=null;ui.ret={gid:ui.gid,tab:ui.tab};ui.gid=null;ui.view='players';const f=findPlayer(el.dataset.pid);ui.pv={team:f?f.t.id:'',pid:el.dataset.pid,edit:false};render();window.scrollTo(0,0);},
   'k-setrt'(){const g=games[ui.gid];const own=g&&CLUBS.length?[0,1].find(t=>allTeams().some(x=>gameName(x.t.id)===(g.teams||[])[t])):undefined;
     ui.luTeam=own!=null?own:0;ui.luDraft=null;ui.luFix=false;ui.tab='lineup';render();window.scrollTo(0,0);toast(ut('review.setRt'));},
-  'rs-back'(){if(ui.rdDirty){ui.conf={msg:'名簿の変更を保存せずに戻りますか？',yes:'保存せずに戻る',fn(){ui.rdDirty=false;navBack();}};openSheet('confirm');return;}navBack();},
+  'rs-back'(){if(ui.rdDirty){ui.conf={msg:ut('rs.leaveAsk'),yes:ut('rs.leaveYes'),fn(){ui.rdDirty=false;navBack();}};openSheet('confirm');return;}navBack();},
   'rs-club'(el){ui.rdClub=el.dataset.v;const c=ui.rd.find(x=>x.id===ui.rdClub);ui.rdTeam=c&&c.teams[0]?c.teams[0].id:'';render();window.scrollTo(0,0);},
   'rs-addclub'(){const c=normClub({teams:[{id:uid('t'),name:'',players:[{number:'',name:'',nick:''}]}]},uid('c'));ui.rd.push(c);ui.rdClub=c.id;ui.rdTeam=c.teams[0].id;ui.rdDirty=true;render();const f=$('#rs-club');if(f)f.focus();},
   'rs-delclub'(){const c=ui.rd.find(x=>x.id===ui.rdClub);if(!c)return;
-    if(c.teams.some(t=>t.players.some(p=>p.id&&ui.rdUsed&&ui.rdUsed.has(p.id)))){toast('試合の記録がある選手がいるため、このクラブは削除できません');return;}
-    ui.conf={msg:'「'+(c.clubName||'クラブ名なし')+'」（'+c.teams.length+'チーム・'+clubPlayers(c)+'人）を名簿から削除しますか？',yes:'削除する',fn(){ui.rd=ui.rd.filter(x=>x!==c);const f=ui.rd[0];ui.rdClub=f?f.id:'';ui.rdTeam=f&&f.teams[0]?f.teams[0].id:'';ui.rdDirty=true;render();}};openSheet('confirm');},
+    if(c.teams.some(t=>t.players.some(p=>p.id&&ui.rdUsed&&ui.rdUsed.has(p.id)))){toast(ut('rs.clubUsed'));return;}
+    ui.conf={msg:ut('rs.delClubAsk',{club:c.clubName||ut('rf.noClub'),teams:c.teams.length,n:clubPlayers(c)}),yes:ut('rs.delYes'),fn(){ui.rd=ui.rd.filter(x=>x!==c);const f=ui.rd[0];ui.rdClub=f?f.id:'';ui.rdTeam=f&&f.teams[0]?f.teams[0].id:'';ui.rdDirty=true;render();}};openSheet('confirm');},
   'rs-team'(el){ui.rdTeam=el.dataset.v;render();},
   'rs-addteam'(){const c=ui.rd.find(x=>x.id===ui.rdClub);if(!c)return;const id=uid('t');c.teams.push({id,name:'',players:[{number:'',name:'',nick:''}]});ui.rdTeam=id;ui.rdDirty=true;render();const f=$('#rs-tname');if(f)f.focus();},
   'rs-delteam'(){const c=ui.rd.find(x=>x.id===ui.rdClub),t=c&&c.teams.find(x=>x.id===ui.rdTeam);if(!t)return;
-    if(t.players.some(p=>p.id&&ui.rdUsed&&ui.rdUsed.has(p.id))){toast('試合の記録がある選手がいるため、このチームは削除できません。選手を「退団」にしてください');return;}ui.conf={msg:'「'+(t.name||'呼び名なし')+'」（'+t.players.filter(p=>p.name).length+'人）を名簿から削除しますか？',yes:'削除する',fn(){c.teams=c.teams.filter(x=>x!==t);ui.rdTeam=c.teams[0]?c.teams[0].id:'';ui.rdDirty=true;render();}};openSheet('confirm');},
+    if(t.players.some(p=>p.id&&ui.rdUsed&&ui.rdUsed.has(p.id))){toast(ut('rs.teamUsed'));return;}ui.conf={msg:ut('rs.delTeamAsk',{team:t.name||ut('rs.noTeamName'),n:t.players.filter(p=>p.name).length}),yes:ut('rs.delYes'),fn(){c.teams=c.teams.filter(x=>x!==t);ui.rdTeam=c.teams[0]?c.teams[0].id:'';ui.rdDirty=true;render();}};openSheet('confirm');},
   'rs-addrow'(){const c=ui.rd.find(x=>x.id===ui.rdClub),t=c&&c.teams.find(x=>x.id===ui.rdTeam);if(!t)return;t.players.push({number:'',name:'',nick:''});ui.rdDirty=true;render();const f=document.querySelector('[data-rs="number"][data-i="'+(t.players.length-1)+'"]');if(f)f.focus();},
   'rs-delrow'(el){const c=ui.rd.find(x=>x.id===ui.rdClub),t=c&&c.teams.find(x=>x.id===ui.rdTeam);if(!t)return;const p=t.players[+el.dataset.i];
-    if(p&&p.id&&ui.rdUsed&&ui.rdUsed.has(p.id)){toast('試合の記録があるため削除できません。「退団」にしてください');return;}t.players.splice(+el.dataset.i,1);ui.rdDirty=true;render();},
+    if(p&&p.id&&ui.rdUsed&&ui.rdUsed.has(p.id)){toast(ut('rs.rowUsed'));return;}t.players.splice(+el.dataset.i,1);ui.rdDirty=true;render();},
   'rs-sq-add'(){const c=ui.rd.find(x=>x.id===ui.rdClub),i=$('#rs-sq');if(!c||!i)return;const v=i.value.trim().slice(0,12);if(!v)return;
     if(c.squads.indexOf(v)<0)c.squads.push(v);ui.rdDirty=true;render();const j=$('#rs-sq');if(j)j.focus();},
-  'rs-sq-del'(el){const c=ui.rd.find(x=>x.id===ui.rdClub);if(!c)return;c.squads.splice(+el.dataset.i,1);ui.rdDirty=true;render();toast('チームの区分を消しました（これまでの試合の区分はそのまま残ります）');},
+  'rs-sq-del'(el){const c=ui.rd.find(x=>x.id===ui.rdClub);if(!c)return;c.squads.splice(+el.dataset.i,1);ui.rdDirty=true;render();toast(ut('rs.sqDeleted'));},
   'rs-merge'(el){const c=ui.rd.find(x=>x.id===ui.rdClub),t=c&&c.teams[0];if(!t)return;const a=t.players.find(x=>x.id===el.dataset.a),b=t.players.find(x=>x.id===el.dataset.b);if(!a||!b)return;
-    ui.conf={msg:'「'+a.name+'」の2人を1人にまとめますか？試合の成績・課題もまとめます（背番号は'+(digits(a.number)||digits(b.number)||'なし')+'を残します）。',yes:'1人にまとめる',fn(){
+    ui.conf={msg:ut('rs.mergeAsk',{name:a.name,no:digits(a.number)||digits(b.number)||ut('sheet.none')}),yes:ut('rs.mergeYes'),fn(){
       if(!digits(a.number))a.number=b.number;if(!a.nick)a.nick=b.nick;if(!a.goal&&b.goal){a.goal=b.goal;a.gupd=b.gupd;}if(b.goalLog&&b.goalLog.length)a.goalLog=(a.goalLog||[]).concat(b.goalLog);
-      a.left=a.left&&b.left;if(b.id)c.pidAlias[b.id]=a.id;t.players.splice(t.players.indexOf(b),1);ui.rdDirty=true;render();toast('1人にまとめました。「名簿を保存」で確定します');}};openSheet('confirm');},
+      a.left=a.left&&b.left;if(b.id)c.pidAlias[b.id]=a.id;t.players.splice(t.players.indexOf(b),1);ui.rdDirty=true;render();toast(ut('rs.merged'));}};openSheet('confirm');},
   'rs-leave'(el){const c=ui.rd.find(x=>x.id===ui.rdClub),t=c&&c.teams.find(x=>x.id===ui.rdTeam);if(!t)return;const p=t.players[+el.dataset.i];if(!p)return;
-    p.left=!p.left;ui.rdDirty=true;render();toast(p.left?(p.name||'この選手')+'を退団・卒団にしました（成績は残ります。「名簿を保存」で確定）':(p.name||'この選手')+'を在籍に戻しました');},
+    p.left=!p.left;ui.rdDirty=true;render();toast(p.left?ut('rs.leftDone',{name:p.name||ut('rs.thisPlayer')}):ut('rs.backDone',{name:p.name||ut('rs.thisPlayer')}));},
   'rs-save'(){const D=ui.rd.filter(c=>c.clubName.trim()||clubPlayers(c)||c.teams.some(t=>t.players.some(p=>p.id&&ui.rdUsed&&ui.rdUsed.has(p.id)))),names={};
     // 記録がある選手の名前は空にさせない（名前が空の行は保存で落ちるので、実質の削除になる）
     for(const c of ui.rd)for(const t of c.teams)for(const p of t.players){if(p.id&&ui.rdUsed&&ui.rdUsed.has(p.id)&&!String(p.name||'').trim()){const o=findPlayer(p.id);
-      toast((o?'「'+o.p.name+'」':'背番号'+(p.number||'なし')+'の選手')+'は試合の記録があるため、名前を空にできません。やめる場合は「退団」にしてください');return;}}
-    for(const c of D){const nm=c.clubName.trim();if(nm){if(names[nm]){toast('クラブ名「'+nm+'」が2つあります');return;}names[nm]=1;}
-      for(const t of c.teams){const nums={};for(const p of t.players){const n=digits(p.number);if(n&&p.name.trim()){if(nums[n]){toast((c.clubName||'')+(t.name?' '+t.name:'')+'：背番号'+n+'が2人います（'+nums[n]+'・'+p.name.trim()+'）');return;}nums[n]=p.name.trim();}}}}
+      toast(ut('rs.nameRequired',{who:o?ut('rs.namedPlayer',{name:o.p.name}):ut('rs.numberedPlayer',{no:p.number||ut('sheet.none')})}));return;}}
+    for(const c of D){const nm=c.clubName.trim();if(nm){if(names[nm]){toast(ut('rs.dupClub',{name:nm}));return;}names[nm]=1;}
+      for(const t of c.teams){const nums={};for(const p of t.players){const n=digits(p.number);if(n&&p.name.trim()){if(nums[n]){toast(ut('rs.dupNo',{where:(c.clubName||'')+(t.name?' '+t.name:''),no:n,a:nums[n],b:p.name.trim()}));return;}nums[n]=p.name.trim();}}}}
     // 名前を直す前に、古い試合（pidなし）を今の名前で選手につないでおく
-    const st=stampAll();if(st.length){if(ui.local){if(!saveLocal()){toast('名簿を保存できませんでした（試合の記録を保存できません）');return;}}else st.forEach(save);}
+    const st=stampAll();if(st.length){if(ui.local){if(!saveLocal()){toast(ut('rs.gamesSaveFail'));return;}}else st.forEach(save);}
     D.forEach(c=>{const o=CLUBS.find(x=>x.id===c.id);if(!o)return;const before={};o.teams.forEach(t=>t.players.forEach(p=>{before[p.id]=digits(p.number);}));
       if(c.teams.some(t=>t.players.some(p=>p.id&&before[p.id]!=null&&before[p.id]!==digits(p.number))))c.numAt=Date.now();});
-    if(!saveRoster(D)){toast('名簿を保存できませんでした（ブラウザの空き容量など）。入力はそのまま残っています');return;}
-    ui.rd=null;ui.rdDirty=false;toast('名簿を保存しました（'+CLUBS.length+'クラブ・'+teamCount()+'チーム・'+rosterCount()+'人）');render();},
-  async 'rs-export'(){const c=ui.rd.find(x=>x.id===ui.rdClub);if(!c)return;saveToast(await saveFile(new Blob([rosterCSV(rosterOut(c))],{type:'text/csv;charset=utf-8'}),rosterFileName(c)),'「'+(c.clubName||'クラブ')+'」の名簿をCSVで書き出しました','書き出せませんでした');},
+    if(!saveRoster(D)){toast(ut('rs.saveFail'));return;}
+    ui.rd=null;ui.rdDirty=false;toast(ut('rs.saved',{clubs:CLUBS.length,teams:teamCount(),n:rosterCount()}));render();},
+  async 'rs-export'(){const c=ui.rd.find(x=>x.id===ui.rdClub);if(!c)return;saveToast(await saveFile(new Blob([rosterCSV(rosterOut(c))],{type:'text/csv;charset=utf-8'}),rosterFileName(c)),ut('rs.exported',{club:c.clubName||ut('rs.exportClub')}),ut('rs.exportFail'));},
   'lu-rt'(el){const g=games[ui.gid];if(!g||!ui.canWrite)return;g.rt=[(g.rt||[])[0]||'',(g.rt||[])[1]||''];g.rt[ui.luTeam]=el.dataset.v;stampGame(g);g.upd=Date.now();ui.luDraft=null;save(ui.gid);render();},
   // 試合の区分（Aチームなど）。チーム名が自動で付けた名前のままなら、区分に合わせて直す
   'lu-sq'(el){const g=games[ui.gid];if(!g||!ui.canWrite)return;const t=ui.luTeam,old=squadOf(g,t),v=el.dataset.v,base=gameName(g.rt[t]);
@@ -2605,7 +2669,7 @@ document.addEventListener('change',ev=>{const el=ev.target;if(el&&el.id==='cq-hi
 document.addEventListener('input',ev=>{
   const el=ev.target;
   if(el.dataset&&el.dataset.rs&&ui.rd){const k=el.dataset.rs,R=ui.rd.find(c=>c.id===ui.rdClub);if(!R)return;const t=R.teams.find(x=>x.id===ui.rdTeam);ui.rdDirty=true;
-    if(k==='club'){R.clubName=el.value;const ch=document.querySelector('[data-act="rs-club"][data-v="'+R.id+'"]');if(ch)ch.textContent=el.value||'（クラブ名なし）';}else if(k==='alias')R.aliases=el.value.split(/[、,，]/).map(x=>x.trim()).filter(Boolean);
+    if(k==='club'){R.clubName=el.value;const ch=document.querySelector('[data-act="rs-club"][data-v="'+R.id+'"]');if(ch)ch.textContent=el.value||ut('roster.noClubName');}else if(k==='alias')R.aliases=el.value.split(/[、,，]/).map(x=>x.trim()).filter(Boolean);
     else if(k==='opp')R.opponents=el.value.split('\n').map(x=>x.trim()).filter(Boolean);else if(k==='tname'&&t)t.name=el.value;
     else if(t&&t.players[+el.dataset.i])t.players[+el.dataset.i][k]=k==='number'?digits(el.value):el.value;
     return;}
