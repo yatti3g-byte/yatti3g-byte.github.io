@@ -85,7 +85,8 @@ const BASE_FIXES = [
 ];
 function patchBase(text) {
   let t = text;
-  for (const [from, to] of BASE_FIXES) if (t.includes(from)) t = t.replace(from, to);
+  // 直しの後の文がもう入っているときは当てない（直しの後の文が前の文を含む組では、2回当たってしまうため）
+  for (const [from, to] of BASE_FIXES) if (!t.includes(to) && t.includes(from)) t = t.replace(from, to);
   return t;
 }
 
@@ -151,6 +152,7 @@ async function capture(page, url) {
   out.sheets = await page.evaluate(SHEETS);
   out.lineup = await page.evaluate(LINEUP);
   out.karte = await page.evaluate(KARTE);
+  out.files = await page.evaluate(FILES);
   out.states = await page.evaluate(STATES);
   out.uiMissing = await page.evaluate(() => window.TS_UI_MISSING_STRINGS ? window.TS_UI_MISSING_STRINGS.slice() : []);
   out.engine = await page.evaluate(ENGINE_FUZZ);
@@ -180,6 +182,145 @@ const TEXTS = () => {
   const keep = [ui.recovered, ui.recoveredWhy];
   for (const why of ["missing", "broken"]) { ui.recovered = Date.UTC(2026, 4, 3, 1, 2, 3); ui.recoveredWhy = why; out.dates.push(banners()); }
   [ui.recovered, ui.recoveredWhy] = keep;
+  return out;
+};
+
+// 名簿・控え・取り込み（段階3-4）：保存の状態の表示、控えファイルを作る・送る（送れた・やめた・保存できた・できない）、以前の記録の控え、
+// 「ファイルを開く」の見分け、控えファイルを戻す（追加・更新・別々に進んだ・名簿の追加・すべて入っていた・書けないときの戻し）、
+// 読み取りの結果のHTMLの取り込み（警告つき）、名簿の画面（同じ名前の選手・退団・クラブ名なし）、名簿のCSVの読み込み、名簿の操作の知らせと確認
+const FILES = async () => {
+  const out = { paint: [], toasts: [], sheets: [], roster: [], csv: [] };
+  const keep = Object.assign({}, ui), keepClubs = JSON.stringify(CLUBS), keepGames = JSON.stringify(games), keepLS = {};
+  for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); keepLS[k] = localStorage.getItem(k); }
+  const restore = () => { Object.keys(ui).forEach(k => { if (!(k in keep)) delete ui[k]; else ui[k] = keep[k]; }); };
+  const wait = ms => new Promise(r => setTimeout(r, ms || 60));
+  const real = { toast, saveFile, writeStoredJson, writeRawKey, saveRoster, saveLocal, getItem: Storage.prototype.getItem, share: window.DTShare && window.DTShare.share, canShare: navigator.canShare };
+  toast = m => { out.toasts.push(String(m)); };
+  const file = (text, name, type) => new File([text], name || "x.json", { type: type || "application/json" });
+  const conf = () => { if (ui.conf) out.toasts.push("確認:" + ui.conf.msg + "|" + ui.conf.yes + "|" + (ui.conf.no || "") + "|" + (ui.conf.alt || "")); };
+  try {
+    // 保存の状態（試合の画面の上）
+    render(); document.body.insertAdjacentHTML("beforeend", '<span class="savest" id="zzsavest"></span>');
+    for (const st of ["ok", "saving", "error"]) { ui.save = st; paintSave(); out.paint.push([...document.querySelectorAll(".savest")].map(e => e.textContent).join("|")); }
+    ui.save = "ok"; paintSave(); document.getElementById("zzsavest").remove();
+    // 控えファイルを作る：送れた・やめた・送れない端末でファイル保存できた・できなかった
+    if (window.DTShare) for (const r of ["shared", "cancelled", "unsupported"]) { window.DTShare.share = async o => { out.toasts.push("title:" + o.title); return r; };
+      saveFile = async () => r === "unsupported" ? false : true; await saveBackup(); }
+    window.DTShare.share = real.share; saveFile = async () => true; await saveBackup(); saveFile = real.saveFile;
+    // 以前の記録の控え：読めない・形が違う・送れた・保存できた・できなかった
+    for (const v of ["{bad", "[1]"]) { localStorage.setItem(LEGACY_LS, v); await saveLegacyBackup(); }
+    localStorage.setItem(LEGACY_LS, JSON.stringify({ a: { teams: ["A", "B"], ev: [] } }));
+    window.DTShare.share = async o => { out.toasts.push("title:" + o.title); return "shared"; }; await saveLegacyBackup();
+    window.DTShare.share = async () => "unsupported";
+    for (const ok of [true, false]) { saveFile = async () => ok; await saveLegacyBackup(); }
+    window.DTShare.share = real.share; saveFile = real.saveFile; localStorage.removeItem(LEGACY_LS);
+    // 「ファイルを開く」：読めない・TapScoreでないJSON
+    await openAnyFile({ text: () => Promise.reject(new Error("x")) });
+    await openAnyFile(file(JSON.stringify({ app: "Other" })));
+    // 控えファイルを戻す
+    const restoreFile = async (d, name) => { restoreBackup(file(typeof d === "string" ? d : JSON.stringify(d), name)); await wait(80); };
+    await restoreFile("{bad");
+    await restoreFile({ app: "TapScore", kind: "backup", v: 2, games: JSON.parse(keepGames), roster: { v: 1, clubs: clubsOut(CLUBS) } });
+    const ids = Object.keys(games).sort(), g0 = JSON.parse(JSON.stringify(games[ids[0]]));
+    // この端末の方が新しい試合がある（控えの方が記録が短い）
+    { const d = {}; d[ids[0]] = Object.assign({}, g0, { ev: g0.ev.slice(0, 5), upd: 1 }); await restoreFile({ app: "TapScore", games: d }); }
+    // 追加・更新・別々に進んだ・名簿の追加
+    { const d = {}, cur = games[ids[1]], gx = JSON.parse(JSON.stringify(cur));
+      games[ids[1]] = Object.assign({}, cur, { ev: cur.ev.slice(0, 10) });
+      const g2 = JSON.parse(JSON.stringify(games[ids[2]])); games[ids[2]] = Object.assign({}, g2, { ev: g2.ev.slice(0, 20).concat([{ t: "cut" }, { t: "cut" }]), upd: 1 });
+      const g3 = JSON.parse(JSON.stringify(games[ids[3]]));
+      d["zznew"] = Object.assign({}, g0, { sample: false }); d[ids[1]] = gx; d[ids[2]] = Object.assign({}, g2, { upd: Date.now() + 5000 }); d[ids[3]] = Object.assign({}, g3, { ev: g3.ev.slice(0, 3), upd: 1 });
+      const club = JSON.parse(JSON.stringify(CLUBS[0])); club.teams[0].players.push({ id: "zzp", name: "新しい選手", number: "77" });
+      await restoreFile({ app: "TapScore", games: d, roster: { v: 1, clubs: [club] } });
+      const before0 = JSON.parse(keepGames); out.toasts.push(JSON.stringify(Object.keys(games).filter(id => !(id in before0)).map(id => games[id].name).sort())); }
+    // 書き込めないとき（戻せた・戻せなかった）、変更前を確かめられないとき、チームで共有していて名簿を戻せないとき
+    { const d = { zzw: Object.assign({}, g0, { sample: false }) };
+      writeStoredJson = () => false; await restoreFile({ app: "TapScore", games: d });
+      writeRawKey = () => false; await restoreFile({ app: "TapScore", games: d }); writeRawKey = real.writeRawKey;
+      writeStoredJson = real.writeStoredJson;
+      // 変更前の記録を読めないとき（保存の読み出しが失敗する）
+      Storage.prototype.getItem = function (k) { if (k === LS) throw new Error("x"); return real.getItem.call(this, k); };
+      await restoreFile({ app: "TapScore", games: d }); Storage.prototype.getItem = real.getItem;
+      const club = JSON.parse(JSON.stringify(CLUBS[0])); club.teams[0].players.push({ id: "zzq", name: "もう一人", number: "78" });
+      ui.local = false; saveRoster = () => false; await restoreFile({ app: "TapScore", games: d, roster: { v: 1, clubs: [club] } }); saveRoster = real.saveRoster; restore(); }
+    // チームで共有しているときの試合の削除に失敗
+    { const realDb = store.db; store.db = { doc: () => ({ delete: () => Promise.reject(new Error("x")) }) }; ui.local = false; games.zzdel = Object.assign({}, g0);
+      await removeGame("zzdel"); store.db = realDb; restore(); }
+    // 読み取りの結果のHTMLの取り込み
+    importReaderFile({ size: 5e6 });
+    importReaderFile(file('<html><script type="application/json" id="tapscore-game">{bad</script></html>', "g.html", "text/html")); await wait();
+    importReaderFile(file("<html><body>なにか</body></html>", "x.html", "text/html")); await wait();
+    const pill = (cls, t, extra) => '<span class="pill ' + cls + '">' + t + (extra || "") + "</span>";
+    const row = (od, pos, nm, cells) => '<div class="pwrow"><span class="od">' + od + '</span><span class="ps">' + pos + '</span><span class="nm">' + nm + "</span>" + cells.map(c => '<div class="pwc">' + c + "</div>").join("") + "</div>";
+    const card = (name, rows) => '<div class="card tb"><h2>' + name + 'の打撃成績</h2><div class="pw">' + rows.join("") + '</div><table class="pt"><tr><th>投手</th><th>回</th></tr><tr><td>投手' + name + '</td><td>1回から</td></tr></table></div>';
+    const A = [row(1, "遊", "一番", [pill("out", "遊ゴ"), pill("hit", "中安", '<i class="rb">1</i>')]), row(2, "二", "二番", [pill("out", "三振"), pill("bb", "四球")]), row(3, "中", "三番", [pill("out", "右飛"), pill("out", "二ゴ")]),
+      row(4, "一", "四番", [pill("hit", "左2", '<i class="rn"></i>'), pill("out", "遊併")])];
+    const B = [row(1, "左", "相手一番", [pill("out", "三振")]), row(2, "右", "相手二番", [pill("out", "投ゴ")]), row(3, "投", "相手三番", [pill("out", "捕飛")])];
+    const sb1 = '<table id="sb"><tr><th></th><th>1</th><th>計</th><th>安</th><th>失</th></tr><tr><td>Aチーム</td><td>3</td><td>3</td><td>2</td><td>0</td></tr></table>';
+    const sb = '<table id="sb"><tr><th></th><th>1</th><th>2</th><th>計</th><th>安</th><th>失</th></tr><tr><td>Aチーム</td><td>3</td><td>0</td><td>3</td><td>2</td><td>0</td></tr><tr><td>Bチーム</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></table>';
+    const html = (cards, table) => '<html><body><h1 id="ttl">試合</h1><p id="meta">2026年5月3日 ／ 春季大会 ／ 時間：90分</p>' + (table || sb) + cards + "</body></html>";
+    for (const [cards, table] of [[card("Aチーム", A) + card("Bチーム", B)], [card("Aチーム", A)], [card("", A)], [card("Aチーム", A), sb1]]) {
+      importReaderFile(file(html(cards, table), "r.html", "text/html")); await wait(120);
+      if (ui.sheet === "imp") { out.sheets.push(document.getElementById("sheet").innerHTML); out.toasts.push(JSON.stringify(games[ui.gid].teams)); } closeSheet(); }
+    { const many = []; for (let i = 0; i < 15; i++) many.push("警告" + i); ui.impWarn = many; ui.sheet = "imp"; renderSheet(); out.sheets.push(document.getElementById("sheet").innerHTML); closeSheet(); }
+    // 名簿の画面：同じ名前の選手・退団・クラブ名なし・クラブ名あり
+    restore(); CLUBS.length = 0; CLUBS.push(...JSON.parse(keepClubs)); ROSTER_V++;
+    ui.gid = null; ui.view = "roster"; ui.rd = null; out.roster.push(viewRoster());
+    // ここからは見本のクラブ（選手がいる）で確かめる
+    { const c = ui.rd.find(x => x.sample) || ui.rd[0], t = c.teams[0]; ui.rdClub = c.id; ui.rdTeam = t.id;
+      t.players.push({ id: "zzd1", name: "同じ", number: "", sq: "A" }, { id: "zzd2", name: "同じ", number: "12", sq: "" }); t.players.push({ number: "", name: "", nick: "" });
+      t.players[0].left = true; ui.rdUsed = new Set([t.players[0].id, t.players[1].id]); c.squads = ["Aチーム"];
+      out.roster.push(viewRoster());
+      c.aliases = ["別名一", "別名二"]; out.roster.push(viewRoster()); c.aliases = [];
+      c.clubName = ""; out.roster.push(viewRoster());
+      // 名簿の操作の知らせと確認
+      ui.rdDirty = true; acts["rs-back"](); conf(); closeSheet(); ui.rdDirty = false;
+      acts["rs-delclub"](); acts["rs-delteam"]();
+      acts["rs-delrow"]({ dataset: { i: "0" } });
+      acts["rs-sq-del"]({ dataset: { i: "0" } });
+      acts["rs-merge"]({ dataset: { a: "zzd1", b: "zzd2" } }); conf(); ui.conf.fn && ui.conf.fn(); closeSheet();
+      acts["rs-leave"]({ dataset: { i: "0" } }); acts["rs-leave"]({ dataset: { i: "0" } });
+      { const nm0 = t.players[0].name; t.players[0].name = ""; acts["rs-leave"]({ dataset: { i: "0" } }); acts["rs-leave"]({ dataset: { i: "0" } }); t.players[0].name = nm0; }
+      const p1 = t.players[1], nm = p1.name; p1.name = ""; acts["rs-save"](); p1.name = nm;
+      const n2 = t.players[2].number; t.players[2].name = ""; t.players[2].number = "5"; t.players[2].id = "zzu"; ui.rdUsed.add("zzu"); acts["rs-save"](); ui.rdUsed.delete("zzu"); t.players[2].name = "三人目"; t.players[2].number = n2;
+      // 背番号が2人いると、そのあとの確かめに進まないので、見本の背番号を一度空ける
+      const nums = t.players.map(p => p.number); t.players.forEach(p => { p.number = ""; });
+      const dupC = JSON.parse(JSON.stringify(c)); dupC.id = "zzc2"; c.clubName = "同じクラブ"; dupC.clubName = "同じクラブ"; ui.rd.push(dupC); acts["rs-save"](); ui.rd.pop();
+      c.clubName = "クラブ"; t.players[2].number = t.players[3].number = "44"; t.players[3].name = t.players[3].name || "四人目"; acts["rs-save"](); t.players[2].number = ""; t.players[3].number = "";
+      saveRoster = () => false; acts["rs-save"](); saveRoster = real.saveRoster;
+      saveLocal = () => false; const realStamp = stampAll; stampAll = () => ["x"]; acts["rs-save"](); stampAll = realStamp; saveLocal = real.saveLocal;
+      t.players.forEach((p, i) => { p.number = nums[i] || ""; });
+      saveFile = async () => true; await acts["rs-export"](); saveFile = async () => false; await acts["rs-export"](); c.clubName = ""; saveFile = async () => true; await acts["rs-export"](); saveFile = real.saveFile;
+      ui.rdUsed = new Set(); acts["rs-delclub"](); conf(); closeSheet(); acts["rs-delteam"](); conf(); closeSheet();
+      t.name = "Aチーム"; acts["rs-delteam"](); conf(); closeSheet();
+      t.players.forEach(p => { p.number = ""; }); acts["rs-save"](); }
+    // 名簿のCSVの読み込み
+    { const readCSV = async (text, name) => { ui.gid = null; ui.view = "roster"; ui.rd = null; viewRoster(); readRosterFile(file(text, name, "text/csv")); await wait(80); conf(); closeSheet(); out.csv.push(JSON.stringify((ui.rd || CLUBS).map(c => [c.clubName, c.teams[0] && c.teams[0].players.length]))); };
+      await readCSV("x,y\n", "a.csv");
+      await readCSV("チーム,背番号,名前（姓）,別名\n,10,山田,太郎\n【相手チーム】,,相手A,\n", "名簿_新クラブ_20260503.csv");
+      await readCSV("チーム,背番号,名前（姓）,別名\n,10,山田,太郎\n", "roster.csv");
+      // ファイル名からクラブがわからず、表示中のクラブに名前か選手がある：入れるか聞く
+      { ui.gid = null; ui.view = "roster"; ui.rd = null; viewRoster(); const sc = ui.rd.find(x => x.clubName || clubPlayers(x)); if (sc) ui.rdClub = sc.id;
+        readRosterFile(file("チーム,背番号,名前（姓）,別名\nA,10,山田,太郎\n【相手チーム】,,相手A,\n", "roster.csv", "text/csv")); await wait(80); conf();
+        if (ui.conf && ui.conf.nofn) ui.conf.nofn(); closeSheet(); }
+      const C0 = CLUBS.find(c => c.clubName) || CLUBS[0];
+      await readCSV("チーム,背番号,名前（姓）,別名\n,99,新人,\n", "名簿_" + C0.clubName + "_20260503.csv");
+      await readCSV(JSON.stringify({ clubs: clubsOut(CLUBS) }), "r.json");
+      const extra = JSON.parse(JSON.stringify(clubsOut(CLUBS))); extra[0].teams[0].players.push({ id: "zzn", name: "増えた人", number: "66" });
+      await readCSV(JSON.stringify({ clubs: extra }), "r.json");
+      out.csv.push(rosterCSV(rosterOut(CLUBS[0])), rosterFileName({ clubName: "" }), rosterFileName({ clubName: "クラブ" })); }
+    // サンプルを消す（確認と、保存できないとき）
+    restore(); acts["sample-del"](); conf(); saveRoster = () => false; ui.conf.fn(); saveRoster = real.saveRoster; closeSheet();
+    acts["sample-del"](); saveLocal = () => false; ui.conf.fn(); saveLocal = real.saveLocal; closeSheet();
+    games[Object.keys(games).find(id => !games[id].sample) || ""] && 0; acts["sample-del"](); ui.conf.fn(); closeSheet();
+    out.toasts.push(teamLabel("nope"), gameName("nope"), JSON.stringify(ownOptions()));
+  } finally {
+    toast = real.toast; saveFile = real.saveFile; writeStoredJson = real.writeStoredJson; writeRawKey = real.writeRawKey; Storage.prototype.getItem = real.getItem;
+    saveRoster = real.saveRoster; saveLocal = real.saveLocal; if (window.DTShare) window.DTShare.share = real.share;
+    localStorage.clear(); Object.keys(keepLS).forEach(k => localStorage.setItem(k, keepLS[k]));
+    Object.keys(games).forEach(k => delete games[k]); Object.assign(games, JSON.parse(keepGames));
+    CLUBS.length = 0; CLUBS.push(...JSON.parse(keepClubs)); ROSTER_V++; restore(); closeSheet(); ui.rd = null; ui.view = keep.view; ui.gid = keep.gid;
+  }
   return out;
 };
 
