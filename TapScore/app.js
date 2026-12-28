@@ -479,7 +479,34 @@ const UI_STRINGS={
     'save.ok':'記録は保存されています','save.done':'保存しました','save.still':'まだ保存できていません',
     'save.readOnly':'この共有設定では記録を保存できません（閲覧のみ）。入れた記録は「HTMLで保存」で残してください',
     // 試合の削除（トップ画面）
-    'game.deleteAsk':'{date}「{away} 対 {home}」を削除しますか？元に戻せません。','game.deleteYes':'削除する'
+    'game.deleteAsk':'{date}「{away} 対 {home}」を削除しますか？元に戻せません。','game.deleteYes':'削除する',
+    // 打順の画面
+    'side.own':'自チーム','side.opp':'相手',
+    'lu.insert':'{inning}の時点の交代として記録します','lu.attacking':'攻撃中','lu.fielding':'守備中',
+    'lu.modeSub':'選手交代','lu.modeFix':'スタメンを直す',
+    'lu.fixHint':'試合開始時の打順を直します。交代ではなく、最初から入力を間違えていたときに使います。名前を直すと、それまでの記録や成績の名前も直ります。',
+    'lu.subHint':'代打・代走・守備位置・投手の交代を、まとめて入れて保存できます。守備位置を選ぶと、その位置にいた選手と入れかわります（投手と野手の入れかえも1回で済みます）。',
+    'lu.roster':'名簿','lu.rosterNone':'使わない','lu.clubNoName':'自チーム','lu.sample':'（サンプル）','lu.squad':'チーム','lu.squadNone':'区分なし',
+    'lu.prev':'前回の打順を入れる（{date} 対 {opp}）',
+    'lu.chipsTitle':'名簿から入れる（押すと{n}番に入ります。背番号を打っても入ります）',
+    'lu.headNo':'背番号','lu.optNo':'背番号{no}','lu.optNick':'　{nick}','lu.headName':'名前','lu.headPos':'守備',
+    'lu.noLabel':'{n}番の背番号','lu.nameLabel':'{n}番の名前','lu.posLabel':'{n}番の守備位置',
+    'lu.spFix':'先発投手（打順に入らない・DHのとき）','lu.sp':'投手（打順に入らない・DHのとき）','lu.spPh':'投手の名前',
+    'lu.add':'打者を追加（{n}番）','lu.del':'最後の打者を消す',
+    'lu.saveFix':'スタメンを保存','lu.saveSub':'交代を記録','lu.save':'打順を保存',
+    'lu.noteFix':'途中から出た選手の名前は、「経過」でその交代の記録を押して直せます。打順の人数を直すと、それまでの打席の打者も数え直します。',
+    'lu.noteLive':'試合中の変更は、選手交代として「経過」に残ります。追加した打者は打順の最後に入り、打順が回ってきたときから打ちます。最後の打者を消すと、次からその打者を飛ばします。',
+    'lu.noteTbd':'先攻・後攻が決まったら「記録」タブで選んでください。入れた打順はそのまま引き継がれます。',
+    'lu.note':'10人目以降も追加できます（全員打順のときなど）。DHを使うときは、打者の守備位置を「指（DH）」にして、投手を打順の外に入れてください。',
+    'lu.dupPos':'守備位置「{pos}」が2人います','lu.dupName':'{name}が打順に2回入っています','lu.dupNo':'背番号{no}が2人います',
+    'lu.fixSaved':'スタメンを直しました。記録と成績も直しました','lu.subSaved':'交代を記録しました','lu.saved':'打順を保存しました',
+    'lu.prevDone':'前回の打順を入れました。直してから保存してください',
+    'lu.delAsk':'{n}番 {name}を打順から消しますか？{how}','lu.delFix':'これまでの打席の打者を数え直します。','lu.delLive':'次からこの打者を飛ばします。これまでの成績は残ります。','lu.delYes':'消す',
+    'lu.sameNo':'背番号{no}の選手が何人かいます。名前を選んでください','lu.swapped':'{name}は{pos}へ','lu.thatPlayer':'その選手',
+    // 背番号を名簿に合わせる
+    'num.ask':'{n}人の背番号が名簿と違います（{list}{more}）。名簿を今の背番号に合わせますか？','num.item':'{name} {from}→{to}','num.more':' ほか',
+    'num.yes':'名簿を合わせる','num.no':'今回だけの番号','num.saveFail':'名簿を保存できませんでした',
+    'num.done':'名簿の背番号を{n}人分合わせました{cleared}','num.cleared':'（同じ番号だったほかの{n}人は番号を空けました）'
   }
 };
 // 表示の言語：ページの lang（言葉の表 ENGINE_LANG と同じ決め方）。ほかの言語の表がまだないときは日本語
@@ -892,7 +919,7 @@ function swapSides(g){
   g.teams=sw(g.teams);g.lu=sw(g.lu||[defaultLineup(),defaultLineup()]);g.sp=sw(g.sp);g.rt=sw(g.rt);g.upd=Date.now();
   ui.luTeam=1-(ui.luTeam|0);ui.statTeam=1-(ui.statTeam|0);ui.luDraft=null;
 }
-const sideName=(g,t)=>g&&g.tbd?(t?'相手':'自チーム'):(t?'後攻':'先攻');
+const sideName=(g,t)=>g&&g.tbd?(t?ut('side.opp'):ut('side.own')):(t?ET.home:ET.away);
 function keepNg(){const o=$('#ng-own'),p=$('#ng-opp');if(o)ui.ng.own=o.value;if(p)ui.ng.opp=p.value;}
 // 前回の回数・入力のしかた・自チームを覚えておき、新しい試合の初期値にする
 function prefs(){const result=readStoredJson(KEYS.prefs);let v=result.ok?result.value:{};if(!v)v={};return {inn:[5,6,7,9].indexOf(+v.inn)>=0?+v.inn:7,mode:v.mode==='pa'?'pa':'pitch',team:String(v.team||''),own:String(v.own||''),plim:Math.max(0,Math.min(300,+v.plim||0)),formUrl:String(v.formUrl||'')};}
@@ -1165,7 +1192,7 @@ const teamLabel=id=>{const f=findTeam(id);if(!f)return '';return f.c.clubName||'
 const gameName=id=>{const f=findTeam(id);return f?(String(f.c.clubName||'').trim()||String(f.t.name||'').trim()||'自チーム'):'';};
 const oppNames=()=>{const set=new Set();CLUBS.forEach(c=>{c.opponents.forEach(o=>set.add(o));if(c.clubName)set.add(c.clubName);});return [...set];};
 function rosterList(id,teamId){const t=rTeam(teamId);if(!t)return '';
-  return '<datalist id="'+id+'">'+t.players.filter(p=>p.name&&!p.left).map(p=>'<option value="'+esc(p.name)+'">'+(digits(p.number)?'背番号'+digits(p.number):'')+(p.nick?'　'+esc(p.nick):'')+'</option>').join('')+'</datalist>';}
+  return '<datalist id="'+id+'">'+t.players.filter(p=>p.name&&!p.left).map(p=>'<option value="'+esc(p.name)+'">'+(digits(p.number)?ut('lu.optNo',{no:digits(p.number)}):'')+(p.nick?ut('lu.optNick',{nick:esc(p.nick)}):'')+'</option>').join('')+'</datalist>';}
 // 名前は退団した選手も探す（在籍の選手を優先）。背番号は在籍の選手だけ（番号は新しい選手に引き継がれるため）
 // 背番号で探すとき、同じ番号が何人もいれば、この試合のチーム（A・Bなど）の選手を選ぶ。それでも決まらなければ選ばない（名前で選んでもらう）
 function rosterFind(teamId,name,no,sq){const t=rTeam(teamId);if(!t)return null;const nm=String(name||'').trim(),n=digits(no);
@@ -1890,14 +1917,14 @@ async function buildImage(){
 function numberOffer(rows){if(!ui.canWrite)return;const D=[];
   (rows||[]).forEach(r=>{if(!r.pid||!digits(r.no))return;const f=findPlayer(rp(r.pid));if(f&&digits(f.p.number)!==digits(r.no))D.push({pid:f.p.id,name:f.p.name,from:digits(f.p.number),to:digits(r.no)});});
   if(!D.length)return;
-  ui.conf={msg:D.length+'人の背番号が名簿と違います（'+D.slice(0,4).map(x=>x.name+' '+(x.from||'なし')+'→'+x.to).join('、')+(D.length>4?' ほか':'')+'）。名簿を今の背番号に合わせますか？',
-    yes:'名簿を合わせる',no:'今回だけの番号',fn(){applyNumbers(D);},nofn(){}};openSheet('confirm');}
+  ui.conf={msg:ut('num.ask',{n:D.length,list:D.slice(0,4).map(x=>ut('num.item',{name:x.name,from:x.from||ut('sheet.none'),to:x.to})).join(ET.listSep),more:D.length>4?ut('num.more'):''}),
+    yes:ut('num.yes'),no:ut('num.no'),fn(){applyNumbers(D);},nofn(){}};openSheet('confirm');}
 function applyNumbers(D){const L=normClubs({clubs:clubsOut(CLUBS)}),ids=new Set(D.map(x=>x.pid));let cleared=0;
   D.forEach(x=>{for(const c of L)for(const t of c.teams){const p=t.players.find(q=>q.id===x.pid);if(!p)continue;p.number=x.to;c.numAt=Date.now();
     // 同じ番号を持っていたほかの選手（今回の打順にいない）は、番号を空ける
     t.players.forEach(q=>{if(!ids.has(q.id)&&digits(q.number)===x.to&&(q.sq||'')===(p.sq||'')){q.number='';cleared++;}});}});
-  if(!saveRoster(L)){toast('名簿を保存できませんでした');return;}
-  toast('名簿の背番号を'+D.length+'人分合わせました'+(cleared?'（同じ番号だったほかの'+cleared+'人は番号を空けました）':''));render();}
+  if(!saveRoster(L)){toast(ut('num.saveFail'));return;}
+  toast(ut('num.done',{n:D.length,cleared:cleared?ut('num.cleared',{n:cleared}):''}));render();}
 function prevLineup(g,t,rt){
   // 同じクラブ（名簿）で、同じチームの区分の試合を優先。なければ同じクラブ、名簿がなければ同じチーム名
   const name=((g.teams||[])[t]||'').trim(),pr=poolOf(rt),sq=squadOf(g,t);let best=null;
@@ -1911,7 +1938,7 @@ function prevLineup(g,t,rt){
 function luChips(d,rt){const tr=rTeam(rt);if(!tr)return '';const used=new Set(d.rows.map(r=>String(r.n||'').trim()));
   const left=tr.players.filter(p=>p.name&&!p.left&&!used.has(p.name));if(!left.length)return '';
   const at=d.rows.findIndex(r=>!String(r.n||'').trim());
-  return '<h4 class="lh">名簿から入れる（押すと'+((at<0?d.rows.length:at)+1)+'番に入ります。背番号を打っても入ります）</h4><div class="chips">'+left.map(p=>'<button class="chip" data-act="lu-pick" data-v="'+esc(p.name)+'">'+(digits(p.number)?'<b>'+digits(p.number)+'</b> ':'')+esc(p.name)+'</button>').join('')+'</div>';}
+  return '<h4 class="lh">'+ut('lu.chipsTitle',{n:(at<0?d.rows.length:at)+1})+'</h4><div class="chips">'+left.map(p=>'<button class="chip" data-act="lu-pick" data-v="'+esc(p.name)+'">'+(digits(p.number)?'<b>'+digits(p.number)+'</b> ':'')+esc(p.name)+'</button>').join('')+'</div>';}
 // 同じ背番号・同じ名前が2人いたら、その場で赤くする
 function luMarks(){const d=ui.luDraft;if(!d||ui.tab!=='lineup')return;const g=games[ui.gid];
   const box=$('#lu-chips');if(box)box.innerHTML=luChips(d,((g&&g.rt)||[])[d.t]||'');
@@ -1930,32 +1957,32 @@ function draft(g,S){
 }
 function lineupTab(g,S){
   const t=ui.luTeam,live=(g.ev||[]).length>0&&!S.ended;
-  let h=(ui.ins!=null?'<div class="insbar"><span><b>途中に追加しています</b>'+ET.inning(S.inn,S.half)+'の時点の交代として記録します</span></div>':'')+'<div class="seg">'+[0,1].map(x=>'<button data-act="lu-team" data-t="'+x+'" aria-pressed="'+(t===x)+'">'+esc(S.teams[x])+(live?'<small>'+(x===S.half?'攻撃中':'守備中')+'</small>':'<small>'+sideName(g,x)+'</small>')+'</button>').join('')+'</div>';
-  if(ui.canWrite&&(g.ev||[]).length)h+='<div class="seg">'+[[false,'選手交代'],[true,'スタメンを直す']].map(x=>'<button data-act="lu-fix" data-v="'+(x[0]?1:0)+'" aria-pressed="'+(!!ui.luFix===x[0])+'">'+x[1]+'</button>').join('')+'</div>'+
-    '<p class="hint">'+(ui.luFix?'試合開始時の打順を直します。交代ではなく、最初から入力を間違えていたときに使います。名前を直すと、それまでの記録や成績の名前も直ります。':'代打・代走・守備位置・投手の交代を、まとめて入れて保存できます。守備位置を選ぶと、その位置にいた選手と入れかわります（投手と野手の入れかえも1回で済みます）。')+'</p>';
+  let h=(ui.ins!=null?'<div class="insbar"><span><b>'+ut('rec.insTitle')+'</b>'+ut('lu.insert',{inning:ET.inning(S.inn,S.half)})+'</span></div>':'')+'<div class="seg">'+[0,1].map(x=>'<button data-act="lu-team" data-t="'+x+'" aria-pressed="'+(t===x)+'">'+esc(S.teams[x])+(live?'<small>'+(x===S.half?ut('lu.attacking'):ut('lu.fielding'))+'</small>':'<small>'+sideName(g,x)+'</small>')+'</button>').join('')+'</div>';
+  if(ui.canWrite&&(g.ev||[]).length)h+='<div class="seg">'+[[false,ut('lu.modeSub')],[true,ut('lu.modeFix')]].map(x=>'<button data-act="lu-fix" data-v="'+(x[0]?1:0)+'" aria-pressed="'+(!!ui.luFix===x[0])+'">'+x[1]+'</button>').join('')+'</div>'+
+    '<p class="hint">'+(ui.luFix?ut('lu.fixHint'):ut('lu.subHint'))+'</p>';
   if(!ui.canWrite){
     h+='<ol class="lu">'+S.lu[t].map((p,i)=>'<li><span class="ord">'+(i+1)+'</span><span class="ro">'+esc(p.no||'')+'</span><span class="ro">'+esc(pname(p,i))+'</span><span class="ro">'+(POS[p.p]||'—')+'</span></li>').join('')+'</ol>';
     return h;
   }
   const d=draft(g,S);const started=(g.ev||[]).length>0&&!d.fix,rt=(g.rt||[])[t]||'';
   if(teamCount()){const pr=poolOf(rt),cl=CLUBS.filter(c=>c.teams[0]),sel=cl.find(c=>c.teams[0].id===pr),sq=squadOf(g,t);
-    h+='<h4 class="lh">名簿</h4><div class="chips">'+[{id:'',l:'使わない'}].concat(cl.map(c=>({id:c.teams[0].id,l:(c.clubName||'自チーム')+(c.sample?'（サンプル）':'')}))).map(o=>'<button class="chip'+(pr===o.id?' on':'')+'" data-act="lu-rt" data-v="'+esc(o.id)+'">'+esc(o.l)+'</button>').join('')+'</div>';
-    if(sel&&(sel.squads.length||sq))h+='<h4 class="lh">チーム</h4><div class="chips">'+[''].concat(sel.squads.indexOf(sq)<0&&sq?[sq]:[],sel.squads).map(q=>'<button class="chip'+(sq===q?' on':'')+'" data-act="lu-sq" data-v="'+esc(q)+'">'+(q?esc(q):'区分なし')+'</button>').join('')+'</div>';}
+    h+='<h4 class="lh">'+ut('lu.roster')+'</h4><div class="chips">'+[{id:'',l:ut('lu.rosterNone')}].concat(cl.map(c=>({id:c.teams[0].id,l:(c.clubName||ut('lu.clubNoName'))+(c.sample?ut('lu.sample'):'')}))).map(o=>'<button class="chip'+(pr===o.id?' on':'')+'" data-act="lu-rt" data-v="'+esc(o.id)+'">'+esc(o.l)+'</button>').join('')+'</div>';
+    if(sel&&(sel.squads.length||sq))h+='<h4 class="lh">'+ut('lu.squad')+'</h4><div class="chips">'+[''].concat(sel.squads.indexOf(sq)<0&&sq?[sq]:[],sel.squads).map(q=>'<button class="chip'+(sq===q?' on':'')+'" data-act="lu-sq" data-v="'+esc(q)+'">'+(q?esc(q):ut('lu.squadNone'))+'</button>').join('')+'</div>';}
   if(!started&&!d.fix&&d.rows.every(r=>!String(r.n||'').trim())){const pv=prevLineup(g,t,rt);
-    if(pv)h+='<button class="btn wide" data-act="lu-prev">前回の打順を入れる（'+esc(fmtDate(pv.g.date))+' 対 '+esc(pv.g.teams[1-pv.x]||'')+'）</button>';}
+    if(pv)h+='<button class="btn wide" data-act="lu-prev">'+ut('lu.prev',{date:esc(fmtDate(pv.g.date)),opp:esc(pv.g.teams[1-pv.x]||'')})+'</button>';}
   h+='<div id="lu-chips">'+luChips(d,rt)+'</div>';
-  h+=rosterList('dl-lu',rt)+'<div class="luhead"><span></span><span>背番号</span><span>名前</span><span>守備</span></div><ol class="lu">';
+  h+=rosterList('dl-lu',rt)+'<div class="luhead"><span></span><span>'+ut('lu.headNo')+'</span><span>'+ut('lu.headName')+'</span><span>'+ut('lu.headPos')+'</span></div><ol class="lu">';
   d.rows.forEach((r,i)=>{
-    h+='<li><span class="ord">'+(i+1)+'</span><input id="lu-no-'+i+'" data-lu="no" data-i="'+i+'" inputmode="numeric" maxlength="3" aria-label="'+(i+1)+'番の背番号" value="'+esc(r.no||'')+'"><input id="lu-n-'+i+'" data-lu="n" data-i="'+i+'" list="dl-lu" maxlength="20" aria-label="'+(i+1)+'番の名前" placeholder="'+(i+1)+'番の名前" value="'+esc(r.n)+'">'+
-      '<select id="lu-p-'+i+'" data-lu="p" data-i="'+i+'" aria-label="'+(i+1)+'番の守備位置"><option value="0"'+(r.p?'':' selected')+'>守備なし</option>';
-    for(let p=1;p<=10;p++)h+='<option value="'+p+'"'+(r.p===p?' selected':'')+'>'+(p===10?'指（DH）':POS[p])+'</option>';
+    h+='<li><span class="ord">'+(i+1)+'</span><input id="lu-no-'+i+'" data-lu="no" data-i="'+i+'" inputmode="numeric" maxlength="3" aria-label="'+ut('lu.noLabel',{n:i+1})+'" value="'+esc(r.no||'')+'"><input id="lu-n-'+i+'" data-lu="n" data-i="'+i+'" list="dl-lu" maxlength="20" aria-label="'+ut('lu.nameLabel',{n:i+1})+'" placeholder="'+ut('lu.nameLabel',{n:i+1})+'" value="'+esc(r.n)+'">'+
+      '<select id="lu-p-'+i+'" data-lu="p" data-i="'+i+'" aria-label="'+ut('lu.posLabel',{n:i+1})+'"><option value="0"'+(r.p?'':' selected')+'>'+ut('edit.noPos')+'</option>';
+    for(let p=1;p<=10;p++)h+='<option value="'+p+'"'+(r.p===p?' selected':'')+'>'+(p===10?ut('edit.dh'):POS[p])+'</option>';
     h+='</select></li>';
   });
   h+='</ol>';
   const dh=!d.rows.some(r=>r.p===1),canDel=d.rows.length>1;
-  if(dh)h+='<label class="fld" for="lu-sp"><span>'+(d.fix?'先発投手（打順に入らない・DHのとき）':'投手（打順に入らない・DHのとき）')+'</span><input id="lu-sp" data-lu="sp" list="dl-lu" maxlength="20" placeholder="投手の名前" value="'+esc(d.sp)+'"></label>';
-  h+='<div class="row"><button class="btn" data-act="lu-add"'+(d.rows.length>=25?' disabled':'')+'>打者を追加（'+(d.rows.length+1)+'番）</button><button class="btn" data-act="lu-del"'+(canDel?'':' disabled')+'>最後の打者を消す</button></div>';
-  h+='<div class="row">'+(ui.luFrom==='score'?'<button class="btn" data-act="lu-back">やめる</button>':'')+'<button class="btn primary" data-act="lu-save">'+(d.fix?'スタメンを保存':started?'交代を記録':'打順を保存')+'</button></div><p class="hint">'+(d.fix?'途中から出た選手の名前は、「経過」でその交代の記録を押して直せます。打順の人数を直すと、それまでの打席の打者も数え直します。':started?'試合中の変更は、選手交代として「経過」に残ります。追加した打者は打順の最後に入り、打順が回ってきたときから打ちます。最後の打者を消すと、次からその打者を飛ばします。':(g.tbd?'先攻・後攻が決まったら「記録」タブで選んでください。入れた打順はそのまま引き継がれます。':'')+'10人目以降も追加できます（全員打順のときなど）。DHを使うときは、打者の守備位置を「指（DH）」にして、投手を打順の外に入れてください。')+'</p>'+
+  if(dh)h+='<label class="fld" for="lu-sp"><span>'+(d.fix?ut('lu.spFix'):ut('lu.sp'))+'</span><input id="lu-sp" data-lu="sp" list="dl-lu" maxlength="20" placeholder="'+ut('lu.spPh')+'" value="'+esc(d.sp)+'"></label>';
+  h+='<div class="row"><button class="btn" data-act="lu-add"'+(d.rows.length>=25?' disabled':'')+'>'+ut('lu.add',{n:d.rows.length+1})+'</button><button class="btn" data-act="lu-del"'+(canDel?'':' disabled')+'>'+ut('lu.del')+'</button></div>';
+  h+='<div class="row">'+(ui.luFrom==='score'?'<button class="btn" data-act="lu-back">'+ut('sheet.cancel')+'</button>':'')+'<button class="btn primary" data-act="lu-save">'+(d.fix?ut('lu.saveFix'):started?ut('lu.saveSub'):ut('lu.save'))+'</button></div><p class="hint">'+(d.fix?ut('lu.noteFix'):started?ut('lu.noteLive'):(g.tbd?ut('lu.noteTbd'):'')+ut('lu.note'))+'</p>'+
     '';
   return h;
 }
@@ -2235,16 +2262,16 @@ function commitBip(){
 }
 function saveLineup(){
   const g=games[ui.gid],d=ui.luDraft;if(!g||!d)return;const t=d.t,used={};
-  for(const r of d.rows){if(r.p>=1&&r.p<=10){if(used[r.p]){toast('守備位置「'+POS[r.p]+'」が2人います');return;}used[r.p]=1;}}
+  for(const r of d.rows){if(r.p>=1&&r.p<=10){if(used[r.p]){toast(ut('lu.dupPos',{pos:POS[r.p]}));return;}used[r.p]=1;}}
   const seenN={},seenNo={};for(const r of d.rows){const n=String(r.n||'').trim(),no=digits(r.no);
-    if(n){if(seenN[n]){toast(n+'が打順に2回入っています');return;}seenN[n]=1;}if(no){if(seenNo[no]){toast('背番号'+no+'が2人います');return;}seenNo[no]=1;}}
+    if(n){if(seenN[n]){toast(ut('lu.dupName',{name:n}));return;}seenN[n]=1;}if(no){if(seenNo[no]){toast(ut('lu.dupNo',{no}));return;}seenNo[no]=1;}}
   const sp=String(d.sp||'').trim().slice(0,20),dh=!d.rows.some(r=>r.p===1);
   const rows=d.rows.map(r=>{const o={n:String(r.n||'').trim().slice(0,20),p:r.p|0,no:digits(r.no).slice(0,3)};if(r.pid&&o.n)o.pid=String(r.pid);return o;});
   g.teams=[ui.S.teams[0],ui.S.teams[1]];g.teams[t]=(String(d.name||'').trim()||g.teams[t]).slice(0,20);
   if(d.fix){
     const L=[0,1].map(x=>((g.lu&&g.lu[x]&&g.lu[x].length)?g.lu[x]:defaultLineup()).map(p=>{const o={n:String(p.n||''),p:p.p|0,no:String(p.no||'')};if(p.pid)o.pid=String(p.pid);return o;}));
     L[t]=rows;g.lu=L;g.sp=[(g.sp&&g.sp[0])||'',(g.sp&&g.sp[1])||''];g.sp[t]=dh?sp:'';
-    g.upd=Date.now();ui.luDraft=null;toast(save(ui.gid)?'スタメンを直しました。記録と成績も直しました':'この端末に保存できていません。自動でやり直しています');render();numberOffer(rows);return;
+    g.upd=Date.now();ui.luDraft=null;toast(save(ui.gid)?ut('lu.fixSaved'):ut('save.notSavedRetry'));render();numberOffer(rows);return;
   }
   if(!(g.ev||[]).length){g.lu=[ui.S.lu[0],ui.S.lu[1]];g.lu[t]=rows;g.sp=[(g.sp&&g.sp[0])||'',(g.sp&&g.sp[1])||''];g.sp[t]=dh?sp:'';}
   else{const cur=ui.S.lu[t],subs=[];for(let i=cur.length;i>rows.length;i--)subs.push({t:'drop',tm:t,i:i-1});const wp=o=>{if(o.pid)o.pid=String(o.pid);else delete o.pid;return o;};
@@ -2253,7 +2280,7 @@ function saveLineup(){
     if(ui.ins!=null){g.ev=g.ev.slice();g.ev.splice(ui.ins,0,...subs);ui.ins+=subs.length;ui.insN=(ui.insN||0)+subs.length;}else g.ev=g.ev.concat(subs);}
   const live=(g.ev||[]).length>0;g.upd=Date.now();ui.luDraft=null;ui.redo=[];const ok=save(ui.gid);
   if(live&&ui.luFrom==='score'){ui.luFrom='';ui.tab='score';}
-  toast(!ok?'この端末に保存できていません。自動でやり直しています':live?'交代を記録しました':'打順を保存しました');render();numberOffer(rows);
+  toast(!ok?ut('save.notSavedRetry'):live?ut('lu.subSaved'):ut('lu.saved'));render();numberOffer(rows);
 }
 
 /* ---------- events ---------- */
@@ -2495,12 +2522,12 @@ const acts={
       // 前回の打順は、名簿の今の背番号で入れる（大会で番号が変わっていても名簿に合わせる）
       return {n:String(p.n||''),p:p.p|0,no:f&&digits(f.p.number)!==''?digits(f.p.number):String(p.no||''),pid};});
     if(!d.rows.some(r=>r.p===1))d.sp=String((pv.g.sp&&pv.g.sp[pv.x])||'');
-    toast('前回の打順を入れました。直してから保存してください');render();},
+    toast(ut('lu.prevDone'));render();},
   'lu-add'(){if(ui.luDraft.rows.length<25)ui.luDraft.rows.push({n:'',p:0});render();},
   'lu-del'(){const d=ui.luDraft;if(!d||d.rows.length<=1)return;const i=d.rows.length-1,r=d.rows[i];
     const batted=(d.fix||(games[ui.gid].ev||[]).length)&&ui.S&&[...ui.S.bst[d.t].values()].some(x=>x.i===i&&x.pa>0);
     const go=()=>{d.rows.pop();render();};
-    if(batted&&i<d.base){ui.conf={msg:(i+1)+'番 '+(r.n||'')+'を打順から消しますか？'+(d.fix?'これまでの打席の打者を数え直します。':'次からこの打者を飛ばします。これまでの成績は残ります。'),yes:'消す',fn:go};openSheet('confirm');}else go();},
+    if(batted&&i<d.base){ui.conf={msg:ut('lu.delAsk',{n:i+1,name:r.n||'',how:d.fix?ut('lu.delFix'):ut('lu.delLive')}),yes:ut('lu.delYes'),fn:go};openSheet('confirm');}else go();},
   'lu-save'(){saveLineup();},
   'lu-fix'(el){ui.luFix=el.dataset.v==='1';ui.luDraft=null;render();},
   'lu-back'(){ui.luDraft=null;ui.luFrom='';ui.tab='score';render();}
@@ -2534,9 +2561,9 @@ document.addEventListener('input',ev=>{
       else if(r.autoNo){r.no='';r.autoNo=false;if(ne)ne.value='';}}
     else if(el.dataset.lu==='no'){r.no=digits(el.value);r.autoNo=false;
       if(!String(r.n||'').trim()||r.autoN){const gg=games[ui.gid],pl=r.no?rosterFind(rt,'',r.no,squadOf(gg,ui.luDraft.t)):null,ne=$('#lu-n-'+i);
-        if(pl){r.n=pl.name;r.autoN=true;r.pid=pl.id;}else{if(r.autoN){r.n='';r.autoN=false;r.pid='';}if(r.no&&sameNoCount(rt,r.no)>1)toast('背番号'+r.no+'の選手が何人かいます。名前を選んでください');}
+        if(pl){r.n=pl.name;r.autoN=true;r.pid=pl.id;}else{if(r.autoN){r.n='';r.autoN=false;r.pid='';}if(r.no&&sameNoCount(rt,r.no)>1)toast(ut('lu.sameNo',{no:r.no}));}
         if(ne)ne.value=r.n;}}
-    else{const old=r.p,v=+el.value;r.p=v;const o=v?ui.luDraft.rows.find(x=>x!==r&&x.p===v):null;if(o){o.p=old;toast((o.n||'その選手')+'は'+(POS[old]?POS[old]:'守備なし')+'へ');}render();}}
+    else{const old=r.p,v=+el.value;r.p=v;const o=v?ui.luDraft.rows.find(x=>x!==r&&x.p===v):null;if(o){o.p=old;toast(ut('lu.swapped',{name:o.n||ut('lu.thatPlayer'),pos:POS[old]?POS[old]:ut('edit.noPos')}));}render();}}
     luMarks();
 });
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&ui.sheet){if(ui.sheet==='adv')acts['adv-cancel']();else acts['sheet-close']();}});
