@@ -82,6 +82,7 @@ async function capture(page, url) {
   out.ids = ids;
   out.record = await page.evaluate(RECORD);
   out.sheets = await page.evaluate(SHEETS);
+  out.lineup = await page.evaluate(LINEUP);
   out.states = await page.evaluate(STATES);
   out.uiMissing = await page.evaluate(() => window.TS_UI_MISSING_STRINGS ? window.TS_UI_MISSING_STRINGS.slice() : []);
   out.engine = await page.evaluate(ENGINE_FUZZ);
@@ -114,13 +115,87 @@ const TEXTS = () => {
   return out;
 };
 
+// 打順の画面（段階3-2c）：試合前・試合中・スタメンを直す・閲覧だけ・途中に追加・DH・名簿あり／なし・チームの区分・前回の打順、
+// 保存の確かめ（守備位置・名前・背番号が2人）と保存の知らせ、背番号を名簿に合わせる確認、入力したときの知らせ
+const LINEUP = async () => {
+  const out = { tabs: [], toasts: [] };
+  const keep = Object.assign({}, ui);
+  const restore = () => { Object.keys(ui).forEach(k => { if (!(k in keep)) delete ui[k]; else ui[k] = keep[k]; }); };
+  const realToast = toast, realSave = save, realSaveRoster = saveRoster, keepClubs = JSON.stringify(CLUBS);
+  toast = m => { out.toasts.push(String(m)); };
+  // 見本の試合（名簿のクラブとつながっている）を元にする
+  const id0 = Object.keys(games).sort().find(id => games[id].sample && (games[id].ev || []).length), src = games[id0];
+  const gid = "zzlu", gid2 = "zzlu2";
+  const make = (n, extra) => { games[gid] = Object.assign(JSON.parse(JSON.stringify(src)), { sample: false, ev: src.ev.slice(0, n) }, extra || {}); ui.gid = gid; ui.tab = "lineup"; ui.luDraft = null; ui.S = replay(games[gid]); return games[gid]; };
+  const tab = () => { const g = games[ui.gid], S = replay(g); ui.S = S; return lineupTab(g, S); };
+  const el = (dataset, value) => ({ dataset, value, classList: { toggle() {} } });
+  try {
+    for (const cw of [true, false]) for (const n of [0, 10, src.ev.length]) for (const fix of [false, true]) for (const t of [0, 1]) {
+      make(n); ui.canWrite = cw; ui.luFix = fix; ui.luTeam = t; out.tabs.push(tab()); restore(); }
+    // 先攻後攻が未定、途中に追加、記録の画面から来たとき、名簿を使わない、DH（投手が打順にいない）
+    make(0, { tbd: true }); ui.luTeam = 0; out.tabs.push(tab()); restore();
+    make(10); ui.ins = 6; ui.luTeam = 0; out.tabs.push(tab()); restore();
+    make(10); ui.luFrom = "score"; ui.luTeam = 1; out.tabs.push(tab()); restore();
+    make(0, { rt: ["", ""] }); ui.luTeam = 0; out.tabs.push(tab()); restore();
+    for (const fix of [false, true]) { make(fix ? 10 : 0); ui.luFix = fix; ui.luTeam = 0; tab(); ui.luDraft.rows.forEach(r => { if (r.p === 1) r.p = 10; }); ui.luDraft.sp = "投手"; out.tabs.push(tab()); restore(); }
+    // クラブ名のないクラブ・呼び名のある選手（名前の候補の一覧に出る）
+    { const c = CLUBS.find(c => c.teams[0] && c.teams[0].id === ((src.rt || [])[0] || "")) || CLUBS[0];
+      c.clubName = ""; c.teams[0].players[0].nick = "ニック"; make(0); ui.luTeam = 0; out.tabs.push(tab()); CLUBS.length = 0; CLUBS.push(...JSON.parse(keepClubs)); restore(); }
+    // 名簿のない状態（クラブなし）
+    CLUBS.length = 0; make(0); ui.luTeam = 0; out.tabs.push(tab()); restore(); CLUBS.splice(0, 0, ...JSON.parse(keepClubs));
+    // チームの区分があるクラブ
+    { const c = CLUBS.find(c => c.teams[0] && c.teams[0].id === ((src.rt || [])[0] || "")) || CLUBS[0];
+      const sq0 = c.squads; c.squads = ["Aチーム", "Bチーム"]; make(0, { sq: ["Aチーム", ""] }); ui.luTeam = 0; out.tabs.push(tab()); c.squads = sq0; restore(); }
+    // 前回の打順（同じ名簿の、空の打順の試合）
+    { const g = make(src.ev.length); games[gid2] = Object.assign(JSON.parse(JSON.stringify(src)), { sample: false, ev: [], created: Date.now(), date: "2027-01-01",
+        lu: [src.lu[0].map(() => ({ n: "", p: 0 })), src.lu[1].map(() => ({ n: "", p: 0 }))] });
+      ui.gid = gid2; ui.luTeam = 0; ui.luDraft = null; out.tabs.push(tab()); acts["lu-prev"](); out.tabs.push(tab()); restore(); delete games[gid2]; }
+    // 名簿の候補が多いとき（25人まで打順を足して候補を出す）
+    make(0); ui.luTeam = 0; tab(); while (ui.luDraft.rows.length < 25) acts["lu-add"](); out.tabs.push(tab()); restore();
+    // 保存の確かめ
+    const prep = (n, fix, f) => { make(n); ui.luFix = fix; ui.luTeam = 0; tab(); f(ui.luDraft.rows); saveLineup(); restore(); };
+    prep(0, false, rows => { rows[1].p = rows[0].p; });
+    prep(0, false, rows => { rows[1].n = rows[0].n = "同じ名前"; });
+    prep(0, false, rows => { rows[1].no = rows[0].no = "7"; });
+    prep(0, false, () => {}); prep(10, false, rows => { rows[0].n = "代打"; rows[0].pid = ""; }); prep(10, true, () => {});
+    save = () => false; prep(0, false, () => {}); prep(10, true, () => {}); save = realSave;
+    // 背番号を名簿に合わせる確認と、その保存（ほかの選手の番号を空けるとき・保存できないとき）
+    { const c = CLUBS.find(c => c.teams[0] && c.teams[0].players.length >= 3) || CLUBS[0], ps = c.teams[0].players;
+      make(0); ui.canWrite = true;
+      const rows = ps.slice(0, 6).map((p, i) => ({ n: p.name, p: 0, no: String(90 + i), pid: p.id }));
+      ui.conf = null; numberOffer(rows.slice(0, 2)); out.toasts.push(ui.conf && ui.conf.msg, ui.conf && ui.conf.yes, ui.conf && ui.conf.no); closeSheet();
+      ui.conf = null; numberOffer(rows); out.toasts.push(ui.conf && ui.conf.msg); closeSheet();
+      ps[2].number = "91"; applyNumbers([{ pid: ps[0].id, name: ps[0].name, from: "", to: "91" }]);
+      saveRoster = () => false; applyNumbers([{ pid: ps[0].id, name: ps[0].name, from: "", to: "92" }]); saveRoster = realSaveRoster;
+      CLUBS.length = 0; CLUBS.push(...JSON.parse(keepClubs)); restore(); }
+    // 最後の打者を消す確認（打席がある打者）
+    for (const fix of [false, true]) { make(src.ev.length); ui.luFix = fix; ui.luTeam = 0; tab();
+      while (ui.luDraft.rows.length > 9) ui.luDraft.rows.pop(); ui.luDraft.base = 9; ui.conf = null; acts["lu-del"](); out.toasts.push(ui.conf && ui.conf.msg, ui.conf && ui.conf.yes); closeSheet(); restore(); }
+    // 入力したときの知らせ（同じ背番号が何人か・守備位置の入れかえ）。画面に描いて、入力の出来事を起こす
+    { make(0); ui.luTeam = 0; ui.view = ""; render();
+      const c = CLUBS.find(c => c.teams[0] && c.teams[0].id === ((games[gid].rt || [])[0] || ""));
+      if (c) { const ps = c.teams[0].players.filter(p => p.name && !p.left); ps[0].number = ps[1].number = "55"; }
+      const fire = (id, v) => { const e = document.getElementById(id); if (!e) { out.toasts.push("no " + id); return; } e.value = v; e.dispatchEvent(new Event("input", { bubbles: true })); };
+      ui.luDraft.rows[0].n = ""; fire("lu-no-0", "55");
+      fire("lu-p-1", String(ui.luDraft.rows[0].p || 1));
+      ui.luDraft.rows[2].n = ""; ui.luDraft.rows[3].p = 4; ui.luDraft.rows[2].p = 0; render(); fire("lu-p-2", "4");
+      out.tabs.push(document.getElementById("main").innerHTML);
+      CLUBS.length = 0; CLUBS.push(...JSON.parse(keepClubs)); restore(); }
+    out.tabs.push(sideName({ tbd: true }, 0), sideName({ tbd: true }, 1), sideName({}, 0), sideName({}, 1));
+  } finally {
+    toast = realToast; save = realSave; saveRoster = realSaveRoster; delete games[gid]; delete games[gid2];
+    CLUBS.length = 0; CLUBS.push(...JSON.parse(keepClubs)); restore(); closeSheet(); ui.luDraft = null;
+  }
+  return out;
+};
+
 // 入力の選択画面と、記録の操作の知らせ・確認の文（段階3-2b）。選択画面は状態を作って renderSheet() で描き、
 // 知らせ（toast）は toast を差しかえて集める。操作はボタンの処理（acts）を直接呼ぶ
 const SHEETS = async () => {
   const out = { sheets: [], toasts: [] };
   const keep = Object.assign({}, ui);
   const restore = () => { Object.keys(ui).forEach(k => { if (!(k in keep)) delete ui[k]; else ui[k] = keep[k]; }); };
-  const realToast = toast;
+  const realToast = toast, before = new Set(Object.keys(games));
   toast = m => { out.toasts.push(String(m)); };
   const sheet = () => { renderSheet(); const h = document.getElementById("sheet").innerHTML; return h; };
   const id0 = Object.keys(games).sort()[0], src = games[id0];
@@ -234,7 +309,7 @@ const SHEETS = async () => {
       }
     }
   } finally {
-    toast = realToast; delete games[gid]; restore(); closeSheet();
+    toast = realToast; Object.keys(games).forEach(id => { if (!before.has(id)) delete games[id]; }); restore(); closeSheet();
   }
   return out;
 };
