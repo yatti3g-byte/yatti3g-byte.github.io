@@ -74,7 +74,7 @@ const ENGINE_TEXT={
     // 勝敗の印（勝利投手 W・敗戦投手 L・セーブ S・ホールド H）。計算の中ではコードで持ち、表示のときだけこの表から取る
     mark:{W:'勝',L:'敗',S:'S',H:'H'},
     // 経過の文から打席の種類を見分けるときの文字（正規表現）。今は、カルテの推移の集計でこの文字を探している
-    kindText:{k:'三振',bb:'四球|死球',walk:'四球',sac:'犠',roe:'失策|野選'},
+    kindText:{k:'三振',bb:'四球|死球',walk:'四球',sac:'犠',kd:'振り逃げ'},
     dateDay(d){return d.toLocaleDateString('ja-JP');}
   }
 };
@@ -2659,6 +2659,12 @@ const TRP=[
   {k:'b3',l:ut('tr.b3'),f:'pct',num:g=>g.b3,den:g=>g.fn,unit:ut('tr.uBf'),n:g=>g.fn,d:ut('tr.b3D'),low:true,pitch:true}];
 // 経過の文から打席の種類を見分ける正規表現（言葉の表 ET.kindText から作る）
 const KIND_RE=Object.fromEntries(Object.entries(ET.kindText).map(([k,v])=>[k,new RegExp(v)]));
+// 打席の種類。安打・失策・野選は、文ではなく記録のコード（hit・res）で見分ける
+// （失策の文は「〜のエラーで出塁」、外野への単打は「〜前ヒット」で、「失策」「安打」の字を含まないため）
+const isROE=a=>a.res==='E'||a.res==='FC';
+const paKindOf=a=>KIND_RE.k.test(a.text)?'K':a.hit?'H':KIND_RE.bb.test(a.text)?'BB':KIND_RE.sac.test(a.text)?'SAC':isROE(a)?'ROE':'OUT';
+// 出塁（安打・四死球・失策）。野選は入れない
+const reached=a=>!!a.hit||KIND_RE.bb.test(a.text)||a.res==='E';
 const fmtV=(v,f)=>!isFinite(v)?'-':f==='pct'?Math.round(v*100)+'%':f==='n1'?v.toFixed(1):v.toFixed(3).replace(/^0/,'');
 function batSeries(pid){const by=new Map();
   playerPAs(pid).slice().reverse().forEach(a=>{let g=by.get(a.gid);if(!g){g={gid:a.gid,date:a.date,opp:a.opp,pa:0,ab:0,h:0,bb:0,sf:0,k:0,ppa:0,pitches:0,swings:0,whiffs:0};by.set(a.gid,g);}
@@ -2710,7 +2716,7 @@ const RUNNERS={'':'走者なし','1':'一塁','2':'二塁','3':'三塁','12':'�
 function playerPAs(pid){const out=[];
   Object.keys(games).forEach(id=>{const LL=gameLines(id);if(!LL)return;
     LL.filter(sqOK).forEach(L=>{const seenI={},tt={};L.pas.forEach(a=>{const lead=!seenI[a.inn];seenI[a.inn]=1;const kk=a.pit+'|'+a.pid;tt[kk]=(tt[kk]||0)+1;if(a.pid!==pid)return;const k=paCount(a.seq);
-      const kind=KIND_RE.k.test(a.text)?'K':a.hit?'H':KIND_RE.bb.test(a.text)?'BB':KIND_RE.sac.test(a.text)?'SAC':KIND_RE.roe.test(a.text)?'ROE':'OUT';
+      const kind=paKindOf(a);
       out.push({gid:id,date:L.date,opp:L.opp,inn:a.inn,outs:a.o,runners:RUNNERS[a.on]||a.on,risp:/[23]/.test(a.on),seq:a.seq,pitched:L.hasPitch&&a.seq.length>0,
         count:k.b+'-'+k.s,two:k.two,first:k.first,pitches:k.n,result:a.text,kind,rbi:a.rbi,hr:a.res==='HR',xbh:['2B','3B','HR'].indexOf(a.res)>=0,
         sf:a.res==='SF',swings:(a.seq.match(/[SFX]/g)||[]).length,whiffs:(a.seq.match(/S/g)||[]).length,res:a.res,f:a.f,b:k.b,s:k.s,on:a.on,lead,tto:a.pit?tt[kk]:0});});});});
@@ -2741,19 +2747,19 @@ function pitcherData(pid){const games_=[],faced=[];
     games_.push({date:L.date,opp:L.opp,outs:p.reduce((a,x)=>a+x.outs,0),np:L.hasPitch?p.reduce((a,x)=>a+x.np,0):null,byInn:L.hasPitch?pi.reduce((a,x)=>Object.assign(a,x.byInn),{}):null,
       h:p.reduce((a,x)=>a+x.h,0),bb:p.reduce((a,x)=>a+x.bb,0),k:p.reduce((a,x)=>a+x.k,0),r:p.reduce((a,x)=>a+x.r,0),er:p.reduce((a,x)=>a+x.er,0),mark:p.map(x=>x.mark).join('')});
     const S=replayRO(games[id]),seenI={};let cum=0;S.log.filter(e=>e.k==='pa'&&e.half===1-L.t).forEach(e=>{const lead=!seenI[e.inn];seenI[e.inn]=1;if(!names.has(e.pit))return;
-      const sq=(e.seq||[]).join(''),k=paCount(sq);faced.push({gid:id,opp:L.opp,date:L.date,inn:e.inn,b:k.b,first:k.first,n:k.n,text:e.text,seq:sq,lead,at:cum});cum+=k.n;});});});
+      const sq=(e.seq||[]).join(''),k=paCount(sq);faced.push({gid:id,opp:L.opp,date:L.date,inn:e.inn,b:k.b,first:k.first,n:k.n,text:e.text,hit:!!e.hit,res:e.res||'',seq:sq,lead,at:cum});cum+=k.n;});});});
   games_.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   const P=faced.filter(a=>a.n>0),cnt=f=>faced.filter(f).length;
-  const sum={対戦打者:faced.length,四死球:cnt(a=>/四球|死球/.test(a.text)),三振:cnt(a=>/三振/.test(a.text)),投球の記録がある打者:P.length,
-    初球ストライク:P.filter(a=>/[CSFX]/.test(a.first)).length,'3ボールまでいった打者':P.filter(a=>a.b>=3||/四球/.test(a.text)).length};
+  const sum={対戦打者:faced.length,四死球:cnt(a=>KIND_RE.bb.test(a.text)),三振:cnt(a=>KIND_RE.k.test(a.text)),投球の記録がある打者:P.length,
+    初球ストライク:P.filter(a=>/[CSFX]/.test(a.first)).length,'3ボールまでいった打者':P.filter(a=>a.b>=3||KIND_RE.walk.test(a.text)).length};
   if(P.length){const all=P.map(a=>a.seq).join(''),st=(all.match(/[CSFX]/g)||[]).length,np=all.length;
     sum.ストライク率=np?Math.round(st/np*100)+'%（'+st+'/'+np+'球）':'-';sum['1打者あたりの球数']=(np/P.length).toFixed(1);
     const two3=P.filter(a=>{let s=0;return String(a.seq).slice(0,3).split('').some(c=>{if(c==='C'||c==='S'||(c==='F'&&s<2))s++;return s>=2;});}).length;sum['3球以内に2ストライクにした打者']=two3;
     const tw=P.filter(a=>{let s=0;return String(a.seq).split('').some(c=>{if(c==='C'||c==='S'||(c==='F'&&s<2))s++;return s>=2;});});
-    sum['追い込んだ打者']=tw.length+'（三振'+tw.filter(a=>/三振/.test(a.text)).length+'・安打'+tw.filter(a=>/安打|二塁打|三塁打|本塁打/.test(a.text)).length+'・四死球'+tw.filter(a=>/四球|死球/.test(a.text)).length+'）';}
-  const ld=faced.filter(a=>a.lead);if(ld.length)sum['イニングの先頭打者']=ld.length+'人（出塁'+ld.filter(a=>/安打|二塁打|三塁打|本塁打|四球|死球|失策/.test(a.text)).length+'）';
-  const band=[];[[0,30,'1〜30球目'],[30,50,'31〜50球目'],[50,999,'51球目以降']].forEach(([lo,hi,l])=>{const x=P.filter(a=>a.at>=lo&&a.at<hi);if(x.length)band.push(l+'：打者'+x.length+' 出塁'+x.filter(a=>/安打|二塁打|三塁打|本塁打|四球|死球|失策/.test(a.text)).length+' 三振'+x.filter(a=>/三振/.test(a.text)).length);});
-  const byInn=[];for(let i=1;i<=12;i++){const x=faced.filter(a=>a.inn===i);if(x.length)byInn.push({回:i,打者:x.length,四死球:x.filter(a=>/四球|死球/.test(a.text)).length,三振:x.filter(a=>/三振/.test(a.text)).length});}
+    sum['追い込んだ打者']=tw.length+'（三振'+tw.filter(a=>KIND_RE.k.test(a.text)).length+'・安打'+tw.filter(a=>a.hit).length+'・四死球'+tw.filter(a=>KIND_RE.bb.test(a.text)).length+'）';}
+  const ld=faced.filter(a=>a.lead);if(ld.length)sum['イニングの先頭打者']=ld.length+'人（出塁'+ld.filter(reached).length+'）';
+  const band=[];[[0,30,'1〜30球目'],[30,50,'31〜50球目'],[50,999,'51球目以降']].forEach(([lo,hi,l])=>{const x=P.filter(a=>a.at>=lo&&a.at<hi);if(x.length)band.push(l+'：打者'+x.length+' 出塁'+x.filter(reached).length+' 三振'+x.filter(a=>KIND_RE.k.test(a.text)).length);});
+  const byInn=[];for(let i=1;i<=12;i++){const x=faced.filter(a=>a.inn===i);if(x.length)byInn.push({回:i,打者:x.length,四死球:x.filter(a=>KIND_RE.bb.test(a.text)).length,三振:x.filter(a=>KIND_RE.k.test(a.text)).length});}
   return {games:games_,sum,byInn,faced,band};}
 
 /* ---------- 表示だけの画面で使う、試合の再生結果の使い回し ----------
@@ -2936,13 +2942,13 @@ const GQ=[
   {k:'pchg',l:'投手交代のタイミングは？',q:c=>(c.mine!=null?'自チームの':'両チームの')+'投手交代のタイミングは、記録から見て適切でしたか？'+(c.pitch?'球数と、回ごとの四死球・被安打の変化から考えてください。':'回ごとの四死球・被安打・失点の変化から考えてください（球数は記録していません）。')},
   {k:'free',l:'自分で書く',q:()=>''}];
 // 打席の種類（経過の1行から）
-const paKind=e=>/三振/.test(e.text)&&!/振り逃げ/.test(e.text)?'K':e.hit?'H':/四球|死球/.test(e.text)?'BB':/犠/.test(e.text)?'SAC':/失策|野選|振り逃げ/.test(e.text)?'ROE':'OUT';
+const paKind=e=>KIND_RE.k.test(e.text)&&!KIND_RE.kd.test(e.text)?'K':e.hit?'H':KIND_RE.bb.test(e.text)?'BB':KIND_RE.sac.test(e.text)?'SAC':isROE(e)||KIND_RE.kd.test(e.text)?'ROE':'OUT';
 const HOWJ={hit:'安打',walk:'四球',hbp:'死球',error:'失策',fc:'野選',out:'凡打のあいだ',sac:'犠打',strikeout:'振り逃げ',other:'その他'};
 const ADVJ={SB:'盗塁',WP:'暴投',PB:'捕逸',BK:'ボーク',ADV:'その他の進塁',CS:'盗塁死',PO:'けん制死'};
 // 得点・失点の構造（攻撃側 t から見た数。アプリで計算）
 function runStructure(S,t,al){const f=1-t,L=[],P=[...S.pst[f].values()],r=P.reduce((a,x)=>a+x.r,0),er=P.reduce((a,x)=>a+x.er,0);
   const pas=S.log.filter(e=>e.k==='pa'&&e.half===t),B=[...S.bst[t].values()];
-  const on={安打:S.H[t],四死球:B.reduce((a,x)=>a+x.bb+x.hbp,0),失策で出塁:pas.filter(e=>e.res==='E').length,野選:pas.filter(e=>e.res==='FC').length,振り逃げ:pas.filter(e=>/振り逃げ/.test(e.text)).length};
+  const on={安打:S.H[t],四死球:B.reduce((a,x)=>a+x.bb+x.hbp,0),失策で出塁:pas.filter(e=>e.res==='E').length,野選:pas.filter(e=>e.res==='FC').length,振り逃げ:pas.filter(e=>KIND_RE.kd.test(e.text)).length};
   L.push('- 得点'+S.R[t]+'（相手投手の失点'+r+'、うち自責点'+er+(r>er?'。自責にならない失点'+(r-er)+'は、失策・捕逸などがからんだもの':'')+'）');
   L.push('- 出塁：'+Object.keys(on).filter(k=>on[k]).map(k=>k+on[k]).join(' ')+'（打席'+pas.length+'）'+(S.lob[t]?'　残塁'+S.lob[t]:''));
   const hw=S.how[t];if(Object.keys(hw).length)L.push('- 得点した走者の出塁のしかた：'+Object.keys(hw).map(k=>(HOWJ[k]||k)+hw[k]).join(' '));
@@ -2958,7 +2964,7 @@ function runStructure(S,t,al){const f=1-t,L=[],P=[...S.pst[f].values()],r=P.redu
   const two=S.log.filter(e=>e.half===t&&(e.o|0)===2).reduce((a,e)=>a+(e.runs|0),0);if(S.R[t])L.push('- 2死からの得点：'+two+'点（全'+S.R[t]+'点）');
   // 投げた側（この攻撃の相手投手）の制球：初球ストライク・ストライク率・3ボールまでいった打者
   const byP={};pas.forEach(e=>{const sq=(e.seq||[]).join('');if(!sq||!e.pit)return;const x=byP[e.pit]||(byP[e.pit]={n:0,fs:0,st:0,np:0,b3:0});const k=paCount(sq);
-    x.n++;if(/[CSFX]/.test(sq[0]))x.fs++;x.st+=(sq.match(/[CSFX]/g)||[]).length;x.np+=sq.length;if(k.b>=3||/四球/.test(e.text))x.b3++;});
+    x.n++;if(/[CSFX]/.test(sq[0]))x.fs++;x.st+=(sq.match(/[CSFX]/g)||[]).length;x.np+=sq.length;if(k.b>=3||KIND_RE.walk.test(e.text))x.b3++;});
   const pk=Object.keys(byP);if(pk.length)L.push('- 投げた投手の制球（打者 | 初球ストライク | ストライク率 | 3ボールまでいった打者）：'+pk.map(n=>{const x=byP[n];return al.text(n)+' '+x.n+'人 | '+x.fs+'/'+x.n+' | '+Math.round(x.st/x.np*100)+'% | '+x.b3;}).join('、'));
   return L;}
 function gameConsultText(gid,o){
@@ -3033,9 +3039,9 @@ function teamConsultText(teamId,o){
   L.push('- 回ごとの得点の合計：'+INNS(rf),'- 回ごとの失点の合計：'+INNS(ra));
   // チームの打席（場面別）
   const A=[];TL.forEach(x=>{const seenI={},tt={};x.pas.forEach(a=>{const k=paCount(a.seq),lead=!seenI[a.inn];seenI[a.inn]=1;const kk=a.pit+'|'+a.pid;tt[kk]=(tt[kk]||0)+1;A.push({gid:x.id,date:x.date,win:x.win,inn:a.inn,runners:RUNNERS[a.on]||a.on,risp:/[23]/.test(a.on),seq:a.seq,pitched:x.hasPitch&&a.seq.length>0,two:k.two,first:k.first,pitches:k.n,outs:a.o,on:a.on,lead,tto:a.pit?tt[kk]:0,sf:a.res==='SF',
-    kind:/三振/.test(a.text)?'K':a.hit?'H':/四球|死球/.test(a.text)?'BB':/犠/.test(a.text)?'SAC':/失策|野選/.test(a.text)?'ROE':'OUT',rbi:a.rbi,xbh:['2B','3B','HR'].indexOf(a.res)>=0,res:a.res,f:a.f,b:k.b,s:k.s});});});
+    kind:paKindOf(a),rbi:a.rbi,xbh:['2B','3B','HR'].indexOf(a.res)>=0,res:a.res,f:a.f,b:k.b,s:k.s});});});
   // 先頭打者が出塁した回と、しなかった回の得点（全試合）
-  let lo=[0,0,0],lf=[0,0,0];TL.forEach(x=>{const seen={};x.pas.forEach(a=>{if(seen[a.inn])return;seen[a.inn]=1;const r=(x.lineFor||[])[a.inn-1]|0,on=a.hit||/四球|死球|失策|野選/.test(a.text),v=on?lo:lf;v[0]++;if(r>0)v[1]++;v[2]+=r;});});
+  let lo=[0,0,0],lf=[0,0,0];TL.forEach(x=>{const seen={};x.pas.forEach(a=>{if(seen[a.inn])return;seen[a.inn]=1;const r=(x.lineFor||[])[a.inn-1]|0,on=a.hit||KIND_RE.bb.test(a.text)||isROE(a),v=on?lo:lf;v[0]++;if(r>0)v[1]++;v[2]+=r;});});
   const P=A.filter(a=>a.pitched),sl=(lab,list)=>{const v=splitLine(list);if(v.打席)L.push('- '+lab+'：'+Object.keys(v).map(k=>k+(v[k]==null?'-':v[k])).join(' '));};
   L.push('','## チームの打撃（場面別、アプリで計算）');
   sl('全打席',A);sl('勝った試合',A.filter(a=>a.win==='W'));sl('負けた試合',A.filter(a=>a.win==='L'));sl('得点圏',A.filter(a=>a.risp));sl('走者なし',A.filter(a=>a.runners==='走者なし'));
