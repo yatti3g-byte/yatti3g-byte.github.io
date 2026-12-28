@@ -166,6 +166,17 @@
       "repo": "ThinkTrace"
     },
     {
+      "id": "lettertrail",
+      "name": "LetterTrail",
+      "tagline": "1文字ずつ変えて、英単語をつないでいくパズル",
+      "url": {"ja": "/ThinkTrace/trail/"},
+      "category": "learn",
+      "series": "studydesk",
+      "audience": "英検5級・4級・3級を学ぶ中学生",
+      "status": "public",
+      "repo": "ThinkTrace"
+    },
+    {
       "id": "geodrill",
       "name": "GeoDrill",
       "tagline": "地図で覚える中学の世界地理",
