@@ -154,6 +154,7 @@ async function capture(page, url) {
   out.karte = await page.evaluate(KARTE);
   out.files = await page.evaluate(FILES);
   out.share = await page.evaluate(SHARE);
+  out.consult = await page.evaluate(CONSULT);
   out.states = await page.evaluate(STATES);
   out.uiMissing = await page.evaluate(() => window.TS_UI_MISSING_STRINGS ? window.TS_UI_MISSING_STRINGS.slice() : []);
   out.engine = await page.evaluate(ENGINE_FUZZ);
@@ -183,6 +184,60 @@ const TEXTS = () => {
   const keep = [ui.recovered, ui.recoveredWhy];
   for (const why of ["missing", "broken"]) { ui.recovered = Date.UTC(2026, 4, 3, 1, 2, 3); ui.recoveredWhy = why; out.dates.push(banners()); }
   [ui.recovered, ui.recoveredWhy] = keep;
+  return out;
+};
+
+// 選手のAI相談（段階3-5b）：相談文（選手全員 × 名前を伏せる × 前提あり × 自分で書く質問が空）、掛け合わせの端の場面、相談の入れもの（画面）、
+// 「質問文をコピーして、AIアプリに送る」の流れ（スマホの共有・共有の部品がないとき・パソコン）。コピー・共有・ChatGPTを開く呼び出しの順も記録して比べる
+const CONSULT = async () => {
+  const out = { texts: [], misc: [], boxes: [], calls: [], msgs: [] };
+  const keep = Object.assign({}, ui);
+  const restore = () => { Object.keys(ui).forEach(k => { if (!(k in keep)) delete ui[k]; else ui[k] = keep[k]; }); };
+  const wait = ms => new Promise(r => setTimeout(r, ms || 30));
+  const real = { toast, open: window.open, copy: window.DTShare && window.DTShare.copy, share: window.DTShare && window.DTShare.share, nshare: navigator.share, mm: window.matchMedia };
+  toast = m => { out.msgs.push("toast:" + m); };
+  const log = (k, v) => out.calls.push(k + ":" + String(v).slice(0, 40));
+  try {
+    const pids = []; CLUBS.forEach(c => c.teams.forEach(t => t.players.forEach(p => { if (p.name) pids.push(p.id); })));
+    for (const pid of pids) out.texts.push(consultText(pid, { q: "free", free: "", hide: true, feel: "ベンチの印象" }), consultText(pid, { q: "grow", hide: true, feel: "" }));
+    // 掛け合わせの端：球の順番がない打席だけ、見逃しでも空振りでもない三振、どれにも入らない打球の結果
+    const A = playerPAs(pids[0]);
+    out.misc.push(procLine(A.map(a => Object.assign({}, a, { pitched: false }))));
+    out.misc.push(crossTabs(A.concat([Object.assign({}, A[0], { pitched: true, kind: "K", seq: "B", first: "B", res: "" }), Object.assign({}, A[0], { res: "ZZ", kind: "OUT" })])));
+    // 相談の入れもの（画面）：自分で書く質問・名前を伏せない・書きかけの文
+    ui.gid = null; ui.view = "players";
+    for (const cq of [{ q: "free", free: "", feel: "", hide: true }, { q: "grow", free: "", feel: "印象", hide: false }, { q: "free", free: "打順について", feel: "", hide: true }]) {
+      ui.pv = { team: "", pid: pids[0], edit: false, sq: "" }; ui.cq = Object.assign({ scope: "player", key: pids[0], edited: null }, cq); ui.cqMsg = "";
+      out.boxes.push(consultHTML(pids[0])); }
+    // 送る流れ：画面に描いてからボタンの処理を呼ぶ
+    const setup = (q, free) => { ui.gid = null; ui.view = "players"; ui.pv = { team: findPlayer(pids[0]).t.id, pid: pids[0], edit: false, sq: "" };
+      ui.cq = { scope: "player", key: pids[0], edited: null, q, free: free || "", feel: "", hide: true }; ui.cqMsg = ""; render(); };
+    setup("free", ""); acts["cq-send"](); await wait();
+    const phone = on => { window.matchMedia = q => ({ matches: on && /coarse/.test(q), addEventListener() {}, removeEventListener() {} }); navigator.share = on ? (d => { log("nshare", d.text); return Promise.resolve(); }) : undefined; };
+    // スマホ：共有の部品で送る（送れた・やめた・送れない）× コピーできた・できない
+    for (const r of ["shared", "cancelled", "failed"]) for (const ok of [true, false]) {
+      setup("grow"); phone(true);
+      window.DTShare.copy = t => { log("copy", t); return Promise.resolve(ok); }; window.DTShare.share = d => { log("share", d.text); return Promise.resolve(r); };
+      acts["cq-send"](); await wait(); out.msgs.push("msg:" + ui.cqMsg); }
+    // スマホ：共有の部品がないとき（端末の共有：送れた・やめた・送れない）
+    window.DTShare.share = undefined;
+    for (const e of [null, "AbortError", "Other"]) for (const ok of [true, false]) {
+      setup("grow"); phone(true);
+      navigator.share = d => { log("nshare", d.text); return e ? Promise.reject(Object.assign(new Error("x"), { name: e })) : Promise.resolve(); };
+      window.DTShare.copy = t => { log("copy", t); return Promise.resolve(ok); };
+      acts["cq-send"](); await wait(); out.msgs.push("msg:" + ui.cqMsg); }
+    window.DTShare.share = real.share;
+    // パソコン：ChatGPT が開いた・開かない × コピーできた・できない
+    for (const opened of [true, false]) for (const ok of [true, false]) {
+      setup("grow"); phone(false);
+      window.DTShare.copy = t => { log("copy", t); return Promise.resolve(ok); };
+      window.open = u => { log("open", u.slice(0, 30)); return opened ? {} : null; };
+      acts["cq-send"](); await wait(); out.msgs.push("msg:" + ui.cqMsg); }
+  } finally {
+    toast = real.toast; window.open = real.open; window.matchMedia = real.mm; navigator.share = real.nshare;
+    if (window.DTShare) { window.DTShare.copy = real.copy; window.DTShare.share = real.share; }
+    restore(); ui.cq = null; ui.cqMsg = "";
+  }
   return out;
 };
 
