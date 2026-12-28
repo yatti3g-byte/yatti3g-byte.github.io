@@ -36,6 +36,8 @@
      - WordNexus（単語）— 9文字から英単語を作るパズル — `/ThinkTrace/nexus/`
      - GroupBundle（仲間分け）— 16語を4つのなかまに分ける — `/ThinkTrace/bundle/`
      - SquareKnot（しりとり）— 12文字をしりとりで使い切る英単語パズル — `/ThinkTrace/knot/`
+     - ClueBridge（つながり）— 2つのヒントの両方とつながる英単語を選ぶパズル — `/ThinkTrace/bridge/`
+     - LetterTrail（1文字ちがい）— 1文字ずつ変えて、英単語をつないでいくパズル — `/ThinkTrace/trail/`
    - **学習・記録**
      - GeoDrill（地理）— 地図で覚える中学の世界地理 — `/GeoDrill/`
      - LinkChain（6教科）— 中学の6教科をつながりで覚える一問一答 — `/LinkChain/`
