@@ -22,6 +22,73 @@ const TYPES = {
   ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg"
 };
 
+// 意図して変えた所（見た目が変わる直し）。比べる元の版にまだこの直しがないときだけ、元の版の app.js に同じ直しを当ててから比べる。
+// こうすると、ほかの所が変わっていないことを確かめられる。元の版に直しが入ったあとは、当てる所がなくなり何もしない。
+// 失策・野選・外野への単打の見分け（PR：失策で出塁した打席をアウトに数えていたのを直す）。打席の種類を文ではなく記録のコードで見分ける
+const BASE_FIXES = [
+[
+"    kindText:{k:'三振',bb:'四球|死球',walk:'四球',sac:'犠',roe:'失策|野選'},",
+"    kindText:{k:'三振',bb:'四球|死球',walk:'四球',sac:'犠',kd:'振り逃げ'},"
+],
+[
+"// 経過の文から打席の種類を見分ける正規表現（言葉の表 ET.kindText から作る）\nconst KIND_RE=Object.fromEntries(Object.entries(ET.kindText).map(([k,v])=>[k,new RegExp(v)]));",
+"// 経過の文から打席の種類を見分ける正規表現（言葉の表 ET.kindText から作る）\nconst KIND_RE=Object.fromEntries(Object.entries(ET.kindText).map(([k,v])=>[k,new RegExp(v)]));\n// 打席の種類。安打・失策・野選は、文ではなく記録のコード（hit・res）で見分ける\n// （失策の文は「〜のエラーで出塁」、外野への単打は「〜前ヒット」で、「失策」「安打」の字を含まないため）\nconst isROE=a=>a.res==='E'||a.res==='FC';\nconst paKindOf=a=>KIND_RE.k.test(a.text)?'K':a.hit?'H':KIND_RE.bb.test(a.text)?'BB':KIND_RE.sac.test(a.text)?'SAC':isROE(a)?'ROE':'OUT';\n// 出塁（安打・四死球・失策）。野選は入れない\nconst reached=a=>!!a.hit||KIND_RE.bb.test(a.text)||a.res==='E';"
+],
+[
+"      const kind=KIND_RE.k.test(a.text)?'K':a.hit?'H':KIND_RE.bb.test(a.text)?'BB':KIND_RE.sac.test(a.text)?'SAC':KIND_RE.roe.test(a.text)?'ROE':'OUT';",
+"      const kind=paKindOf(a);"
+],
+[
+"    kind:/三振/.test(a.text)?'K':a.hit?'H':/四球|死球/.test(a.text)?'BB':/犠/.test(a.text)?'SAC':/失策|野選/.test(a.text)?'ROE':'OUT',rbi:a.rbi,",
+"    kind:paKindOf(a),rbi:a.rbi,"
+],
+[
+"on=a.hit||/四球|死球|失策|野選/.test(a.text),v=on?lo:lf;",
+"on=a.hit||KIND_RE.bb.test(a.text)||isROE(a),v=on?lo:lf;"
+],
+[
+"const paKind=e=>/三振/.test(e.text)&&!/振り逃げ/.test(e.text)?'K':e.hit?'H':/四球|死球/.test(e.text)?'BB':/犠/.test(e.text)?'SAC':/失策|野選|振り逃げ/.test(e.text)?'ROE':'OUT';",
+"const paKind=e=>KIND_RE.k.test(e.text)&&!KIND_RE.kd.test(e.text)?'K':e.hit?'H':KIND_RE.bb.test(e.text)?'BB':KIND_RE.sac.test(e.text)?'SAC':isROE(e)||KIND_RE.kd.test(e.text)?'ROE':'OUT';"
+],
+[
+"faced.push({gid:id,opp:L.opp,date:L.date,inn:e.inn,b:k.b,first:k.first,n:k.n,text:e.text,seq:sq,lead,at:cum});",
+"faced.push({gid:id,opp:L.opp,date:L.date,inn:e.inn,b:k.b,first:k.first,n:k.n,text:e.text,hit:!!e.hit,res:e.res||'',seq:sq,lead,at:cum});"
+],
+[
+"  const sum={対戦打者:faced.length,四死球:cnt(a=>/四球|死球/.test(a.text)),三振:cnt(a=>/三振/.test(a.text)),投球の記録がある打者:P.length,\n    初球ストライク:P.filter(a=>/[CSFX]/.test(a.first)).length,'3ボールまでいった打者':P.filter(a=>a.b>=3||/四球/.test(a.text)).length};",
+"  const sum={対戦打者:faced.length,四死球:cnt(a=>KIND_RE.bb.test(a.text)),三振:cnt(a=>KIND_RE.k.test(a.text)),投球の記録がある打者:P.length,\n    初球ストライク:P.filter(a=>/[CSFX]/.test(a.first)).length,'3ボールまでいった打者':P.filter(a=>a.b>=3||KIND_RE.walk.test(a.text)).length};"
+],
+[
+"tw.filter(a=>/三振/.test(a.text)).length+'・安打'+tw.filter(a=>/安打|二塁打|三塁打|本塁打/.test(a.text)).length+'・四死球'+tw.filter(a=>/四球|死球/.test(a.text)).length+'）';}",
+"tw.filter(a=>KIND_RE.k.test(a.text)).length+'・安打'+tw.filter(a=>a.hit).length+'・四死球'+tw.filter(a=>KIND_RE.bb.test(a.text)).length+'）';}"
+],
+[
+"ld.filter(a=>/安打|二塁打|三塁打|本塁打|四球|死球|失策/.test(a.text)).length+'）';",
+"ld.filter(reached).length+'）';"
+],
+[
+"' 出塁'+x.filter(a=>/安打|二塁打|三塁打|本塁打|四球|死球|失策/.test(a.text)).length+' 三振'+x.filter(a=>/三振/.test(a.text)).length);});",
+"' 出塁'+x.filter(reached).length+' 三振'+x.filter(a=>KIND_RE.k.test(a.text)).length);});"
+],
+[
+"四死球:x.filter(a=>/四球|死球/.test(a.text)).length,三振:x.filter(a=>/三振/.test(a.text)).length});}",
+"四死球:x.filter(a=>KIND_RE.bb.test(a.text)).length,三振:x.filter(a=>KIND_RE.k.test(a.text)).length});}"
+],
+[
+"振り逃げ:pas.filter(e=>/振り逃げ/.test(e.text)).length",
+"振り逃げ:pas.filter(e=>KIND_RE.kd.test(e.text)).length"
+],
+[
+"if(k.b>=3||/四球/.test(e.text))x.b3++;",
+"if(k.b>=3||KIND_RE.walk.test(e.text))x.b3++;"
+]
+];
+function patchBase(text) {
+  let t = text;
+  for (const [from, to] of BASE_FIXES) if (t.includes(from)) t = t.replace(from, to);
+  return t;
+}
+
 // main の版の TapScore/ の中のファイルを返す。main の版にないファイルは null（404 にする）
 function baselineFile(baseRef, pathname) {
   let rel = decodeURIComponent(pathname.slice(1));
@@ -523,8 +590,9 @@ test("TapScore の日本語版の画面と書き出しの本文が、main の版
     try {
       const pathname = new URL(req.url, "http://localhost").pathname;
       if (pathname.startsWith("/TapScore/")) {
-        const body = baselineFile(baseRef, pathname);
+        let body = baselineFile(baseRef, pathname);
         if (!body) { res.writeHead(404, { "cache-control": "no-store" }); res.end("not in base"); return; }
+        if (pathname === "/TapScore/app.js") body = patchBase(body.toString("utf8"));
         const ext = pathname.endsWith("/") ? ".html" : pathname.slice(pathname.lastIndexOf("."));
         res.writeHead(200, { "content-type": TYPES[ext] || "application/octet-stream", "cache-control": "no-store" });
         res.end(body);
@@ -663,5 +731,35 @@ test("TapScore の sw.js は、通信できないとき自分の控えだけか�
   } finally {
     await browser.close();
     await new Promise(resolve => server.close(resolve));
+  }
+});
+
+// 打席の種類の見分け：失策で出塁した打席を「アウト」に、外野への単打（「〜前ヒット」）を出塁に数えない誤りを直した。
+// 文ではなく記録のコード（hit・res）で見分けることを、今の版で確かめる
+test("TapScore は、失策・野選・外野への単打の打席を、記録のコードで見分ける", { timeout: 2 * 60 * 1000 }, async () => {
+  const server = await startServer(ROOT);
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage();
+    await page.goto(`http://127.0.0.1:${server.address().port}/TapScore/`);
+    await page.waitForSelector("#main *");
+    const r = await page.evaluate(() => {
+      const pa = (res, f, hit) => ({ text: resText(res, f), res, hit: !!hit });
+      const e = pa("E", 6), fc = pa("FC", 6), single = pa("1B", 7, true), inf = pa("1B", 6, true), go = pa("GO", 6), bb = { text: ET.bb, res: "", hit: false }, kd = { text: ET.kdText, res: "", hit: false };
+      return {
+        texts: [e.text, single.text],
+        kind: [paKindOf(e), paKindOf(fc), paKindOf(single), paKindOf(go), paKindOf(bb)],
+        gameKind: [paKind(e), paKind(fc), paKind(kd), paKind(single)],
+        reached: [reached(e), reached(fc), reached(single), reached(inf), reached(go), reached(bb)]
+      };
+    });
+    // 失策の文に「失策」、外野への単打の文に「安打」の字がない（文で見分けると誤る）ことの確かめ
+    assert.ok(!/失策/.test(r.texts[0]) && !/安打/.test(r.texts[1]), "前提：失策・外野への単打の文の形が変わった");
+    assert.deepEqual(r.kind, ["ROE", "ROE", "H", "OUT", "BB"]);
+    assert.deepEqual(r.gameKind, ["ROE", "ROE", "ROE", "H"]);
+    assert.deepEqual(r.reached, [true, false, true, true, false, true], "出塁は安打・四死球・失策（野選は入れない）");
+  } finally {
+    await browser.close();
+    server.close();
   }
 });
