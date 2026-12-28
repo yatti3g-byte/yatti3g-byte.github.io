@@ -625,7 +625,35 @@ const UI_STRINGS={
     'rs.saved':'名簿を保存しました（{clubs}クラブ・{teams}チーム・{n}人）','rs.exported':'「{club}」の名簿をCSVで書き出しました','rs.exportClub':'クラブ','rs.exportFail':'書き出せませんでした',
     // サンプルを消す
     'sample.delAsk':'サンプルの試合（{n}試合）とサンプルの名簿を消しますか？自分で入れた試合と名簿は消えません。','sample.delYes':'サンプルを消す',
-    'sample.rosterFail':'消せませんでした（保存できません）','sample.gamesFail':'試合を消せませんでした（保存できません）','sample.deleted':'サンプルを消しました'
+    'sample.rosterFail':'消せませんでした（保存できません）','sample.gamesFail':'試合を消せませんでした（保存できません）','sample.deleted':'サンプルを消しました',
+    // LINE速報の文
+    'line.ended':'【試合終了】','line.live':'【速報】','line.date':'{date} ','line.score':'{away} {r0} − {r1} {home}',
+    'line.win':'（勝ち）','line.loss':'（負け）','line.draw':'（引き分け）','line.now':'{inning} {outs}アウト {runners}',
+    'line.attackOf':'（攻撃：{team}）','line.attacking':'（攻撃中）','line.fielding':'（守備中）','line.pitcher':'投手 {name} {n}球',
+    'line.row':'{team} {cells}｜{r}','line.runsHead':'得点','line.run':'{inning} {who}{text}（{n}点）','line.who':'{who} ','line.last':'直前の打席：{inning} {who}{text}',
+    'line.opened':'LINEを開きました（速報の文はコピー済み）','line.copied':'速報の文をコピーしました。LINEに貼り付けてください',
+    'line.openedNoCopy':'LINEを開きました。文が入っていないときは、速報の文を長押しでコピーして貼り付けてください','line.copyFail':'速報の文をコピーできませんでした。もう一度お試しください',
+    // 走者の場面（LINE速報・AI相談の文）
+    'runners.none':'走者なし','runners.1':'一塁','runners.2':'二塁','runners.3':'三塁','runners.12':'一・二塁','runners.13':'一・三塁','runners.23':'二・三塁','runners.123':'満塁',
+    // 記録係の交代・途中経過
+    'share.title':'記録係を交代する・途中経過を送る',
+    'share.body':'このリンクを開いた人のスマホに、いまの記録がそのまま入ります。次の記録係に送れば続きから入力でき、途中経過を見せたい人にも送れます。送ったあとの入力は自動では届かないので、交代のたびに送り直してください。',
+    'share.link':'引き継ぎリンク','share.copy':'リンクをコピー','share.send':'LINEなどで送る','share.sendTitle':'{away} {r0} – {r1} {home}',
+    'share.copied':'リンクをコピーしました','share.copyHold':'リンクを長押ししてコピーしてください','share.failed':'送れませんでした。もう一度お試しください。',
+    // 送られてきた試合の受け取り
+    'recv.adopted':'試合の記録を受け取りました','recv.badLink':'リンクを読み取れませんでした。もう一度送ってもらってください','recv.badData':'リンクの内容が正しくありません',
+    'recv.newer':'続きの記録（{n}件）を取り込みました','recv.older':'この端末の記録の方が先まで進んでいるので、そのままにしました',
+    'recv.forkAsk':'この試合は、2台で別々に記録が進んでいます（共通の記録{common}件のあと、この端末に{mine}件、受け取った記録に{theirs}件）。どうしますか？',
+    'recv.forkYes':'受け取った記録にする','recv.forkNo':'この端末の記録を残す','recv.forkAlt':'両方残す（別の試合として追加）',
+    'recv.forkAdded':'受け取った記録を別の試合として追加しました。正しい方を残してください',
+    // 書き出したHTML
+    'doc.titleDate':'{title}（{date}）','doc.foot':'TapScoreで記録。このファイルはTapScoreのトップ画面の「ファイルを開く」で開くと、記録の訂正や続きの入力ができます。',
+    'doc.saved':'HTMLを保存しました','doc.failed':'保存できませんでした',
+    // 成績の画像
+    'img.making':'画像を作っています…','img.fail':'画像を作れませんでした','img.hold':'画像を長押しして保存してください',
+    'img.title':'成績の画像','img.alt':'スコアボードと両チームの打撃成績・投手成績をまとめた画像','img.note':'保存できないときは、画像を長押しして保存してください。',
+    'img.save':'端末に保存','img.share':'LINEなどで送る','img.board':'スコアボード','img.batting':'{label}（{team}）の打撃成績',
+    'img.appHint':'QRコードを読み取ってアプリを開く'
   }
 };
 // 表示の言語：ページの lang（言葉の表 ENGINE_LANG と同じ決め方）。ほかの言語の表がまだないときは日本語
@@ -970,12 +998,12 @@ async function unpack(str){
     bytes=new Uint8Array(await new Response(ds).arrayBuffer());}
   return JSON.parse(new TextDecoder().decode(bytes));
 }
-function adopt(id,g){games[id]=g;saveLocal();ui.gid=id;ui.tab='score';ui.redo=[];ui.luDraft=null;ui.mode='idle';toast('試合の記録を受け取りました');render();}
+function adopt(id,g){games[id]=g;saveLocal();ui.gid=id;ui.tab='score';ui.redo=[];ui.luDraft=null;ui.mode='idle';toast(ut('recv.adopted'));render();}
 async function importFromHash(){
   const m=/^#g=([A-Za-z0-9_-]+)$/.exec(location.hash||'');if(!m)return;
   try{history.replaceState(history.state,'',location.pathname+location.search);}catch(e){}
-  let d;try{d=await unpack(m[1]);}catch(e){toast('リンクを読み取れませんでした。もう一度送ってもらってください');return;}
-  if(!receiveGame(d))toast('リンクの内容が正しくありません');
+  let d;try{d=await unpack(m[1]);}catch(e){toast(ut('recv.badLink'));return;}
+  if(!receiveGame(d))toast(ut('recv.badData'));
 }
 // 同じ試合の2つの記録を比べる：same（同じ）／newer（受け取った方が続き）／older（手元の方が続き）／fork（別々に進んだ）
 function evRel(mine,theirs){const a=mine||[],b=theirs||[],n=Math.min(a.length,b.length);let i=0;
@@ -989,12 +1017,12 @@ function receiveGame(d){
   const old=games[id];
   if(!old){adopt(id,clean);return true;}
   const r=evRel(old.ev,clean.ev);
-  if(r.k==='same'||r.k==='newer'){adopt(id,clean);if(r.k==='newer')toast('続きの記録（'+(clean.ev.length-r.common)+'件）を取り込みました');return true;}
-  if(r.k==='older'){ui.gid=id;ui.tab='score';render();toast('この端末の記録の方が先まで進んでいるので、そのままにしました');return true;}
+  if(r.k==='same'||r.k==='newer'){adopt(id,clean);if(r.k==='newer')toast(ut('recv.newer',{n:clean.ev.length-r.common}));return true;}
+  if(r.k==='older'){ui.gid=id;ui.tab='score';render();toast(ut('recv.older'));return true;}
   // 2台で別々に記録が進んでいる：黙ってどちらかを消さない
-  ui.conf={msg:'この試合は、2台で別々に記録が進んでいます（共通の記録'+r.common+'件のあと、この端末に'+(old.ev.length-r.common)+'件、受け取った記録に'+(clean.ev.length-r.common)+'件）。どうしますか？',
-    yes:'受け取った記録にする',fn(){adopt(id,clean);},no:'この端末の記録を残す',nofn(){ui.gid=id;ui.tab='score';render();},
-    alt:'両方残す（別の試合として追加）',altfn(){const [nid,c]=forkCopy(id,clean);adopt(nid,c);toast('受け取った記録を別の試合として追加しました。正しい方を残してください');}};
+  ui.conf={msg:ut('recv.forkAsk',{common:r.common,mine:old.ev.length-r.common,theirs:clean.ev.length-r.common}),
+    yes:ut('recv.forkYes'),fn(){adopt(id,clean);},no:ut('recv.forkNo'),nofn(){ui.gid=id;ui.tab='score';render();},
+    alt:ut('recv.forkAlt'),altfn(){const [nid,c]=forkCopy(id,clean);adopt(nid,c);toast(ut('recv.forkAdded'));}};
   openSheet('confirm');return true;
 }
 
@@ -1566,13 +1594,13 @@ function ownSideOf(g){const rt=g.rt||[];if(rt[0]&&!rt[1])return 0;if(rt[1]&&!rt[
 function lineText(g,S){const T=S.teams,d=g.date?md(g.date):'',n=Math.max(S.line[0].length,S.line[1].length,1),me=ownSideOf(g),HS=e=>ET.inning(e.inn,e.half);
   const mine=me==null?[0,1]:[me],opp=me==null?null:1-me;
   // スコアは両チーム（先攻・後攻の順）。終わった試合は自チームの勝ち負けも
-  const L=[(S.ended?'【試合終了】':'【速報】')+(d?d+' ':'')+(gameMemo(g)||'').trim()];
-  L.push(T[0]+' '+S.R[0]+' − '+S.R[1]+' '+T[1]+(S.ended&&me!=null?'（'+(S.R[me]>S.R[opp]?'勝ち':S.R[me]<S.R[opp]?'負け':'引き分け')+'）':''));
-  if(!S.ended){const bat=S.half;L.push(ET.inning(S.inn,S.half)+' '+S.outs+'アウト '+(RUNNERS[[1,2,3].filter(k=>S.bases[k]).join('')]||'')+(me==null?'（攻撃：'+T[bat]+'）':bat===me?'（攻撃中）':'（守備中）'));
-    if(me!=null&&bat!==me&&S.pitcher)L.push('投手 '+S.pitcher+' '+S.np+'球');}
-  L.push('');[0,1].forEach(t=>{const c=[];for(let i=0;i<n;i++){const v=lineCell(S,t,i);c.push(v===''?'-':v);}L.push(T[t]+' '+c.join(' ')+'｜'+S.R[t]);});
-  const sc=S.log.filter(e=>e.runs>0&&mine.includes(e.half));if(sc.length){L.push('','得点');sc.forEach(e=>L.push(HS(e)+' '+(e.who?e.who+' ':'')+e.text+'（'+e.runs+'点）'));}
-  if(!S.ended){const last=[...S.log].reverse().find(e=>e.k==='pa'&&mine.includes(e.half));if(last)L.push('','直前の打席：'+HS(last)+' '+(last.who?last.who+' ':'')+last.text);}
+  const L=[(S.ended?ut('line.ended'):ut('line.live'))+(d?ut('line.date',{date:d}):'')+(gameMemo(g)||'').trim()];
+  L.push(ut('line.score',{away:T[0],r0:S.R[0],r1:S.R[1],home:T[1]})+(S.ended&&me!=null?(S.R[me]>S.R[opp]?ut('line.win'):S.R[me]<S.R[opp]?ut('line.loss'):ut('line.draw')):''));
+  if(!S.ended){const bat=S.half;L.push(ut('line.now',{inning:ET.inning(S.inn,S.half),outs:S.outs,runners:RUNNERS[[1,2,3].filter(k=>S.bases[k]).join('')]||''})+(me==null?ut('line.attackOf',{team:T[bat]}):bat===me?ut('line.attacking'):ut('line.fielding')));
+    if(me!=null&&bat!==me&&S.pitcher)L.push(ut('line.pitcher',{name:S.pitcher,n:S.np}));}
+  L.push('');[0,1].forEach(t=>{const c=[];for(let i=0;i<n;i++){const v=lineCell(S,t,i);c.push(v===''?'-':v);}L.push(ut('line.row',{team:T[t],cells:c.join(' '),r:S.R[t]}));});
+  const sc=S.log.filter(e=>e.runs>0&&mine.includes(e.half));if(sc.length){L.push('',ut('line.runsHead'));sc.forEach(e=>L.push(ut('line.run',{inning:HS(e),who:e.who?ut('line.who',{who:e.who}):'',text:e.text,n:e.runs})));}
+  if(!S.ended){const last=[...S.log].reverse().find(e=>e.k==='pa'&&mine.includes(e.half));if(last)L.push('',ut('line.last',{inning:HS(last),who:last.who?ut('line.who',{who:last.who}):'',text:last.text}));}
   return L.join('\n');}
 function lineCell(S,t,i){const v=S.line[t][i];if(v!=null)return v;
   const last=Math.max(S.line[0].length,S.line[1].length,1);
@@ -1808,17 +1836,17 @@ function statsTab(g,S){
 }
 // A saved result page: the same look as the stats tab, both teams on one page, and the game data inside so it can be read back.
 function resultDocHTML(id,g){
-  const S=replay(g),M=resultModel(g,S),title=S.teams[0]+' 対 '+S.teams[1];
+  const S=replay(g),M=resultModel(g,S),title=ut('stat.title',{away:S.teams[0],home:S.teams[1]});
   // 画面に読みこんだスタイル（shared/tokens.v1.css・app.css・ページの中の <style>）を、書き出すファイルに埋めこむ。
   // 同じドメインのスタイルは通信なしで読める。読めないもの（ほかのドメイン）は飛ばす
   const css=[...document.styleSheets].map(sh=>{try{return [...sh.cssRules].map(r=>r.cssText).join('\n');}catch(e){return '';}}).join('\n')+'\n#main.saved{max-width:760px}@media print{.board,.card{break-inside:avoid}}';
   const data=JSON.stringify({app:'TapScore',v:1,id,g}).replace(/</g,'\\u003c');
   let body='<main id="main" class="saved"><header class="mast"><h1>'+esc(title)+'</h1><p>'+esc(M.meta)+'</p></header>'+boardHTML(g,S)+decHTML(S);
-  [0,1].forEach(t=>{body+='<h2 class="teamhead">'+(t?'後攻':'先攻')+'　'+esc(S.teams[t])+'</h2><div class="rv">'+teamBody(S,M,t,true)+'</div>';});
-  body+='<p class="foot">TapScoreで記録。このファイルはTapScoreのトップ画面の「ファイルを開く」で開くと、記録の訂正や続きの入力ができます。</p></main>';
+  [0,1].forEach(t=>{body+='<h2 class="teamhead">'+(t?ET.home:ET.away)+'　'+esc(S.teams[t])+'</h2><div class="rv">'+teamBody(S,M,t,true)+'</div>';});
+  body+='<p class="foot">'+ut('doc.foot')+'</p></main>';
   const js='const fitAll='+fitAll.toString()+';addEventListener("load",fitAll);addEventListener("resize",fitAll);';
   return '<!DOCTYPE html>\n<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="TapScore">'+
-    '<title>'+esc(title+'（'+fmtDate(g.date)+'）')+'</title>'+
+    '<title>'+esc(ut('doc.titleDate',{title,date:fmtDate(g.date)}))+'</title>'+
     '<style>'+css+'</style><script type="application/json" id="tapscore-game">'+data+'</'+'script></head><body>'+body+'<scr'+'ipt>'+js+'</'+'script></body></html>';
 }
 // claude.ai のアーティファクトでは、ページから直接ダウンロードできないので downloads を使う。GitHub Pages などでは従来どおり。
@@ -1884,29 +1912,29 @@ function drawResult(x,M,dryAll){
           if(p.rbi>0){x.fillStyle='#7a4fd0';rr(bx+31,by-6,14,13,4);x.fill();x.strokeStyle='#fff';x.lineWidth=1;x.stroke();txt(p.rbi,bx+38,by+1,{s:10,w:800,c:'#fff',a:'center'});}});cx2+=w;});
         r.stat.forEach((v,i)=>txt(v,ex+32*i+16,yy+RH/2,{s:11,w:(r.hot&&i===1)?800:400,c:(r.hot&&i===1)?'#e0483e':C.tx,a:'center'}));
         line(yy+RH);});
-      if(T.tot){const yy=HH+T.rows.length*RH,ex=cells(yy,RH);plate({name:'チーム合計'},yy,NMG.tot,0);
+      if(T.tot){const yy=HH+T.rows.length*RH,ex=cells(yy,RH);plate({name:ut('stat.teamTotal')},yy,NMG.tot,0);
         T.tot.forEach((v,i)=>txt(v,ex+32*i+16,yy+RH/2,{s:11,a:'center'}));line(yy+RH);}
       x.restore();
     }
     y+=hh+8;};
   if(!dry){x.fillStyle=C.bg;x.fillRect(0,0,W,1e5);}
   card(()=>{h2(M.title);para(M.meta,{s:13});});
-  card(()=>{h2('スコアボード');
+  card(()=>{h2(ut('img.board'));
     table([''].concat(Array.from({length:M.N},(_,i)=>i+1),['R','H','E']),[0,1].map(t=>{const r=[S.teams[t]].concat(Array.from({length:M.N},(_,i)=>M.cell(t,i)),[S.R[t],S.H[t],S.E[t]]);r.bold=M.N+1;return r;}),[120].concat(Array(M.N+3).fill(28)),13);
     para(M.rs,{s:15,w:700,c:C.tx});if(M.dec)para(M.dec,{s:13});});
   M.teams.forEach(T=>{card(()=>{
-    h2(T.label+'（'+T.name+'）の打撃成績');
-    if(!T.rows.length)para('まだ打席がありません。');else{pw(T);para(LEGEND);}
-    if(T.plays.length){h2('得点の場面',1);T.plays.forEach(p=>{const y1=y;txt('・',X0,y1+9.5,{s:13});para(p,{s:13,c:C.tx,ind:14});});y+=2;}
-    h2('投手成績',1);
-    if(!T.pit.length)para('まだ投球がありません。');else{table(PTH,T.pit,[92,40,40,32,32,32,32,32,32,32,42,42],11);para(M.pnote);
-      if(T.pc){y+=4;para('回ごとの投球数');table([''].concat(T.pc.inn.map((_,i)=>tf(ET.innNo,{n:i+1}))),[['その回の球数'].concat(T.pc.inn),['投手ごとの累計'].concat(T.pc.cum)],[92].concat(T.pc.inn.map(()=>40)),11);para(PCN);};}
+    h2(ut('img.batting',{label:T.label,team:T.name}));
+    if(!T.rows.length)para(ut('stat.noPa'));else{pw(T);para(LEGEND);}
+    if(T.plays.length){h2(ut('stat.plays'),1);T.plays.forEach(p=>{const y1=y;txt('・',X0,y1+9.5,{s:13});para(p,{s:13,c:C.tx,ind:14});});y+=2;}
+    h2(ut('stat.pitching'),1);
+    if(!T.pit.length)para(ut('stat.noPitch'));else{table(PTH,T.pit,[92,40,40,32,32,32,32,32,32,32,42,42],11);para(M.pnote);
+      if(T.pc){y+=4;para(ut('stat.byInn'));table([''].concat(T.pc.inn.map((_,i)=>tf(ET.innNo,{n:i+1}))),[[ut('stat.innCount')].concat(T.pc.inn),[ut('stat.cum')].concat(T.pc.cum)],[92].concat(T.pc.inn.map(()=>40)),11);para(PCN);};}
   });});
   y+=10;
   return y;
 }
 /* 共有する画像の下に「アプリ名・URL・QRコード」の帯を付ける（FormNote の withCredit・qrMatrix と同じ作り） */
-const APP_URL='https://yatti3g-byte.github.io/TapScore/',APP_HINT='QRコードを読み取ってアプリを開く';
+const APP_URL='https://yatti3g-byte.github.io/TapScore/',APP_HINT=ut('img.appHint');
 /* QRコード生成（外部ライブラリなし）。バイトモード・誤り訂正L・バージョン1〜4（URL 78文字まで）。収まらない場合は null */
 function qrMatrix(text){
   const data=Array.from(new TextEncoder().encode(text));
@@ -2253,9 +2281,9 @@ function renderSheet(){
       '<div class="row"><button class="btn" data-act="sheet-close">'+ut('sheet.cancel')+'</button><button class="btn primary" data-act="new-ok">'+ut('new.ok')+'</button></div>';
   }else if(ui.sheet==='img'){
     const can=ui.img.file&&navigator.canShare&&navigator.canShare({files:[ui.img.file]});
-    h+='<h3>成績の画像</h3><div class="imgwrap"><img src="'+esc(ui.img.url)+'" alt="スコアボードと両チームの打撃成績・投手成績をまとめた画像"></div>'+
-      '<p class="sum">保存できないときは、画像を長押しして保存してください。</p><div class="row"><button class="btn" data-act="sheet-close">閉じる</button>'+
-      (can?'<button class="btn" data-act="img-save">端末に保存</button><button class="btn primary" data-act="img-share">LINEなどで送る</button>':'<button class="btn primary" data-act="img-save">端末に保存</button>')+'</div>';
+    h+='<h3>'+ut('img.title')+'</h3><div class="imgwrap"><img src="'+esc(ui.img.url)+'" alt="'+ut('img.alt')+'"></div>'+
+      '<p class="sum">'+ut('img.note')+'</p><div class="row"><button class="btn" data-act="sheet-close">'+ut('sheet.close')+'</button>'+
+      (can?'<button class="btn" data-act="img-save">'+ut('img.save')+'</button><button class="btn primary" data-act="img-share">'+ut('img.share')+'</button>':'<button class="btn primary" data-act="img-save">'+ut('img.save')+'</button>')+'</div>';
   }else if(ui.sheet==='imp'){
     const w=ui.impWarn||[];
     h+='<h3>'+ut('imp.title')+'</h3><p class="sum">'+ut('imp.sum')+'</p>'+
@@ -2335,9 +2363,9 @@ function renderSheet(){
       '<button class="btn" data-act="sheet-close">'+ut('sheet.cancel')+'</button>'+((e.t==='pc'&&e.i!=null)||e.t==='tb'||e.t==='bat'||e.t==='cut'?'':'<button class="btn primary" data-act="ed-save"'+((e.t==='bip'&&destConflict(e.b,e.r))||kdEditBad(d)?' disabled':'')+'>'+ut('edit.save')+'</button>')+
       '</div><button class="btn" data-act="ins-here">'+ut('edit.insertHere')+'</button><button class="link danger" data-act="ed-del">'+ut('edit.delete')+'</button>';
   }else if(ui.sheet==='share'){
-    h+='<h3>記録係を交代する・途中経過を送る</h3><p class="sum">このリンクを開いた人のスマホに、いまの記録がそのまま入ります。次の記録係に送れば続きから入力でき、途中経過を見せたい人にも送れます。送ったあとの入力は自動では届かないので、交代のたびに送り直してください。</p>'+
-      '<label class="fld" for="sh-url"><span>引き継ぎリンク</span><textarea id="sh-url" rows="3" readonly>'+esc(ui.shareUrl||'')+'</textarea></label>'+
-      '<div class="row"><button class="btn" data-act="sheet-close">閉じる</button><button class="btn'+(navigator.share?'':' primary')+'" data-act="share-copy">リンクをコピー</button>'+(navigator.share?'<button class="btn primary" data-act="share-send">LINEなどで送る</button>':'')+'</div>';
+    h+='<h3>'+ut('share.title')+'</h3><p class="sum">'+ut('share.body')+'</p>'+
+      '<label class="fld" for="sh-url"><span>'+ut('share.link')+'</span><textarea id="sh-url" rows="3" readonly>'+esc(ui.shareUrl||'')+'</textarea></label>'+
+      '<div class="row"><button class="btn" data-act="sheet-close">'+ut('sheet.close')+'</button><button class="btn'+(navigator.share?'':' primary')+'" data-act="share-copy">'+ut('share.copy')+'</button>'+(navigator.share?'<button class="btn primary" data-act="share-send">'+ut('share.send')+'</button>':'')+'</div>';
   }else if(ui.sheet==='confirm'&&ui.conf){
     h+='<h3>'+esc(ui.conf.msg)+'</h3>'+(ui.conf.alt?'<button class="btn wide" data-act="conf-alt">'+esc(ui.conf.alt)+'</button>':'')+'<div class="row"><button class="btn" data-act="'+(ui.conf.nofn?'conf-no':'sheet-close')+'">'+esc(ui.conf.no||ut('sheet.cancel'))+'</button><button class="btn primary" data-act="conf-ok">'+esc(ui.conf.yes)+'</button></div>';
   }else{s.hidden=true;s.innerHTML='';return;}
@@ -2471,34 +2499,34 @@ const acts={
     const cp=(window.DTShare&&typeof window.DTShare.copy==='function')?window.DTShare.copy(t):copyText(t);
     const w=window.open('https://line.me/R/share?text='+encodeURIComponent(t),'_blank');if(w){try{w.opener=null;}catch(e){}}
     cp.then(ok=>toast(ok
-      ?(w?'LINEを開きました（速報の文はコピー済み）':'速報の文をコピーしました。LINEに貼り付けてください')
-      :(w?'LINEを開きました。文が入っていないときは、速報の文を長押しでコピーして貼り付けてください'
-         :'速報の文をコピーできませんでした。もう一度お試しください')));},
-  'share-send'(){const S=ui.S;const data={title:S.teams[0]+' '+S.R[0]+' – '+S.R[1]+' '+S.teams[1],url:ui.shareUrl};
+      ?(w?ut('line.opened'):ut('line.copied'))
+      :(w?ut('line.openedNoCopy')
+         :ut('line.copyFail'))));},
+  'share-send'(){const S=ui.S;const data={title:ut('share.sendTitle',{away:S.teams[0],r0:S.R[0],r1:S.R[1],home:S.teams[1]}),url:ui.shareUrl};
     const failed=()=>toast((window.DTShare&&typeof window.DTShare.message==='function')
-      ?window.DTShare.message('shareFailed','ja'):'送れませんでした。もう一度お試しください。');
+      ?window.DTShare.message('shareFailed',UI_LANG):ut('share.failed'));
     if(window.DTShare&&typeof window.DTShare.share==='function'){
       window.DTShare.share(data).then(r=>{if(r==='failed'||r==='unsupported')failed();});
     }else{try{navigator.share(data).catch(e=>{if(!(e&&e.name==='AbortError'))failed();});}catch(e){failed();}}},
-  'share-copy'(){const t=$('#sh-url');const done=()=>toast('リンクをコピーしました');
+  'share-copy'(){const t=$('#sh-url');const done=()=>toast(ut('share.copied'));
     if(window.DTShare&&typeof window.DTShare.copy==='function'){
       // コピーできなかったときは、リンクの欄を選んだまま残す（長押しでコピーできるように）
-      window.DTShare.copy(ui.shareUrl,{fallbackElement:t}).then(ok=>ok?done():toast('リンクを長押ししてコピーしてください'));
+      window.DTShare.copy(ui.shareUrl,{fallbackElement:t}).then(ok=>ok?done():toast(ut('share.copyHold')));
     }else{
-      try{navigator.clipboard.writeText(ui.shareUrl).then(done,()=>{t.focus();t.select();toast('リンクを長押ししてコピーしてください');});}
-      catch(e){t.focus();t.select();toast('リンクを長押ししてコピーしてください');}}},
+      try{navigator.clipboard.writeText(ui.shareUrl).then(done,()=>{t.focus();t.select();toast(ut('share.copyHold'));});}
+      catch(e){t.focus();t.select();toast(ut('share.copyHold'));}}},
   async backup(){const r=await saveBackup();if(r)render();},
   async 'backup-legacy'(){await saveLegacyBackup();},
   'save-retry'(){if(ui.save==='ok'){toast(ut('save.ok'));return;}retryN=0;if(ui.local)saveLocal();else Object.keys(games).forEach(id=>{if(dirty[id]&&!busy[id])flush(id);});toast(ui.save==='ok'?ut('save.done'):ut('save.still'));},
   async 'save-html'(){const g=games[ui.gid];if(!g)return;
     const blob=new Blob([resultDocHTML(ui.gid,g)],{type:'text/html'});
     const name='tapscore-'+(g.date||today())+'-'+ui.gid.slice(-5)+'.html';
-    saveToast(await saveFile(blob,name),'HTMLを保存しました','保存できませんでした');},
-  async img(){toast('画像を作っています…');try{await buildImage();openSheet('img');}catch(e){toast('画像を作れませんでした');}},
-  async 'img-save'(){const r=await saveFile(ui.img.file,ui.img.name);if(r===false)toast('画像を長押しして保存してください');},
+    saveToast(await saveFile(blob,name),ut('doc.saved'),ut('doc.failed'));},
+  async img(){toast(ut('img.making'));try{await buildImage();openSheet('img');}catch(e){toast(ut('img.fail'));}},
+  async 'img-save'(){const r=await saveFile(ui.img.file,ui.img.name);if(r===false)toast(ut('img.hold'));},
   'img-share'(){const data={files:[ui.img.file],title:'TapScore'};
     const failed=()=>toast((window.DTShare&&typeof window.DTShare.message==='function')
-      ?window.DTShare.message('shareFailed','ja'):'送れませんでした。もう一度お試しください。');
+      ?window.DTShare.message('shareFailed',UI_LANG):ut('share.failed'));
     if(window.DTShare&&typeof window.DTShare.share==='function'){
       window.DTShare.share(data).then(r=>{if(r==='failed'||r==='unsupported')failed();});
     }else{try{navigator.share(data).catch(e=>{if(!(e&&e.name==='AbortError'))failed();});}catch(e){failed();}}},
@@ -2775,7 +2803,7 @@ function paCount(seq){let b=0,s=0,two=false;const q=String(seq||'').split('');
   q.slice(0,-1).forEach(c=>{if(c==='B')b++;else if(c==='C'||c==='S')s++;else if(c==='F'&&s<2)s++;if(s>=2)two=true;});
   const last=q[q.length-1];if((last==='C'||last==='S')&&s>=2)two=true;
   return {b,s,two,first:q[0]||'',n:q.length};}
-const RUNNERS={'':'走者なし','1':'一塁','2':'二塁','3':'三塁','12':'一・二塁','13':'一・三塁','23':'二・三塁','123':'満塁'};
+const RUNNERS={'':ut('runners.none'),'1':ut('runners.1'),'2':ut('runners.2'),'3':ut('runners.3'),'12':ut('runners.12'),'13':ut('runners.13'),'23':ut('runners.23'),'123':ut('runners.123')};
 // その選手の全打席（新しい試合から）
 function playerPAs(pid){const out=[];
   Object.keys(games).forEach(id=>{const LL=gameLines(id);if(!LL)return;

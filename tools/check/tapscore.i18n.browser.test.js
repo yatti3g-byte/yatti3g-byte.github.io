@@ -153,6 +153,7 @@ async function capture(page, url) {
   out.lineup = await page.evaluate(LINEUP);
   out.karte = await page.evaluate(KARTE);
   out.files = await page.evaluate(FILES);
+  out.share = await page.evaluate(SHARE);
   out.states = await page.evaluate(STATES);
   out.uiMissing = await page.evaluate(() => window.TS_UI_MISSING_STRINGS ? window.TS_UI_MISSING_STRINGS.slice() : []);
   out.engine = await page.evaluate(ENGINE_FUZZ);
@@ -182,6 +183,82 @@ const TEXTS = () => {
   const keep = [ui.recovered, ui.recoveredWhy];
   for (const why of ["missing", "broken"]) { ui.recovered = Date.UTC(2026, 4, 3, 1, 2, 3); ui.recoveredWhy = why; out.dates.push(banners()); }
   [ui.recovered, ui.recoveredWhy] = keep;
+  return out;
+};
+
+// 共有（段階3-5a）：LINE速報の文（試合中・引き分け・自チームが決まっていない）、LINEを開く操作、記録係の交代のリンク（コピー・送る）、
+// 書き出したHTMLの題、成績の画像の画面と操作、画像の帯の文字、送られてきた試合の受け取り。
+// コピー・共有・LINEを開く呼び出しは差しかえて、呼んだ順と渡した中身を記録し、main の版と同じ順であることも比べる
+const SHARE = async () => {
+  const out = { calls: [], toasts: [], sheets: [], lines: [], misc: [] };
+  const keep = Object.assign({}, ui), keepGames = JSON.stringify(games);
+  const restore = () => { Object.keys(ui).forEach(k => { if (!(k in keep)) delete ui[k]; else ui[k] = keep[k]; }); };
+  const wait = ms => new Promise(r => setTimeout(r, ms || 30));
+  const real = { toast, saveFile, buildImage, open: window.open, copy: window.DTShare && window.DTShare.copy, share: window.DTShare && window.DTShare.share,
+    canShare: navigator.canShare, nshare: navigator.share, clip: navigator.clipboard && navigator.clipboard.writeText };
+  toast = m => { out.toasts.push(String(m)); };
+  // 2つの版はテスト用のサーバーの番号（ポート）が違うので、ページの頭の部分は伏せる
+  const log = (k, v) => out.calls.push(k + ":" + String(v).split(location.origin).join("ORIGIN").slice(0, 60));
+  try {
+    const ids = Object.keys(games).sort(), id0 = ids[0], g0 = games[id0];
+    // LINE速報の文：自チームが決まっていない試合中、引き分けで終わった試合、各見本の試合の途中
+    { const g = Object.assign(JSON.parse(JSON.stringify(g0)), { rt: ["", ""], ev: g0.ev.slice(0, 25) }); out.lines.push(lineText(g, replay(g))); }
+    for (let n = 10; n < g0.ev.length; n++) { const S = replay(Object.assign({}, g0, { ev: g0.ev.slice(0, n) }));
+      if (S.R[0] === S.R[1] && S.R[0] > 0 && S.outs === 0) { const g = Object.assign({}, g0, { ev: g0.ev.slice(0, n).concat([{ t: "end", why: "time" }]) }); out.lines.push(lineText(g, replay(g))); break; } }
+    for (const id of ids) for (const n of [5, 30, 60]) { const g = Object.assign({}, games[id], { ev: games[id].ev.slice(0, n) }); out.lines.push(lineText(g, replay(g))); }
+    // LINEを開く：コピーできた／できない × LINEが開いた／開かない
+    ui.gid = id0; ui.S = replay(g0);
+    for (const ok of [true, false]) for (const opened of [true, false]) {
+      window.DTShare.copy = t => { log("copy", t); return Promise.resolve(ok); };
+      window.open = (u, tg) => { log("open", u.slice(0, 30) + "|" + tg); return opened ? {} : null; };
+      acts.line(); await wait(); }
+    window.DTShare.copy = real.copy; window.open = real.open;
+    // 記録係の交代：リンクを作って画面を出す。コピー（できた・できない・DTShare がないとき）、送る（送れない）
+    await acts.share(); out.sheets.push(document.getElementById("sheet").innerHTML.replace(/#g=[A-Za-z0-9_-]+/g, "#g=…").split(location.origin).join("ORIGIN"));
+    // 端末の共有がある端末では「LINEなどで送る」も出る
+    navigator.share = () => Promise.resolve(); renderSheet(); out.sheets.push(document.getElementById("sheet").innerHTML.replace(/#g=[A-Za-z0-9_-]+/g, "#g=…").split(location.origin).join("ORIGIN")); navigator.share = real.nshare;
+    for (const ok of [true, false]) { window.DTShare.copy = (t, o) => { log("copy", t.replace(/#g=.*/, "#g=…") + "|" + !!(o && o.fallbackElement)); return Promise.resolve(ok); }; acts["share-copy"](); await wait(); }
+    window.DTShare.copy = undefined;
+    for (const ok of [true, false]) { try { navigator.clipboard.writeText = t => { log("clip", t.replace(/#g=.*/, "#g=…")); return ok ? Promise.resolve() : Promise.reject(new Error("x")); }; } catch (e) {} acts["share-copy"](); await wait(); }
+    window.DTShare.copy = real.copy; try { navigator.clipboard.writeText = real.clip; } catch (e) {}
+    for (const r of ["failed", "shared"]) { window.DTShare.share = d => { log("share", d.title + "|" + String(d.url).replace(/#g=.*/, "#g=…")); return Promise.resolve(r); }; acts["share-send"](); await wait(); }
+    // 共有の部品の知らせの文がないとき（アプリの中の文を出す）
+    { const msg = window.DTShare.message; window.DTShare.message = undefined; window.DTShare.share = () => Promise.resolve("failed"); acts["share-send"](); await wait(); window.DTShare.message = msg; }
+    window.DTShare.share = real.share; closeSheet();
+    // 書き出したHTML：題と保存の知らせ
+    out.misc.push((resultDocHTML(id0, g0).match(/<title>[^<]*<\/title>/) || [""])[0]);
+    for (const ok of [true, false]) { saveFile = async (b, name) => { log("save", name); return ok; }; await acts["save-html"](); }
+    saveFile = real.saveFile;
+    // 成績の画像：作れない、作れた（画面）、保存できない、送れない、送れない端末の画面
+    buildImage = async () => { throw new Error("x"); }; await acts.img();
+    const file = new File(["x"], "a.png", { type: "image/png" });
+    buildImage = async () => { ui.img = { url: "blob:test", file, name: "a.png" }; }; 
+    for (const can of [true, false]) { navigator.canShare = () => can; await acts.img(); out.sheets.push(document.getElementById("sheet").innerHTML); closeSheet(); }
+    navigator.canShare = real.canShare; buildImage = real.buildImage;
+    ui.img = { url: "blob:test", file, name: "a.png" };
+    saveFile = async () => false; await acts["img-save"](); saveFile = real.saveFile;
+    window.DTShare.share = d => { log("share", d.title + "|" + (d.files || []).length); return Promise.resolve("failed"); }; acts["img-share"](); await wait(); window.DTShare.share = real.share;
+    // 画像の帯の文字（canvas に書いた文字を集める）
+    { const c = document.createElement("canvas"); c.width = 540; c.height = 100; const drawn = [], ctx = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function () { const x = ctx.apply(this, arguments); if (x && !x.__rec) { const f = x.fillText.bind(x); x.fillText = (t, ...r) => { drawn.push(String(t)); return f(t, ...r); }; x.__rec = 1; } return x; };
+      try { withCredit(c); } finally { HTMLCanvasElement.prototype.getContext = ctx; } out.misc.push(drawn); }
+    // 送られてきた試合の受け取り：新しい試合、続き、この端末の方が先、別々に進んだ（確認・両方残す）
+    restore();
+    const clean = g => ({ id: "zzrecv", g: JSON.parse(JSON.stringify(g)) });
+    receiveGame(clean(Object.assign({}, g0, { ev: g0.ev.slice(0, 20) })));
+    receiveGame(clean(Object.assign({}, g0, { ev: g0.ev.slice(0, 30) })));
+    receiveGame(clean(Object.assign({}, g0, { ev: g0.ev.slice(0, 10) })));
+    receiveGame(clean(Object.assign({}, g0, { ev: g0.ev.slice(0, 25).concat([{ t: "cut" }]) })));
+    if (ui.conf) { out.toasts.push("確認:" + ui.conf.msg + "|" + ui.conf.yes + "|" + ui.conf.no + "|" + ui.conf.alt); ui.conf.altfn(); } closeSheet();
+    // リンクから受け取る：読めないリンク、中身が正しくないリンク
+    for (const h of ["#g=abc", "#g=" + await pack({ x: 1 })]) { history.replaceState(history.state, "", location.pathname + h); await importFromHash(); }
+  } finally {
+    toast = real.toast; saveFile = real.saveFile; buildImage = real.buildImage; window.open = real.open;
+    if (window.DTShare) { window.DTShare.copy = real.copy; window.DTShare.share = real.share; }
+    navigator.canShare = real.canShare; navigator.share = real.nshare; try { navigator.clipboard.writeText = real.clip; } catch (e) {}
+    Object.keys(games).forEach(k => delete games[k]); Object.assign(games, JSON.parse(keepGames)); restore(); closeSheet();
+    history.replaceState(history.state, "", location.pathname);
+  }
   return out;
 };
 
