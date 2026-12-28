@@ -155,6 +155,7 @@ async function capture(page, url) {
   out.files = await page.evaluate(FILES);
   out.share = await page.evaluate(SHARE);
   out.consult = await page.evaluate(CONSULT);
+  out.consultGame = await page.evaluate(CONSULT_GAME);
   out.states = await page.evaluate(STATES);
   out.uiMissing = await page.evaluate(() => window.TS_UI_MISSING_STRINGS ? window.TS_UI_MISSING_STRINGS.slice() : []);
   out.engine = await page.evaluate(ENGINE_FUZZ);
@@ -184,6 +185,58 @@ const TEXTS = () => {
   const keep = [ui.recovered, ui.recoveredWhy];
   for (const why of ["missing", "broken"]) { ui.recovered = Date.UTC(2026, 4, 3, 1, 2, 3); ui.recoveredWhy = why; out.dates.push(banners()); }
   [ui.recovered, ui.recoveredWhy] = keep;
+  return out;
+};
+
+// 試合とチームのAI相談（段階3-5c）：試合すべて × 質問すべて × 名前を伏せる／伏せない × 前提あり・なし × 自分で書く質問が空、
+// 自チームの印がない試合、試合とチームの相談の入れもの（画面）。見本の試合にない場面（引き分け・野選や振り逃げでの出塁・暴投などの進塁・
+// 規定の回の前に終わった試合・打席以外の得点・回の「x」・名簿外の選手・試合のないチーム）は、replay と gameLines の結果を
+// テストの中だけ書き足して作る（main の版にも同じ書き足しをするので、並べ比べられる）
+const CONSULT_GAME = async () => {
+  const out = { game: [], team: [], boxes: [] };
+  const real = { replay, gameLines }, keepGames = JSON.stringify(games), keepPv = ui.pv, keepCq = ui.cq;
+  let tweakS = null, tweakL = null;
+  replay = function (g) { const S = real.replay.apply(this, arguments); return tweakS ? tweakS(structuredClone(S), g) : S; };
+  gameLines = function (id) { const v = real.gameLines.apply(this, arguments); return v && tweakL ? tweakL(structuredClone(v), id) : v; };
+  const opts = [{ hide: true, feel: "" }, { hide: false, feel: "ベンチの印象" }];
+  try {
+    const ids = Object.keys(games).sort().filter(id => (games[id].ev || []).length);
+    const all = id => { for (const q of GQ.map(x => x.k)) for (const o of opts) out.game.push(gameConsultText(id, Object.assign({ q, free: "" }, o))); };
+    ids.forEach(all);
+    // 自チームの印がない試合
+    const nid = "zkcg1"; games[nid] = Object.assign(JSON.parse(JSON.stringify(games[ids[0]])), { rt: [], sample: false }); all(nid);
+    // 見本にない場面を書き足す
+    tweakS = (S, g) => {
+      S.R[1] = S.R[0]; S.hasPitch = false; S.ended = true; S.line[1].push(null);
+      [0, 1].forEach(t => {
+        Object.assign(S.how[t], { hit: 1, walk: 1, hbp: 1, error: 1, fc: 1, out: 1, sac: 1, strikeout: 1, other: 1, zz: 1 });
+        Object.assign(S.adv[t], { SB: 1, WP: 1, PB: 1, BK: 1, ADV: 1, CS: 1, PO: 1 });
+        const b = [...S.bst[t].values()][0]; if (b) { b.sh = 1; b.sf = 1; }
+        const pa = S.log.find(e => e.k === "pa" && e.half === t);
+        if (pa) S.log.push(Object.assign({}, pa, { res: "FC", runs: 0 }), Object.assign({}, pa, { res: "", text: ET.kindText.kd, runs: 0 }), { k: "run", half: t, inn: pa.inn, who: "", text: "テスト", runs: 1, sc: "1-0" });
+      });
+      return S; };
+    for (const id of ids.slice(0, 2).concat([nid])) for (const q of GQ.map(x => x.k)) for (const o of opts) {
+      const g = games[id], keepInn = g.inn; g.inn = 12; out.game.push(gameConsultText(id, Object.assign({ q, free: "" }, o))); g.inn = keepInn; }
+    tweakS = null; delete games[nid];
+    // チーム：質問すべて、区分つき、引き分け・途中・名簿外の選手、試合のないチーム
+    const teams = []; CLUBS.forEach(c => c.teams.forEach(t => teams.push(t)));
+    const teamAll = () => { for (const team of teams) for (const q of TQ.map(x => x.k)) for (const o of opts) out.team.push(teamConsultText(team.id, Object.assign({ q, free: "" }, o))); };
+    ui.pv = Object.assign({}, keepPv || {}, { sq: "" }); teamAll();
+    ui.pv = Object.assign({}, keepPv || {}, { sq: "A" }); for (const team of teams) out.team.push(teamConsultText(team.id, { q: "wl", hide: true }));
+    ui.pv = Object.assign({}, keepPv || {}, { sq: "" });
+    let n = 0; tweakL = v => { v.forEach(L => { const k = n++ % 3; if (k === 0) L.win = "D"; else if (k === 1) L.win = null; (L.bat || []).slice(0, 1).forEach(b => { b.pid = ""; b.name = "名簿にない人"; }); }); return v; };
+    teamAll();
+    tweakL = () => []; for (const team of teams) out.team.push(teamConsultText(team.id, { q: "wl", hide: true }));
+    tweakL = null;
+    // 相談の入れもの（画面）
+    for (const id of ids.slice(0, 2)) for (const q of ["free", "turn"]) { ui.cq = { scope: "game", key: id, q, free: "", feel: "", hide: true, edited: null }; ui.cqCache = null; out.boxes.push(gameConsultHTML(id)); }
+    for (const team of teams) { ui.cq = { scope: "team", key: team.id, q: "free", free: "", feel: "", hide: false, edited: null }; ui.cqCache = null; out.boxes.push(teamConsultHTML(team.id)); }
+  } finally {
+    replay = real.replay; gameLines = real.gameLines;
+    Object.keys(games).forEach(k => delete games[k]); Object.assign(games, JSON.parse(keepGames));
+    ui.pv = keepPv; ui.cq = keepCq; ui.cqCache = null; if (typeof LC === "object") Object.keys(LC).forEach(k => delete LC[k]);
+  }
   return out;
 };
 
