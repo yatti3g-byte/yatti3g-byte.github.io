@@ -83,6 +83,7 @@ async function capture(page, url) {
   out.record = await page.evaluate(RECORD);
   out.sheets = await page.evaluate(SHEETS);
   out.lineup = await page.evaluate(LINEUP);
+  out.karte = await page.evaluate(KARTE);
   out.states = await page.evaluate(STATES);
   out.uiMissing = await page.evaluate(() => window.TS_UI_MISSING_STRINGS ? window.TS_UI_MISSING_STRINGS.slice() : []);
   out.engine = await page.evaluate(ENGINE_FUZZ);
@@ -112,6 +113,90 @@ const TEXTS = () => {
   const keep = [ui.recovered, ui.recoveredWhy];
   for (const why of ["missing", "broken"]) { ui.recovered = Date.UTC(2026, 4, 3, 1, 2, 3); ui.recoveredWhy = why; out.dates.push(banners()); }
   [ui.recovered, ui.recoveredWhy] = keep;
+  return out;
+};
+
+// 成績のタブと選手カルテ（段階3-3）：成績のタブの端の場面（打席・投球がまだない、勝敗を手で直した、試合のあとの控えの知らせ、
+// 名簿のチームを選んでいない試合、名簿にない名前）、選手一覧（クラブが複数・チームの区分・退団・課題あり・名簿なし・チームを選んでいない試合）、
+// 選手ひとりの画面（全員 × 推移の指標のすべて、課題の書きかけ・これまでの課題・背番号の移り変わり・呼び名・退団・閲覧だけ・区分で絞る）と、課題の保存の知らせ
+const KARTE = () => {
+  const out = { stats: [], list: [], detail: [], toasts: [] };
+  const keep = Object.assign({}, ui), keepClubs = JSON.stringify(CLUBS), before = new Set(Object.keys(games));
+  const restore = () => { Object.keys(ui).forEach(k => { if (!(k in keep)) delete ui[k]; else ui[k] = keep[k]; }); };
+  const resetClubs = () => { CLUBS.length = 0; CLUBS.push(...JSON.parse(keepClubs)); ROSTER_V++; };
+  const realToast = toast, realSaveRoster = saveRoster;
+  toast = m => { out.toasts.push(String(m)); };
+  const ids = Object.keys(games).sort().filter(id => games[id].sample && (games[id].ev || []).length), src = games[ids[0]];
+  const team = (CLUBS.find(c => c.teams[0] && c.teams[0].id === ((src.rt || [])[0] || "")) || CLUBS[0]).teams[0];
+  const stat = (g, t) => { ui.gid = g.__id; ui.tab = "stats"; ui.statTeam = t || 0; const S = replay(g); ui.S = S; return statsTab(g, S); };
+  const add = (id, extra) => { games[id] = Object.assign(JSON.parse(JSON.stringify(src)), extra || {}); games[id].__id = id; return games[id]; };
+  const list = () => { ui.gid = null; ui.view = "players"; ui.pv = Object.assign({ team: team.id, pid: null, edit: false, sq: "" }, ui.pvx || {}); return viewPlayers(); };
+  const detail = (pid, extra) => { ui.gid = null; ui.view = "players"; ui.pv = Object.assign({ team: team.id, pid, edit: false, sq: "" }, extra || {}); return viewPlayers(); };
+  try {
+    // 成績のタブ
+    for (const id of ids) for (const t of [0, 1]) { games[id].__id = id; out.stats.push(stat(games[id], t)); delete games[id].__id; }
+    out.stats.push(stat(add("zk0", { ev: [], sample: false })));
+    { const g = add("zk1", { sample: false, upd: Date.now() + 1000 }); ui.local = true; out.stats.push(stat(g)); restore(); }
+    { const g = add("zk2", { sample: false, decFix: { W: "", L: "", S: "", H: [] } }); out.stats.push(stat(g)); }
+    { const g = add("zk3", { sample: false, rt: ["", ""] }); out.stats.push(stat(g)); }
+    { const g = add("zk4", { sample: false }); g.lu[0][0].n = "名簿にない人"; delete g.lu[0][0].pid; out.stats.push(stat(g)); }
+    ui.gid = "zk3"; acts["k-setrt"](); restore();
+    Object.keys(games).forEach(id => { if (!before.has(id)) delete games[id]; });
+    // 選手一覧
+    out.list.push(list());
+    { const c = CLUBS.find(c => c.teams[0] === team) || CLUBS[0];
+      c.squads = ["Aチーム", "Bチーム"]; c.teams[0].players[1].left = true; c.teams[0].players[2].goal = "課題"; ROSTER_V++;
+      const own = JSON.parse(JSON.stringify(c)); own.sample = false; own.id = "zkc"; own.clubName = "自分のクラブ"; own.teams[0].id = "zkt"; CLUBS.push(own); ROSTER_V++;
+      out.list.push(list());
+      ui.pvx = { sq: "Aチーム" }; out.list.push(list()); ui.pvx = null;
+      add("zk5", { sample: false, rt: ["", ""] }); out.list.push(list()); delete games.zk5;
+      ui.pvx = { team: "zkt" }; out.list.push(list()); ui.pvx = null;
+      resetClubs(); }
+    CLUBS.length = 0; ROSTER_V++; out.list.push(list()); resetClubs(); restore();
+    // 選手ひとり：全員 × 推移の指標
+    const TRBK = TRB.map(m => m.k), TRPK = TRP.map(m => m.k);
+    team.players.filter(p => p.name).forEach((p, n) => {
+      for (let i = 0; i < Math.max(TRBK.length, TRPK.length); i++) { ui.trB = TRBK[i % TRBK.length]; ui.trP = TRPK[i % TRPK.length]; ui.trBi = ui.trPi = null; out.detail.push(detail(p.id)); }
+      ui.trBi = 0; ui.trPi = 0; out.detail.push(detail(p.id)); restore();
+    });
+    // 課題（書きかけ・これまで・取り組み中）、呼び名・退団、背番号の移り変わり、閲覧だけ、区分で絞る
+    { const c = CLUBS.find(c => c.teams[0] === team) || CLUBS[0], P = c.teams[0].players.filter(p => p.name);
+      // 見本の試合の打順にいる選手（背番号の移り変わりを作れるように）
+      const inLu = new Set([].concat(...(src.lu || []).map(L => (L || []).map(r => r && rp(r.pid))))), q = P.find(x => inLu.has(x.id)) || P[0];
+      q.goal = "いまの課題"; q.gupd = 1778000000000; q.goalLog = [{ text: "前の課題", from: 1770000000000, to: 1775000000000 }]; q.nick = "呼び名"; q.left = true; ROSTER_V++;
+      out.detail.push(detail(q.id), detail(q.id, { edit: true }), detail(q.id, { edit: true, draft: "書きかけ" }));
+      ui.canWrite = false; out.detail.push(detail(q.id)); restore();
+      q.goal = ""; q.goalLog = []; q.gupd = 0; ROSTER_V++; out.detail.push(detail(q.id), detail(q.id, { edit: true }));
+      c.squads = ["Aチーム"]; ROSTER_V++; out.detail.push(detail(q.id, { sq: "Aチーム" }));
+      // 自分のクラブ（サンプルでない）なら、FormNote へのリンクが出る
+      c.sample = false; ROSTER_V++; out.detail.push(detail(q.id)); c.sample = true; ROSTER_V++;
+      // 背番号の移り変わり（後の日付の試合で番号を変える）
+      // 7番だった時期（1試合）と、99番になった時期（2試合）
+      [["zk6a", "2098-01-01", "7"], ["zk6b", "2099-01-01", "99"], ["zk6c", "2099-06-01", "99"]].forEach(([id, date, no]) => {
+        const g = add(id, { sample: false, date }); delete g.__id; [0, 1].forEach(x => (g.lu[x] || []).forEach(r => { if (r && rp(r.pid) === q.id) r.no = no; })); });
+      PRC = null; out.detail.push(detail(q.id)); ["zk6a", "zk6b", "zk6c"].forEach(id => delete games[id]); PRC = null;
+      // 試合が1つだけの選手（推移は2試合から）：ほかの試合を一時的に外す
+      const saved = {}; ids.slice(1).forEach(id => { saved[id] = games[id]; delete games[id]; }); PRC = null;
+      P.forEach(x => out.detail.push(detail(x.id))); Object.assign(games, saved); PRC = null;
+      // 打席の結果だけの試合（球数がない）・勝敗の印
+      const h = add("zk7", { sample: false, mode: "pa", date: "2099-02-01" }); delete h.__id;
+      h.ev = h.ev.filter(e => e.t !== "p" && e.t !== "hbp").map(e => { const o = Object.assign({}, e); if (o.t === "bip") o.q = 1; delete o.pk; return o; }); PRC = null;
+      P.forEach(x => out.detail.push(detail(x.id))); delete games.zk7; PRC = null;
+      // 引き分けの試合（同点の所で打ち切る）
+      for (let n = 10; n < src.ev.length; n++) { const S = replay(Object.assign({}, src, { ev: src.ev.slice(0, n) }));
+        if (S.R[0] === S.R[1] && S.R[0] > 0 && S.outs === 0) { const d = add("zk8", { sample: false, date: "2099-03-01", ev: src.ev.slice(0, n).concat([{ t: "end", why: "time" }]) }); delete d.__id; break; } }
+      PRC = null; P.forEach(x => out.detail.push(detail(x.id))); delete games.zk8; PRC = null;
+      resetClubs(); restore(); }
+    // 課題の保存（新しく・書きかえ・終える・保存できない）
+    { const c = CLUBS.find(c => c.teams[0] === team) || CLUBS[0], q = c.teams[0].players.filter(p => p.name)[3];
+      const save = v => { ui.gid = null; ui.view = "players"; ui.pv = { team: team.id, pid: q.id, edit: true, sq: "" }; render(); const t = document.getElementById("p-goal"); t.value = v; acts["p-goal-save"](); };
+      save("一つ目"); save("二つ目"); save("");
+      saveRoster = () => false; save("保存できない"); saveRoster = realSaveRoster;
+      resetClubs(); restore(); }
+  } finally {
+    toast = realToast; saveRoster = realSaveRoster; Object.keys(games).forEach(id => { if (!before.has(id)) delete games[id]; else delete games[id].__id; });
+    resetClubs(); restore(); PRC = null; ui.pv = keep.pv; ui.view = keep.view; ui.gid = keep.gid;
+  }
   return out;
 };
 
