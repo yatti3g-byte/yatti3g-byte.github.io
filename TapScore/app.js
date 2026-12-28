@@ -804,7 +804,165 @@ const UI_STRINGS={
     'cq.t.hPit':'## 投手ごと','cq.t.pitHead':'投手 | 試合 | 投球回 | 球数 | 被安打 | 四死球 | 三振 | 失点 | 自責点 | 防御率 | 勝敗','cq.t.era':'{v}（{n}回換算）','cq.t.wl':'{w}勝{l}敗',
     'cq.t.hAvg':'## 勝ち・負けの1試合平均','cq.t.avg':'- {label}（{n}試合）：得点{r} 失点{ra} 安打{h} 失策{e} 与四死球{bb} 打線の三振{k}',
     'cq.t.intro':'質問とこのチームの全試合の記録（試合ごとの結果・回ごとの得失点・場面別の打撃・選手ごと・投手ごと）をまとめた相談用の文章を作ります。',
-    'cq.t.note':'渡すのは、このチームの試合の記録と、チーム名・相手チーム名です。打席ごとの細かい経過は入れず、集計だけを渡します。','cq.t.ph':'例：後攻の試合で負けが多いのはなぜ？'
+    'cq.t.note':'渡すのは、このチームの試合の記録と、チーム名・相手チーム名です。打席ごとの細かい経過は入れず、集計だけを渡します。','cq.t.ph':'例：後攻の試合で負けが多いのはなぜ？',
+    // チュートリアル（tour.<種類>.<手順の番号>.t＝見出し・b＝説明）
+    'tour.view.t':'記録画面の見方',
+    'tour.view.d':'点数・場面・入力ボタン・経過・成績の見方',
+    'tour.view.1.t':'点数',
+    'tour.view.1.b':'両チームの点数です。左が先攻、右が後攻。いま攻撃しているチームの名前に色がつきます。',
+    'tour.view.2.t':'4つの画面',
+    'tour.view.2.b':'「記録」で入力、「経過」で打席ごとの記録、「成績」で打撃・投手成績、「打順」で打順と選手交代を見ます。',
+    'tour.view.3.t':'グラウンド',
+    'tour.view.3.b':'白い丸が守っている選手、黒い丸の数字が打者の打順です。走者が出ると塁の上に打順の数字が出ます。走者を指で動かすと、盗塁や進塁を入れられます。',
+    'tour.view.4.t':'いまの場面',
+    'tour.view.4.b':'何回の表か裏か、ボール・ストライク・アウトのランプ、打者の名前、投手の名前と球数（その回の球数）がわかります。',
+    'tour.view.5.t':'直前の記録',
+    'tour.view.5.b':'いま入れた記録が出ます。間違えたら「直す」。右はしの「保存済み」は、この端末に保存できている印です。',
+    'tour.view.6.t':'入力ボタン',
+    'tour.view.6.b':'1球ごとに押します。打ったら「打った」→結果→打球の方向の野手。「その他」から、打席の結果だけを入れる簡単な入力にも切りかえられます。',
+    'tour.view.7.t':'経過',
+    'tour.view.7.b':'打席ごとの結果と、走者の動き、点が入った場面が新しい順に並びます。記録を押すと、あとから訂正できます。',
+    'tour.view.8.t':'スコアボード',
+    'tour.view.8.b':'回ごとの点数と、計（合計点）・安（安打）・失（失策）です。',
+    'tour.view.9.t':'打撃成績',
+    'tour.view.9.b':'選手ごとの打席の結果と、打数・安打・打点などです。下に投手成績や打球の方向も続きます。',
+    'tour.view.10.t':'打順',
+    'tour.view.10.b':'背番号・名前・守備位置です。試合中の代打・守備交代・投手交代も、ここ（または記録画面の「選手交代」）で入れます。',
+    'tour.view.11.t':'見方は以上です',
+    'tour.view.11.b':'このサンプル試合は自由にさわって大丈夫です。トップ画面の「サンプルの試合と名簿を消す」でまとめて消せます。',
+    'tour.prep.t':'試合の準備',
+    'tour.prep.d':'名簿の登録から、打順を入れて始めるまで',
+    'tour.prep.1.t':'名簿を登録する',
+    'tour.prep.1.b':'最初に、自チームの選手（背番号・名前）を名簿に登録します。表計算ソフトで作ったCSVも読み込めます。',
+    'tour.prep.2.t':'選手の一覧',
+    'tour.prep.2.b':'選手はクラブで1つの名簿です。Aチーム・Bチームなどは上の「チーム」に足しておき、試合ごとに選びます。背番号は大会で変わったら、打順で新しい番号を入れると名簿も合わせられます。',
+    'tour.prep.3.t':'新しい試合',
+    'tour.prep.3.b':'「新しい試合を始める」で試合を作ります。自チームは前回のチームが入っているので、相手チーム名を入れるだけで始められます。',
+    'tour.prep.4.t':'名簿とチームを選ぶ',
+    'tour.prep.4.b':'自チームの側で名簿（クラブ）を選び、Aチーム・Bチームなどの区分があれば選びます。選手はクラブで1つの名簿なので、どのチームで出ても同じ選手の成績にまとまります。',
+    'tour.prep.5.t':'打順を入れる',
+    'tour.prep.5.b':'候補の名前を押した順に、1番から入ります。背番号を打っても入ります。同じチームの前の試合があれば「前回の打順を入れる」も使えます。',
+    'tour.prep.6.t':'準備は以上です',
+    'tour.prep.6.b':'打順を保存したら「記録」タブで先攻・後攻を選んで、記録を始めます。',
+    'tour.karte.t':'選手カルテ',
+    'tour.karte.d':'選手ごとの通算成績・試合ごとの記録・今の課題',
+    'tour.karte.1.t':'選手カルテ',
+    'tour.karte.1.b':'名簿の選手ごとに、全試合の成績が貯まります。試合の「打順」で名簿のチームを選んだ試合が入ります。',
+    'tour.karte.2.t':'選手の一覧',
+    'tour.karte.2.b':'背番号・名前・出場試合数・打率と、課題があるかがわかります。押すと、その選手のページを開きます。',
+    'tour.karte.3.t':'通算の成績',
+    'tour.karte.3.b':'打率・出塁率・OPSなどの通算と、直近5試合の打率です。直近の打率には打数も出ます。少ない打数の差は偶然のこともあります。',
+    'tour.karte.4.t':'成長の推移',
+    'tour.karte.4.b':'試合ごとの点と、直近3試合をまとめた線で、出塁率・三振率・空振り率などの変化を見ます。点を押すと、その試合の値と打席数が出ます。',
+    'tour.karte.5.t':'今の課題',
+    'tour.karte.5.b':'次に取り組むことを書いておけます。書きかえても前の課題は期間といっしょに残り、推移のグラフに取り組み始めた日の縦線が出ます。',
+    'tour.karte.6.t':'試合ごとの記録',
+    'tour.karte.6.b':'日付・相手・成績・打席の内容です。行を押すと、その試合を開きます。',
+    'tour.karte.7.t':'試合のあとのふりかえり',
+    'tour.karte.7.b':'試合が終わると、成績タブの上に選手ごとの今日の成績が出ます。「カルテ」でその選手のページへ移れます。',
+    'tour.karte.8.t':'選手カルテは以上です',
+    'tour.karte.8.b':'退団・卒団した選手も、成績は残って一覧の下に出ます。',
+    'tour.ai.t':'AIに相談',
+    'tour.ai.d':'選手・試合・チームの記録をAIアプリに渡して相談する',
+    'tour.ai.1.t':'質問を選ぶ',
+    'tour.ai.1.b':'選手カルテの下の「AIに相談」で、聞きたいことを選びます。「自分で書く」もできます。',
+    'tour.ai.2.t':'質問文を確かめる',
+    'tour.ai.2.b':'質問・AIへの指示・この選手の記録が入っています。数字はこのアプリが計算したものなので、AIの答えにも根拠の打席が付きます。直してから送ることもできます。',
+    'tour.ai.3.t':'名前を伏せてAIへ',
+    'tour.ai.3.b':'名前は初めから「選手A」に置きかえてあります。「質問文をコピーして、AIアプリに送る」を押すと、ChatGPTなどに送れます。',
+    'tour.ai.4.t':'試合について相談',
+    'tour.ai.4.b':'試合の成績タブでは、試合を左右した要因（得点・失点の構造）・相手投手の攻略・投手交代のタイミングを相談できます。',
+    'tour.ai.5.t':'チームについて相談',
+    'tour.ai.5.b':'選手カルテの一覧のいちばん下では、勝ち試合と負け試合の違い・打順・得点と失点のパターン・練習の優先順位を相談できます。',
+    'tour.ai.6.t':'AIに相談は以上です',
+    'tour.ai.6.b':'試合の記録が多いほど、AIの答えの根拠が増えます。打席が少ないうちは「まだ判断できない」と答えるように指示しています。',
+    'tour.demo.t':'1分体験',
+    'tour.demo.d':'サンプルの選手で、記録からAI相談まで',
+    'tour.demo.1.t':'選手カルテ',
+    'tour.demo.1.b':'試合を記録すると、自動でできます。打率は.250。',
+    'tour.demo.2.t':'でも、中身は伸びている',
+    'tour.demo.2.b':'課題を始めた日（縦線）から、出塁率が上がっています。',
+    'tour.demo.3.t':'質問を選ぶ',
+    'tour.demo.3.b':'質問を選ぶだけ。数字はアプリがまとめます。',
+    'tour.demo.4.t':'AIに聞いてみる',
+    'tour.demo.4.b':'ボタン1つで、AIアプリに質問文が入ります。',
+    'tour.demo.4.al':'AIアプリに送る',
+    'tour.input.t':'記録の入力',
+    'tour.input.d':'1球ずつの入れ方・打ったとき・訂正（実際に押しながら）',
+    'tour.input.1.t':'1球ずつ押す',
+    'tour.input.1.b':'投手が1球投げるたびに押します。「ボール」を押してみましょう。',
+    'tour.input.2.t':'ストライクは3つ',
+    'tour.input.2.b':'見逃し・空振り・ファウルを分けて押します。どれか押してみましょう。',
+    'tour.input.3.t':'打ったら「打った」',
+    'tour.input.3.b':'打球が前に飛んだら「打った」。押してみましょう。',
+    'tour.input.4.t':'結果を選ぶ',
+    'tour.input.4.b':'よく使う結果は下の大きいボタンです。「ゴロ」を押してみましょう。',
+    'tour.input.5.t':'打球の方向',
+    'tour.input.5.b':'打球を捕った野手を押します。走者がいれば、行き先を確かめて記録します。',
+    'tour.input.6.t':'間違えたら',
+    'tour.input.6.b':'いま入れた記録がここに出ます。「直す」で訂正、「↩ 取り消し」で1つ前に戻せます。',
+    'tour.input.7.t':'盗塁・進塁',
+    'tour.input.7.b':'走者を指で次の塁へ動かすか、「盗塁・進塁」で入れます。',
+    'tour.input.8.t':'もっと簡単に',
+    'tour.input.8.b':'「その他」から、打席の結果だけを入れる方法にも切りかえられます。',
+    'tour.input.9.t':'入力は以上です',
+    'tour.input.9.b':'このサンプル試合は、自由に入力して大丈夫です。',
+    'tour.subs.t':'選手交代',
+    'tour.subs.d':'代打・代走・守備交代・投手交代の入れ方',
+    'tour.subs.1.t':'選手交代はここから',
+    'tour.subs.1.b':'代打・代走・守備交代・投手交代は、記録画面の「選手交代」から入れます。',
+    'tour.subs.2.t':'交代するチーム',
+    'tour.subs.2.b':'交代するチームを選びます。はじめは守っているチームが選ばれています。',
+    'tour.subs.3.t':'名前と守備位置を書きかえる',
+    'tour.subs.3.b':'代打・代走は、その打順の名前を新しい選手に書きかえます。守備位置を選ぶと、その位置にいた選手と入れかわります。',
+    'tour.subs.4.t':'投手交代',
+    'tour.subs.4.b':'控えの投手に代えるときは、投手の打順の名前を書きかえます。野手と入れかえるときは、その選手の守備位置を「投」にします。',
+    'tour.subs.5.t':'交代を記録',
+    'tour.subs.5.b':'まとめて入れたら「交代を記録」。経過に交代として残り、成績も交代の前と後で分かれます。',
+    'tour.subs.6.t':'選手交代は以上です',
+    'tour.subs.6.b':'間違えたときは、経過の交代の記録を押すと直せます。',
+    'tour.after.t':'試合が終わったら',
+    'tour.after.d':'試合の終え方・成績を送る・AIに相談・控えファイル',
+    'tour.after.1.t':'試合を終える',
+    'tour.after.1.b':'コールドや時間切れのときは、「その他」→「試合を終了する」で理由を選びます。あとで取り消して再開もできます。',
+    'tour.after.2.t':'LINE速報',
+    'tour.after.2.b':'スコアと、自チームの得点の入ったプレーを、文が入った状態でLINEに送れます。試合中もいつでも使えます。',
+    'tour.after.3.t':'成績を画像で送る',
+    'tour.after.3.b':'スコアと打撃・投手成績が1枚の画像になります。LINEなどで保護者に送れます。',
+    'tour.after.4.t':'試合をAIに相談',
+    'tour.after.4.b':'勝ち負けを分けた要因、先頭打者や四球からの失点、投手交代のタイミングを相談できます。',
+    'tour.after.5.t':'控えファイルを作る',
+    'tour.after.5.b':'記録はスマホに自動で保存されています。ときどき控えファイルを作っておけば、スマホをなくしても戻せます。',
+    'tour.after.6.t':'試合のあとは以上です',
+    'tour.after.6.b':'次の試合は「新しい試合を始める」から。自チームと打順は前の試合から入れられます。',
+    'tour.seen':'見た',
+    'tour.min':'（約{n}分）',
+    'tour.step':'{title}　{i} / {n}',
+    'tour.close':'閉じる',
+    'tour.end':'終わる',
+    'tour.prev':'戻る',
+    'tour.skip':'とばす',
+    'tour.next':'次へ',
+    'tour.sheetTitle':'チュートリアル',
+    'tour.sheetSum':'サンプルの試合と名簿を使って案内します（ないときは自動で入れます。トップ画面の「サンプルの試合と名簿を消す」でまとめて消せます）。',
+    'boot.missing':'保存データが見つからなかったため、自動の控えから戻しました',
+    'boot.broken':'保存データが壊れていたため、自動の控えから戻しました',
+    'sample.demoFail':'サンプルを入れられませんでした',
+    'img.bullet':'・',
+    'sample.players':'大西,森田,川村,石原,杉山,久保,野村,松井,北川,岡本,吉川,前田',
+    'sample.oppPlayers':'三浦,小野,原田,竹内,金子,和田,中山,上野,柴田',
+    'sample.oppRelief':'藤井,西村',
+    'sample.team':'サンプルベアーズ',
+    'sample.opp1':'サンプルホークス',
+    'sample.opp2':'サンプルイーグルス',
+    'sample.opp3':'サンプルライオンズ',
+    'sample.liveName':'サンプル（途中）',
+    'sample.doneName':'サンプル（終了）',
+    'sample.storyName':'サンプル 第{n}戦',
+    'sample.goal':'追い込まれたら、バットを短く持ってコンパクトに振る',
+    'story.insight':'課題に取り組む前の{pre}打席と後の{post}打席で、打率は{a0}→{a1}{same}。でも、追い込まれてからの三振は{k0}/{t0}打席→{k1}/{t1}打席、1打席の球数は{p0}→{p1}球。',
+    'story.same':'と同じ',
+    'story.near':'とほぼ同じ'
   }
 };
 // 表示の言語：ページの lang（言葉の表 ENGINE_LANG と同じ決め方）。ほかの言語の表がまだないときは日本語
@@ -1120,7 +1278,7 @@ async function boot(){
   if(!db){ui.local=true;loadLocal();ui.save='ok';if(stampAll().length)saveLocal();
     // 一度開いたら電波がなくても開き直せるように（https の公開ページだけ。claude.ai のアーティファクトでは使えない）
     try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!(window.claude&&window.claude.use))navigator.serviceWorker.register('/TapScore/sw.js',{scope:'/TapScore/'}).catch(()=>{});}catch(e){}try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().then(v=>{ui.persist=v;}).catch(()=>{});}catch(e){}
-    if(ui.recovered>0)toast(ui.recoveredWhy==='missing'?'保存データが見つからなかったため、自動の控えから戻しました':'保存データが壊れていたため、自動の控えから戻しました');ui.loading=false;render();importFromHash();window.addEventListener('hashchange',importFromHash);return;}
+    if(ui.recovered>0)toast(ui.recoveredWhy==='missing'?ut('boot.missing'):ut('boot.broken'));ui.loading=false;render();importFromHash();window.addEventListener('hashchange',importFromHash);return;}
   store.db=db;
   const timer=setTimeout(()=>{ui.stale=true;ui.loading=false;softRender();},10000);
   db.collection('games').onSnapshot(snap=>{
@@ -1227,9 +1385,11 @@ function applyEdit(ev,msg){
   ui.editBackup={gid:ui.gid,ev:g.ev};g.ev=ev;g.upd=Date.now();ui.redo=[];closeSheet();save(ui.gid);toast(msg);render();
 }
 // サンプルは自分の名簿と別のクラブ（sample）として入れ、サンプルだけまとめて消せる
-const SAMPLE_PL=[['8','大西'],['6','森田'],['4','川村'],['3','石原'],['5','杉山'],['7','久保'],['9','野村'],['2','松井'],['1','北川'],['10','岡本'],['11','吉川'],['12','前田']];
+// サンプルの名前（表から。保存したサンプルには、入れたときの言語の名前が残る）
+const SPN=ut('sample.players').split(','),SPO=ut('sample.oppPlayers').split(','),SPR=ut('sample.oppRelief').split(',');
+const SAMPLE_PL=['8','6','4','3','5','7','9','2','1','10','11','12'].map((no,i)=>[no,SPN[i]]);
 function sampleTeam(){let c=CLUBS.find(x=>x.sample);
-  if(!c){const L=normClubs({clubs:clubsOut(CLUBS)});c=normClub({clubName:'サンプルベアーズ',sample:true,teams:[{id:uid('t'),name:'',players:SAMPLE_PL.map(x=>({number:x[0],name:x[1]}))}]},uid('c'));
+  if(!c){const L=normClubs({clubs:clubsOut(CLUBS)});c=normClub({clubName:ut('sample.team'),sample:true,teams:[{id:uid('t'),name:'',players:SAMPLE_PL.map(x=>({number:x[0],name:x[1]}))}]},uid('c'));
     L.push(c);if(!saveRoster(L))return '';c=CLUBS.find(x=>x.sample);}
   return c&&c.teams[0]?c.teams[0].id:'';}
 function sampleCount(){return Object.keys(games).filter(id=>games[id]&&games[id].sample).length+(CLUBS.some(c=>c.sample)?1:0);}
@@ -1237,11 +1397,11 @@ function makeSample(done,o){o=o||{};
   let seed=o.seed||(done?SAMPLE_SEED[1]:SAMPLE_SEED[0]);const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};
   const pick=w=>{let r=rnd()*w.reduce((a,b)=>a+b[1],0);for(const x of w){if((r-=x[1])<0)return x[0];}return w[0][0];};
   const pos=[8,6,4,3,5,7,9,2,1],mk=a=>a.map((n,i)=>({n,p:pos[i]}));
-  const g={name:o.name||(done?'サンプル（終了）':'サンプル（途中）'),date:today(),inn:7,teams:['サンプルベアーズ',o.opp||'サンプルホークス'],
-    lu:[mk([o.story?'大西':'前田','森田','川村','石原','杉山','久保','野村','松井','北川']),   // 大西は体験用の8試合だけに出る（数字が変わらないように）
-    mk(['三浦','小野','原田','竹内','金子','和田','中山','上野','柴田'])],
+  const g={name:o.name||(done?ut('sample.doneName'):ut('sample.liveName')),date:today(),inn:7,teams:[ut('sample.team'),o.opp||ut('sample.opp1')],
+    lu:[mk([o.story?SPN[0]:SPN[11]].concat(SPN.slice(1,9))),   // 1番（SPN[0]）は体験用の8試合だけに出る（数字が変わらないように）
+    mk(SPO.slice(0,9))],
     ev:[],created:Date.now(),upd:Date.now(),sample:true};
-  const relief=[['岡本','吉川'],['藤井','西村']],used=[0,0];
+  const relief=[[SPN[9],SPN[10]],SPR.slice(0,2)],used=[0,0];
   for(let n=0;n<1500;n++){
     const S=replay(g),ft=1-S.half,fresh=S.outs===0&&S.b+S.s===0&&![1,2,3].some(k=>S.bases[k]);
     if(done){if(S.inn>=8&&S.half===0&&fresh&&S.R[0]!==S.R[1]){g.ev.push({t:'end'});break;}
@@ -1269,20 +1429,20 @@ function makeSample(done,o){o=o||{};
 /* ---------- はじめての人向けの体験：8試合分のサンプルで、選手カルテとAI相談まで1分で ----------
    1番・大西：5試合目から課題「追い込まれたらバットを短く持つ」に取り組む。安打はほぼ同じでも、
    追い込まれてからの空振り・三振が減り、1打席で投げさせる球が増える（結果だけでは見えない「中身の伸び」）。 */
-const STORY={n:8,from:4,seed:STORY_SEED,goal:'追い込まれたら、バットを短く持ってコンパクトに振る',
-  opp:['サンプルホークス','サンプルイーグルス','サンプルホークス','サンプルライオンズ','サンプルイーグルス','サンプルホークス','サンプルライオンズ','サンプルイーグルス']};
+const STORY={n:8,from:4,seed:STORY_SEED,goal:ut('sample.goal'),
+  opp:[1,2,1,3,2,1,3,2].map(k=>ut('sample.opp'+k))};
 const ymdOf=localYmd;
 function storyDates(){const out=[],t=today();for(let i=0;i<STORY.n;i++){const value=addLocalDays(t,-((STORY.n-1-i)*7+3)),d=localDateFromYmd(value);if(d)out.push(d);}return out;}
 function storyBat(after){return S=>{const two=S.s>=2;
   return after?{p:two?[['B',28],['C',3],['S',10],['F',36],['X',23]]:[['B',36],['C',22],['S',8],['F',8],['X',26]],r:[['1B',20],['2B',6],['GO',32],['FO',32],['LO',10]]}
               :{p:two?[['B',18],['C',4],['S',48],['F',10],['X',20]]:[['B',30],['C',18],['S',18],['F',10],['X',24]],r:[['1B',20],['2B',4],['GO',38],['FO',30],['LO',8]]};};}
-function storyPid(){const c=CLUBS.find(x=>x.sample),t=c&&c.teams[0],p=t&&t.players.find(x=>x.name==='大西');return p?p.id:'';}
+function storyPid(){const c=CLUBS.find(x=>x.sample),t=c&&c.teams[0],p=t&&t.players.find(x=>x.name===SPN[0]);return p?p.id:'';}
 const hasStory=()=>Object.keys(games).some(id=>games[id]&&games[id].story);
 function ensureStory(){
   if(!hasStory()){sampleTeam();const D=storyDates();
-    for(let i=0;i<STORY.n;i++)makeSample(true,{seed:STORY.seed+i*7919,date:ymdOf(D[i]),opp:STORY.opp[i],name:'サンプル 第'+(i+1)+'戦',bat:storyBat(i>=STORY.from),story:true,quiet:true});
+    for(let i=0;i<STORY.n;i++)makeSample(true,{seed:STORY.seed+i*7919,date:ymdOf(D[i]),opp:STORY.opp[i],name:ut('sample.storyName',{n:i+1}),bat:storyBat(i>=STORY.from),story:true,quiet:true});
     // 5試合目の日から課題に取り組む
-    const L=normClubs({clubs:clubsOut(CLUBS)}),c=L.find(x=>x.sample),pl=c&&c.teams[0].players.find(x=>x.name==='大西');
+    const L=normClubs({clubs:clubsOut(CLUBS)}),c=L.find(x=>x.sample),pl=c&&c.teams[0].players.find(x=>x.name===SPN[0]);
     if(pl&&!pl.goal){pl.goal=STORY.goal;pl.gupd=localDateFromYmd(ymdOf(D[STORY.from])).getTime();saveRoster(L);}}
   return storyPid();}
 // 課題の前と後（打席の中身）。カルテの冒頭に、数字で一言
@@ -1290,7 +1450,7 @@ function storyInsight(pid){const f=findPlayer(pid);if(!f||!f.p.gupd)return '';co
   if(pre.length<8||post.length<8)return '';
   const avg=L=>{const ab=L.filter(a=>a.kind!=='BB'&&a.kind!=='SAC').length;return ab?L.filter(a=>a.kind==='H').length/ab:0;},tk=L=>{const T=L.filter(a=>a.two);return [T.filter(a=>a.kind==='K').length,T.length];},
     ppa=L=>(L.reduce((x,a)=>x+a.pitches,0)/L.length).toFixed(1),a0=avg(pre),a1=avg(post),k0=tk(pre),k1=tk(post),r=x=>x.toFixed(3).replace(/^0/,'');
-  return '課題に取り組む前の'+pre.length+'打席と後の'+post.length+'打席で、打率は'+r(a0)+'→'+r(a1)+(a1===a0?'と同じ':Math.abs(a1-a0)<0.06?'とほぼ同じ':'')+'。でも、追い込まれてからの三振は'+k0[0]+'/'+k0[1]+'打席→'+k1[0]+'/'+k1[1]+'打席、1打席の球数は'+ppa(pre)+'→'+ppa(post)+'球。';}
+  return ut('story.insight',{pre:pre.length,post:post.length,a0:r(a0),a1:r(a1),same:a1===a0?ut('story.same'):Math.abs(a1-a0)<0.06?ut('story.near'):'',k0:k0[0],t0:k0[1],k1:k1[0],t1:k1[1],p0:ppa(pre),p1:ppa(post)});}
 
 /* ---------- import: HTML saved by the scorebook-reader app ---------- */
 // 読み取りの結果のHTML（日本語のページ）の守備位置の字は、表示の言語に関係なく日本語の表で引く
@@ -2076,7 +2236,7 @@ function drawResult(x,M,dryAll){
   M.teams.forEach(T=>{card(()=>{
     h2(ut('img.batting',{label:T.label,team:T.name}));
     if(!T.rows.length)para(ut('stat.noPa'));else{pw(T);para(LEGEND);}
-    if(T.plays.length){h2(ut('stat.plays'),1);T.plays.forEach(p=>{const y1=y;txt('・',X0,y1+9.5,{s:13});para(p,{s:13,c:C.tx,ind:14});});y+=2;}
+    if(T.plays.length){h2(ut('stat.plays'),1);T.plays.forEach(p=>{const y1=y;txt(ut('img.bullet'),X0,y1+9.5,{s:13});para(p,{s:13,c:C.tx,ind:14});});y+=2;}
     h2(ut('stat.pitching'),1);
     if(!T.pit.length)para(ut('stat.noPitch'));else{table(PTH,T.pit,[92,40,40,32,32,32,32,32,32,32,42,42],11);para(M.pnote);
       if(T.pc){y+=4;para(ut('stat.byInn'));table([''].concat(T.pc.inn.map((_,i)=>tf(ET.innNo,{n:i+1}))),[[ut('stat.innCount')].concat(T.pc.inn),[ut('stat.cum')].concat(T.pc.cum)],[92].concat(T.pc.inn.map(()=>40)),11);para(PCN);};}
@@ -2399,7 +2559,7 @@ function renderSheet(){
     h+='<h3>'+ut('plim.title')+'</h3><div class="chips">'+[0,50,60,70,80,100].map(v=>'<button class="chip'+(cur===v?' on':'')+'" data-act="pl-set" data-v="'+v+'">'+(v?ut('plim.value',{n:v}):ut('sheet.none'))+'</button>').join('')+'</div>'+
       '<p class="sum">'+ut('plim.note',{link:PITCHCOUNT_LINK})+'</p><button class="btn" data-act="sheet-close">'+ut('sheet.close')+'</button>';
   }else if(ui.sheet==='tours'){
-    h+='<h3>チュートリアル</h3><p class="sum">サンプルの試合と名簿を使って案内します（ないときは自動で入れます。トップ画面の「サンプルの試合と名簿を消す」でまとめて消せます）。</p>'+tourList()+'<button class="btn" data-act="sheet-close">閉じる</button>';
+    h+='<h3>'+ut('tour.sheetTitle')+'</h3><p class="sum">'+ut('tour.sheetSum')+'</p>'+tourList()+'<button class="btn" data-act="sheet-close">'+ut('tour.close')+'</button>';
   }else if(ui.sheet==='dpk'){
     h+='<h3>'+ut('dpk.title')+'</h3><div class="grid3 big">'+[['DP',ut('dpk.DP')],['LO',ut('dpk.LO')],['FO',ut('dpk.FO')]].map(x=>'<button class="btn" data-act="dpk" data-v="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>'+
       '<p class="sum">'+ut('dpk.note')+'</p><button class="btn" data-act="sheet-close">'+ut('sheet.cancel')+'</button>';
@@ -2688,7 +2848,7 @@ const acts={
   'mode-flip'(){const g=games[ui.gid];if(!g||!ui.canWrite)return;g.mode=quickMode(g)?'pitch':'pa';setPrefs({mode:g.mode});g.upd=Date.now();closeSheet();save(ui.gid);toast(quickMode(g)?ut('mode.pa'):ut('mode.pitch'));render();},
   tb(el){closeSheet();pushEv({t:'tb',n:+el.dataset.v});},
   'more-redo'(){closeSheet();redo();},
-  demo(){const pid=ensureStory();if(!pid){toast('サンプルを入れられませんでした');return;}endInsert();ui.gid=null;ui.view='players';ui.pv={team:sampleTeam(),pid,edit:false,sq:''};
+  demo(){const pid=ensureStory();if(!pid){toast(ut('sample.demoFail'));return;}endInsert();ui.gid=null;ui.view='players';ui.pv={team:sampleTeam(),pid,edit:false,sq:''};
     ui.cq={scope:'player',key:pid,q:'grow',free:'',feel:'',hide:true};ui.trB='obp';render();window.scrollTo(0,0);tourStart('demo');},
   'sample-del'(){const ids=Object.keys(games).filter(id=>games[id]&&games[id].sample);
     ui.conf={msg:ut('sample.delAsk',{n:ids.length}),yes:ut('sample.delYes'),fn(){
@@ -3449,83 +3609,83 @@ function reviewHTML(g,S){
 // go：{v:'home'|'roster'|'players'|'game', g:'live'|'done', tab, pid:true}
 const G=(g,tab)=>({v:'game',g,tab});
 const TOURS={
- view:{t:'記録画面の見方',d:'点数・場面・入力ボタン・経過・成績の見方',m:1,steps:[
-  {go:G('live','score'),el:()=>$('.mini'),t:'点数',b:'両チームの点数です。左が先攻、右が後攻。いま攻撃しているチームの名前に色がつきます。'},
-  {go:G('live','score'),el:()=>$('.tabs'),t:'4つの画面',b:'「記録」で入力、「経過」で打席ごとの記録、「成績」で打撃・投手成績、「打順」で打順と選手交代を見ます。'},
-  {go:G('live','score'),el:()=>$('#field'),t:'グラウンド',b:'白い丸が守っている選手、黒い丸の数字が打者の打順です。走者が出ると塁の上に打順の数字が出ます。走者を指で動かすと、盗塁や進塁を入れられます。'},
-  {go:G('live','score'),el:()=>$('.status'),t:'いまの場面',b:'何回の表か裏か、ボール・ストライク・アウトのランプ、打者の名前、投手の名前と球数（その回の球数）がわかります。'},
-  {go:G('live','score'),el:()=>$('.lastrow'),t:'直前の記録',b:'いま入れた記録が出ます。間違えたら「直す」。右はしの「保存済み」は、この端末に保存できている印です。'},
-  {go:G('live','score'),el:()=>[...document.querySelectorAll('.dock .pad,.dock .qpad')],t:'入力ボタン',b:'1球ごとに押します。打ったら「打った」→結果→打球の方向の野手。「その他」から、打席の結果だけを入れる簡単な入力にも切りかえられます。'},
-  {go:G('live','log'),el:()=>$('.log'),t:'経過',b:'打席ごとの結果と、走者の動き、点が入った場面が新しい順に並びます。記録を押すと、あとから訂正できます。'},
-  {go:G('live','stats'),el:()=>$('.board'),t:'スコアボード',b:'回ごとの点数と、計（合計点）・安（安打）・失（失策）です。'},
-  {go:G('live','stats'),el:()=>{const h=[...document.querySelectorAll('.rv h2')].find(x=>x.textContent==='打撃成績');return h?[h,h.nextElementSibling]:null;},t:'打撃成績',b:'選手ごとの打席の結果と、打数・安打・打点などです。下に投手成績や打球の方向も続きます。'},
-  {go:G('live','lineup'),el:()=>$('ol.lu'),t:'打順',b:'背番号・名前・守備位置です。試合中の代打・守備交代・投手交代も、ここ（または記録画面の「選手交代」）で入れます。'},
-  {go:G('live','score'),el:()=>null,t:'見方は以上です',b:'このサンプル試合は自由にさわって大丈夫です。トップ画面の「サンプルの試合と名簿を消す」でまとめて消せます。'}]},
- prep:{t:'試合の準備',d:'名簿の登録から、打順を入れて始めるまで',m:1,steps:[
-  {go:{v:'home'},el:()=>$('[data-act="roster"]'),t:'名簿を登録する',b:'最初に、自チームの選手（背番号・名前）を名簿に登録します。表計算ソフトで作ったCSVも読み込めます。'},
-  {go:{v:'roster'},el:()=>$('.rtab'),t:'選手の一覧',b:'選手はクラブで1つの名簿です。Aチーム・Bチームなどは上の「チーム」に足しておき、試合ごとに選びます。背番号は大会で変わったら、打順で新しい番号を入れると名簿も合わせられます。'},
-  {go:{v:'home'},el:()=>$('[data-act="new"]'),t:'新しい試合',b:'「新しい試合を始める」で試合を作ります。自チームは前回のチームが入っているので、相手チーム名を入れるだけで始められます。'},
-  {go:G('live','lineup'),el:()=>{const b=$('[data-act="lu-rt"]');return b?[b.parentElement.previousElementSibling,b.parentElement]:null;},t:'名簿とチームを選ぶ',b:'自チームの側で名簿（クラブ）を選び、Aチーム・Bチームなどの区分があれば選びます。選手はクラブで1つの名簿なので、どのチームで出ても同じ選手の成績にまとまります。'},
-  {go:G('live','lineup'),el:()=>[$('#lu-chips'),$('ol.lu')].filter(Boolean),t:'打順を入れる',b:'候補の名前を押した順に、1番から入ります。背番号を打っても入ります。同じチームの前の試合があれば「前回の打順を入れる」も使えます。'},
-  {go:G('live','score'),el:()=>null,t:'準備は以上です',b:'打順を保存したら「記録」タブで先攻・後攻を選んで、記録を始めます。'}]},
- karte:{t:'選手カルテ',d:'選手ごとの通算成績・試合ごとの記録・今の課題',m:1,steps:[
-  {go:{v:'home'},el:()=>$('[data-act="players"]'),t:'選手カルテ',b:'名簿の選手ごとに、全試合の成績が貯まります。試合の「打順」で名簿のチームを選んだ試合が入ります。'},
-  {go:{v:'players'},el:()=>$('.pgrid'),t:'選手の一覧',b:'背番号・名前・出場試合数・打率と、課題があるかがわかります。押すと、その選手のページを開きます。'},
-  {go:{v:'players',pid:true},el:()=>[$('.phead'),$('.tiles')].filter(Boolean),t:'通算の成績',b:'打率・出塁率・OPSなどの通算と、直近5試合の打率です。直近の打率には打数も出ます。少ない打数の差は偶然のこともあります。'},
-  {go:{v:'players',pid:true},el:()=>$('.trend'),t:'成長の推移',b:'試合ごとの点と、直近3試合をまとめた線で、出塁率・三振率・空振り率などの変化を見ます。点を押すと、その試合の値と打席数が出ます。'},
-  {go:{v:'players',pid:true},el:()=>$('.goal'),t:'今の課題',b:'次に取り組むことを書いておけます。書きかえても前の課題は期間といっしょに残り、推移のグラフに取り組み始めた日の縦線が出ます。'},
-  {go:{v:'players',pid:true},el:()=>$('.krows'),t:'試合ごとの記録',b:'日付・相手・成績・打席の内容です。行を押すと、その試合を開きます。'},
-  {go:G('done','stats'),el:()=>{const h=[...document.querySelectorAll('#main h2')].find(x=>/今日のふりかえり/.test(x.textContent));return h?[h,h.nextElementSibling]:null;},t:'試合のあとのふりかえり',b:'試合が終わると、成績タブの上に選手ごとの今日の成績が出ます。「カルテ」でその選手のページへ移れます。'},
-  {go:{v:'home'},el:()=>null,t:'選手カルテは以上です',b:'退団・卒団した選手も、成績は残って一覧の下に出ます。'}]},
- ai:{t:'AIに相談',d:'選手・試合・チームの記録をAIアプリに渡して相談する',m:1,steps:[
-  {go:{v:'players',pid:true},el:()=>{const c=$('.consult');return c?[c.querySelector('h2'),c.querySelector('.chips')]:null;},t:'質問を選ぶ',b:'選手カルテの下の「AIに相談」で、聞きたいことを選びます。「自分で書く」もできます。'},
-  {go:{v:'players',pid:true},el:()=>$('#cq-text'),t:'質問文を確かめる',b:'質問・AIへの指示・この選手の記録が入っています。数字はこのアプリが計算したものなので、AIの答えにも根拠の打席が付きます。直してから送ることもできます。'},
-  {go:{v:'players',pid:true},el:()=>[$('.consult .ck'),$('[data-act="cq-send"]')].filter(Boolean),t:'名前を伏せてAIへ',b:'名前は初めから「選手A」に置きかえてあります。「質問文をコピーして、AIアプリに送る」を押すと、ChatGPTなどに送れます。'},
-  {go:G('done','stats'),el:()=>$('.consult'),t:'試合について相談',b:'試合の成績タブでは、試合を左右した要因（得点・失点の構造）・相手投手の攻略・投手交代のタイミングを相談できます。'},
-  {go:{v:'players'},el:()=>$('.consult'),t:'チームについて相談',b:'選手カルテの一覧のいちばん下では、勝ち試合と負け試合の違い・打順・得点と失点のパターン・練習の優先順位を相談できます。'},
-  {go:{v:'home'},el:()=>null,t:'AIに相談は以上です',b:'試合の記録が多いほど、AIの答えの根拠が増えます。打席が少ないうちは「まだ判断できない」と答えるように指示しています。'}]}
+ view:{t:ut('tour.view.t'),d:ut('tour.view.d'),m:1,steps:[
+  {go:G('live','score'),el:()=>$('.mini'),t:ut('tour.view.1.t'),b:ut('tour.view.1.b')},
+  {go:G('live','score'),el:()=>$('.tabs'),t:ut('tour.view.2.t'),b:ut('tour.view.2.b')},
+  {go:G('live','score'),el:()=>$('#field'),t:ut('tour.view.3.t'),b:ut('tour.view.3.b')},
+  {go:G('live','score'),el:()=>$('.status'),t:ut('tour.view.4.t'),b:ut('tour.view.4.b')},
+  {go:G('live','score'),el:()=>$('.lastrow'),t:ut('tour.view.5.t'),b:ut('tour.view.5.b')},
+  {go:G('live','score'),el:()=>[...document.querySelectorAll('.dock .pad,.dock .qpad')],t:ut('tour.view.6.t'),b:ut('tour.view.6.b')},
+  {go:G('live','log'),el:()=>$('.log'),t:ut('tour.view.7.t'),b:ut('tour.view.7.b')},
+  {go:G('live','stats'),el:()=>$('.board'),t:ut('tour.view.8.t'),b:ut('tour.view.8.b')},
+  {go:G('live','stats'),el:()=>{const h=[...document.querySelectorAll('.rv h2')].find(x=>x.textContent===ut('stat.batting'));return h?[h,h.nextElementSibling]:null;},t:ut('tour.view.9.t'),b:ut('tour.view.9.b')},
+  {go:G('live','lineup'),el:()=>$('ol.lu'),t:ut('tour.view.10.t'),b:ut('tour.view.10.b')},
+  {go:G('live','score'),el:()=>null,t:ut('tour.view.11.t'),b:ut('tour.view.11.b')}]},
+ prep:{t:ut('tour.prep.t'),d:ut('tour.prep.d'),m:1,steps:[
+  {go:{v:'home'},el:()=>$('[data-act="roster"]'),t:ut('tour.prep.1.t'),b:ut('tour.prep.1.b')},
+  {go:{v:'roster'},el:()=>$('.rtab'),t:ut('tour.prep.2.t'),b:ut('tour.prep.2.b')},
+  {go:{v:'home'},el:()=>$('[data-act="new"]'),t:ut('tour.prep.3.t'),b:ut('tour.prep.3.b')},
+  {go:G('live','lineup'),el:()=>{const b=$('[data-act="lu-rt"]');return b?[b.parentElement.previousElementSibling,b.parentElement]:null;},t:ut('tour.prep.4.t'),b:ut('tour.prep.4.b')},
+  {go:G('live','lineup'),el:()=>[$('#lu-chips'),$('ol.lu')].filter(Boolean),t:ut('tour.prep.5.t'),b:ut('tour.prep.5.b')},
+  {go:G('live','score'),el:()=>null,t:ut('tour.prep.6.t'),b:ut('tour.prep.6.b')}]},
+ karte:{t:ut('tour.karte.t'),d:ut('tour.karte.d'),m:1,steps:[
+  {go:{v:'home'},el:()=>$('[data-act="players"]'),t:ut('tour.karte.1.t'),b:ut('tour.karte.1.b')},
+  {go:{v:'players'},el:()=>$('.pgrid'),t:ut('tour.karte.2.t'),b:ut('tour.karte.2.b')},
+  {go:{v:'players',pid:true},el:()=>[$('.phead'),$('.tiles')].filter(Boolean),t:ut('tour.karte.3.t'),b:ut('tour.karte.3.b')},
+  {go:{v:'players',pid:true},el:()=>$('.trend'),t:ut('tour.karte.4.t'),b:ut('tour.karte.4.b')},
+  {go:{v:'players',pid:true},el:()=>$('.goal'),t:ut('tour.karte.5.t'),b:ut('tour.karte.5.b')},
+  {go:{v:'players',pid:true},el:()=>$('.krows'),t:ut('tour.karte.6.t'),b:ut('tour.karte.6.b')},
+  {go:G('done','stats'),el:()=>{const h=[...document.querySelectorAll('#main h2')].find(x=>{const S=games[ui.gid]&&replayRO(games[ui.gid]);return !!S&&S.teams.some(n=>x.textContent===ut('review.title',{team:n}));});return h?[h,h.nextElementSibling]:null;},t:ut('tour.karte.7.t'),b:ut('tour.karte.7.b')},
+  {go:{v:'home'},el:()=>null,t:ut('tour.karte.8.t'),b:ut('tour.karte.8.b')}]},
+ ai:{t:ut('tour.ai.t'),d:ut('tour.ai.d'),m:1,steps:[
+  {go:{v:'players',pid:true},el:()=>{const c=$('.consult');return c?[c.querySelector('h2'),c.querySelector('.chips')]:null;},t:ut('tour.ai.1.t'),b:ut('tour.ai.1.b')},
+  {go:{v:'players',pid:true},el:()=>$('#cq-text'),t:ut('tour.ai.2.t'),b:ut('tour.ai.2.b')},
+  {go:{v:'players',pid:true},el:()=>[$('.consult .ck'),$('[data-act="cq-send"]')].filter(Boolean),t:ut('tour.ai.3.t'),b:ut('tour.ai.3.b')},
+  {go:G('done','stats'),el:()=>$('.consult'),t:ut('tour.ai.4.t'),b:ut('tour.ai.4.b')},
+  {go:{v:'players'},el:()=>$('.consult'),t:ut('tour.ai.5.t'),b:ut('tour.ai.5.b')},
+  {go:{v:'home'},el:()=>null,t:ut('tour.ai.6.t'),b:ut('tour.ai.6.b')}]}
 };
-TOURS.demo={t:'1分体験',d:'サンプルの選手で、記録からAI相談まで',m:1,steps:[
-  {go:{v:'players',pid:true},el:()=>$('.tiles'),t:'選手カルテ',b:'試合を記録すると、自動でできます。打率は.250。'},
-  {go:{v:'players',pid:true},el:()=>$('.trend'),t:'でも、中身は伸びている',b:'課題を始めた日（縦線）から、出塁率が上がっています。'},
-  {go:{v:'players',pid:true},el:()=>$('.consult .chips'),t:'質問を選ぶ',b:'質問を選ぶだけ。数字はアプリがまとめます。'},
-  {go:{v:'players',pid:true},el:()=>$('[data-act="cq-send"]'),t:'AIに聞いてみる',b:'ボタン1つで、AIアプリに質問文が入ります。',act:()=>'cq-send',al:()=>'AIアプリに送る'}]};
+TOURS.demo={t:ut('tour.demo.t'),d:ut('tour.demo.d'),m:1,steps:[
+  {go:{v:'players',pid:true},el:()=>$('.tiles'),t:ut('tour.demo.1.t'),b:ut('tour.demo.1.b')},
+  {go:{v:'players',pid:true},el:()=>$('.trend'),t:ut('tour.demo.2.t'),b:ut('tour.demo.2.b')},
+  {go:{v:'players',pid:true},el:()=>$('.consult .chips'),t:ut('tour.demo.3.t'),b:ut('tour.demo.3.b')},
+  {go:{v:'players',pid:true},el:()=>$('[data-act="cq-send"]'),t:ut('tour.demo.4.t'),b:ut('tour.demo.4.b'),act:()=>'cq-send',al:()=>ut('tour.demo.4.al')}]};
 
 // 記録の入力：サンプルの試合で、実際に押しながら覚える（「やってみる」の手順は、押すと次へ進む）
 const evN=()=>{const g=games[ui.gid];return g?g.ev.length:0;},bipN=()=>{const g=games[ui.gid];return g?g.ev.filter(e=>e.t==='bip').length:0;};
-TOURS.input={t:'記録の入力',d:'1球ずつの入れ方・打ったとき・訂正（実際に押しながら）',m:2,steps:[
-  {go:G('live','score'),el:()=>$('[data-act="pitch"][data-k="B"]'),t:'1球ずつ押す',b:'投手が1球投げるたびに押します。「ボール」を押してみましょう。',do:1,done:b=>evN()>b.n},
-  {go:G('live','score'),el:()=>[...document.querySelectorAll('[data-act="pitch"][data-k="C"],[data-act="pitch"][data-k="S"],[data-act="pitch"][data-k="F"]')],t:'ストライクは3つ',b:'見逃し・空振り・ファウルを分けて押します。どれか押してみましょう。',do:1,done:b=>evN()>b.n},
-  {go:G('live','score'),el:()=>$('[data-act="bip"]'),t:'打ったら「打った」',b:'打球が前に飛んだら「打った」。押してみましょう。',do:1,done:b=>ui.sheet==='res'||ui.mode==='place'||bipN()>b.bip},
-  {go:G('live','score'),el:()=>$('#sheet .panel'),t:'結果を選ぶ',b:'よく使う結果は下の大きいボタンです。「ゴロ」を押してみましょう。',do:1,done:b=>ui.mode==='place'||bipN()>b.bip},
-  {go:G('live','score'),el:()=>ui.sheet?$('#sheet .panel'):$('.place .fgrid'),t:'打球の方向',b:'打球を捕った野手を押します。走者がいれば、行き先を確かめて記録します。',do:1,done:b=>bipN()>b.bip&&!ui.sheet},
-  {go:G('live','score'),el:()=>$('.lastrow'),t:'間違えたら',b:'いま入れた記録がここに出ます。「直す」で訂正、「↩ 取り消し」で1つ前に戻せます。'},
-  {go:G('live','score'),el:()=>[$('#field'),$('[data-act="runner"]')].filter(Boolean),t:'盗塁・進塁',b:'走者を指で次の塁へ動かすか、「盗塁・進塁」で入れます。'},
-  {go:G('live','score'),el:()=>$('[data-act="more"]'),t:'もっと簡単に',b:'「その他」から、打席の結果だけを入れる方法にも切りかえられます。'},
-  {go:G('live','score'),el:()=>null,t:'入力は以上です',b:'このサンプル試合は、自由に入力して大丈夫です。'}]};
+TOURS.input={t:ut('tour.input.t'),d:ut('tour.input.d'),m:2,steps:[
+  {go:G('live','score'),el:()=>$('[data-act="pitch"][data-k="B"]'),t:ut('tour.input.1.t'),b:ut('tour.input.1.b'),do:1,done:b=>evN()>b.n},
+  {go:G('live','score'),el:()=>[...document.querySelectorAll('[data-act="pitch"][data-k="C"],[data-act="pitch"][data-k="S"],[data-act="pitch"][data-k="F"]')],t:ut('tour.input.2.t'),b:ut('tour.input.2.b'),do:1,done:b=>evN()>b.n},
+  {go:G('live','score'),el:()=>$('[data-act="bip"]'),t:ut('tour.input.3.t'),b:ut('tour.input.3.b'),do:1,done:b=>ui.sheet==='res'||ui.mode==='place'||bipN()>b.bip},
+  {go:G('live','score'),el:()=>$('#sheet .panel'),t:ut('tour.input.4.t'),b:ut('tour.input.4.b'),do:1,done:b=>ui.mode==='place'||bipN()>b.bip},
+  {go:G('live','score'),el:()=>ui.sheet?$('#sheet .panel'):$('.place .fgrid'),t:ut('tour.input.5.t'),b:ut('tour.input.5.b'),do:1,done:b=>bipN()>b.bip&&!ui.sheet},
+  {go:G('live','score'),el:()=>$('.lastrow'),t:ut('tour.input.6.t'),b:ut('tour.input.6.b')},
+  {go:G('live','score'),el:()=>[$('#field'),$('[data-act="runner"]')].filter(Boolean),t:ut('tour.input.7.t'),b:ut('tour.input.7.b')},
+  {go:G('live','score'),el:()=>$('[data-act="more"]'),t:ut('tour.input.8.t'),b:ut('tour.input.8.b')},
+  {go:G('live','score'),el:()=>null,t:ut('tour.input.9.t'),b:ut('tour.input.9.b')}]};
 // 「やってみる」の手順：画面を押せるようにし、押したら次へ。画面が変わったら光る場所を合わせ直す
 function tourTick(){if(ui.tour==null||!$('#tour'))return;const st=TOURS[ui.tourKey]&&TOURS[ui.tourKey].steps[ui.tour];if(!st||!st.do)return;
   if(st.done(ui.tourBase||{})){if(!ui.tourNext){ui.tourNext=setTimeout(()=>{ui.tourNext=0;if(ui.tour!=null){ui.tour++;tourShow();}},450);}return;}
   requestAnimationFrame(()=>{let els=st.el();if(els&&!Array.isArray(els))els=[els];tourPlace((els||[]).filter(Boolean));});}
 {const r0=render,s0=renderSheet;render=function(){r0();tourTick();};renderSheet=function(){s0();tourTick();};}
-TOURS.subs={t:'選手交代',d:'代打・代走・守備交代・投手交代の入れ方',m:1,steps:[
-  {go:G('live','score'),el:()=>$('[data-act="subs"]'),t:'選手交代はここから',b:'代打・代走・守備交代・投手交代は、記録画面の「選手交代」から入れます。'},
-  {go:{v:'game',g:'live',tab:'lineup',subs:1},el:()=>[...document.querySelectorAll('[data-act="lu-team"]')],t:'交代するチーム',b:'交代するチームを選びます。はじめは守っているチームが選ばれています。'},
-  {go:{v:'game',g:'live',tab:'lineup',subs:1},el:()=>$('ol.lu'),t:'名前と守備位置を書きかえる',b:'代打・代走は、その打順の名前を新しい選手に書きかえます。守備位置を選ぶと、その位置にいた選手と入れかわります。'},
-  {go:{v:'game',g:'live',tab:'lineup',subs:1},el:()=>{const s=[...document.querySelectorAll('ol.lu select')].find(x=>x.value==='1'||/投/.test(x.options[x.selectedIndex]&&x.options[x.selectedIndex].text||''));return s?s.closest('li'):null;},t:'投手交代',b:'控えの投手に代えるときは、投手の打順の名前を書きかえます。野手と入れかえるときは、その選手の守備位置を「投」にします。'},
-  {go:{v:'game',g:'live',tab:'lineup',subs:1},el:()=>$('[data-act="lu-save"]'),t:'交代を記録',b:'まとめて入れたら「交代を記録」。経過に交代として残り、成績も交代の前と後で分かれます。'},
-  {go:G('live','score'),el:()=>null,t:'選手交代は以上です',b:'間違えたときは、経過の交代の記録を押すと直せます。'}]};
-TOURS.after={t:'試合が終わったら',d:'試合の終え方・成績を送る・AIに相談・控えファイル',m:1,steps:[
-  {go:G('live','score'),el:()=>$('[data-act="more"]'),t:'試合を終える',b:'コールドや時間切れのときは、「その他」→「試合を終了する」で理由を選びます。あとで取り消して再開もできます。'},
-  {go:G('done','stats'),el:()=>$('nav.top .linebtn'),t:'LINE速報',b:'スコアと、自チームの得点の入ったプレーを、文が入った状態でLINEに送れます。試合中もいつでも使えます。'},
-  {go:G('done','stats'),el:()=>$('.imgbtn'),t:'成績を画像で送る',b:'スコアと打撃・投手成績が1枚の画像になります。LINEなどで保護者に送れます。'},
-  {go:G('done','stats'),el:()=>{const c=$('.consult');return c?[c.querySelector('h2'),c.querySelector('.chips')]:null;},t:'試合をAIに相談',b:'勝ち負けを分けた要因、先頭打者や四球からの失点、投手交代のタイミングを相談できます。'},
-  {go:{v:'home'},el:()=>$('[data-act="backup"]'),t:'控えファイルを作る',b:'記録はスマホに自動で保存されています。ときどき控えファイルを作っておけば、スマホをなくしても戻せます。'},
-  {go:{v:'home'},el:()=>null,t:'試合のあとは以上です',b:'次の試合は「新しい試合を始める」から。自チームと打順は前の試合から入れられます。'}]};
+TOURS.subs={t:ut('tour.subs.t'),d:ut('tour.subs.d'),m:1,steps:[
+  {go:G('live','score'),el:()=>$('[data-act="subs"]'),t:ut('tour.subs.1.t'),b:ut('tour.subs.1.b')},
+  {go:{v:'game',g:'live',tab:'lineup',subs:1},el:()=>[...document.querySelectorAll('[data-act="lu-team"]')],t:ut('tour.subs.2.t'),b:ut('tour.subs.2.b')},
+  {go:{v:'game',g:'live',tab:'lineup',subs:1},el:()=>$('ol.lu'),t:ut('tour.subs.3.t'),b:ut('tour.subs.3.b')},
+  {go:{v:'game',g:'live',tab:'lineup',subs:1},el:()=>{const s=[...document.querySelectorAll('ol.lu select')].find(x=>x.value==='1'||(x.options[x.selectedIndex]&&x.options[x.selectedIndex].text||'').includes(POS[1]));return s?s.closest('li'):null;},t:ut('tour.subs.4.t'),b:ut('tour.subs.4.b')},
+  {go:{v:'game',g:'live',tab:'lineup',subs:1},el:()=>$('[data-act="lu-save"]'),t:ut('tour.subs.5.t'),b:ut('tour.subs.5.b')},
+  {go:G('live','score'),el:()=>null,t:ut('tour.subs.6.t'),b:ut('tour.subs.6.b')}]};
+TOURS.after={t:ut('tour.after.t'),d:ut('tour.after.d'),m:1,steps:[
+  {go:G('live','score'),el:()=>$('[data-act="more"]'),t:ut('tour.after.1.t'),b:ut('tour.after.1.b')},
+  {go:G('done','stats'),el:()=>$('nav.top .linebtn'),t:ut('tour.after.2.t'),b:ut('tour.after.2.b')},
+  {go:G('done','stats'),el:()=>$('.imgbtn'),t:ut('tour.after.3.t'),b:ut('tour.after.3.b')},
+  {go:G('done','stats'),el:()=>{const c=$('.consult');return c?[c.querySelector('h2'),c.querySelector('.chips')]:null;},t:ut('tour.after.4.t'),b:ut('tour.after.4.b')},
+  {go:{v:'home'},el:()=>$('[data-act="backup"]'),t:ut('tour.after.5.t'),b:ut('tour.after.5.b')},
+  {go:{v:'home'},el:()=>null,t:ut('tour.after.6.t'),b:ut('tour.after.6.b')}]};
 const TOUR_KEYS=['demo','view','input','subs','after','prep','karte','ai'];
 function toursSeen(){const result=readStoredJson(KEYS.toursSeen);return result.ok&&result.value?result.value:{};}
 function tourList(){const seen=toursSeen();
-  return '<ul class="tours">'+TOUR_KEYS.map(k=>{const T=TOURS[k];return '<li><button class="tourbtn" data-act="tour-go" data-v="'+k+'"><b>'+esc(T.t)+(seen[k]?'<span class="seen">見た</span>':'')+'</b><small>'+esc(T.d)+'（約'+T.m+'分）</small></button></li>';}).join('')+'</ul>';}
+  return '<ul class="tours">'+TOUR_KEYS.map(k=>{const T=TOURS[k];return '<li><button class="tourbtn" data-act="tour-go" data-v="'+k+'"><b>'+esc(T.t)+(seen[k]?'<span class="seen">'+ut('tour.seen')+'</span>':'')+'</b><small>'+esc(T.d)+ut('tour.min',{n:T.m})+'</small></button></li>';}).join('')+'</ul>';}
 // サンプルの試合（途中・終了）と名簿を用意する。ない分だけ作る
 function tourCtx(){
   const keep={gid:ui.gid,tab:ui.tab};const find=done=>Object.keys(games).find(id=>{const g=games[id];return g&&g.sample&&!!replay(g).ended===done;});
@@ -3560,9 +3720,9 @@ function tourShow(){
     o.innerHTML='<div class="tmask"></div><div class="tspot"></div><div class="tcard"></div>';document.body.appendChild(o);}
   o.setAttribute('aria-label',T.t);o.classList.toggle('do',!!st.do);
   const last=ui.tour===T.steps.length-1;
-  o.querySelector('.tcard').innerHTML='<span class="tn">'+esc(T.t)+'　'+(ui.tour+1)+' / '+T.steps.length+'</span><h3>'+esc(st.t)+'</h3><p>'+esc(st.b)+'</p>'+
-    '<div class="tbar">'+(last?(st.act?'<button class="link" data-tour="end">閉じる</button>':''):'<button class="link" data-tour="end">終わる</button>')+(ui.tour?'<button class="btn" data-tour="prev">戻る</button>':'')+
-    (last&&st.act?'<button class="btn primary" data-tour="act">'+esc(st.al())+'</button>':st.do?'<button class="btn" data-tour="next">とばす</button>':'<button class="btn primary" data-tour="next">'+(last?'閉じる':'次へ')+'</button>')+'</div>';
+  o.querySelector('.tcard').innerHTML='<span class="tn">'+ut('tour.step',{title:esc(T.t),i:ui.tour+1,n:T.steps.length})+'</span><h3>'+esc(st.t)+'</h3><p>'+esc(st.b)+'</p>'+
+    '<div class="tbar">'+(last?(st.act?'<button class="link" data-tour="end">'+ut('tour.close')+'</button>':''):'<button class="link" data-tour="end">'+ut('tour.end')+'</button>')+(ui.tour?'<button class="btn" data-tour="prev">'+ut('tour.prev')+'</button>':'')+
+    (last&&st.act?'<button class="btn primary" data-tour="act">'+esc(st.al())+'</button>':st.do?'<button class="btn" data-tour="next">'+ut('tour.skip')+'</button>':'<button class="btn primary" data-tour="next">'+(last?ut('tour.close'):ut('tour.next'))+'</button>')+'</div>';
   // 対象が見えるところまでスクロールしてから、明るく抜く
   let els=st.el();if(els&&!Array.isArray(els))els=[els];els=(els||[]).filter(Boolean);
   if(els.length){const r0=els[0].getBoundingClientRect();if(r0.top<8||r0.top>innerHeight*0.45)window.scrollBy(0,r0.top-(st.go.v==='game'&&st.go.tab==='score'?8:72));}
