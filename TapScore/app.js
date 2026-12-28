@@ -653,7 +653,97 @@ const UI_STRINGS={
     'img.making':'画像を作っています…','img.fail':'画像を作れませんでした','img.hold':'画像を長押しして保存してください',
     'img.title':'成績の画像','img.alt':'スコアボードと両チームの打撃成績・投手成績をまとめた画像','img.note':'保存できないときは、画像を長押しして保存してください。',
     'img.save':'端末に保存','img.share':'LINEなどで送る','img.board':'スコアボード','img.batting':'{label}（{team}）の打撃成績',
-    'img.appHint':'QRコードを読み取ってアプリを開く'
+    'img.appHint':'QRコードを読み取ってアプリを開く',
+    // 選手のAI相談：集計の名前（相談文の中で、名前と値を並べて出す。値を読み出すときもこの名前を使う）
+    'cq.s.pa':'打席','cq.s.ab':'打数','cq.s.h':'安打','cq.s.avg':'打率','cq.s.k':'三振','cq.s.bb':'四死球','cq.s.xbh':'長打','cq.s.rbi':'打点','cq.s.obp':'出塁率',
+    'cq.sp.all':'全打席','cq.sp.recent':'直近5試合','cq.sp.before':'それより前','cq.sp.risp':'得点圏','cq.sp.none':'走者なし','cq.sp.early':'1〜3回','cq.sp.late':'4回以降',
+    'cq.sp.pitched':'投球の記録がある打席','cq.sp.two':'追い込まれた打席','cq.sp.notTwo':'追い込まれる前に決着','cq.sp.firstSwing':'初球を振った打席','cq.sp.firstTake':'初球を見送った打席',
+    'cq.sp.firstHit':'初球打ちの結果','cq.sp.whiffs':'空振りの数','cq.sp.called':'見逃しストライクの数','cq.sp.ppa':'1打席の平均球数',
+    'cq.ps.bf':'対戦打者','cq.ps.bb':'四死球','cq.ps.k':'三振','cq.ps.pitched':'投球の記録がある打者','cq.ps.fps':'初球ストライク','cq.ps.b3':'3ボールまでいった打者',
+    'cq.ps.strike':'ストライク率','cq.ps.ppb':'1打者あたりの球数','cq.ps.two3':'3球以内に2ストライクにした打者','cq.ps.two':'追い込んだ打者','cq.ps.lead':'イニングの先頭打者',
+    'cq.ps.strikeV':'{pct}%（{st}/{np}球）','cq.ps.twoV':'{n}（三振{k}・安打{h}・四死球{bb}）','cq.ps.leadV':'{n}人（出塁{on}）',
+    'cq.pb.b1':'1〜30球目','cq.pb.b2':'31〜50球目','cq.pb.b3':'51球目以降','cq.pb.line':'{band}：打者{n} 出塁{on} 三振{k}',
+    // 過程の数字
+    'cq.proc.none':'打席なし','cq.proc.head':'{n}打席：出塁率{obp}（{on}/{d}） 三振率{kr}（{k}/{n}）',
+    'cq.proc.pitch':' 空振り率{wr}（{wh}/{sw}スイング） 1打席の球数{ppa}（{p}打席）','cq.proc.two':' 追い込まれてから1打席{v}球（{n}打席）','cq.proc.noPitch':' （球数の記録なし）',
+    // 掛け合わせ
+    'cq.x.line':'- {label}：{list}','cq.x.firstSwing':'初球を振った打席の結果','cq.x.firstTake':'初球を見送った打席の結果',
+    'cq.x.ahead':'結果の球が打者有利のカウント（ボールが多い）','cq.x.even':'結果の球が五分のカウント','cq.x.behind':'結果の球が投手有利のカウント（ストライクが多い）',
+    'cq.x.two':'- 追い込まれてから：{n}打席で、2ストライクのあとに{after}球（うちファウル{foul}球、1打席平均{avg}球）',
+    'cq.x.first01':'初球がストライク（見逃し・空振り・ファウル）で0-1から始まった打席','cq.x.first10':'初球がボールで1-0から始まった打席',
+    'cq.x.takes':'- 見送った球{n}球のうちストライク（見逃し）{c}球（{pct}%）。初球のストライクを見逃した打席：{fc}/{p}打席',
+    'cq.x.ks':'- 三振{n}の内訳：見逃し三振{kl}・空振り三振{ks}{other}','cq.x.ksOther':'・その他{n}',
+    'cq.x.outs0':'無死','cq.x.outs1':'1死','cq.x.outs2':'2死','cq.x.outs':'{x}の打席','cq.x.lead':'イニングの先頭打者',
+    'cq.x.tto1':'その試合で同じ投手との1打席目','cq.x.tto2':'同じ投手との2打席目以降',
+    'cq.x.third':'- 三塁に走者・2死未満の打席：{n}打席で、打点がついた打席{rbi}（犠飛{sf}・三振{k}）','cq.x.first':'- 一塁に走者・2死未満の打席：{n}打席で、併殺打{dp}',
+    'cq.x.go':'ゴロ','cq.x.fo':'フライ','cq.x.lo':'ライナー','cq.x.hit':'安打','cq.x.e':'失策','cq.x.other':'その他',
+    'cq.x.bat':'- 前に飛んだ打球{n}本の内訳：{list}（安打は打球の種類を記録していません）',
+    'cq.x.left':'左側（三塁・遊撃・左翼）','cq.x.right':'右側（一塁・二塁・右翼）','cq.x.center':'中央（投手・捕手・中堅）',
+    'cq.x.dir':'- 打球の方向（打球が飛んだ方向の野手）：{list}','cq.x.dirItem':'{side} {n}本（うち安打{h}）','cq.x.sep':'、',
+    // 用語の定義
+    'cq.def.head':'# 用語の定義（アプリの計算）',
+    'cq.def.seq':'- 球の順番：B=ボール（見送り） C=見逃しストライク S=空振り F=ファウル X=打った（前に飛んだ） D=死球。「-」は打席の結果だけを記録した試合で、球の順番がない。',
+    'cq.def.count':'- カウント：結果の球を投げる前のボール-ストライク。','cq.def.two':'- 追い込まれた打席：打席の途中で2ストライクになった打席（2ストライクからの三振を含む）。',
+    'cq.def.first':'- 初球を振った：初球が S・F・X。初球を見送った：初球が B・C。','cq.def.risp':'- 得点圏：二塁か三塁に走者がいた打席。四死球：四球と死球。打数に四死球・犠打・犠飛は入らない。',
+    'cq.def.hand':'- 打者・投手の左右（右打ち・左打ち）は記録していません。打球の方向から引っ張り・流しを決めつけないでください。ストライクゾーンのコース・高さも記録していません。',
+    // 質問の候補
+    'cq.q.goal.l':'課題は良くなっている？','cq.q.goal.q':'今の課題「{goal}」は、試合の記録で良くなっていますか？課題に取り組み始めた日の前と後、これまでの課題の期間とも、過程の数字で比べてください。',
+    'cq.q.goal.h1':'1. 確認できる変化（期間・打席数とともに）','cq.q.goal.h2':'2. まだ確認できないこと（打席が足りないもの、記録がないもの）','cq.q.goal.h3':'3. 次の一手（次の練習か試合で確かめること1つ）',
+    'cq.q.grow.l':'伸びているところは？','cq.q.grow.h1':'1. 伸びているところ（以前と直近を比べて、改善の兆しがある数字）',
+    'cq.q.grow.h2':'2. 変わっていないところ・伸び悩んでいるところ（以前から続いていて、改善が確かめられない数字。結果が出なかっただけでは伸び悩みとしない）',
+    'cq.q.grow.h3':'3. 課題への取り組みとの関係（確かめられることと、まだ確かめられないことを分けて）','cq.q.grow.h4':'4. 次の一手（次の練習か試合で確かめること1つ）',
+    'cq.q.grow.q':'試合ごとの推移（過程の数字）から、伸びているところと、伸び悩んでいるところを教えてください。課題に取り組み始めた時期との関係も見てください。',
+    'cq.q.strength.l':'隠れた強みは？','cq.q.strength.q':'結果（安打）が出ていても出ていなくても、1球ごとの記録を数えて初めて見える、この選手の隠れた強みと、打席内容の偏りを教えてください。',
+    'cq.q.hidden.l':'見えていない傾向は？','cq.q.hidden.q':'試合を見ているだけでは気づきにくい、記録を数えて初めてわかるこの選手の傾向を教えてください。',
+    'cq.q.sign.l':'待て・打ての判断は？','cq.q.sign.q':'初球・ボール先行・ストライク先行・追い込まれてからのカウントごとに、この選手に「打て」と「待て」のどちらを出すべきか、記録から判断材料を示してください。',
+    'cq.q.sign.h1':'1. 打たせたいカウント（数字と打席数とともに）','cq.q.sign.h2':'2. 待たせたいカウント','cq.q.sign.h3':'3. 次の試合で出すサインや声かけ（1つ）',
+    'cq.q.next.l':'次の練習で何をする？','cq.q.next.q':'記録から見て、次の練習で優先して取り組むことを1つ提案してください。',
+    'cq.q.pitch.l':'投手として崩れるきっかけは？','cq.q.pitch.q':'投手として、崩れ始めるきっかけ（回・球数・カウント・先頭打者・走者）が記録に表れていますか？交代のめやす（球数・回）も、記録から示してください。',
+    'cq.q.free.l':'自分で書く',
+    // 相談文（選手）
+    'cq.hidden':'この選手（選手A）','cq.named':'{name}{no}','cq.no':'（背番号{no}）','cq.default':'記録から見て、この選手について気づくことを教えてください。',
+    'cq.role':'あなたは少年野球チームの監督・コーチの、データ分析の参謀です。下の「記録」は、スコア記録アプリTapScoreが、試合中に1球ずつ（または1打席ずつ）記録したデータから計算したものです。',
+    'cq.where':'日付・相手・回',
+    'cq.growRule1':'- 課題に取り組み始めた時期と数字の変化が重なっても、取り組みが原因だと断定しないでください。単に結果（安打）が出なかったことを「伸び悩み」としないでください。',
+    'cq.growRule2':'- 比べられない項目や記録が足りない項目は、無理に分析せず「記録不足」と書いてください。',
+    'cq.hAsk':'# 相談したいこと','cq.hHow':'# 答え方','cq.hRecord':'# 記録','cq.hPlayer':'## 選手','cq.player':'- {name}{left}','cq.left':'（退団・卒団）',
+    'cq.goal':'- 今の課題：{goal}','cq.goalSince':'（取り組み始めた日：{date}）','cq.goalNone':'なし','cq.range':'- 記録の範囲：{n}試合{dates}','cq.rangeDates':'（{from}〜{to}）',
+    'cq.hBat':'## 打撃の通算',
+    'cq.bat':'打席{pa}・打数{ab}・安打{h}（二塁打{d2}・三塁打{d3}・本塁打{hr}）・打点{rbi}・三振{k}・四死球{bb}・盗塁{sb}・打率{avg}・出塁率{obp}・OPS{ops}',
+    'cq.hSplits':'## 場面別（アプリで計算）','cq.split':'- {k}：{v}','cq.hCross':'## 掛け合わせ（アプリで計算）',
+    'cq.hGoals':'## 課題の履歴','cq.noGoals':'- 課題の記録はありません。課題との関係は分析しないでください。','cq.hGoalsCalc':'## 課題の履歴と、その期間の打撃（アプリで計算）',
+    'cq.goalLine':'- 課題{mark}「{text}」 {from}〜{to}：{v}{two}','cq.goalNow':'今','cq.goalNoPa':'この期間の打席なし','cq.goalTwo':'／追い込まれた打席：打席{pa} 三振{k} 安打{h}',
+    'cq.goalProc':'  過程の数字　{proc}','cq.goalPre':'- 課題を記録する前（〜{from}）：{v}',
+    'cq.hCompare':'## 以前と直近の比較（過程の数字、アプリで計算）','cq.compareOld':'- 以前（{n}試合、{range}）：{proc}','cq.compareNew':'- 直近（3試合、{range}）：{proc}','cq.range2':'{from}〜{to}',
+    'cq.hCompareNo':'## 以前と直近の比較','cq.compareNo':'- 試合が{n}試合しかないので、以前と直近は比べられません。',
+    'cq.hTrend':'## 試合ごとの推移（古い順。直近3試合は、その試合を含む3試合をまとめた値）','cq.trendHead':'日付 | 相手 | 打席 | 安打 | 三振 | 四死球 | 出塁率（直近3試合） | 空振り/スイング | 1打席の球数',
+    'cq.trendObp':'{v}（{r}）','cq.hPas':'## 打席の一覧（新しい順{which}）','cq.pasLatest':'、最新{n}打席','cq.pasAll':'、全{n}打席',
+    'cq.pasHead':'日付 | 相手 | 回 | アウト | 走者 | 球の順番 | カウント | 結果','cq.paInn':'{n}回','cq.paOuts':'{n}死','cq.paRbi':'（打点{n}）',
+    'cq.noPa':'（まだ打席の記録がありません）',
+    'cq.hPit':'## 投手','cq.pitHead':'試合ごと：日付 | 相手 | 投球回 | 球数 | 回ごとの球数 | 被安打 | 四死球 | 三振 | 失点 | 自責点','cq.pitInn':'{i}回{n}','cq.pitMark':'（{m}）',
+    'cq.pitSum':'- 対戦のまとめ：{list}','cq.pitByInn':'- 回ごとの対戦：{list}','cq.pitByInnItem':'{inn}回 打者{bf} 四死球{bb} 三振{k}','cq.pitBand':'- その試合の球数ごとの対戦（打者に投げ始めた時点の球数）：{list}',
+    'cq.pitTrend':'- 試合ごとの推移（古い順）：日付 | 打者 | 四死球 | 初球ストライク | 3ボールまで',
+    // 共通の指示
+    'cq.rules':'# 守ってほしいこと','cq.r1':'- 根拠は、下の記録の数字と場面だけにしてください。記録にないこと（フォーム・体格・性格・天気など）は推測しないでください。',
+    'cq.r2':'- 数字を使うときは、何試合・何打席（何人）の中の数字かを添えてください。どちらかが10打席未満（または3試合未満）の比較は、結論を「まだ判断できない」と保留したうえで、その少ない打席に共通する特徴に絞って述べてください。',
+    'cq.r3':'- 監督・コーチはベンチで試合を見ています。見ればわかる事実（「ヒットが出ていない」「初球からよく振る」など）や、精神論・一般論（「積極的に振ろう」など）は省き、記録の数字を掛け合わせて初めてわかる偏りや、意外な強みを優先してください。',
+    'cq.r4':'- 掛け合わせた数字は、下の「掛け合わせ（アプリで計算）」をそのまま使い、打席の一覧から数え直さないでください。',
+    'cq.r5':'- 根拠にした場面を、{what}で1つ以上あげてください。','cq.r6':'- 選手は子どもです。否定的な言い方は避け、次の練習か試合で「これだけ意識すればいい」という具体的な声かけを1つ添えてください。',
+    'cq.r7':'- 日本語で、全体で400〜500字に。',
+    'cq.feel':'（ベンチから見た監督・コーチの印象）「{v}」。この印象と記録が合っているところ、ずれているところも教えてください。',
+    'cq.aliasMine':'選手{x}','cq.aliasOpp':'相手{n}',
+    // 相談の入れもの（画面）
+    'cq.box':'{who}AIに相談','cq.boxPlayer':'この選手について','cq.boxGame':'この試合について','cq.boxTeam':'このチームについて',
+    'cq.freeLabel':'相談したいこと','cq.feelLabel':'前提（ベンチから見た印象・悩み）','cq.feelPh':'ベンチから見た印象・悩み',
+    'cq.hide':' 選手の名前を伏せる（「選手A」などとして渡す）','cq.textLabel':'AIへの質問文','cq.send':'質問文をコピーして、AIアプリに送る',
+    'cq.note':'数字はこのアプリが計算したものだけを渡すので、AIの答えにも根拠が付きます。',
+    'cq.pIntro':'質問とこの選手の記録をまとめた相談用の文章を作ります。',
+    'cq.pNote':'渡すのは、この選手の打席・投球の記録、今の課題、相手チーム名です。ほかの選手のことは入りません。打席が少ないうちは、AIも「まだ判断できない」と答えるように指示しています。',
+    'cq.pPh':'例：最近、打順を2番から6番にしたが、記録上の違いはある？',
+    // 相談文を送る
+    'cq.needFree':'相談したいことを書いてください','cq.sentCopied':'質問文はコピー済みです。AIアプリに文章が入っていないときは、貼り付けてください。',
+    'cq.copied':'質問文をコピーしました。','cq.copiedPaste':'質問文をコピーしました。AIアプリに貼り付けてください。','cq.hold':'質問文を長押しでコピーして、AIアプリに貼り付けてください。',
+    'cq.gptOpened':'ChatGPTを開きました。質問文はコピー済みなので、文章が入っていないときは貼り付けてください。','cq.select':'質問文を選んでコピーし、AIアプリに貼り付けてください。'
   }
 };
 // 表示の言語：ページの lang（言葉の表 ENGINE_LANG と同じ決め方）。ほかの言語の表がまだないときは日本語
@@ -2597,21 +2687,21 @@ const acts={
   'p-team'(el){ui.pv.team=el.dataset.v;ui.pv.sq='';render();},
   'p-sq'(el){ui.pv.sq=el.dataset.v;ui.trBi=ui.trPi=null;render();},
   cq(el){const f=$('#cq-free');if(f)ui.cq.free=f.value;ui.cq.q=el.dataset.v;ui.cq.edited=null;ui.cqMsg='';render();if(el.dataset.v==='free'){const t=$('#cq-free');if(t)t.focus();}},
-  'cq-send'(){const f=$('#cq-free');if(f){ui.cq.free=f.value;if(ui.cqBuild&&ui.cq.edited==null)ui.cqText=ui.cqBuild();}if(ui.cq.q==='free'&&!String(ui.cq.free||'').trim()){toast('相談したいことを書いてください');return;}
+  'cq-send'(){const f=$('#cq-free');if(f){ui.cq.free=f.value;if(ui.cqBuild&&ui.cq.edited==null)ui.cqText=ui.cqBuild();}if(ui.cq.q==='free'&&!String(ui.cq.free||'').trim()){toast(ut('cq.needFree'));return;}
     const ta=$('#cq-text'),t=ta?ta.value:(ui.cqText||''),cp=(window.DTShare&&typeof window.DTShare.copy==='function')?window.DTShare.copy(t):copyText(t),say=m=>{ui.cqMsg=m;const e=$('.consult .aimsg');if(e)e.textContent=m;};
     const canSend=!!navigator.share&&!(window.claude&&window.claude.use)&&matchMedia('(pointer:coarse)').matches;
     if(canSend){
       // 共有はボタンを押したその流れの中で始める（コピーの完了を待たない）
       if(window.DTShare&&typeof window.DTShare.share==='function'){window.DTShare.share({text:t}).then(async r=>{
-        if(r==='shared')say((await cp)?'質問文はコピー済みです。AIアプリに文章が入っていないときは、貼り付けてください。':'');
-        else if(r==='cancelled')say((await cp)?'質問文をコピーしました。':'');
-        else say((await cp)?'質問文をコピーしました。AIアプリに貼り付けてください。':'質問文を長押しでコピーして、AIアプリに貼り付けてください。');});return;}
+        if(r==='shared')say((await cp)?ut('cq.sentCopied'):'');
+        else if(r==='cancelled')say((await cp)?ut('cq.copied'):'');
+        else say((await cp)?ut('cq.copiedPaste'):ut('cq.hold'));});return;}
       // shared/share.v1.js が読み込めないときの予備（今までの共有処理）
-      navigator.share({text:t}).then(async()=>say((await cp)?'質問文はコピー済みです。AIアプリに文章が入っていないときは、貼り付けてください。':''),
-        async e=>{if(e&&e.name==='AbortError'){say((await cp)?'質問文をコピーしました。':'');return;}say((await cp)?'質問文をコピーしました。AIアプリに貼り付けてください。':'質問文を長押しでコピーして、AIアプリに貼り付けてください。');});return;}
+      navigator.share({text:t}).then(async()=>say((await cp)?ut('cq.sentCopied'):''),
+        async e=>{if(e&&e.name==='AbortError'){say((await cp)?ut('cq.copied'):'');return;}say((await cp)?ut('cq.copiedPaste'):ut('cq.hold'));});return;}
     // パソコン：文章が入った状態でChatGPTを開く（長い文章も渡せる「#?q=」の形）
     const w=window.open('https://chatgpt.com/#?q='+encodeURIComponent(t),'_blank');if(w){try{w.opener=null;}catch(e){}}
-    cp.then(ok=>say(w?'ChatGPTを開きました。質問文はコピー済みなので、文章が入っていないときは貼り付けてください。':ok?'質問文をコピーしました。AIアプリに貼り付けてください。':'質問文を選んでコピーし、AIアプリに貼り付けてください。'));},
+    cp.then(ok=>say(w?ut('cq.gptOpened'):ok?ut('cq.copiedPaste'):ut('cq.select')));},
   'tr-m'(el){const k=el.dataset.kind==='bat'?'trB':'trP';ui[k]=el.dataset.v;ui[k+'i']=null;render();},
   'tr-pt'(el){const k=el.dataset.kind==='bat'?'trB':'trP';ui[k+'i']=+el.dataset.i;const y=window.scrollY;render();window.scrollTo(0,y);},
   'p-open'(el){ui.cq=null;ui.trBi=ui.trPi=null;ui.pv.pid=el.dataset.pid;ui.pv.edit=false;ui.pv.draft=null;render();window.scrollTo(0,0);},
@@ -2814,22 +2904,24 @@ function playerPAs(pid){const out=[];
         sf:a.res==='SF',swings:(a.seq.match(/[SFX]/g)||[]).length,whiffs:(a.seq.match(/S/g)||[]).length,res:a.res,f:a.f,b:k.b,s:k.s,on:a.on,lead,tto:a.pit?tt[kk]:0});});});});
   out.sort((x,y)=>String(y.date).localeCompare(String(x.date))||y.inn-x.inn);return out;}
 // 場面別の集計（打席数をかならず添える）
+// 集計の名前（相談文で「名前＋値」と並べて出す。値を読み出すときもこの名前で引く）
+const SPL={pa:ut('cq.s.pa'),ab:ut('cq.s.ab'),h:ut('cq.s.h'),avg:ut('cq.s.avg'),k:ut('cq.s.k'),bb:ut('cq.s.bb'),xbh:ut('cq.s.xbh'),rbi:ut('cq.s.rbi'),obp:ut('cq.s.obp')};
 function splitLine(list){const ab=list.filter(a=>a.kind!=='BB'&&a.kind!=='SAC').length,h=list.filter(a=>a.kind==='H').length;
-  return {打席:list.length,打数:ab,安打:h,打率:ab?(h/ab).toFixed(3).replace(/^0/,''):null,三振:list.filter(a=>a.kind==='K').length,四死球:list.filter(a=>a.kind==='BB').length,長打:list.filter(a=>a.xbh).length,打点:list.reduce((x,a)=>x+a.rbi,0),
-    出塁率:(()=>{const bb=list.filter(a=>a.kind==='BB').length,sf=list.filter(a=>a.sf).length,d=ab+bb+sf;return d?((h+bb)/d).toFixed(3).replace(/^0/,''):null;})()};}
+  return {[SPL.pa]:list.length,[SPL.ab]:ab,[SPL.h]:h,[SPL.avg]:ab?(h/ab).toFixed(3).replace(/^0/,''):null,[SPL.k]:list.filter(a=>a.kind==='K').length,[SPL.bb]:list.filter(a=>a.kind==='BB').length,[SPL.xbh]:list.filter(a=>a.xbh).length,[SPL.rbi]:list.reduce((x,a)=>x+a.rbi,0),
+    [SPL.obp]:(()=>{const bb=list.filter(a=>a.kind==='BB').length,sf=list.filter(a=>a.sf).length,d=ab+bb+sf;return d?((h+bb)/d).toFixed(3).replace(/^0/,''):null;})()};}
 function playerSplits(pid){const f=findPlayer(pid);if(!f)return null;const A=playerPAs(pid),P=A.filter(a=>a.pitched);
   const gs=f.p.goal&&f.p.gupd?ymd(f.p.gupd):'';
   const gids=[...new Set(A.map(a=>a.gid))],recent=new Set(gids.slice(0,5));
-  const o={全打席:splitLine(A),
-    直近5試合:splitLine(A.filter(a=>recent.has(a.gid))),それより前:splitLine(A.filter(a=>!recent.has(a.gid))),
-    得点圏:splitLine(A.filter(a=>a.risp)),走者なし:splitLine(A.filter(a=>a.runners==='走者なし')),
-    '1〜3回':splitLine(A.filter(a=>a.inn<=3)),'4回以降':splitLine(A.filter(a=>a.inn>=4)),
-    投球の記録がある打席:P.length};
-  if(P.length){o.追い込まれた打席=splitLine(P.filter(a=>a.two));o.追い込まれる前に決着=splitLine(P.filter(a=>!a.two));
-    o.初球を振った打席=P.filter(a=>/[SFX]/.test(a.first)).length;o.初球を見送った打席=P.filter(a=>/[BC]/.test(a.first)).length;
-    o.初球打ちの結果=splitLine(P.filter(a=>a.pitches===1&&a.first==='X'));
-    o.空振りの数=P.reduce((x,a)=>x+(a.seq.match(/S/g)||[]).length,0);o.見逃しストライクの数=P.reduce((x,a)=>x+(a.seq.match(/C/g)||[]).length,0);
-    o['1打席の平均球数']=+(P.reduce((x,a)=>x+a.pitches,0)/P.length).toFixed(1);}
+  const o={[ut('cq.sp.all')]:splitLine(A),
+    [ut('cq.sp.recent')]:splitLine(A.filter(a=>recent.has(a.gid))),[ut('cq.sp.before')]:splitLine(A.filter(a=>!recent.has(a.gid))),
+    [ut('cq.sp.risp')]:splitLine(A.filter(a=>a.risp)),[ut('cq.sp.none')]:splitLine(A.filter(a=>a.runners===RUNNERS[''])),
+    [ut('cq.sp.early')]:splitLine(A.filter(a=>a.inn<=3)),[ut('cq.sp.late')]:splitLine(A.filter(a=>a.inn>=4)),
+    [ut('cq.sp.pitched')]:P.length};
+  if(P.length){o[ut('cq.sp.two')]=splitLine(P.filter(a=>a.two));o[ut('cq.sp.notTwo')]=splitLine(P.filter(a=>!a.two));
+    o[ut('cq.sp.firstSwing')]=P.filter(a=>/[SFX]/.test(a.first)).length;o[ut('cq.sp.firstTake')]=P.filter(a=>/[BC]/.test(a.first)).length;
+    o[ut('cq.sp.firstHit')]=splitLine(P.filter(a=>a.pitches===1&&a.first==='X'));
+    o[ut('cq.sp.whiffs')]=P.reduce((x,a)=>x+(a.seq.match(/S/g)||[]).length,0);o[ut('cq.sp.called')]=P.reduce((x,a)=>x+(a.seq.match(/C/g)||[]).length,0);
+    o[ut('cq.sp.ppa')]=+(P.reduce((x,a)=>x+a.pitches,0)/P.length).toFixed(1);}
   // 課題の前後は「課題の履歴と、その期間の打撃」に、過程の数字といっしょに出す（ここでは重ねない）
   return o;}
 // 投手として：試合ごとの成績と、対戦した打者の場面（その投手が投げた打席）
@@ -2842,16 +2934,17 @@ function pitcherData(pid){const games_=[],faced=[];
       const sq=(e.seq||[]).join(''),k=paCount(sq);faced.push({gid:id,opp:L.opp,date:L.date,inn:e.inn,b:k.b,first:k.first,n:k.n,text:e.text,hit:!!e.hit,res:e.res||'',seq:sq,lead,at:cum});cum+=k.n;});});});
   games_.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   const P=faced.filter(a=>a.n>0),cnt=f=>faced.filter(f).length;
-  const sum={対戦打者:faced.length,四死球:cnt(a=>KIND_RE.bb.test(a.text)),三振:cnt(a=>KIND_RE.k.test(a.text)),投球の記録がある打者:P.length,
-    初球ストライク:P.filter(a=>/[CSFX]/.test(a.first)).length,'3ボールまでいった打者':P.filter(a=>a.b>=3||KIND_RE.walk.test(a.text)).length};
+  const sum={[ut('cq.ps.bf')]:faced.length,[ut('cq.ps.bb')]:cnt(a=>KIND_RE.bb.test(a.text)),[ut('cq.ps.k')]:cnt(a=>KIND_RE.k.test(a.text)),[ut('cq.ps.pitched')]:P.length,
+    [ut('cq.ps.fps')]:P.filter(a=>/[CSFX]/.test(a.first)).length,[ut('cq.ps.b3')]:P.filter(a=>a.b>=3||KIND_RE.walk.test(a.text)).length};
   if(P.length){const all=P.map(a=>a.seq).join(''),st=(all.match(/[CSFX]/g)||[]).length,np=all.length;
-    sum.ストライク率=np?Math.round(st/np*100)+'%（'+st+'/'+np+'球）':'-';sum['1打者あたりの球数']=(np/P.length).toFixed(1);
-    const two3=P.filter(a=>{let s=0;return String(a.seq).slice(0,3).split('').some(c=>{if(c==='C'||c==='S'||(c==='F'&&s<2))s++;return s>=2;});}).length;sum['3球以内に2ストライクにした打者']=two3;
+    sum[ut('cq.ps.strike')]=np?ut('cq.ps.strikeV',{pct:Math.round(st/np*100),st,np}):'-';sum[ut('cq.ps.ppb')]=(np/P.length).toFixed(1);
+    const two3=P.filter(a=>{let s=0;return String(a.seq).slice(0,3).split('').some(c=>{if(c==='C'||c==='S'||(c==='F'&&s<2))s++;return s>=2;});}).length;sum[ut('cq.ps.two3')]=two3;
     const tw=P.filter(a=>{let s=0;return String(a.seq).split('').some(c=>{if(c==='C'||c==='S'||(c==='F'&&s<2))s++;return s>=2;});});
-    sum['追い込んだ打者']=tw.length+'（三振'+tw.filter(a=>KIND_RE.k.test(a.text)).length+'・安打'+tw.filter(a=>a.hit).length+'・四死球'+tw.filter(a=>KIND_RE.bb.test(a.text)).length+'）';}
-  const ld=faced.filter(a=>a.lead);if(ld.length)sum['イニングの先頭打者']=ld.length+'人（出塁'+ld.filter(reached).length+'）';
-  const band=[];[[0,30,'1〜30球目'],[30,50,'31〜50球目'],[50,999,'51球目以降']].forEach(([lo,hi,l])=>{const x=P.filter(a=>a.at>=lo&&a.at<hi);if(x.length)band.push(l+'：打者'+x.length+' 出塁'+x.filter(reached).length+' 三振'+x.filter(a=>KIND_RE.k.test(a.text)).length);});
-  const byInn=[];for(let i=1;i<=12;i++){const x=faced.filter(a=>a.inn===i);if(x.length)byInn.push({回:i,打者:x.length,四死球:x.filter(a=>KIND_RE.bb.test(a.text)).length,三振:x.filter(a=>KIND_RE.k.test(a.text)).length});}
+    sum[ut('cq.ps.two')]=ut('cq.ps.twoV',{n:tw.length,k:tw.filter(a=>KIND_RE.k.test(a.text)).length,h:tw.filter(a=>a.hit).length,bb:tw.filter(a=>KIND_RE.bb.test(a.text)).length});}
+  const ld=faced.filter(a=>a.lead);if(ld.length)sum[ut('cq.ps.lead')]=ut('cq.ps.leadV',{n:ld.length,on:ld.filter(reached).length});
+  const band=[];[[0,30,ut('cq.pb.b1')],[30,50,ut('cq.pb.b2')],[50,999,ut('cq.pb.b3')]].forEach(([lo,hi,l])=>{const x=P.filter(a=>a.at>=lo&&a.at<hi);if(x.length)band.push(ut('cq.pb.line',{band:l,n:x.length,on:x.filter(reached).length,k:x.filter(a=>KIND_RE.k.test(a.text)).length}));});
+  // 回ごとの対戦の名前（相談文の外では使わないので、読み出しは inn・bf・bb・k で行う）
+  const byInn=[];for(let i=1;i<=12;i++){const x=faced.filter(a=>a.inn===i);if(x.length)byInn.push({inn:i,bf:x.length,bb:x.filter(a=>KIND_RE.bb.test(a.text)).length,k:x.filter(a=>KIND_RE.k.test(a.text)).length});}
   return {games:games_,sum,byInn,faced,band};}
 
 /* ---------- 表示だけの画面で使う、試合の再生結果の使い回し ----------
@@ -2864,117 +2957,108 @@ function replayRO(g){if(!g||!Array.isArray(g.ev))return replay(g);
 /* ---------- 選手カルテ：選手ごとの成績を、試合をまたいで集める ---------- */
 
 // 過程の数字（少ない打席でも変化が見えやすいもの）。list は打席の配列（playerPAs の形）。母数をかならず付ける
-function procLine(list){const n=list.length;if(!n)return '打席なし';
+function procLine(list){const n=list.length;if(!n)return ut('cq.proc.none');
   const ab=list.filter(a=>a.kind!=='BB'&&a.kind!=='SAC').length,h=list.filter(a=>a.kind==='H').length,bb=list.filter(a=>a.kind==='BB').length,sf=list.filter(a=>a.sf).length,k=list.filter(a=>a.kind==='K').length;
   const P=list.filter(a=>a.pitched),sw=P.reduce((x,a)=>x+a.swings,0),wh=P.reduce((x,a)=>x+a.whiffs,0),pc=P.reduce((x,a)=>x+a.pitches,0);
   let two=0,after=0;P.forEach(a=>{let s=0,on=false;String(a.seq).split('').forEach(c=>{if(on)after++;if(c==='C'||c==='S'||(c==='F'&&s<2))s++;if(s>=2&&!on){on=true;two++;}});});
   const r=(x,d)=>d?(x/d).toFixed(3).replace(/^0/,''):'-',pc_=(x,d)=>d?Math.round(x/d*100)+'%':'-';
-  return n+'打席：出塁率'+r(h+bb,ab+bb+sf)+'（'+(h+bb)+'/'+(ab+bb+sf)+'） 三振率'+pc_(k,n)+'（'+k+'/'+n+'）'+
-    (P.length?' 空振り率'+pc_(wh,sw)+'（'+wh+'/'+sw+'スイング） 1打席の球数'+(pc/P.length).toFixed(1)+'（'+P.length+'打席）'+(two?' 追い込まれてから1打席'+(after/two).toFixed(1)+'球（'+two+'打席）':''):' （球数の記録なし）');}
+  return ut('cq.proc.head',{n,obp:r(h+bb,ab+bb+sf),on:h+bb,d:ab+bb+sf,kr:pc_(k,n),k})+
+    (P.length?ut('cq.proc.pitch',{wr:pc_(wh,sw),wh,sw,ppa:(pc/P.length).toFixed(1),p:P.length})+(two?ut('cq.proc.two',{v:(after/two).toFixed(1),n:two}):''):ut('cq.proc.noPitch'));}
 // 掛け合わせの集計（AIに数え直させない）。list は打席の配列（playerPAs と同じ形）
 function crossTabs(list){const L=[],P=list.filter(a=>a.pitched);
-  const sl=(lab,x)=>{const v=splitLine(x);if(v.打席)L.push('- '+lab+'：'+Object.keys(v).map(k=>k+(v[k]==null?'-':v[k])).join(' '));};
+  const sl=(lab,x)=>{const v=splitLine(x);if(v[SPL.pa])L.push(ut('cq.x.line',{label:lab,list:Object.keys(v).map(k=>k+(v[k]==null?'-':v[k])).join(' ')}));};
   if(P.length){
-    sl('初球を振った打席の結果',P.filter(a=>/[SFX]/.test(a.first)));sl('初球を見送った打席の結果',P.filter(a=>/[BC]/.test(a.first)));
-    sl('結果の球が打者有利のカウント（ボールが多い）',P.filter(a=>a.b>a.s));sl('結果の球が五分のカウント',P.filter(a=>a.b===a.s));sl('結果の球が投手有利のカウント（ストライクが多い）',P.filter(a=>a.s>a.b));
+    sl(ut('cq.x.firstSwing'),P.filter(a=>/[SFX]/.test(a.first)));sl(ut('cq.x.firstTake'),P.filter(a=>/[BC]/.test(a.first)));
+    sl(ut('cq.x.ahead'),P.filter(a=>a.b>a.s));sl(ut('cq.x.even'),P.filter(a=>a.b===a.s));sl(ut('cq.x.behind'),P.filter(a=>a.s>a.b));
     // 追い込まれてからの粘り：2ストライクになってから投げられた球と、そのうちのファウル
     let two=0,after=0,foul=0;P.forEach(a=>{let s=0,on=false;String(a.seq).split('').forEach(c=>{if(on){after++;if(c==='F')foul++;}
       if(c==='C'||c==='S'||(c==='F'&&s<2))s++;if(s>=2&&!on){on=true;two++;}});});
-    if(two)L.push('- 追い込まれてから：'+two+'打席で、2ストライクのあとに'+after+'球（うちファウル'+foul+'球、1打席平均'+(after/two).toFixed(1)+'球）');
+    if(two)L.push(ut('cq.x.two',{n:two,after,foul,avg:(after/two).toFixed(1)}));
     // カウントの入り方（初球でストライクを取られたか）
-    sl('初球がストライク（見逃し・空振り・ファウル）で0-1から始まった打席',P.filter(a=>/[CSF]/.test(a.first)));sl('初球がボールで1-0から始まった打席',P.filter(a=>a.first==='B'));
+    sl(ut('cq.x.first01'),P.filter(a=>/[CSF]/.test(a.first)));sl(ut('cq.x.first10'),P.filter(a=>a.first==='B'));
     // 見極め：見送った球のうちストライクだった割合、三振の中身
     const all=P.map(a=>String(a.seq)).join(''),tb=(all.match(/B/g)||[]).length,tc=(all.match(/C/g)||[]).length,fc=P.filter(a=>a.first==='C').length;
-    if(tb+tc)L.push('- 見送った球'+(tb+tc)+'球のうちストライク（見逃し）'+tc+'球（'+Math.round(tc/(tb+tc)*100)+'%）。初球のストライクを見逃した打席：'+fc+'/'+P.length+'打席');
+    if(tb+tc)L.push(ut('cq.x.takes',{n:tb+tc,c:tc,pct:Math.round(tc/(tb+tc)*100),fc,p:P.length}));
     const KK=P.filter(a=>a.kind==='K'),kl=KK.filter(a=>/C$/.test(a.seq)).length,ks=KK.filter(a=>/S$/.test(a.seq)).length;
-    if(KK.length)L.push('- 三振'+KK.length+'の内訳：見逃し三振'+kl+'・空振り三振'+ks+(KK.length-kl-ks?'・その他'+(KK.length-kl-ks):''));}
+    if(KK.length)L.push(ut('cq.x.ks',{n:KK.length,kl,ks,other:KK.length-kl-ks?ut('cq.x.ksOther',{n:KK.length-kl-ks}):''}));}
   // アウトカウント・先頭打者・同じ投手との対戦回数・三塁走者
-  ['無死','1死','2死'].forEach((x,i)=>sl(x+'の打席',list.filter(a=>a.outs===i)));
-  sl('イニングの先頭打者',list.filter(a=>a.lead));
-  sl('その試合で同じ投手との1打席目',list.filter(a=>a.tto===1));sl('同じ投手との2打席目以降',list.filter(a=>a.tto>=2));
-  const t3=list.filter(a=>/3/.test(a.on||'')&&a.outs<2);if(t3.length)L.push('- 三塁に走者・2死未満の打席：'+t3.length+'打席で、打点がついた打席'+t3.filter(a=>a.rbi>0).length+'（犠飛'+t3.filter(a=>a.sf).length+'・三振'+t3.filter(a=>a.kind==='K').length+'）');
-  const d1=list.filter(a=>/1/.test(a.on||'')&&a.outs<2);if(d1.length)L.push('- 一塁に走者・2死未満の打席：'+d1.length+'打席で、併殺打'+d1.filter(a=>a.res==='DP').length);
+  [ut('cq.x.outs0'),ut('cq.x.outs1'),ut('cq.x.outs2')].forEach((x,i)=>sl(ut('cq.x.outs',{x}),list.filter(a=>a.outs===i)));
+  sl(ut('cq.x.lead'),list.filter(a=>a.lead));
+  sl(ut('cq.x.tto1'),list.filter(a=>a.tto===1));sl(ut('cq.x.tto2'),list.filter(a=>a.tto>=2));
+  const t3=list.filter(a=>/3/.test(a.on||'')&&a.outs<2);if(t3.length)L.push(ut('cq.x.third',{n:t3.length,rbi:t3.filter(a=>a.rbi>0).length,sf:t3.filter(a=>a.sf).length,k:t3.filter(a=>a.kind==='K').length}));
+  const d1=list.filter(a=>/1/.test(a.on||'')&&a.outs<2);if(d1.length)L.push(ut('cq.x.first',{n:d1.length,dp:d1.filter(a=>a.res==='DP').length}));
   // 前に飛んだ打球（打席の結果だけの試合も含む）
   const bat=list.filter(a=>a.res&&a.res!=='');
-  if(bat.length){const kind=r=>['GO','DP','FC','SAC'].indexOf(r)>=0?'ゴロ':['FO','SF'].indexOf(r)>=0?'フライ':r==='LO'?'ライナー':['1B','2B','3B','HR'].indexOf(r)>=0?'安打':r==='E'?'失策':'その他';
+  if(bat.length){const kind=r=>['GO','DP','FC','SAC'].indexOf(r)>=0?'go':['FO','SF'].indexOf(r)>=0?'fo':r==='LO'?'lo':['1B','2B','3B','HR'].indexOf(r)>=0?'hit':r==='E'?'e':'other';
     const ct={};bat.forEach(a=>{const k=kind(a.res);ct[k]=(ct[k]||0)+1;});
-    L.push('- 前に飛んだ打球'+bat.length+'本の内訳：'+['ゴロ','フライ','ライナー','安打','失策','その他'].filter(k=>ct[k]).map(k=>k+ct[k]).join(' ')+'（安打は打球の種類を記録していません）');
-    const side=f=>[5,6,7].indexOf(f)>=0?'左側（三塁・遊撃・左翼）':[3,4,9].indexOf(f)>=0?'右側（一塁・二塁・右翼）':f?'中央（投手・捕手・中堅）':'';
+    L.push(ut('cq.x.bat',{n:bat.length,list:['go','fo','lo','hit','e','other'].filter(k=>ct[k]).map(k=>ut('cq.x.'+k)+ct[k]).join(' ')}));
+    const side=f=>[5,6,7].indexOf(f)>=0?'left':[3,4,9].indexOf(f)>=0?'right':f?'center':'';
     const sd={};bat.forEach(a=>{const k=side(a.f);if(!k)return;const v=sd[k]||(sd[k]={n:0,h:0});v.n++;if(a.kind==='H')v.h++;});
-    if(Object.keys(sd).length)L.push('- 打球の方向（打球が飛んだ方向の野手）：'+Object.keys(sd).map(k=>k+' '+sd[k].n+'本（うち安打'+sd[k].h+'）').join('、'));}
+    if(Object.keys(sd).length)L.push(ut('cq.x.dir',{list:Object.keys(sd).map(k=>ut('cq.x.dirItem',{side:ut('cq.x.'+k),n:sd[k].n,h:sd[k].h})).join(ut('cq.x.sep'))}));}
   return L;}
-const CDEF=['','# 用語の定義（アプリの計算）',
-  '- 球の順番：B=ボール（見送り） C=見逃しストライク S=空振り F=ファウル X=打った（前に飛んだ） D=死球。「-」は打席の結果だけを記録した試合で、球の順番がない。',
-  '- カウント：結果の球を投げる前のボール-ストライク。',
-  '- 追い込まれた打席：打席の途中で2ストライクになった打席（2ストライクからの三振を含む）。',
-  '- 初球を振った：初球が S・F・X。初球を見送った：初球が B・C。',
-  '- 得点圏：二塁か三塁に走者がいた打席。四死球：四球と死球。打数に四死球・犠打・犠飛は入らない。',
-  '- 打者・投手の左右（右打ち・左打ち）は記録していません。打球の方向から引っ張り・流しを決めつけないでください。ストライクゾーンのコース・高さも記録していません。'];
+const CDEF=['',ut('cq.def.head'),ut('cq.def.seq'),ut('cq.def.count'),ut('cq.def.two'),ut('cq.def.first'),ut('cq.def.risp'),ut('cq.def.hand')];
 
 // AIアプリ（ChatGPT・Claudeなど）に貼り付ける相談文：指示＋質問＋この選手の記録。数字はアプリが計算したものだけを渡す
 const CQ=[
-  {k:'goal',l:'課題は良くなっている？',q:g=>'今の課題「'+g+'」は、試合の記録で良くなっていますか？課題に取り組み始めた日の前と後、これまでの課題の期間とも、過程の数字で比べてください。',
-    how:['1. 確認できる変化（期間・打席数とともに）','2. まだ確認できないこと（打席が足りないもの、記録がないもの）','3. 次の一手（次の練習か試合で確かめること1つ）']},
-  {k:'grow',l:'伸びているところは？',how:['1. 伸びているところ（以前と直近を比べて、改善の兆しがある数字）','2. 変わっていないところ・伸び悩んでいるところ（以前から続いていて、改善が確かめられない数字。結果が出なかっただけでは伸び悩みとしない）','3. 課題への取り組みとの関係（確かめられることと、まだ確かめられないことを分けて）','4. 次の一手（次の練習か試合で確かめること1つ）'],q:()=>'試合ごとの推移（過程の数字）から、伸びているところと、伸び悩んでいるところを教えてください。課題に取り組み始めた時期との関係も見てください。'},
-  {k:'strength',l:'隠れた強みは？',q:()=>'結果（安打）が出ていても出ていなくても、1球ごとの記録を数えて初めて見える、この選手の隠れた強みと、打席内容の偏りを教えてください。'},
-  {k:'hidden',l:'見えていない傾向は？',q:()=>'試合を見ているだけでは気づきにくい、記録を数えて初めてわかるこの選手の傾向を教えてください。'},
-  {k:'sign',l:'待て・打ての判断は？',q:()=>'初球・ボール先行・ストライク先行・追い込まれてからのカウントごとに、この選手に「打て」と「待て」のどちらを出すべきか、記録から判断材料を示してください。',
-    how:['1. 打たせたいカウント（数字と打席数とともに）','2. 待たせたいカウント','3. 次の試合で出すサインや声かけ（1つ）']},
-  {k:'next',l:'次の練習で何をする？',q:()=>'記録から見て、次の練習で優先して取り組むことを1つ提案してください。'},
-  {k:'pitch',l:'投手として崩れるきっかけは？',q:()=>'投手として、崩れ始めるきっかけ（回・球数・カウント・先頭打者・走者）が記録に表れていますか？交代のめやす（球数・回）も、記録から示してください。'},
-  {k:'free',l:'自分で書く',q:()=>''}];
+  {k:'goal',l:ut('cq.q.goal.l'),q:g=>ut('cq.q.goal.q',{goal:g}),how:[ut('cq.q.goal.h1'),ut('cq.q.goal.h2'),ut('cq.q.goal.h3')]},
+  {k:'grow',l:ut('cq.q.grow.l'),how:[ut('cq.q.grow.h1'),ut('cq.q.grow.h2'),ut('cq.q.grow.h3'),ut('cq.q.grow.h4')],q:()=>ut('cq.q.grow.q')},
+  {k:'strength',l:ut('cq.q.strength.l'),q:()=>ut('cq.q.strength.q')},
+  {k:'hidden',l:ut('cq.q.hidden.l'),q:()=>ut('cq.q.hidden.q')},
+  {k:'sign',l:ut('cq.q.sign.l'),q:()=>ut('cq.q.sign.q'),how:[ut('cq.q.sign.h1'),ut('cq.q.sign.h2'),ut('cq.q.sign.h3')]},
+  {k:'next',l:ut('cq.q.next.l'),q:()=>ut('cq.q.next.q')},
+  {k:'pitch',l:ut('cq.q.pitch.l'),q:()=>ut('cq.q.pitch.q')},
+  {k:'free',l:ut('cq.q.free.l'),q:()=>''}];
 function consultText(pid,o){
   const f=findPlayer(pid);if(!f)return '';const p=f.p,A=playerPAs(pid),sp=playerSplits(pid),pd=pitcherData(pid),rows=playerRows(pid),s=sumBat(rows.filter(r=>r.b).map(r=>r.b));
-  const nm=o.hide?'この選手（選手A）':p.name+(digits(p.number)!==''?'（背番号'+digits(p.number)+'）':'');
-  const c=CQ.find(x=>x.k===o.q)||CQ[1],q=(o.q==='free'?String(o.free||'').trim():c.q(p.goal||''))||'記録から見て、この選手について気づくことを教えてください。';
+  const nm=o.hide?ut('cq.hidden'):ut('cq.named',{name:p.name,no:digits(p.number)!==''?ut('cq.no',{no:digits(p.number)}):''});
+  const c=CQ.find(x=>x.k===o.q)||CQ[1],q=(o.q==='free'?String(o.free||'').trim():c.q(p.goal||''))||ut('cq.default');
   const dates=rows.map(r=>r.L.date).filter(Boolean).sort(),L=[];
-  L.push('あなたは少年野球チームの監督・コーチの、データ分析の参謀です。下の「記録」は、スコア記録アプリTapScoreが、試合中に1球ずつ（または1打席ずつ）記録したデータから計算したものです。');
-  L.push(...consultRules('日付・相手・回'));
+  L.push(ut('cq.role'));
+  L.push(...consultRules(ut('cq.where')));
   // 成長を見る質問では、時期の一致を原因と決めつけない・結果だけで伸び悩みとしない・比べられないものははっきり書く
-  L.push('- 課題に取り組み始めた時期と数字の変化が重なっても、取り組みが原因だと断定しないでください。単に結果（安打）が出なかったことを「伸び悩み」としないでください。',
-    '- 比べられない項目や記録が足りない項目は、無理に分析せず「記録不足」と書いてください。');
-  L.push('','# 相談したいこと',q,...feelLine(o));
-  if(o.q!=='free'&&c.how)L.push('','# 答え方',...c.how);
+  L.push(ut('cq.growRule1'),ut('cq.growRule2'));
+  L.push('',ut('cq.hAsk'),q,...feelLine(o));
+  if(o.q!=='free'&&c.how)L.push('',ut('cq.hHow'),...c.how);
   L.push(...CDEF);
-  L.push('','# 記録','## 選手','- '+nm+(p.left?'（退団・卒団）':''),
-    '- 今の課題：'+(p.goal?p.goal+(p.gupd?'（取り組み始めた日：'+ymd(p.gupd)+'）':''):'なし'),
-    '- 記録の範囲：'+rows.length+'試合'+(dates.length?'（'+dates[0]+'〜'+dates[dates.length-1]+'）':''));
+  L.push('',ut('cq.hRecord'),ut('cq.hPlayer'),ut('cq.player',{name:nm,left:p.left?ut('cq.left'):''}),
+    ut('cq.goal',{goal:p.goal?p.goal+(p.gupd?ut('cq.goalSince',{date:ymd(p.gupd)}):''):ut('cq.goalNone')}),
+    ut('cq.range',{n:rows.length,dates:dates.length?ut('cq.rangeDates',{from:dates[0],to:dates[dates.length-1]}):''}));
   if(A.length){
     const r3=v=>isFinite(v)?v.toFixed(3).replace(/^0/,''):'-';
-    L.push('','## 打撃の通算','打席'+s.pa+'・打数'+s.ab+'・安打'+s.h+'（二塁打'+s.d2+'・三塁打'+s.d3+'・本塁打'+s.hr+'）・打点'+s.rbi+'・三振'+s.k+'・四死球'+(s.bb+s.hbp)+'・盗塁'+s.sb+'・打率'+r3(s.avg)+'・出塁率'+r3(s.obp)+'・OPS'+r3(s.ops));
-    L.push('','## 場面別（アプリで計算）');
-    Object.keys(sp).forEach(k=>{const v=sp[k];if(v&&typeof v==='object'&&!v.打席)return;if(v&&typeof v==='object')L.push('- '+k+'：'+Object.keys(v).map(x=>x+(v[x]==null?'-':v[x])).join(' '));else L.push('- '+k+'：'+v);});
-    const X=crossTabs(A);if(X.length)L.push('','## 掛け合わせ（アプリで計算）',...X);
+    L.push('',ut('cq.hBat'),ut('cq.bat',{pa:s.pa,ab:s.ab,h:s.h,d2:s.d2,d3:s.d3,hr:s.hr,rbi:s.rbi,k:s.k,bb:s.bb+s.hbp,sb:s.sb,avg:r3(s.avg),obp:r3(s.obp),ops:r3(s.ops)}));
+    L.push('',ut('cq.hSplits'));
+    Object.keys(sp).forEach(k=>{const v=sp[k];if(v&&typeof v==='object'&&!v[SPL.pa])return;if(v&&typeof v==='object')L.push(ut('cq.split',{k,v:Object.keys(v).map(x=>x+(v[x]==null?'-':v[x])).join(' ')}));else L.push(ut('cq.split',{k,v}));});
+    const X=crossTabs(A);if(X.length)L.push('',ut('cq.hCross'),...X);
     // 課題ごとの期間（古い順）
     const GP=goalPeriods(p);
-    if(!GP.length)L.push('','## 課題の履歴','- 課題の記録はありません。課題との関係は分析しないでください。');
-    if(GP.length){L.push('','## 課題の履歴と、その期間の打撃（アプリで計算）');
+    if(!GP.length)L.push('',ut('cq.hGoals'),ut('cq.noGoals'));
+    if(GP.length){L.push('',ut('cq.hGoalsCalc'));
       GP.forEach(x=>{const in_=a=>a.date>=x.from&&(!x.to||a.date<x.to),v=splitLine(A.filter(in_)),tw=splitLine(A.filter(a=>in_(a)&&a.pitched&&a.two));
-        L.push('- 課題'+gmark(x.n)+'「'+x.text+'」 '+x.from+'〜'+(x.to||'今')+'：'+(v.打席?Object.keys(v).map(k=>k+(v[k]==null?'-':v[k])).join(' '):'この期間の打席なし')+(tw.打席?'／追い込まれた打席：打席'+tw.打席+' 三振'+tw.三振+' 安打'+tw.安打:''));
-        if(v.打席)L.push('  過程の数字　'+procLine(A.filter(in_)));});
+        L.push(ut('cq.goalLine',{mark:gmark(x.n),text:x.text,from:x.from,to:x.to||ut('cq.goalNow'),v:v[SPL.pa]?Object.keys(v).map(k=>k+(v[k]==null?'-':v[k])).join(' '):ut('cq.goalNoPa'),two:tw[SPL.pa]?ut('cq.goalTwo',{pa:tw[SPL.pa],k:tw[SPL.k],h:tw[SPL.h]}):''}));
+        if(v[SPL.pa])L.push(ut('cq.goalProc',{proc:procLine(A.filter(in_))}));});
       // いちばん古い課題を始める前
-      const pre=A.filter(a=>a.date<GP[0].from);L.push('- 課題を記録する前（〜'+GP[0].from+'）：'+(pre.length?procLine(pre):'打席なし'));}
+      const pre=A.filter(a=>a.date<GP[0].from);L.push(ut('cq.goalPre',{from:GP[0].from,v:pre.length?procLine(pre):ut('cq.proc.none')}));}
     // 以前と直近：直近3試合とそれより前（試合が4試合以上あるとき）
     const gids=[...new Set(A.map(a=>a.gid))];
-    if(gids.length>=4){const rec=new Set(gids.slice(0,3)),R=A.filter(a=>rec.has(a.gid)),O=A.filter(a=>!rec.has(a.gid)),d=x=>{const ds=x.map(a=>a.date).sort();return ds[0]+'〜'+ds[ds.length-1];};
-      L.push('','## 以前と直近の比較（過程の数字、アプリで計算）','- 以前（'+(gids.length-3)+'試合、'+d(O)+'）：'+procLine(O),'- 直近（3試合、'+d(R)+'）：'+procLine(R));}
-    else L.push('','## 以前と直近の比較','- 試合が'+gids.length+'試合しかないので、以前と直近は比べられません。');
+    if(gids.length>=4){const rec=new Set(gids.slice(0,3)),R=A.filter(a=>rec.has(a.gid)),O=A.filter(a=>!rec.has(a.gid)),d=x=>{const ds=x.map(a=>a.date).sort();return ut('cq.range2',{from:ds[0],to:ds[ds.length-1]});};
+      L.push('',ut('cq.hCompare'),ut('cq.compareOld',{n:gids.length-3,range:d(O),proc:procLine(O)}),ut('cq.compareNew',{range:d(R),proc:procLine(R)}));}
+    else L.push('',ut('cq.hCompareNo'),ut('cq.compareNo',{n:gids.length}));
     // 試合ごとの推移（古い順）
     const G=batSeries(pid);
-    if(G.length>=2){L.push('','## 試合ごとの推移（古い順。直近3試合は、その試合を含む3試合をまとめた値）',
-      '日付 | 相手 | 打席 | 安打 | 三振 | 四死球 | 出塁率（直近3試合） | 空振り/スイング | 1打席の球数');
-      const ob=trendPoints(G,TRB[0]);G.forEach((g,i)=>L.push([g.date,g.opp,g.pa,g.h,g.k,g.bb,fmtV(ob[i].v,'r3')+'（'+fmtV(ob[i].r,'r3')+'）',g.swings?g.whiffs+'/'+g.swings:'-',g.ppa?(g.pitches/g.ppa).toFixed(1):'-'].join(' | ')));}
-    const N=80;L.push('','## 打席の一覧（新しい順'+(A.length>N?'、最新'+N+'打席':'、全'+A.length+'打席')+'）',
-      '日付 | 相手 | 回 | アウト | 走者 | 球の順番 | カウント | 結果');
-    A.slice(0,N).forEach(a=>L.push([a.date,a.opp,a.inn+'回',a.outs+'死',a.runners,a.pitched?a.seq:'-',a.pitched?a.count:'-',a.result+(a.rbi?'（打点'+a.rbi+'）':'')].join(' | ')));
-  }else L.push('','（まだ打席の記録がありません）');
+    if(G.length>=2){L.push('',ut('cq.hTrend'),
+      ut('cq.trendHead'));
+      const ob=trendPoints(G,TRB[0]);G.forEach((g,i)=>L.push([g.date,g.opp,g.pa,g.h,g.k,g.bb,ut('cq.trendObp',{v:fmtV(ob[i].v,'r3'),r:fmtV(ob[i].r,'r3')}),g.swings?g.whiffs+'/'+g.swings:'-',g.ppa?(g.pitches/g.ppa).toFixed(1):'-'].join(' | ')));}
+    const N=80;L.push('',ut('cq.hPas',{which:A.length>N?ut('cq.pasLatest',{n:N}):ut('cq.pasAll',{n:A.length})}),
+      ut('cq.pasHead'));
+    A.slice(0,N).forEach(a=>L.push([a.date,a.opp,ut('cq.paInn',{n:a.inn}),ut('cq.paOuts',{n:a.outs}),a.runners,a.pitched?a.seq:'-',a.pitched?a.count:'-',a.result+(a.rbi?ut('cq.paRbi',{n:a.rbi}):'')].join(' | ')));
+  }else L.push('',ut('cq.noPa'));
   if(pd.games.length){
-    L.push('','## 投手','試合ごと：日付 | 相手 | 投球回 | 球数 | 回ごとの球数 | 被安打 | 四死球 | 三振 | 失点 | 自責点');
-    pd.games.forEach(x=>L.push([x.date,x.opp,fmtIP(x.outs),x.np==null?'-':x.np,x.byInn?Object.keys(x.byInn).map(i=>i+'回'+x.byInn[i]).join(' '):'-',x.h,x.bb,x.k,x.r,x.er].join(' | ')+(x.mark?'（'+markText(x.mark)+'）':'')));
-    L.push('- 対戦のまとめ：'+Object.keys(pd.sum).map(k=>k+pd.sum[k]).join(' '));
-    L.push('- 回ごとの対戦：'+pd.byInn.map(x=>x.回+'回 打者'+x.打者+' 四死球'+x.四死球+' 三振'+x.三振).join(' / '));
-    if(pd.band&&pd.band.length)L.push('- その試合の球数ごとの対戦（打者に投げ始めた時点の球数）：'+pd.band.join(' / '));
-    const PG=pitSeries(pid);if(PG.length>=2){L.push('- 試合ごとの推移（古い順）：日付 | 打者 | 四死球 | 初球ストライク | 3ボールまで');
+    L.push('',ut('cq.hPit'),ut('cq.pitHead'));
+    pd.games.forEach(x=>L.push([x.date,x.opp,fmtIP(x.outs),x.np==null?'-':x.np,x.byInn?Object.keys(x.byInn).map(i=>ut('cq.pitInn',{i,n:x.byInn[i]})).join(' '):'-',x.h,x.bb,x.k,x.r,x.er].join(' | ')+(x.mark?ut('cq.pitMark',{m:markText(x.mark)}):'')));
+    L.push(ut('cq.pitSum',{list:Object.keys(pd.sum).map(k=>k+pd.sum[k]).join(' ')}));
+    L.push(ut('cq.pitByInn',{list:pd.byInn.map(x=>ut('cq.pitByInnItem',{inn:x.inn,bf:x.bf,bb:x.bb,k:x.k})).join(' / ')}));
+    if(pd.band&&pd.band.length)L.push(ut('cq.pitBand',{list:pd.band.join(' / ')}));
+    const PG=pitSeries(pid);if(PG.length>=2){L.push(ut('cq.pitTrend'));
       PG.forEach(g=>L.push('  '+[g.date,g.bf,g.bb,g.fn?g.fps+'/'+g.fn:'-',g.fn?g.b3+'/'+g.fn:'-'].join(' | ')));}
   }
   return L.join('\n');
@@ -2987,38 +3071,31 @@ function consultBox(scope,key,qs,build,intro,note,ph){
   ui.cqBuild=()=>build(ui.cq);let txt;if(ui.cqCache&&ui.cqCache.sig===sig)txt=ui.cqCache.txt;else{txt=ui.cqBuild();ui.cqCache={sig,txt};}ui.cqText=txt;
   // FormNote と同じ流れ：質問を選ぶ → 前提を書く → 質問文（見て直せる）→ 「質問文をコピーして、AIアプリに送る」→ 結果のひと言
   const shown=o.edited!=null?o.edited:txt;
-  let h='<section class="consult"><h2>'+({player:'この選手について',game:'この試合について',team:'このチームについて'}[scope]||'')+'AIに相談</h2>'+
+  let h='<section class="consult"><h2>'+ut('cq.box',{who:{player:ut('cq.boxPlayer'),game:ut('cq.boxGame'),team:ut('cq.boxTeam')}[scope]||''})+'</h2>'+
     '<div class="chips">'+qs.map(x=>'<button class="chip'+(o.q===x.k?' on':'')+'" data-act="cq" data-v="'+x.k+'" aria-pressed="'+(o.q===x.k)+'">'+esc(x.l)+'</button>').join('')+'</div>';
-  if(o.q==='free')h+='<label class="fld" for="cq-free"><span>相談したいこと</span><textarea id="cq-free" rows="3" maxlength="300" placeholder="'+esc(ph||'')+'">'+esc(o.free)+'</textarea></label>';
-  h+='<input id="cq-feel" class="cqin" maxlength="80" aria-label="前提（ベンチから見た印象・悩み）" placeholder="ベンチから見た印象・悩み" value="'+esc(o.feel||'')+'">';
-  h+='<label class="ck"><input type="checkbox" id="cq-hide"'+(o.hide?' checked':'')+'> 選手の名前を伏せる（「選手A」などとして渡す）</label>'+
-    '<textarea id="cq-text" class="cqtext" rows="6" aria-label="AIへの質問文">'+esc(shown)+'</textarea>'+
-    '<button class="btn primary wide" data-act="cq-send">質問文をコピーして、AIアプリに送る</button>'+
+  if(o.q==='free')h+='<label class="fld" for="cq-free"><span>'+ut('cq.freeLabel')+'</span><textarea id="cq-free" rows="3" maxlength="300" placeholder="'+esc(ph||'')+'">'+esc(o.free)+'</textarea></label>';
+  h+='<input id="cq-feel" class="cqin" maxlength="80" aria-label="'+ut('cq.feelLabel')+'" placeholder="'+ut('cq.feelPh')+'" value="'+esc(o.feel||'')+'">';
+  h+='<label class="ck"><input type="checkbox" id="cq-hide"'+(o.hide?' checked':'')+'>'+ut('cq.hide')+'</label>'+
+    '<textarea id="cq-text" class="cqtext" rows="6" aria-label="'+ut('cq.textLabel')+'">'+esc(shown)+'</textarea>'+
+    '<button class="btn primary wide" data-act="cq-send">'+ut('cq.send')+'</button>'+
     '<p class="aimsg" role="status">'+esc(ui.cqMsg||'')+'</p>'+
-    '<p class="hint">'+intro+'数字はこのアプリが計算したものだけを渡すので、AIの答えにも根拠が付きます。'+note+'</p></section>';
+    '<p class="hint">'+intro+ut('cq.note')+note+'</p></section>';
   return h;
 }
 function consultHTML(pid){
   const f=findPlayer(pid);if(!f)return '';const pitched=pitcherData(pid).games.length>0;
   const qs=CQ.filter(x=>(x.k!=='goal'||f.p.goal)&&(x.k!=='pitch'||pitched));
-  return consultBox('player',pid,qs,o=>consultText(pid,o),'質問とこの選手の記録をまとめた相談用の文章を作ります。',
-    '渡すのは、この選手の打席・投球の記録、今の課題、相手チーム名です。ほかの選手のことは入りません。打席が少ないうちは、AIも「まだ判断できない」と答えるように指示しています。','例：最近、打順を2番から6番にしたが、記録上の違いはある？');
+  return consultBox('player',pid,qs,o=>consultText(pid,o),ut('cq.pIntro'),
+    ut('cq.pNote'),ut('cq.pPh'));
 }
 // AIへの共通の指示
-function consultRules(what){return ['','# 守ってほしいこと',
-  '- 根拠は、下の記録の数字と場面だけにしてください。記録にないこと（フォーム・体格・性格・天気など）は推測しないでください。',
-  '- 数字を使うときは、何試合・何打席（何人）の中の数字かを添えてください。どちらかが10打席未満（または3試合未満）の比較は、結論を「まだ判断できない」と保留したうえで、その少ない打席に共通する特徴に絞って述べてください。',
-  '- 監督・コーチはベンチで試合を見ています。見ればわかる事実（「ヒットが出ていない」「初球からよく振る」など）や、精神論・一般論（「積極的に振ろう」など）は省き、記録の数字を掛け合わせて初めてわかる偏りや、意外な強みを優先してください。',
-  '- 掛け合わせた数字は、下の「掛け合わせ（アプリで計算）」をそのまま使い、打席の一覧から数え直さないでください。',
-  '- 根拠にした場面を、'+what+'で1つ以上あげてください。',
-  '- 選手は子どもです。否定的な言い方は避け、次の練習か試合で「これだけ意識すればいい」という具体的な声かけを1つ添えてください。',
-  '- 日本語で、全体で400〜500字に。'];}
+function consultRules(what){return ['',ut('cq.rules'),ut('cq.r1'),ut('cq.r2'),ut('cq.r3'),ut('cq.r4'),ut('cq.r5',{what}),ut('cq.r6'),ut('cq.r7')];}
 // 監督・コーチの印象（任意）：記録とのずれを答えてもらう
-function feelLine(o){const v=String((o&&o.feel)||'').trim();return v?['','（ベンチから見た監督・コーチの印象）「'+v+'」。この印象と記録が合っているところ、ずれているところも教えてください。']:[];}
+function feelLine(o){const v=String((o&&o.feel)||'').trim();return v?['',ut('cq.feel',{v})]:[];}
 // 名前を伏せるときの置きかえ（自チーム：選手A, B…／相手：相手1, 2…）
 function aliasMaker(on){const m=new Map();let a=0,b=0;
   const letter=n=>{let s='';n++;while(n>0){n--;s=String.fromCharCode(65+n%26)+s;n=Math.floor(n/26);}return s;};
-  const fn=(name,mine)=>{name=String(name||'');if(!on||!name)return name;if(!m.has(name))m.set(name,mine?'選手'+letter(a++):'相手'+(++b));return m.get(name);};
+  const fn=(name,mine)=>{name=String(name||'');if(!on||!name)return name;if(!m.has(name))m.set(name,mine?ut('cq.aliasMine',{x:letter(a++)}):ut('cq.aliasOpp',{n:++b}));return m.get(name);};
   fn.text=t=>{t=String(t||'');if(!on)return t;[...m.keys()].sort((x,y)=>y.length-x.length).forEach(k=>{if(k.length>=2)t=t.split(k).join(m.get(k));});return t;};
   return fn;}
 const r3=v=>isFinite(v)?v.toFixed(3).replace(/^0/,''):'-';
@@ -3134,7 +3211,7 @@ function teamConsultText(teamId,o){
     kind:paKindOf(a),rbi:a.rbi,xbh:['2B','3B','HR'].indexOf(a.res)>=0,res:a.res,f:a.f,b:k.b,s:k.s});});});
   // 先頭打者が出塁した回と、しなかった回の得点（全試合）
   let lo=[0,0,0],lf=[0,0,0];TL.forEach(x=>{const seen={};x.pas.forEach(a=>{if(seen[a.inn])return;seen[a.inn]=1;const r=(x.lineFor||[])[a.inn-1]|0,on=a.hit||KIND_RE.bb.test(a.text)||isROE(a),v=on?lo:lf;v[0]++;if(r>0)v[1]++;v[2]+=r;});});
-  const P=A.filter(a=>a.pitched),sl=(lab,list)=>{const v=splitLine(list);if(v.打席)L.push('- '+lab+'：'+Object.keys(v).map(k=>k+(v[k]==null?'-':v[k])).join(' '));};
+  const P=A.filter(a=>a.pitched),sl=(lab,list)=>{const v=splitLine(list);if(v[SPL.pa])L.push('- '+lab+'：'+Object.keys(v).map(k=>k+(v[k]==null?'-':v[k])).join(' '));};
   L.push('','## チームの打撃（場面別、アプリで計算）');
   sl('全打席',A);sl('勝った試合',A.filter(a=>a.win==='W'));sl('負けた試合',A.filter(a=>a.win==='L'));sl('得点圏',A.filter(a=>a.risp));sl('走者なし',A.filter(a=>a.runners==='走者なし'));
   sl('1〜3回',A.filter(a=>a.inn<=3));sl('4回以降',A.filter(a=>a.inn>=4));
