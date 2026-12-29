@@ -9,7 +9,8 @@ for (const timezone of timezones) {
     "storage.v1.test.js",
     "share.v1.test.js",
     "qr.v1.test.js",
-    "apps.test.js"
+    "apps.test.js",
+    "playread.test.js"
   ], {
     cwd: process.cwd(),
     env: { ...process.env, TZ: timezone },
@@ -49,7 +50,8 @@ const browser = spawnSync(process.execPath, [
   "baseballdecode-i18n.browser.test.js",
   "baseballdecode-history.browser.test.js",
   "bd-coachsync.browser.test.js",
-  "cross-links.browser.test.js"
+  "cross-links.browser.test.js",
+  "playread.browser.test.js"
 ], {
   cwd: process.cwd(),
   env: { ...process.env, TZ: "Asia/Tokyo" },

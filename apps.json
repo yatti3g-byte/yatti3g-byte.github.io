@@ -89,6 +89,17 @@
       "repo": "yatti3g-byte.github.io"
     },
     {
+      "id": "playread",
+      "name": "PlayRead",
+      "tagline": "野球の状況判断や戦術を、シミュレーションで体験するアプリ",
+      "url": {"ja": "/PlayRead/"},
+      "category": "baseball",
+      "series": "dugouttools",
+      "audience": "選手・保護者・指導者",
+      "status": "public",
+      "repo": "yatti3g-byte.github.io"
+    },
+    {
       "id": "thinktrace",
       "name": "ThinkTrace",
       "tagline": "どこに注目すれば解けるかを練習する問題",

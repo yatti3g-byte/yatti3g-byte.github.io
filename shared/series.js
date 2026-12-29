@@ -54,7 +54,11 @@
     { name: 'BaseballDecode', path: { ja: '/BaseballDecode/', en: '/BaseballDecode/en/', es: '/BaseballDecode/es/' }, langs: ['ja', 'en', 'es'],
       ja: '指導の言葉を、体の動きと練習に訳す野球用語辞典',
       en: 'Turns coaching phrases into body movements and drills',
-      es: 'Traduce las frases de los entrenadores a movimientos y ejercicios' }
+      es: 'Traduce las frases de los entrenadores a movimientos y ejercicios' },
+    { name: 'PlayRead', path: '/PlayRead/', langs: ['ja'],
+      ja: '野球の状況判断や戦術を、シミュレーションで体験するアプリ',
+      en: 'Practice baseball decisions with simulated game situations',
+      es: 'Practica decisiones de béisbol con situaciones de juego simuladas' }
   ];
 
   // §1 の文言

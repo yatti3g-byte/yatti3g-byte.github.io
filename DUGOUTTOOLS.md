@@ -27,8 +27,9 @@ MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存�
 | coachsync | CoachSync | なし | /CoachSync/ | ja | `coachsync_` | なし |
 | tapscorebook | TapScorebook | なし | /TapScorebook/ | ja | `tapscorebook_` | なし |
 | baseballdecode | BaseballDecode | なし | /BaseballDecode/ /BaseballDecode/en/ /BaseballDecode/es/ | ja en es | `baseballdecode-` | なし |
+| playread | PlayRead | なし | /PlayRead/ | ja | `playread-` | なし |
 
-BaseballDecode の用語 id（bat-001 など）は公開したら変えない・消さない（ほかのアプリやURLから参照するため）。TapScorebook のプレーの id も同じ（公開したら変えない・消さない）
+BaseballDecode の用語 id（bat-001 など）は公開したら変えない・消さない（ほかのアプリやURLから参照するため）。TapScorebook のプレーの id と、PlayRead の場面の id（def-001 など）・選択肢の id も同じ（公開したら変えない・消さない）
 
 一言説明（全ページ同じ文。MUST）：
 | 名前 | ja | 短い形（狭い場所だけ） | en | es |
@@ -40,6 +41,7 @@ BaseballDecode の用語 id（bat-001 など）は公開したら変えない・
 | CoachSync | 同時に進める練習メニューを組み立てる | 練習メニュー作り | Plan practice drills that run at the same time | Organiza ejercicios de práctica que se hacen al mismo tiempo |
 | TapScorebook | 迷ったプレーの記号と書き方を、場面から引けるガイド | スコアの書き方 | Look up how to mark tricky plays in a scorebook, by situation | Busca cómo anotar jugadas difíciles en el scorebook, por situación |
 | BaseballDecode | 指導の言葉を、体の動きと練習に訳す野球用語辞典 | 野球用語の翻訳 | Turns coaching phrases into body movements and drills | Traduce las frases de los entrenadores a movimientos y ejercicios |
+| PlayRead | 野球の状況判断や戦術を、シミュレーションで体験するアプリ | 状況判断の練習 | Practice baseball decisions with simulated game situations | Practica decisiones de béisbol con situaciones de juego simuladas |
 - en/es のページで日本語だけのアプリには「(Japanese only)」「(solo en japonés)」を添える。en/es の文はネイティブ未確認
 - 一覧では表示中のアプリ自身を太字・リンクなしにする
 - 対象外：ScoreScan（claude.ai 内のみで動くため一覧に入れない）

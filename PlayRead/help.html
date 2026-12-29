@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlayReadの使い方｜野球の状況判断の練習</title><meta name="theme-color" content="#f6f5f0">
+<meta name="description" content="野球の判断を練習するPlayReadの使い方です。場面の選び方、「得点の目安」の見方、根拠にした資料、記録の扱いをまとめています。">
+<meta property="og:type" content="article"><meta property="og:title" content="PlayReadの使い方"><meta property="og:description" content="野球の判断を練習するPlayReadの使い方です。場面の選び方、「得点の目安」の見方、根拠にした資料、記録の扱いをまとめています。">
+<meta property="og:url" content="https://yatti3g-byte.github.io/PlayRead/help.html"><link rel="canonical" href="https://yatti3g-byte.github.io/PlayRead/help.html"><meta property="og:image" content="https://yatti3g-byte.github.io/PlayRead/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="/shared/tokens.v1.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:15px/1.7 var(--font);-webkit-text-size-adjust:100%;overflow-x:clip}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a{color:var(--accent-text)}
+main{max-width:720px;margin:0 auto;padding:20px 16px 64px;display:flex;flex-direction:column;gap:16px}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:20px;line-height:1.3;margin:0 0 8px}
+h3{font-size:16px;margin:16px 0 4px}
+p{margin:0 0 10px}
+.lead{color:var(--muted);font-size:16px;margin:8px 0 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:800;text-decoration:none;font-size:16px}
+.apphead{display:flex;align-items:center;gap:12px}
+.apphead .series-tag{display:block;font-size:12px;color:var(--muted);font-weight:400;line-height:1.3}
+.applogo{flex:none}.applogo .on{fill:#2f7d4f}.applogo .plate{fill:#1f2a22}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .applogo .on{fill:#58b87e}:root:not([data-theme="light"]) .applogo .plate{fill:#e8ede9}}
+:root[data-theme="dark"] .applogo .on{fill:#58b87e}:root[data-theme="dark"] .applogo .plate{fill:#e8ede9}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.n{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:800}
+.steps b{display:block;font-size:16px;margin-top:5px}
+.steps p{margin:2px 0 0}
+ul{margin:0;padding-left:1.3em}
+li{margin:4px 0}
+.note{background:var(--wn);border-radius:10px;padding:12px 14px;margin:12px 0 0}
+details{border-top:1px solid var(--line);padding:10px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;min-height:44px;padding:8px 0}
+details p{margin:6px 0 0}
+.data h3{margin:14px 0 4px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="apphead"><svg class="applogo" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect class="on" x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)"/><rect class="on" x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)"/><rect class="on" x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)"/><path class="plate" d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z"/></svg><h1>PlayReadの使い方<span class="series-tag">DugoutTools</span></h1></div>
+    <p class="lead">守備・走塁・配球の場面で「自分ならどうする？」を1つ選び、起こることと理由を見るアプリです。小学生から大人まで使えます。</p>
+  </header>
+  <p style="margin:0"><a class="cta" href="./">PlayReadを開く</a></p>
+
+  <section class="card" aria-labelledby="h-start">
+    <h2 id="h-start">はじめる手順</h2>
+    <ol class="steps">
+      <li><span class="n">1</span><div><b>場面を選ぶ</b><p>守備・走塁・配球が3つずつ、全部で9つの場面があります。どこから始めてもかまいません。</p></div></li>
+      <li><span class="n">2</span><div><b>図と文を見て、1つ選ぶ</b><p>アウトの数と走者のいる塁をたしかめてから、どうするかを決めます。知らない言葉は「言葉の意味」で調べられます。</p></div></li>
+      <li><span class="n">3</span><div><b>結果と理由を見る</b><p>「同じ場面で、もう一度選ぶ」を押すと、ほかの答えもためせます。</p></div></li>
+    </ol>
+  </section>
+
+  <section class="card" aria-labelledby="h-feat">
+    <h2 id="h-feat">主な機能</h2>
+    <h3>選び方の評価</h3>
+    <ul>
+      <li><b>おすすめ</b>：その場面で、いちばん理由のある選び方です。</li>
+      <li><b>これもあり</b>：場面によっては良い選び方です。</li>
+      <li><b>危険が大きい</b>：うまくいっても得が少ないか、失敗したときの損が大きい選び方です。</li>
+      <li><b>ルール上できない</b>：ルールで認められていない選び方です。今の9つの場面にはありません。</li>
+    </ul>
+    <h3>3つに分けた説明</h3>
+    <p>「ルールでできるか」「作戦として良いか」「得点にどうひびくか」を分けて書いています。</p>
+    <h3>得点の目安</h3>
+    <p>アウトの数と走者のいる塁から、その回にこれから入りそうな点を表した数字です。たとえば0アウト一塁は0.83点です。アメリカの大リーグの平均から作られた表（<a href="https://library.fangraphs.com/misc/re24/" target="_blank" rel="noopener">FanGraphsの「RE24」の説明・英語</a>）を使っています。</p>
+    <p>点差、何回か、選手の力は入っていません。くらべるのに向かない場面では、数字を出さずに、その理由を書いています。</p>
+    <h3>どれくらい成功すれば得？</h3>
+    <p>盗塁のように成功と失敗がある場面では、「10回のうち何回より多く成功すれば得か」を、得点の目安から計算して出します。実際の成功率を調べた数字ではありません。</p>
+    <h3>根拠にした資料</h3>
+    <p>場面ごとに、ルール・得点の目安・配球の資料へのリンクと、確認した日を付けています。</p>
+  </section>
+
+  <section class="card data" id="data" aria-labelledby="h-data">
+    <h2 id="h-data">データの扱い</h2>
+    <h3>どこで処理するか</h3>
+    <p>結果の表示と得点の目安の計算は、すべてこの端末のブラウザの中で行います。</p>
+    <h3>この端末に保存するもの</h3>
+    <ul>
+      <li>答えた場面と、その場面で最後に選んだ答えだけを、このブラウザの localStorage に保存します。</li>
+      <li>場面の一覧の「記録を消す…」か、ブラウザの閲覧データ（サイトデータ）を消すと削除されます。</li>
+      <li>記録が読めなくなっていたときは、消さずに残し、画面でお知らせします。そのあいだ、新しい答えは保存しません。</li>
+    </ul>
+    <h3>外と通信するとき</h3>
+    <ul>
+      <li>ページを開くときに、PlayRead自身のファイルを、このサイト（yatti3g-byte.github.io）から読み込みます。ほかの配信元からは何も読み込みません。</li>
+      <li>選んだ答えや記録を、サーバーに送ることはありません。</li>
+      <li>「根拠にした資料」のリンクを押すと、その資料のサイトが開きます。</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="h-faq">
+    <h2 id="h-faq">よくある質問</h2>
+    <details><summary>アプリのインストールや登録は必要ですか？</summary><p>いりません。ブラウザで開くだけで使えます。無料です。</p></details>
+    <details><summary>正解は1つですか？</summary><p>場面によります。「はっきり決まる場面」には、おすすめの選び方があります。「場面で変わる場面」は、点差や選手の力で良い選び方が変わるので、それぞれの良い点と気をつける点をくらべてください。</p></details>
+    <details><summary>チームで教わったことと、ちがいます</summary><p>監督・コーチの考えと、チームの決まりを優先してください。相手や味方の力、グラウンドの様子で、良い判断は変わります。</p></details>
+    <details><summary>「得点の目安」の数字は、少年野球の数字ですか？</summary><p>ちがいます。大人のプロ野球（アメリカの大リーグ）の平均から作られた数字です。少年野球とは点の入り方がちがうので、選び方どうしの大きさをくらべるために使ってください。勝ち負けの予想ではありません。</p></details>
+    <details><summary>同じ答えを選ぶと、いつも同じ結果になりますか？</summary><p>なります。運で結果が変わると、良い判断なのか分かりにくくなるためです。起こりうる別の結果は「こうなることもあります」に書いています。</p></details>
+    <details><summary>変化球が出てこないのは、なぜですか？</summary><p>学童野球では変化球が禁止されているためです。配球の場面は、まっすぐの高さとコースだけで作っています。</p></details>
+    <details><summary>インターネットがなくても使えますか？</summary><p>使えません。ページを開くときに通信が必要です。</p></details>
+  </section>
+
+  <div id="dt-series" data-version="1.0"></div>
+</main>
+<script src="/shared/share.v1.js"></script>
+<script src="/shared/series.js" defer></script>
+</body>
+</html>
