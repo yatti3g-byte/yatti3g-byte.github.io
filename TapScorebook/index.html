@@ -1367,7 +1367,7 @@
           category: "basic",
           catLabel: "ヒット・アウトの基本",
           title: "フライ・ライナーを捕ってアウト（レフトフライ・センターフライなど）",
-          keywords: "フライ フライアウト 飛球 打ち上げ ポップフライ 外野フライ 内野フライ レフトフライ センターフライ ライトフライ ショートフライ セカンドフライ サードフライ ファーストフライ キャッチャーフライ ピッチャーフライ ファウルフライ 左飛 中飛 右飛 遊飛 二飛 三飛 一飛 捕飛 投飛 ライナー ライナーアウト 直接捕球 ノーバウンド 捕った アウト F7 F8 F9 L6 ⌒ ひきゅう",
+          keywords: "外野フライ フライ フライアウト 飛球 打ち上げ ポップフライ 外野フライ 内野フライ レフトフライ センターフライ ライトフライ ショートフライ セカンドフライ サードフライ ファーストフライ キャッチャーフライ ピッチャーフライ ファウルフライ 左飛 中飛 右飛 遊飛 二飛 三飛 一飛 捕飛 投飛 ライナー ライナーアウト 直接捕球 ノーバウンド 捕った アウト F7 F8 F9 L6 ⌒ ひきゅう",
           dirWords: true,
           symbols: {
             waseda: "捕った野手の番号に ⌒ ＋ アウト番号（レフトフライなら 7⌒ ）",
@@ -1487,7 +1487,7 @@
           category: "batted",
           catLabel: "バットで打った",
           title: "内野安打（内野ゴロで一塁へ送球されたが間に合わずセーフ）",
-          keywords: "内野安打 ヒット 単打 ボテボテ 深いゴロ 間に合わない 1B H",
+          keywords: "内野安打 ヒット 単打 ボテボテ 深いゴロ 間に合わない 1B H バントヒット セーフティバント",
           symbols: {
             waseda: "右下へ赤線（または ― ）＋ 打球処理した野手番号（例：5, 6, 4 など）",
             keio: "1B（または H ）＋ 打球処理した野手番号（例：5, 6, 4 など）"
@@ -1545,7 +1545,7 @@
           category: "batted",
           catLabel: "バットで打った",
           title: "内野ゴロで一塁ではなく別の塁へ送球し全員セーフ（野選）",
-          keywords: "野選 フィールダースチョイス FC 選択 全部セーフ フィリップスチョイス",
+          keywords: "野選 フィールダースチョイス FC 選択 全部セーフ フィリップスチョイス フィルダースチョイス",
           symbols: {
             waseda: "FC（または 6FC ）",
             keio: "FC（または 6FC ）"
@@ -1603,7 +1603,7 @@
           category: "strikeout",
           catLabel: "三振・フォアボール",
           title: "振り逃げ（捕手が正規捕球できなかった第三ストライク）",
-          keywords: "振り逃げ 振逃 第3ストライク パスボール ワイルドピッチ K WP PB ワンバウンド 後逸",
+          keywords: "振り逃げ 振逃 第3ストライク K WP PB ワンバウンド 後逸 パスボール ワイルドピッチ",
           symbols: {
             waseda: "セーフ時：K（または SO ）＋ 進塁線に WP または PB / アウト時：K ＋ 2-3 等",
             keio: "セーフ時：K（または SO ）＋ 進塁線に WP または PB / アウト時：K ＋ 2-3 等"
@@ -1622,7 +1622,7 @@
           category: "strikeout",
           catLabel: "三振・フォアボール",
           title: "フォアボール（四球）・デッドボール（死球）",
-          keywords: "フォアボール 四球 デッドボール 死球 B BB DB HBP",
+          keywords: "フォアボール 四球 デッドボール 死球 B BB DB HBP 敬遠 申告敬遠 故意四球",
           symbols: {
             waseda: "四球：B / 死球：DB",
             keio: "四球：BB / 死球：HBP（または DB ）"
@@ -1641,7 +1641,7 @@
           category: "runner",
           catLabel: "走者が動いた",
           title: "ランナーが盗塁してセーフになった",
-          keywords: "盗塁 スチール S SB 走った 進塁",
+          keywords: "盗塁 スチール S SB 走った 進塁 二盗 三盗 本盗 ホームスチール 重盗 ダブルスチール",
           symbols: {
             waseda: "進塁線上に S（または SB ）＋ その時の打者番号",
             keio: "進塁線上に SB（または S ）＋ その時の打者番号"
@@ -1660,7 +1660,7 @@
           category: "runner",
           catLabel: "走者が動いた",
           title: "キャッチャーが球を逸らしてランナーが進んだ（WP と PB の違い）",
-          keywords: "暴投 捕逸 ワイルドピッチ パスボール WP PB 逸らす 後逸 ワンバウンド",
+          keywords: "パスボール ワイルドピッチ 暴投 捕逸 ワイルドピッチ パスボール WP PB 逸らす 後逸 ワンバウンド そらした 後ろにそらした バックネット",
           symbols: {
             waseda: "投手責任：WP / 捕手責任：PB（＋打順番号）",
             keio: "投手責任：WP / 捕手責任：PB（＋打順番号）"
@@ -1680,7 +1680,7 @@
           category: "runner",
           catLabel: "走者が動いた",
           title: "送りバント（犠打）の書き方と成立条件",
-          keywords: "送りバント 犠打 バント SH SAC 犠牲バント 成立条件",
+          keywords: "送りバント 犠打 バント SH SAC 犠牲バント 成立条件 スクイズ スクイズバント",
           symbols: {
             waseda: "犠打記号（◇や△など）＋ 1-3（投ゴロなら）＋ アウト番号",
             keio: "SH（または SAC ）＋ 1-3 ＋ アウト番号"
@@ -1743,7 +1743,7 @@
           category: "runner",
           catLabel: "走者が動いた",
           title: "牽制アウト・盗塁失敗（走者が塁間でアウトになった）",
-          keywords: "牽制 盗塁死 盗塁失敗 挟殺 CS 1-3 2-6",
+          keywords: "牽制 盗塁死 盗塁失敗 挟殺 CS 1-3 2-6 挟まれた ランダウン 牽制死 けん制",
           symbols: {
             waseda: "走者マスの該当辺の途中でアウト線 ＋ 2-6（捕→遊なら）＋ アウト番号",
             keio: "走者マスの該当辺の途中で CS 2-6 ＋ アウト番号"
@@ -1781,7 +1781,7 @@
           category: "sub",
           catLabel: "守備で起きたこと",
           title: "代打（ピンチヒッター）が出た・そのまま守備についた",
-          keywords: "代打 ピンチヒッター PH 選手交代 代走 PR",
+          keywords: "代打 ピンチヒッター PH 選手交代 代走 PR ピンチランナー 交代",
           symbols: {
             waseda: "選手欄の下段に新選手名 ＋ PH（代走なら PR ）",
             keio: "選手欄の下段に新選手名 ＋ PH（代走なら PR ）"
@@ -2074,7 +2074,9 @@
       // 一致の度合いが高い順に並べる（多くのプレーに出てくる言葉は軽く、珍しい言葉は重く数える）
       const DIR_WORDS = "レフト 左翼 左翼手 センター 中堅 中堅手 ライト 右翼 右翼手 ショート 遊撃 遊撃手 セカンド 二塁手 サード 三塁手 ファースト 一塁手 ピッチャー 投手 キャッチャー 捕手 外野 内野";
       // 漢字の言葉をひらがなで打っても見つかるように、読みを索引に足す
-      const READINGS = {"振り逃げ":"ふりにげ","盗塁":"とうるい","野選":"やせん","野手選択":"やしゅせんたく","犠打":"ぎだ","犠飛":"ぎひ","犠牲フライ":"ぎせいふらい","併殺":"へいさつ","四球":"しきゅう","死球":"しきゅう","失策":"しっさく","悪送球":"あくそうきゅう","落球":"らっきゅう","暴投":"ぼうとう","捕逸":"ほいつ","三振":"さんしん","空振り":"からぶり","見逃し":"みのがし","代打":"だいだ","代走":"だいそう","牽制":"けんせい","内野安打":"ないやあんだ","安打":"あんだ","単打":"たんだ","二塁打":"にるいだ","三塁打":"さんるいだ","本塁打":"ほんるいだ","打点":"だてん","得点":"とくてん","守備交代":"しゅびこうたい","無補殺":"むほさつ","内野ゴロ":"ないやごろ","外野":"がいや","内野":"ないや","送りバント":"おくりばんと","進塁":"しんるい","走塁":"そうるい","刺殺":"しさつ","補殺":"ほさつ"};
+      const READINGS = {"振り逃げ":"ふりにげ","盗塁":"とうるい","野選":"やせん","野手選択":"やしゅせんたく","犠打":"ぎだ","犠飛":"ぎひ","犠牲フライ":"ぎせいふらい","併殺":"へいさつ","四球":"しきゅう","敬遠":"けいえん","挟殺":"きょうさつ","死球":"しきゅう","失策":"しっさく","悪送球":"あくそうきゅう","落球":"らっきゅう","暴投":"ぼうとう","捕逸":"ほいつ","三振":"さんしん","空振り":"からぶり","見逃し":"みのがし","代打":"だいだ","代走":"だいそう","牽制":"けんせい","内野安打":"ないやあんだ","安打":"あんだ","単打":"たんだ","二塁打":"にるいだ","三塁打":"さんるいだ","本塁打":"ほんるいだ","打点":"だてん","得点":"とくてん","守備交代":"しゅびこうたい","無補殺":"むほさつ","内野ゴロ":"ないやごろ","外野":"がいや","内野":"ないや","送りバント":"おくりばんと","進塁":"しんるい","走塁":"そうるい","刺殺":"しさつ","補殺":"ほさつ"};
+      // 質問の形に付くだけの言葉。検索では数えない（「三振 書き方」で別のカードが上に来ないように）
+      const STOP_WORDS = ["書き方", "書きかた", "かきかた", "付け方", "つけ方", "つけかた", "どう書く", "どうかく", "どこに書く", "どこにかく", "書く場所", "記入方法", "記入", "記号", "やり方", "方法", "スコアブック", "スコア", "とは", "どうする", "教えて"];
       function normText(str) {
         return String(str || "")
           .normalize("NFKC")
@@ -2096,7 +2098,11 @@
           play.catLabel, play.plainSummary || "", play.situationExample || "", termsDesc,
           play.sym.waseda, play.sym.keio, play.symbols.waseda, play.symbols.keio, play.conclusionText, play.reason
         ].join(" "));
+        // キーワードの先頭のほう（そのプレーを指す主な呼び名）と完全に一致したら上に出す
+        const kws = splitWords(play.keywords + " " + readingsOf(play.keywords));
         return {
+          kwHead: kws.slice(0, 4),
+          kwAll: kws,
           title: normText(play.title + readingsOf(play.title)).replace(/\s+/g, ""),
           main: normText(mainRaw + " " + readingsOf(mainRaw)),
           sub: sub
@@ -2118,14 +2124,31 @@
         SEARCH_INDEX.forEach(function (e) { if (e.main.indexOf(w) !== -1 || e.sub.indexOf(w) !== -1) df += 1; });
         return df === 0 ? 0 : Math.log(1 + SEARCH_INDEX.length / df);
       }
+      const STOP_NORM = STOP_WORDS.map(normText).sort(function (a, b) { return b.length - a.length; });
+      function stripStopWords(text) {
+        let t = text;
+        STOP_NORM.forEach(function (w) { t = t.split(w).join(" "); });
+        return t;
+      }
       function queryWords(query) {
-        const compact = normText(query).replace(/\s+/g, "");
+        const cleaned = stripStopWords(normText(query));
+        // 質問の言葉しかないとき（「書き方」だけ など）は、そのまま探す
+        const base = cleaned.replace(/[\sのはをにでへがと？?]+/g, "") ? cleaned : normText(query);
+        const compact = base.replace(/\s+/g, "").replace(/^[のはをにでへがと]+|[のはをにでへがと？?]+$/g, "");
         const found = {};
-        splitWords(query).forEach(function (w) { found[w] = true; });
-        SEARCH_VOCAB.forEach(function (v) {
-          if (compact.indexOf(v) !== -1) found[v] = true;
+        splitWords(base).forEach(function (w) {
+          const t = w.replace(/^[のはをにでへがと]+|[のはをにでへがと？?]+$/g, "");
+          if (t) found[t] = true;
         });
-        const words = Object.keys(found);
+        const fromVocab = {};
+        SEARCH_VOCAB.forEach(function (v) {
+          if (compact.indexOf(v) !== -1) { found[v] = true; fromVocab[v] = true; }
+        });
+        // 辞書から拾った言葉が、ほかに拾った長い言葉の一部なら数えない（「選手交代」の中の「交代」など）
+        const vocabHits = Object.keys(fromVocab);
+        const words = Object.keys(found).filter(function (w) {
+          return !vocabHits.some(function (o) { return o !== w && o.length > w.length && o.indexOf(w) !== -1; });
+        });
         const weights = {};
         words.forEach(function (w) { weights[w] = wordWeight(w); });
         return { whole: compact, words: words, weights: weights };
@@ -2138,6 +2161,10 @@
         });
         if (qw.whole.length >= 2 && entry.main.replace(/\s+/g, "").indexOf(qw.whole) !== -1) score += 4;
         if (qw.whole.length >= 2 && entry.title.indexOf(qw.whole) !== -1) score += 4;
+        qw.words.forEach(function (w) {
+          if (entry.kwHead.indexOf(w) !== -1) score += 6;
+          else if (entry.kwAll.indexOf(w) !== -1) score += 3;
+        });
         return score;
       }
 
