@@ -12,7 +12,7 @@
 //   AI相談の部分も含めて日本語の字が出ない。見本の選手名・チーム名はスペイン語
 // - AI相談の文（選手・試合・チーム × 質問すべて × 名前を伏せる／伏せない × 前提あり）に、日本語の字と埋まっていない {name} の印がなく、
 //   スペイン語で答える指示がある。投手の質問だけ、肩・ひじの安全の文（DUGOUTTOOLS.md §7）が相談文と画面に入る
-// スペイン語版の入口はまだないので（段階5d で出す）、日本語の入口の lang を es にし、data/es/engine.js・ui.js を読ませたページで開く。
+// 本物の入口（/TapScore/es/）は tapscore.entry.browser.test.js で確かめる。ここでは比べやすいよう、日本語の入口の lang を es にし、data/es/engine.js・ui.js を読ませたページで開く。
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { chromium } from "playwright";

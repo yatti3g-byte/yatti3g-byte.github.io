@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo usar TapScore · Preguntas | App gratis para anotar béisbol juvenil</title>
+<meta name="theme-color" content="#f6f5f0">
+<meta name="description" content="Cómo usar TapScore, una app gratis para anotar juegos de béisbol juvenil: armar la lista, anotar, hacer cambios, leer las estadísticas, fichas de jugadores, consultar a la IA, compartir el avance y archivos de respaldo, con preguntas frecuentes.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cómo usar TapScore · Preguntas">
+<meta property="og:description" content="Cómo usar TapScore, una app gratis para anotar béisbol juvenil: lista, anotación, estadísticas, consultar a la IA, compartir el avance y archivos de respaldo.">
+<meta property="og:url" content="https://yatti3g-byte.github.io/TapScore/es/help.html">
+<link rel="canonical" href="https://yatti3g-byte.github.io/TapScore/es/help.html">
+<link rel="alternate" hreflang="ja" href="https://yatti3g-byte.github.io/TapScore/help.html">
+<link rel="alternate" hreflang="en" href="https://yatti3g-byte.github.io/TapScore/en/help.html">
+<link rel="alternate" hreflang="es" href="https://yatti3g-byte.github.io/TapScore/es/help.html">
+<link rel="alternate" hreflang="x-default" href="https://yatti3g-byte.github.io/TapScore/help.html">
+<meta property="og:image" content="https://yatti3g-byte.github.io/TapScore/es/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_419">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="/shared/tokens.v1.css">
+<style>
+/* TapScore 本体と同じ色・文字（日本語版・英語版の使い方ページと同じ形） */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.7;font-size:16px}
+.wrap{max-width:680px;margin:0 auto;padding:16px 16px 64px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:800;font-size:20px}
+.open{background:var(--accent);color:var(--accent-ink,#1f2a22);text-decoration:none;font-weight:700;border-radius:12px;padding:10px 16px;font-size:15px}
+h1{font-size:24px;margin:18px 0 12px}
+h2{font-size:18px;margin:26px 0 8px}
+.apphead{display:flex;align-items:center;gap:10px}.apphead .series-tag{display:block;font-size:12px;color:var(--muted);font-weight:400;letter-spacing:0;line-height:1.3}
+.applogo{flex:none}.applogo .lb{fill:#cfe3d6}.applogo .lh{fill:#2f7d4f}.applogo .lp{fill:#1f2a22}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .applogo .lb{fill:#33423a}:root:not([data-theme="light"]) .applogo .lh{fill:#58b87e}:root:not([data-theme="light"]) .applogo .lp{fill:#e8ede9}}
+:root[data-theme="dark"] .applogo .lb{fill:#33423a}:root[data-theme="dark"] .applogo .lh{fill:#58b87e}:root[data-theme="dark"] .applogo .lp{fill:#e8ede9}
+header.top .apphead{display:flex;align-items:center;gap:8px}
+.data h3{font-size:15px;margin:12px 0 4px}.data h3:first-child{margin-top:0}.data p,.data li{font-size:14px;line-height:1.7;margin:0}.data ul{margin:0;padding-left:1.2em}.data .dnote{margin-top:12px;color:var(--muted);font-size:13px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 12px}
+ol.start{margin:0;padding-left:1.3em}ol.start li{margin:6px 0}
+.b{display:inline-block;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:0 6px;font-weight:700;font-size:.92em;line-height:1.6}
+.warn{background:var(--wn);border-radius:12px;padding:10px 14px;font-size:15px;margin:0 0 12px}
+.tut{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 0;padding:0;list-style:none;font-size:14px}
+.tut li{background:var(--accent2);border-radius:10px;padding:6px 10px}.tut b{display:block;color:var(--accent-text)}
+.search{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:0 0 10px}
+.grp{font-size:13px;font-weight:700;color:var(--muted);margin:16px 0 6px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:0 0 6px}
+summary{cursor:pointer;list-style:none;padding:11px 36px 11px 14px;font-weight:700;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";position:absolute;right:14px;top:10px;color:var(--accent)}
+details[open] summary::after{content:"－"}
+details p{margin:0;padding:0 14px 12px;font-size:15px}
+.none{display:none;color:var(--muted);font-size:15px}
+.notelinks{margin:0;padding-left:1.2em}.notelinks li{margin:4px 0}.notelinks a{color:var(--accent)}
+.backlink{font-size:13px;text-align:center;margin-top:28px}.backlink a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><span class="brand apphead"><svg class="applogo" width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect class="lb" x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)"/><rect class="lb" x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)"/><rect class="lh" x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)"/><path class="lp" d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z"/></svg><span>TapScore<span class="series-tag">DugoutTools</span></span></span><a class="open" href="./index.html">Abrir la app</a></header>
+
+<h1>Cómo usar · Preguntas</h1>
+
+<div class="card">
+<ol class="start">
+<li><b>Arma la lista</b>: <span class="b">Lista de tu equipo</span> en la pantalla de inicio. También puedes usar TapScore sin lista.</li>
+<li><b>Crea un juego</b>: <span class="b">Empezar un juego nuevo</span> → ingresa la alineación → elige quién batea primero en <span class="b">Anotar</span>.</li>
+<li><b>Anota</b>: solo toca un botón por cada lanzamiento. Cuando batean la bola, toca <span class="b">En juego</span> → el resultado → el defensor hacia donde fue la bola (en un out, el defensor que la atrapó).</li>
+</ol>
+<ul class="tut">
+<li><b>Demostración de 1 minuto</b>De los jugadores de muestra a los consejos de la IA</li>
+<li><b>Cómo leer la pantalla Anotar</b>Qué aparece en cada lugar</li>
+<li><b>Anotar jugadas</b>Aprende tocando</li>
+<li><b>Cambios</b>Emergentes y lanzadores</li>
+<li><b>Después del juego</b>Avance, imagen, respaldo</li>
+<li><b>Preparar un juego</b>De la lista a la alineación</li>
+<li><b>Fichas de jugadores</b>Estadísticas de cada jugador</li>
+<li><b>Consultar a la IA</b>Pasa tus registros a la IA</li>
+</ul>
+<p style="margin:8px 0 0;font-size:14px;color:var(--muted)"><span class="b">Tutoriales</span>, en la pantalla de inicio, te muestra cada pantalla en más o menos un minuto con un juego de muestra. La “Demostración de 1 minuto” va desde los jugadores de muestra hasta la consulta a la IA. En “Anotar jugadas” aprendes a anotar lanzamiento por lanzamiento tocando de verdad los botones en un juego de muestra. También están “Cambios” y “Después del juego”.</p>
+</div>
+
+<div class="warn">Los registros se guardan automáticamente en este teléfono (no hay botón de guardar). Por si pierdes el teléfono, toca de vez en cuando <span class="b">Hacer un archivo de respaldo</span> en la pantalla de inicio y guarda una copia en una unidad en la nube o algo parecido.</div>
+
+<h2>Cómo se manejan tus datos</h2>
+<div class="card data">
+<h3>Dónde se procesa</h3>
+<p>Todos los registros y estadísticas se calculan dentro del navegador de este teléfono.</p>
+<h3>Qué se guarda en este dispositivo</h3>
+<ul>
+<li>Los registros de los juegos, las listas, los ajustes y las copias de reserva automáticas se guardan en este navegador.</li>
+<li>Los archivos de respaldo solo se crean cuando tú haces uno.</li>
+<li>Si borras los datos del navegador, también se borran los registros, así que guarda un archivo de respaldo.</li>
+<li>Los registros se guardan por separado para cada idioma. La versión en español, la japonesa (<a href="../" lang="ja">日本語</a>) y la inglesa (<a href="../en/" lang="en">English</a>) no comparten registros. Para pasarlos de una a otra, haz un archivo de respaldo en una y ábrelo con “Abrir un archivo” en la otra.</li>
+</ul>
+<h3>Cuándo se conecta a internet</h3>
+<ul>
+<li>Al abrir la página, se carga la app. Una vez abierta, funciona sin señal.</li>
+<li>En estos casos, el contenido va a quien tú elijas:
+<ul><li>Cuando compartes el avance o una imagen de las estadísticas</li><li>Cuando envías un enlace con “Pasar la anotación” (el enlace contiene el registro del juego)</li><li>Cuando pasas una pregunta de “Consultar a la IA” a una app de IA</li></ul></li>
+</ul>
+<p class="dnote">Los registros y las fotos nunca se envían a nuestros servidores. Solo salen de tu dispositivo cuando tú los compartes o los pasas a una app de IA. (Si abres TapScore dentro de claude.ai, los registros se comparten dentro de ese equipo).</p>
+</div>
+
+<h2>Preguntas</h2>
+<input class="search" id="q" type="search" placeholder="Busca por palabra (p. ej.: robo, nombre, IA)" aria-label="Buscar en las preguntas por palabra">
+<p class="none" id="none">No se encontró nada. Prueba con otra palabra.</p>
+
+<div id="faq">
+<p class="grp">Anotar</p>
+<details><summary>Solo quiero anotar el resultado de cada turno, no cada lanzamiento</summary><p>En la pantalla Anotar, toca <span class="b">Más</span> → <span class="b">Cambiar a solo resultados de cada turno</span>. Puedes cambiar incluso a mitad del juego.</p></details>
+<details><summary>¿Cómo anoto una base robada, un wild pitch o un pickoff?</summary><p>Arrastra al corredor en el campo hasta la base a la que llegó, o toca <span class="b">Robos / avances</span> y elige a dónde fue y por qué. Un corredor no puede pasar a una base ocupada, así que mueve primero al corredor de adelante.</p></details>
+<details><summary>¿Y un elevado de sacrificio?</summary><p>Elige <span class="b">Elevado</span> y, al revisar los corredores, pon al corredor de tercera en <span class="b">Anota</span>. Se anota solo como elevado de sacrificio.</p></details>
+<details><summary>Doble play, y corredores dobleados en una línea</summary><p>Toca <span class="b">Doble play</span> y elige <span class="b">Rodado</span>, <span class="b">Línea</span> o <span class="b">Elevado</span>. Solo los rodados cuentan como “rodado para doble play” del bateador.</p></details>
+<details><summary>¿Y un tercer strike no atrapado?</summary><p>Toca <span class="b">Tercer strike no atrapado</span> para anotar un ponche en que el bateador llegó a primera. Solo aparece cuando primera está libre o hay dos outs.</p></details>
+<details><summary>Un corredor avanzó dos bases o más con un hit</summary><p>En la pantalla de revisión de corredores, cambia la base de ese corredor a <span class="b">3B</span> o <span class="b">Anota</span>.</p></details>
+<details><summary>¿Bateadores y corredores emergentes, cambios defensivos y cambios de lanzador?</summary><p>Ingrésalos todos con <span class="b">Cambios</span> en la pantalla Anotar (o en la pestaña <span class="b">Alineación</span>). Puedes guardar varios cambios a la vez.</p></details>
+<details><summary>Usar BD (bateador designado), o 10 bateadores o más</summary><p>En la pestaña <span class="b">Alineación</span>, pon la posición de un bateador en “BD” y aparece un lugar para el lanzador. Usa <span class="b">Agregar un bateador</span> para agregar un décimo bateador o más.</p></details>
+<details><summary>¿Y el desempate?</summary><p>Al empezar la entrada, toca <span class="b">Más</span> → <span class="b">Desempate</span>. Si el corredor colocado anota, no cuenta como carrera limpia del lanzador.</p></details>
+<details><summary>Quiero un aviso de límite de lanzamientos</summary><p>En la pantalla Anotar, <b>toca la cantidad de lanzamientos del lanzador</b> para elegir un límite. Cuando al lanzador le faltan 10 lanzamientos o menos, la pantalla Anotar muestra cuántos le quedan; pasado el límite, muestra cuántos van de más. El límite se mantiene para el siguiente juego. No se cuentan los lanzamientos de otro juego del mismo día.</p></details>
+<details><summary>El juego terminó por tiempo o por regla de nocaut</summary><p>Toca <span class="b">Más</span> → <span class="b">Terminar el juego</span> y elige el motivo. Cuando el juego se decide en las entradas reglamentarias, termina solo.</p></details>
+
+<p class="grp">Corregir errores</p>
+<details><summary>Quiero corregir lo que acabo de ingresar</summary><p>Toca <span class="b">↩ Deshacer</span> para volver un paso, o <span class="b">Corregir</span> junto a “Último:”.</p></details>
+<details><summary>Quiero corregir un turno anterior</summary><p>Toca ese registro en la pestaña <span class="b">Jugadas</span> y corrígelo. Los registros siguientes se recalculan solos.</p></details>
+<details><summary>Se me olvidó anotar algo</summary><p>En <span class="b">Jugadas</span>, toca el registro que va justo después de lo que falta → <span class="b">Insertar registros antes de este</span>. Al terminar, toca <span class="b">Terminar de insertar</span>.</p></details>
+<details><summary>La alineación inicial estaba mal</summary><p>Ve a la pestaña <span class="b">Alineación</span> → <span class="b">Corregir la alineación inicial</span>. Si corriges un nombre, también se corrige en los registros anteriores.</p></details>
+<details><summary>El lanzador ganador o el salvamento están mal</summary><p>Después del juego, cámbialo con <span class="b">Editar victoria, derrota, salvamento y hold</span> en la pestaña <span class="b">Estadísticas</span>.</p></details>
+
+<p class="grp">Lista y fichas de jugadores</p>
+<details><summary>Quiero hacer la lista en una hoja de cálculo (CSV)</summary><p>Haz un CSV cuya primera fila sea “Equipo,Número,Apellido,Apodo” e impórtalo con <span class="b">Lista de tu equipo</span> → <span class="b">Importar una lista desde CSV</span>. Los jugadores con el mismo nombre se actualizan, y los que no están en el CSV se conservan. También se pueden importar listas exportadas desde la versión en japonés o en inglés.</p></details>
+<details><summary>Las estadísticas no aparecen en las fichas de jugadores</summary><p>En la pestaña <span class="b">Alineación</span> de ese juego, elige un equipo en “Lista” del lado de tu equipo. Solo se incluyen los juegos en los que lo elegiste.</p></details>
+<details><summary>Si cambio el nombre o el número de un jugador, ¿qué pasa con sus estadísticas?</summary><p>Se conservan. Los jugadores se vinculan a los registros por su identificador en la lista, así que cambiar el nombre no los separa.</p></details>
+<details><summary>Quiero ver si un jugador está mejorando</summary><p>En la ficha del jugador, <b>Evolución del bateo</b> (o <b>Evolución del pitcheo</b> en los lanzadores) muestra el valor de cada juego y una línea que combina los últimos 3 juegos. Números como la tasa de abanicadas o los lanzamientos por aparición al plato muestran cambios con menos apariciones que el promedio de bateo.</p></details>
+<details><summary>Si reescribo el objetivo, ¿se pierde el anterior?</summary><p>No. Queda en “Objetivos anteriores” con el periodo en que se trabajó, y la gráfica de evolución muestra una línea vertical el día en que se empezó. Al consultar a la IA, puede comparar los periodos de cada objetivo.</p></details>
+<details><summary>Quiero quitar a un jugador que dejó el equipo o se graduó</summary><p>Los jugadores con registros de juegos no se pueden borrar. Márcalos como <span class="b">Dejó el equipo</span> en la lista para conservar sus estadísticas y que ya no aparezcan al elegir la alineación.</p></details>
+<details><summary>¿Y los jugadores que pasan del equipo A al equipo B?</summary><p>Cada club tiene una sola lista de jugadores. Agrega los equipos A, B y C en “Equipos” en la pantalla de la lista y elige uno al crear un juego. Juegue en el equipo que juegue, sus estadísticas quedan juntas, y en las fichas de jugadores puedes filtrar por equipo.</p></details>
+<details><summary>Varios jugadores tienen el mismo número (el 10 del equipo A y el 10 del equipo B)</summary><p>Si sus nombres son distintos, puedes registrarlos como jugadores distintos. Al escribir un número en la alineación, se elige al jugador del equipo de ese juego (equipo A, equipo B, etc.). En un juego sin equipo elegido, si varios jugadores tienen ese número, no se llena el nombre, así que elige con los botones de la lista o por nombre. Si cambias los números para un torneo y tocas “Actualizar la lista”, los jugadores de otros equipos con el mismo número se quedan como están.</p></details>
+<details><summary>Los números cambian de un torneo a otro</summary><p>En el primer juego del torneo nuevo, ingresa los números nuevos en la alineación y guarda. Te preguntará si quieres actualizar la lista con los números actuales: solo toca “Actualizar la lista”. Los juegos anteriores conservan los números que se usaron entonces, y la ficha del jugador muestra el historial de números. Aunque no actualices, al escribir un número se llena el jugador que lo usó en el juego más reciente.</p></details>
+<details><summary>Dos jugadores tienen el mismo nombre</summary><p>La pantalla de la lista muestra “Hay 2 jugadores llamados …”. Si es la misma persona, “Es la misma persona: unir en uno” junta sus estadísticas. Si son personas distintas, como hermanos o hermanas, agrega un apodo (nombre de pila) para distinguirlas.</p></details>
+
+<p class="grp">Consultar a la IA</p>
+<details><summary>¿Cómo se usa?</summary><p>Elige una pregunta en “Consultar a la IA” en la ficha de un jugador, en la pestaña Estadísticas de un juego o en la lista de fichas de jugadores. Agrega, si quieres, impresiones o inquietudes desde el dugout, y toca <span class="b">Copiar la pregunta y enviarla a una app de IA</span> (los mismos pasos que en FormNote). En un teléfono, elige la app a la que la envías (ChatGPT, Claude, Gemini, etc.) y se abre con la pregunta escrita. En una computadora, se abre ChatGPT con la pregunta escrita.</p></details>
+<details><summary>La pregunta no apareció / quiero usar otra IA</summary><p>Al enviarla, la pregunta también se copia. Si el texto no aparece, pégalo en el cuadro de la app de IA. Para usar Claude o Gemini en una computadora, abre esa IA y pega. También puedes editar la pregunta antes de enviarla.</p></details>
+<details><summary>¿Cuesta dinero o hace falta una cuenta?</summary><p>No para TapScore. La app de IA donde pegas la pregunta tiene su propia cuenta y sus propios precios.</p></details>
+<details><summary>¿Se envían a la IA los nombres de los jugadores?</summary><p>Desde el principio se cambian por “Jugador A”, “Rival 1”, etc. Antes de enviar, puedes revisar en el cuadro de la pregunta exactamente lo que se enviará.</p></details>
+<details><summary>¿Conviene escribir mis impresiones desde el dugout?</summary><p>No es obligatorio. Si escribes algo como “últimamente le frustra no dar hits”, la IA dirá en qué coincide esa impresión con los registros y en qué no, y así suelen salir cosas que no notarías solo mirando.</p></details>
+<details><summary>Dice “todavía no se puede saber”</summary><p>Con pocas apariciones al plato o pocos juegos, las diferencias suelen ser casualidad. A medida que se juntan registros, las respuestas vienen con fundamento real.</p></details>
+<details><summary>Cuando pregunto por el progreso, ¿qué compara la IA?</summary><p>Los últimos 3 juegos contra los anteriores, con el OBP, el % de ponches, la tasa de abanicadas, los lanzamientos por aparición al plato y los lanzamientos después de dos strikes (la app calcula los números e incluye la cantidad de apariciones). A la IA también se le pide que no lo llame estancamiento solo porque no llegaron hits, que no suponga que el objetivo causó un cambio solo porque coincide el momento, y que escriba “no hay suficientes registros” en lo que no se puede comparar. Con menos de 4 juegos, o sin objetivo escrito, no se hace esa comparación.</p></details>
+<details><summary>¿Dónde se separa el “antes” y el “después” de un objetivo?</summary><p>En el día en que se empezó a trabajar el objetivo (el día en que se escribió). Los objetivos anteriores también se guardan con sus periodos, así que a la IA se le envían también los resultados comparados por el periodo de cada objetivo.</p></details>
+<details><summary>¿Hay algo sobre el brazo de los lanzadores?</summary><p>Al preguntar “¿Cuándo se descontrola al lanzar?”, aparece un aviso: los jugadores con dolor o molestias en el hombro o el codo no deben consultar a la IA ni lanzar. La pregunta también le pide a la IA que dé por hecho que esos jugadores no van a lanzar.</p></details>
+
+<p class="grp">Guardar y compartir</p>
+<details><summary>¿Dónde se guardan los registros?</summary><p>Solo en el navegador de este teléfono (no se envía nada a un servidor). Si borras los datos del navegador, usas el modo privado o abres otro navegador, no los verás, así que guarda un archivo de respaldo.</p></details>
+<details><summary>¿Cómo hago un respaldo?</summary><p>Toca <span class="b">Hacer un archivo de respaldo</span> en la pantalla de inicio. En un teléfono se abre la pantalla de compartir para guardarlo en Google Drive, iCloud, etc. La pantalla de inicio muestra cuándo hiciste el último y te avisa si los registros cambiaron desde entonces.</p></details>
+<details><summary>Tengo un teléfono nuevo / quiero recuperar mis registros</summary><p>Abre el archivo de respaldo con <span class="b">Abrir un archivo</span> en la pantalla de inicio del teléfono nuevo. Abrir el mismo archivo dos veces no duplica nada, y un archivo más viejo nunca reemplaza registros más nuevos.</p></details>
+<details><summary>Quiero juntar los registros del equipo en un solo teléfono</summary><p>Cada persona que anota envía un archivo hecho con <span class="b">Hacer un archivo de respaldo</span>, y quien los junta (el mánager, por ejemplo) abre cada uno con <span class="b">Abrir un archivo</span>. Los juegos nuevos se agregan y, en un mismo juego, se conserva el que va más adelantado. Así las fichas de jugadores de ese teléfono abarcan todos los juegos.</p></details>
+<details><summary>Quiero pasarle la anotación a otra persona</summary><p>Toca <span class="b">Más</span> → <span class="b">Pasar la anotación / enviar el juego hasta ahora</span> y envía el enlace a la siguiente persona. Podrá seguir desde donde lo dejaste.</p></details>
+<details><summary>Dos personas anotamos el mismo juego</summary><p>Al recibir un enlace o un archivo, TapScore averigua cuál va más adelantado. Si dos teléfonos siguieron caminos distintos, eliges cuál conservar, o conservas los dos. No se borra nada sin preguntar.</p></details>
+<details><summary>Quiero que todo el equipo lo vea en tiempo real</summary><p>TapScore no usa servidor, así que no comparte en tiempo real. Para compartir el juego hasta ese momento, quien anota envía el enlace.</p></details>
+<details><summary>¿Funciona en un campo con poca señal?</summary><p>En un teléfono que ya abrió esta página una vez, puedes abrirla y anotar sin señal (los registros se guardan en el teléfono). Solo necesitas conexión para enviar un enlace.</p></details>
+<details><summary>Quiero enviar o guardar las estadísticas</summary><p>Toca <span class="b">Guardar o enviar las estadísticas como imagen</span> en la pestaña <span class="b">Estadísticas</span> para obtener una imagen que puedes enviar por una app de mensajes. Para guardar los registros mismos, usa “Hacer un archivo de respaldo” en la pantalla de inicio (todos los juegos y listas). Para pasar un juego al teléfono de otra persona, usa “Más” → “Pasar la anotación / enviar el juego hasta ahora” en la pantalla Anotar.</p></details>
+<details><summary>¿Puedo abrir cualquier archivo con “Abrir un archivo”?</summary><p>Sí. Los archivos de respaldo, los archivos de juegos que te enviaron y los CSV de listas se abren con <span class="b">Abrir un archivo</span> en la pantalla de inicio. TapScore revisa el contenido y lo ordena solo. (Los resultados de la app japonesa que lee hojas de anotación solo se pueden importar en la versión en japonés).</p></details>
+<details><summary>Quiero corregir un juego que guardé como HTML</summary><p>Ábrelo con <span class="b">Abrir un archivo</span> en la pantalla de inicio para corregirlo o seguir anotando.</p></details>
+
+<p class="grp">Otros</p>
+<details><summary>¿Cuesta algo? ¿Hay que registrarse?</summary><p>Ni lo uno ni lo otro. Solo abre la página. Si quieres apoyar el proyecto, usa “☕ Apoya a DugoutTools” al final de esta página (es opcional; no cambia nada en la app).</p></details>
+<details><summary>Quiero borrar los juegos de muestra</summary><p>Al final de la pantalla de inicio, toca <span class="b">Otros</span> → <span class="b">Borrar los juegos y la lista de muestra</span>. No se borran los juegos ni las listas que ingresaste tú.</p></details>
+<details><summary>Quiero borrar un juego</summary><p>Toca <span class="b">Borrar juegos</span> a la derecha de “Juegos” en la pantalla de inicio, y aparece <span class="b">Borrar</span> en cada juego. No se puede deshacer, así que es más seguro hacer antes un respaldo de tus registros.</p></details>
+<details><summary>¿Qué hace “Compartir el avance”?</summary><p>Toca <span class="b">Compartir el avance</span> arriba a la derecha en la pantalla del juego para abrir la pantalla de compartir de tu teléfono con un avance listo: el marcador de ambos equipos (con las carreras por entrada), la entrada, los outs, los corredores, las jugadas en que anotó tu equipo y el último turno (o, mientras estás a la defensiva, el lanzador y su cantidad de lanzamientos). Solo elige el grupo de tu equipo o cualquier app de mensajes. El texto también se copia, así que pégalo si la app no lo llena. No se incluyen las jugadas en que anotó el otro equipo ni la dirección de la app. Tu equipo es el lado vinculado a una lista (o el que pusiste como “Tu equipo”). Después del juego, se envía como [Final].</p></details>
+<details><summary>¿A dónde lleva “Volver”?</summary><p>La <span class="b">‹</span> de arriba a la izquierda regresa a la pantalla de la que venías (dice a dónde, como “‹ Juego (Estadísticas)”). El gesto de volver del teléfono (el botón de volver en Android, o deslizar desde el borde izquierdo en iPhone) regresa a la pestaña anterior → la pantalla anterior → la lista de juegos. No deshace lanzamientos (para eso, usa “Deshacer” en la pantalla Anotar).</p></details>
+<details><summary>La pantalla se apaga durante el juego</summary><p>TapScore intenta mantener encendida la pantalla Anotar, pero ayuda poner un tiempo de bloqueo automático más largo en tu teléfono.</p></details>
+</div>
+
+<p class="backlink"><a href="./index.html">Abrir TapScore</a></p>
+<div id="dt-series" data-version="1.0"></div>
+</div>
+<script>
+// キーワードで Q&A を絞り込む（質問と答えの両方から探す。日本語版・英語版と同じ）
+(function(){const q=document.getElementById('q'),items=[...document.querySelectorAll('#faq details')],grps=[...document.querySelectorAll('#faq .grp')],none=document.getElementById('none');
+  q.addEventListener('input',()=>{const w=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);let n=0;
+    items.forEach(d=>{const t=d.textContent.toLowerCase(),hit=!w.length||w.every(x=>t.includes(x));d.style.display=hit?'':'none';if(hit)n++;d.open=!!w.length&&hit;});
+    grps.forEach(g=>{let e=g.nextElementSibling,any=false;while(e&&e.tagName==='DETAILS'){if(e.style.display!=='none')any=true;e=e.nextElementSibling;}g.style.display=any?'':'none';});
+    none.style.display=n?'none':'block';});})();
+</script>
+<script src="/shared/series.js" defer></script>
+</body>
+</html>

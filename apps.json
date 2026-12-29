@@ -15,7 +15,7 @@
       "id": "tapscore",
       "name": "TapScore",
       "tagline": "1球ずつタップして記録するスコアブック",
-      "url": {"ja": "/TapScore/", "en": "/TapScore/en/"},
+      "url": {"ja": "/TapScore/", "en": "/TapScore/en/", "es": "/TapScore/es/"},
       "category": "baseball",
       "series": "dugouttools",
       "audience": "保護者・指導者",
