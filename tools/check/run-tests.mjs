@@ -28,6 +28,7 @@ const browser = spawnSync(process.execPath, [
   "pitchcount.rules.browser.test.js",
   "pitchcount.lang.browser.test.js",
   "pitchcount.en.browser.test.js",
+  "pitchcount.es.browser.test.js",
   "storage-migration.browser.test.js",
   "tapscore.storage.browser.test.js",
   "tapscore.datetime.browser.test.js",

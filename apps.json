@@ -26,7 +26,7 @@
       "id": "pitchcount",
       "name": "PitchCount",
       "tagline": "投げた球を1球ずつ記録し、制限まであと何球かを出す",
-      "url": {"ja": "/PitchCount/", "en": "/PitchCount/en/"},
+      "url": {"ja": "/PitchCount/", "en": "/PitchCount/en/", "es": "/PitchCount/es/"},
       "category": "baseball",
       "series": "dugouttools",
       "audience": "指導者・保護者",

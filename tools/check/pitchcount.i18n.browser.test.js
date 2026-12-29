@@ -54,6 +54,12 @@ const isEnglishBase = baseRef => { const b = baselineFile(baseRef, "/PitchCount/
 const DROP_LANG = `new MutationObserver(() => document.querySelectorAll("#main section.card").forEach(sec => {
   const h = sec.querySelector("h2"); if (h && h.textContent === "言語") sec.remove();
 })).observe(document, { childList: true, subtree: true });`;
+// スペイン語版を足したので、日本語版の設定の「言語」の欄に、スペイン語版へのリンク（Español）が増える。
+// 比べる元（main）の langs.js にスペイン語の行がまだないときは、変えた後の画面からこのリンクだけを外して比べる。
+// 元にスペイン語の行が入ったら（スペイン語版のPRのマージのあと）、自動でこのリンクも比べる。リンクの中身は pitchcount.es.browser.test.js で確かめる
+const isSpanishBase = baseRef => { const b = baselineFile(baseRef, "/PitchCount/langs.js"); return !!b && /code:\s*'es'/.test(String(b)); };
+const DROP_ES = `new MutationObserver(() => document.querySelectorAll('#main a[hreflang="es"]').forEach(a => a.remove()))
+  .observe(document, { childList: true, subtree: true });`;
 const isLittleAgeBase = baseRef => { const b = baselineFile(baseRef, "/PitchCount/app.js"); return !!b && String(b).includes("LLJP_CLS"); };
 // 比べる元がまだ部門の版のときは、ほかのルールの画面でも、ルールの一覧のリトルリーグの説明と出典の一行だけが違う。
 // その2つを、それぞれのページの表から取って同じ印に置きかえてから比べる（ほかの違いは今までどおり捕まえる）
@@ -296,11 +302,13 @@ test("PitchCount の日本語版の画面が、main の版と同じ", { timeout:
     const littleComparable = isLittleAgeBase(baseRef);
     const footComparable = isShareFootBase(baseRef);
     const langComparable = isEnglishBase(baseRef);
+    const esComparable = isSpanishBase(baseRef);
     for (const [rule, cls] of CASES) {
       if (rule === "little" && !littleComparable) continue;
       const before = await context.newPage();
       const after = await context.newPage();
       if (!langComparable) await after.addInitScript(DROP_LANG);
+      if (!esComparable) await after.addInitScript(DROP_ES);
       before.on("pageerror", error => errors.push(`base: ${error.message}`));
       after.on("pageerror", error => errors.push(`changed: ${error.message}`));
       await before.clock.install({ time: NOW });
@@ -321,6 +329,7 @@ test("PitchCount の日本語版の画面が、main の版と同じ", { timeout:
       const before = await context.newPage();
       const after = await context.newPage();
       if (!langComparable) await after.addInitScript(DROP_LANG);
+      if (!esComparable) await after.addInitScript(DROP_ES);
       before.on("pageerror", error => errors.push(`base: ${error.message}`));
       after.on("pageerror", error => errors.push(`changed: ${error.message}`));
       await before.clock.install({ time: NOW });

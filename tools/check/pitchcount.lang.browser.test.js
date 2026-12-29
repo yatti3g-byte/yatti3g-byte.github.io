@@ -38,11 +38,11 @@ async function open(context, url, { lang = "ja", seed = {}, enEntry = {}, onlyJa
       route.fulfill({ response, body: (await response.text()).replace('<html lang="ja">', '<html lang="en">') });
     });
   }
-  // 言語が1つ（日本語だけ）のときの画面を見るために、langs.js から en の行を外す
+  // 言語が1つ（日本語だけ）のときの画面を見るために、langs.js から日本語のほかの行（en・es）を外す
   if (onlyJa) {
     await page.route(/\/PitchCount\/langs\.js$/, async route => {
       const response = await route.fetch();
-      route.fulfill({ response, body: (await response.text()) + "\nwindow.PC_LANGS=window.PC_LANGS.filter(x=>x.code!=='en');" });
+      route.fulfill({ response, body: (await response.text()) + "\nwindow.PC_LANGS=window.PC_LANGS.filter(x=>x.code==='ja');" });
     });
   }
   // 日本語の画面でも、言語が2つあるときの言語の切りかえを見るために、en の行を足す
@@ -91,7 +91,7 @@ test("PitchCount の言語ごとの決まり（共有の文・保存キー・共
   try {
     const context = await browser.newContext({ timezoneId: "Asia/Tokyo", viewport: { width: 375, height: 844 }, serviceWorkers: "block" });
 
-    // 日本語：共有の文の最後の行、LINE のボタン、言語が1つ（langs.js から en を外す）なら言語の切りかえは出ない
+    // 日本語：共有の文の最後の行、LINE のボタン、言語が1つ（langs.js から en・es を外す）なら言語の切りかえは出ない
     {
       const { page, errors } = await open(context, url, { seed: { "pitchcount-v1": data("gakudo") }, onlyJa: true });
       const text = await shareText(page);

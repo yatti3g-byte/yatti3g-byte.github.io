@@ -21,7 +21,7 @@ MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存�
 | id | 名前 | 塁 | URL（https://yatti3g-byte.github.io/…） | 言語 | 保存キー接頭辞 | sw |
 |---|---|---|---|---|---|---|
 | tapscore | TapScore | 一塁 | /TapScore/ /TapScore/en/ /TapScore/es/ | ja en es | `tapscore-`（英語版は `tapscore-en-`、スペイン語版は `tapscore-es-`） | あり |
-| pitchcount | PitchCount | 二塁 | /PitchCount/ /PitchCount/en/ | ja en | `pitchcount-`（英語版は `pitchcount-en-`） | あり |
+| pitchcount | PitchCount | 二塁 | /PitchCount/ /PitchCount/en/ /PitchCount/es/ | ja en es | `pitchcount-`（英語版は `pitchcount-en-`、スペイン語版は `pitchcount-es-`） | あり |
 | formnote | FormNote | 三塁 | /form-note/ /form-note-en/ /form-note-es/ | ja en es | `formnote-<lang>-` | なし |
 | shotfind | ShotFind | 本塁 | /ShotFind/ | ja | `shotfind-` | なし |
 | coachsync | CoachSync | なし | /CoachSync/ | ja | `coachsync_` | なし |
