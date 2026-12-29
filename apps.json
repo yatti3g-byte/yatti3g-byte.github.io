@@ -177,6 +177,17 @@
       "repo": "ThinkTrace"
     },
     {
+      "id": "grammarscout",
+      "name": "GrammarScout",
+      "tagline": "英文の中のまちがいを1つ見つけて、正しく直すパズル",
+      "url": {"ja": "/ThinkTrace/scout/"},
+      "category": "learn",
+      "series": "studydesk",
+      "audience": "英検5級・4級・3級を学ぶ中学生",
+      "status": "public",
+      "repo": "ThinkTrace"
+    },
+    {
       "id": "geodrill",
       "name": "GeoDrill",
       "tagline": "地図で覚える中学の世界地理",

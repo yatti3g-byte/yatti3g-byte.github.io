@@ -38,6 +38,7 @@
      - SquareKnot（しりとり）— 12文字をしりとりで使い切る英単語パズル — `/ThinkTrace/knot/`
      - ClueBridge（つながり）— 2つのヒントの両方とつながる英単語を選ぶパズル — `/ThinkTrace/bridge/`
      - LetterTrail（1文字ちがい）— 1文字ずつ変えて、英単語をつないでいくパズル — `/ThinkTrace/trail/`
+     - GrammarScout（まちがい探し）— 英文の中のまちがいを1つ見つけて、正しく直すパズル — `/ThinkTrace/scout/`
    - **学習・記録**
      - GeoDrill（地理）— 地図で覚える中学の世界地理 — `/GeoDrill/`
      - LinkChain（6教科）— 中学の6教科をつながりで覚える一問一答 — `/LinkChain/`
