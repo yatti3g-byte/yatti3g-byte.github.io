@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayuda de PitchCount | Contador de lanzamientos para béisbol juvenil (Pequeñas Ligas)</title>
+<meta name="theme-color" content="#f6f5f0">
+<meta name="description" content="Cómo usar PitchCount, un contador de lanzamientos gratis para béisbol juvenil: elegir las reglas de Pequeñas Ligas o límites propios, contar durante el juego, ver quién puede lanzar, consultar a la IA sobre el uso de los lanzadores y respaldar tus datos.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ayuda de PitchCount | Contador de lanzamientos para béisbol juvenil">
+<meta property="og:description" content="Cómo usar PitchCount, un contador de lanzamientos gratis para béisbol juvenil.">
+<meta property="og:url" content="https://yatti3g-byte.github.io/PitchCount/es/help.html">
+<link rel="canonical" href="https://yatti3g-byte.github.io/PitchCount/es/help.html">
+<link rel="alternate" hreflang="ja" href="https://yatti3g-byte.github.io/PitchCount/help.html">
+<link rel="alternate" hreflang="en" href="https://yatti3g-byte.github.io/PitchCount/en/help.html">
+<link rel="alternate" hreflang="es" href="https://yatti3g-byte.github.io/PitchCount/es/help.html">
+<link rel="alternate" hreflang="x-default" href="https://yatti3g-byte.github.io/PitchCount/help.html">
+<meta property="og:image" content="https://yatti3g-byte.github.io/PitchCount/es/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_419">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="/shared/tokens.v1.css">
+<style>
+/* PitchCount 本体と同じ色・文字。1段組みで、上から読めば使えるようになる順に並べる（日本語版・英語版の使い方ページと同じ形） */
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 var(--font);-webkit-text-size-adjust:100%;overflow-x:clip}
+main{max-width:640px;margin:0 auto;padding:16px 16px 56px}
+a{color:var(--accent)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+.top a{font-weight:700;text-decoration:none}
+h1{font-size:30px;line-height:1.2;margin:0}
+.apphead{display:flex;align-items:center;gap:8px}
+.apphead .series-tag{display:block;font-size:12px;color:var(--muted);font-weight:400;line-height:1.3}
+.applogo{flex:none}.applogo .lb{fill:#cfe3d6}.applogo .lh{fill:#2f7d4f}.applogo .lp{fill:var(--ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .applogo .lb{fill:#33423a}:root:not([data-theme=light]) .applogo .lh{fill:#58b87e}}
+:root[data-theme=dark] .applogo .lb{fill:#33423a}:root[data-theme=dark] .applogo .lh{fill:#58b87e}
+.apphead{margin:18px 0 6px}
+.apphead .series-tag{font-size:13px}
+.lead{color:var(--muted);margin:0 0 16px}
+h2{font-size:20px;line-height:1.4;margin:36px 0 10px;padding-top:14px;border-top:2px solid var(--line)}
+h3{font-size:16px;margin:18px 0 4px}
+p{margin:0 0 10px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;padding:0;list-style:none}
+.toc a{display:inline-block;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 12px;font-size:14px;text-decoration:none;font-weight:700}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:s}
+.steps li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 52px;position:relative;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:800;display:grid;place-items:center}
+.steps b{display:block}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.note{background:var(--wn);border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0}
+ul.dots{margin:0 0 10px;padding-left:20px}
+ul.dots li{margin:2px 0}
+.lamps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}
+.lamps div{border-radius:12px;padding:10px;text-align:center;font-weight:700;font-size:14px;color:var(--accent-ink);background:var(--accent)}
+.lamps div:nth-child(2){background:var(--lamp-s);color:#2a2104}.lamps div:nth-child(3){background:var(--hit);color:var(--on-color)}
+.lamps small{display:block;font-weight:500;font-size:12px}
+dl{margin:0}dt{font-weight:700;margin-top:14px}dd{margin:2px 0 0}
+.go{display:block;text-align:center;background:var(--accent);color:var(--accent-ink);border-radius:12px;padding:14px;font-weight:700;text-decoration:none;margin:28px 0 10px}
+.foot{font-size:13px;color:var(--muted);text-align:center}
+.foot a{color:var(--muted)}
+kbd{font-family:inherit;font-size:14px;font-weight:700;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;background:var(--surface);white-space:nowrap}
+/* スペイン語版の文字（DUGOUTTOOLS.md §4） */
+:root{--font:system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif}
+/* スペイン語のボタン名は長いので、折り返してよい（375px幅ではみ出さないように） */
+kbd{white-space:normal}
+</style>
+
+</head>
+<body>
+<main>
+<div class="top"><a href="index.html">‹ Abrir PitchCount</a><span class="foot">Gratis, sin registro</span></div>
+<div class="apphead"><svg class="applogo" width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><rect class="lh" x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)"/><rect class="lb" x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)"/><rect class="lb" x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)"/><path class="lp" d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z"/></svg><h1>Ayuda de PitchCount<span class="series-tag">DugoutTools</span></h1></div>
+<p class="lead">Durante el juego, solo toca una vez por lanzamiento. Con los límites de tu liga, la app calcula cuántos lanzamientos más puede hacer hoy cada lanzador y cuándo puede volver a lanzar.</p>
+<ul class="toc">
+  <li><a href="#start">Empezar</a></li><li><a href="#count">Contar un juego</a></li><li><a href="#board">Quién lanza</a></li>
+  <li><a href="#history">Historial</a></li><li><a href="#ai">Consultar a la IA</a></li><li><a href="#data">Tus datos</a></li><li><a href="#faq">Preguntas</a></li>
+</ul>
+
+<h2 id="start">Empieza en 3 pasos</h2>
+<ol class="steps">
+  <li><b>Elige tus reglas</b>Elige Pequeñas Ligas (Little League, Regulación VI). Para las reglas de un torneo o los límites de tu equipo, elige “Límites propios” e ingresa los números.</li>
+  <li><b>Agrega a tus lanzadores</b>Solo hace falta el nombre y el número. Elige también el grupo de edad de cada lanzador (por ejemplo, “Edad de liga 9-10”); los límites dependen de eso.</li>
+  <li><b>Cuenta un juego</b>En la pestaña “Contar”, elige al lanzador abridor y toca “Empezar a contar”. Luego toca una vez por cada lanzamiento.</li>
+</ol>
+<p class="note">¿Primera vez? Antes de agregar lanzadores, prueba <b>“Probar con datos de muestra (1 min)”</b>. Te muestra las pantallas y cómo contar con 3 lanzadores de muestra. Después puedes borrar la muestra en un solo paso, y repetir el recorrido cuando quieras desde Ajustes.</p>
+
+<h2 id="count">Contar un juego</h2>
+<h3>Toca una vez por lanzamiento</h3>
+<p>Toca el botón grande una vez por cada lanzamiento. El número del botón es cuántos lanzamientos lleva este lanzador en este juego. Si tu dedo toca dos veces, el segundo toque dentro de 0.4 segundos no se cuenta.</p>
+<div class="lamps"><div>Verde<small>Hay margen</small></div><div>Amarillo<small>80 % del límite</small></div><div>Rojo<small>Llegó al límite</small></div></div>
+<p>Al 80 % del límite y al llegar al límite, cambia el color y el teléfono vibra (la vibración solo funciona en Android; en iPhone ves el color y el mensaje).</p>
+<h3>¿Te equivocaste?</h3>
+<ul class="dots">
+  <li><kbd>Deshacer 1 lanzamiento</kbd> quita el último lanzamiento. Tócalo otra vez para quitar el anterior.</li>
+  <li><kbd>Corregir el conteo</kbd> te deja escribir la cantidad de lanzamientos de este juego, por ejemplo para que coincida con la hoja de anotación.</li>
+</ul>
+<h3>Cambios de lanzador</h3>
+<p>Toca el nombre de un lanzador arriba del botón. El conteo de cada lanzador se guarda por separado. Si eliges a un lanzador que no puede lanzar ese día, se te pide confirmar.</p>
+<h3>Pasar el límite</h3>
+<p>PitchCount anota los lanzamientos que de verdad se hicieron. Sigue contando después de llegar al límite, así que los lanzamientos para terminar con el bateador actual se anotan tal como pasaron. Muestra cuántos van de más, como “Llegó al límite (Diario) de 85 lanzamientos y va 3 por encima”.</p>
+<h3>Terminar el juego</h3>
+<p>Toca <kbd>Terminar el juego</kbd> para recibir un resumen con el conteo de cada lanzador y el próximo día en que puede lanzar. Usa <kbd>Compartir con otra app</kbd> o <kbd>Copiar</kbd> para enviarlo a tu equipo. Mientras cuentas, la pantalla se mantiene encendida.</p>
+
+<h2 id="board">Cómo leer “Quién lanza”</h2>
+<p>Cada lanzador tiene una tarjeta que muestra en letra grande cuántos lanzamientos más puede hacer ese día.</p>
+<div class="card">
+  <ul class="dots">
+    <li><b>El número grande</b> es cuántos lanzamientos le quedan ese día, según el límite más estricto que aplique.</li>
+    <li><b>Las barras</b> muestran qué tan cerca está de cada límite.</li>
+    <li><b>No puede lanzar</b>: los días en que un lanzador llegó a un límite, necesita descanso o lanzaría un 3.er día seguido, la tarjeta se pone en rojo y muestra el motivo y cuándo puede volver a lanzar (y cuántos lanzamientos).</li>
+  </ul>
+</div>
+<p>Usa <kbd>◀</kbd> <kbd>▶</kbd> arriba para cambiar la fecha y ver quién puede hacer cuántos lanzamientos mañana o el fin de semana. <kbd>Compartir</kbd> envía la lista de ese día.</p>
+
+<h2 id="history">Historial (agregar o corregir después)</h2>
+<p>La pestaña “Historial” muestra las salidas por fecha. Toca una para cambiar la cantidad de lanzamientos, la fecha o el rival, o para borrarla.</p>
+<p>Para agregar una salida que olvidaste contar, o una de otro registro, usa <kbd>Agregar una salida a mano</kbd>. Se suma a los totales, como los días de descanso.</p>
+
+<h2 id="ai">Consultar a la IA sobre el uso de los lanzadores</h2>
+<p>Está al final de la pestaña “Quién lanza”. Antes de un fin de semana de juegos, arma una pregunta para que una IA como ChatGPT o Claude sugiera qué lanzadores deberían lanzar en qué juego, y con cuántos lanzamientos más o menos.</p>
+<ol class="steps">
+  <li><b>Elige qué preguntar</b>Por ejemplo, “Planear los lanzadores de los próximos juegos” o “Reservar a un lanzador para un juego importante”. También puedes escribir la tuya.</li>
+  <li><b>Agrega los próximos juegos</b>Fechas, cantidad de juegos (también sirve para doble juego) y una nota como “semifinal”.</li>
+  <li><b>Deja fuera a quienes no van a lanzar</b>Toca a un lanzador para dejarlo fuera. La pregunta solo dice que no lanza, sin dar el motivo.</li>
+  <li><b>Envíala</b>Toca <kbd>Copiar la pregunta y enviarla a una app de IA</kbd> y elige tu app de IA. Si no aparece la pantalla de compartir, la pregunta ya está copiada: pégala.</li>
+</ol>
+<p>Los límites y los días de descanso son números que la app ya calculó, así que es menos probable que la IA sugiera pasar un límite por error. Con “Ocultar los nombres de los jugadores” marcado, los nombres se envían como “Lanzador A”, etc.</p>
+<p class="note"><b>Los jugadores con dolor o molestias en el hombro o el codo no deben consultar a la IA ni lanzar.</b> Revisa el plan de la IA en “Quién lanza” antes de usarlo.</p>
+
+<h2 id="data">Tus datos</h2>
+<h3>Dónde se procesa</h3>
+<p>Todo el conteo de lanzamientos y la revisión de si un lanzador puede lanzar se hacen en el navegador de tu teléfono.</p>
+<h3>Qué se guarda en este dispositivo</h3>
+<ul class="dots">
+  <li>Tus lanzadores, las salidas, las reglas elegidas, y el calendario y las condiciones de la pregunta para la IA se guardan en este navegador.</li>
+  <li>Los registros se guardan por separado para cada idioma. La versión en español, la japonesa (<a href="../" lang="ja">日本語</a>) y la inglesa (<a href="../en/" lang="en">English</a>) no comparten registros.</li>
+  <li>Un archivo de respaldo solo se crea cuando tú haces uno.</li>
+  <li>Si los registros guardados no se pueden leer, se guardan aparte en este dispositivo en vez de borrarse, y la app empieza de cero.</li>
+  <li>Si borras los datos del navegador, también se borran tus registros, así que haz un archivo de respaldo.</li>
+</ul>
+<h3>Cuándo se conecta a internet</h3>
+<ul class="dots">
+  <li>La app se descarga al abrir la página. Una vez abierta, funciona sin señal.</li>
+  <li>Cuando compartes un registro, pasas la pregunta a una app de IA o envías un archivo de respaldo, el contenido va a quien tú elijas.</li>
+</ul>
+<h3>Archivos de respaldo</h3>
+<ul class="dots">
+  <li><b>Hacer un respaldo</b>: <kbd>Hacer un respaldo</kbd> en Ajustes pone tus registros en un archivo. En un teléfono se abre la pantalla de compartir; guárdalo en Google Drive, iCloud o algo parecido. Si borras los datos del navegador o pierdes el teléfono, puedes restaurar desde el respaldo.</li>
+  <li><b>Reemplazar con un respaldo</b>: elige un archivo con <kbd>Reemplazar con un respaldo</kbd> en Ajustes, y los registros de este teléfono se <b>reemplazan</b> por los del respaldo (no se juntan). Por si acaso, también se guardan tus registros de antes del reemplazo.</li>
+</ul>
+
+<h2 id="faq">Preguntas</h2>
+<dl>
+  <dt>¿Cuentan los tiros de pickoff y los balks?</dt>
+  <dd>Los tiros de pickoff y los tiros a los defensores no cuentan. Si los lanzamientos en un balk cuentan depende de tu liga; revisa las reglas de tu torneo.</dd>
+  <dt>¿Cómo se cuenta “1 semana”?</dt>
+  <dd>Es el total de los últimos 7 días contando ese día (se usa con los límites propios).</dd>
+  <dt>Mi torneo o mi federación tiene otras reglas.</dt>
+  <dd>Sigue primero las reglas de tu torneo. Si los números son otros, elige “Límites propios” en Ajustes e ingresa los límites por día, por 2 días seguidos y por semana.</dd>
+  <dt>¿Qué es la “edad de liga”?</dt>
+  <dd>Pequeñas Ligas pone los límites según la edad de liga, que se basa en la edad del jugador en una fecha fija de cada año, no en su edad de hoy. Pregunta en tu liga la edad de liga de cada jugador.</dd>
+  <dt>¿Funciona en campos sin señal?</dt>
+  <dd>Sí, una vez que la abriste. Los registros se guardan en tu teléfono.</dd>
+  <dt>¿Puedo ponerla en la pantalla de inicio?</dt>
+  <dd>En iPhone, usa “Agregar a inicio” desde el botón de compartir de Safari. En Android, usa “Agregar a la pantalla principal” desde el menú de Chrome. Así se abre como una app.</dd>
+  <dt>¿Dos teléfonos pueden ver los mismos registros?</dt>
+  <dd>No. Los registros se guardan en cada teléfono. Cuando cambies de teléfono, usa “Hacer un respaldo” en el teléfono anterior y “Reemplazar con un respaldo” en el nuevo. Después de “Terminar el juego”, puedes compartir el conteo de cada juego.</dd>
+  <dt>¿Dónde veo las fuentes de las reglas?</dt>
+  <dd>En “Fuentes de las reglas”, en Ajustes, está de dónde sale cada regla y la fecha en que la revisamos.</dd>
+</dl>
+
+<a class="go" href="index.html">Abrir PitchCount</a>
+<div id="dt-series" data-version="1.0"></div>
+</main>
+<script src="/shared/series.js" defer></script>
+</body>
+</html>
