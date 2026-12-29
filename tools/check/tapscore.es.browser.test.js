@@ -7,6 +7,7 @@
 // - スペイン語の決まり：保存キーの接頭辞 tapscore-es-、端末の共有、読み取りアプリの取り込みなし、名簿のCSVのスペイン語の形（書き出し）と、どの言語の形も読めること
 // あわせて、画面の文言（data/es/ui.js。段階5b）を確かめる。
 // - スペイン語の表に、日本語の表の key（AI相談の文 cq.* を除く）がすべてあり、ほかの key はない。{name} の印とHTMLのタグが日本語と同じ。日本語の字がない
+// - 呼びかけは男女どちらにも読める書き方（¿Eres nuevo?・listo・niño などを使わない）
 // - スペイン語版の画面（ホーム・見本の試合の各タブ・シート・選手カルテ・選手のページ・名簿・すべてのチュートリアル）に、
 //   日本語の字が出ない（AI相談の部分 .consult は段階5c まで日本語なので除く）。見本の選手名・チーム名はスペイン語
 // スペイン語版の入口はまだないので（段階5d で出す）、日本語の入口の lang を es にし、data/es/engine.js・ui.js を読ませたページで開く。
@@ -166,6 +167,10 @@ test("TapScore スペイン語版の画面の文言（data/es/ui.js）", { timeo
       assert.doesNotMatch(table.es[k], /[\u3040-\u30ff\u3400-\u9fff]/, k + "：日本語の字");
     }
     ["sample.players", "sample.oppPlayers", "sample.oppRelief"].forEach(k => assert.match(table.es[k], /^[A-Za-zÁÉÍÓÚÑÜáéíóúñü]+(,[A-Za-zÁÉÍÓÚÑÜáéíóúñü]+)*$/, k));
+    // 呼びかけは男女どちらにも読める書き方（BaseballDecode/GLOSSARY.md の決まり）。読む人や子どもを男性形で指す言い方を使わない
+    // （「jugador」「lanzador」など役割の名前はよい）
+    const gendered = /¿Eres nuev[oa]s?\?|\b(?:estás|estáis|eres|sé) (?:listo|nuevo|seguro|preparado|bienvenido)s?\b|\bbienvenidos?\b|\bniños?\b|\bniñas?\b|\bhijos?\b|\bhijas?\b/i;
+    for (const k of want) assert.doesNotMatch(table.es[k], gendered, k + "：男女どちらにも読める書き方にする");
 
     // 画面：日本語の字が出ない（AI相談の部分は 5c まで除く）
     const seen = await es.evaluate(async () => {
