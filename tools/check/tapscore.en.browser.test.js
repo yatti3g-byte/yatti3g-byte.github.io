@@ -4,7 +4,11 @@
 // - 経過の文から打席の種類（三振・四死球・四球・犠打・振り逃げ）を見分けた結果が、日本語版と同じ（KIND_RE と kindText が文と合っている）
 // - 成績表のマスは番号式（G6・F8・1B7・DP6・SAC1・SF9・E6・FC）、空振り三振 K・見逃し三振 ꓘ・振り逃げ K-D3・四球 BB・死球 HBP
 // - 回・日付・守備位置・名前のない選手の書き方
-// 英語版の入口はまだないので（段階4e で出す）、日本語の入口の lang を en にし、data/en/engine.js を読ませたページで開く。
+// あわせて、画面の文言（data/en/ui.js。段階4c）を確かめる。
+// - 英語の表に、日本語の表の key（AI相談の文 cq.* を除く）がすべてあり、ほかの key はない。{name} の印とHTMLのタグが日本語と同じ。日本語の字がない
+// - 英語版の画面（ホーム・見本の試合の各タブ・選手カルテ・選手のページ・名簿・いくつかのシート・すべてのチュートリアル）に、
+//   日本語の字が出ない（AI相談の部分 .consult は段階4d まで日本語なので除く）。見本の選手名・チーム名は英語
+// 英語版の入口はまだないので（段階4e で出す）、日本語の入口の lang を en にし、data/en/engine.js・ui.js を読ませたページで開く。
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { chromium } from "playwright";
@@ -21,7 +25,7 @@ async function open(context, base, lang) {
     await page.route(/\/TapScore\/(index\.html)?(\?.*)?(#.*)?$/, async route => {
       const response = await route.fetch();
       route.fulfill({ response, body: (await response.text()).replace('<html lang="ja"', '<html lang="en"')
-        .replace('<script src="/TapScore/langs.js"></script>', '<script src="/TapScore/data/en/engine.js"></script>\n<script src="/TapScore/langs.js"></script>') });
+        .replace('<script src="/TapScore/langs.js"></script>', '<script src="/TapScore/data/en/engine.js"></script>\n<script src="/TapScore/data/en/ui.js"></script>\n<script src="/TapScore/langs.js"></script>') });
     });
   }
   await page.addInitScript(() => { if (sessionStorage.getItem("seeded")) return; sessionStorage.setItem("seeded", "1"); localStorage.clear(); });
@@ -114,6 +118,80 @@ test("TapScore 英語版の試合の文（data/en/engine.js）", { timeout: 2400
 
     assert.deepEqual(enErrors, []);
     assert.deepEqual(jaErrors, []);
+    await context.close();
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});
+
+test("TapScore 英語版の画面の文言（data/en/ui.js）", { timeout: 240000 }, async () => {
+  const server = await startServer(ROOT);
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const browser = await chromium.launch();
+  try {
+    const context = await browser.newContext({ timezoneId: "Asia/Tokyo", viewport: { width: 375, height: 844 }, serviceWorkers: "block" });
+    const { page: en, errors } = await open(context, base, "en");
+
+    // 表：key・{name} の印・タグ・日本語の字
+    const table = await en.evaluate(() => ({ lang: UI_LANG, ja: UI_STRINGS.ja, en: UI_STRINGS.en }));
+    assert.equal(table.lang, "en");
+    const want = Object.keys(table.ja).filter(k => !k.startsWith("cq.")).sort();
+    assert.deepEqual(Object.keys(table.en).sort(), want, "英語の表の key（AI相談の文を除く）");
+    const vars = t => [...new Set(String(t).match(/\{\w+\}/g) || [])].sort().join(",");
+    const tags = t => (String(t).match(/<\/?\w+>/g) || []).join("");
+    for (const k of want) {
+      assert.equal(vars(table.en[k]), vars(table.ja[k]), k + "：{name} の印");
+      assert.equal(tags(table.en[k]), tags(table.ja[k]), k + "：HTMLのタグ");
+      assert.doesNotMatch(table.en[k], /[\u3040-\u30ff\u3400-\u9fff]/, k + "：日本語の字");
+    }
+    ["sample.players", "sample.oppPlayers", "sample.oppRelief"].forEach(k => assert.match(table.en[k], /^[A-Za-z]+(,[A-Za-z]+)*$/, k));
+
+    // 画面：日本語の字が出ない
+    const seen = await en.evaluate(async () => {
+      const out = [], jp = /[\u3040-\u30ff\u3400-\u9fff]/, wait = () => new Promise(r => setTimeout(r, 20));
+      const grab = where => {
+        ["main", "sheet", "tour"].forEach(id => {
+          const el = document.getElementById(id); if (!el) return;
+          const c = el.cloneNode(true); c.querySelectorAll(".consult").forEach(x => x.remove());
+          const t = (c.textContent || "") + " " + [...c.querySelectorAll("[aria-label],[placeholder],[title],[alt]")].map(x => ["aria-label", "placeholder", "title", "alt"].map(a => x.getAttribute(a) || "").join(" ")).join(" ");
+          const m = t.replace(/\s+/g, " ").match(new RegExp(".{0,20}" + jp.source + "+.{0,20}", "g"));
+          if (m) out.push(where + "#" + id + "：" + m.slice(0, 3).join(" ／ "));
+        });
+      };
+      const realToast = toast; toast = m => { if (jp.test(m)) out.push("toast：" + m); };
+      try {
+        ui.view = null; ui.gid = null; render(); grab("ホーム");
+        acts.demo(); await wait(); grab("1分体験");
+        if (ui.tour != null) tourEnd();
+        makeSample(false); makeSample(true);
+        const ids = Object.keys(games).filter(id => games[id].sample).sort();
+        for (const id of ids) for (const tab of ["score", "log", "stats", "lineup"]) { ui.view = null; ui.gid = id; ui.tab = tab; ui.S = null; render(); grab("試合 " + games[id].name + " " + tab); }
+        // シート：準備の要るものは、ボタンの処理（acts）から開く。終わった見本の試合で開く
+        ui.gid = ids.find(id => replay(games[id]).ended); ui.tab = "stats"; ui.S = null; render();
+        for (const sh of ["more", "plim", "end", "share"]) { try { openSheet(sh); await wait(); grab("シート " + sh); } catch (e) { out.push("シート " + sh + " を開けない：" + e.message); } closeSheet(); }
+        for (const a of ["gset", "dec", "img"]) { try { await acts[a](); await wait(); grab("シート " + a); } catch (e) { out.push("シート " + a + " を開けない：" + e.message); } closeSheet(); }
+        ui.gid = null; ui.view = null; render(); openSheet("new"); grab("シート new"); closeSheet();
+        ui.view = "players"; ui.pv = { team: "", pid: null, edit: false, sq: "" }; render(); grab("選手カルテ");
+        const pids = []; CLUBS.forEach(c => c.teams.forEach(t => t.players.forEach(p => pids.push(p.id))));
+        for (const pid of pids.slice(0, 4)) { ui.pv = { team: findPlayer(pid).t.id, pid, edit: false, sq: "" }; render(); grab("選手 " + findPlayer(pid).p.name); }
+        ui.view = "roster"; ui.rd = null; render(); grab("名簿");
+        ui.view = null; render(); acts.tours(); grab("チュートリアルの一覧"); closeSheet();
+        for (const key of TOUR_KEYS) {
+          if (key === "demo") continue;
+          tourStart(key);
+          for (let i = 0; i < TOURS[key].steps.length && ui.tour != null; i++) { grab("チュートリアル " + key + " " + ui.tour); if (ui.tour === TOURS[key].steps.length - 1) break; ui.tour++; tourShow(); }
+          if (ui.tour != null) tourEnd();
+        }
+        out.push("names:" + [...new Set(Object.values(games).filter(g => g.sample).flatMap(g => g.teams))].sort().join(","));
+      } finally { toast = realToast; }
+      return { out, missing: window.TS_UI_MISSING_STRINGS.slice() };
+    });
+    const names = seen.out.find(x => x.startsWith("names:"));
+    assert.equal(names, "names:Sample Bears,Sample Eagles,Sample Hawks,Sample Lions", "英語版の見本のチーム名");
+    assert.deepEqual(seen.out.filter(x => !x.startsWith("names:")), [], "英語版の画面に日本語の字が出ない");
+    assert.deepEqual(seen.missing.filter(k => !k.startsWith("cq.")), [], "AI相談の文のほかに、英語の表にない key がない");
+    assert.deepEqual(errors, []);
     await context.close();
   } finally {
     await browser.close();
