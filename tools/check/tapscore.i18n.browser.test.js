@@ -26,6 +26,11 @@ const TYPES = {
 // こうすると、ほかの所が変わっていないことを確かめられる。元の版に直しが入ったあとは、当てる所がなくなり何もしない。
 // 失策・野選・外野への単打の見分け（PR：失策で出塁した打席をアウトに数えていたのを直す）。打席の種類を文ではなく記録のコードで見分ける
 const BASE_FIXES = [
+// 共有の文の最後の行（I18N.md 論点4の決定。日本語版にも足した）。main の版にも同じ行を足して比べる
+[
+"text:last.text}));}\n  return L.join('\\n');}\nfunction lineCell",
+"text:last.text}));}\n  L.push('','（TapScoreで記録 · DugoutTools）');\n  return L.join('\\n');}\nfunction lineCell"
+],
 [
 "    kindText:{k:'三振',bb:'四球|死球',walk:'四球',sac:'犠',roe:'失策|野選'},",
 "    kindText:{k:'三振',bb:'四球|死球',walk:'四球',sac:'犠',kd:'振り逃げ'},"
