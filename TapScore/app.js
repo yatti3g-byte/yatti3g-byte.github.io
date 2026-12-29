@@ -631,6 +631,8 @@ const UI_STRINGS={
     'line.win':'（勝ち）','line.loss':'（負け）','line.draw':'（引き分け）','line.now':'{inning} {outs}アウト {runners}',
     'line.attackOf':'（攻撃：{team}）','line.attacking':'（攻撃中）','line.fielding':'（守備中）','line.pitcher':'投手 {name} {n}球',
     'line.row':'{team} {cells}｜{r}','line.runsHead':'得点','line.run':'{inning} {who}{text}（{n}点）','line.who':'{who} ','line.last':'直前の打席：{inning} {who}{text}',
+    // 共有の文の最後の行（DUGOUTTOOLS.md §7）。URL は入れない
+    'line.foot':'（TapScoreで記録 · DugoutTools）',
     'line.opened':'LINEを開きました（速報の文はコピー済み）','line.copied':'速報の文をコピーしました。LINEに貼り付けてください',
     'line.openedNoCopy':'LINEを開きました。文が入っていないときは、速報の文を長押しでコピーして貼り付けてください','line.copyFail':'速報の文をコピーできませんでした。もう一度お試しください',
     // 走者の場面（LINE速報・AI相談の文）
@@ -1912,6 +1914,7 @@ function lineText(g,S){const T=S.teams,d=g.date?md(g.date):'',n=Math.max(S.line[
   L.push('');[0,1].forEach(t=>{const c=[];for(let i=0;i<n;i++){const v=lineCell(S,t,i);c.push(v===''?'-':v);}L.push(ut('line.row',{team:T[t],cells:c.join(' '),r:S.R[t]}));});
   const sc=S.log.filter(e=>e.runs>0&&mine.includes(e.half));if(sc.length){L.push('',ut('line.runsHead'));sc.forEach(e=>L.push(ut('line.run',{inning:HS(e),who:e.who?ut('line.who',{who:e.who}):'',text:e.text,n:e.runs})));}
   if(!S.ended){const last=[...S.log].reverse().find(e=>e.k==='pa'&&mine.includes(e.half));if(last)L.push('',ut('line.last',{inning:HS(last),who:last.who?ut('line.who',{who:last.who}):'',text:last.text}));}
+  L.push('',ut('line.foot'));
   return L.join('\n');}
 function lineCell(S,t,i){const v=S.line[t][i];if(v!=null)return v;
   const last=Math.max(S.line[0].length,S.line[1].length,1);
