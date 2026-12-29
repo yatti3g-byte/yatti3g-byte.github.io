@@ -157,9 +157,19 @@ async function capture(page, url) {
   out.consult = await page.evaluate(CONSULT);
   out.consultGame = await page.evaluate(CONSULT_GAME);
   out.states = await page.evaluate(STATES);
+  out.tours = await page.evaluate(TOURS_CAP);
   out.uiMissing = await page.evaluate(() => window.TS_UI_MISSING_STRINGS ? window.TS_UI_MISSING_STRINGS.slice() : []);
   out.engine = await page.evaluate(ENGINE_FUZZ);
   out.texts = await page.evaluate(TEXTS);
+  // 起動したときの知らせ（段階3-6）：保存データがない・壊れているときに、自動の控えから戻した知らせ。開き直す前に保存データを書きかえる
+  out.boot = [];
+  await page.addInitScript(() => { const v = sessionStorage.getItem("tsBootTest"); if (!v) return; sessionStorage.removeItem("tsBootTest");
+    const o = JSON.parse(v); if (o.mode === "missing") localStorage.removeItem(o.ls); else localStorage.setItem(o.ls, "{broken"); localStorage.setItem(o.bak, o.backup); });
+  for (const mode of ["missing", "broken"]) {
+    await page.evaluate(m => sessionStorage.setItem("tsBootTest", JSON.stringify({ mode: m, ls: LS, bak: BAK, backup: JSON.stringify({ at: 1, games }) })), mode);
+    await page.reload(); await page.waitForSelector("#main *"); await page.waitForTimeout(300);
+    out.boot.push(await page.evaluate(() => [document.getElementById("toast").textContent, ui.local ? "local" : "db", JSON.stringify(window.TS_UI_MISSING_STRINGS || [])].join("\n")));
+  }
   return out;
 }
 
@@ -185,6 +195,47 @@ const TEXTS = () => {
   const keep = [ui.recovered, ui.recoveredWhy];
   for (const why of ["missing", "broken"]) { ui.recovered = Date.UTC(2026, 4, 3, 1, 2, 3); ui.recoveredWhy = why; out.dates.push(banners()); }
   [ui.recovered, ui.recoveredWhy] = keep;
+  return out;
+};
+
+// チュートリアル（段階3-6）：チュートリアルの一覧の画面と、どのチュートリアルも最初から最後まで「次へ」でめくり、
+// カードの文・光らせる場所（どの要素か）・そのときの画面の文字を集めて比べる。1分体験ではサンプルの8試合と課題の一言も出る。
+// サンプルを作るので、いちばん最後に行う
+const TOURS_CAP = async () => {
+  const out = { sheet: [], steps: [], list: [] };
+  const desc = e => e ? e.tagName + "." + String(e.className || "").split(" ").sort().join(".") + ":" + String(e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 40) : "-";
+  const realToast = toast; toast = m => out.steps.push("toast:" + m);
+  try {
+    acts.tours(); out.sheet.push(document.getElementById("sheet").innerHTML); closeSheet();
+    for (const key of TOUR_KEYS) {
+      if (key === "demo") acts.demo(); else tourStart(key);
+      const T = TOURS[key];
+      for (let i = 0; i < T.steps.length && ui.tour != null; i++) {
+        const o = document.getElementById("tour"), st = T.steps[ui.tour];
+        let els = st.el(); if (els && !Array.isArray(els)) els = [els]; els = (els || []).filter(Boolean);
+        out.steps.push([key, ui.tour, o.getAttribute("aria-label"), o.querySelector(".tcard").innerHTML, els.map(desc).join(" + "),
+          (document.getElementById("main").textContent || "").replace(/\s+/g, " ")].join("\n"));
+        if (ui.tour === T.steps.length - 1) { tourEnd(); break; }
+        ui.tour++; tourShow();
+      }
+      if (ui.tour != null) tourEnd();
+    }
+    acts.tours(); out.sheet.push(document.getElementById("sheet").innerHTML); closeSheet();
+    out.list.push(tourList());
+    // 「サンプルの試合を入れる」（途中・終了）
+    acts["sample-go"]({ dataset: { v: "0" } }); acts["sample-go"]({ dataset: { v: "1" } }); ui.gid = null; render();
+    // サンプルの試合と名簿の中身（保存される字）と、課題の前と後の一言（今は画面に出していない）
+    const strip = (k, v) => k === "created" || k === "upd" || k === "at" || k === "gupd" || k === "id" || k === "pid" || k === "rt" ? 0 : v;
+    out.list.push(Object.values(games).filter(g => g && g.sample).map(g => JSON.stringify(g, strip)).sort().join("\n"));
+    out.list.push(JSON.stringify(CLUBS.filter(c => c.sample).map(c => ({ n: c.clubName || c.name, t: c.teams.map(t => t.players.map(p => [p.number, p.name, p.goal || ""])) }))));
+    out.list.push(storyInsight(storyPid()));
+    // 打率が同じ・ほぼ同じ・違うときの言い方（打席の一覧を小さく作って差しかえる）
+    { const realPAs = playerPAs, gp = findPlayer(storyPid()), from = ymd(gp.p.gupd);
+      const mk = (date, n, h) => Array.from({ length: n }, (_, i) => ({ date, kind: i < h ? "H" : i === n - 1 ? "K" : "OUT", two: i % 2 === 0, pitches: 3 + i % 3 }));
+      try { for (const [n, h] of [[8, 2], [9, 2], [8, 4]]) { playerPAs = () => mk("2000-01-01", 8, 2).concat(mk(from, n, h)); out.list.push(storyInsight(storyPid())); } }
+      finally { playerPAs = realPAs; } }
+    const realEnsure = ensureStory; ensureStory = () => ""; try { acts.demo(); } finally { ensureStory = realEnsure; }
+  } finally { toast = realToast; }
   return out;
 };
 
