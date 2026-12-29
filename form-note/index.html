@@ -137,12 +137,13 @@ details.draw:not([open]) .g-tools,details.draw:not([open]) .g-edit{display:none}
 .applogo{flex:none}.applogo .lb{fill:#cfe3d6}.applogo .lh{fill:#2f7d4f}.applogo .lp{fill:#1f2a22}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .applogo .lb{fill:#33423a}:root:not([data-theme="light"]) .applogo .lh{fill:#58b87e}:root:not([data-theme="light"]) .applogo .lp{fill:#e8ede9}}
 :root[data-theme="dark"] .applogo .lb{fill:#33423a}:root[data-theme="dark"] .applogo .lh{fill:#58b87e}:root[data-theme="dark"] .applogo .lp{fill:#e8ede9}
+.langs{margin:0 2px;font-size:14px;color:var(--muted)}.langs a,.langs strong{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;margin-left:8px}.langs a{color:var(--accent-text);text-decoration:underline;text-underline-offset:3px}.langs strong{color:var(--ink)}
 .about{margin:14px 2px 6px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}.about h2{margin:0 0 4px;font-size:14px;color:var(--ink)}.about h3{margin:10px 0 2px;font-size:13px;color:var(--ink)}.about p{margin:0;line-height:1.7}.about a{color:var(--accent)}
 html,body{height:auto;min-height:100%}
 body{display:block;padding:6px}
 #app{display:flex;flex-direction:column;gap:6px;height:calc(100vh - 12px);height:calc(100dvh - 12px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
 #foot{max-width:640px;margin:0 auto;padding-bottom:10px}
-@media (orientation:landscape) and (max-height:560px){#dt-series,.brand,.about{display:none}}
+@media (orientation:landscape) and (max-height:560px){#dt-series,.brand,.about,.langs{display:none}}
 </style>
 </head>
 <body>
@@ -200,6 +201,7 @@ body{display:block;padding:6px}
 </div>
 <div id="foot">
   <section class="about" id="about"><h2>FormNoteについて</h2><h3>こんな場面で</h3><p>少年野球・中学野球の練習や試合の合間に、スマホで撮ったスイングや投球の動画をその場で見返せます。ベンチでも自宅でも、「前より良くなったか」「お手本の選手とどこが違うか」を、同じ瞬間にそろえた2つの動画で確かめられます。たとえば、練習試合のスイングと先週のスイングを並べる、投球フォームをお手本の動画と見比べる、といった使い方がおすすめです。保護者のかたが、わが子のフォームを記録して成長を振り返る用途にも向いています。</p><h3>できること</h3><p>コマ送り、角度の測定、2画面の比較。比べた画像と質問文を、ChatGPTやClaudeなどのAIアプリに渡して、フォームの相談もできます。くわしい手順は<a href="help.html" target="_blank" rel="noopener">使い方</a>をご覧ください。</p><h3>よくある質問</h3><p><b>無料ですか？</b>　無料で、登録もインストールも要りません。<br><b>動画は送られますか？</b>　動画は端末の中だけで処理し、外には送りません。<br><b>どんな動画が使えますか？</b>　スマホで撮った横向き・縦向きの動画です。撮影したfpsは、設定で合わせます。</p></section>
+  <nav class="langs" aria-label="言語"><span>言語</span><strong lang="ja" aria-current="true">日本語</strong><a lang="en" hreflang="en" href="/form-note-en/">English</a><a lang="es" hreflang="es" href="/form-note-es/">Español</a></nav>
   <div id="dt-series" data-version="1.1"></div>
 </div>
 

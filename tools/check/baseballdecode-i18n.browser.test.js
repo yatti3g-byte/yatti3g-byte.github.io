@@ -31,8 +31,8 @@ const LANG_RULES = {
     symptomForbidden: /\bpain\b|\bhurt\b/i,
     // 図の凡例
     legend: "1 P · 2 C · 3 1B · 4 2B · 5 3B · 6 SS · 7 LF · 8 CF · 9 RF",
-    // PitchCount は日本語だけのアプリである旨
-    pitchCountNote: "(Japanese only)"
+    // PitchCount は同じ言語の版につなぐ
+    pitchCountHref: "/PitchCount/en/"
   },
   es: {
     complete: true,
@@ -40,7 +40,7 @@ const LANG_RULES = {
     longVowelInRomaji: /(aa|ee|ii|oo|uu)/i,
     symptomForbidden: /\bdolor\b|\bmolestia\b/i,
     legend: "1 P · 2 C · 3 1B · 4 2B · 5 3B · 6 SS · 7 LF · 8 CF · 9 RF",
-    pitchCountNote: "(solo en japonés)",
+    pitchCountHref: "/PitchCount/es/",
     // まっすぐな引用符は使わない（“ ” を使う）
     straightQuotesForbidden: true
   }
@@ -176,6 +176,7 @@ test("BaseballDecode translated pages show their translated terms", async functi
               && document.getElementById("modal-coachsync-btn").classList.contains("hidden"),
             tapScorebookHidden: document.getElementById("modal-tapscorebook-links").classList.contains("hidden"),
             formNoteHref: document.querySelector("#modal-formnote-link a").getAttribute("href"),
+            pitchCountHrefs: [...document.querySelectorAll('a[data-i18n="common.pitchCountLink"]')].map((a) => a.getAttribute("href")),
             pitchCountText: document.getElementById("modal-pitchcount-link").textContent,
             seriesHere: (() => {
               const here = document.querySelector("#dt-series .dt-here");
@@ -256,9 +257,9 @@ test("BaseballDecode translated pages show their translated terms", async functi
         assert.equal(data.coachSyncHidden, true, at + "CoachSync のボタンが出ています");
         assert.equal(data.tapScorebookHidden, true, at + "TapScorebook のリンクが出ています");
         assert.equal(data.formNoteHref, lang.formNote, at + "FormNote のリンク先が合いません");
-        if (rules.pitchCountNote) {
-          assert.ok(data.pitchCountText.includes(rules.pitchCountNote),
-            at + "PitchCount に " + rules.pitchCountNote + " がありません");
+        if (rules.pitchCountHref) {
+          assert.deepEqual(data.pitchCountHrefs, [rules.pitchCountHref, rules.pitchCountHref], at + "PitchCount のリンク先が合いません");
+          assert.doesNotMatch(data.pitchCountText, /Japanese only|solo en japonés/, at + "PitchCount が日本語だけと書いてあります");
         }
         assert.ok(data.seriesHere && data.seriesHere.text.includes("BaseballDecode"),
           at + "シリーズ一覧で BaseballDecode 自身になっていません");

@@ -26,6 +26,15 @@ const TYPES = {
 // こうすると、ほかの所が変わっていないことを確かめられる。元の版に直しが入ったあとは、当てる所がなくなり何もしない。
 // 失策・野選・外野への単打の見分け（PR：失策で出塁した打席をアウトに数えていたのを直す）。打席の種類を文ではなく記録のコードで見分ける
 const BASE_FIXES = [
+// ホームの一番下に、言語の切りかえを足した。main の版にも同じ直しを当てて比べる
+[
+"'home.help':'使い方・Q&A',",
+"'home.help':'使い方・Q&A','home.lang':'言語',"
+],
+[
+"  h+='<p class=\"foot\">'+(ui.local?ut('home.footLocal'):ut('home.footShared'))+'</p>';\n  return h;",
+"  // 言語の切りかえ（言語が2つ以上あるときだけ）。記録が言語ごとに分かれることは、使い方ページに書く（I18N.md 決定10）\n  if(ui.local&&LANGS.length>1)h+='<nav class=\"langs\" aria-label=\"'+ut('home.lang')+'\"><span>'+ut('home.lang')+'</span>'+LANGS.map(x=>x.code===LANG_ENTRY.code?'<strong lang=\"'+esc(x.code)+'\" aria-current=\"true\">'+esc(x.label)+'</strong>':'<a lang=\"'+esc(x.code)+'\" hreflang=\"'+esc(x.code)+'\" href=\"/TapScore/'+esc(x.segment||'')+'\">'+esc(x.label)+'</a>').join('')+'</nav>';\n  h+='<p class=\"foot\">'+(ui.local?ut('home.footLocal'):ut('home.footShared'))+'</p>';\n  return h;"
+],
 // 投手の質問の相談文と画面に、肩・ひじの安全の文（DUGOUTTOOLS.md §7）を足した。main の版にも同じ文を足して比べる
 [
 "  L.push(ut('cq.growRule1'),ut('cq.growRule2'));\n  L.push('',ut('cq.hAsk'),q,...feelLine(o));",

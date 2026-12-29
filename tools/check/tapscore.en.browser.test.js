@@ -156,6 +156,7 @@ test("TapScore 英語版の画面の文言（data/en/ui.js）", { timeout: 24000
         ["main", "sheet", "tour"].forEach(id => {
           const el = document.getElementById(id); if (!el) return;
           const c = el.cloneNode(true);
+          c.querySelectorAll('.langs a[lang="ja"]').forEach(x => x.remove()); // 言語の切りかえの「日本語」だけは除く
           const t = (c.textContent || "") + " " + [...c.querySelectorAll("[aria-label],[placeholder],[title],[alt]")].map(x => ["aria-label", "placeholder", "title", "alt"].map(a => x.getAttribute(a) || "").join(" ")).join(" ");
           const m = t.replace(/\s+/g, " ").match(new RegExp(".{0,20}" + jp.source + "+.{0,20}", "g"));
           if (m) out.push(where + "#" + id + "：" + m.slice(0, 3).join(" ／ "));

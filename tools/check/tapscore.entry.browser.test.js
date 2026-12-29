@@ -36,7 +36,7 @@ test("TapScore 英語版・スペイン語版の入口（/TapScore/en/・/TapSco
       await page.waitForSelector("#main *");
       const info = await page.evaluate(async () => {
         const jp = /[\u3040-\u30ff\u3400-\u9fff]/, out = [];
-        const grab = w => { const t = (document.getElementById("main").textContent || "") + (document.getElementById("about") || {}).textContent; const m = t.match(new RegExp(".{0,20}" + jp.source + "+.{0,20}", "g")); if (m) out.push(w + "：" + m.slice(0, 3).join(" ／ ")); };
+        const grab = w => { const c = document.getElementById("main").cloneNode(true); c.querySelectorAll('.langs a[lang="ja"]').forEach(x => x.remove()); /* 言語の切りかえの「日本語」だけは除く */ const t = (c.textContent || "") + (document.getElementById("about") || {}).textContent; const m = t.match(new RegExp(".{0,20}" + jp.source + "+.{0,20}", "g")); if (m) out.push(w + "：" + m.slice(0, 3).join(" ／ ")); };
         grab("ホーム");
         const help = document.querySelector('a[href="help.html"]');
         acts.demo(); await new Promise(r => setTimeout(r, 50)); grab("1分体験");
