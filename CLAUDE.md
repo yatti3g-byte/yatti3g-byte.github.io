@@ -6,7 +6,7 @@
 | 触る場所 | 読む文書 |
 |---|---|
 | どこでも | `BRAND.md`（全アプリ共通の決まり） |
-| 野球アプリのフォルダ（`TapScore/`・`PitchCount/`・`form-note/`・`form-note-en/`・`form-note-es/`・`ShotFind/`・`CoachSync/`・`TapScorebook/`・`BaseballDecode/`）、`shared/`、`tools/check/` | `DUGOUTTOOLS.md`（DugoutToolsだけの決まり） |
+| 野球アプリのフォルダ（`TapScore/`・`PitchCount/`・`form-note/`・`form-note-en/`・`form-note-es/`・`ShotFind/`・`CoachSync/`・`TapScorebook/`・`BaseballDecode/`・`PlayRead/`）、`shared/`、`tools/check/` | `DUGOUTTOOLS.md`（DugoutToolsだけの決まり） |
 | `DugoutTools/`（シリーズの専用ページ） | `PORTAL.md` §7 と `DUGOUTTOOLS.md` |
 | 直下の `index.html`・`og.jpg`・`favicon.svg`・`apple-touch-icon.png`・sitemap | `PORTAL.md` と `DUGOUTTOOLS.md`（今のトップページはDugoutToolsのページでもあるため） |
 | `apps.json` | `BRAND.md` §6 |

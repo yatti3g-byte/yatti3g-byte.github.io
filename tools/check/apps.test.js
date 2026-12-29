@@ -29,10 +29,10 @@ function sandbox(t, { edit = d => d, files = {} } = {}) {
 const app = (d, id) => d.apps.find(a => a.id === id);
 const msgs = dir => checkApps(dir).findings.map(f => f.msg).join("\n");
 
-test("今の台帳に失敗がなく、21本ある", () => {
+test("今の台帳に失敗がなく、22本ある", () => {
   const { apps, findings } = checkApps(ROOT);
   assert.deepEqual(findings, []);
-  assert.equal(apps.length, 21);
+  assert.equal(apps.length, 22);
 });
 
 const cases = [
