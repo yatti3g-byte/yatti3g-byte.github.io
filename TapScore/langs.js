@@ -40,8 +40,7 @@ window.TS_LANGS = [
     entry: 'es/index.html',
     help: 'es/help.html',
     storagePrefix: 'tapscore-es-',
-    // PitchCount にはスペイン語版がまだないので、英語版へ（C4 でスペイン語版ができたら直す）
-    pitchcount: 'https://yatti3g-byte.github.io/PitchCount/en/',
+    pitchcount: 'https://yatti3g-byte.github.io/PitchCount/es/',
     engine: 'TS_ENGINE_TEXT_ES',
     ui: 'TS_UI_ES'
   }

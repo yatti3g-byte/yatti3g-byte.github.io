@@ -126,7 +126,7 @@ test("TapScore スペイン語版の試合の文（data/es/engine.js）", { time
       readEn: rosterFromCSV("Team,Number,Last name,Nickname\r\nA,8,Brown,Bo\r\n[Opponent],,Eagles,\r\n", "Roster_Bears_20260501.csv") }));
     assert.deepEqual([rules.prefix, rules.share, rules.reader], ["tapscore-es-", "native", false]);
     assert.equal(rules.app, "https://yatti3g-byte.github.io/TapScore/es/");
-    assert.match(rules.pc, /href="https:\/\/yatti3g-byte\.github\.io\/PitchCount\/en\/"/, "PitchCount のスペイン語版はまだないので英語版へ");
+    assert.match(rules.pc, /href="https:\/\/yatti3g-byte\.github\.io\/PitchCount\/es\/"/, "PitchCount のスペイン語版へ");
     assert.equal(rules.csv, "\ufeffEquipo,Número,Apellido,Apodo\r\n,7,García,Pepe\r\n[Rival],,Halcones,");
     assert.equal(rules.file, "Lista_Osos_20260503.csv");
     assert.deepEqual([rules.readEs.clubName, rules.readEs.teams[0].name, rules.readEs.teams[0].players[0], rules.readEs.opponents], ["Osos", "A", { number: "8", name: "López", nick: "Lalo" }, ["Águilas"]]);
@@ -181,6 +181,7 @@ test("TapScore スペイン語版の画面の文言（data/es/ui.js）", { timeo
         ["main", "sheet", "tour"].forEach(id => {
           const el = document.getElementById(id); if (!el) return;
           const c = el.cloneNode(true);
+          c.querySelectorAll('.langs a[lang="ja"]').forEach(x => x.remove()); // 言語の切りかえの「日本語」だけは除く
           const t = (c.textContent || "") + " " + [...c.querySelectorAll("[aria-label],[placeholder],[title],[alt]")].map(x => ["aria-label", "placeholder", "title", "alt"].map(a => x.getAttribute(a) || "").join(" ")).join(" ");
           const m = t.replace(/\s+/g, " ").match(new RegExp(".{0,20}" + jp.source + "+.{0,20}", "g"));
           if (m) out.push(where + "#" + id + "：" + m.slice(0, 3).join(" ／ "));

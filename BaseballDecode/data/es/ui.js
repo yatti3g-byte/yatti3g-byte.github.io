@@ -7,7 +7,7 @@ window.BD_UI_STRINGS_ES = {
   'common.all': 'Todo',
   'common.closeAria': 'Cerrar',
   'common.safety': 'Si te duele el hombro o el codo, o sientes molestia, no practiques la técnica. Deja de lanzar y consulta a un médico.',
-  'common.pitchCountLink': 'Cuenta tus lanzamientos (PitchCount) (solo en japonés)',
+  'common.pitchCountLink': 'Cuenta tus lanzamientos (PitchCount)',
   'common.quotedTitle': '“{title}”',
   'header.progressAria': 'Ver qué incluye',
   'header.wordUnit': 'términos',

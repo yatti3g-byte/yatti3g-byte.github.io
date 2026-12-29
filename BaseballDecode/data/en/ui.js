@@ -6,7 +6,7 @@ window.BD_UI_STRINGS_EN = {
   'common.all': 'All',
   'common.closeAria': 'Close',
   'common.safety': 'If your shoulder or elbow hurts or feels wrong, do not practice your form. Stop throwing and see a doctor.',
-  'common.pitchCountLink': 'Count your pitches (PitchCount) (Japanese only)',
+  'common.pitchCountLink': 'Count your pitches (PitchCount)',
   'common.quotedTitle': '{title}',
   'header.progressAria': 'See what is included',
   'header.wordUnit': 'terms',

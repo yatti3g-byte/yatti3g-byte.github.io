@@ -45,3 +45,31 @@ test("一方通行のページがない", async () => {
     }
   } finally { await browser.close(); await new Promise(r => server.close(r)); }
 });
+
+test("言語版どうしが、アプリの画面と使い方ページの両方でつながっている", async () => {
+  const server = await startServer(ROOT);
+  const origin = `http://127.0.0.1:${server.address().port}`;
+  const browser = await chromium.launch();
+  try {
+    const context = await browser.newContext({ viewport: { width: 375, height: 812 }, serviceWorkers: "block" });
+    await context.route("**/*", r => r.request().url().startsWith(origin) ? r.continue() : r.abort());
+    const page = await context.newPage();
+    const multi = apps.filter(a => a.series === "dugouttools" && Object.keys(a.url).length > 1);
+    assert.ok(multi.length >= 4);
+    for (const app of multi) for (const [lang, url] of Object.entries(app.url)) for (const path of [url, url + "help.html"]) {
+      await page.goto(origin + path);
+      await page.locator("#dt-series .dt-foot, .dt-foot").first().waitFor({ state: "attached" });
+      // PitchCount は設定の中にある（pitchcount.*.browser.test.js も見る）
+      if (app.id === "pitchcount" && path === url) await page.click('[role="tab"][data-act="tab"][data-v="settings"]');
+      const paths = await page.evaluate(() => [...document.querySelectorAll("a[href]")].filter(a => !a.closest("#dt-series")).map(a => ({ p: new URL(a.href).pathname, t: a.textContent.trim(), h: a.getBoundingClientRect().height })));
+      for (const [other, to] of Object.entries(app.url)) {
+        if (other === lang) continue;
+        const hit = paths.filter(x => (x.p === to || x.p === to + "help.html") && x.t === { ja: "日本語", en: "English", es: "Español" }[other]);
+        assert.ok(hit.length >= 1, `${path} → ${other} がない`);
+      }
+      // 使い方ページから戻るアドレスは ./ にそろえる
+      assert.ok(!paths.some(x => x.p.endsWith("/index.html")), `${path} に index.html へのリンクがある`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${path} が横にはみ出す`);
+    }
+  } finally { await browser.close(); await new Promise(r => server.close(r)); }
+});

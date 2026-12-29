@@ -67,7 +67,7 @@ function close(server) {
 async function withoutBackupNote(page) {
   return page.locator("#main").evaluate(main => {
     const copy = main.cloneNode(true);
-    copy.querySelectorAll(".bknote").forEach(note => note.remove());
+    copy.querySelectorAll(".bknote, .langs").forEach(note => note.remove()); // .langs：言語の切りかえ（main の版にまだないことがある）
     return copy.innerText;
   });
 }

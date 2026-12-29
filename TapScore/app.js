@@ -381,7 +381,7 @@ const UI_STRINGS={
     'home.backupSub':'全試合と名簿を1つのファイルに',
     'home.open':'ファイルを開く','home.openSub':'控えファイル・送られてきた試合・名簿',
     'home.other':'そのほか','home.sampleDelete':'サンプルの試合と名簿を消す',
-    'home.tours':'チュートリアル','home.help':'使い方・Q&A',
+    'home.tours':'チュートリアル','home.help':'使い方・Q&A','home.lang':'言語',
     'home.footLocal':'記録はこのスマホの中にだけ保存されます（サーバーには送りません）。',
     'home.footShared':'記録はチームで共有されます。',
     // 試合の画面（上の帯・タブ・戻る）
@@ -1922,6 +1922,8 @@ function viewHome(){
         '<button class="link danger" data-act="sample-del">'+ut('home.sampleDelete')+'</button>'+
       '</details>':'');}
   h+='<div class="row helprow"><button class="btn" data-act="tours">'+ut('home.tours')+'</button><a class="btn helpl2" href="help.html">'+ut('home.help')+'</a></div>';
+  // 言語の切りかえ（言語が2つ以上あるときだけ）。記録が言語ごとに分かれることは、使い方ページに書く（I18N.md 決定10）
+  if(ui.local&&LANGS.length>1)h+='<nav class="langs" aria-label="'+ut('home.lang')+'"><span>'+ut('home.lang')+'</span>'+LANGS.map(x=>x.code===LANG_ENTRY.code?'<strong lang="'+esc(x.code)+'" aria-current="true">'+esc(x.label)+'</strong>':'<a lang="'+esc(x.code)+'" hreflang="'+esc(x.code)+'" href="/TapScore/'+esc(x.segment||'')+'">'+esc(x.label)+'</a>').join('')+'</nav>';
   h+='<p class="foot">'+(ui.local?ut('home.footLocal'):ut('home.footShared'))+'</p>';
   return h;
 }
