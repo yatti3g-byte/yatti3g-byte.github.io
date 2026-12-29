@@ -40,6 +40,7 @@ const browser = spawnSync(process.execPath, [
   "ai-consult-share.browser.test.js",
   "share-rest.browser.test.js",
   "series-share.browser.test.js",
+  "series-links.browser.test.js",
   "qr.browser.test.js",
   "baseballdecode.browser.test.js",
   "baseballdecode-words.browser.test.js",

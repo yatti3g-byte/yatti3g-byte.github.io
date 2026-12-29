@@ -7,7 +7,7 @@
  *   <div id="dt-series"></div>
  *   <script src="/shared/series.js" defer></script>
  * フッター1行目に版を出すときは、div に data-version="0.27" のように付ける。
- * 出すもの：一覧の欄（見出し・紹介文・カード）＋フッター（{App} X.Y · DugoutTools／紹介ボタン／応援の一文とリンク）。
+ * 出すもの：一覧の欄（見出し・紹介文・カード）＋フッター（{App} X.Y · DugoutTools（専用ページへのリンク）／紹介ボタン／応援の一文とリンク）。
  * 応援リンクは1ページに1つ（ここで出す）。ページに独自の応援欄を作らない。
  * data-parts="foot" を付けると、一覧の欄を出さず、フッターだけを出す
  * （ポータルのように、ページ自身がアプリを並べているとき）。
@@ -64,6 +64,7 @@
   // §1 の文言
   var SUPPORT_URL = 'https://buymeacoffee.com/formnote';
   var SITE = 'https://yatti3g-byte.github.io';
+  var SERIES_PATH = '/DugoutTools/';   // シリーズの専用ページ（PORTAL.md §7）
   var TEXT = {
     ja: { title: 'DugoutToolsのアプリ', lead: '少年野球・中学野球の現場で使える、無料・登録なしの道具', only: '',
           ask: 'DugoutToolsは無料・広告なしで、個人で作っています。役に立ったら応援をお願いします（任意です）。',
@@ -108,6 +109,7 @@
     '#dt-series .dt-foot{margin-top:20px;text-align:center;font-size:13px;color:' + MUTED + '}' +
     '#dt-series .dt-foot p{margin:2px 0}' +
     '#dt-series .dt-foot a{color:' + LINK + '}' +
+    '#dt-series .dt-home{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;box-sizing:border-box}' +
     '#dt-series .dt-support a{display:inline-flex;align-items:center;min-height:44px;padding:10px 4px;box-sizing:border-box}' +
     '#dt-series .dt-share{margin:10px 0 4px}' +
     '#dt-series .dt-share button{min-height:44px;padding:8px 16px;border:1px solid ' + LINE + ';border-radius:10px;background:' + SURFACE + ';color:var(--ink,inherit);font:inherit;font-size:14px;font-weight:700;cursor:pointer}' +
@@ -149,7 +151,7 @@
       return { label: T.share, title: me.name, text: me.name + T.sep + me[lang].replace(/[。.]$/, '') + T.end + T.pitch,
                url: SITE + pathOf(me, lang) };
     }
-    return { label: TEXT.ja.shareSeries, title: 'DugoutTools', text: TEXT.ja.lead, url: SITE + '/DugoutTools/' };
+    return { label: TEXT.ja.shareSeries, title: 'DugoutTools', text: TEXT.ja.lead, url: SITE + SERIES_PATH };
   }
 
   // shared/share.v1.js が読み込めないときの予備（今までのコピー処理）
@@ -230,7 +232,8 @@
         : '<a class="dt-app" href="' + pathOf(a, lang) + '" target="_blank" rel="noopener">' + body + '</a>') + '</li>';
     }).join('');
 
-    var first = me ? esc(me.name) + (ver ? ' ' + esc(ver) : '') + ' · DugoutTools' : 'DugoutTools';
+    // アプリのページでは、シリーズ名を専用ページ（日本語だけ）へのリンクにする。記録中の画面を残すため、一覧と同じく新しいタブで開く
+    var first = me ? esc(me.name) + (ver ? ' ' + esc(ver) : '') + ' · <a class="dt-home" href="' + SERIES_PATH + '" hreflang="ja" target="_blank" rel="noopener">DugoutTools</a>' + esc(T.only) : 'DugoutTools';
     var share = '<div class="dt-share"><button type="button" data-dt-share>' + esc(shareInfo(el).label) + '</button>' +
                 '<p class="dt-share-msg" role="status" aria-live="polite"></p></div>';
     var support = '<p class="dt-support">' + esc(T.ask) + ' <a href="' + SUPPORT_URL + '" target="_blank" rel="noopener">' + esc(T.support) + '</a></p>';

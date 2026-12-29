@@ -1,4 +1,4 @@
-# DugoutTools ポータル仕様 v20（2026-12-29）
+# DugoutTools ポータル仕様 v21（2026-12-29）
 
 直下の `index.html`（https://yatti3g-byte.github.io/）。DUGOUTTOOLS.md に従い、ここに書いたことだけを足す。
 目的：初めて来た保護者・指導者が、数秒で自分の困りごとに合うアプリを見つけて開けること。
@@ -27,7 +27,7 @@
    - **外に出るとき**：外に出るのは、共有ボタンで送ったとき、AIアプリやLINEに渡したとき、控えファイルを自分で送ったときだけです。
      - その下に小さく（13px・`--muted`）：※ShotFind は、ページを開くときに、顔を見分ける部品とモデルを外部の配信元（jsDelivr）から読み込みます（ダウンロードのみ）。ページは GitHub Pages で配信しています。GitHub は、セキュリティのために閲覧者のIPアドレスを記録します。
    - **使っていないもの**：アクセス解析・広告・Cookie は使っていません。
-4. **DugoutToolsについて**：本文は2文以内（例：少年野球の現場の小さな不便を、ひとつずつ道具にしている個人開発のシリーズです。開発の話は note に書いています。）＋ その後に記事「野球の「ちょっと不便」を、自分で解決してみる。DugoutToolsを作っています。」（https://note.com/hearty_quokka171/n/n3125e677fe2a）へのリンク1行 ＋ リンク `note`（https://note.com/hearty_quokka171）・`GitHub`（https://github.com/yatti3g-byte）
+4. **DugoutToolsについて**：本文は2文以内（例：少年野球の現場の小さな不便を、ひとつずつ道具にしている個人開発のシリーズです。開発の話は note に書いています。）＋ その後に記事「野球の「ちょっと不便」を、自分で解決してみる。DugoutToolsを作っています。」（https://note.com/hearty_quokka171/n/n3125e677fe2a）へのリンク1行 ＋ リンク `DugoutToolsのページ`（§7 の専用ページ。同じタブ）・`note`（https://note.com/hearty_quokka171）・`GitHub`（https://github.com/yatti3g-byte）
 5. **DugoutTools以外に作っているもの**：見出しのすぐ下に1行「DugoutToolsとは別のツールです。データの扱いは、各ツールのページで確かめてください。」（`--muted`）。その下に小見出し3つとカード（アプリ名・短いラベル・一言）。カード全体が1つのリンク（同じタブで開く）。
    - **英語学習 StudyDesk**
      - ThinkTrace（考え方）— 答えではなく考え方を選ぶ英検対策 — `/ThinkTrace/`
@@ -80,6 +80,7 @@
 ## 7. DugoutToolsの専用ページ（`DugoutTools/index.html`）
 https://yatti3g-byte.github.io/DugoutTools/ 。段階3で直下のページを全アプリの一覧に変えたあとも、野球の保護者・指導者が「困りごとから探す」を使えるようにするページ。§1〜§6 に従い、次だけがちがう。
 - 載せるのは §3 の 1〜4 と 6。**5「DugoutTools以外に作っているもの」は載せない**（野球のページとして目的をはっきりさせるため）
+- 4 のリンクは、`DugoutToolsのページ` の代わりに `DugoutTools以外のアプリ`（直下のページの 5 の欄 `/#h-other`。同じタブ）を置く。段階3で直下のページを変えるときは、このリンク先も直す
 - `favicon.svg`・`apple-touch-icon.png`・`og.jpg` は `DugoutTools/` に置く（直下の画像は、段階3で変わるため）
 - title：`DugoutTools｜少年野球・中学野球で使える無料アプリ8本（スコア・球数・フォーム）`。本数はアプリを足したら直す（description も）
 - description / og:description：`少年野球・中学野球の保護者と指導者のための、無料・登録なしのアプリ8本。試合のスコア、球数の記録、フォームの確認、写真探し、練習メニュー作り、スコアの書き方、野球用語を、困りごとから選べます。`
