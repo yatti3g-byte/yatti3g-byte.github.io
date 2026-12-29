@@ -469,6 +469,8 @@ details.more.home[open]{padding-bottom:12px}details.more.home .btn{margin-top:6p
 .consult .aimsg{min-height:1.3em;margin:6px 0 0;font-size:13px;font-weight:700;color:var(--accent)}
 .linebtn{flex:0 0 auto;margin-left:auto;background:#06c755;color:#fff;border:0;border-radius:999px;font:inherit;font-size:12px;font-weight:700;padding:6px 10px;min-height:32px;white-space:nowrap;cursor:pointer}
 .gsub .linebtn{margin-left:0}
+/* 端末の共有で送る言語版（LINEの緑にしない） */
+.linebtn.native{background:var(--accent);color:var(--accent-ink)}
 .foot a{color:var(--accent);font-weight:700;text-decoration:none}
 @media (max-width:380px){.filebtn{font-size:14px;letter-spacing:-.02em}}
 .apphead{display:flex;align-items:center;gap:10px}.apphead .series-tag{display:block;font-size:12px;color:var(--muted);font-weight:400;letter-spacing:0;line-height:1.3}

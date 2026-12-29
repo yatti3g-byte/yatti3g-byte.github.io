@@ -78,9 +78,14 @@ const ENGINE_TEXT={
     dateDay(d){return d.toLocaleDateString('ja-JP');}
   }
 };
-// 表示の言語：ページの lang（ほかの言語の表がまだないときは日本語）
-const ENGINE_LANG=(()=>{try{const l=String(document.documentElement.lang||'ja').toLowerCase().split('-')[0];return ENGINE_TEXT[l]||window['TS_ENGINE_TEXT_'+l]?l:'ja';}catch(e){return 'ja';}})();
-if(!ENGINE_TEXT[ENGINE_LANG])ENGINE_TEXT[ENGINE_LANG]=window['TS_ENGINE_TEXT_'+ENGINE_LANG];
+// 言語の一覧は langs.js（TS_LANGS）。読みこめないときは日本語だけで動く
+const LANGS=(typeof window!=='undefined'&&Array.isArray(window.TS_LANGS)&&window.TS_LANGS.length)?window.TS_LANGS:[{code:'ja'}];
+// 表示の言語：ページの lang（一覧にない言語は日本語）
+const ENGINE_LANG=(()=>{try{const l=String(document.documentElement.lang||'ja').toLowerCase().split('-')[0];return LANGS.some(x=>x.code===l)?l:'ja';}catch(e){return 'ja';}})();
+// この言語の一覧の行（なければ日本語の決まり）
+const LANG_ENTRY=LANGS.find(x=>x.code===ENGINE_LANG)||{code:'ja'};
+// 日本語のほかは、言語別データ（data/<言語>/engine.js）の表を使う。まだないときは空の表にして、日本語に倒す（項目がないことは記録する）
+if(ENGINE_LANG!=='ja'&&!ENGINE_TEXT[ENGINE_LANG])ENGINE_TEXT[ENGINE_LANG]=(LANG_ENTRY.engine&&window[LANG_ENTRY.engine])||{};
 // その言語の表に項目がないときは記録して、日本語に倒す（テストで空であることを確かめる）
 window.TS_ENGINE_MISSING=[];
 const ET=new Proxy(ENGINE_TEXT[ENGINE_LANG]||ENGINE_TEXT.ja,{get(o,k){if(Object.prototype.hasOwnProperty.call(o,k))return o[k];
@@ -378,7 +383,7 @@ const UI_STRINGS={
     'home.footLocal':'記録はこのスマホの中にだけ保存されます（サーバーには送りません）。',
     'home.footShared':'記録はチームで共有されます。',
     // 試合の画面（上の帯・タブ・戻る）
-    'game.backTo':'{where}へ戻る','game.miniScore':'{away} {r0} 対 {r1} {home}','game.lineNews':'LINE速報',
+    'game.backTo':'{where}へ戻る','game.miniScore':'{away} {r0} 対 {r1} {home}','game.lineNews':'LINE速報','game.shareNews':'速報を共有',
     'game.innings':'{n}回制','game.settings':'⚙ 試合の設定',
     'tab.record':'記録','tab.live':'速報','tab.log':'経過','tab.stats':'成績','tab.lineup':'打順',
     'nav.game':'試合（{tab}）','nav.karte':'選手カルテ','nav.players':'選手一覧','nav.roster':'名簿','nav.games':'試合一覧',
@@ -635,6 +640,8 @@ const UI_STRINGS={
     'line.foot':'（TapScoreで記録 · DugoutTools）',
     'line.opened':'LINEを開きました（速報の文はコピー済み）','line.copied':'速報の文をコピーしました。LINEに貼り付けてください',
     'line.openedNoCopy':'LINEを開きました。文が入っていないときは、速報の文を長押しでコピーして貼り付けてください','line.copyFail':'速報の文をコピーできませんでした。もう一度お試しください',
+    // 端末の共有で送るとき（日本語のほかの言語版。I18N.md 決定5）
+    'line.copiedNative':'速報の文をコピーしました。送りたいアプリに貼り付けてください',
     // 走者の場面（LINE速報・AI相談の文）
     'runners.none':'走者なし','runners.1':'一塁','runners.2':'二塁','runners.3':'三塁','runners.12':'一・二塁','runners.13':'一・三塁','runners.23':'二・三塁','runners.123':'満塁',
     // 記録係の交代・途中経過
@@ -967,9 +974,14 @@ const UI_STRINGS={
     'story.near':'とほぼ同じ'
   }
 };
-// 表示の言語：ページの lang（言葉の表 ENGINE_LANG と同じ決め方）。ほかの言語の表がまだないときは日本語
+// 表示の言語：ページの lang（言葉の表 ENGINE_LANG と同じ決め方）。日本語のほかは言語別データ（data/<言語>/ui.js）の表。
+// まだないときは空の表にして、日本語に倒す（項目がないことは記録する）
 const UI_LANG=ENGINE_LANG;
-if(UI_LANG!=='ja'&&!UI_STRINGS[UI_LANG])UI_STRINGS[UI_LANG]=window['TS_UI_'+UI_LANG]||{};
+if(UI_LANG!=='ja'&&!UI_STRINGS[UI_LANG])UI_STRINGS[UI_LANG]=(LANG_ENTRY.ui&&window[LANG_ENTRY.ui])||{};
+// 速報の送り方：'line'＝LINEで送る（日本語版）、ほかは端末の共有（使えない端末はコピー）。I18N.md 決定5
+const SHARE_MODE=(LANG_ENTRY.share||(UI_LANG==='ja'?'line':'native'))==='line'?'line':'native';
+// 読み取りアプリの結果（日本語のHTML）を取り込むか。日本語版だけ（I18N.md 決定8）
+const READER_IMPORT=LANG_ENTRY.reader!=null?LANG_ENTRY.reader===true:UI_LANG==='ja';
 // 表にない key を使ったら記録する（テストで空であることを確かめる）。表示は日本語に倒す
 window.TS_UI_MISSING_STRINGS=[];
 function ut(key,vars){
@@ -987,15 +999,17 @@ const ui={gid:null,tab:'score',mode:'idle',pend:null,rs:null,sheet:null,conf:nul
 let games={};
 const store={db:null};
 const dirty={},busy={};
-// 保存キーの一覧（§2・§6）。すべてこの接頭辞で始める。言語版を足すときは、ここの接頭辞を言語ごとにする（tapscore-en- など。TapScore/I18N.md）
-const STORE_PREFIX='tapscore-';
+// 保存キーの一覧（§2・§6）。すべてこの接頭辞で始める。接頭辞は言語の一覧の storagePrefix から決める
+// （日本語は今のまま tapscore-。ほかの言語は tapscore-<言語>-。I18N.md 決定2）。tapscore- で始まらない値は使わない
+const STORE_PREFIX=(()=>{const head='tapscore-',k=LANG_ENTRY.storagePrefix;if(typeof k==='string'&&/^tapscore-(?:[a-z0-9]+-)?$/.test(k))return k;return UI_LANG==='ja'?head:head+UI_LANG+'-';})();
 const KEYS={games:STORE_PREFIX+'games-v1',clubs:STORE_PREFIX+'clubs-v1',prefs:STORE_PREFIX+'prefs',lastBackup:STORE_PREFIX+'lastbak',
   tourSeen:STORE_PREFIX+'tour-seen',toursSeen:STORE_PREFIX+'tours-seen'};
-// 前の名前・前の版のときのキー（§6 の移し替え。読んで新しいキーに移し、消す）。日本語版だけが持っていたもの
-const LEGACY_KEYS={games:'team-scorebook-games',clubs:'scorebook-roster-v2'};
+// 前の名前・前の版のときのキー（§6 の移し替え。読んで新しいキーに移し、消す）。日本語版だけが持っていたもの。
+// ほかの言語版では読まない・移さない・消さない（null）
+const LEGACY_KEYS=UI_LANG==='ja'?{games:'team-scorebook-games',clubs:'scorebook-roster-v2'}:{games:null,clubs:null};
 const NEW_LS=KEYS.games,LEGACY_LS=LEGACY_KEYS.games;
 let LS=NEW_LS,BAK=LS+'.bak',BRK=LS+'.broken';
-const LEGACY_BAK=LEGACY_LS+'.bak';
+const LEGACY_BAK=LEGACY_LS?LEGACY_LS+'.bak':null;
 const localStorageScope=window.DTStorage&&typeof window.DTStorage.scope==='function'?window.DTStorage.scope(STORE_PREFIX):null;
 const SAMPLE_SEED=[3,7];
 const STORY_SEED=6973;
@@ -1134,7 +1148,7 @@ function saveLocal(){
     retryN=0;setSave('ok');
     const now=Date.now();if(now-(ui.bakAt||0)>5*60000){try{if(!writeStoredJson(BAK,{at:now,games}))throw new Error('backup');ui.bakAt=now;
       // The old backup key is outside the TapScore namespace and is removed only after the new copy verifies.
-      if(BAK!==LEGACY_BAK&&!removeRawKey(LEGACY_BAK))ui.migrationFailed=true;}catch(e){if(BAK!==LEGACY_BAK)ui.migrationFailed=true;}}
+      if(LEGACY_BAK&&BAK!==LEGACY_BAK&&!removeRawKey(LEGACY_BAK))ui.migrationFailed=true;}catch(e){if(LEGACY_BAK&&BAK!==LEGACY_BAK)ui.migrationFailed=true;}}
     return true;
   }catch(e){setSave('error');retryLater();return false;}
 }
@@ -1186,7 +1200,7 @@ async function openAnyFile(f){if(!f)return;let t='';try{t=await f.text();}catch(
     if(d&&d.app==='TapScore'&&d.games)return restoreBackup(f);
     if(d&&(d.clubs||(d.app==='TapScore'&&d.roster))){ui.view='roster';ui.rd=null;render();return readRosterFile(f);}
     toast(ut('file.notTapScore'));return;}
-  if(/<html|<!doctype/i.test(head))return importReaderFile(f);
+  if(/<html|<!doctype/i.test(head)){if(READER_IMPORT)return importReaderFile(f);toast(ut('file.notTapScore'));return;}
   // それ以外は名簿（CSV）として
   ui.gid=null;ui.view='roster';ui.rd=null;render();readRosterFile(f);}
 function backupNote(){if(!ui.local)return '';const t=lastBackup(),n=unbacked();
@@ -1275,7 +1289,7 @@ async function boot(){
     }
   }catch(e){}
   if(user){try{const c=await user.can('data.write');if(c===false)ui.canWrite=false;}catch(e){}}
-  if(!db)migrateLocalStorage();
+  if(!db&&LEGACY_LS)migrateLocalStorage();
   loadRoster();
   if(!db){ui.local=true;loadLocal();ui.save='ok';if(stampAll().length)saveLocal();
     // 一度開いたら電波がなくても開き直せるように（https の公開ページだけ。claude.ai のアーティファクトでは使えない）
@@ -1638,7 +1652,7 @@ function normClubs(d){
 function loadRoster(){
   let ok=false,mig=false,legacy=false;try{const result=readStoredJson(CKEY);const v=result.ok?result.value:null;if(v&&Array.isArray(v.clubs)){mig=v.clubs.some(c=>!Array.isArray(c.teams)||c.teams.length!==1||String((c.teams[0]||{}).name||'').trim());CLUBS=normClubs(v);ok=true;}}catch(e){}
   // The old roster key is converted by the existing migration below; keep its raw read and removal.
-  if(!ok){try{const raw=rawGet(LEGACY_RKEY).value;if(raw!=null){CLUBS=normClubs(JSON.parse(raw));legacy=true;}else CLUBS=[];}catch(e){CLUBS=[];}}   // 以前の1クラブ形式から引き継ぐ
+  if(!ok){try{const raw=LEGACY_RKEY?rawGet(LEGACY_RKEY).value:null;if(raw!=null){CLUBS=normClubs(JSON.parse(raw));legacy=true;}else CLUBS=[];}catch(e){CLUBS=[];}}   // 以前の1クラブ形式から引き継ぐ
   if(ensureIds(CLUBS)||mig||!ok){const saved=saveRoster(CLUBS);if(legacy){if(saved){if(!removeRawKey(LEGACY_RKEY))ui.migrationFailed=true;}else{CKEY=LEGACY_RKEY;ui.migrationFailed=true;}}}   // IDのない選手・旧キーの名簿を、クラブ単位にして保存
   ROSTER_V++;
 }
@@ -1695,12 +1709,16 @@ function stampAll(){let ch=[];Object.keys(games).forEach(id=>{if(stampGame(games
 // 読み取りアプリの「名簿を書き出す（CSV）」と同じ形式：
 //   見出し行「チーム,背番号,名前（姓）,別名（下の名前など）」、選手1人1行、対戦相手は「【相手チーム】,,チーム名,」、
 //   UTF-8（BOM付き）・改行CRLF、ファイル名「名簿_クラブ名_YYYYMMDD.csv」（クラブ名はファイル名にだけ入る）
-// 名簿のCSVの形（ファイルの形なので、画面の言葉の表には入れず、言語を変えても今は同じにする）。
-// 1行目の見出し・対戦相手の印・ファイル名の頭は、読み込むときにこの字で見分けている。ほかの言語でどうするかは
-// TapScore/I18N.md の論点8（取り込みの互換）で決める
-const ROSTER_CSV={head:['チーム','背番号','名前（姓）','別名（下の名前など）'],opp:'【相手チーム】',prefix:'名簿_',noClub:'チーム',
-  re:{head:/名前|背番号/,team:/チーム/,number:/背番号|番号/,name:/名前|氏名/,nick:/別名|下の名前/,file:/^名簿_(.+)_\d{8}(?:\s*\(\d+\))?\.csv$/i}};
-const OPP_MARK=ROSTER_CSV.opp;
+// 名簿のCSVの形（ファイルの形なので、画面の言葉の表には入れない）。I18N.md 決定8：
+// 書き出しは画面の言語の形（見出し・対戦相手の印・ファイル名の頭）。読み込みは、どの言語の形でも受け付ける
+// （1行目の見出し・対戦相手の印・ファイル名の頭は、読み込むときにこの字で見分けている）
+const ROSTER_CSV_FORMATS={
+  ja:{head:['チーム','背番号','名前（姓）','別名（下の名前など）'],opp:'【相手チーム】',prefix:'名簿_',noClub:'チーム'},
+  en:{head:['Team','Number','Last name','Nickname'],opp:'[Opponent]',prefix:'Roster_',noClub:'Team'}};
+const ROSTER_CSV=Object.assign({},ROSTER_CSV_FORMATS[UI_LANG]||ROSTER_CSV_FORMATS.ja,{
+  re:{head:/名前|背番号|^(?:last name|name|number)$/i,team:/チーム|^team$/i,number:/背番号|番号|^(?:number|no\.?|#)$/i,name:/名前|氏名|^(?:last name|name)$/i,nick:/別名|下の名前|^(?:nickname|first name)$/i,
+    file:/^(?:名簿|Roster)_(.+)_\d{8}(?:\s*\(\d+\))?\.csv$/i}});
+const OPP_MARK=ROSTER_CSV.opp,OPP_MARKS=Object.keys(ROSTER_CSV_FORMATS).map(k=>ROSTER_CSV_FORMATS[k].opp),NO_CLUBS=Object.keys(ROSTER_CSV_FORMATS).map(k=>ROSTER_CSV_FORMATS[k].noClub);
 function csvCell(v){v=String(v==null?'':v);return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
 function rosterCSV(R){
   const rows=[ROSTER_CSV.head.slice()];
@@ -1728,10 +1746,10 @@ function rosterFromCSV(text,fileName){
   const get=(r,k)=>col[k]>=0?String(r[col[k]]==null?'':r[col[k]]).trim():'';
   const R={clubName:'',aliases:[],opponents:[],teams:[]},byName={};
   rows.slice(start).forEach(r=>{const team=get(r,'team'),name=get(r,'name');if(!name)return;
-    if(team===OPP_MARK){if(R.opponents.indexOf(name)<0)R.opponents.push(name);return;}
+    if(OPP_MARKS.indexOf(team)>=0){if(R.opponents.indexOf(name)<0)R.opponents.push(name);return;}
     let t=byName[team];if(!t){t={id:'t'+(R.teams.length+1),name:team,players:[]};byName[team]=t;R.teams.push(t);}
     t.players.push({number:digits(get(r,'number')),name,nick:get(r,'nick')});});
-  const m=ROSTER_CSV.re.file.exec(String(fileName||''));if(m&&m[1]!==ROSTER_CSV.noClub)R.clubName=m[1];
+  const m=ROSTER_CSV.re.file.exec(String(fileName||''));if(m&&NO_CLUBS.indexOf(m[1])<0)R.clubName=m[1];
   return R;
 }
 // 名簿を合わせる：同じクラブ（id か名前）・同じチーム（id か名前）・同じ選手（id か同じチームの同じ名前）は、
@@ -1892,7 +1910,7 @@ function viewHome(){
     h+='<div class="ghead"><h2>'+ut('home.games')+'</h2>'+(ui.canWrite?'<button class="link" data-act="del-mode">'+(ui.delMode?ut('home.deleteDone'):ut('home.deleteMode'))+'</button>':'')+'</div><ul class="games'+(ui.delMode?' delmode':'')+'">'+show.map(id=>gameCard(id)).join('')+'</ul>'+(rest.length>N&&!ui.allGames?'<button class="btn wide" data-act="all-games">'+ut('home.moreGames',{n:rest.length-N})+'</button>':'');}
   if(ui.canWrite){
     h+='<h2>'+ut('home.rosterBackup')+'</h2>'+(kn&&!kt.every(x=>x.c.sample)?'<button class="btn wide filebtn" data-act="roster">'+ut('home.ownRoster')+'<small>'+(CLUBS.filter(c=>!c.sample).length>1?ut('home.ownRosterClubs',{n:CLUBS.filter(c=>!c.sample).length}):'')+ut('home.ownRosterPlayers',{n:kn})+'</small></button>':'')+
-      (ui.local?'<div class="row"><button class="btn filebtn" data-act="backup">'+ut('backup.make')+'<small>'+ut('home.backupSub')+'</small></button><label class="btn filebtn" for="fin">'+ut('home.open')+'<small>'+ut('home.openSub')+'</small></label><input id="fin" type="file" accept=".json,.html,.htm,.csv,.txt,application/json,text/html,text/csv" hidden></div>':'')+
+      (ui.local?'<div class="row"><button class="btn filebtn" data-act="backup">'+ut('backup.make')+'<small>'+ut('home.backupSub')+'</small></button><label class="btn filebtn" for="fin">'+ut('home.open')+'<small>'+ut('home.openSub')+'</small></label><input id="fin" type="file" accept="'+(READER_IMPORT?'.json,.html,.htm,.csv,.txt,application/json,text/html,text/csv':'.json,.csv,.txt,application/json,text/csv')+'" hidden></div>':'')+
       (sampleCount()?'<details class="more home"><summary>'+ut('home.other')+'</summary>'+
         '<button class="link danger" data-act="sample-del">'+ut('home.sampleDelete')+'</button>'+
       '</details>':'');}
@@ -1916,6 +1934,14 @@ function lineText(g,S){const T=S.teams,d=g.date?md(g.date):'',n=Math.max(S.line[
   if(!S.ended){const last=[...S.log].reverse().find(e=>e.k==='pa'&&mine.includes(e.half));if(last)L.push('',ut('line.last',{inning:HS(last),who:last.who?ut('line.who',{who:last.who}):'',text:last.text}));}
   L.push('',ut('line.foot'));
   return L.join('\n');}
+// 速報を端末の共有で送る（LINEを使わない言語版。I18N.md 決定5）。コピーを先に始め（待たない）、共有の画面もすぐ開く。
+// 送れた・やめたときは何も出さない。共有できない端末では、コピーの結果を知らせる
+function shareNews(t){
+  const cp=(window.DTShare&&typeof window.DTShare.copy==='function')?window.DTShare.copy(t):copyText(t);
+  const after=r=>{if(r==='shared'||r==='cancelled')return;cp.then(ok=>toast(ok?ut('line.copiedNative'):ut('line.copyFail')));};
+  if(window.DTShare&&typeof window.DTShare.share==='function'){window.DTShare.share({text:t}).then(after,()=>after('failed'));return;}
+  try{if(navigator.share){navigator.share({text:t}).then(()=>after('shared'),e=>after(e&&e.name==='AbortError'?'cancelled':'failed'));return;}}catch(e){after('failed');return;}
+  after('unsupported');}
 function lineCell(S,t,i){const v=S.line[t][i];if(v!=null)return v;
   const last=Math.max(S.line[0].length,S.line[1].length,1);
   return (S.ended&&t===1&&i===last-1&&S.line[0][i]!=null&&S.R[1]>S.R[0])?'X':'';}
@@ -2159,7 +2185,7 @@ function resultDocHTML(id,g){
   [0,1].forEach(t=>{body+='<h2 class="teamhead">'+(t?ET.home:ET.away)+'　'+esc(S.teams[t])+'</h2><div class="rv">'+teamBody(S,M,t,true)+'</div>';});
   body+='<p class="foot">'+ut('doc.foot')+'</p></main>';
   const js='const fitAll='+fitAll.toString()+';addEventListener("load",fitAll);addEventListener("resize",fitAll);';
-  return '<!DOCTYPE html>\n<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="TapScore">'+
+  return '<!DOCTYPE html>\n<html lang="'+UI_LANG+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="TapScore">'+
     '<title>'+esc(ut('doc.titleDate',{title,date:fmtDate(g.date)}))+'</title>'+
     '<style>'+css+'</style><script type="application/json" id="tapscore-game">'+data+'</'+'script></head><body>'+body+'<scr'+'ipt>'+js+'</'+'script></body></html>';
 }
@@ -2248,7 +2274,8 @@ function drawResult(x,M,dryAll){
   return y;
 }
 /* 共有する画像の下に「アプリ名・URL・QRコード」の帯を付ける（FormNote の withCredit・qrMatrix と同じ作り） */
-const APP_URL='https://yatti3g-byte.github.io/TapScore/',APP_HINT=ut('img.appHint');
+// 共有画像の帯のURLとQRコードの飛び先：その言語の入口（I18N.md 決定4）
+const APP_URL='https://yatti3g-byte.github.io/TapScore/'+(LANG_ENTRY.segment||''),APP_HINT=ut('img.appHint');
 /* QRコード生成（外部ライブラリなし）。バイトモード・誤り訂正L・バージョン1〜4（URL 78文字まで）。収まらない場合は null */
 function qrMatrix(text){
   const data=Array.from(new TextEncoder().encode(text));
@@ -2458,8 +2485,8 @@ function viewGame(){
   if(ui.ins!=null&&ui.tab!=='score'&&!(ui.tab==='lineup'&&ui.luFrom==='score'))endInsert();
   const g0=games[ui.gid],g=ui.ins!=null?Object.assign({},g0,{ev:(g0.ev||[]).slice(0,ui.ins)}):g0;const S=replay(g);ui.S=S;
   const rec=ui.tab==='score',at=t=>(!S.ended&&S.half===t)?' class="atb"':'';
-  let h=rec?'<nav class="top"><button class="back" data-act="home" aria-label="'+esc(ut('game.backTo',{where:navLabel()}))+'">‹</button><div class="mini" aria-label="'+esc(ut('game.miniScore',{away:S.teams[0],r0:S.R[0],r1:S.R[1],home:S.teams[1]}))+'"><span'+at(0)+'>'+esc(S.teams[0])+'</span><b>'+S.R[0]+'</b><i>–</i><b>'+S.R[1]+'</b><span'+at(1)+'>'+esc(S.teams[1])+'</span></div><button class="linebtn" data-act="line">'+ut('game.lineNews')+'</button></nav>'+banners()
-    :'<nav class="top"><button class="back" data-act="home">‹ '+esc(navLabel())+'</button><div class="gset"><span class="gmeta">'+esc(fmtDate(g.date))+(gameMemo(g)?'　'+esc(gameMemo(g)):'')+'</span><span class="gsub"><button class="savest" data-act="save-retry"></button><button class="linebtn" data-act="line">'+ut('game.lineNews')+'</button><button class="gbtn" data-act="gset"'+(ui.canWrite?'':' disabled')+'>'+ut('game.innings',{n:regInn(g)})+(ui.canWrite?'　<b>'+ut('game.settings')+'</b>':'')+'</button></span></div></nav>'+banners()+boardHTML(g,S);
+  let h=rec?'<nav class="top"><button class="back" data-act="home" aria-label="'+esc(ut('game.backTo',{where:navLabel()}))+'">‹</button><div class="mini" aria-label="'+esc(ut('game.miniScore',{away:S.teams[0],r0:S.R[0],r1:S.R[1],home:S.teams[1]}))+'"><span'+at(0)+'>'+esc(S.teams[0])+'</span><b>'+S.R[0]+'</b><i>–</i><b>'+S.R[1]+'</b><span'+at(1)+'>'+esc(S.teams[1])+'</span></div><button class="linebtn'+(SHARE_MODE==='line'?'':' native')+'" data-act="line">'+(SHARE_MODE==='line'?ut('game.lineNews'):ut('game.shareNews'))+'</button></nav>'+banners()
+    :'<nav class="top"><button class="back" data-act="home">‹ '+esc(navLabel())+'</button><div class="gset"><span class="gmeta">'+esc(fmtDate(g.date))+(gameMemo(g)?'　'+esc(gameMemo(g)):'')+'</span><span class="gsub"><button class="savest" data-act="save-retry"></button><button class="linebtn'+(SHARE_MODE==='line'?'':' native')+'" data-act="line">'+(SHARE_MODE==='line'?ut('game.lineNews'):ut('game.shareNews'))+'</button><button class="gbtn" data-act="gset"'+(ui.canWrite?'':' disabled')+'>'+ut('game.innings',{n:regInn(g)})+(ui.canWrite?'　<b>'+ut('game.settings')+'</b>':'')+'</button></span></div></nav>'+banners()+boardHTML(g,S);
   const tabs=[['score',ui.canWrite?TABN.score:ut('tab.live')],['log',TABN.log],['stats',TABN.stats],['lineup',TABN.lineup]];
   h+='<div class="tabs" role="tablist">'+tabs.map(t=>'<button role="tab" data-act="tab" data-tab="'+t[0]+'" aria-selected="'+(ui.tab===t[0])+'">'+t[1]+'</button>').join('')+'</div>';
   h+=ui.tab==='log'?logTab(g,S):ui.tab==='stats'?statsTab(g,S):ui.tab==='lineup'?lineupTab(g,S):scoreTab(g,S);
@@ -2688,7 +2715,7 @@ function renderSheet(){
 }
 // 走者の行き先のボタンの文字（0＝アウト、4＝生還、ほかは塁）
 function runTo(v){return v===0?ut('run.out'):v===4?ut('run.home'):ut('run.to',{base:v});}
-const PITCHCOUNT_LINK='<a href="https://yatti3g-byte.github.io/PitchCount/" target="_blank" rel="noopener">PitchCount</a>';
+const PITCHCOUNT_LINK='<a href="'+esc(LANG_ENTRY.pitchcount||'https://yatti3g-byte.github.io/PitchCount/')+'" target="_blank" rel="noopener">PitchCount</a>';
 function runOpts(S,from){const o=[];let k=from+1;for(;k<=3;k++){if(S.bases[k])break;o.push(k);}if(k>3)o.push(4);o.push(0);return o;}
 function fixRs(){const r=ui.rs,o=runOpts(ui.S,r.from);if(r.to===-1&&r.why)return;if(!o.includes(r.to))r.to=o[0];
   const outK=r.k==='CS'||r.k==='PO';if(r.to===0&&!outK)r.k='CS';if(r.to!==0&&outK)r.k='SB';}
@@ -2808,6 +2835,7 @@ const acts={
     const code=await pack({id:ui.gid,g:{tbd:g.tbd,name:g.name,date:g.date,inn:g.inn,mode:g.mode,rt:g.rt,sp:g.sp,teams:g.teams,lu:g.lu,ev:g.ev,created:g.created,upd:g.upd}});
     ui.shareUrl=location.href.split('#')[0]+'#g='+code;openSheet('share');},
   line(){const g=games[ui.gid];if(!g)return;const t=lineText(g,ui.S||replay(g));
+    if(SHARE_MODE!=='line'){shareNews(t);return;}
     // コピーを先に始め（待たない）、LINEの「送信先を選ぶ」画面もすぐ開く
     // （スマホのLINEアプリ。文が入った状態で開く）。知らせはコピーの結果で分ける
     const cp=(window.DTShare&&typeof window.DTShare.copy==='function')?window.DTShare.copy(t):copyText(t);
