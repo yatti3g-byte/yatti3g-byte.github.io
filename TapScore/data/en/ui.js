@@ -924,6 +924,8 @@ window.TS_UI_EN = {
   "cq.q.pitch.l": "What makes them struggle as a pitcher?",
   "cq.q.pitch.q": "As a pitcher, do the records show what triggers things starting to fall apart (inning, pitch count, count, leadoff batter, runners)? Also show, from the records, a guide for when to make a pitching change (pitch count, inning).",
   "cq.q.free.l": "Write your own",
+  "cq.armWarn": "Players with shoulder or elbow pain or discomfort should not consult AI or throw.",
+  "cq.armRule": "- Assume that any player with shoulder or elbow pain or discomfort will not pitch.",
   "cq.hidden": "this player (Player A)",
   "cq.named": "{name}{no}",
   "cq.no": " (No. {no})",

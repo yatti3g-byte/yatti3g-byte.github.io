@@ -711,6 +711,8 @@ const UI_STRINGS={
     'cq.q.next.l':'次の練習で何をする？','cq.q.next.q':'記録から見て、次の練習で優先して取り組むことを1つ提案してください。',
     'cq.q.pitch.l':'投手として崩れるきっかけは？','cq.q.pitch.q':'投手として、崩れ始めるきっかけ（回・球数・カウント・先頭打者・走者）が記録に表れていますか？交代のめやす（球数・回）も、記録から示してください。',
     'cq.q.free.l':'自分で書く',
+    // 投手の質問（体に関わる相談。DUGOUTTOOLS.md §7）：画面に出す注意と、相談文に入れる指示
+    'cq.armWarn':'肩やひじに痛み・違和感がある選手は、AIに相談せず、投げさせないでください。','cq.armRule':'- 肩やひじに痛み・違和感がある選手は、投げさせない前提で考えてください。',
     // 相談文（選手）
     'cq.hidden':'この選手（選手A）','cq.named':'{name}{no}','cq.no':'（背番号{no}）','cq.default':'記録から見て、この選手について気づくことを教えてください。',
     'cq.role':'あなたは少年野球チームの監督・コーチの、データ分析の参謀です。下の「記録」は、スコア記録アプリTapScoreが、試合中に1球ずつ（または1打席ずつ）記録したデータから計算したものです。',
@@ -3273,6 +3275,8 @@ function consultText(pid,o){
   L.push(...consultRules(ut('cq.where')));
   // 成長を見る質問では、時期の一致を原因と決めつけない・結果だけで伸び悩みとしない・比べられないものははっきり書く
   L.push(ut('cq.growRule1'),ut('cq.growRule2'));
+  // 投手の質問は体に関わる相談なので、痛み・違和感のある選手は投げさせない前提にする（§7）
+  if(o.q==='pitch')L.push(ut('cq.armRule'));
   L.push('',ut('cq.hAsk'),q,...feelLine(o));
   if(o.q!=='free'&&c.how)L.push('',ut('cq.hHow'),...c.how);
   L.push(...CDEF);
@@ -3329,6 +3333,8 @@ function consultBox(scope,key,qs,build,intro,note,ph){
   const shown=o.edited!=null?o.edited:txt;
   let h='<section class="consult"><h2>'+ut('cq.box',{who:{player:ut('cq.boxPlayer'),game:ut('cq.boxGame'),team:ut('cq.boxTeam')}[scope]||''})+'</h2>'+
     '<div class="chips">'+qs.map(x=>'<button class="chip'+(o.q===x.k?' on':'')+'" data-act="cq" data-v="'+x.k+'" aria-pressed="'+(o.q===x.k)+'">'+esc(x.l)+'</button>').join('')+'</div>';
+  // 投手の質問（体に関わる相談）には、§7 の注意を出す
+  if(scope==='player'&&o.q==='pitch')h+='<p class="cqwarn" role="note">'+ut('cq.armWarn')+'</p>';
   if(o.q==='free')h+='<label class="fld" for="cq-free"><span>'+ut('cq.freeLabel')+'</span><textarea id="cq-free" rows="3" maxlength="300" placeholder="'+esc(ph||'')+'">'+esc(o.free)+'</textarea></label>';
   h+='<input id="cq-feel" class="cqin" maxlength="80" aria-label="'+ut('cq.feelLabel')+'" placeholder="'+ut('cq.feelPh')+'" value="'+esc(o.feel||'')+'">';
   h+='<label class="ck"><input type="checkbox" id="cq-hide"'+(o.hide?' checked':'')+'>'+ut('cq.hide')+'</label>'+
