@@ -1,7 +1,7 @@
 // TapScore の言語ごとの決まり（多言語化の段階4a の土台。TapScore/I18N.md 決定2・4・5・8・9）を確かめる。
 // - 保存キーは言語ごと（langs.js の storagePrefix。tapscore- で始まらない値は使わない）。英語版は日本語版の保存と前の名前のキーを読まない・移さない・消さない
 // - 速報の送り方：日本語は LINE、ほかの言語は端末の共有（使えない端末はコピー。送れた・やめたときは何も出さない）
-// - 読み取りアプリの結果（HTML）の取り込み：日本語版だけ
+// - 読み取りアプリの結果（HTML）の取り込み：日本語版だけ。TapScore が書き出した試合のHTMLは、どの言語でも取り込める
 // - 名簿のCSV：書き出しは画面の言語の形。読み込みは日本語・英語どちらの形も受け付ける
 // - 書き出した試合のHTMLの lang、共有画像の帯のURL、PitchCount へのリンクは、その言語のもの
 // - langs.js が読めないときは日本語だけで動く
@@ -68,7 +68,6 @@ test("TapScore の言語ごとの決まり（保存・速報の送り方・読�
     assert.ok(!info.clubs.includes("日本語版のクラブ") && !info.clubs.includes("前の名前の名簿"), "英語版に日本語版の名簿が出ない");
     assert.equal(info.appUrl, "https://yatti3g-byte.github.io/TapScore/en/");
     assert.match(info.pc, /href="https:\/\/yatti3g-byte\.github\.io\/PitchCount\/en\/"/);
-    if (info.accept) assert.ok(!/html/.test(info.accept), "英語版の「ファイルを開く」は HTML を選ばせない");
 
     // 見本の試合を入れて、速報のボタン・保存・書き出しを見る
     await en.evaluate(() => { acts["sample-go"]({ dataset: { v: "1" } }); });
@@ -104,16 +103,22 @@ test("TapScore の言語ごとの決まり（保存・速報の送り方・読�
     assert.deepEqual(block("unsupported/false"), want([fail]));
     assert.deepEqual(block("failed/true"), want([copied]));
 
-    // 読み取りアプリの結果（HTML）は取り込まない
+    // 読み取りアプリの結果（HTML）は取り込まない。TapScore が書き出した試合のHTMLは取り込める
     const reader = await en.evaluate(async () => {
-      const out = [], realToast = toast; toast = m => out.push(m);
+      const out = [], realToast = toast, realRecv = receiveGame, wait = () => new Promise(res => setTimeout(res, 100));
+      toast = m => out.push("toast:" + m);
+      receiveGame = d => { out.push("receive:" + (d && d.app)); return true; };
       const n = Object.keys(games).length;
-      try { await openAnyFile(new File(["<!DOCTYPE html><html><body>読み取り</body></html>"], "x.html", { type: "text/html" })); }
-      finally { toast = realToast; }
-      return { out, same: Object.keys(games).length === n, want: ut("file.notTapScore") };
+      try {
+        await openAnyFile(new File(["<!DOCTYPE html><html><body>読み取り</body></html>"], "x.html", { type: "text/html" })); await wait();
+        out.push("--");
+        await openAnyFile(new File([resultDocHTML(ui.gid, games[ui.gid])], "game.html", { type: "text/html" })); await wait();
+      } finally { toast = realToast; receiveGame = realRecv; }
+      return { out, same: Object.keys(games).length === n, want: "toast:" + ut("file.notTapScore"), accept: document.getElementById("fin") ? document.getElementById("fin").accept : "" };
     });
-    assert.deepEqual(reader.out, [reader.want]);
+    assert.deepEqual(reader.out, [reader.want, "--", "receive:TapScore"]);
     assert.ok(reader.same);
+    if (reader.accept) assert.match(reader.accept, /\.html/, "「ファイルを開く」は試合のHTMLを選べる");
 
     // 名簿のCSV：英語の形で書き出し、日本語・英語どちらの形も読む
     const csv = await en.evaluate(() => {

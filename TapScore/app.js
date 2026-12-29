@@ -1200,7 +1200,7 @@ async function openAnyFile(f){if(!f)return;let t='';try{t=await f.text();}catch(
     if(d&&d.app==='TapScore'&&d.games)return restoreBackup(f);
     if(d&&(d.clubs||(d.app==='TapScore'&&d.roster))){ui.view='roster';ui.rd=null;render();return readRosterFile(f);}
     toast(ut('file.notTapScore'));return;}
-  if(/<html|<!doctype/i.test(head)){if(READER_IMPORT)return importReaderFile(f);toast(ut('file.notTapScore'));return;}
+  if(/<html|<!doctype/i.test(head))return importReaderFile(f);
   // それ以外は名簿（CSV）として
   ui.gid=null;ui.view='roster';ui.rd=null;render();readRosterFile(f);}
 function backupNote(){if(!ui.local)return '';const t=lastBackup(),n=unbacked();
@@ -1583,6 +1583,8 @@ function importReaderFile(file){
       if(!d||d.app!=='TapScore'||!receiveGame(d))toast(ut('imp.htmlBroken'));
       return;
     }
+    // 読み取りアプリの結果（日本語のHTML）は、日本語版だけ取り込む（I18N.md 決定8）。TapScore の試合ファイルは上で、どの言語でも取り込む
+    if(!READER_IMPORT){toast(ut('file.notTapScore'));return;}
     let out;try{out=readerToGame(parseReaderHTML(text));}
     catch(e){toast(ut('imp.cannotOpen'));return;}
     const id=newId();games[id]=out.g;ui.gid=id;ui.tab='log';ui.redo=[];ui.luDraft=null;ui.mode='idle';save(id);
@@ -1910,7 +1912,7 @@ function viewHome(){
     h+='<div class="ghead"><h2>'+ut('home.games')+'</h2>'+(ui.canWrite?'<button class="link" data-act="del-mode">'+(ui.delMode?ut('home.deleteDone'):ut('home.deleteMode'))+'</button>':'')+'</div><ul class="games'+(ui.delMode?' delmode':'')+'">'+show.map(id=>gameCard(id)).join('')+'</ul>'+(rest.length>N&&!ui.allGames?'<button class="btn wide" data-act="all-games">'+ut('home.moreGames',{n:rest.length-N})+'</button>':'');}
   if(ui.canWrite){
     h+='<h2>'+ut('home.rosterBackup')+'</h2>'+(kn&&!kt.every(x=>x.c.sample)?'<button class="btn wide filebtn" data-act="roster">'+ut('home.ownRoster')+'<small>'+(CLUBS.filter(c=>!c.sample).length>1?ut('home.ownRosterClubs',{n:CLUBS.filter(c=>!c.sample).length}):'')+ut('home.ownRosterPlayers',{n:kn})+'</small></button>':'')+
-      (ui.local?'<div class="row"><button class="btn filebtn" data-act="backup">'+ut('backup.make')+'<small>'+ut('home.backupSub')+'</small></button><label class="btn filebtn" for="fin">'+ut('home.open')+'<small>'+ut('home.openSub')+'</small></label><input id="fin" type="file" accept="'+(READER_IMPORT?'.json,.html,.htm,.csv,.txt,application/json,text/html,text/csv':'.json,.csv,.txt,application/json,text/csv')+'" hidden></div>':'')+
+      (ui.local?'<div class="row"><button class="btn filebtn" data-act="backup">'+ut('backup.make')+'<small>'+ut('home.backupSub')+'</small></button><label class="btn filebtn" for="fin">'+ut('home.open')+'<small>'+ut('home.openSub')+'</small></label><input id="fin" type="file" accept=".json,.html,.htm,.csv,.txt,application/json,text/html,text/csv" hidden></div>':'')+
       (sampleCount()?'<details class="more home"><summary>'+ut('home.other')+'</summary>'+
         '<button class="link danger" data-act="sample-del">'+ut('home.sampleDelete')+'</button>'+
       '</details>':'');}
