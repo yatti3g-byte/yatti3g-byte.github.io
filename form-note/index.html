@@ -27,6 +27,7 @@
 <script src="/shared/storage.v1.js"></script>
 <script src="/shared/share.v1.js"></script>
 <script src="/shared/qr.v1.js"></script>
+<script src="/shared/popup.v1.js"></script>
 <style>
 :root{
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);}
@@ -72,6 +73,7 @@ input[type=range]{flex:1;min-width:120px;accent-color:var(--accent);height:44px}
 label.chk{display:inline-flex;align-items:center;gap:6px;min-height:44px}
 #snapbox{position:fixed;inset:0;background:rgba(0,0,0,.94);display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:flex-start;padding:12px;z-index:9;color:#fff;text-align:center;overflow:auto}
 #snapbox[hidden]{display:none}
+#snapclose{align-self:flex-end;position:sticky;top:0;z-index:1;flex:none;width:44px;height:44px;margin:-6px -6px -8px 0;border:0;border-radius:10px;background:rgba(0,0,0,.6);color:#fff;font-size:18px;cursor:pointer}
 #snapbox img{max-width:100%;max-height:52vh;object-fit:contain;flex:0 0 auto}
 #snapbox.ai img{max-height:30vh}
 #snapbox .hint{margin:0;font-size:13px;color:#cfd8d3}
@@ -206,11 +208,12 @@ body{display:block;padding:6px}
 </div>
 
 <div id="tutmask" hidden></div><div id="tutcard" hidden role="dialog" aria-live="polite"></div>
-<div id="snapbox" hidden>
+<div id="snapbox" hidden role="dialog" aria-modal="true" aria-label="画像の保存・AI相談">
+  <button id="snapclose" aria-label="閉じる">✕</button>
   <div class="seg"><button class="btn on" id="m1">いまの場面</button><button class="btn" id="m4">前後4枚</button><label id="ivw" hidden>間隔 <select id="burstiv"><option value="1">1コマ</option><option value="2">2コマ</option><option value="3">3コマ</option><option value="5" selected>5コマ</option><option value="10">10コマ</option><option value="15">15コマ</option><option value="30">30コマ</option></select></label></div>
   <img id="snapimg" alt="静止画">
   <p class="hint" id="snaphint">画像を長押しして保存できます。</p>
-  <div class="row" style="justify-content:center"><button class="btn pri" id="snapshare" hidden>共有する</button><button class="btn" id="snapclose">閉じる</button></div>
+  <div class="row" style="justify-content:center"><button class="btn pri" id="snapshare" hidden>共有する</button></div>
   <div id="snapmsg" role="status"></div>
   <div id="aipanel" hidden>
     <p class="ai-warn" role="note">肩やひじに痛み・違和感がある選手は、AIに相談せず、投げさせないでください。</p>
@@ -821,6 +824,11 @@ $('#snapshare').onclick=()=>{
   }
 };
 $('#snapclose').onclick=()=>{$('#snapbox').hidden=true;$('#snapmsg').textContent='';};
+/* 閉じ方（DUGOUTTOOLS.md §4）：画像を見る画面は外側でも閉じる。AI相談（入力がある）は外側では閉じない。案内は戻る・Escでも終わる */
+if(window.DTPopup){
+  DTPopup.watch($('#tutcard'),{close:()=>tutEnd(),outside:false});
+  DTPopup.watch($('#snapbox'),{close:()=>$('#snapclose').click(),outside:()=>$('#aipanel').hidden});
+}
 /* 2画面時：動画の縦横比と画面の広さから、左右並びか上下並びかを自動で選ぶ */
 function layout(){
   const box=$('#panes');if(!compare)return;

@@ -755,7 +755,7 @@ function tourStart(){
   sampleAdd();closeSheet();
   // 自分の試合を数えている途中なら、カウント画面の案内は飛ばす（自分の記録に見本の球を入れない）
   const steps=TOUR.filter(x=>!x.live||!D.live||D.live.sample);
-  ui.tour={steps,i:0,dir:1};tourShow();
+  ui.tour={steps,i:0,dir:1};tourShow();if(window.DTPopup)DTPopup.sync();
 }
 function tourShow(){
   const T=ui.tour;if(!T)return;const st=T.steps[T.i];
@@ -771,7 +771,7 @@ function tourGo(d){const T=ui.tour;if(!T)return;const n=T.i+d;if(n<0||n>=T.steps
 function tourEnd(){
   ui.tour=null;const o=$('#tour');if(o)o.remove();
   if(D.live&&D.live.sample){D.live=null;save();}
-  ui.view='board';ui.date=today();render();scrollTo(0,0);
+  ui.view='board';ui.date=today();render();scrollTo(0,0);if(window.DTPopup)DTPopup.sync();
 }
 function tourPlace(){
   const T=ui.tour;if(!T)return;const st=T.steps[T.i],el=st.sel?$(st.sel):null;
@@ -923,7 +923,11 @@ document.addEventListener('change',e=>{
   fr.readAsText(e.target.files[0]);e.target.value='';
 });
 // 閉じ方（戻る・Esc・外側）は shared/popup.v1.js。入力や確認の画面は、外側を押しても閉じない
-if(window.DTPopup)DTPopup.watch($('#sheet'),{close:closeSheet,outside:()=>!!$('#sheet .xclose')});
+if(window.DTPopup){
+  // 案内は作り直すことがあるので、開閉は tourStart・tourEnd から知らせる
+  DTPopup.watch(document.createElement('div'),{isOpen:()=>!!ui.tour,close:tourEnd,outside:false});
+  DTPopup.watch($('#sheet'),{close:closeSheet,outside:()=>!!$('#sheet .xclose')});
+}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet').hidden&&ui.tour)tourEnd();});
 addEventListener('resize',()=>{if(ui.tour)tourPlace();});addEventListener('scroll',()=>{if(ui.tour)tourPlace();},{passive:true});
 render();

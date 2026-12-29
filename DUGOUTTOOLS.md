@@ -1,4 +1,4 @@
-# DugoutTools 共通仕様 v56（2026-12-30）
+# DugoutTools 共通仕様 v57（2026-12-30）
 
 リポジトリ `yatti3g-byte.github.io` の直下に置く。各アプリは直下のフォルダ（フォルダ名＝URLのパス。変えない）。アプリ固有の仕様と矛盾したらアプリ固有を優先し、その差分を §10 に書き足す。
 MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存データ・ファイル形式は壊さない（変えるときは移行処理を付ける）。
@@ -105,6 +105,9 @@ note 記事（使い方ページ・ポータルからリンクする。別タブ
 
   - 戻る（Android の戻るボタン・iPhone のスワイプ）は、いちばん上のポップアップだけを閉じる。前のページや画面には移らない
   - 閉じたら、開く前に押したボタンへフォーカスを戻す
+  - 案内（チュートリアル）も「入力・確認」と同じ（「終了」・戻る・Esc。外側では閉じない）。画面いっぱいの写真のように外側がないものは、✕・戻る・Esc
+  - 画面の移動を自分で履歴に入れるアプリは、移動の直前に `DTPopup.release()` を呼ぶ（TapScore）
+  - 例外：BaseballDecode のカードの詳細は、カードごとのアドレスがあるので自前の履歴を使う。関連する語へ移ったあとの戻るは前のカード、ほかのアプリのリンクから直接開いたカードの戻るは来たページ
   - まだ入れていないアプリは §10 に書く
 - フォーカス：`:focus-visible{outline:3px solid var(--accent);outline-offset:2px}`
 - `prefers-reduced-motion` で動きを止める
@@ -196,7 +199,6 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.a
 - CoachSync の保存処理を `shared/storage.v1.js` に置きかえる（アプリを触るときに対応）
 - CoachSync 以外の日付・時刻の置きかえ（候補：ほかのアプリの現地日付計算）
 - BaseballDecode のカード本文は辞典としての文体（常体・長文）で、§9の「です・ます。短く」と差がある（触るときに少しずつ合わせる）
-- ポップアップの閉じ方を §4 にそろえる（`shared/popup.v1.js`）：TapScore・FormNote・ShotFind・BaseballDecode（PitchCount・TapScorebook・CoachSync は対応ずみ）
 
 ## 11. 未決（実装しない）
 - 画像のない共有用ページを作るか

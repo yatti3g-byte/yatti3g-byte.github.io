@@ -2517,9 +2517,11 @@ function navInit(){NAV.ready=true;const r=routeOf();NAV.key=routeKey(r);
 // render のたびに呼ぶ。画面かタブが変わったときだけ履歴を1つ足す（絞り込みの変更などは、今の項目を書きかえるだけ）
 function navTrack(){if(!NAV.ready)return;const r=routeOf(),k=routeKey(r);
   if(k===NAV.key||NAV.skip||ui.tour!=null){NAV.skip=false;NAV.key=k;NAV.list[NAV.hi]=Object.assign(NAV.list[NAV.hi]||{},r);return;}
+  const n=window.DTPopup?DTPopup.release():0;if(n===null){setTimeout(navTrack,30);return;}
   if(NAV.list[NAV.hi])NAV.list[NAV.hi].y=window.scrollY;
   NAV.hi++;NAV.list.length=NAV.hi;NAV.list[NAV.hi]=r;NAV.key=k;
-  if(NAV.on)try{history.pushState({ts:NAV.hi,r},'');}catch(e){NAV.on=false;}}
+  // 閉じたばかりの選択画面の分の履歴が残っていれば、足さずにそれを使う
+  if(NAV.on)try{history[n?'replaceState':'pushState']({ts:NAV.hi,r},'');}catch(e){NAV.on=false;}}
 // 左上の戻るボタンの行き先：同じ試合のタブはとばして、ひとつ前の画面
 function navTarget(){const cur=screenKey(routeOf());
   for(let j=NAV.hi-1;j>=0;j--){const r=NAV.list[j];if(!r)return null;if(r.gid&&!games[r.gid])continue;if(screenKey(r)!==cur)return j;}return null;}
@@ -2538,12 +2540,14 @@ function navApply(r,i){ui.mode='idle';ui.pend=null;ui.luDraft=null;ui.luFrom='';
   render();window.scrollTo(0,y);}
 function navBack(){const j=navTarget();
   if(j==null){navApply(navParent());return;}
-  if(NAV.on){try{history.go(j-NAV.hi);return;}catch(e){NAV.on=false;}}
+  if(NAV.on){const n=window.DTPopup?DTPopup.release():0;if(n===null){setTimeout(navBack,30);return;}try{history.go(j-NAV.hi-n);return;}catch(e){NAV.on=false;}}
   navApply(NAV.list[j],j);}
 // さかのぼる操作をやめて、今の画面にとどまる（ブラウザ側は i まで戻っているので、今の画面を足し直す）
 function navStay(i){NAV.hi=i;NAV.list.length=i+1;const r=routeOf();NAV.hi++;NAV.list[NAV.hi]=r;NAV.key=routeKey(r);
   if(NAV.on)try{history.pushState({ts:NAV.hi,r},'');}catch(e){NAV.on=false;}}
 function navPop(e){const st=e.state;if(!st||!(st.ts>=0))return;const i=st.ts,r=NAV.list[i]||st.r;
+  // 選択画面・案内の分の履歴を戻っただけ（画面は同じ）。閉じる処理の中で画面が進んだときも、さかのぼらない
+  if(window.DTPopup&&(i===NAV.hi||!history.state||history.state.ts!==i))return;
   if(ui.tour!=null){navStay(i);tourEnd();return;}
   if(ui.sheet){navStay(i);closeSheet();return;}   // 開いている選択画面を閉じるだけ
   if(ui.view==='roster'&&ui.rdDirty){navStay(i);ui.conf={msg:ut('rs.leaveAsk'),yes:ut('rs.leaveYes'),fn(){ui.rdDirty=false;navBack();}};openSheet('confirm');return;}
@@ -2586,6 +2590,8 @@ function destBlock(o,B,lu,half,cur){
     h+='<h4>'+ut('dest.runner',{base:k,n:rn.i+1,who:esc(pname(lu[half][rn.i],rn.i))})+'</h4>'+chips(k,opts,o.r[k],k);});
   return h;
 }
+// 見る・選ぶ画面の見出し：右上に ✕。✕ のある画面だけ、外側を押しても閉じる（DUGOUTTOOLS.md §4「ポップアップ」）
+const sheadX=title=>'<div class="shead"><h3>'+title+'</h3><button class="xclose" data-act="sheet-close" aria-label="'+ut('sheet.close')+'">✕</button></div>';
 function renderSheet(){
   const s=$('#sheet'),S=ui.S;let h='<div class="panel" role="dialog" aria-modal="true">';
   if(ui.sheet==='res'){
@@ -2595,10 +2601,10 @@ function renderSheet(){
       '<div class="grid2 mid">'+resBtn('LO',S)+resBtn('E',S)+'</div>'+
       '<div class="grid3 big">'+resBtn('1B',S,'hitb')+resBtn('GO',S)+resBtn('FO',S)+'</div><button class="btn" data-act="sheet-close">'+ut('sheet.cancel')+'</button>';
   }else if(ui.sheet==='plim'){const cur=+(games[ui.gid]||{}).plim||0;
-    h+='<h3>'+ut('plim.title')+'</h3><div class="chips">'+[0,50,60,70,80,100].map(v=>'<button class="chip'+(cur===v?' on':'')+'" data-act="pl-set" data-v="'+v+'">'+(v?ut('plim.value',{n:v}):ut('sheet.none'))+'</button>').join('')+'</div>'+
-      '<p class="sum">'+ut('plim.note',{link:PITCHCOUNT_LINK})+'</p><button class="btn" data-act="sheet-close">'+ut('sheet.close')+'</button>';
+    h+=sheadX(ut('plim.title'))+'<div class="chips">'+[0,50,60,70,80,100].map(v=>'<button class="chip'+(cur===v?' on':'')+'" data-act="pl-set" data-v="'+v+'">'+(v?ut('plim.value',{n:v}):ut('sheet.none'))+'</button>').join('')+'</div>'+
+      '<p class="sum">'+ut('plim.note',{link:PITCHCOUNT_LINK})+'</p>';
   }else if(ui.sheet==='tours'){
-    h+='<h3>'+ut('tour.sheetTitle')+'</h3><p class="sum">'+ut('tour.sheetSum')+'</p>'+tourList()+'<button class="btn" data-act="sheet-close">'+ut('tour.close')+'</button>';
+    h+=sheadX(ut('tour.sheetTitle'))+'<p class="sum">'+ut('tour.sheetSum')+'</p>'+tourList();
   }else if(ui.sheet==='dpk'){
     h+='<h3>'+ut('dpk.title')+'</h3><div class="grid3 big">'+[['DP',ut('dpk.DP')],['LO',ut('dpk.LO')],['FO',ut('dpk.FO')]].map(x=>'<button class="btn" data-act="dpk" data-v="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>'+
       '<p class="sum">'+ut('dpk.note')+'</p><button class="btn" data-act="sheet-close">'+ut('sheet.cancel')+'</button>';
@@ -2631,12 +2637,12 @@ function renderSheet(){
       '<div class="row"><button class="btn" data-act="sheet-close">'+ut('sheet.cancel')+'</button><button class="btn primary" data-act="new-ok">'+ut('new.ok')+'</button></div>';
   }else if(ui.sheet==='img'){
     const can=ui.img.file&&navigator.canShare&&navigator.canShare({files:[ui.img.file]});
-    h+='<h3>'+ut('img.title')+'</h3><div class="imgwrap"><img src="'+esc(ui.img.url)+'" alt="'+ut('img.alt')+'"></div>'+
-      '<p class="sum">'+ut('img.note')+'</p><div class="row"><button class="btn" data-act="sheet-close">'+ut('sheet.close')+'</button>'+
+    h+=sheadX(ut('img.title'))+'<div class="imgwrap"><img src="'+esc(ui.img.url)+'" alt="'+ut('img.alt')+'"></div>'+
+      '<p class="sum">'+ut('img.note')+'</p><div class="row">'+
       (can?'<button class="btn" data-act="img-save">'+ut('img.save')+'</button><button class="btn primary" data-act="img-share">'+ut('img.share')+'</button>':'<button class="btn primary" data-act="img-save">'+ut('img.save')+'</button>')+'</div>';
   }else if(ui.sheet==='imp'){
     const w=ui.impWarn||[];
-    h+='<h3>'+ut('imp.title')+'</h3><p class="sum">'+ut('imp.sum')+'</p>'+
+    h+=sheadX(ut('imp.title'))+'<p class="sum">'+ut('imp.sum')+'</p>'+
       '<h4>'+ut('imp.limits')+'</h4><ul class="notes"><li>'+ut('imp.noPitch')+'</li><li>'+ut('imp.runners')+'</li>'+
       w.slice(0,12).map(x=>'<li class="warnli">'+esc(x)+'</li>').join('')+(w.length>12?'<li>'+ut('imp.more',{n:w.length-12})+'</li>':'')+'</ul>'+
       '<button class="btn primary" data-act="sheet-close">'+ut('imp.ok')+'</button>';
@@ -2671,13 +2677,13 @@ function renderSheet(){
       '<div class="row"><button class="btn" data-act="sheet-close">'+ut('sheet.cancel')+'</button><button class="btn primary" data-act="gs-ok">'+ut('sheet.save')+'</button></div>';
   }else if(ui.sheet==='more'){
     const tbOk=!S.ended&&!S.outs&&!S.act&&![1,2,3].some(k=>S.bases[k]);
-    h+='<h3>'+ut('more.title')+'</h3>'+
+    h+=sheadX(ut('more.title'))+
       (ui.redo.length?'<button class="btn" data-act="more-redo">'+ut('more.redo')+'</button>':'')+
       (ui.local?'<button class="btn" data-act="share">'+ut('rec.share')+'</button>':'')+
       '<button class="btn" data-act="mode-flip">'+(quickMode(games[ui.gid])?ut('more.toPitch'):ut('more.toPa'))+'</button>'+
       '<button class="btn" data-act="gset">'+ut('more.gset')+'</button>'+
       (tbOk?'<div class="row"><button class="btn" data-act="tb" data-v="2">'+ut('more.tb2')+'</button><button class="btn" data-act="tb" data-v="3">'+ut('more.tb3')+'</button></div>':'')+
-      '<div class="row sep"><button class="btn" data-act="sheet-close">'+ut('sheet.close')+'</button><button class="btn danger" data-act="end">'+ut('end.ok')+'</button></div>';
+      '<div class="row sep"><button class="btn danger" data-act="end">'+ut('end.ok')+'</button></div>';
   }else if(ui.sheet==='edit'){
     const d=ui.ed,e=d.e,P=d.pre,bt=P.half;
     h+='<h3>'+ut('edit.title')+'</h3>';
@@ -2713,9 +2719,9 @@ function renderSheet(){
       '<button class="btn" data-act="sheet-close">'+ut('sheet.cancel')+'</button>'+((e.t==='pc'&&e.i!=null)||e.t==='tb'||e.t==='bat'||e.t==='cut'?'':'<button class="btn primary" data-act="ed-save"'+((e.t==='bip'&&destConflict(e.b,e.r))||kdEditBad(d)?' disabled':'')+'>'+ut('edit.save')+'</button>')+
       '</div><button class="btn" data-act="ins-here">'+ut('edit.insertHere')+'</button><button class="link danger" data-act="ed-del">'+ut('edit.delete')+'</button>';
   }else if(ui.sheet==='share'){
-    h+='<h3>'+ut('share.title')+'</h3><p class="sum">'+ut('share.body')+'</p>'+
+    h+=sheadX(ut('share.title'))+'<p class="sum">'+ut('share.body')+'</p>'+
       '<label class="fld" for="sh-url"><span>'+ut('share.link')+'</span><textarea id="sh-url" rows="3" readonly>'+esc(ui.shareUrl||'')+'</textarea></label>'+
-      '<div class="row"><button class="btn" data-act="sheet-close">'+ut('sheet.close')+'</button><button class="btn'+(navigator.share?'':' primary')+'" data-act="share-copy">'+ut('share.copy')+'</button>'+(navigator.share?'<button class="btn primary" data-act="share-send">'+ut('share.send')+'</button>':'')+'</div>';
+      '<div class="row"><button class="btn'+(navigator.share?'':' primary')+'" data-act="share-copy">'+ut('share.copy')+'</button>'+(navigator.share?'<button class="btn primary" data-act="share-send">'+ut('share.send')+'</button>':'')+'</div>';
   }else if(ui.sheet==='confirm'&&ui.conf){
     h+='<h3>'+esc(ui.conf.msg)+'</h3>'+(ui.conf.alt?'<button class="btn wide" data-act="conf-alt">'+esc(ui.conf.alt)+'</button>':'')+'<div class="row"><button class="btn" data-act="'+(ui.conf.nofn?'conf-no':'sheet-close')+'">'+esc(ui.conf.no||ut('sheet.cancel'))+'</button><button class="btn primary" data-act="conf-ok">'+esc(ui.conf.yes)+'</button></div>';
   }else{s.hidden=true;s.innerHTML='';return;}
@@ -3039,7 +3045,7 @@ const acts={
 };
 document.addEventListener('click',ev=>{
   const el=ev.target.closest('[data-act]');
-  if(!el){if(ev.target.id==='sheet'&&Date.now()-(ui.sheetAt||0)>400){if(ui.sheet==='adv')acts['adv-cancel']();else acts['sheet-close']();}return;}
+  if(!el)return;   // 外側を押したときは shared/popup.v1.js が決める
   if(el.disabled)return;const a=el.dataset.act;
   if(a==='pitch'||a==='hbp'||a==='undo'||a==='bip'||a==='qres'||a==='kd'){const now=Date.now();if(now-(ui.tapAt||0)<300)return;ui.tapAt=now;}
   const fn=acts[a];if(fn)fn(el);
@@ -3071,7 +3077,13 @@ document.addEventListener('input',ev=>{
     else{const old=r.p,v=+el.value;r.p=v;const o=v?ui.luDraft.rows.find(x=>x!==r&&x.p===v):null;if(o){o.p=old;toast(ut('lu.swapped',{name:o.n||ut('lu.thatPlayer'),pos:POS[old]?POS[old]:ut('edit.noPos')}));}render();}}
     luMarks();
 });
-document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&ui.sheet){if(ui.sheet==='adv')acts['adv-cancel']();else acts['sheet-close']();}});
+const sheetCancel=()=>{if(ui.sheet==='adv')acts['adv-cancel']();else acts['sheet-close']();};
+if(window.DTPopup){
+  // 案内は作り直すことがあるので、開閉は tourStart・tourEnd から知らせる
+  DTPopup.watch(document.createElement('div'),{isOpen:()=>ui.tour!=null,close:()=>tourEnd(),outside:false});
+  // 開いた直後のタップ（グラウンドを押した指など）では閉じない
+  DTPopup.watch($('#sheet'),{close:sheetCancel,outside:()=>!!$('#sheet .xclose')&&Date.now()-(ui.sheetAt||0)>400});
+}
 document.addEventListener('pointerover',ev=>{if(ev.pointerType!=='mouse')return;const el=ev.target.closest&&ev.target.closest('.hit[data-act="tr-pt"]');if(!el)return;
   const k=el.dataset.kind==='bat'?'trB':'trP';if(ui[k+'i']===+el.dataset.i)return;acts['tr-pt'](el);});
 document.addEventListener('focusout',()=>{if(ui.needRender)setTimeout(()=>{if(ui.needRender&&!ui.sheet)softRender();},50);});
@@ -3738,12 +3750,12 @@ function tourCtx(){
   const tid=sampleTeam(),team=rTeam(tid);let pid='',best=-1;
   if(team)team.players.forEach(p=>{const n=playerRows(p.id).filter(r=>r.b).reduce((a,r)=>a+r.b.pa,0);if(n>best){best=n;pid=p.id;}});
   return {live:find(false),done:find(true),tid,pid};}
-function tourStart(key){closeSheet();const T=TOURS[key||'view'];if(!T)return;ui.tourKey=key||'view';ui.tourCtx=key==='demo'?{tid:sampleTeam(),pid:ensureStory()}:tourCtx();ui.tourAt='';ui.tour=0;tourShow();}
+function tourStart(key){closeSheet();const T=TOURS[key||'view'];if(!T)return;ui.tourKey=key||'view';ui.tourCtx=key==='demo'?{tid:sampleTeam(),pid:ensureStory()}:tourCtx();ui.tourAt='';ui.tour=0;tourShow();if(window.DTPopup)DTPopup.sync();}
 function tourEnd(){const key=ui.tourKey;ui.tour=null;const o=$('#tour');if(o)o.remove();
   if(writeStoredJson(KEYS.tourSeen,1)){const s=toursSeen();s[key]=1;writeStoredJson(KEYS.toursSeen,s);}
-  if(key==='demo'){ui.ret=null;render();return;}   // 体験のあとは、そのままカルテ（送るボタンの所）に
+  if(key==='demo'){ui.ret=null;render();if(window.DTPopup)DTPopup.sync();return;}   // 体験のあとは、そのままカルテ（送るボタンの所）に
   if(key==='view'||key==='input'||key==='subs'){ui.view='';if(ui.tourCtx&&games[ui.tourCtx.live]){ui.gid=ui.tourCtx.live;ui.tab='score';}}else{ui.gid=null;ui.view='';}
-  ui.ret=null;render();window.scrollTo(0,0);}
+  ui.ret=null;render();window.scrollTo(0,0);if(window.DTPopup)DTPopup.sync();}
 function tourGo(go){const c=ui.tourCtx,k=JSON.stringify(go);if(ui.tourAt===k)return;ui.tourAt=k;
   ui.mode='idle';ui.pend=null;ui.luDraft=null;ui.luFrom='';ui.luFix=false;ui.ret=null;ui.cq=null;
   if(go.v==='game'){ui.view='';ui.gid=go.g==='done'?c.done:c.live;ui.tab=go.tab||'score';if(go.tab==='lineup'){const g=games[ui.gid];ui.luTeam=g&&(g.rt||[])[1]&&!(g.rt||[])[0]?1:0;}

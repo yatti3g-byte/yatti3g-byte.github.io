@@ -1528,6 +1528,9 @@
       restoreFocus();
     }
 
+    // 戻る・外側・Esc で「収録の予定」を閉じる（カードの詳細は、カードごとのアドレスがあるので上の履歴の処理を使う）
+    if (window.DTPopup) DTPopup.watch(document.getElementById('progress-modal'), { close: closeProgressModal });
+
     // Esc でモーダルを閉じる
     document.addEventListener('keydown', function (event) {
       if (event.key !== 'Escape') return;
