@@ -5,11 +5,13 @@
 // - 成績表のマスは英語版と同じ番号式。経過の文に日本語・英語の野球の言葉が混ざらない
 // - 回・日付・守備位置・名前のない選手の書き方
 // - スペイン語の決まり：保存キーの接頭辞 tapscore-es-、端末の共有、読み取りアプリの取り込みなし、名簿のCSVのスペイン語の形（書き出し）と、どの言語の形も読めること
-// あわせて、画面の文言（data/es/ui.js。段階5b）を確かめる。
-// - スペイン語の表に、日本語の表の key（AI相談の文 cq.* を除く）がすべてあり、ほかの key はない。{name} の印とHTMLのタグが日本語と同じ。日本語の字がない
+// あわせて、画面の文言とAI相談の文（data/es/ui.js。段階5b・5c）を確かめる。
+// - スペイン語の表に、日本語の表の key（AI相談の文 cq.* も含む）がすべてあり、ほかの key はない。{name} の印とHTMLのタグが日本語と同じ。日本語の字がない
 // - 呼びかけは男女どちらにも読める書き方（¿Eres nuevo?・listo・niño などを使わない）
 // - スペイン語版の画面（ホーム・見本の試合の各タブ・シート・選手カルテ・選手のページ・名簿・すべてのチュートリアル）に、
-//   日本語の字が出ない（AI相談の部分 .consult は段階5c まで日本語なので除く）。見本の選手名・チーム名はスペイン語
+//   AI相談の部分も含めて日本語の字が出ない。見本の選手名・チーム名はスペイン語
+// - AI相談の文（選手・試合・チーム × 質問すべて × 名前を伏せる／伏せない × 前提あり）に、日本語の字と埋まっていない {name} の印がなく、
+//   スペイン語で答える指示がある。投手の質問だけ、肩・ひじの安全の文（DUGOUTTOOLS.md §7）が相談文と画面に入る
 // スペイン語版の入口はまだないので（段階5d で出す）、日本語の入口の lang を es にし、data/es/engine.js・ui.js を読ませたページで開く。
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -157,8 +159,8 @@ test("TapScore スペイン語版の画面の文言（data/es/ui.js）", { timeo
     // 表：key・{name} の印・タグ・日本語の字
     const table = await es.evaluate(() => ({ lang: UI_LANG, ja: UI_STRINGS.ja, es: UI_STRINGS.es }));
     assert.equal(table.lang, "es");
-    const want = Object.keys(table.ja).filter(k => !k.startsWith("cq.")).sort();
-    assert.deepEqual(Object.keys(table.es).sort(), want, "スペイン語の表の key（AI相談の文を除く）");
+    const want = Object.keys(table.ja).sort();
+    assert.deepEqual(Object.keys(table.es).sort(), want, "スペイン語の表の key（AI相談の文 cq.* も含め、日本語の表と同じ）");
     const vars = t => [...new Set(String(t).match(/\{\w+\}/g) || [])].sort().join(",");
     const tags = t => (String(t).match(/<\/?\w+>/g) || []).join("");
     for (const k of want) {
@@ -172,13 +174,13 @@ test("TapScore スペイン語版の画面の文言（data/es/ui.js）", { timeo
     const gendered = /¿Eres nuev[oa]s?\?|\b(?:estás|estáis|eres|sé) (?:listo|nuevo|seguro|preparado|bienvenido)s?\b|\bbienvenidos?\b|\bniños?\b|\bniñas?\b|\bhijos?\b|\bhijas?\b/i;
     for (const k of want) assert.doesNotMatch(table.es[k], gendered, k + "：男女どちらにも読める書き方にする");
 
-    // 画面：日本語の字が出ない（AI相談の部分は 5c まで除く）
+    // 画面：AI相談の部分も含めて、日本語の字が出ない
     const seen = await es.evaluate(async () => {
       const out = [], jp = /[\u3040-\u30ff\u3400-\u9fff]/, wait = () => new Promise(r => setTimeout(r, 20));
       const grab = where => {
         ["main", "sheet", "tour"].forEach(id => {
           const el = document.getElementById(id); if (!el) return;
-          const c = el.cloneNode(true); c.querySelectorAll(".consult").forEach(x => x.remove());
+          const c = el.cloneNode(true);
           const t = (c.textContent || "") + " " + [...c.querySelectorAll("[aria-label],[placeholder],[title],[alt]")].map(x => ["aria-label", "placeholder", "title", "alt"].map(a => x.getAttribute(a) || "").join(" ")).join(" ");
           const m = t.replace(/\s+/g, " ").match(new RegExp(".{0,20}" + jp.source + "+.{0,20}", "g"));
           if (m) out.push(where + "#" + id + "：" + m.slice(0, 3).join(" ／ "));
@@ -208,12 +210,32 @@ test("TapScore スペイン語版の画面の文言（data/es/ui.js）", { timeo
           if (ui.tour != null) tourEnd();
         }
         out.push("names:" + [...new Set(Object.values(games).filter(g => g.sample).flatMap(g => g.teams))].sort().join(","));
+        // AI相談の文（選手・試合・チーム × 質問すべて × 名前を伏せる／伏せない × 前提あり）
+        const texts = [];
+        for (const pid of pids) for (const q of CQ.map(x => x.k)) for (const hide of [true, false]) texts.push(["選手 " + q, consultText(pid, { q, free: q === "free" ? "Mi pregunta" : "", hide, feel: "Se le ve con tensión al bate" })]);
+        for (const id of ids) for (const q of GQ.map(x => x.k)) for (const hide of [true, false]) texts.push(["試合 " + q, gameConsultText(id, { q, free: q === "free" ? "Mi pregunta" : "", hide, feel: "Se le vio con cansancio al final" })]);
+        const teams = []; CLUBS.forEach(c => c.teams.forEach(t => teams.push(t.id)));
+        for (const tid of teams) for (const q of TQ.map(x => x.k)) for (const hide of [true, false]) texts.push(["チーム " + q, teamConsultText(tid, { q, free: q === "free" ? "Mi pregunta" : "", hide, feel: "" })]);
+        texts.forEach(([where, t]) => {
+          const m = t.match(new RegExp(".{0,30}" + jp.source + "+.{0,30}", "g")); if (m) out.push("相談文 " + where + "：" + m.slice(0, 2).join(" ／ "));
+          const v = t.match(/\{\w+\}/g); if (v) out.push("相談文 " + where + "：埋まっていない印 " + v.join(","));
+          if (!t.includes("Responde en español")) out.push("相談文 " + where + "：答える言葉の指示がない");
+        });
+        out.push("texts:" + texts.length);
+        // 投手の質問だけ、肩・ひじの安全の文（DUGOUTTOOLS.md §7）が相談文と画面に入る
+        const pid0 = pids.find(id => pitcherData(id).games.length) || pids[0], arm = ut("cq.armRule"), warn = ut("cq.armWarn");
+        const box = q => { ui.view = "players"; ui.pv = { team: findPlayer(pid0).t.id, pid: pid0, edit: false, sq: "" }; ui.cq = { scope: "player", key: pid0, q, free: "", feel: "", hide: true, edited: null }; ui.cqCache = null; return consultHTML(pid0); };
+        out.push("arm:" + [consultText(pid0, { q: "pitch", hide: true }).includes(arm), consultText(pid0, { q: "grow", hide: true }).includes(arm), box("pitch").includes(warn), box("grow").includes(warn)].join(","));
+        out.push("warn:" + warn);
       } finally { toast = realToast; }
       return { out, missing: window.TS_UI_MISSING_STRINGS.slice() };
     });
     assert.equal(seen.out.find(x => x.startsWith("names:")), "names:Halcones de Muestra,Leones de Muestra,Osos de Muestra,Águilas de Muestra", "スペイン語版の見本のチーム名");
-    assert.deepEqual(seen.out.filter(x => !x.startsWith("names:")), [], "スペイン語版の画面に日本語の字が出ない");
-    assert.deepEqual(seen.missing.filter(k => !k.startsWith("cq.")), [], "AI相談の文のほかに、スペイン語の表にない key がない");
+    assert.ok(+seen.out.find(x => x.startsWith("texts:")).slice(6) > 50, "AI相談の文をいくつも作った");
+    assert.equal(seen.out.find(x => x.startsWith("arm:")), "arm:true,false,true,false", "投手の質問だけ、肩・ひじの安全の文が相談文と画面に入る");
+    assert.equal(seen.out.find(x => x.startsWith("warn:")), "warn:Los jugadores con dolor o molestias en el hombro o el codo no deben consultar a la IA ni lanzar.", "画面の安全の文は DUGOUTTOOLS.md §7 のスペイン語の形");
+    assert.deepEqual(seen.out.filter(x => !/^(names|texts|arm|warn):/.test(x)), [], "スペイン語版の画面とAI相談の文に日本語の字が出ない");
+    assert.deepEqual(seen.missing, [], "スペイン語の表にない key がない");
     assert.deepEqual(errors, []);
     await context.close();
   } finally {
