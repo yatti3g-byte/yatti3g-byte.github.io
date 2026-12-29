@@ -1312,6 +1312,7 @@
 
   <script src="/shared/storage.v1.js"></script>
   <script src="/shared/share.v1.js"></script>
+  <script src="/shared/popup.v1.js"></script>
   <script>
     (function () {
       "use strict";
@@ -2498,8 +2499,11 @@
 
         updateModalFavButton(id);
         modalShareMsgEl.textContent = "";
-        setHash(id);
+        // 履歴は「#なし（一覧）→ #id（カード）」の順にする。戻ると一覧になり、カードが開き直さない
+        if (!wasOpen) setHash("");
         modalBackdropEl.classList.add("open");
+        if (window.DTPopup) DTPopup.sync();
+        setHash(id);
         document.getElementById("modalSheet").scrollTop = 0;
         if (!wasOpen) {
           lastFocus = document.activeElement;
@@ -2546,7 +2550,7 @@
         const next = id ? "#" + id : "";
         if (location.hash === next) return;
         try {
-          history.replaceState(null, "", location.pathname + location.search + next);
+          history.replaceState(history.state, "", location.pathname + location.search + next);
         } catch (e) { /* file:// などで使えないときは何もしない */ }
       }
 
@@ -2702,11 +2706,6 @@
       });
 
       closeModalBtnEl.addEventListener("click", closeModal);
-      modalBackdropEl.addEventListener("click", function (e) {
-        if (e.target === modalBackdropEl) {
-          closeModal();
-        }
-      });
 
       // 下の固定バー
       filterBarBtnEl.addEventListener("click", function () {
@@ -2726,15 +2725,16 @@
       });
       [filterSheetEl, posSheetEl].forEach(function (el) {
         el.addEventListener("click", function (e) {
-          if (e.target === el || e.target.closest("[data-close-sheet]")) closeSheets();
+          if (e.target.closest("[data-close-sheet]")) closeSheets();
         });
       });
 
-      document.addEventListener("keydown", function (e) {
-        if (e.key !== "Escape") return;
-        if (closeSheets()) return;
-        if (state.activeModalId) closeModal();
-      });
+      // 閉じ方（戻る・Esc・外側）は shared/popup.v1.js
+      if (window.DTPopup) {
+        [[modalBackdropEl, closeModal], [filterSheetEl, closeSheets], [posSheetEl, closeSheets]].forEach(function (x) {
+          DTPopup.watch(x[0], { isOpen: function () { return x[0].classList.contains("open"); }, close: function () { x[1](); } });
+        });
+      }
 
       const moreToggleBtnEl = document.getElementById("moreToggleBtn");
       const moreToggleStateEl = document.getElementById("moreToggleState");

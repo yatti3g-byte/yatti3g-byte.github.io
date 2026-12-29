@@ -82,6 +82,12 @@ async function maskLittle(page, captured) {
   return JSON.parse(text);
 }
 
+// 意図した変更：shared/popup.v1.js が、開いたシートへフォーカスを移すために付ける属性だけを外して比べる
+const POPUP_FOCUS = ' tabindex="-1" style="outline: none;"';
+const dropPopupFocus = html => html.replace('<div class="panel" role="dialog" aria-modal="true"' + POPUP_FOCUS + ">", '<div class="panel" role="dialog" aria-modal="true">');
+// ポップアップを閉じると、shared/popup.v1.js が足した履歴を1つ戻す。戻り終わる前に次のページを開くと、その移動が取り消されるので待つ
+const historySettled = page => page.waitForFunction(() => !(history.state && history.state.dtPopup));
+
 async function capture(page, url, data) {
   await page.goto(url + "?fixture=" + encodeURIComponent(JSON.stringify(data)));
   await page.waitForSelector("#main nav.tabs, #main section");
@@ -111,7 +117,7 @@ async function capture(page, url, data) {
       await target.click();
     }
     if (!ok) continue;
-    out.sheets[clicks.join(" ")] = await page.locator("#sheet").innerHTML();
+    out.sheets[clicks.join(" ")] = dropPopupFocus(await page.locator("#sheet").innerHTML());
     const close = page.locator('#sheet [data-act="close"]').first();
     if (await close.count()) await close.click();
   }
@@ -151,6 +157,7 @@ async function capture(page, url, data) {
       await page.locator('#sheet [data-act="close"]').click();
     }
   }
+  await historySettled(page);
   return out;
 }
 

@@ -791,13 +791,15 @@ function tourPlace(){
 
 /* ---------- シート（確認・編集） ---------- */
 function sheet(html){const s=$('#sheet');s.innerHTML='<div class="panel" role="dialog" aria-modal="true">'+html+'</div>';s.hidden=false;const f=s.querySelector('input');if(f)setTimeout(()=>f.focus(),50);}
+// 見るだけの画面の右上に置く ✕（入力・確認の画面は、下の「やめる」で閉じる）
+const X=()=>'<button class="xclose" data-act="close" aria-label="'+t('common.close')+'">✕</button>';
 function closeSheet(){$('#sheet').hidden=true;$('#sheet').innerHTML='';ui.sheet=null;}
 function confirmSheet(msg,yes,fn,danger){ui.sheet={fn};sheet('<h3>'+esc(msg)+'</h3><div class="row"><button class="btn" data-act="close">'+t('common.cancel')+'</button><button class="btn '+(danger?'danger':'primary')+'" data-act="yes">'+esc(yes)+'</button></div>');}
 function shareSheet(text){
   ui.sheet={text};
   const send=SHARE_MODE==='line'?'<a class="btn linebtn" href="https://line.me/R/share?text='+encodeURIComponent(text)+'" target="_blank" rel="noopener">'+t('share.line')+'</a>'
     :'<button class="btn primary" data-act="nshare">'+t('share.native')+'</button>';
-  sheet('<h3>'+t('share.title')+'</h3><textarea rows="8" readonly>'+esc(text)+'</textarea><div class="row">'+send+'<button class="btn" data-act="copy">'+t('share.copy')+'</button></div><button class="btn" data-act="close">'+t('common.close')+'</button>');
+  sheet('<div class="shead"><h3>'+t('share.title')+'</h3>'+X()+'</div><textarea rows="8" readonly>'+esc(text)+'</textarea><div class="row">'+send+'<button class="btn" data-act="copy">'+t('share.copy')+'</button></div>');
 }
 
 function boardText(d){return t('share.boardHead',{d:md(d)})+'\n'+D.players.map(p=>{const s=stat(p,d);
@@ -883,7 +885,7 @@ document.addEventListener('click',async e=>{
         if(navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:t('export.title')});toast(t('export.sent'));}
           catch(e2){if(!(e2&&e2.name==='AbortError'))toast(t('export.failed'));}return;}}catch(_){}}}
     let ok=false;try{const u=URL.createObjectURL(new Blob([txt],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);ok=true;}catch(_){}
-    ui.sheet={text:txt};sheet('<h3>'+t('export.sheetTitle')+'</h3><p class="muted">'+(ok?t('export.saved'):t('export.copyText'))+'</p><textarea rows="5" readonly>'+esc(txt)+'</textarea><div class="row"><button class="btn" data-act="copy">'+t('share.copy')+'</button><button class="btn" data-act="close">'+t('common.close')+'</button></div>');}
+    ui.sheet={text:txt};sheet('<div class="shead"><h3>'+t('export.sheetTitle')+'</h3>'+X()+'</div><p class="muted">'+(ok?t('export.saved'):t('export.copyText'))+'</p><textarea rows="5" readonly>'+esc(txt)+'</textarea><div class="row"><button class="btn" data-act="copy">'+t('share.copy')+'</button></div>');}
   else if(a==='wipe')confirmSheet(t('confirm.wipe'),t('confirm.wipeYes'),()=>{D={v:1,rule:D.rule,custom:D.custom,players:[],outings:[],live:null};save();ui.view='board';render();},true);
 });
 document.addEventListener('submit',e=>{
@@ -920,8 +922,9 @@ document.addEventListener('change',e=>{
       D=c;if(hasOldCls(d.data))clsMoved=true;save();ui.view='board';toast(ruleReset?t('import.ruleReset'):t('import.done'));render();},true);};
   fr.readAsText(e.target.files[0]);e.target.value='';
 });
-$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet();});
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!$('#sheet').hidden)closeSheet();else if(ui.tour)tourEnd();});
+// 閉じ方（戻る・Esc・外側）は shared/popup.v1.js。入力や確認の画面は、外側を押しても閉じない
+if(window.DTPopup)DTPopup.watch($('#sheet'),{close:closeSheet,outside:()=>!!$('#sheet .xclose')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#sheet').hidden&&ui.tour)tourEnd();});
 addEventListener('resize',()=>{if(ui.tour)tourPlace();});addEventListener('scroll',()=>{if(ui.tour)tourPlace();},{passive:true});
 render();
 // 一度開いたら、電波がない球場でも開き直せるように（https の公開ページだけ。claude.ai のプレビューでは使わない）
