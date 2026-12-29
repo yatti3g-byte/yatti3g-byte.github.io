@@ -206,7 +206,9 @@ test("PitchCount の英語版の画面（文言・ルールの文・日付・共
       await page.waitForSelector("#dt-series a, #dt-series b");
       const series = await page.locator("#dt-series").innerText();
       assert.doesNotMatch(series, /PitchCount\s*\(Japanese only\)/);
-      assert.match(series, /TapScore\s*\(Japanese only\)/);
+      // TapScore にも英語版ができたので (Japanese only) は付かない。日本語だけの TapScorebook には付く
+      assert.doesNotMatch(series, /TapScore\s*\(Japanese only\)/);
+      assert.match(series, /TapScorebook\s*\(Japanese only\)/);
       await page.close();
     }
 

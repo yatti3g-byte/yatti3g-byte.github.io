@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to use TapScore · Q&amp;A | Youth baseball scorebook app</title>
+<meta name="theme-color" content="#f6f5f0">
+<meta name="description" content="How to use TapScore, a free youth baseball scorebook app: setting up the roster, keeping score, substitutions, reading stats, player reports, asking AI, sharing updates, and backup files, with an FAQ.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to use TapScore · Q&amp;A">
+<meta property="og:description" content="How to use TapScore, a free youth baseball scorebook app: roster, keeping score, stats, asking AI, sharing updates, and backup files.">
+<meta property="og:url" content="https://yatti3g-byte.github.io/TapScore/en/help.html">
+<link rel="canonical" href="https://yatti3g-byte.github.io/TapScore/en/help.html">
+<link rel="alternate" hreflang="ja" href="https://yatti3g-byte.github.io/TapScore/help.html">
+<link rel="alternate" hreflang="en" href="https://yatti3g-byte.github.io/TapScore/en/help.html">
+<link rel="alternate" hreflang="x-default" href="https://yatti3g-byte.github.io/TapScore/help.html">
+<meta property="og:image" content="https://yatti3g-byte.github.io/TapScore/en/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="/shared/tokens.v1.css">
+<style>
+/* TapScore 本体と同じ色・文字（日本語版の使い方ページと同じ形） */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.7;font-size:16px}
+.wrap{max-width:680px;margin:0 auto;padding:16px 16px 64px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:800;font-size:20px}
+.open{background:var(--accent);color:var(--accent-ink,#1f2a22);text-decoration:none;font-weight:700;border-radius:12px;padding:10px 16px;font-size:15px}
+h1{font-size:24px;margin:18px 0 12px}
+h2{font-size:18px;margin:26px 0 8px}
+.apphead{display:flex;align-items:center;gap:10px}.apphead .series-tag{display:block;font-size:12px;color:var(--muted);font-weight:400;letter-spacing:0;line-height:1.3}
+.applogo{flex:none}.applogo .lb{fill:#cfe3d6}.applogo .lh{fill:#2f7d4f}.applogo .lp{fill:#1f2a22}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .applogo .lb{fill:#33423a}:root:not([data-theme="light"]) .applogo .lh{fill:#58b87e}:root:not([data-theme="light"]) .applogo .lp{fill:#e8ede9}}
+:root[data-theme="dark"] .applogo .lb{fill:#33423a}:root[data-theme="dark"] .applogo .lh{fill:#58b87e}:root[data-theme="dark"] .applogo .lp{fill:#e8ede9}
+header.top .apphead{display:flex;align-items:center;gap:8px}
+.data h3{font-size:15px;margin:12px 0 4px}.data h3:first-child{margin-top:0}.data p,.data li{font-size:14px;line-height:1.7;margin:0}.data ul{margin:0;padding-left:1.2em}.data .dnote{margin-top:12px;color:var(--muted);font-size:13px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 12px}
+ol.start{margin:0;padding-left:1.3em}ol.start li{margin:6px 0}
+.b{display:inline-block;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:0 6px;font-weight:700;font-size:.92em;line-height:1.6}
+.warn{background:var(--wn);border-radius:12px;padding:10px 14px;font-size:15px;margin:0 0 12px}
+.tut{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 0;padding:0;list-style:none;font-size:14px}
+.tut li{background:var(--accent2);border-radius:10px;padding:6px 10px}.tut b{display:block;color:var(--accent-text)}
+.search{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:0 0 10px}
+.grp{font-size:13px;font-weight:700;color:var(--muted);margin:16px 0 6px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:0 0 6px}
+summary{cursor:pointer;list-style:none;padding:11px 36px 11px 14px;font-weight:700;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";position:absolute;right:14px;top:10px;color:var(--accent)}
+details[open] summary::after{content:"－"}
+details p{margin:0;padding:0 14px 12px;font-size:15px}
+.none{display:none;color:var(--muted);font-size:15px}
+.notelinks{margin:0;padding-left:1.2em}.notelinks li{margin:4px 0}.notelinks a{color:var(--accent)}
+.backlink{font-size:13px;text-align:center;margin-top:28px}.backlink a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><span class="brand apphead"><svg class="applogo" width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect class="lb" x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)"/><rect class="lb" x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)"/><rect class="lh" x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)"/><path class="lp" d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z"/></svg><span>TapScore<span class="series-tag">DugoutTools</span></span></span><a class="open" href="./index.html">Open the app</a></header>
+
+<h1>How to use · Q&amp;A</h1>
+
+<div class="card">
+<ol class="start">
+<li><b>Set up the roster</b>: <span class="b">Your team’s roster</span> on the home screen. You can also use TapScore without one.</li>
+<li><b>Create a game</b>: <span class="b">Start a new game</span> → enter the lineup → choose who bats first on <span class="b">Record</span>.</li>
+<li><b>Keep score</b>: just tap a button for each pitch. When the ball is hit, tap <span class="b">In play</span> → the result → the fielder in the direction of the ball (for an out, the fielder who caught it).</li>
+</ol>
+<ul class="tut">
+<li><b>1-minute demo</b>From sample players to AI advice</li>
+<li><b>Reading the Record screen</b>What shows where</li>
+<li><b>Entering plays</b>Learn by tapping</li>
+<li><b>Substitutions</b>Pinch hitters, runners, pitchers</li>
+<li><b>After the game</b>Share update, image, backup</li>
+<li><b>Getting ready for a game</b>From roster to lineup</li>
+<li><b>Player reports</b>Stats for each player</li>
+<li><b>Ask AI</b>Hand your records to AI</li>
+</ul>
+<p style="margin:8px 0 0;font-size:14px;color:var(--muted)"><span class="b">Tutorials</span> on the home screen walk you through each screen in about a minute, using a sample game. The “1-minute demo” goes from sample players all the way to asking AI. “Entering plays” lets you learn pitch-by-pitch entry by actually tapping the buttons in a sample game. There are also “Substitutions” and “After the game.”</p>
+</div>
+
+<div class="warn">Records are saved on this phone automatically (there’s no save button). In case you lose your phone, tap <span class="b">Make a backup file</span> on the home screen from time to time and keep a copy in a drive or similar storage.</div>
+
+<h2>How your data is handled</h2>
+<div class="card data">
+<h3>Where it runs</h3>
+<p>All records and stats are calculated inside this phone’s browser.</p>
+<h3>What is saved on this device</h3>
+<ul>
+<li>Game records, rosters, settings, and automatic spare copies are saved in this browser.</li>
+<li>Backup files are created only when you make one.</li>
+<li>Clearing the browser’s data also deletes the records, so keep a backup file.</li>
+<li>Records are saved separately for each language. The English version and the Japanese version (<a href="../" lang="ja">日本語</a>) don’t share records. To move records between them, make a backup file in one and open it with “Open a file” in the other.</li>
+</ul>
+<h3>When it connects to the internet</h3>
+<ul>
+<li>When the page opens, the app itself is loaded. Once opened, it works without a signal.</li>
+<li>In these cases, the contents go to whoever you choose:
+<ul><li>When you share an update or a stats image</li><li>When you send a link with “Hand off scorekeeping” (the link contains the game record)</li><li>When you hand an Ask AI question to an AI app</li></ul></li>
+</ul>
+<p class="dnote">Records and photos are never sent to our servers. They leave your device only when you share them yourself or hand them to an AI app. (If you open TapScore inside claude.ai, records are shared within that team.)</p>
+</div>
+
+<h2>Q&amp;A</h2>
+<input class="search" id="q" type="search" placeholder="Search by keyword (e.g. steal, name, AI)" aria-label="Search the Q&amp;A by keyword">
+<p class="none" id="none">Nothing found. Try a different word.</p>
+
+<div id="faq">
+<p class="grp">Keeping score</p>
+<details><summary>I only want to record at-bat results, not every pitch</summary><p>On the Record screen, tap <span class="b">More</span> → <span class="b">Switch to at-bat results only</span>. You can switch even mid-game.</p></details>
+<details><summary>How do I record a stolen base, wild pitch, or pickoff?</summary><p>Drag the runner on the field to the base they reached, or tap <span class="b">Steals / advances</span> and choose where they went and why. A runner can’t move to a base that’s already occupied, so move the lead runner first.</p></details>
+<details><summary>What about a sacrifice fly?</summary><p>Choose <span class="b">Flyout</span>, and when checking the runners, set the runner on third to <span class="b">Scores</span>. It’s recorded as a sacrifice fly automatically.</p></details>
+<details><summary>Double plays, and runners doubled off on a liner</summary><p>Tap <span class="b">Double play</span> and choose <span class="b">Grounder</span>, <span class="b">Liner</span>, or <span class="b">Fly</span>. Only grounders count as the batter’s “grounded into double play.”</p></details>
+<details><summary>What about a dropped third strike?</summary><p>Tap <span class="b">Dropped 3rd strike</span> to record a strikeout where the batter reached first. It’s only available when first base is open or there are two outs.</p></details>
+<details><summary>A runner took two or more bases on a hit</summary><p>On the runner check screen, change that runner’s base to <span class="b">3B</span> or <span class="b">Scores</span>.</p></details>
+<details><summary>Pinch hitters, pinch runners, defensive changes, and pitching changes?</summary><p>Enter all of them with <span class="b">Substitutions</span> on the Record screen (or the <span class="b">Lineup</span> tab). You can save several changes at once.</p></details>
+<details><summary>Using a DH, or batting 10 or more players</summary><p>On the <span class="b">Lineup</span> tab, set a batter’s position to “DH” and a pitcher field appears. Use <span class="b">Add a batter</span> to add a 10th batter or more.</p></details>
+<details><summary>What about a tiebreaker?</summary><p>At the start of the inning, tap <span class="b">More</span> → <span class="b">Tiebreaker</span>. If the placed runner scores, it isn’t charged to the pitcher as an earned run.</p></details>
+<details><summary>I want to be warned about a pitch limit</summary><p>On the Record screen, <b>tap the pitcher’s pitch count</b> to choose a limit. When the pitcher is within 10 pitches, the Record screen shows how many are left; past the limit, it shows how many over. The limit carries over to the next game. Pitches from another game on the same day aren’t counted.</p></details>
+<details><summary>The game ended on a time limit or mercy rule</summary><p>Tap <span class="b">More</span> → <span class="b">End the game</span> and choose the reason. When the game is decided in regulation, it ends automatically.</p></details>
+
+<p class="grp">Fixing mistakes</p>
+<details><summary>I want to fix what I just entered</summary><p>Tap <span class="b">↩ Undo</span> to go back one step, or <span class="b">Fix</span> next to “Last:”.</p></details>
+<details><summary>I want to fix an earlier at-bat</summary><p>Tap that record on the <span class="b">Plays</span> tab and fix it. Later records are recalculated automatically.</p></details>
+<details><summary>I forgot to record something</summary><p>In <span class="b">Plays</span>, tap the record right after the gap → <span class="b">Insert records before this one</span>. When you’re done, tap <span class="b">Done inserting</span>.</p></details>
+<details><summary>The starting lineup was wrong</summary><p>Go to the <span class="b">Lineup</span> tab → <span class="b">Fix the starting lineup</span>. Fixing a name also fixes it in earlier records.</p></details>
+<details><summary>The winning pitcher or save is wrong</summary><p>After the game, change it with <span class="b">Edit win, loss, save, and hold</span> on the <span class="b">Stats</span> tab.</p></details>
+
+<p class="grp">Roster and player reports</p>
+<details><summary>I want to make the roster in a spreadsheet (CSV)</summary><p>Make a CSV whose first row is “Team,Number,Last name,Nickname,” and import it with <span class="b">Your team’s roster</span> → <span class="b">Import a roster from CSV</span>. Players with the same name are updated, and players not in the CSV are kept. Rosters exported from the Japanese version can be imported too.</p></details>
+<details><summary>Stats don’t show up in player reports</summary><p>On that game’s <span class="b">Lineup</span> tab, choose a team under “Roster” on your team’s side. Only games where you chose it are included.</p></details>
+<details><summary>If I change a player’s name or number, what happens to their stats?</summary><p>They stay. Players are linked to records by their roster ID, so changing the name doesn’t separate them.</p></details>
+<details><summary>I want to see whether a player is improving</summary><p>In the player report, <b>Batting trend</b> (or <b>Pitching trend</b> for pitchers) shows each game’s value and a line combining the last 3 games. Numbers like whiff rate and pitches per plate appearance show change over fewer plate appearances than batting average does.</p></details>
+<details><summary>If I rewrite the goal, is the old one lost?</summary><p>No. It stays in “Past goals” with the period it was worked on, and the trend chart shows a vertical line on the day work began. When you ask AI, it can compare the periods of each goal.</p></details>
+<details><summary>I want to remove a player who quit or graduated</summary><p>Players with game records can’t be deleted. Mark them <span class="b">Left</span> in the roster to keep their stats but remove them from lineup choices.</p></details>
+<details><summary>What about players who move between the A team and the B team?</summary><p>Each club has one roster of players. Add A, B, and C teams under “Teams” on the roster screen and choose one when you create a game. Whichever team a player plays for, their stats stay together, and in player reports you can filter to “A team only” and so on.</p></details>
+<details><summary>Several players have the same number (No. 10 on the A team and No. 10 on the B team)</summary><p>If their names differ, you can register them as separate players. Typing a number in the lineup picks the player from that game’s team (A team, B team, and so on). In a game with no team chosen, if several players share the number, no name is filled in, so choose with the roster buttons or by name. When you change numbers for a tournament and tap “Update the roster,” players on other teams with the same number are left as they are.</p></details>
+<details><summary>Numbers change from tournament to tournament</summary><p>In the first game of a new tournament, enter the new numbers in the lineup and save. You’ll be asked “Update the roster to the current numbers?” — just tap “Update the roster.” Earlier games keep the numbers used then, and the player report shows the history of numbers. Even if you don’t update, typing a number fills in the player who wore it in the most recent game.</p></details>
+<details><summary>Two players have the same name</summary><p>The roster screen shows “There are 2 players named …”. If they’re the same child, “Same child — merge into one” combines their stats. If they’re different children, such as siblings, add a nickname (first name) to tell them apart.</p></details>
+
+<p class="grp">Ask AI</p>
+<details><summary>How do I use it?</summary><p>Choose a question under “Ask AI” in a player report, on a game’s Stats tab, or in the player report list. Add any impressions or concerns from the bench, then tap <span class="b">Copy the question and send it to an AI app</span> (the same steps as FormNote). On a phone, choose the app to send to (ChatGPT, Claude, Gemini, and so on) and it opens with the question filled in. On a computer, ChatGPT opens with the question filled in.</p></details>
+<details><summary>The question didn’t appear / I want to use a different AI</summary><p>The question is also copied when you send it. If the text isn’t there, paste it into the AI app’s input box. To use Claude or Gemini on a computer, open that AI and paste. You can also edit the question before sending.</p></details>
+<details><summary>Does it cost money or need an account?</summary><p>Not for TapScore. The AI app you paste into has its own account and pricing.</p></details>
+<details><summary>Are children’s names sent to the AI?</summary><p>They’re replaced with “Player A,” “Opponent 1,” and so on from the start. You can check exactly what will be sent in the question box before sending.</p></details>
+<details><summary>Should I write my impressions from the bench?</summary><p>You don’t have to. If you write something like “seems frustrated about not getting hits lately,” the AI will say where that impression matches the records and where it doesn’t, which often brings out things you wouldn’t notice just by watching.</p></details>
+<details><summary>It says “can’t tell yet”</summary><p>With few plate appearances or games, differences are often just chance. As records build up, answers come with real evidence.</p></details>
+<details><summary>When I ask about progress, what does the AI compare?</summary><p>The last 3 games against earlier games, using OBP, K%, whiff rate, pitches per plate appearance, and pitches after two strikes (the app calculates the numbers and includes the number of plate appearances). The AI is also told not to call it a stall just because hits didn’t come, not to assume the goal caused a change just because the timing matches, and to write “not enough records” for things it can’t compare. With fewer than 4 games, or no goal written, that comparison isn’t made.</p></details>
+<details><summary>Where is the “before” and “after” of a goal split?</summary><p>On the day work on the goal began (the day it was written). Past goals are kept with their periods too, so the results compared by each goal’s period are also sent to the AI.</p></details>
+<details><summary>Is there anything about pitchers’ arms?</summary><p>When you ask “What makes them struggle as a pitcher?”, a reminder appears: players with shoulder or elbow pain or discomfort should not consult AI or throw. The question also tells the AI to assume such players won’t pitch.</p></details>
+
+<p class="grp">Saving and sharing</p>
+<details><summary>Where are records saved?</summary><p>Only in this phone’s browser (nothing is sent to a server). If you clear the browser’s data, use private mode, or open it in a different browser, you won’t see them, so keep a backup file.</p></details>
+<details><summary>How do I make a backup?</summary><p>Tap <span class="b">Make a backup file</span> on the home screen. On a phone, the share screen opens so you can save it to Google Drive, iCloud, and so on. The home screen shows when you last made one and tells you when records have changed since.</p></details>
+<details><summary>I got a new phone / I want to restore my records</summary><p>Open the backup file with <span class="b">Open a file</span> on the new phone’s home screen. Opening the same file twice doesn’t duplicate anything, and an older file never overwrites newer records.</p></details>
+<details><summary>I want to gather the team’s records on one phone</summary><p>Each scorekeeper sends a file made with <span class="b">Make a backup file</span>, and the person collecting them (the manager, for example) opens each with <span class="b">Open a file</span>. New games are added, and for the same game, the one that’s further along is kept. Player reports on that phone then cover every game.</p></details>
+<details><summary>I want to hand off scorekeeping</summary><p>Tap <span class="b">More</span> → <span class="b">Hand off scorekeeping / send the game so far</span> and send the link to the next person. They can continue from where you left off.</p></details>
+<details><summary>Two of us scored the same game</summary><p>When you receive a link or file, TapScore works out which one is further along. If two phones went in different directions, you choose which to keep, or keep both. Nothing is deleted without asking.</p></details>
+<details><summary>I want everyone on the team to see it in real time</summary><p>TapScore doesn’t use a server, so it doesn’t share in real time. To share the game so far, the current scorekeeper sends the link.</p></details>
+<details><summary>Does it work at a field with a weak signal?</summary><p>On a phone that has opened this page once, you can open it and keep score without a signal (records are saved on the phone). You only need a connection to send a link.</p></details>
+<details><summary>I want to send or keep the stats</summary><p>Tap <span class="b">Save or send the stats as an image</span> on the <span class="b">Stats</span> tab to get one image you can send through a messaging app. To keep the records themselves, use “Make a backup file” on the home screen (all games and rosters). To give a game to someone else’s phone, use “More” → “Hand off scorekeeping / send the game so far” on the Record screen.</p></details>
+<details><summary>Can I open any file with “Open a file”?</summary><p>Yes. Backup files, game files sent to you, and roster CSVs all open with <span class="b">Open a file</span> on the home screen. TapScore looks at the contents and sorts them out automatically. (Results from the Japanese scorebook-reading app can only be imported in the Japanese version.)</p></details>
+<details><summary>I want to fix a game I saved as HTML</summary><p>Open it with <span class="b">Open a file</span> on the home screen to correct it or keep recording.</p></details>
+
+<p class="grp">Other</p>
+<details><summary>Does it cost anything? Do I need to sign up?</summary><p>Neither. Just open the page. If you’d like to support the project, use “☕ Support DugoutTools” at the very bottom of this page (optional; nothing changes in the app).</p></details>
+<details><summary>I want to delete the sample games</summary><p>At the bottom of the home screen, tap <span class="b">Other</span> → <span class="b">Delete the sample games and roster</span>. Games and rosters you entered yourself aren’t deleted.</p></details>
+<details><summary>I want to delete a game</summary><p>Tap <span class="b">Delete games</span> to the right of “Games” on the home screen, and <span class="b">Delete</span> appears on each game. This can’t be undone, so it’s safest to back up your records first.</p></details>
+<details><summary>What does “Share update” do?</summary><p>Tap <span class="b">Share update</span> at the top right of the game screen to open your phone’s share screen with a ready-made update: both teams’ scores (with runs by inning), the inning, outs, runners, your team’s scoring plays, and the last at-bat (or, while you’re in the field, the pitcher and pitch count). Just pick your team’s group chat or any messaging app. The text is also copied, so paste it if the app doesn’t fill it in. The other team’s scoring plays and the app’s URL aren’t included. Your team is the side linked to a roster (or set as “Your team”). After the game, it’s sent as [Final].</p></details>
+<details><summary>Where does “Back” go?</summary><p>The <span class="b">‹</span> at the top left goes back to the screen you came from (it says where, like “‹ Game (Stats)”). Your phone’s back gesture (Android’s back button, or swiping from the left edge on iPhone) goes back to the previous tab → the previous screen → the game list. It doesn’t undo pitches (use “Undo” on the Record screen for that).</p></details>
+<details><summary>The screen turns off during the game</summary><p>TapScore tries to keep the Record screen on, but setting a longer auto-lock time on your phone helps.</p></details>
+</div>
+
+<p class="backlink"><a href="./index.html">Open TapScore</a></p>
+<div id="dt-series" data-version="1.0"></div>
+</div>
+<script>
+// キーワードで Q&A を絞り込む（質問と答えの両方から探す。日本語版と同じ）
+(function(){const q=document.getElementById('q'),items=[...document.querySelectorAll('#faq details')],grps=[...document.querySelectorAll('#faq .grp')],none=document.getElementById('none');
+  q.addEventListener('input',()=>{const w=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);let n=0;
+    items.forEach(d=>{const t=d.textContent.toLowerCase(),hit=!w.length||w.every(x=>t.includes(x));d.style.display=hit?'':'none';if(hit)n++;d.open=!!w.length&&hit;});
+    grps.forEach(g=>{let e=g.nextElementSibling,any=false;while(e&&e.tagName==='DETAILS'){if(e.style.display!=='none')any=true;e=e.nextElementSibling;}g.style.display=any?'':'none';});
+    none.style.display=n?'none':'block';});})();
+</script>
+<script src="/shared/series.js" defer></script>
+</body>
+</html>

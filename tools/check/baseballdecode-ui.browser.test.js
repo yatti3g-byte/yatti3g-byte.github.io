@@ -781,17 +781,23 @@ test("BaseballDecode language switch links to the same page and keeps the hash",
       }
     }
 
-    // ポータルの言語の行に、英語版のあるアプリが並ぶ
-    const portal = await newPage(browser, origin, null, null, "/");
-    try {
-      const hrefs = await portal.page.locator(".langs a")
-        .evaluateAll((els) => els.map((e) => e.getAttribute("href")));
-      // 並びは DUGOUTTOOLS.md §2 の台帳の順（PORTAL.md §3）
-      assert.deepEqual(hrefs, ["/PitchCount/en/", "/form-note-en/", "/form-note-es/", "/BaseballDecode/en/", "/BaseballDecode/es/"]);
-      assert.deepEqual(portal.errors, []);
-    } finally {
-      await portal.context.close();
+    // ポータル（直下）と DugoutTools の専用ページの言語の行に、英語版のあるアプリが並ぶ。
+    // 2つのページの行は同じ（PORTAL.md §7：直下のページとこのページを同じPRで直す）
+    const langRows = [];
+    for (const path of ["/", "/DugoutTools/"]) {
+      const portal = await newPage(browser, origin, null, null, path);
+      try {
+        const hrefs = await portal.page.locator(".langs a")
+          .evaluateAll((els) => els.map((e) => e.getAttribute("href")));
+        // 並びは DUGOUTTOOLS.md §2 の台帳の順（PORTAL.md §3）
+        assert.deepEqual(hrefs, ["/TapScore/en/", "/PitchCount/en/", "/form-note-en/", "/form-note-es/", "/BaseballDecode/en/", "/BaseballDecode/es/"], path + " の言語の行");
+        langRows.push(await portal.page.locator(".langs").innerHTML());
+        assert.deepEqual(portal.errors, []);
+      } finally {
+        await portal.context.close();
+      }
     }
+    assert.equal(langRows[1], langRows[0], "直下と DugoutTools の専用ページの言語の行が同じ");
   } finally {
     await browser.close();
     server.close();

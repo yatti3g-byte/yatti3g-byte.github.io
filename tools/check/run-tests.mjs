@@ -33,6 +33,7 @@ const browser = spawnSync(process.execPath, [
   "tapscore.i18n.browser.test.js",
   "tapscore.lang.browser.test.js",
   "tapscore.en.browser.test.js",
+  "tapscore.entry.browser.test.js",
   "share-apps.browser.test.js",
   "ai-consult-share.browser.test.js",
   "share-rest.browser.test.js",

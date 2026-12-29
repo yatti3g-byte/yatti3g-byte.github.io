@@ -27,7 +27,7 @@
   // §2 の台帳。並びは常にこの順。path が言語ごとに違うアプリは {ja,en,es}。
   // langs：その言語版があるか。ない言語のページでは (Japanese only) などを添える。
   var APPS = [
-    { name: 'TapScore', path: '/TapScore/', langs: ['ja'],
+    { name: 'TapScore', path: { ja: '/TapScore/', en: '/TapScore/en/' }, langs: ['ja', 'en'],
       ja: '1球ずつタップして記録するスコアブック',
       en: 'A scorebook you keep one tap per pitch',
       es: 'Anotador de béisbol, un toque por lanzamiento' },
