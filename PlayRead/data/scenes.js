@@ -280,12 +280,12 @@
             { name: 'ゴロが抜けてヒット', text: '走者が2人になりました。ゴロでも、野手の間を抜けることがあります。', after: { outs: 1, bases: [1, 2], runs: 0 }, lines: [] }
           ],
           good: '低い球ほど、ゴロになりやすい傾向があります。', bad: '低すぎるとボールになります。必ずゴロになるわけではありません。' },
-        { id: 'mid', label: '真ん中の高さへ投げる', rate: 'risk', legal: true, zone: ['ml', 'mm', 'mr'],
+        { id: 'mid', label: '真ん中の高さへ投げる', rate: 'ok', legal: true, zone: ['ml', 'mm', 'mr'],
           ends: [
             { name: '強く打たれる', text: '打ちやすい高さなので、外野まで運ばれました。', after: null, lines: [] },
             { name: '打ちそこねのゴロ', text: '運よくゴロになることもあります。', after: null, lines: [] }
           ],
-          good: 'ストライクはとりやすい高さです。', bad: 'フライやライナーになりやすく、ゴロのねらいには合いません。' },
+          good: 'ストライクはとりやすい高さです。', bad: '低めにくらべるとゴロは少なく、強く打たれることもあります。' },
         { id: 'high', label: '高めへ投げる', rate: 'ok', legal: true, zone: ['hl', 'hm', 'hr'],
           ends: [
             { name: 'フライでアウト', text: 'フライになって2アウト。走者は一塁のままです。', after: { outs: 2, bases: [1], runs: 0 }, lines: [] },
