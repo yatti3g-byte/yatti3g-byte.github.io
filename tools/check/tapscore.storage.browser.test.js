@@ -102,6 +102,12 @@ async function openPage(browser, url, options = {}) {
       body: "Not found"
     }));
   }
+  // ホームの一番下の言語の切りかえ（.langs）は、main の版にまだないことがあるので、両方の版で隠してから比べる
+  await context.addInitScript(() => document.addEventListener("DOMContentLoaded", () => {
+    const style = document.createElement("style");
+    style.textContent = "#main .langs{display:none}";
+    document.head.appendChild(style);
+  }));
   const page = await context.newPage();
   await page.clock.install({ time: new Date("2026-12-10T10:00:00Z") });
   const errors = [];
