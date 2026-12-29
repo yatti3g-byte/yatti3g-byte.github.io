@@ -2,6 +2,7 @@
 // - 入口を開くと英語版として動く（言語・保存キーの接頭辞・速報の送り方）。英語の表から日本語に倒れた項目がなく、ホームと1分体験に日本語の字が出ない
 // - 使い方ページへのリンクは英語の使い方ページ。英語の使い方ページに日本語の字が出ない（日本語版へのリンクの「日本語」を除く）
 // - 4つのページ（日本語・英語の入口と使い方ページ）の hreflang がそろっている。canonical は自分のURL
+// - 使い方ページの「データの扱い」の見出しは DUGOUTTOOLS.md §6 の固定文
 // - sw.js の FILES がすべて取れる（英語の入口・使い方ページ・共有画像・言語別データを含む）。英語の共有画像は 1200×630
 // - シリーズの一覧（shared/series.js）：英語のページでは、TapScore のリンクが英語版を指し、(Japanese only) が付かない
 import assert from "node:assert/strict";
@@ -73,6 +74,7 @@ test("TapScore 英語版の入口（/TapScore/en/）", { timeout: 180000 }, asyn
         canonical: (document.querySelector('link[rel="canonical"]') || {}).href || "",
         alt: [...document.querySelectorAll('link[rel="alternate"][hreflang]')].map(l => l.getAttribute("hreflang") + "=" + l.getAttribute("href")).sort(),
         og: (document.querySelector('meta[property="og:image"]') || {}).content || "",
+        h3: [...document.querySelectorAll(".data h3")].map(h => h.textContent),
         text: document.body.innerText
       }));
       assert.deepEqual(errs, [], path + " でエラーが出ない");
@@ -86,6 +88,9 @@ test("TapScore 英語版の入口（/TapScore/en/）", { timeout: 180000 }, asyn
     assert.equal(heads.en.og, SITE + "/TapScore/en/og.jpg");
     assert.equal(heads.enHelp.og, SITE + "/TapScore/en/og.jpg");
     assert.doesNotMatch(heads.enHelp.text.replace("日本語", ""), JP, "英語の使い方ページに日本語の字が出ない");
+    // 「データの扱い」の見出しは DUGOUTTOOLS.md §6 の固定文
+    assert.deepEqual(heads.enHelp.h3, ["Where it runs", "What is saved on this device", "When it connects to the internet"], "英語の使い方ページのデータの扱いの見出し（§6）");
+    assert.deepEqual(heads.jaHelp.h3, ["どこで処理するか", "この端末に保存するもの", "外と通信するとき"], "日本語の使い方ページのデータの扱いの見出し（§6）");
     assert.match(heads.enHelp.text, /saved separately for each language/, "英語の使い方ページに、記録は言語ごとに分かれることを書く（決定10）");
     assert.match(heads.jaHelp.text, /記録は言語ごとに別に保存します/, "日本語の使い方ページにも書く（決定10）");
 

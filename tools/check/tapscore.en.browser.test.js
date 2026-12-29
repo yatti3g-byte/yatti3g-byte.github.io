@@ -9,6 +9,7 @@
 // - 英語版の画面（ホーム・見本の試合の各タブ・選手カルテ・選手のページ・名簿・いくつかのシート・すべてのチュートリアル。AI相談の部分も含む）に、
 //   日本語の字が出ない。見本の選手名・チーム名は英語
 // - AI相談の文（選手・試合・チーム × 質問すべて × 名前を伏せる／伏せない × 前提あり）に、日本語の字と、埋まっていない {name} の印がない
+// - 投手の質問だけ、肩・ひじの安全の文（DUGOUTTOOLS.md §7）が相談文と画面に入る
 // 英語版の入口はまだないので（段階4e で出す）、日本語の入口の lang を en にし、data/en/engine.js・ui.js を読ませたページで開く。
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -196,13 +197,18 @@ test("TapScore 英語版の画面の文言（data/en/ui.js）", { timeout: 24000
           const v = t.match(/\{\w+\}/g); if (v) out.push("相談文 " + where + "：埋まっていない印 " + v.join(","));
         });
         out.push("texts:" + texts.length);
+        // 投手の質問だけ、肩・ひじの安全の文（§7）が相談文と画面に入る
+        const pid0 = pids.find(id => pitcherData(id).games.length) || pids[0], arm = ut("cq.armRule"), warn = ut("cq.armWarn");
+        const box = q => { ui.view = "players"; ui.pv = { team: findPlayer(pid0).t.id, pid: pid0, edit: false, sq: "" }; ui.cq = { scope: "player", key: pid0, q, free: "", feel: "", hide: true, edited: null }; ui.cqCache = null; return consultHTML(pid0); };
+        out.push("arm:" + [consultText(pid0, { q: "pitch", hide: true }).includes(arm), consultText(pid0, { q: "grow", hide: true }).includes(arm), box("pitch").includes(warn), box("grow").includes(warn)].join(","));
       } finally { toast = realToast; }
       return { out, missing: window.TS_UI_MISSING_STRINGS.slice() };
     });
     const names = seen.out.find(x => x.startsWith("names:"));
     assert.equal(names, "names:Sample Bears,Sample Eagles,Sample Hawks,Sample Lions", "英語版の見本のチーム名");
     assert.ok(+seen.out.find(x => x.startsWith("texts:")).slice(6) > 50, "AI相談の文をいくつも作った");
-    assert.deepEqual(seen.out.filter(x => !x.startsWith("names:") && !x.startsWith("texts:")), [], "英語版の画面とAI相談の文に日本語の字が出ない");
+    assert.equal(seen.out.find(x => x.startsWith("arm:")), "arm:true,false,true,false", "投手の質問だけ、肩・ひじの安全の文が相談文と画面に入る");
+    assert.deepEqual(seen.out.filter(x => !x.startsWith("names:") && !x.startsWith("texts:") && !x.startsWith("arm:")), [], "英語版の画面とAI相談の文に日本語の字が出ない");
     assert.deepEqual(seen.missing, [], "英語の表にない key がない");
     assert.deepEqual(errors, []);
     await context.close();

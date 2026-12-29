@@ -466,6 +466,7 @@ details.more.home[open]{padding-bottom:12px}details.more.home .btn{margin-top:6p
 .demo p{margin:6px 0;line-height:1.6}.demo .row{margin-top:8px}.demo.next small{display:block;color:var(--muted);font-size:12px;margin-top:6px;text-align:center}
 .consult .cqin{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);margin:8px 0 2px}
 .consult .cqtext{width:100%;box-sizing:border-box;font:inherit;font-size:13px;line-height:1.55;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);resize:vertical;margin:6px 0 8px}
+.consult .cqwarn{margin:8px 0 2px;padding:8px 10px;border-radius:10px;background:var(--wn);color:var(--hit);font-size:13px;font-weight:700}
 .consult .aimsg{min-height:1.3em;margin:6px 0 0;font-size:13px;font-weight:700;color:var(--accent)}
 .linebtn{flex:0 0 auto;margin-left:auto;background:#06c755;color:#fff;border:0;border-radius:999px;font:inherit;font-size:12px;font-weight:700;padding:6px 10px;min-height:32px;white-space:nowrap;cursor:pointer}
 .gsub .linebtn{margin-left:0}
