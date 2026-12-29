@@ -1720,10 +1720,11 @@ function stampAll(){let ch=[];Object.keys(games).forEach(id=>{if(stampGame(games
 // （1行目の見出し・対戦相手の印・ファイル名の頭は、読み込むときにこの字で見分けている）
 const ROSTER_CSV_FORMATS={
   ja:{head:['チーム','背番号','名前（姓）','別名（下の名前など）'],opp:'【相手チーム】',prefix:'名簿_',noClub:'チーム'},
-  en:{head:['Team','Number','Last name','Nickname'],opp:'[Opponent]',prefix:'Roster_',noClub:'Team'}};
+  en:{head:['Team','Number','Last name','Nickname'],opp:'[Opponent]',prefix:'Roster_',noClub:'Team'},
+  es:{head:['Equipo','Número','Apellido','Apodo'],opp:'[Rival]',prefix:'Lista_',noClub:'Equipo'}};
 const ROSTER_CSV=Object.assign({},ROSTER_CSV_FORMATS[UI_LANG]||ROSTER_CSV_FORMATS.ja,{
-  re:{head:/名前|背番号|^(?:last name|name|number)$/i,team:/チーム|^team$/i,number:/背番号|番号|^(?:number|no\.?|#)$/i,name:/名前|氏名|^(?:last name|name)$/i,nick:/別名|下の名前|^(?:nickname|first name)$/i,
-    file:/^(?:名簿|Roster)_(.+)_\d{8}(?:\s*\(\d+\))?\.csv$/i}});
+  re:{head:/名前|背番号|^(?:last name|name|number|apellido|nombre|n[úu]mero)$/i,team:/チーム|^(?:team|equipo)$/i,number:/背番号|番号|^(?:number|no\.?|#|n[úu]mero)$/i,name:/名前|氏名|^(?:last name|name|apellido|nombre)$/i,nick:/別名|下の名前|^(?:nickname|first name|apodo)$/i,
+    file:/^(?:名簿|Roster|Lista)_(.+)_\d{8}(?:\s*\(\d+\))?\.csv$/i}});
 const OPP_MARK=ROSTER_CSV.opp,OPP_MARKS=Object.keys(ROSTER_CSV_FORMATS).map(k=>ROSTER_CSV_FORMATS[k].opp),NO_CLUBS=Object.keys(ROSTER_CSV_FORMATS).map(k=>ROSTER_CSV_FORMATS[k].noClub);
 function csvCell(v){v=String(v==null?'':v);return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
 function rosterCSV(R){
