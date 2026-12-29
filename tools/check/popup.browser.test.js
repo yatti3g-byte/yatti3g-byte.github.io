@@ -170,3 +170,18 @@ test("閉じるのと同時に別のページへ移る・読み込み直して�
     await close();
   }
 });
+
+test("TapScorebook：カードを開いたまま別の #id へ移ると、そのカードに入れ替わる", async () => {
+  const { page, close } = await start("/TapScorebook/");
+  const cards = await page.locator("#cardList [data-id]").evaluateAll(a => a.slice(0, 3).map(c => [c.dataset.id, c.querySelector(".card-name").textContent]));
+  for (const [id, name] of cards) {
+    await page.goto(`${origin}/TapScorebook/#${id}`); await waitOpen(page, "#modalBackdrop", true, id);
+    assert.equal(await page.locator("#modalTitle").innerText(), name);
+    assert.equal(new URL(page.url()).hash, "#" + id);
+  }
+  await back(page); await waitOpen(page, "#modalBackdrop", false, "戻ると一覧");
+  assert.equal(new URL(page.url()).hash, "");
+  await page.locator("#cardList [data-id]").nth(1).click(); await waitOpen(page, "#modalBackdrop", true);
+  await page.click("#closeModalBtn"); await waitOpen(page, "#modalBackdrop", false, "✕ のあとに開き直さない");
+  await close();
+});

@@ -22,8 +22,11 @@
   function stateDepth() { var s = history.state; return s && typeof s === 'object' && s[KEY] > 0 ? s[KEY] : 0; }
   function push() {
     var s = history.state && typeof history.state === 'object' ? Object.assign({}, history.state) : {};
-    s[KEY] = depth + 1;
-    try { history.pushState(s, ''); depth++; return true; } catch (e) { on = false; return false; }
+    // 足す前の場所にも 0 の印を付ける（印のない場所へ動いたら、戻るではなく、ページの中のリンク #… で進んだとわかる）
+    try {
+      if (!(KEY in s)) { s[KEY] = 0; history.replaceState(s, ''); }
+      s[KEY] = depth + 1; history.pushState(s, ''); depth++; return true;
+    } catch (e) { on = false; return false; }
   }
   // 履歴に足した数を、開いているポップアップの数にそろえる
   function settle() {
@@ -97,6 +100,8 @@
   window.addEventListener('popstate', function () {
     depth = stateDepth();
     if (moving) { clearTimeout(moving); moving = 0; settle(); return; } // この部品が戻した分
+    // 開いたまま #… のリンクで進んだとき：閉じずに、アプリの hashchange の処理（別のカードを開くなど）に任せる
+    if (stack.length && location.hash && !(history.state && typeof history.state === 'object' && KEY in history.state)) { setTimeout(sync, 50); return; }
     while (stack.length > depth) {
       var it = top();
       it.close();
