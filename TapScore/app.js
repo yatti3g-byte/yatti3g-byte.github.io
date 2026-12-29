@@ -35,7 +35,7 @@ const ENGINE_TEXT={
     paLabel(res,f,pos,pl,nl){return res==='FC'?pl.FC:pos[f]?pos[f]+pl[res]:nl[res];},
     unknownName:'名前不明（{n}番）',unknownShort:'名前不明',
     away:'先攻',home:'後攻',starter:'先発投手',reliever:'救援投手{n}',
-    k:'三振',kLabel:'三振',kd:'振逃',kdText:'振り逃げ（一塁へ）',kLooking:'見逃し三振',kSwinging:'空振り三振',bb:'四球',hbp:'死球',
+    k:'三振',kLabel:'三振',kLabelL:'三振',bbLabel:'四球',hbpLabel:'死球',kd:'振逃',kdText:'振り逃げ（一塁へ）',kLooking:'見逃し三振',kSwinging:'空振り三振',bb:'四球',hbp:'死球',
     triplePlay:'（三重殺）',doublePlay:'併殺',
     bases:['','一塁','二塁','三塁','本塁'],
     runnerOut:'{base}走者 {who}はアウト',runnerHome:'{base}走者 {who}は生還',runnerTo:'{base}走者 {who}は{to}へ',
@@ -58,8 +58,8 @@ const ENGINE_TEXT={
     // 回の表示（「5回表」）と、回の番号だけの表示（成績表の見出し・投手の登板した回）
     inning(inn,half){return inn+'回'+(half?'裏':'表');},
     innNo:'{n}回',
-    // 打順・守備の表記で、守備に就かなかった選手（代走・代打）
-    posPR:'走',posPH:'打',
+    // 打順・守備の表記で、守備に就かなかった選手（代走・代打）。posSep は、守備が変わったときに並べるつなぎ（日本語は「打遊」のように続けて書く）
+    posPR:'走',posPH:'打',posSep:'',
     // 成績表の見出しと注記
     statHead:['打数','安打','打点','三振','四死球','得点','打率','OPS'],
     pitchHead:['投手','回','投球回','球数','打者','被安','三振','四死','失点','自責','防御率','三振率'],
@@ -68,7 +68,8 @@ const ENGINE_TEXT={
     legend:'結果：赤＝安打（本塁打は金の縁）／青＝凡退／緑＝四死球・犠打。名前の色は最初に就いた守備位置（ピンク＝投手、水色＝捕手、黄＝内野手、緑＝外野手）。紫の数字＝打点、●＝生還',
     erNote:'自責点は簡易判定（失策で出た走者、失策・捕逸での生還、失策がなければチェンジだった後の得点を除く）。',
     rateNote:'防御率・三振率は{reg}回換算。',
-    // 日付：年月日（「2026年5月3日」）、月日（「5/3」）、日時と日（保存した時刻などの表示）
+    // 日付：年月日（「2026年5月3日」）、月日（「5/3」）、日時と日（保存した時刻などの表示）。
+    // dateLong は {y}{m}{d} の文か、関数（年・月・日の数を受けとる。月の名前を使う言語のため）
     dateLong:'{y}年{m}月{d}日',dateShort:'{m}/{d}',
     dateTime(d){return d.toLocaleString('ja-JP');},
     // 勝敗の印（勝利投手 W・敗戦投手 L・セーブ S・ホールド H）。計算の中ではコードで持ち、表示のときだけこの表から取る
@@ -181,16 +182,17 @@ function replay(g){
   const checkHalf=()=>{if(S.outs<3)return;S.lob[S.half]+=[1,2,3].filter(k=>S.bases[k]).length;S.outs=0;S.errs=0;S.act=0;S.b=0;S.s=0;S.seq=[];S.bases=[null,null,null,null];
     if(S.half===0)S.half=1;else{S.half=0;S.inn++;}
     if(S.line[S.half][S.inn-1]==null)S.line[S.half][S.inn-1]=0;};
-  const strikeout=text=>{const t=bt(),c=cur(),st=bs(t,c.i),pr=ps(),sn=snap(c.i);st.pa++;st.ab++;st.k++;if(S.bases[2]||S.bases[3])st.rab++;pr.k++;pr.bf++;
-    st.pas.push({inn:S.inn,type:'strikeout',lbl:ET.kLabel,rbi:0,run:false});entry(Object.assign({k:'pa',i:c.i,who:c.n,text,seq:S.seq.slice(),runs:0,pit:pr.n},sn));addOut(1);endPA();checkHalf();};
+  // looking：見逃し三振（成績表のマスの印を言語の表 kLabelL から。日本語はどちらも「三振」）
+  const strikeout=(text,looking)=>{const t=bt(),c=cur(),st=bs(t,c.i),pr=ps(),sn=snap(c.i);st.pa++;st.ab++;st.k++;if(S.bases[2]||S.bases[3])st.rab++;pr.k++;pr.bf++;
+    st.pas.push({inn:S.inn,type:'strikeout',lbl:looking?ET.kLabelL:ET.kLabel,rbi:0,run:false});entry(Object.assign({k:'pa',i:c.i,who:c.n,text,seq:S.seq.slice(),runs:0,pit:pr.n},sn));addOut(1);endPA();checkHalf();};
   // 振り逃げ：打者と投手に三振を付け、打者は一塁へ（押し出された走者だけ進む）
   const dropped3=()=>{const t=bt(),c=cur(),st=bs(t,c.i),pr=ps(),sn=snap(c.i);st.pa++;st.ab++;st.k++;if(S.bases[2]||S.bases[3])st.rab++;pr.k++;pr.bf++;
     const pa={inn:S.inn,type:'strikeout',lbl:ET.kd,rbi:0,run:false};st.pas.push(pa);
     let carry={i:c.i,pr:pr.n,er:true,pa};const sc=[];for(let k=1;k<=3&&carry;k++){const o=S.bases[k];S.bases[k]=carry;carry=o;}
     if(carry)sc.push(carry);score(sc);entry(Object.assign({k:'pa',i:c.i,who:c.n,text:ET.kdText,seq:S.seq.slice(),runs:sc.length,pit:pr.n},sn));endPA();};
-  // 四球（kind 'bb'）・死球（kind 'hbp'）。判定はコードで行い、表示の文は言語の表から
+  // 四球（kind 'bb'）・死球（kind 'hbp'）。判定はコードで行い、表示の文（label）とマスの印（bbLabel・hbpLabel）は言語の表から
   const walk=kind=>{const label=kind==='hbp'?ET.hbp:ET.bb;const t=bt(),c=cur(),st=bs(t,c.i),pr=ps(),sn=snap(c.i);st.pa++;if(kind==='hbp'){st.hbp++;pr.hbp++;}else{st.bb++;pr.bb++;}pr.bf++;
-    const pa={inn:S.inn,type:kind==='hbp'?'hbp':'walk',lbl:label,rbi:0,run:false};st.pas.push(pa);
+    const pa={inn:S.inn,type:kind==='hbp'?'hbp':'walk',lbl:kind==='hbp'?ET.hbpLabel:ET.bbLabel,rbi:0,run:false};st.pas.push(pa);
     let carry={i:c.i,pr:pr.n,er:true,pa};const sc=[];
     for(let k=1;k<=3&&carry;k++){const o=S.bases[k];S.bases[k]=carry;carry=o;}
     if(carry)sc.push(carry);st.rbi+=sc.length;pa.rbi=sc.length;score(sc);
@@ -204,13 +206,13 @@ function replay(g){
         pitch(ps());S.seq.push(e.k);
         if(e.k==='B'){S.b++;if(S.b>=4)walk('bb');}
         else if(e.k==='F'){if(S.s<2)S.s++;}
-        else{S.s++;if(S.s>=3)strikeout(e.k==='C'?ET.kLooking:ET.kSwinging);}
+        else{S.s++;if(S.s>=3)strikeout(e.k==='C'?ET.kLooking:ET.kSwinging,e.k==='C');}
         break;}
       case 'pa':
         // 打席の結果だけを入れる簡易入力（投球数は数えない）
         if(e.pk){pitch(ps());S.seq.push(e.pk);}
         if(e.k==='KD'){dropped3();break;}
-        if(e.k==='BB')walk('bb');else if(e.k==='HBP')walk('hbp');else strikeout(e.k==='KL'?ET.kLooking:e.k==='KS'?ET.kSwinging:ET.k);
+        if(e.k==='BB')walk('bb');else if(e.k==='HBP')walk('hbp');else strikeout(e.k==='KL'?ET.kLooking:e.k==='KS'?ET.kSwinging:ET.k,e.k==='KL');
         break;
       case 'hbp':pitch(ps());S.seq.push('D');walk('hbp');break;
       case 'bip':{
@@ -1028,7 +1030,7 @@ function localDateFromYmd(value){const shared=DT&&typeof DT.parseLocalDate==='fu
 function localDaysBetween(from,to){const shared=DT&&typeof DT.daysBetween==='function'?DT.daysBetween(from,to):null;if(typeof shared==='number')return shared;
   const a=/^(\d{4})-(\d{2})-(\d{2})$/.exec(from||''),b=/^(\d{4})-(\d{2})-(\d{2})$/.exec(to||'');if(!a||!b)return null;
   return Math.round((Date.UTC(+b[1],+b[2]-1,+b[3])-Date.UTC(+a[1],+a[2]-1,+a[3]))/86400000);}
-function fmtDate(s){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?tf(ET.dateLong,{y:m[1],m:+m[2],d:+m[3]}):'';}
+function fmtDate(s){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');if(!m)return '';const D=ET.dateLong;return typeof D==='function'?D(+m[1],+m[2],+m[3]):tf(D,{y:m[1],m:+m[2],d:+m[3]});}
 // The memo line is hidden when it only repeats the two team names (the line below already shows them).
 function gameMemo(g){const n=String(g.name||'').trim(),t=g.teams||[];return (n&&t[0]&&t[1]&&n.indexOf(t[0])>=0&&n.indexOf(t[1])>=0)?'':n;}
 function newId(){return 'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
@@ -2088,7 +2090,7 @@ function resultModel(g,S){
   const teams=[0,1].map(t=>{
     const rows=[...S.bst[t].values()].sort((a,b)=>a.i-b.i||a.seq-b.seq);let last=-1;
     const tot={};rows.forEach(r=>{Object.keys(r).forEach(k=>{if(typeof r[k]==='number'&&k!=='i'&&k!=='pos'&&k!=='seq')tot[k]=(tot[k]||0)+r[k];});ml=Math.max(ml,[...shortName(r.n)].length);});
-    const posStr=r=>{const a=S.ph[t][r.i+'|'+r.n];if(!a||!a.length)return POS[r.pos]||'';return a.map(v=>v>0?POS[v]:v<0?ET.posPR:ET.posPH).join('');};
+    const posStr=r=>{const a=S.ph[t][r.i+'|'+r.n];if(!a||!a.length)return POS[r.pos]||'';return a.map(v=>v>0?POS[v]:v<0?ET.posPR:ET.posPH).join(ET.posSep);};
     const firstField=r=>{const a=S.ph[t][r.i+'|'+r.n];return (a&&a.find(v=>v))||r.pos;};
     const out=rows.map(r=>{const o={order:r.i+1,sub:r.i===last,pos:posStr(r),cls:nmCls(firstField(r)),name:shortName(r.n),pas:r.pas,stat:statCells(r),hot:r.h>=3,raw:r};last=r.i;return o;});
     const mx=Array.from({length:N},(_,i)=>Math.max(1,...rows.map(r=>r.pas.filter(x=>x.inn===i+1).length)));
@@ -3413,7 +3415,7 @@ function gameConsultText(gid,o){
   L.push('',ut('cq.g.hBoard'));[0,1].forEach(t=>L.push(ut('cq.g.board',{team:S.teams[t],inns:INNS(S.line[t]),r:S.R[t],h:S.H[t],e:S.E[t]})));
   [0,1].forEach(t=>{
     L.push('',ut('cq.g.hBat',{team:S.teams[t],side:side(t)}),ut('cq.g.batHead'));
-    [...S.bst[t].values()].sort((a,b)=>a.i-b.i||a.seq-b.seq).forEach(r=>L.push([r.i+1,al(r.n),(S.ph[t][r.i+'|'+r.n]||[r.pos]).map(v=>v>0?POS[v]:v<0?ET.posPR:ET.posPH).join('')||'-',r.pa,r.ab,r.h,r.rbi,r.k,r.bb+r.hbp,r.sb,r.pas.map(x=>ut('cq.g.paItem',{i:x.inn,lbl:x.lbl})).join(ut('cq.rs.sep'))].join(' | ')));
+    [...S.bst[t].values()].sort((a,b)=>a.i-b.i||a.seq-b.seq).forEach(r=>L.push([r.i+1,al(r.n),(S.ph[t][r.i+'|'+r.n]||[r.pos]).map(v=>v>0?POS[v]:v<0?ET.posPR:ET.posPH).join(ET.posSep)||'-',r.pa,r.ab,r.h,r.rbi,r.k,r.bb+r.hbp,r.sb,r.pas.map(x=>ut('cq.g.paItem',{i:x.inn,lbl:x.lbl})).join(ut('cq.rs.sep'))].join(' | ')));
     L.push('',ut('cq.g.hPit',{team:S.teams[t]}),ut('cq.g.pitHead'));
     [...S.pst[t].values()].forEach(r=>{const m=S.dec?(t===S.win&&S.dec.W===r.n?'W':t!==S.win&&S.win>=0&&S.dec.L===r.n?'L':t===S.win&&S.dec.S===r.n?'S':S.dec.H.indexOf(t+'|'+r.n)>=0?'H':''):'',mk=m?ut('cq.pitMark',{m:markText(m)}):'';
       L.push([al(r.n)+mk,tf(ET.innNo,{n:r.i0+(r.i1>r.i0?'-'+r.i1:'')}),fmtIP(r.outs),S.hasPitch?r.np:'-',S.hasPitch?Object.keys(r.byInn).map(i=>ut('cq.pitInn',{i,n:r.byInn[i]})).join(' '):'-',r.bf,r.h,r.bb+r.hbp,r.k,r.r,r.er].join(' | '));});});
