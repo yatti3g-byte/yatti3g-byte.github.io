@@ -26,6 +26,15 @@ const TYPES = {
 // こうすると、ほかの所が変わっていないことを確かめられる。元の版に直しが入ったあとは、当てる所がなくなり何もしない。
 // 失策・野選・外野への単打の見分け（PR：失策で出塁した打席をアウトに数えていたのを直す）。打席の種類を文ではなく記録のコードで見分ける
 const BASE_FIXES = [
+// 投手の質問の相談文と画面に、肩・ひじの安全の文（DUGOUTTOOLS.md §7）を足した。main の版にも同じ文を足して比べる
+[
+"  L.push(ut('cq.growRule1'),ut('cq.growRule2'));\n  L.push('',ut('cq.hAsk'),q,...feelLine(o));",
+"  L.push(ut('cq.growRule1'),ut('cq.growRule2'));\n  if(o.q==='pitch')L.push('- 肩やひじに痛み・違和感がある選手は、投げさせない前提で考えてください。');\n  L.push('',ut('cq.hAsk'),q,...feelLine(o));"
+],
+[
+"'+esc(x.l)+'</button>').join('')+'</div>';\n  if(o.q==='free')h+=",
+"'+esc(x.l)+'</button>').join('')+'</div>';\n  if(scope==='player'&&o.q==='pitch')h+='<p class=\"cqwarn\" role=\"note\">肩やひじに痛み・違和感がある選手は、AIに相談せず、投げさせないでください。</p>';\n  if(o.q==='free')h+="
+],
 // 共有の文の最後の行（I18N.md 論点4の決定。日本語版にも足した）。main の版にも同じ行を足して比べる
 [
 "text:last.text}));}\n  return L.join('\\n');}\nfunction lineCell",
@@ -313,9 +322,9 @@ const CONSULT = async () => {
     const A = playerPAs(pids[0]);
     out.misc.push(procLine(A.map(a => Object.assign({}, a, { pitched: false }))));
     out.misc.push(crossTabs(A.concat([Object.assign({}, A[0], { pitched: true, kind: "K", seq: "B", first: "B", res: "" }), Object.assign({}, A[0], { res: "ZZ", kind: "OUT" })])));
-    // 相談の入れもの（画面）：自分で書く質問・名前を伏せない・書きかけの文
+    // 相談の入れもの（画面）：自分で書く質問・名前を伏せない・書きかけの文・投手の質問（肩・ひじの注意が出る）
     ui.gid = null; ui.view = "players";
-    for (const cq of [{ q: "free", free: "", feel: "", hide: true }, { q: "grow", free: "", feel: "印象", hide: false }, { q: "free", free: "打順について", feel: "", hide: true }]) {
+    for (const cq of [{ q: "free", free: "", feel: "", hide: true }, { q: "grow", free: "", feel: "印象", hide: false }, { q: "free", free: "打順について", feel: "", hide: true }, { q: "pitch", free: "", feel: "", hide: true }]) {
       ui.pv = { team: "", pid: pids[0], edit: false, sq: "" }; ui.cq = Object.assign({ scope: "player", key: pids[0], edited: null }, cq); ui.cqMsg = "";
       out.boxes.push(consultHTML(pids[0])); }
     // 送る流れ：画面に描いてからボタンの処理を呼ぶ
