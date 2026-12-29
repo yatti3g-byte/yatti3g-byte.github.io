@@ -1,4 +1,4 @@
-# DugoutTools 共通仕様 v55（2026-12-30）
+# DugoutTools 共通仕様 v56（2026-12-30）
 
 リポジトリ `yatti3g-byte.github.io` の直下に置く。各アプリは直下のフォルダ（フォルダ名＝URLのパス。変えない）。アプリ固有の仕様と矛盾したらアプリ固有を優先し、その差分を §10 に書き足す。
 MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存データ・ファイル形式は壊さない（変えるときは移行処理を付ける）。
@@ -96,6 +96,16 @@ note 記事（使い方ページ・ポータルからリンクする。別タブ
 - 角丸：カード 12px、ボタン 10px、チップ 99px。本体の幅 max 540px（動画アプリは画面いっぱい可）、使い方ページ 640〜720px
 - PC でも本体の幅は上のまま。2列表示は、PC で使う理由があるアプリだけが決めて §10 に書く
 - 部品（クラス名）：`.btn`（min-height 48px、最低 44px）、`.btn.primary`（緑の地。1画面に1つが基本）、`.btn.danger`（赤の文字と枠）、`.chip`／`.chip.on`（選択中＝`--accent2` の地・`--accent` の枠・`inset 0 0 0 1px`）、`.card`（`--surface`＋1px `--line`）、`.banner`（`--wn`）、`#toast`（画面上部中央）
+- ポップアップ（MUST）：閉じ方を全アプリでそろえる。共通の部品は `shared/popup.v1.js`（`DTPopup.watch`）
+
+  | 種類 | 例 | 閉じ方 |
+  |---|---|---|
+  | 見る・選ぶ | 使い方、カード、画像、一覧 | ✕（右上、44px以上、`aria-label="閉じる"`）・外側・戻る・Esc のどれでも |
+  | 入力・確認 | 新しく作る、消す前の確認、入力欄のある画面 | 「やめる」（決めるボタンの横。決めるボタンと並ばない長い画面は右上の✕）・戻る・Esc。**外側では閉じない** |
+
+  - 戻る（Android の戻るボタン・iPhone のスワイプ）は、いちばん上のポップアップだけを閉じる。前のページや画面には移らない
+  - 閉じたら、開く前に押したボタンへフォーカスを戻す
+  - まだ入れていないアプリは §10 に書く
 - フォーカス：`:focus-visible{outline:3px solid var(--accent);outline-offset:2px}`
 - `prefers-reduced-motion` で動きを止める
 
@@ -186,6 +196,7 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.a
 - CoachSync の保存処理を `shared/storage.v1.js` に置きかえる（アプリを触るときに対応）
 - CoachSync 以外の日付・時刻の置きかえ（候補：ほかのアプリの現地日付計算）
 - BaseballDecode のカード本文は辞典としての文体（常体・長文）で、§9の「です・ます。短く」と差がある（触るときに少しずつ合わせる）
+- ポップアップの閉じ方を §4 にそろえる（`shared/popup.v1.js`）：TapScore・FormNote・ShotFind・BaseballDecode（PitchCount・TapScorebook・CoachSync は対応ずみ）
 
 ## 11. 未決（実装しない）
 - 画像のない共有用ページを作るか

@@ -124,6 +124,7 @@
     .cs-pre-head-min{width:56px;text-align:center}
     .cs-pre-head-del{width:44px}
     .cs-unit{font-size:14px;color:var(--ink);flex-shrink:0}
+    .cs-x{flex-shrink:0;width:44px;height:44px;border:0;border-radius:10px;background:transparent;font-size:18px;font-weight:700;cursor:pointer}
     .cs-del{min-width:44px;min-height:44px;border:1px solid var(--hit);color:var(--hit);background:var(--surface);border-radius:10px;font-weight:700;cursor:pointer;flex-shrink:0}
     .cs-gather{display:grid;grid-template-columns:1fr;gap:10px}
     .cs-gather-item label{display:block;font-size:13px;font-weight:800;color:var(--ink)}
@@ -636,7 +637,7 @@
   <datalist id="post-candidates"><option value="ベースランニング"></option><option value="クールダウン"></option><option value="グラウンド整備"></option></datalist>
 
   <!-- A4ブリーフィングシート プレビュー＆印刷モーダル -->
-  <div id="briefing-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
+  <div id="briefing-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm overflow-y-auto p-3 sm:p-6" role="dialog" aria-modal="true" aria-label="A4 1枚ブリーフィングシート プレビュー">
     <div id="briefing-sheet-container" class="max-w-4xl mx-auto">
       <!-- モーダル上部アクションバー（印刷時は非表示） -->
       <div class="no-print bg-surface text-ink border border-line rounded-t-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 shadow-lg">
@@ -652,9 +653,7 @@
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
             <span>印刷 / PDF保存</span>
           </button>
-          <button onclick="closeBriefingModal()" class="px-3 py-1.5 rounded-lg bg-paper hover:bg-line text-ink border border-line text-xs font-bold transition">
-            閉じる
-          </button>
+          <button type="button" onclick="closeBriefingModal()" aria-label="閉じる" class="cs-x text-muted hover:text-ink">✕</button>
         </div>
       </div>
 
@@ -676,7 +675,7 @@
     <div class="bg-surface rounded-2xl max-w-xl w-full p-4 shadow-2xl border border-line max-h-[92vh] flex flex-col">
       <div class="flex items-center justify-between border-b border-line pb-2 mb-2">
         <h3 id="ai-title" class="text-base font-extrabold text-ink">AIに練習計画を相談する</h3>
-        <button type="button" onclick="closeAiModal()" aria-label="閉じる" class="text-muted hover:text-ink font-bold text-lg px-2 min-w-[44px]">&times;</button>
+        <button type="button" onclick="closeAiModal()" aria-label="閉じる" class="cs-x text-muted hover:text-ink">✕</button>
       </div>
       <div class="cs-ai-body flex-1 overflow-y-auto">
         <p class="cs-ai-plan" id="ai-plan"></p>
@@ -705,7 +704,7 @@
     <div class="bg-surface rounded-2xl max-w-md w-full p-5 shadow-2xl border border-line max-h-[85vh] flex flex-col">
       <div class="flex items-center justify-between border-b border-line pb-3 mb-3">
         <h3 id="sample-title" class="text-base font-extrabold text-ink">サンプルを選ぶ</h3>
-        <button type="button" onclick="closeSampleModal()" aria-label="閉じる" class="text-muted hover:text-ink font-bold text-lg px-2 min-w-[44px]">&times;</button>
+        <button type="button" onclick="closeSampleModal()" aria-label="閉じる" class="cs-x text-muted hover:text-ink">✕</button>
       </div>
       <p class="text-xs text-muted mb-2">選ぶと、今の画面の内容がサンプルに置きかわります。中身はあとから自由に変えられます。</p>
       <ul id="sample-list" class="cs-sample-list flex-1 overflow-y-auto"></ul>
@@ -741,11 +740,11 @@
   </div>
 
   <!-- 保存履歴モーダル -->
-  <div id="saved-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="saved-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="保存済みの練習プラン・振り返り履歴">
     <div class="bg-surface rounded-2xl max-w-xl w-full p-5 shadow-2xl border border-line max-h-[85vh] flex flex-col">
       <div class="flex items-center justify-between border-b border-line pb-3 mb-3">
         <h3 class="text-base font-extrabold text-ink">保存済みの練習プラン・振り返り履歴</h3>
-        <button onclick="closeSavedPlansModal()" class="text-muted hover:text-ink font-bold text-lg px-2">&times;</button>
+        <button type="button" onclick="closeSavedPlansModal()" aria-label="閉じる" class="cs-x text-muted hover:text-ink">✕</button>
       </div>
       <div id="saved-plans-list" class="flex-1 overflow-y-auto space-y-2.5 pr-1">
         <!-- JSで生成 -->
@@ -754,6 +753,7 @@
   </div>
 
   <script src="/shared/datetime.v1.js"></script>
+  <script src="/shared/popup.v1.js"></script>
   <script>
     // =========================================================================
     // 1. 意図的練習ドリル図鑑データベース（段階1〜3＋コーチ基準＋選手声かけ）
@@ -3746,12 +3746,11 @@
     }
     window.addEventListener('resize', syncHeadHeight);
 
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && !document.getElementById('confirm-modal').classList.contains('hidden')) closeConfirm(false);
-      else if (e.key === 'Escape' && !document.getElementById('sample-modal').classList.contains('hidden')) closeSampleModal();
-      else if (e.key === 'Escape' && !document.getElementById('bd-modal').classList.contains('hidden')) closeBdModal();
-      else if (e.key === 'Escape' && !document.getElementById('ai-modal').classList.contains('hidden')) closeAiModal();
-    });
+    // 閉じ方（戻る・Esc・外側）は shared/popup.v1.js。入力や確認の画面は、外側を押しても閉じない
+    if (window.DTPopup) [
+      ['briefing-modal', closeBriefingModal, true], ['sample-modal', closeSampleModal, true], ['saved-modal', closeSavedPlansModal, true],
+      ['ai-modal', closeAiModal, false], ['bd-modal', closeBdModal, false], ['confirm-modal', () => closeConfirm(false), false],
+    ].forEach(x => DTPopup.watch(document.getElementById(x[0]), { close: x[1], outside: x[2] }));
     function closeConfirm(run) {
       document.getElementById('confirm-modal').classList.add('hidden');
       const act = confirmAction;

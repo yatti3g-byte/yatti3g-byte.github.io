@@ -112,6 +112,9 @@ function close(server) {
   return new Promise(resolve => server.close(resolve));
 }
 
+// ポップアップを閉じると、shared/popup.v1.js が足した履歴を1つ戻す。戻り終わる前に次のページを開くと、その移動が取り消されるので待つ
+const historySettled = page => page.waitForFunction(() => !(history.state && history.state.dtPopup));
+
 async function snapshot(page) {
   const board = await page.locator(".plist").innerText();
   await page.locator('[data-act="shareBoard"]').click();
@@ -144,6 +147,7 @@ async function runCase(page, url, fixture, epoch) {
   await page.locator('#sheet [data-act="yes"]').click();
   const gameSummary = await page.locator("#sheet textarea").inputValue();
   await page.locator('#sheet [data-act="close"]').click();
+  await historySettled(page);
   return { days, gameSummary };
 }
 
