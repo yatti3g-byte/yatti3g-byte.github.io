@@ -41,7 +41,7 @@
      - GrammarScout（まちがい探し）— 英文の中のまちがいを1つ見つけて、正しく直すパズル — `/ThinkTrace/scout/`
    - **学習・記録**
      - GeoDrill（地理）— 地図で覚える中学の世界地理 — `/GeoDrill/`
-     - LinkChain（6教科）— 中学の6教科をつながりで覚える一問一答 — `/LinkChain/`
+     - LinkChain（社・理・国・英）— 中学の社会・理科・国語・英語をつながりで覚える一問一答 — `/LinkChain/`
      - TapRhythm（習慣）— 習慣の記録 — `/TapRhythm/`
    - **ちょっと遊べるもの**
      - そのお金、使い切れ（ゲーム）— 巨額のお金を使い切る買い物ゲーム — `/tsukaikire/`

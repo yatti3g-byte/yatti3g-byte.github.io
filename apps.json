@@ -201,7 +201,7 @@
     {
       "id": "linkchain",
       "name": "LinkChain",
-      "tagline": "中学の6教科をつながりで覚える一問一答",
+      "tagline": "中学の社会・理科・国語・英語をつながりで覚える一問一答",
       "url": {"ja": "/LinkChain/"},
       "category": "learn",
       "series": null,
