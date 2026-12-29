@@ -147,6 +147,7 @@ note 記事（使い方ページ・ポータルからリンクする。別タブ
 - AI相談：アプリは質問文（と画像）を作るだけ。流れ＝文を表示（編集可）→ ボタン「質問文をコピーして、AIアプリに送る」→ クリップボードにコピー＋`navigator.share`（画像があれば files 付き）。共有できない端末はコピーと案内だけ。共有・コピーは shared/share.v1.js（DTShare）を使う
   - 選手の名前を伏せる選択肢を付ける（初期値オン）
   - 体に関わる相談には必ず添える：「肩やひじに痛み・違和感がある選手は、AIに相談せず、投げさせないでください。」（アプリに合わせて言い換え可）
+    - 英語版：「Players with shoulder or elbow pain or discomfort should not consult AI or throw.」　スペイン語版：「Los jugadores con dolor o molestias en el hombro o el codo no deben consultar a la IA ni lanzar.」（FormNote の英語版・スペイン語版と同じ形。アプリに合わせて言い換え可）
   - 計算できる数字（上限・残り球数など）はアプリが計算して渡し、AIに計算させない
 - 共有する画像：下に帯（地 #14201c、マーク、`{App}で記録 · DugoutTools`、URL、QRコード）。参考実装：FormNote の `withCredit()` と `qrMatrix()`
 - 記録の共有文（LINEなど）の最後の行：`（{App}で記録 · DugoutTools）`。URLは入れない。どのルール・形式で記録したかを添えるときは、前に ` · ` でつないでよい（PitchCount：`（学童のルール · PitchCountで記録 · DugoutTools）`、自分で決めた上限は `（自分で決めた上限 · PitchCountで記録 · DugoutTools）`）

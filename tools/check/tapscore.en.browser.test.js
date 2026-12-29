@@ -4,10 +4,11 @@
 // - 経過の文から打席の種類（三振・四死球・四球・犠打・振り逃げ）を見分けた結果が、日本語版と同じ（KIND_RE と kindText が文と合っている）
 // - 成績表のマスは番号式（G6・F8・1B7・DP6・SAC1・SF9・E6・FC）、空振り三振 K・見逃し三振 ꓘ・振り逃げ K-D3・四球 BB・死球 HBP
 // - 回・日付・守備位置・名前のない選手の書き方
-// あわせて、画面の文言（data/en/ui.js。段階4c）を確かめる。
-// - 英語の表に、日本語の表の key（AI相談の文 cq.* を除く）がすべてあり、ほかの key はない。{name} の印とHTMLのタグが日本語と同じ。日本語の字がない
-// - 英語版の画面（ホーム・見本の試合の各タブ・選手カルテ・選手のページ・名簿・いくつかのシート・すべてのチュートリアル）に、
-//   日本語の字が出ない（AI相談の部分 .consult は段階4d まで日本語なので除く）。見本の選手名・チーム名は英語
+// あわせて、画面の文言（data/en/ui.js。段階4c・4d）を確かめる。
+// - 英語の表に、日本語の表の key がすべてあり、ほかの key はない。{name} の印とHTMLのタグが日本語と同じ。日本語の字がない
+// - 英語版の画面（ホーム・見本の試合の各タブ・選手カルテ・選手のページ・名簿・いくつかのシート・すべてのチュートリアル。AI相談の部分も含む）に、
+//   日本語の字が出ない。見本の選手名・チーム名は英語
+// - AI相談の文（選手・試合・チーム × 質問すべて × 名前を伏せる／伏せない × 前提あり）に、日本語の字と、埋まっていない {name} の印がない
 // 英語版の入口はまだないので（段階4e で出す）、日本語の入口の lang を en にし、data/en/engine.js・ui.js を読ませたページで開く。
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -136,8 +137,8 @@ test("TapScore 英語版の画面の文言（data/en/ui.js）", { timeout: 24000
     // 表：key・{name} の印・タグ・日本語の字
     const table = await en.evaluate(() => ({ lang: UI_LANG, ja: UI_STRINGS.ja, en: UI_STRINGS.en }));
     assert.equal(table.lang, "en");
-    const want = Object.keys(table.ja).filter(k => !k.startsWith("cq.")).sort();
-    assert.deepEqual(Object.keys(table.en).sort(), want, "英語の表の key（AI相談の文を除く）");
+    const want = Object.keys(table.ja).sort();
+    assert.deepEqual(Object.keys(table.en).sort(), want, "英語の表の key");
     const vars = t => [...new Set(String(t).match(/\{\w+\}/g) || [])].sort().join(",");
     const tags = t => (String(t).match(/<\/?\w+>/g) || []).join("");
     for (const k of want) {
@@ -153,7 +154,7 @@ test("TapScore 英語版の画面の文言（data/en/ui.js）", { timeout: 24000
       const grab = where => {
         ["main", "sheet", "tour"].forEach(id => {
           const el = document.getElementById(id); if (!el) return;
-          const c = el.cloneNode(true); c.querySelectorAll(".consult").forEach(x => x.remove());
+          const c = el.cloneNode(true);
           const t = (c.textContent || "") + " " + [...c.querySelectorAll("[aria-label],[placeholder],[title],[alt]")].map(x => ["aria-label", "placeholder", "title", "alt"].map(a => x.getAttribute(a) || "").join(" ")).join(" ");
           const m = t.replace(/\s+/g, " ").match(new RegExp(".{0,20}" + jp.source + "+.{0,20}", "g"));
           if (m) out.push(where + "#" + id + "：" + m.slice(0, 3).join(" ／ "));
@@ -184,13 +185,25 @@ test("TapScore 英語版の画面の文言（data/en/ui.js）", { timeout: 24000
           if (ui.tour != null) tourEnd();
         }
         out.push("names:" + [...new Set(Object.values(games).filter(g => g.sample).flatMap(g => g.teams))].sort().join(","));
+        // AI相談の文
+        const texts = [];
+        for (const pid of pids) for (const q of CQ.map(x => x.k)) for (const hide of [true, false]) texts.push(["選手 " + q, consultText(pid, { q, free: q === "free" ? "My question" : "", hide, feel: "Looks tense at the plate" })]);
+        for (const id of ids) for (const q of GQ.map(x => x.k)) for (const hide of [true, false]) texts.push(["試合 " + q, gameConsultText(id, { q, free: q === "free" ? "My question" : "", hide, feel: "Looked tired late" })]);
+        const teams = []; CLUBS.forEach(c => c.teams.forEach(t => teams.push(t.id)));
+        for (const tid of teams) for (const q of TQ.map(x => x.k)) for (const hide of [true, false]) texts.push(["チーム " + q, teamConsultText(tid, { q, free: q === "free" ? "My question" : "", hide, feel: "" })]);
+        texts.forEach(([where, t]) => {
+          const m = t.match(new RegExp(".{0,30}" + jp.source + "+.{0,30}", "g")); if (m) out.push("相談文 " + where + "：" + m.slice(0, 2).join(" ／ "));
+          const v = t.match(/\{\w+\}/g); if (v) out.push("相談文 " + where + "：埋まっていない印 " + v.join(","));
+        });
+        out.push("texts:" + texts.length);
       } finally { toast = realToast; }
       return { out, missing: window.TS_UI_MISSING_STRINGS.slice() };
     });
     const names = seen.out.find(x => x.startsWith("names:"));
     assert.equal(names, "names:Sample Bears,Sample Eagles,Sample Hawks,Sample Lions", "英語版の見本のチーム名");
-    assert.deepEqual(seen.out.filter(x => !x.startsWith("names:")), [], "英語版の画面に日本語の字が出ない");
-    assert.deepEqual(seen.missing.filter(k => !k.startsWith("cq.")), [], "AI相談の文のほかに、英語の表にない key がない");
+    assert.ok(+seen.out.find(x => x.startsWith("texts:")).slice(6) > 50, "AI相談の文をいくつも作った");
+    assert.deepEqual(seen.out.filter(x => !x.startsWith("names:") && !x.startsWith("texts:")), [], "英語版の画面とAI相談の文に日本語の字が出ない");
+    assert.deepEqual(seen.missing, [], "英語の表にない key がない");
     assert.deepEqual(errors, []);
     await context.close();
   } finally {
