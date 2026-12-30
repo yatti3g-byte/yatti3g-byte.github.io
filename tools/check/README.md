@@ -77,3 +77,4 @@ npm run check -- --no-pages           # コードの確認だけ（ブラウザ�
 - `allow`：`check`（確認の種類）と、`page`（ページのパス）／`file`（ファイル）／`view`（表示）／`match`（メッセージに含まれる文字）で、当てはまる失敗・警告を除く。
   - `check` の値：`console`・`overflow`・`links`・`head`・`footer`・`contrast`・`storage-run`（実行時の保存キー）・`tap`・`integrity`・`tracking`・`iso-date`・`storage-key`・`try`
 - `contrastExclude`：コントラストを測らない部品（CSS セレクタ）。§4 の例外だけを書く。
+
