@@ -7,6 +7,7 @@
  *   <div id="dt-series"></div>
  *   <script src="/shared/series.js" defer></script>
  * フッター1行目に版を出すときは、div に data-version="0.27" のように付ける。
+ * 更新日を出すときは、data-updated="2026-12-30" のように付ける（アプリの本体のページ。直し忘れは tools/check/check-updated.mjs が止める）。
  * 出すもの：一覧の欄（見出し・紹介文・カード）＋フッター（{App} X.Y · DugoutTools（専用ページへのリンク）／紹介ボタン／応援の一文とリンク）。
  * 応援リンクは1ページに1つ（ここで出す）。ページに独自の応援欄を作らない。
  * data-parts="foot" を付けると、一覧の欄を出さず、フッターだけを出す
@@ -66,21 +67,21 @@
   var SITE = 'https://yatti3g-byte.github.io';
   var SERIES_PATH = '/DugoutTools/';   // シリーズの専用ページ（PORTAL.md §7）
   var TEXT = {
-    ja: { title: 'DugoutToolsのアプリ', lead: '少年野球・中学野球の現場で使える、無料・登録なしの道具', only: '',
+    ja: { updated: '更新日', title: 'DugoutToolsのアプリ', lead: '少年野球・中学野球の現場で使える、無料・登録なしの道具', only: '',
           ask: 'DugoutToolsは無料・広告なしで、個人で作っています。役に立ったら応援をお願いします（任意です）。',
           support: '☕ DugoutToolsを応援する',
           share: '📣 このアプリを紹介する', shareSeries: '📣 DugoutToolsを紹介する',
           pitch: '無料・登録なしで、ブラウザで使えます。', sep: '：', end: '。',
           copied: 'コピーしました。LINEなどに貼り付けて送れます。',
           copyFail: 'コピーできませんでした。下の文を長押ししてコピーしてください。' },
-    en: { title: 'DugoutTools apps', lead: 'Free baseball tools for the dugout. No sign-up.', only: ' (Japanese only)',
+    en: { updated: 'Updated', title: 'DugoutTools apps', lead: 'Free baseball tools for the dugout. No sign-up.', only: ' (Japanese only)',
           ask: 'DugoutTools is free, ad-free, and made by one person. If it helps, please consider supporting it (optional).',
           support: '☕ Support DugoutTools',
           share: '📣 Share this app', shareSeries: '📣 Share DugoutTools',
           pitch: 'Free, no sign-up, runs in your browser.', sep: ': ', end: '. ',
           copied: 'Copied. You can paste it into any message.',
           copyFail: 'Could not copy. Please copy the text below.' },
-    es: { title: 'Apps de DugoutTools', lead: 'Herramientas de béisbol gratis, sin registro.', only: ' (solo en japonés)',
+    es: { updated: 'Actualizado', title: 'Apps de DugoutTools', lead: 'Herramientas de béisbol gratis, sin registro.', only: ' (solo en japonés)',
           ask: 'DugoutTools es gratis, sin anuncios y lo hace una sola persona. Si te sirve, puedes apoyarlo (es opcional).',
           support: '☕ Apoya a DugoutTools',
           share: '📣 Compartir esta app', shareSeries: '📣 Compartir DugoutTools',
@@ -236,10 +237,12 @@
     var first = me ? esc(me.name) + (ver ? ' ' + esc(ver) : '') + ' · <a class="dt-home" href="' + SERIES_PATH + '" hreflang="ja" target="_blank" rel="noopener">DugoutTools</a>' + esc(T.only) : 'DugoutTools';
     var share = '<div class="dt-share"><button type="button" data-dt-share>' + esc(shareInfo(el).label) + '</button>' +
                 '<p class="dt-share-msg" role="status" aria-live="polite"></p></div>';
+    var day = el.getAttribute('data-updated') || '';
+    var updated = /^\d{4}-\d{2}-\d{2}$/.test(day) ? '<p class="dt-updated">' + esc(T.updated) + ' <time datetime="' + day + '">' + day + '</time></p>' : '';
     var support = '<p class="dt-support">' + esc(T.ask) + ' <a href="' + SUPPORT_URL + '" target="_blank" rel="noopener">' + esc(T.support) + '</a></p>';
 
     if (el.getAttribute('data-parts') === 'foot') {
-      return '<div class="dt-foot"><p>' + first + '</p>' + share + support + '</div>';
+      return '<div class="dt-foot"><p>' + first + '</p>' + updated + share + support + '</div>';
     }
 
     return '<section class="dt-list-wrap" aria-label="' + esc(T.title) + '">' +
@@ -249,6 +252,7 @@
       '</section>' +
       '<div class="dt-foot">' +
         '<p>' + first + '</p>' +
+        updated +
         share +
         support +
       '</div>';

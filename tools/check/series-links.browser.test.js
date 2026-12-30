@@ -8,6 +8,7 @@ import { startServer } from "./server.mjs";
 
 const ROOT = new URL("../../", import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1");
 const { apps } = JSON.parse(readFileSync(ROOT + "apps.json", "utf8"));
+const UPDATED = { ja: "更新日", en: "Updated", es: "Actualizado" };
 const ONLY = { ja: "", en: " (Japanese only)", es: " (solo en japonés)" };
 
 test("一方通行のページがない", async () => {
@@ -26,6 +27,10 @@ test("一方通行のページがない", async () => {
         await page.goto(origin + path);
         const link = page.locator("#dt-series .dt-foot a.dt-home");
         await link.waitFor({ state: "attached" });
+        if (path === url) { // 本体のページには、その言語で更新日が出る
+          const day = await page.locator("#dt-series").getAttribute("data-updated");
+          assert.equal(await page.locator("#dt-series .dt-updated").textContent(), `${UPDATED[lang]} ${day}`, path);
+        }
         assert.equal(await link.count(), 1, path);
         const got = await link.evaluate(a => ({ href: a.getAttribute("href"), target: a.target, rel: a.rel, line: a.parentElement.textContent, h: a.getBoundingClientRect().height }));
         assert.equal(got.href, "/DugoutTools/", path);

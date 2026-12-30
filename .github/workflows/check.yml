@@ -53,6 +53,9 @@ jobs:
       - run: npm ci
       - name: コードと台帳の確認
         run: npm run check -- --no-pages
+      - name: 画面を変えたら更新日を直しているか
+        if: github.event_name == 'pull_request'
+        run: node check-updated.mjs "${{ github.event.pull_request.base.sha }}"
       - name: 台帳のテスト
         run: node --test apps.test.js run-tests.test.js
 

@@ -10,6 +10,7 @@ import http from "node:http";
 import { test } from "node:test";
 import { chromium } from "playwright";
 import { startServer } from "./server.mjs";
+import { dropUpdated } from "./updated-date.mjs";
 
 const ROOT = new URL("../../", import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1");
 const NOW = new Date("2026-05-03T03:00:00Z"); // 日本時間 2026-05-03（日）12:00
@@ -324,7 +325,7 @@ test("PitchCount の日本語版の画面が、main の版と同じ", { timeout:
       let [expected, actual] = await Promise.all([capture(before, baselineUrl, data), capture(after, currentUrl, data)]);
       if (!littleComparable) [expected, actual] = await Promise.all([maskLittle(before, expected), maskLittle(after, actual)]);
       if (!footComparable) for (const x of [expected, actual]) { x.share = dropLastLine(x.share); x.game = dropLastLine(x.game); }
-      assert.deepEqual(actual, expected, `PitchCount の画面が変わった（rule=${rule || "なし"} cls=${cls || "なし"}）`);
+      assert.deepEqual(dropUpdated(actual), dropUpdated(expected), `PitchCount の画面が変わった（rule=${rule || "なし"} cls=${cls || "なし"}）`);
       assert.deepEqual(await after.evaluate(() => window.PC_UI_MISSING_STRINGS || []), [], "画面の文言の表に欠けた key がある");
       assert.deepEqual(await after.evaluate(ruleTextProblems), [], "ルールの表示の文（RULE_TEXT）に欠けがある");
       await before.close();
@@ -344,7 +345,7 @@ test("PitchCount の日本語版の画面が、main の版と同じ", { timeout:
       const data = { v: 1, rule, custom: { day: "", two: "", week: "" }, players: [], outings: [], live: null };
       let [expected, actual] = await Promise.all([captureTour(before, baselineUrl, data), captureTour(after, currentUrl, data)]);
       if (!littleComparable) [expected, actual] = await Promise.all([maskLittle(before, expected), maskLittle(after, actual)]);
-      assert.deepEqual(actual, expected, `投手のいない画面かチュートリアルが変わった（rule=${rule}）`);
+      assert.deepEqual(dropUpdated(actual), dropUpdated(expected), `投手のいない画面かチュートリアルが変わった（rule=${rule}）`);
       assert.deepEqual(await after.evaluate(() => window.PC_UI_MISSING_STRINGS || []), [], "画面の文言の表に欠けた key がある");
       await before.close();
       await after.close();
