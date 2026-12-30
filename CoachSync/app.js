@@ -3100,11 +3100,13 @@
       }
       return text;
     }
-    // 名前を伏せる。英語・スペイン語は語の途中を伏せない（「Sam」で「same」を壊さない）
+    // 名前を伏せる。英語・スペイン語は、ラテン文字の語の途中を伏せない（「Sam」で「same」を壊さない）。
+    // 境目はラテン文字と数字だけで見るので、日本語の名前（「山田くん」の「山田」など）は前と同じく伏せる
     function maskName(text, name, rep) {
       if (!MP.word) return text.split(name).join(rep);
       const esc = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      return text.replace(new RegExp('(?<![\\p{L}\\p{N}])' + esc + '(?![\\p{L}\\p{N}])', 'gu'), () => rep);
+      const W = '[\\p{Script=Latin}\\p{M}\\p{N}]';
+      return text.replace(new RegExp('(?<!' + W + ')' + esc + '(?!' + W + ')', 'gu'), () => rep);
     }
     function buildAiQuestion() {
       const v = aiInputs();

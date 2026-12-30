@@ -5,7 +5,7 @@
 // - 数（球数・本数・距離・秒・分など）：日本語の文の量の数が、英語の文にもある（訳で球数の上限などを落とさない）
 // - 「高学年向け」の段階に、年齢の印（[Ages 9+]）がある。ほかの段階にはない
 // - 見本6つ：英語の班分けメンバーの人数が読めて、名前を伏せると、メンバー名・コーチ名が AI相談の文に出ない
-// - 名前を伏せるとき、語の途中は伏せない（「Sam」で「same」を壊さない）
+// - 名前を伏せるとき、ラテン文字の語の途中は伏せない（「Sam」で「same」を壊さない）。日本語の名前（「山田くん」の「山田」）は伏せる
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { chromium } from "playwright";
@@ -78,7 +78,8 @@ test("CoachSync の英語のドリル図鑑と見本の文", { timeout: 3 * 60 *
         closeAiModal();
         out[id] = { counts: memberCounts(appState.groupMembers), names, masked, plain };
       }
-      out.word = [maskName("Sam is the same as Sam.", "Sam", "(N)"), maskName("Coach Lee and Leela", "Lee", "(C)")];
+      out.word = [maskName("Sam is the same as Sam.", "Sam", "(N)"), maskName("Coach Lee and Leela", "Lee", "(C)"),
+        maskName("山田くんとJosé、Joséphine", "山田", "(N)"), maskName("José y Joséphine", "José", "(N)")];
       return out;
     });
     for (const [id, s] of Object.entries(samples)) {
@@ -93,7 +94,8 @@ test("CoachSync の英語のドリル図鑑と見本の文", { timeout: 3 * 60 *
       // 見出し（Group A など）は残る
       assert.match(s.masked, /Group A|Battery group/, id + "：班の見出しは残る");
     }
-    assert.deepEqual(samples.word, ["(N) is the same as (N).", "Coach (C) and Leela"]);
+    // 日本語の名前は、前後が日本語の字でも伏せる。アクセントのある字（é）も語の一部として見る
+    assert.deepEqual(samples.word, ["(N) is the same as (N).", "Coach (C) and Leela", "(N)くんとJosé、Joséphine", "(N) y Joséphine"]);
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();
