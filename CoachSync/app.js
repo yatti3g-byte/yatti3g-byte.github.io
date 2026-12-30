@@ -571,8 +571,8 @@
     //   countOnly：人数だけの字（「4名」など。名前として数えない）。coachTitle：コーチ名から外す呼び名（「〇〇コーチ」の「コーチ」など）
     const MEMBER_PARSE = {
       ja: { groupHead: /^[A-Za-zＡ-Ｚ0-9０-９一-龠ぁ-んァ-ヶー]{0,8}[班組級]$/, groupWord: /[班組級]$/, countOnly: /^[0-9０-９]+名?$/, coachTitle: /\s*(コーチ|監督|さん|先生)$/ },
-      en: { groupHead: /^(?:(?:group|team|squad|level|station)\s*[A-Za-z0-9]{0,3}|[A-Za-z0-9-]{1,12}\s+(?:group|team|squad|level))$/i, groupWord: /\b(?:group|team|squad|level|station)\b/i, countOnly: /^[0-9]+(?:\s*(?:players?|kids?))?$/i, coachTitle: /^(?:coach|mr\.?|ms\.?|mrs\.?)\s+|\s+coach$/i },
-      es: { groupHead: /^(?:(?:grupo|equipo|nivel|estación)\s*[A-Za-z0-9]{0,3}|(?:grupo|equipo|nivel)\s+[A-Za-zÁÉÍÓÚáéíóúñ0-9-]{1,12})$/i, groupWord: /\b(?:grupo|equipo|nivel|estación)\b/i, countOnly: /^[0-9]+(?:\s*(?:jugador(?:es|as?)?|niñ[oa]s?))?$/i, coachTitle: /^(?:coach|entrenador(?:a)?|profe(?:sor(?:a)?)?|sr\.?|sra\.?)\s+|\s+coach$/i }
+      en: { groupHead: /^(?:(?:group|team|squad|level|station)\s*[A-Za-z0-9]{0,3}|[A-Za-z0-9-]{1,12}\s+(?:group|team|squad|level))$/i, groupWord: /\b(?:group|team|squad|level|station)\b/i, countOnly: /^[0-9]+(?:\s*(?:players?|kids?))?$/i, word: true, coachTitle: /^(?:coach|mr\.?|ms\.?|mrs\.?)\s+|\s+coach$/i },
+      es: { groupHead: /^(?:(?:grupo|equipo|nivel|estación)\s*[A-Za-z0-9]{0,3}|(?:grupo|equipo|nivel)\s+[A-Za-zÁÉÍÓÚáéíóúñ0-9-]{1,12})$/i, groupWord: /\b(?:grupo|equipo|nivel|estación)\b/i, countOnly: /^[0-9]+(?:\s*(?:jugador(?:es|as?)?|niñ[oa]s?))?$/i, word: true, coachTitle: /^(?:coach|entrenador(?:a)?|profe(?:sor(?:a)?)?|sr\.?|sra\.?)\s+|\s+coach$/i }
     };
     const MP = MEMBER_PARSE[LANG_ENTRY.parse] || MEMBER_PARSE.ja;
     // 保存日時の表示（その言語の形）
@@ -3095,10 +3095,18 @@
       let text = L.join('\n');
       if (mask) {
         // ほかの欄（テーマ・メニュー名など）に名前が書かれていても残さない
-        names.coaches.forEach(c => { text = text.split(c).join(coachAlias[c]); const base = c.replace(MP.coachTitle, '').trim(); if (base.length >= 2 && base !== c) text = text.split(base).join(coachAlias[c]); });
-        names.members.sort((a, b) => b.length - a.length).forEach(n => { if (n.length >= 2) text = text.split(n).join(ut('buildAiPlanText.53')); });
+        names.coaches.forEach(c => { text = maskName(text, c, coachAlias[c]); const base = c.replace(MP.coachTitle, '').trim(); if (base.length >= 2 && base !== c) text = maskName(text, base, coachAlias[c]); });
+        names.members.sort((a, b) => b.length - a.length).forEach(n => { if (n.length >= 2) text = maskName(text, n, ut('buildAiPlanText.53')); });
       }
       return text;
+    }
+    // 名前を伏せる。英語・スペイン語は、ラテン文字の語の途中を伏せない（「Sam」で「same」を壊さない）。
+    // 境目はラテン文字と数字だけで見るので、日本語の名前（「山田くん」の「山田」など）は前と同じく伏せる
+    function maskName(text, name, rep) {
+      if (!MP.word) return text.split(name).join(rep);
+      const esc = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const W = '[\\p{Script=Latin}\\p{M}\\p{N}]';
+      return text.replace(new RegExp('(?<!' + W + ')' + esc + '(?!' + W + ')', 'gu'), () => rep);
     }
     function buildAiQuestion() {
       const v = aiInputs();

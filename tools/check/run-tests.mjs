@@ -29,6 +29,7 @@ const BROWSER = {
   "bd-coachsync.browser.test.js": 46,
   "coachsync.i18n.browser.test.js": 10,
   "coachsync.lang.browser.test.js": 5,
+  "coachsync.en.text.browser.test.js": 5,
   "pitchcount.i18n.browser.test.js": 44,
   "baseballdecode-ui.browser.test.js": 26,
   "series-share.browser.test.js": 25,
