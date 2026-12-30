@@ -58,7 +58,8 @@ async function capture(page, url) {
     const wait = () => new Promise(r => setTimeout(r, 30));
     // 画面の HTML（段階1で <script> と <style> を別のファイルに移したので、それらを外して比べる。
     // 知らせ（トースト）は消えるまでの時間で残ったり消えたりするので外す）
-    const bodyHtml = () => { const c = document.body.cloneNode(true); c.querySelectorAll("script, style, #toast-container > *").forEach(x => x.remove()); return c.innerHTML.replace(/\n\s*\n/g, "\n"); };
+    // 段階3a で付けた文の key の印（data-i18n・data-i18n-attr）も外して比べる
+    const bodyHtml = () => { const c = document.body.cloneNode(true); c.querySelectorAll("script, style, #toast-container > *").forEach(x => x.remove()); c.querySelectorAll("[data-i18n], [data-i18n-attr]").forEach(x => { x.removeAttribute("data-i18n"); x.removeAttribute("data-i18n-attr"); }); return c.innerHTML.replace(/ data-i18n(?:-attr)?="[^"]*"/g, "").replace(/\n\s*\n/g, "\n"); };
     const out = { start: document.body.innerText, cases: {} };
     let copied = null;
     window.copyTextFallback = text => { copied = text; };
@@ -139,7 +140,8 @@ test("CoachSync の日本語版が、main の版と同じ", { timeout: 5 * 60 * 
     // 段階2：全体テーマの見本のボタンは、文ではなく key（CS_TEXT の themes）を渡すようにした
     const THEME_KEY = { "スピードの中で正確に処理する（捕ってから1・2のリズム）": "speed", "一歩目の反応を早くし、仲間へ具体的な声を届ける": "firstStep", "失敗を恐れず「攻めの姿勢（前への一歩）」を徹底する": "attack" };
     const fixTheme = html => html.replace(/setThemePreset\('([^']*)'\)/g, (m, t) => `setThemePreset('${THEME_KEY[t] || t}')`);
-    const fix = html => fixTheme(html).replace(/'◎ 狙い通り達成'|"◎ 狙い通り達成"|'○ 概ね良好'|"○ 概ね良好"|'△ 要継続反復'|"△ 要継続反復"/g, m => m[0] + OLD_RATING[m.slice(1, -1)] + m[0]).replace(/<!-- 評価：[^>]*-->/g, "");
+    const fix = html => fixTheme(html).replace(/'◎ 狙い通り達成'|"◎ 狙い通り達成"|'○ 概ね良好'|"○ 概ね良好"|'△ 要継続反復'|"△ 要継続反復"/g, m => m[0] + OLD_RATING[m.slice(1, -1)] + m[0]).replace(/<!-- 評価：[^>]*-->/g, "").replace(/ data-i18n(?:-attr)?="[^"]*"/g, "");
+    // ↑ 段階3a の文の key の印は、場所の図を写した A4シートなどにも入るので、どこでも外して比べる
     const strip = o => typeof o === "string" ? fix(o) : o && typeof o === "object" ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, strip(v)])) : o;
     delete before.saved; delete after.saved;
     const b2 = dropUpdated(strip(before)), a2 = dropUpdated(strip(after)); // 更新日は、アプリを変えるたびに変わる
@@ -234,6 +236,47 @@ test("CoachSync：ドリル図鑑と見本の文が表（CS_TEXT）からそろ�
     assert.equal(r.drills, 18, "ドリル図鑑は18種類");
     assert.deepEqual(r.cats, ["守備", "打撃", "送球・捕球", "走塁・反応", "バッテリー"]);
     assert.deepEqual(r.themes, ["スピードの中で正確に処理する（捕ってから1・2のリズム）", "一歩目の反応を早くし、仲間へ具体的な声を届ける", "失敗を恐れず「攻めの姿勢（前への一歩）」を徹底する"]);
+    assert.deepEqual(errors, []);
+    await context.close();
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});
+
+// 段階3a：入口の HTML の日本語の文と属性に、すべて表の key が付いている。表の欠けがない
+test("CoachSync：入口の HTML の文がすべて表（UI_STRINGS）から出る", { timeout: 2 * 60 * 1000 }, async () => {
+  const server = await startServer(ROOT);
+  const url = `http://127.0.0.1:${server.address().port}/CoachSync/`;
+  const browser = await chromium.launch();
+  try {
+    const { context, page, errors } = await newPage(browser);
+    await page.goto(url);
+    await page.waitForFunction(() => typeof applySample === "function");
+    const r = await page.evaluate(async () => {
+      const JP = /[\u3040-\u30ff\u3400-\u9fff]/, out = [];
+      const src = await (await fetch(location.pathname)).text();
+      const doc = new DOMParser().parseFromString(src, "text/html");
+      doc.querySelectorAll("script, style, title").forEach(x => x.remove());
+      // 文：日本語の文の数と、data-i18n の key の数が合う
+      const walk = doc.createTreeWalker(doc.body, NodeFilter.SHOW_ELEMENT);
+      for (let el = walk.currentNode; el; el = walk.nextNode()) {
+        const n = [...el.childNodes].filter(x => x.nodeType === 3 && JP.test(x.nodeValue)).length;
+        const keys = (el.getAttribute("data-i18n") || "").split(" ").filter(Boolean);
+        if (n !== keys.length) out.push(`文の key の数が合わない：<${el.tagName.toLowerCase()} id=${el.id}> 文${n}・key${keys.length}`);
+        keys.forEach(k => { if (!(k in UI_STRINGS.ja)) out.push("表にない key：" + k); });
+        const ak = new Map((el.getAttribute("data-i18n-attr") || "").split(";").filter(Boolean).map(x => [x.slice(0, x.indexOf(":")), x.slice(x.indexOf(":") + 1)]));
+        for (const a of el.attributes) {
+          if (/^on|^data-i18n/.test(a.name) || !JP.test(a.value)) continue;
+          if (!ak.has(a.name)) out.push(`属性に key がない：<${el.tagName.toLowerCase()} id=${el.id}> ${a.name}`);
+          else if (UI_STRINGS.ja[ak.get(a.name)] !== a.value) out.push(`属性の文が表と違う：${a.name}`);
+        }
+      }
+      return { out, missing: window.CS_UI_MISSING_STRINGS.slice(), keys: Object.keys(UI_STRINGS.ja).length };
+    });
+    assert.deepEqual(r.out, []);
+    assert.deepEqual(r.missing, [], "表にない key を使った");
+    assert.ok(r.keys > 150, "表の項目の数");
     assert.deepEqual(errors, []);
     await context.close();
   } finally {
