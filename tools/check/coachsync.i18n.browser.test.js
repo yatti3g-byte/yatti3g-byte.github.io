@@ -4,7 +4,9 @@
 // 保存したプランの中身を並べ比べる。
 // main の版のサーバーは、CoachSync/ の中のファイル（入口・app.css・app.js、のちの言語別データ）を
 // すべて main の版から出す（今の版の app.js を読んでしまわないように）。
-// 意図した変更：段階1で、練習の評価を固定の値（hit・good・again）で保存するようにした（前は表示の文）。保存の比べ方で読みかえる。
+// 意図した変更：
+// - 段階1で、練習の評価を固定の値（hit・good・again）で保存するようにした（前は表示の文）。保存の比べ方で読みかえる。
+// - 段階2で、全体テーマの見本のボタンが、文ではなく key（speed・firstStep・attack）を渡すようにした。画面の比べ方で読みかえる。
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import http from "node:http";
@@ -66,6 +68,11 @@ async function capture(page, url) {
         applySample(id, true);
         await wait();
         if (layout !== "rotation") { setLayout(layout); await wait(); }
+        // 標準の見本では、班・組を4つにした画面も見る（4つ目の班・組の名前とコーチ名）
+        if (id === "standard") {
+          const sel = document.getElementById(layout === "rotation" ? "station-count" : "group-count");
+          sel.value = "4"; sel.dispatchEvent(new Event("change")); await wait();
+        }
         const c = {};
         c.screen = bodyHtml();
         openBriefingModal(); await wait();
@@ -129,7 +136,10 @@ test("CoachSync の日本語版が、main の版と同じ", { timeout: 5 * 60 * 
     beforeSaved.forEach(p => { if (p.rating) p.rating = OLD_RATING[p.rating] ?? p.rating; });
     assert.deepEqual(afterSaved, beforeSaved, "保存したプランの中身");
     // 評価のボタン：data-val と onclick の値だけが変わる
-    const fix = html => html.replace(/'◎ 狙い通り達成'|"◎ 狙い通り達成"|'○ 概ね良好'|"○ 概ね良好"|'△ 要継続反復'|"△ 要継続反復"/g, m => m[0] + OLD_RATING[m.slice(1, -1)] + m[0]).replace(/<!-- 評価：[^>]*-->/g, "");
+    // 段階2：全体テーマの見本のボタンは、文ではなく key（CS_TEXT の themes）を渡すようにした
+    const THEME_KEY = { "スピードの中で正確に処理する（捕ってから1・2のリズム）": "speed", "一歩目の反応を早くし、仲間へ具体的な声を届ける": "firstStep", "失敗を恐れず「攻めの姿勢（前への一歩）」を徹底する": "attack" };
+    const fixTheme = html => html.replace(/setThemePreset\('([^']*)'\)/g, (m, t) => `setThemePreset('${THEME_KEY[t] || t}')`);
+    const fix = html => fixTheme(html).replace(/'◎ 狙い通り達成'|"◎ 狙い通り達成"|'○ 概ね良好'|"○ 概ね良好"|'△ 要継続反復'|"△ 要継続反復"/g, m => m[0] + OLD_RATING[m.slice(1, -1)] + m[0]).replace(/<!-- 評価：[^>]*-->/g, "");
     const strip = o => typeof o === "string" ? fix(o) : o && typeof o === "object" ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, strip(v)])) : o;
     delete before.saved; delete after.saved;
     const b2 = dropUpdated(strip(before)), a2 = dropUpdated(strip(after)); // 更新日は、アプリを変えるたびに変わる
@@ -181,6 +191,49 @@ test("CoachSync：前の版で保存したプラン（評価が表示の文）�
     assert.deepEqual(r["読めない値"].pressed, []);
     assert.deepEqual(r.broken, { ok: false, reason: "broken" });
     assert.equal(r.dt, true, "DTStorage で読み書きする");
+    assert.deepEqual(errors, []);
+    await context.close();
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});
+
+// 段階2：ドリル図鑑・練習場所・見本の文が、言語別の表（CS_TEXT）から出る
+test("CoachSync：ドリル図鑑と見本の文が表（CS_TEXT）からそろって出る", { timeout: 2 * 60 * 1000 }, async () => {
+  const server = await startServer(ROOT);
+  const url = `http://127.0.0.1:${server.address().port}/CoachSync/`;
+  const browser = await chromium.launch();
+  try {
+    const { context, page, errors } = await newPage(browser);
+    await page.goto(url);
+    await page.waitForFunction(() => typeof applySample === "function");
+    const r = await page.evaluate(() => {
+      const out = [], t = CS_TEXT.ja;
+      const stepKeys = "label,coachFocus,coachNg,buddyWatch,buddyVoice";
+      for (const d of DRILL_CODE) {
+        const x = t.drills[d.id];
+        if (!x) { out.push("ドリルの文がない：" + d.id); continue; }
+        if (!x.name || !x.skillFocus) out.push("名前・ねらいがない：" + d.id);
+        for (const n of [1, 2, 3]) if (!x.steps[n] || Object.keys(x.steps[n]).join(",") !== stepKeys || Object.values(x.steps[n]).some(v => !v)) out.push("段階の文が欠けた：" + d.id + " " + n);
+        if (!CATEGORY_KEYS.includes(d.cat)) out.push("カテゴリのコードが違う：" + d.id);
+      }
+      if (Object.keys(t.drills).length !== DRILL_CODE.length) out.push("表にない id のドリルの文がある");
+      for (const k of CATEGORY_KEYS) if (!t.categories[k]) out.push("カテゴリの名前がない：" + k);
+      for (const a of FIELD_AREAS) if (!t.areas[a.id] || a.name !== t.areas[a.id]) out.push("練習場所の名前：" + a.id);
+      for (const id of SAMPLE_IDS) if (!t.samples[id] || !t.samples[id].name || !t.samples[id].desc) out.push("見本の名前・説明：" + id);
+      // 全体テーマの見本のボタン（key を渡す）
+      const themes = [];
+      for (const b of document.querySelectorAll('[onclick^="setThemePreset("]')) {
+        b.click();
+        themes.push(document.getElementById("overall-theme").value);
+      }
+      return { out, themes, drills: DRILL_LIBRARY.length, cats: DRILL_CATEGORIES };
+    });
+    assert.deepEqual(r.out, []);
+    assert.equal(r.drills, 18, "ドリル図鑑は18種類");
+    assert.deepEqual(r.cats, ["守備", "打撃", "送球・捕球", "走塁・反応", "バッテリー"]);
+    assert.deepEqual(r.themes, ["スピードの中で正確に処理する（捕ってから1・2のリズム）", "一歩目の反応を早くし、仲間へ具体的な声を届ける", "失敗を恐れず「攻めの姿勢（前への一歩）」を徹底する"]);
     assert.deepEqual(errors, []);
     await context.close();
   } finally {
