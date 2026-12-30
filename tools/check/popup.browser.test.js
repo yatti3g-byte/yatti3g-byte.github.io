@@ -28,8 +28,28 @@ const POPUPS = [
   { name: "CoachSync シート", url: "/CoachSync/", el: "#briefing-modal", kind: "view", close: "#briefing-modal .cs-x", open: p => p.evaluate(() => openBriefingModal()) },
   { name: "CoachSync 保存した計画", url: "/CoachSync/", el: "#saved-modal", kind: "view", close: "#saved-modal .cs-x", open: p => p.evaluate(() => openSavedPlansModal()) },
   { name: "CoachSync AI相談", url: "/CoachSync/", el: "#ai-modal", kind: "form", close: "#ai-modal .cs-x", open: p => p.evaluate(() => openAiModal()) },
-  { name: "CoachSync 確認", url: "/CoachSync/", el: "#confirm-modal", kind: "form", close: "#confirm-cancel", open: p => p.evaluate(() => openConfirm({ title: "確認", body: "本文", ok: "消す", onOk() { window.ran = true; } })) }
+  { name: "CoachSync 確認", url: "/CoachSync/", el: "#confirm-modal", kind: "form", close: "#confirm-cancel", open: p => p.evaluate(() => openConfirm({ title: "確認", body: "本文", ok: "消す", onOk() { window.ran = true; } })) },
+  { name: "TapScore 新しい試合", url: "/TapScore/", el: "#sheet", kind: "form", close: '#sheet [data-act="sheet-close"]', open: p => p.evaluate(() => { ui.ng = { team: "" }; openSheet("new"); }) },
+  { name: "TapScore 案内の一覧", url: "/TapScore/", el: "#sheet", kind: "view", close: "#sheet .xclose", open: p => p.evaluate(() => acts.tours()), wait: 450 },
+  { name: "TapScore 案内", url: "/TapScore/", el: "#tour", kind: "form", close: '#tour [data-tour="end"]', open: p => p.evaluate(() => tourStart("view")) },
+  { name: "PitchCount 案内", url: "/PitchCount/", el: "#tour", kind: "form", close: '#tour [data-act="tend"]',
+    prep: p => p.click('[data-act="rule"][data-v="gakudo"]'), open: p => p.evaluate(() => tourStart()) },
+  { name: "BaseballDecode 収録の予定", url: "/BaseballDecode/", el: "#progress-modal", kind: "view", close: "#progress-close-btn", open: p => p.evaluate(() => openProgressModal()) },
+  { name: "ShotFind 案内", url: "/ShotFind/", el: "#tour", kind: "form", close: "#tourEnd", open: p => p.click("#tourBtn") },
+  { name: "ShotFind 写真の拡大", url: "/ShotFind/", el: "#viewer", kind: "form", label: true, close: "#vClose", prep: shotSample, open: p => p.evaluate(() => document.querySelector("#grid .ph-card img").click()) },
+  ...["form-note", "form-note-en", "form-note-es"].flatMap(d => [
+    { name: d + " 画像", url: `/${d}/`, el: "#snapbox", kind: "view", close: "#snapclose", open: p => p.evaluate(() => { document.querySelector("#aipanel").hidden = true; document.querySelector("#snapbox").hidden = false; }) },
+    { name: d + " AI相談", url: `/${d}/`, el: "#snapbox", kind: "form", close: "#snapclose", open: p => p.evaluate(() => { document.querySelector("#aipanel").hidden = false; document.querySelector("#snapbox").hidden = false; }) },
+    { name: d + " 案内", url: `/${d}/`, el: "#tutcard", kind: "form", close: "#tutskip", open: p => p.click("#tutbtn") }
+  ])
 ];
+// ShotFind：案内のサンプルの写真を出したまま、案内だけを消す
+async function shotSample(p) {
+  await p.click("#tourBtn");
+  for (let i = 0; i < 4; i++) await p.click("#tourNext");
+  await p.evaluate(() => { document.querySelector("#tour").hidden = true; });
+  await p.waitForTimeout(200);
+}
 // 名簿と登板の見本を入れる（案内はすぐ終える）
 async function addPlayer(p) {
   await p.click('[data-act="rule"][data-v="gakudo"]');
@@ -51,7 +71,8 @@ async function start(url, { block } = {}) {
   return { page, errors, close: () => context.close() };
 }
 const isOpen = (page, sel) => page.evaluate(s => {
-  const e = document.querySelector(s), c = getComputedStyle(e);
+  const e = document.querySelector(s); if (!e) return false;
+  const c = getComputedStyle(e);
   return !e.hidden && c.display !== "none" && c.visibility !== "hidden" && c.pointerEvents !== "none" && !e.classList.contains("hidden");
 }, sel);
 const waitOpen = (page, sel, want, msg) => page.waitForTimeout(250).then(async () => assert.equal(await isOpen(page, sel), want, msg));
@@ -67,12 +88,13 @@ for (const t of POPUPS) {
     await open();
     const size = await page.locator(t.close).boundingBox();
     assert.ok(size.width >= 44 && size.height >= 44, `閉じるボタンが小さい ${size.width}×${size.height}`);
-    if (t.kind === "view") assert.ok(await page.locator(t.close).getAttribute("aria-label"), "✕ に名前がある");
+    if (t.kind === "view" || t.label) assert.ok(await page.locator(t.close).getAttribute("aria-label"), "✕ に名前がある");
     await page.click(t.close); await waitOpen(page, t.el, false, "ボタンで閉じる");
     await open(); await page.keyboard.press("Escape"); await waitOpen(page, t.el, false, "Esc で閉じる");
     await open(); await back(page); await waitOpen(page, t.el, false, "戻るで閉じる");
     assert.equal(page.url(), before, "戻るでページから出ない");
     await open();
+    await page.waitForTimeout(t.wait || 0);
     await page.locator(t.el).evaluate(e => e.dispatchEvent(new MouseEvent("click", { bubbles: true })));
     await waitOpen(page, t.el, t.kind === "form", "外側を押したとき");
     if (t.kind === "form") { await page.keyboard.press("Escape"); await waitOpen(page, t.el, false); }
@@ -183,5 +205,64 @@ test("TapScorebook：カードを開いたまま別の #id へ移ると、その
   assert.equal(new URL(page.url()).hash, "");
   await page.locator("#cardList [data-id]").nth(1).click(); await waitOpen(page, "#modalBackdrop", true);
   await page.click("#closeModalBtn"); await waitOpen(page, "#modalBackdrop", false, "✕ のあとに開き直さない");
+  await close();
+});
+
+// TapScore は画面の移動を自分で履歴に入れる。ポップアップの分の履歴とぶつからないこと
+test("TapScore：最初の画面・試合の画面で、戻るはポップアップだけを閉じ、画面の移動もずれない", async () => {
+  const { page, errors, close } = await start("/TapScore/");
+  const state = () => page.evaluate(() => ({ gid: !!ui.gid, tab: ui.gid ? ui.tab : "", view: ui.view || "", sheet: ui.sheet || "", hi: NAV.hi, ts: history.state && history.state.ts }));
+  // 新しい試合を作る（閉じるのと同時に画面が進む）
+  await page.evaluate(() => { ui.ng = { team: "" }; openSheet("new"); });
+  await page.fill("#ng-opp", "あいて"); await page.click('[data-act="new-ok"]'); await page.waitForTimeout(300);
+  let s = await state();
+  assert.equal(s.gid, true, "試合の画面へ進む"); assert.equal(s.ts, s.hi, "履歴と画面がそろう");
+  const tab0 = s.tab, other = tab0 === "stats" ? "log" : "stats";
+  await page.click(`[role="tab"][data-tab="${other}"]`); await page.waitForTimeout(100);
+  await page.evaluate(() => acts.tours()); await page.waitForTimeout(100);
+  await back(page); await page.waitForTimeout(250);
+  s = await state(); assert.deepEqual([s.sheet, s.tab, s.gid], ["", other, true], "選択画面だけが閉じ、タブはそのまま");
+  // ✕ で閉じて、すぐ（履歴が戻り終わる前に）別の画面へ
+  for (const wait of [0, 1, 5, 20]) {
+    await page.evaluate(async w => { acts.tours(); await new Promise(r => setTimeout(r, 60)); acts["sheet-close"](); if (w) await new Promise(r => setTimeout(r, w)); acts.players(); ui.gid = null; render(); }, wait);
+    await page.waitForTimeout(400);
+    s = await state(); assert.equal(s.view, "players", `選手の画面に進んだまま（${wait}ミリ秒後）`); assert.equal(s.ts, s.hi);
+    await back(page); await page.waitForTimeout(250);
+    s = await state(); assert.equal(s.gid, true, "戻ると、もとの試合"); assert.equal(s.tab, other);
+  }
+  await back(page); await page.waitForTimeout(250); assert.equal((await state()).tab, tab0, "前のタブ");
+  await back(page); await page.waitForTimeout(250); assert.equal((await state()).gid, false, "試合の一覧");
+  await back(page); await page.waitForURL(origin + FROM);
+  assert.deepEqual(errors, []);
+  await close();
+});
+
+test("TapScore：名簿を保存せずに離れるときの確認で「離れる」と、来た画面に戻る", async () => {
+  const { page, errors, close } = await start("/TapScore/");
+  await page.evaluate(() => acts.players()); await page.waitForTimeout(100);
+  await page.evaluate(() => acts.roster()); await page.waitForTimeout(100);
+  for (const leave of [p => p.evaluate(() => acts["rs-back"]()), back]) {
+    await page.evaluate(() => { ui.rdDirty = true; });
+    await leave(page); await page.waitForTimeout(250);
+    assert.equal(await page.evaluate(() => ui.sheet), "confirm");
+    await back(page); await page.waitForTimeout(250);
+    assert.deepEqual(await page.evaluate(() => [ui.sheet, ui.view, ui.rdDirty]), [null, "roster", true], "戻ると、確認だけが閉じる");
+  }
+  await page.evaluate(() => acts["rs-back"]()); await page.waitForTimeout(100);
+  await page.click('[data-act="conf-ok"]'); await page.waitForTimeout(400);
+  assert.equal(await page.evaluate(() => ui.view), "players");
+  assert.equal(await page.evaluate(() => history.state.ts === NAV.hi), true);
+  await back(page); await page.waitForTimeout(250); assert.equal(await page.evaluate(() => ui.view || ""), "");
+  await back(page); await page.waitForURL(origin + FROM);
+  assert.deepEqual(errors, []);
+  await close();
+});
+
+test("閉じるときにアプリが動かしたスクロールの位置を、もとに戻さない", async () => {
+  const { page, close } = await start("/TapScore/");
+  await page.evaluate(() => { document.body.style.minHeight = "3000px"; scrollTo(0, 600); acts.tours(); }); await page.waitForTimeout(200);
+  await page.evaluate(() => { acts["sheet-close"](); scrollTo(0, 0); }); await page.waitForTimeout(400);
+  assert.equal(await page.evaluate(() => scrollY), 0);
+  assert.equal(await page.evaluate(() => history.scrollRestoration), "auto");
   await close();
 });

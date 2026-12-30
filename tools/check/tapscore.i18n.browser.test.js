@@ -977,6 +977,21 @@ const ENGINE_FUZZ = () => {
   return out;
 };
 
+// 意図した変更（ポップアップの閉じ方。DUGOUTTOOLS.md §4）：見る・選ぶ画面だけ、見出しの右に ✕ を付け、下の「閉じる」をなくした。
+// 比べる元がまだ前の形なら、その画面だけを新しい形に直してから比べる。ほかの違いは今までどおり捕まえる
+const VIEW_SHEETS = ["投球数の上限（1人の投手）", "成績の画像", "読み込みました", "その他", "記録係を交代する・途中経過を送る", "チュートリアル"];
+const PANEL = '<div class="panel" role="dialog" aria-modal="true">';
+const OLD_CLOSE = '<button class="btn" data-act="sheet-close">閉じる</button>';
+function newClose(value) {
+  if (Array.isArray(value)) return value.map(newClose);
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, newClose(v)]));
+  if (typeof value !== "string") return value;
+  // shared/popup.v1.js が、開いた画面へフォーカスを移すために付ける属性
+  const html = value.replace(PANEL.slice(0, -1) + ' tabindex="-1" style="outline: none;">', PANEL);
+  const title = VIEW_SHEETS.find(x => html.startsWith(`${PANEL}<h3>${x}</h3>`));
+  if (!title) return html;
+  return html.replace(`<h3>${title}</h3>`, `<div class="shead"><h3>${title}</h3><button class="xclose" data-act="sheet-close" aria-label="閉じる">✕</button></div>`).replace(OLD_CLOSE, "");
+}
 function baseRefOf() {
   return process.env.GITHUB_REF === "refs/heads/main" ? "HEAD^" : `origin/${process.env.GITHUB_BASE_REF || "main"}`;
 }
@@ -1029,7 +1044,7 @@ test("TapScore の日本語版の画面と書き出しの本文が、main の版
     // 画面の文言の表（段階3）も同じ：表にない key を使っていない
     assert.deepEqual(actual.uiMissing, [], "画面の文言の表に足りない key がある");
     actual.uiMissing = expected.uiMissing;
-    assert.deepEqual(actual, expected, "TapScore の画面か書き出しの本文が、main の版と違う");
+    assert.deepEqual(newClose(actual), newClose(expected), "TapScore の画面か書き出しの本文が、main の版と違う");
     assert.deepEqual(errors, [], "ブラウザのエラー");
   } finally {
     await browser.close();

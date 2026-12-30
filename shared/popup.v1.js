@@ -5,6 +5,10 @@
  *     close()    閉じる処理（アプリのもの。✕や「やめる」と同じにする）
  *     outside    外側（暗い所＝要素そのもの）を押したら閉じるか。true／false か、それを返す関数。省くと true
  *   DTPopup.sync()   開いた・閉じたことを今すぐ反映する（ふつうは自動。開いた直後に URL を変えるアプリだけが使う）
+ *   DTPopup.release()   画面の移動を自分で履歴に足すアプリ（TapScore）用。移動の直前に呼ぶ。
+ *     閉じたばかりで残っている、ポップアップの分の履歴の数を返し、部品はそれを戻さない。
+ *     1つ進むときは pushState のかわりに replaceState、戻るときはその数もいっしょに戻る。
+ *     null のときは、部品が履歴を戻している途中。少し待って呼び直す
  *
  * すること
  * - 戻る（Android の戻るボタン・iPhone のスワイプ・ブラウザの戻る）：いちばん上のポップアップだけを閉じる。
@@ -16,7 +20,7 @@
 (function () {
   'use strict';
   if (window.DTPopup) return;
-  var items = [], stack = [], depth = 0, moving = 0, timer = 0, leaving = 0, lastOutside = null;
+  var items = [], stack = [], depth = 0, moving = 0, timer = 0, leaving = 0, scrollMode = 'auto', lastOutside = null;
   var KEY = 'dtPopup', on = !!(window.history && history.pushState);
 
   function stateDepth() { var s = history.state; return s && typeof s === 'object' && s[KEY] > 0 ? s[KEY] : 0; }
@@ -25,6 +29,8 @@
     // 足す前の場所にも 0 の印を付ける（印のない場所へ動いたら、戻るではなく、ページの中のリンク #… で進んだとわかる）
     try {
       if (!(KEY in s)) { s[KEY] = 0; history.replaceState(s, ''); }
+      // 履歴を戻したときに、ブラウザがスクロールの位置を開く前に戻さないようにする（閉じるときにアプリが動かした位置を保つ）
+      if (!depth) { scrollMode = history.scrollRestoration; history.scrollRestoration = 'manual'; }
       s[KEY] = depth + 1; history.pushState(s, ''); depth++; return true;
     } catch (e) { on = false; return false; }
   }
@@ -42,6 +48,15 @@
       history.go(-n);
     }, 0);
   }
+  function release() {
+    sync();
+    if (moving) return null;
+    var n = depth - stack.length;
+    if (!on || n <= 0) return 0;
+    clearTimeout(timer); timer = 0; depth -= n;
+    if (!depth) history.scrollRestoration = scrollMode;
+    return n;
+  }
   function inside(el, node) { return !!node && (el === node || el.contains(node)); }
   function opened(it, heir) {
     stack.push(it);
@@ -54,6 +69,7 @@
     }
   }
   function closed(it) {
+    if (stack.indexOf(it) < 0) return;
     stack.splice(stack.indexOf(it), 1);
     var a = document.activeElement, o = it.opener;
     // アプリが先に別の所へフォーカスを移していたら、さわらない
@@ -99,6 +115,7 @@
 
   window.addEventListener('popstate', function () {
     depth = stateDepth();
+    if (!depth && KEY in (history.state || {})) history.scrollRestoration = scrollMode;
     if (moving) { clearTimeout(moving); moving = 0; settle(); return; } // この部品が戻した分
     // 開いたまま #… のリンクで進んだとき：閉じずに、アプリの hashchange の処理（別のカードを開くなど）に任せる
     if (stack.length && location.hash && !(history.state && typeof history.state === 'object' && KEY in history.state)) { setTimeout(sync, 50); return; }
@@ -125,5 +142,5 @@
   if (on) depth = stateDepth();
   if (depth) window.addEventListener('load', function () { settle(); });
 
-  window.DTPopup = { watch: watch, sync: sync };
+  window.DTPopup = { watch: watch, sync: sync, release: release };
 })();

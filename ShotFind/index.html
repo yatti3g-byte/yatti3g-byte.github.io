@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="/shared/tokens.v1.css">
 <script src="/shared/storage.v1.js"></script>
 <script src="/shared/share.v1.js"></script>
+<script src="/shared/popup.v1.js"></script>
 <style>
 /* VOICE: 試合後のベンチ横で親が使う、落ち着いた道具。TapScore / FormNote と同じ家族。
    NAME: ShotFind（ショットファインド）。DugoutToolsシリーズ（TapScore・PitchCount・FormNote）。
@@ -125,7 +126,7 @@ footer a{color:var(--accent)}
 .v-wrap{position:relative;line-height:0;max-width:100%;max-height:100%}
 .v-wrap img{display:block;border-radius:6px}
 .v-info{margin:0;text-align:center;font-size:14px;color:#cfd8d2;min-height:1.5em}
-.v-btn{min-height:44px;padding:0 14px;white-space:nowrap;border-radius:10px;border:1px solid #3a463e;background:#1b231e;color:#fff;cursor:pointer;font-weight:700}
+.v-btn{min-height:44px;min-width:44px;padding:0 14px;white-space:nowrap;border-radius:10px;border:1px solid #3a463e;background:#1b231e;color:#fff;cursor:pointer;font-weight:700}
 .v-btn[disabled]{opacity:.35}
 .tour{position:fixed;inset:0;z-index:50}
 .tour-spot{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(20,28,22,.62);outline:3px solid #fff;pointer-events:none;transition:all .2s ease}
@@ -136,7 +137,7 @@ footer a{color:var(--accent)}
 .tour-text{margin:0 0 10px;font-size:15px;line-height:1.65}
 .tour-bub .btn{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7);min-height:44px;padding:8px 16px}
 .tour-bub .btn.primary{background:#fff;color:#2f7d4f;border-color:#fff}
-.tour-x{margin-right:auto;order:-1;background:none;border:0;color:#fff;min-height:44px;padding:0 4px;cursor:pointer;text-decoration:underline}
+.tour-x{margin-right:auto;order:-1;background:none;border:0;color:#fff;min-width:44px;min-height:44px;padding:0 4px;cursor:pointer;text-decoration:underline}
 @media (prefers-reduced-motion:reduce){.tour-spot{transition:none}}
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
 @media (max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:26px}}
@@ -276,7 +277,7 @@ footer a{color:var(--accent)}
 <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="写真を大きく表示">
   <div class="v-top">
     <span id="vCount"></span>
-    <button class="v-btn" id="vClose" type="button">閉じる</button>
+    <button class="v-btn" id="vClose" type="button" aria-label="閉じる">✕</button>
   </div>
   <div class="v-stage" id="vStage">
     <div class="v-wrap" id="vWrap"><img id="vImg" alt=""><div class="box" id="vBox" hidden></div></div>
@@ -749,24 +750,25 @@ function fitViewer() {
 }
 $('vImg').addEventListener('load', fitViewer);
 addEventListener('resize', () => { if (!$('viewer').hidden) fitViewer(); });
-// 拡大表示を開くと履歴を1つ足す。ブラウザの「戻る」で拡大表示だけを閉じ、結果の一覧に戻る。
-let vHist = false, vScroll = 0;
+let vScroll = 0;
 function openViewer(i) {
   vItems = viewList.slice(); vAt = i;
   vScroll = scrollY;
-  if (!vHist) { try { history.pushState({ shotfindViewer: true }, ''); vHist = true; } catch (e) {} }
   $('viewer').hidden = false; showViewer(); $('vClose').focus();
 }
-function closeViewer(fromBack) {
+function closeViewer() {
   if ($('viewer').hidden) return;
   $('viewer').hidden = true;
   if (vUrl) { URL.revokeObjectURL(vUrl); vUrl = null; }
   $('vImg').removeAttribute('src');
   render();
   scrollTo(0, vScroll);
-  if (vHist) { vHist = false; if (fromBack !== true) history.back(); }
+  // 一覧は作り直すので、見ていた写真へフォーカスを戻す
+  const im = $('grid').querySelectorAll('.ph-card img')[viewList.indexOf(vItems[vAt])];
+  if (im) im.focus({ preventScroll: true });
 }
-addEventListener('popstate', () => { if (!$('viewer').hidden) closeViewer(true); });
+// 戻る・Esc で拡大表示だけを閉じ、結果の一覧に戻る（画面いっぱいなので、外側で閉じる動きはない）
+if (window.DTPopup) DTPopup.watch($('viewer'), { close: closeViewer, outside: false });
 const vMove = d => { const n = vAt + d; if (n >= 0 && n < vItems.length) { vAt = n; showViewer(); } };
 $('vClose').addEventListener('click', closeViewer);
 $('vPrev').addEventListener('click', () => vMove(-1));
@@ -933,6 +935,7 @@ $('welcomeSkip').addEventListener('click', () => { $('welcome').hidden = true; s
 $('tourNext').addEventListener('click', () => (tourAt === STEPS.length - 1 ? endTour() : showStep(tourAt + 1)));
 $('tourPrev').addEventListener('click', () => showStep(tourAt - 1));
 $('tourEnd').addEventListener('click', endTour);
+if (window.DTPopup) DTPopup.watch($('tour'), { close: endTour, outside: false });
 document.addEventListener('keydown', e => {
   if ($('tour').hidden) return;
   if (e.key === 'Escape') endTour();

@@ -380,3 +380,6 @@ html[lang="ja"] .bd-head-count{gap:0}
 }
 .hidden{display:none!important}
 
+
+/* 閉じるボタンは44px以上（DUGOUTTOOLS.md §4） */
+#detail-close-btn,#progress-close-btn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
