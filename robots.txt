@@ -5,3 +5,9 @@ Disallow: /PORTAL.md
 Disallow: /CLAUDE.md
 Disallow: /README.md
 Sitemap: https://yatti3g-byte.github.io/sitemap.xml
+Sitemap: https://yatti3g-byte.github.io/ThinkTrace/sitemap.xml
+Sitemap: https://yatti3g-byte.github.io/GeoDrill/sitemap.xml
+Sitemap: https://yatti3g-byte.github.io/LinkChain/sitemap.xml
+Sitemap: https://yatti3g-byte.github.io/TapRhythm/sitemap.xml
+Sitemap: https://yatti3g-byte.github.io/tsukaikire/sitemap.xml
+Sitemap: https://yatti3g-byte.github.io/password-game/sitemap.xml

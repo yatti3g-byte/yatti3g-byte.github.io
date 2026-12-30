@@ -1,4 +1,4 @@
-# DugoutTools 共通仕様 v59（2026-12-30）
+# DugoutTools 共通仕様 v60（2026-12-30）
 
 リポジトリ `yatti3g-byte.github.io` の直下に置く。各アプリは直下のフォルダ（フォルダ名＝URLのパス。変えない）。アプリ固有の仕様と矛盾したらアプリ固有を優先し、その差分を §10 に書き足す。
 MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存データ・ファイル形式は壊さない（変えるときは移行処理を付ける）。
@@ -125,7 +125,7 @@ note 記事（使い方ページ・ポータルからリンクする。別タブ
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 ```
 - 使い方ページ `help.html`：`og:type` は article、`og:url` と canonical は help.html
-- 言語版のあるアプリ（FormNote など）は、canonical の後に `<link rel="alternate" hreflang="ja|en|es|x-default" href="…">` を入れる（各言語の同じページを指す。x-default は ja）
+- 言語版のあるアプリ（FormNote など）は、canonical の後に `<link rel="alternate" hreflang="ja|en|es|x-default" href="…">` を入れる（各言語の同じページを指す。x-default は ja）。スペイン語は `es` と書く（`es-419` はGoogleが読めない。`<html lang>` は `es-419` のままでよい）。`tools/check` が、どの形の言語版も確かめる
 - 本体の最後（設定画面やページ末尾）に、シリーズ一覧＋フッター（MUST）：
   - シリーズ一覧：見出し「DugoutToolsのアプリ」＋紹介文（§1）＋ §2 の全アプリのカード（一言説明つき。自分は太字・リンクなし）
   1. `{App} X.Y · DugoutTools`。「DugoutTools」は専用ページ `/DugoutTools/` へのリンク（記録中の画面を残すため、一覧と同じく新しいタブ。en/es では「(Japanese only)」「(solo en japonés)」を添える）

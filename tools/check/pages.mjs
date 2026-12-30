@@ -45,11 +45,12 @@ export function headValues(r, pg, prefixes) {
   if (!r.lang) out.push("<html> に lang がない");
   else if (h["og:locale"] && LOCALE[base] && h["og:locale"] !== LOCALE[base]) out.push(`og:locale が ${h["og:locale"]}（lang="${r.lang}" のページは ${LOCALE[base]}）`);
   // 言語版のあるアプリ：canonical の後の hreflang（ja・en・es・x-default）が、各言語の同じページを指す
-  const folder = pg.path.split("/")[1] || "";
-  const group = prefixes.langFolders[folder];
-  if (group) {
-    const file = pg.path.slice(folder.length + 2);
-    const want = Object.fromEntries(Object.entries(group).map(([l, f]) => [l, `${SITE}/${f}/${file}`]));
+  // （/form-note-es/ のようにフォルダが分かれたアプリも、/TapScore/es/ のように中に入ったアプリも見る）
+  const hit = prefixes.langGroups.flatMap(g => Object.values(g).map(dir => ({ g, dir })))
+    .filter(x => pg.path.startsWith(x.dir)).sort((a, b) => b.dir.length - a.dir.length)[0]; // いちばん長く合う所
+  if (hit) {
+    const file = pg.path.slice(hit.dir.length);
+    const want = Object.fromEntries(Object.entries(hit.g).map(([l, dir]) => [l, `${SITE}${dir}${file}`]));
     want["x-default"] = want.ja;
     for (const [l, href] of Object.entries(want)) {
       const got = r.alternates.filter(a => a.hreflang === l);
