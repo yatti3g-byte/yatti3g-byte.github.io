@@ -174,8 +174,9 @@ test("CoachSync の日本語版が、main の版と同じ", { timeout: 5 * 60 * 
     // 保存：評価だけ、前の版の表示の文を固定の値に読みかえて比べる
     const beforeSaved = JSON.parse(before.saved), afterSaved = JSON.parse(after.saved);
     assert.equal(afterSaved[0].rating, "hit", "評価は固定の値で保存する");
-    // 段階4a：保存日時を時刻の数（savedAtMs）でも持つようにした。表示の文（savedAt）は前と同じ
+    // 段階4a：保存日時を時刻の数（savedAtMs）でも持つようにした。表示の文（savedAt）は前と同じ。数は保存した瞬間で変わるので比べない
     afterSaved.forEach(p => { assert.equal(typeof p.savedAtMs, "number", "savedAtMs は時刻の数"); delete p.savedAtMs; });
+    beforeSaved.forEach(p => { delete p.savedAtMs; });
     beforeSaved.forEach(p => { if (p.rating) p.rating = OLD_RATING[p.rating] ?? p.rating; });
     assert.deepEqual(afterSaved, beforeSaved, "保存したプランの中身");
     // 評価のボタン：data-val と onclick の値だけが変わる
