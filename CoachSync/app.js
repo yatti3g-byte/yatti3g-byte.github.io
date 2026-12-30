@@ -945,7 +945,221 @@
         'renderPosBoard.a8': '組{n}の名前',
         'RATINGS.hit': '◎ 狙い通り',
         'RATINGS.good': '○ おおむね良好',
-        'RATINGS.again': '△ 次回も継続'
+        'RATINGS.again': '△ 次回も継続',
+        // 段階3c：A4シート・LINE用の文・AI相談の文・BaseballDecode とのつながり（key は「関数の名前.番号」）
+        'BD_TERM_LINKS.1': '足を使って捕れ（ステップして投げろ）',
+        'BD_TERM_LINKS.2': 'グラブを立てろ',
+        'BD_TERM_LINKS.3': '中継プレー（カットマン）の「切る・通す」',
+        'BD_TERM_LINKS.4': '中継（カットマン）の一直線システムと「切る・通す」',
+        'BD_TERM_LINKS.5': '体がひらく',
+        'BD_TERM_LINKS.6': '上から叩け vs フライボール・レベル軌道',
+        'BD_TERM_LINKS.7': '手打ちになる',
+        'BD_TERM_LINKS.8': 'スクイズとバントエンドランの攻防',
+        'BD_TERM_LINKS.9': '足を使って捕れ（ステップして投げろ）',
+        'BD_TERM_LINKS.10': 'リードの基準と帰塁の意識',
+        'BD_TERM_LINKS.11': '一歩目を切れ',
+        'BD_TERM_LINKS.12': '膨らんで回る（ベースを小さく回れ）',
+        'BD_TERM_LINKS.13': '体重が後ろに残る（突っ立って投げる）',
+        'BD_TERM_LINKS.14': '肘が下がる',
+        'BD_TERM_LINKS.15': 'キャッチャーのブロッキングと二塁送球の体勢',
+        'BD_TERM_LINKS.16': '捕手のフレーミングと片膝構え（ワンニー）の使い分け',
+        'BD_TERM_LINKS.17': '実戦的な牽制（サイン共有・走者の癖・二塁牽制）',
+        'BD_TERM_LINKS.18': 'ボークのルールと実戦で気をつけるべきポイント',
+        'BD_TERM_LINKS.19': '内野手の連動（カバー・バックアップ・ゲッツーピボット）',
+        'BD_TERM_LINKS.20': 'ランナーで挟まれた時（ランダウンプレー）の考え方',
+        'BD_TERM_LINKS.21': '一・三塁で一塁走者が挟まれた時の「三塁走者の判断ポイント」',
+        'BD_TERM_LINKS.22': 'バントシフト（チャージとベースカバー）',
+        'BD_TERM_LINKS.23': '中継（カットマン）の一直線システムと「切る・通す」',
+        'BD_TERM_LINKS.24': 'キャッチャーのブロッキングと二塁送球の体勢',
+        'BD_TERM_LINKS.25': '1塁コーチャーの判断基準（駆け抜けか二塁狙いか）',
+        'bdTermLinksHtml.1': 'ポイントをBaseballDecodeで見る：',
+        'flowTableHtml.1': '■ 練習の流れ（{start}〜{end}）',
+        'flowTableHtml.2': '　※下の進行表',
+        'flowTableHtml.3': '終了（全体 {totalAll}分）',
+        'a4BottomHtml.1': '■ 練習後メモ（達成度・次回、段階を上げる候補）',
+        'a4BottomHtml.2': '□ 選手同士の声かけは機能したか？\n□ 次回、段階2へ進めるメニュー：',
+        'creditBandHtml.1': 'CoachSyncで作成 · DugoutTools',
+        'creditBandHtml.2': 'QRコードを読み取ってアプリを開く',
+        'openBriefingModal.1': '{start}〜{end} / 全体{totalAll}分・うちローテ{totalMinutes}分',
+        'openBriefingModal.2': '{startTime}〜 / 計{totalMinutes}分',
+        'openBriefingModal.3': '{stationName}（担当：{escapeHtml}）',
+        'openBriefingModal.4': '段階{step}',
+        'openBriefingModal.5': '場所：{v}',
+        'openBriefingModal.6': '■ コーチ統一指導ポイント',
+        'openBriefingModal.7': '× NG例：{escapeHtml}',
+        'openBriefingModal.8': '■ 選手同士の声かけミッション',
+        'openBriefingModal.9': '練習日：{practiceDate}（{headTime}）',
+        'openBriefingModal.10': '未設定',
+        'openBriefingModal.11': '全体テーマ：{escapeHtml}',
+        'openBriefingModal.12': '1ローテ：{perMin}分 × {stationCount}回転',
+        'openBriefingModal.13': '※開始冒頭30秒で「選手の声かけミッション」を伝える',
+        'openBriefingModal.14': '■ ローテーション進行表（時間になったら笛で一斉移動）',
+        'openBriefingModal.15': '時間帯',
+        'openBriefingModal.16': 'グラウンド配置図',
+        'openBriefingModal.17': '班分けメンバー',
+        'openBriefingModal.18': '（当日現地で均等割り振り）',
+        'openPosBriefing.1': '{start}〜{end} / 全体{totalAll}分・うち組別練習{total}分',
+        'openPosBriefing.2': '{start}〜{end} / 組別練習{total}分',
+        'openPosBriefing.3': '（超過）',
+        'openPosBriefing.4': '{escapeHtml}（{minutes}分）',
+        'openPosBriefing.5': '{escapeHtml}（担当：{escapeHtml2}）',
+        'openPosBriefing.6': '合計{sum}分',
+        'openPosBriefing.7': '場所：{v}',
+        'openPosBriefing.8': 'BaseballDecodeより・',
+        'openPosBriefing.9': '段階{step}・',
+        'openPosBriefing.10': '{start}〜{end}　{escapeHtml}（{v}{minutes}分）',
+        'openPosBriefing.11': '× NG例：{escapeHtml}',
+        'openPosBriefing.12': '<p class="text-muted">ドリルがありません</p>',
+        'openPosBriefing.13': '練習日：{practiceDate}（{headTime}）',
+        'openPosBriefing.14': '未設定',
+        'openPosBriefing.15': '全体テーマ：{escapeHtml}',
+        'openPosBriefing.16': '{layoutName}（ローテなし）・{length}組',
+        'openPosBriefing.17': '※開始冒頭30秒で「選手の声かけミッション」を伝える',
+        'openPosBriefing.18': '■ 組ごとの進行表（ローテなし。各組でドリルを上から順に）',
+        'openPosBriefing.19': 'グラウンド配置図',
+        'openPosBriefing.20': '組分けメンバー',
+        'openPosBriefing.21': '（当日現地で割り振り）',
+        'copyLineText.1': '⚾【練習ブリーフィング共有】{practiceDate}',
+        'copyLineText.2': '⏰ 時間：{start}〜{end}（全体{totalAll}分。うちローテ {perMin}分 × {stationCount}ローテ＝計{totalMinutes}分）',
+        'copyLineText.3': '⏰ 時間：{startTime}〜（{perMin}分 × {stationCount}ローテ＝計{totalMinutes}分）',
+        'copyLineText.4': '🎯 全体テーマ：{overallTheme}',
+        'copyLineText.5': '🕘 練習の流れ',
+        'copyLineText.6': '・{start}〜{end} {flowItemLabel}{v}',
+        'copyLineText.7': '・{end} 終了',
+        'copyLineText.8': '📍場所：{v}',
+        'copyLineText.9': '📋メニュー：{customDrillName}（段階{step}）',
+        'copyLineText.10': '👀コーチ統一基準：{coachFocus}',
+        'copyLineText.11': '⚠️NG例：{coachNg}',
+        'copyLineText.12': '🗣️選手の声かけ：{buddyWatch} → {buddyVoice}',
+        'copyLineText.13': '🔄 ローテーション時間割',
+        'copyLineText.14': '・R{round}({start}〜)：{order}',
+        'copyLineText.15': '・{remStart}〜{remEnd} {remText}',
+        'copyLineText.16': '👥 班分け',
+        'copyLineText.17': '（CoachSyncで記録 · DugoutTools）',
+        'posLineText.1': '⚾【練習ブリーフィング共有】{practiceDate}',
+        'posLineText.2': '⏰ 時間：{start}〜{end}（全体{totalAll}分。うち組別練習{total}分・{layoutName}）',
+        'posLineText.3': '⏰ 時間：{start}〜{end}（{layoutName}・組別練習{total}分）',
+        'posLineText.4': '🎯 全体テーマ：{overallTheme}',
+        'posLineText.5': '🕘 練習の流れ',
+        'posLineText.6': '・{start}〜{end} {flowItemLabel}{v}',
+        'posLineText.7': '・{end} 終了',
+        'posLineText.8': '🧩 方式：{layoutName}（ローテなし。各組でドリルを上から順に）',
+        'posLineText.9': '【{groupName} 担当：{coachName}】',
+        'posLineText.10': '📍場所：{v}',
+        'posLineText.11': 'BaseballDecodeより・',
+        'posLineText.12': '段階{step}・',
+        'posLineText.13': '・{start}〜{end} {customDrillName}（{v}{minutes}分）',
+        'posLineText.14': '👀コーチ統一基準：{coachFocus}',
+        'posLineText.15': '⚠️NG例：{coachNg}',
+        'posLineText.16': '🗣️選手の声かけ：{buddyWatch} → {buddyVoice}',
+        'posLineText.17': '・ドリルなし',
+        'posLineText.18': '👥 組分け',
+        'posLineText.19': '（CoachSyncで記録 · DugoutTools）',
+        'AI_GRADES.1': '不明',
+        'AI_GRADES.2': '低学年',
+        'AI_GRADES.3': '高学年',
+        'AI_GRADES.4': '中学生',
+        'AI_GRADES.5': '混在',
+        'AI_ARM_NOTE.1': '肩やひじに痛み・違和感がある選手は、AIに相談せず、投げさせないでください。',
+        'memberCounts.1': 'グループ{v}',
+        'memberCounts.2': '{label}：{n}名',
+        'aiCueText.1': '指導ポイント：{f}',
+        'aiCueText.2': '声かけ：{v}',
+        'buildAiPlanText.1': 'コーチ{x}',
+        'buildAiPlanText.2': '未入力',
+        'buildAiPlanText.3': '全体練習',
+        'buildAiPlanText.4': '{v}{minutes}分',
+        'buildAiPlanText.5': 'なし',
+        'buildAiPlanText.6': '未入力',
+        'buildAiPlanText.7': '・練習日：{v}／{start}〜{end}（全体{totalAll}分）',
+        'buildAiPlanText.8': '・方式：{layoutName}（組は場所を動かず、各組でドリルを上から順に行う。ローテなし）',
+        'buildAiPlanText.9': '・方式：ローテーション（班が時間ごとに次のステーションへ回る。全員が全部のメニューをやる）',
+        'buildAiPlanText.10': '・全体練習（前）：{flowList}',
+        'buildAiPlanText.11': '{n}分',
+        'buildAiPlanText.12': 'なし',
+        'buildAiPlanText.13': '・集合（前）：{v}',
+        'buildAiPlanText.14': '・分かれて練習する時間：{totalMinutes}分（各組の持ち時間）／組の数：{length}',
+        'buildAiPlanText.15': '（ローテの後）',
+        'buildAiPlanText.16': '・分かれて練習する時間：{totalMinutes}分／班の数：{stationCount}／1ローテ{perMin}分 × {stationCount2}ローテ／余り{rem}分{v}',
+        'buildAiPlanText.17': '・全体練習（後）：{flowList}',
+        'buildAiPlanText.18': '{n}分',
+        'buildAiPlanText.19': 'なし',
+        'buildAiPlanText.20': '・集合（後）・まとめ：{v}',
+        'buildAiPlanText.21': '・時刻の流れ：',
+        'buildAiPlanText.22': '{end} 終了',
+        'buildAiPlanText.23': '・組ごとのドリル（{layoutName}）：',
+        'buildAiPlanText.24': '【{groupName}】コーチ：{coach}／エリア：{area}',
+        'buildAiPlanText.25': '中',
+        'buildAiPlanText.26': '低',
+        'buildAiPlanText.27': '{start}〜{end} BaseballDecodeの練習：{customDrillName}（肩・ひじの負担：{v}）（{minutes}分・運動量{staminaLoad}）',
+        'buildAiPlanText.28': '{start}〜{end} {customDrillName}（段階{step}・{minutes}分・肩肘負荷{armLoad}・運動量{staminaLoad}）',
+        'buildAiPlanText.29': '　　ドリルなし',
+        'buildAiPlanText.30': '・ステーションごとのドリル（班が順に回る）：',
+        'buildAiPlanText.31': '【{stationName}】{customDrillName}（段階{step}・1ローテ{perMin}分・肩肘負荷{armLoad}・運動量{staminaLoad}）／エリア：{area}／コーチ：{coach}',
+        'buildAiPlanText.32': '・ローテーション（どの班がどのステーションにいるか）：',
+        'buildAiPlanText.33': '未入力',
+        'buildAiPlanText.34': '・全体テーマ：{v}',
+        'buildAiPlanText.35': '（{warnLabel}が投げるメニューあり）',
+        'buildAiPlanText.36': '・負荷バランス診断（アプリの判定）：肩肘負荷 {totalArm} / {max}、運動量 {totalStamina} / {max2}。{replace}：{text}{v}',
+        'buildAiPlanText.37': '重なりあり（{list}）',
+        'buildAiPlanText.37b': '、',
+        'buildAiPlanText.38': '・',
+        'buildAiPlanText.39': '{area}に{join}',
+        'buildAiPlanText.40': '組',
+        'buildAiPlanText.41': '班',
+        'buildAiPlanText.42': 'なし（同じエリアを選んだ{v}はありません）',
+        'buildAiPlanText.43': '・エリアの重なり（アプリの判定）：{v}。打球の方向や飛距離による交錯は判定していません',
+        'buildAiPlanText.44': '組',
+        'buildAiPlanText.45': '班',
+        'buildAiPlanText.46': '・{v}分けメンバー：未入力',
+        'buildAiPlanText.47': '組',
+        'buildAiPlanText.48': '班',
+        'buildAiPlanText.49': '・{v}分けメンバー（名前は伏せて人数だけ）：{join}',
+        'buildAiPlanText.50': '組',
+        'buildAiPlanText.51': '班',
+        'buildAiPlanText.52': '・{v}分けメンバー：',
+        'buildAiPlanText.53': '（名前）',
+        'buildAiQuestion.1': '・{name}（{category}／向いている組：{fitsLabel}／肩肘負荷{armLoad}）',
+        'buildAiQuestion.2': 'あなたは少年野球の指導経験が豊富なコーチです。以下の練習計画をレビューしてください。',
+        'buildAiQuestion.3': '【レビューの目的】子どもたちが安全かつ効率的に練習できる計画になっているか確認したいです。安全を保証してほしいのではなく、見落としや、現地で確かめるべき点を挙げてほしいです。',
+        'buildAiQuestion.4': '{n}人',
+        'buildAiQuestion.5': '不明',
+        'buildAiQuestion.6': '{n}人',
+        'buildAiQuestion.7': '不明',
+        'buildAiQuestion.8': '不明',
+        'buildAiQuestion.9': '【チームの情報】学年：{v}／人数：{v2}／コーチ：{v3}／グラウンド：{v4}',
+        'buildAiQuestion.10': '【相談したいこと】{ask}',
+        'buildAiQuestion.11': '【確認してほしいこと】',
+        'buildAiQuestion.12': '1. 練習時間の配分に無理がないか',
+        'buildAiQuestion.13': '（人数が不明なので、確認事項として挙げてください）',
+        'buildAiQuestion.14': '2. 子どもの待ち時間が多くないか{v}',
+        'buildAiQuestion.15': '3. 学年・経験に対して練習内容が適切か',
+        'buildAiQuestion.16': '4. 練習場所や移動動線に安全上の懸念がないか',
+        'buildAiQuestion.17': '5. 練習テーマと各メニュー・指導ポイント・声かけに一貫性があるか',
+        'buildAiQuestion.18': '6. 改善するとしたら、何をどう変更すべきか',
+        'buildAiQuestion.19': '【回答方法】良い点／問題点（重要度順）／具体的な改善案／修正後の練習計画の例',
+        'buildAiQuestion.20': '- 修正後の例は、次の範囲で書いてください：方式（ローテーション・ポジション別・レベル別）、班・組は2〜4、時間は分単位、ドリルは下の【使えるドリル】から選ぶ',
+        'buildAiQuestion.21': '- 根拠のない問題指摘は避けてください。情報が不足している場合は、推測せず確認事項として示してください',
+        'buildAiQuestion.22': '- 安全性については、現地の状況を確認できないため、危険がないと断定しないでください。このアプリはエリアの重なりだけを確認しており、打球の方向や飛距離による交錯は判定していません',
+        'buildAiQuestion.23': '- 肩やひじに痛み・違和感がある選手は、投げさせない前提で考えてください',
+        'buildAiQuestion.24': '【練習計画】（アプリが計算した値）',
+        'buildAiQuestion.25': '【使えるドリル】（段階1 基本・段階2 テンポ・段階3 実戦形式）',
+        'aiPlanLine.1': 'ローテーション',
+        'aiPlanLine.2': '練習日未入力',
+        'aiPlanLine.3': '相談するプラン：{v}・{method}・{start}〜{end}',
+        'sendAiQuestion.1': 'CoachSync：練習計画の相談',
+        'sendAiQuestion.2': 'CoachSync：練習計画の相談',
+        'sendAiQuestion.3': '質問文をコピーしました。共有の画面でAIアプリを選ぶか、AIアプリを開いて貼り付けて送ってください。',
+        'sendAiQuestion.4': '質問文をコピーしました。AIアプリ（チャット）を開いて、入力欄に貼り付けて送ってください。',
+        'sendAiQuestion.5': 'コピーできませんでした。上の質問文を長押し（PCはドラッグ）して選び、コピーしてください。',
+        'sendAiQuestion.6': '質問文をコピーしました',
+        'sendAiQuestion.7': 'コピーできませんでした。質問文を選んでコピーしてください',
+        'openBdModal.1': '（ドリル{length}件）',
+        'openBdModal.2': 'ポジション別の画面に切りかえて足します。選んだ班の練習メニューに足します。1つの班は最大6件までです。',
+        'openBdModal.3': '選んだ班の練習メニューに足します。1つの班は最大6件までです。',
+        'openBdModal.4': '今は班（組）のない方式です。「この班に足す」を押すと、ポジション別の班を1つ作って足します。',
+        'addBdDrills.1': '班がいっぱいのため、{dropped}件は入れませんでした',
+        'addBdDrills.2': '{groupName}にBaseballDecodeのドリルを{length}件足しました'
       }
     };
     const UI_LANG = 'ja'; // 段階4で、入口の言語（langs.js）から選ぶ
@@ -1816,28 +2030,28 @@
 
     // BaseballDecode の語へのリンク（対応表のものだけ。印刷・画像・共有文・AI相談文には入れない）
     const BD_TERM_LINKS = {
-      grounder_transfer: [['fld-003', '足を使って捕れ（ステップして投げろ）'], ['fld-002', 'グラブを立てろ']],
-      relay_play: [['fld-006', '中継プレー（カットマン）の「切る・通す」'], ['tac-009', '中継（カットマン）の一直線システムと「切る・通す」']],
-      tee_batting_center: [['bat-001', '体がひらく'], ['bat-005', '上から叩け vs フライボール・レベル軌道']],
-      continuous_tee: [['bat-003', '手打ちになる']],
-      bunt_control: [['tac-006', 'スクイズとバントエンドランの攻防']],
-      quick_throw_accuracy: [['fld-003', '足を使って捕れ（ステップして投げろ）']],
-      lead_steal_reaction: [['run-003', 'リードの基準と帰塁の意識'], ['run-001', '一歩目を切れ']],
-      baserunning_turn: [['run-002', '膨らんで回る（ベースを小さく回れ）']],
-      bullpen_pitch: [['pit-003', '体重が後ろに残る（突っ立って投げる）'], ['pit-001', '肘が下がる']],
-      catcher_blocking: [['fld-007', 'キャッチャーのブロッキングと二塁送球の体勢'], ['fld-010', '捕手のフレーミングと片膝構え（ワンニー）の使い分け']],
-      pitcher_pickoff_fielding: [['tac-005', '実戦的な牽制（サイン共有・走者の癖・二塁牽制）'], ['pit-007', 'ボークのルールと実戦で気をつけるべきポイント']],
-      ball_around_infield: [['fld-008', '内野手の連動（カバー・バックアップ・ゲッツーピボット）']],
-      rundown: [['run-008', 'ランナーで挟まれた時（ランダウンプレー）の考え方'], ['tac-010', '一・三塁で一塁走者が挟まれた時の「三塁走者の判断ポイント」']],
-      bunt_defense: [['tac-001', 'バントシフト（チャージとベースカバー）']],
-      cushion_ball: [['tac-009', '中継（カットマン）の一直線システムと「切る・通す」']],
-      catcher_throw_second: [['fld-007', 'キャッチャーのブロッキングと二塁送球の体勢']],
-      first_base_run: [['run-007', '1塁コーチャーの判断基準（駆け抜けか二塁狙いか）']],
+      grounder_transfer: [['fld-003', ut('BD_TERM_LINKS.1')], ['fld-002', ut('BD_TERM_LINKS.2')]],
+      relay_play: [['fld-006', ut('BD_TERM_LINKS.3')], ['tac-009', ut('BD_TERM_LINKS.4')]],
+      tee_batting_center: [['bat-001', ut('BD_TERM_LINKS.5')], ['bat-005', ut('BD_TERM_LINKS.6')]],
+      continuous_tee: [['bat-003', ut('BD_TERM_LINKS.7')]],
+      bunt_control: [['tac-006', ut('BD_TERM_LINKS.8')]],
+      quick_throw_accuracy: [['fld-003', ut('BD_TERM_LINKS.9')]],
+      lead_steal_reaction: [['run-003', ut('BD_TERM_LINKS.10')], ['run-001', ut('BD_TERM_LINKS.11')]],
+      baserunning_turn: [['run-002', ut('BD_TERM_LINKS.12')]],
+      bullpen_pitch: [['pit-003', ut('BD_TERM_LINKS.13')], ['pit-001', ut('BD_TERM_LINKS.14')]],
+      catcher_blocking: [['fld-007', ut('BD_TERM_LINKS.15')], ['fld-010', ut('BD_TERM_LINKS.16')]],
+      pitcher_pickoff_fielding: [['tac-005', ut('BD_TERM_LINKS.17')], ['pit-007', ut('BD_TERM_LINKS.18')]],
+      ball_around_infield: [['fld-008', ut('BD_TERM_LINKS.19')]],
+      rundown: [['run-008', ut('BD_TERM_LINKS.20')], ['tac-010', ut('BD_TERM_LINKS.21')]],
+      bunt_defense: [['tac-001', ut('BD_TERM_LINKS.22')]],
+      cushion_ball: [['tac-009', ut('BD_TERM_LINKS.23')]],
+      catcher_throw_second: [['fld-007', ut('BD_TERM_LINKS.24')]],
+      first_base_run: [['run-007', ut('BD_TERM_LINKS.25')]],
     };
     function bdTermLinksHtml(drillId) {
       const links = BD_TERM_LINKS[drillId] || [];
       if (!links.length) return '';
-      return `<p class="cs-cross-links">ポイントをBaseballDecodeで見る：${links.map(([id, name]) => `<a href="/BaseballDecode/#${id}">${escapeHtml(name)}</a>`).join('')}</p>`;
+      return `<p class="cs-cross-links">${ut('bdTermLinksHtml.1')}${links.map(([id, name]) => `<a href="/BaseballDecode/#${id}">${escapeHtml(name)}</a>`).join('')}</p>`;
     }
 
     // ステーション設計ボード描画
@@ -2250,17 +2464,17 @@
     function flowTableHtml(sch) {
       return sch.hasFlow ? `
         <div class="mb-3">
-          <div class="text-xs font-extrabold text-ink mb-1">■ 練習の流れ（${sch.start}〜${sch.end}）</div>
+          <div class="text-xs font-extrabold text-ink mb-1">${ut('flowTableHtml.1', { start: sch.start, end: sch.end })}</div>
           <table class="w-full border-collapse text-xs">
             <tbody>
               ${sch.items.map(it => `
                 <tr>
                   <td class="border border-line px-2 py-1 font-extrabold bg-paper text-center">${it.start}〜${it.end}</td>
-                  <td class="border border-line px-2 py-1 text-ink"><strong>${escapeHtml(flowItemLabel(it))}</strong>${it.note ? `　${escapeHtml(it.note)}` : ''}${it.kind === 'rot' ? '　※下の進行表' : ''}</td>
+                  <td class="border border-line px-2 py-1 text-ink"><strong>${escapeHtml(flowItemLabel(it))}</strong>${it.note ? `　${escapeHtml(it.note)}` : ''}${it.kind === 'rot' ? ut('flowTableHtml.2') : ''}</td>
                 </tr>`).join('')}
               <tr>
                 <td class="border border-line px-2 py-1 font-extrabold bg-paper text-center">${sch.end}</td>
-                <td class="border border-line px-2 py-1 font-extrabold text-ink">終了（全体 ${sch.totalAll}分）</td>
+                <td class="border border-line px-2 py-1 font-extrabold text-ink">${ut('flowTableHtml.3', { totalAll: sch.totalAll })}</td>
               </tr>
             </tbody>
           </table>
@@ -2272,8 +2486,8 @@
     function a4BottomHtml(label, empty) {
       const memo = `
           <div class="border border-line rounded-xl p-2.5">
-            <div class="text-xs font-extrabold text-ink mb-1">■ 練習後メモ（達成度・次回、段階を上げる候補）</div>
-            <div class="text-xs text-ink min-h-[48px] whitespace-pre-wrap">${escapeHtml(appState.reflectionNote || '□ 選手同士の声かけは機能したか？\n□ 次回、段階2へ進めるメニュー：')}</div>
+            <div class="text-xs font-extrabold text-ink mb-1">${ut('a4BottomHtml.1')}</div>
+            <div class="text-xs text-ink min-h-[48px] whitespace-pre-wrap">${escapeHtml(appState.reflectionNote || ut('a4BottomHtml.2'))}</div>
           </div>`;
       const body = a4HideMembers
         ? `<div class="pt-1">${memo}</div>`
@@ -2308,9 +2522,9 @@
         <div class="cs-credit">
           ${mark}
           <div class="cs-credit-text">
-            <b>CoachSyncで作成 · DugoutTools</b>
+            <b>${ut('creditBandHtml.1')}</b>
             <span class="cs-credit-url">${APP_URL.replace(/^https:\/\//, '')}</span>
-            <span class="cs-credit-hint">QRコードを読み取ってアプリを開く</span>
+            <span class="cs-credit-hint">${ut('creditBandHtml.2')}</span>
           </div>
           ${qrSvg(APP_URL, 96)}
         </div>`;
@@ -2419,8 +2633,8 @@
       const sch = calculateSchedule();
       const flowHtml = flowTableHtml(sch);
       const headTime = sch.hasFlow
-        ? `${sch.start}〜${sch.end} / 全体${sch.totalAll}分・うちローテ${appState.totalMinutes}分`
-        : `${appState.startTime}〜 / 計${appState.totalMinutes}分`;
+        ? ut('openBriefingModal.1', { start: sch.start, end: sch.end, totalAll: sch.totalAll, totalMinutes: appState.totalMinutes })
+        : ut('openBriefingModal.2', { startTime: appState.startTime, totalMinutes: appState.totalMinutes });
       const sheet = document.getElementById('briefing-sheet');
 
       // タイムテーブル表（どの班が何ラウンド目にどこへ行くか）
@@ -2450,24 +2664,24 @@
         return `
           <div class="border-2 ${theme.border} rounded-xl overflow-hidden flex flex-col">
             <div class="${theme.badge} ${theme.ink} px-3 py-1.5 flex items-center justify-between">
-              <span class="font-black text-sm">${stationName(idx)}（担当：${escapeHtml(st.coachName)}）</span>
-              <span class="text-[11px] font-bold bg-surface ${theme.text} px-2 py-0.5 rounded">段階${st.step}</span>
+              <span class="font-black text-sm">${ut('openBriefingModal.3', { stationName: stationName(idx), escapeHtml: escapeHtml(st.coachName) })}</span>
+              <span class="text-[11px] font-bold bg-surface ${theme.text} px-2 py-0.5 rounded">${ut('openBriefingModal.4', { step: st.step })}</span>
             </div>
             <div class="p-2.5 space-y-2 text-xs flex-1">
               <div class="border-b border-line pb-1.5">
-                <div class="text-[10px] font-bold text-muted">場所：${area ? area.name : ''}</div>
+                <div class="text-[10px] font-bold text-muted">${ut('openBriefingModal.5', { v: area ? area.name : '' })}</div>
                 <div class="font-black text-sm text-ink mt-0.5">${escapeHtml(st.customDrillName)}</div>
               </div>
               ${warn}
 
               <div class="bg-paper p-2 rounded-lg border border-line">
-                <div class="font-extrabold text-ink text-[11px] mb-0.5">■ コーチ統一指導ポイント</div>
+                <div class="font-extrabold text-ink text-[11px] mb-0.5">${ut('openBriefingModal.6')}</div>
                 <p class="font-semibold text-ink leading-snug">${escapeHtml(st.coachFocus)}</p>
-                <p class="text-[11px] text-hit font-bold mt-1">× NG例：${escapeHtml(st.coachNg)}</p>
+                <p class="text-[11px] text-hit font-bold mt-1">${ut('openBriefingModal.7', { escapeHtml: escapeHtml(st.coachNg) })}</p>
               </div>
 
               <div class="bg-accent2 p-2 rounded-lg border border-line">
-                <div class="font-extrabold text-accent-text text-[11px] mb-0.5">■ 選手同士の声かけミッション</div>
+                <div class="font-extrabold text-accent-text text-[11px] mb-0.5">${ut('openBriefingModal.8')}</div>
                 <p class="text-ink leading-snug mb-1">${escapeHtml(st.buddyWatch)}</p>
                 <div class="bg-surface border border-line rounded px-2 py-1 font-extrabold text-accent-text text-center">
                   ${escapeHtml(st.buddyVoice)}
@@ -2487,15 +2701,15 @@
           <div>
             <div class="flex items-center gap-2">
               <span class="bg-ink text-surface text-[10px] font-black px-2 py-0.5 rounded uppercase tracking-wider">CoachSync Briefing Sheet</span>
-              <span class="text-xs font-bold text-muted">練習日：${appState.practiceDate}（${headTime}）</span>
+              <span class="text-xs font-bold text-muted">${ut('openBriefingModal.9', { practiceDate: appState.practiceDate, headTime: headTime })}</span>
             </div>
             <h2 class="text-lg sm:text-xl font-black text-ink mt-1">
-              全体テーマ：${escapeHtml(appState.overallTheme || '未設定')}
+              ${ut('openBriefingModal.11', { escapeHtml: escapeHtml(appState.overallTheme || ut('openBriefingModal.10')) })}
             </h2>
           </div>
           <div class="text-right text-[11px] font-bold text-muted">
-            <div>1ローテ：${perMin}分 × ${appState.stationCount}回転</div>
-            <div>※開始冒頭30秒で「選手の声かけミッション」を伝える</div>
+            <div>${ut('openBriefingModal.12', { perMin: perMin, stationCount: appState.stationCount })}</div>
+            <div>${ut('openBriefingModal.13')}</div>
           </div>
         </div>
 
@@ -2503,11 +2717,11 @@
         <!-- 上段：ローテーション時間割 ＋ ミニ配置図 -->
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 mb-3">
           <div class="sm:col-span-8">
-            <div class="text-xs font-extrabold text-ink mb-1">■ ローテーション進行表（時間になったら笛で一斉移動）</div>
+            <div class="text-xs font-extrabold text-ink mb-1">${ut('openBriefingModal.14')}</div>
             <table class="w-full border-collapse text-xs">
               <thead>
                 <tr class="bg-ink text-surface">
-                  <th class="border border-line px-2 py-1">時間帯</th>
+                  <th class="border border-line px-2 py-1">${ut('openBriefingModal.15')}</th>
                   ${appState.stations.map(st => `<th class="border border-line px-2 py-1">${escapeHtml(st.coachName)}（${escapeHtml(st.customDrillName.slice(0, 10))}…）</th>`).join('')}
                 </tr>
               </thead>
@@ -2517,7 +2731,7 @@
             </table>
           </div>
           <div class="sm:col-span-4 border border-line rounded-xl p-1.5 flex flex-col items-center justify-center bg-paper">
-            <div class="text-[10px] font-extrabold text-muted mb-0.5">グラウンド配置図</div>
+            <div class="text-[10px] font-extrabold text-muted mb-0.5">${ut('openBriefingModal.16')}</div>
             <svg viewBox="0 0 360 260" class="w-full max-w-[190px] h-auto">${svgInner}</svg>
             <div class="text-[10px] text-muted leading-snug mt-0.5 px-1">${SAFETY_NOTE}</div>
           </div>
@@ -2529,7 +2743,7 @@
         </div>
 
         <!-- 下段：班分けメンバー ＋ 現場手書き振り返り欄（メンバー名を載せないときは振り返りだけ）＋ アプリへの帯 -->
-        ${a4BottomHtml('班分けメンバー', '（当日現地で均等割り振り）')}
+        ${a4BottomHtml(ut('openBriefingModal.17'), ut('openBriefingModal.18'))}
       `;
 
       document.getElementById('briefing-modal').classList.remove('hidden');
@@ -2542,13 +2756,13 @@
       const gs = groups();
       const total = appState.totalMinutes;
       const headTime = sch.hasFlow
-        ? `${sch.start}〜${sch.end} / 全体${sch.totalAll}分・うち組別練習${total}分`
-        : `${sch.start}〜${sch.end} / 組別練習${total}分`;
+        ? ut('openPosBriefing.1', { start: sch.start, end: sch.end, totalAll: sch.totalAll, total: total })
+        : ut('openPosBriefing.2', { start: sch.start, end: sch.end, total: total });
       const rows = Math.max(0, ...gs.map(g => g.drills.length));
       const matrix = Array.from({ length: rows }, (_, i) => `
         <tr>${gs.map((g, gi) => {
           const e = g.drills[i], t = ts[gi].items[i];
-          return e ? `<td class="border border-line px-2 py-1 text-ink"><span class="font-extrabold${t.over ? ' text-hit' : ''}">${t.start}〜${t.end}${t.over ? '（超過）' : ''}</span><br>${escapeHtml(e.customDrillName)}（${t.minutes}分）</td>`
+          return e ? `<td class="border border-line px-2 py-1 text-ink"><span class="font-extrabold${t.over ? ' text-hit' : ''}">${t.start}〜${t.end}${t.over ? ut('openPosBriefing.3') : ''}</span><br>${ut('openPosBriefing.4', { escapeHtml: escapeHtml(e.customDrillName), minutes: t.minutes })}</td>`
             : '<td class="border border-line px-2 py-1"></td>';
         }).join('')}</tr>`).join('');
       const sumRow = `<tr>${gs.map((g, gi) => `<td class="border border-line px-2 py-1 font-extrabold ${ts[gi].over ? 'text-hit' : 'text-ink'}">${ts[gi].over ? '⚠️ ' : ''}${escapeHtml(groupSumText(ts[gi]))}</td>`).join('')}</tr>`;
@@ -2559,20 +2773,20 @@
         return `
           <div class="border-2 ${theme.border} rounded-xl overflow-hidden flex flex-col">
             <div class="${theme.badge} ${theme.ink} px-3 py-1.5 flex items-center justify-between gap-2">
-              <span class="font-black text-sm">${escapeHtml(groupName(g, gi))}（担当：${escapeHtml(g.coachName)}）</span>
-              <span class="text-[11px] font-bold bg-surface ${theme.text} px-2 py-0.5 rounded">合計${t.sum}分</span>
+              <span class="font-black text-sm">${ut('openPosBriefing.5', { escapeHtml: escapeHtml(groupName(g, gi)), escapeHtml2: escapeHtml(g.coachName) })}</span>
+              <span class="text-[11px] font-bold bg-surface ${theme.text} px-2 py-0.5 rounded">${ut('openPosBriefing.6', { sum: t.sum })}</span>
             </div>
             <div class="p-2.5 space-y-2 text-xs flex-1">
-              <div class="text-[10px] font-bold text-muted">場所：${area ? area.name : ''}</div>
+              <div class="text-[10px] font-bold text-muted">${ut('openPosBriefing.7', { v: area ? area.name : '' })}</div>
               ${t.over > 0 ? `<p class="cs-warn">⚠️ ${escapeHtml(groupSumText(t))}</p>` : ''}
               ${needsPitcherWarn(g.drills) ? `<p class="cs-warn">⚠️ ${PITCHER_WARN}</p>` : ''}
               ${g.drills.length ? g.drills.map((e, i) => `
                 <div class="bg-paper p-2 rounded-lg border border-line">
-                  <div class="font-black text-ink">${t.items[i].start}〜${t.items[i].end}　${escapeHtml(e.customDrillName)}（${isBdEntry(e) ? 'BaseballDecodeより・' : `段階${e.step}・`}${t.items[i].minutes}分）</div>
+                  <div class="font-black text-ink">${ut('openPosBriefing.10', { start: t.items[i].start, end: t.items[i].end, escapeHtml: escapeHtml(e.customDrillName), v: isBdEntry(e) ? ut('openPosBriefing.8') : ut('openPosBriefing.9', { step: e.step }), minutes: t.items[i].minutes })}</div>
                   ${e.coachFocus ? `<p class="font-semibold text-ink leading-snug">■ ${escapeHtml(e.coachFocus)}</p>` : ''}
-                  ${e.coachNg ? `<p class="text-[11px] text-hit font-bold">× NG例：${escapeHtml(e.coachNg)}</p>` : ''}
+                  ${e.coachNg ? `<p class="text-[11px] text-hit font-bold">${ut('openPosBriefing.11', { escapeHtml: escapeHtml(e.coachNg) })}</p>` : ''}
                   ${e.buddyWatch || e.buddyVoice ? `<p class="text-ink leading-snug">🗣️ ${escapeHtml(e.buddyWatch)} → <strong class="text-accent-text">${escapeHtml(e.buddyVoice)}</strong></p>` : ''}
-                </div>`).join('') : '<p class="text-muted">ドリルがありません</p>'}
+                </div>`).join('') : ut('openPosBriefing.12')}
             </div>
           </div>`;
       }).join('');
@@ -2582,32 +2796,32 @@
           <div>
             <div class="flex items-center gap-2">
               <span class="bg-ink text-surface text-[10px] font-black px-2 py-0.5 rounded uppercase tracking-wider">CoachSync Briefing Sheet</span>
-              <span class="text-xs font-bold text-muted">練習日：${appState.practiceDate}（${headTime}）</span>
+              <span class="text-xs font-bold text-muted">${ut('openPosBriefing.13', { practiceDate: appState.practiceDate, headTime: headTime })}</span>
             </div>
-            <h2 class="text-lg sm:text-xl font-black text-ink mt-1">全体テーマ：${escapeHtml(appState.overallTheme || '未設定')}</h2>
+            <h2 class="text-lg sm:text-xl font-black text-ink mt-1">${ut('openPosBriefing.15', { escapeHtml: escapeHtml(appState.overallTheme || ut('openPosBriefing.14')) })}</h2>
           </div>
           <div class="text-right text-[11px] font-bold text-muted">
-            <div>${layoutName()}（ローテなし）・${gs.length}組</div>
-            <div>※開始冒頭30秒で「選手の声かけミッション」を伝える</div>
+            <div>${ut('openPosBriefing.16', { layoutName: layoutName(), length: gs.length })}</div>
+            <div>${ut('openPosBriefing.17')}</div>
           </div>
         </div>
         ${flowTableHtml(sch)}
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 mb-3">
           <div class="sm:col-span-8">
-            <div class="text-xs font-extrabold text-ink mb-1">■ 組ごとの進行表（ローテなし。各組でドリルを上から順に）</div>
+            <div class="text-xs font-extrabold text-ink mb-1">${ut('openPosBriefing.18')}</div>
             <table class="w-full border-collapse text-xs">
               <thead><tr class="bg-ink text-surface">${gs.map((g, gi) => `<th class="border border-line px-2 py-1">${escapeHtml(groupName(g, gi))}（${escapeHtml(g.coachName)}）</th>`).join('')}</tr></thead>
               <tbody>${matrix}${sumRow}</tbody>
             </table>
           </div>
           <div class="sm:col-span-4 border border-line rounded-xl p-1.5 flex flex-col items-center justify-center bg-paper">
-            <div class="text-[10px] font-extrabold text-muted mb-0.5">グラウンド配置図</div>
+            <div class="text-[10px] font-extrabold text-muted mb-0.5">${ut('openPosBriefing.19')}</div>
             <svg viewBox="0 0 360 260" class="w-full max-w-[190px] h-auto">${svgInner}</svg>
             <div class="text-[10px] text-muted leading-snug mt-0.5 px-1">${SAFETY_NOTE}</div>
           </div>
         </div>
         <div class="grid grid-cols-1 ${gs.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'} gap-3 mb-3">${cards}</div>
-        ${a4BottomHtml('組分けメンバー', '（当日現地で割り振り）')}`;
+        ${a4BottomHtml(ut('openPosBriefing.20'), ut('openPosBriefing.21'))}`;
       document.getElementById('briefing-modal').classList.remove('hidden');
     }
 
@@ -2620,52 +2834,52 @@
       if (isPos()) { copyTextFallback(posLineText()); return; }
       const { perMin, slots, rem, remStart, remEnd } = calculateRotations();
       const lines = [];
-      lines.push(`⚾【練習ブリーフィング共有】${appState.practiceDate}`);
+      lines.push(ut('copyLineText.1', { practiceDate: appState.practiceDate }));
       const sch = calculateSchedule();
       if (sch.hasFlow) {
-        lines.push(`⏰ 時間：${sch.start}〜${sch.end}（全体${sch.totalAll}分。うちローテ ${perMin}分 × ${appState.stationCount}ローテ＝計${appState.totalMinutes}分）`);
+        lines.push(ut('copyLineText.2', { start: sch.start, end: sch.end, totalAll: sch.totalAll, perMin: perMin, stationCount: appState.stationCount, totalMinutes: appState.totalMinutes }));
       } else {
-        lines.push(`⏰ 時間：${appState.startTime}〜（${perMin}分 × ${appState.stationCount}ローテ＝計${appState.totalMinutes}分）`);
+        lines.push(ut('copyLineText.3', { startTime: appState.startTime, perMin: perMin, stationCount: appState.stationCount, totalMinutes: appState.totalMinutes }));
       }
-      lines.push(`🎯 全体テーマ：${appState.overallTheme}`);
+      lines.push(ut('copyLineText.4', { overallTheme: appState.overallTheme }));
       if (sch.hasFlow) {
         lines.push(`━━━━━━━━━━━━━━`);
-        lines.push(`🕘 練習の流れ`);
+        lines.push(ut('copyLineText.5'));
         sch.items.forEach(it => {
-          lines.push(`・${it.start}〜${it.end} ${flowItemLabel(it)}${it.note ? '：' + it.note : ''}`);
+          lines.push(ut('copyLineText.6', { start: it.start, end: it.end, flowItemLabel: flowItemLabel(it), v: it.note ? '：' + it.note : '' }));
         });
-        lines.push(`・${sch.end} 終了`);
+        lines.push(ut('copyLineText.7', { end: sch.end }));
       }
       lines.push(`━━━━━━━━━━━━━━`);
 
       appState.stations.forEach((st, idx) => {
         const area = FIELD_AREAS.find(a => a.id === st.areaId);
         lines.push(`【${stationName(idx)}：${st.coachName}】`);
-        lines.push(`📍場所：${area ? area.name : ''}`);
-        lines.push(`📋メニュー：${st.customDrillName}（段階${st.step}）`);
-        lines.push(`👀コーチ統一基準：${st.coachFocus}`);
-        lines.push(`⚠️NG例：${st.coachNg}`);
-        lines.push(`🗣️選手の声かけ：${st.buddyWatch} → ${st.buddyVoice}`);
+        lines.push(ut('copyLineText.8', { v: area ? area.name : '' }));
+        lines.push(ut('copyLineText.9', { customDrillName: st.customDrillName, step: st.step }));
+        lines.push(ut('copyLineText.10', { coachFocus: st.coachFocus }));
+        lines.push(ut('copyLineText.11', { coachNg: st.coachNg }));
+        lines.push(ut('copyLineText.12', { buddyWatch: st.buddyWatch, buddyVoice: st.buddyVoice }));
         if (needsPitcherWarn([st])) lines.push(`⚠️${warnLabel(warnKind([st]))}：${PITCHER_WARN}`);
         lines.push(`--------------`);
       });
 
-      lines.push(`🔄 ローテーション時間割`);
+      lines.push(ut('copyLineText.13'));
       slots.forEach((s, rIdx) => {
         const order = appState.stations.map((_, sIdx) => {
           const gIdx = (sIdx + rIdx) % appState.stationCount;
           return `${appState.stations[sIdx].coachName}←${STATION_LABELS[gIdx]}`;
         }).join(' / ');
-        lines.push(`・R${s.round}(${s.start}〜)：${order}`);
+        lines.push(ut('copyLineText.14', { round: s.round, start: s.start, order: order }));
       });
-      if (rem > 0) lines.push(`・${remStart}〜${remEnd} ${remText(rem)}`);
+      if (rem > 0) lines.push(ut('copyLineText.15', { remStart: remStart, remEnd: remEnd, remText: remText(rem) }));
 
       if (appState.groupMembers.trim()) {
         lines.push(`━━━━━━━━━━━━━━`);
-        lines.push(`👥 班分け`);
+        lines.push(ut('copyLineText.16'));
         lines.push(appState.groupMembers.trim());
       }
-      lines.push('（CoachSyncで記録 · DugoutTools）');
+      lines.push(ut('copyLineText.17'));
 
       const fullText = lines.join('\n');
       copyTextFallback(fullText);
@@ -2677,41 +2891,41 @@
       const ts = calculateGroupTimes();
       const total = appState.totalMinutes;
       const lines = [];
-      lines.push(`⚾【練習ブリーフィング共有】${appState.practiceDate}`);
+      lines.push(ut('posLineText.1', { practiceDate: appState.practiceDate }));
       lines.push(sch.hasFlow
-        ? `⏰ 時間：${sch.start}〜${sch.end}（全体${sch.totalAll}分。うち組別練習${total}分・${layoutName()}）`
-        : `⏰ 時間：${sch.start}〜${sch.end}（${layoutName()}・組別練習${total}分）`);
-      lines.push(`🎯 全体テーマ：${appState.overallTheme}`);
+        ? ut('posLineText.2', { start: sch.start, end: sch.end, totalAll: sch.totalAll, total: total, layoutName: layoutName() })
+        : ut('posLineText.3', { start: sch.start, end: sch.end, layoutName: layoutName(), total: total }));
+      lines.push(ut('posLineText.4', { overallTheme: appState.overallTheme }));
       if (sch.hasFlow) {
         lines.push(`━━━━━━━━━━━━━━`);
-        lines.push(`🕘 練習の流れ`);
-        sch.items.forEach(it => lines.push(`・${it.start}〜${it.end} ${flowItemLabel(it)}${it.note ? '：' + it.note : ''}`));
-        lines.push(`・${sch.end} 終了`);
+        lines.push(ut('posLineText.5'));
+        sch.items.forEach(it => lines.push(ut('posLineText.6', { start: it.start, end: it.end, flowItemLabel: flowItemLabel(it), v: it.note ? '：' + it.note : '' })));
+        lines.push(ut('posLineText.7', { end: sch.end }));
       }
       lines.push(`━━━━━━━━━━━━━━`);
-      lines.push(`🧩 方式：${layoutName()}（ローテなし。各組でドリルを上から順に）`);
+      lines.push(ut('posLineText.8', { layoutName: layoutName() }));
       groups().forEach((g, gi) => {
         const area = FIELD_AREAS.find(a => a.id === g.areaId);
         const t = ts[gi];
-        lines.push(`【${groupName(g, gi)} 担当：${g.coachName}】`);
-        lines.push(`📍場所：${area ? area.name : ''}`);
+        lines.push(ut('posLineText.9', { groupName: groupName(g, gi), coachName: g.coachName }));
+        lines.push(ut('posLineText.10', { v: area ? area.name : '' }));
         g.drills.forEach((e, i) => {
-          lines.push(`・${t.items[i].start}〜${t.items[i].end} ${e.customDrillName}（${isBdEntry(e) ? 'BaseballDecodeより・' : `段階${e.step}・`}${t.items[i].minutes}分）`);
-          if (e.coachFocus) lines.push(`　👀コーチ統一基準：${e.coachFocus}`);
-          if (e.coachNg) lines.push(`　⚠️NG例：${e.coachNg}`);
-          if (e.buddyWatch || e.buddyVoice) lines.push(`　🗣️選手の声かけ：${e.buddyWatch} → ${e.buddyVoice}`);
+          lines.push(`${ut('posLineText.13', { start: t.items[i].start, end: t.items[i].end, customDrillName: e.customDrillName, v: isBdEntry(e) ? ut('posLineText.11') : ut('posLineText.12', { step: e.step }), minutes: t.items[i].minutes })}`);
+          if (e.coachFocus) lines.push(`　${ut('posLineText.14', { coachFocus: e.coachFocus })}`);
+          if (e.coachNg) lines.push(`　${ut('posLineText.15', { coachNg: e.coachNg })}`);
+          if (e.buddyWatch || e.buddyVoice) lines.push(`　${ut('posLineText.16', { buddyWatch: e.buddyWatch, buddyVoice: e.buddyVoice })}`);
         });
-        if (!g.drills.length) lines.push('・ドリルなし');
+        if (!g.drills.length) lines.push(ut('posLineText.17'));
         lines.push(`${t.over > 0 ? '⚠️' : '⏱'} ${groupSumText(t)}`);
         if (needsPitcherWarn(g.drills)) lines.push(`⚠️${warnLabel(warnKind(g.drills))}：${PITCHER_WARN}`);
         lines.push(`--------------`);
       });
       if (appState.groupMembers.trim()) {
         lines.push(`━━━━━━━━━━━━━━`);
-        lines.push(`👥 組分け`);
+        lines.push(ut('posLineText.18'));
         lines.push(appState.groupMembers.trim());
       }
-      lines.push('（CoachSyncで記録 · DugoutTools）');
+      lines.push(ut('posLineText.19'));
       return lines.join('\n');
     }
 
@@ -2719,8 +2933,8 @@
     // AIに練習計画を相談する（1.8。DUGOUTTOOLS.md §7）
     //   アプリは質問文を作るだけ。AI の API は呼ばない。入力欄の値は保存しない（その場だけ）
     // =========================================================================
-    const AI_GRADES = { '': '不明', low: '低学年', high: '高学年', jhs: '中学生', mix: '混在' };
-    const AI_ARM_NOTE = '肩やひじに痛み・違和感がある選手は、AIに相談せず、投げさせないでください。';
+    const AI_GRADES = { '': ut('AI_GRADES.1'), low: ut('AI_GRADES.2'), high: ut('AI_GRADES.3'), jhs: ut('AI_GRADES.4'), mix: ut('AI_GRADES.5') };
+    const AI_ARM_NOTE = ut('AI_ARM_NOTE.1');
     function aiInputs() {
       const v = id => document.getElementById(id).value;
       const num = id => { const n = clampInt(v(id), 1, 999, 0); return n > 0 ? n : 0; };
@@ -2740,8 +2954,8 @@
         const m = l.match(/^(.{0,20}?)[：:](.*)$/);
         const head = m ? m[1].replace(/[（(][^）)]*[）)]/g, '').trim() : '';
         const n = splitMemberNames(m ? m[2] : l).length;
-        const label = head && (known.has(head) || /^[A-Za-zＡ-Ｚ0-9０-９一-龠ぁ-んァ-ヶー]{0,8}[班組級]$/.test(head)) ? head : `グループ${i + 1}`;
-        return `${label}：${n}名`;
+        const label = head && (known.has(head) || /^[A-Za-zＡ-Ｚ0-9０-９一-龠ぁ-んァ-ヶー]{0,8}[班組級]$/.test(head)) ? head : ut('memberCounts.1', { v: i + 1 });
+        return ut('memberCounts.2', { label: label, n: n });
       });
     }
     // 伏せる名前：コーチ名（「〇〇コーチ」の〇〇も）と、班分けメンバーの名前
@@ -2761,105 +2975,105 @@
     function aiCueText(d) {
       const one = v => String(v || '').replace(/\s+/g, ' ').trim();
       const f = one(d.coachFocus), v = one(d.buddyVoice);
-      return [f && `指導ポイント：${f}`, v && `声かけ：${v}`].filter(Boolean).join('／');
+      return [f && ut('aiCueText.1', { f: f }), v && ut('aiCueText.2', { v: v })].filter(Boolean).join('／');
     }
     function buildAiPlanText(mask) {
       const sch = calculateSchedule();
       const L = [];
       const names = personNames();
       const coachAlias = {};
-      names.coaches.forEach((c, i) => { coachAlias[c] = 'コーチ' + 'ABCDEFGH'.charAt(i); });
-      const coach = c => { const t = String(c || '').trim(); return t ? (mask ? coachAlias[t] : t) : '未入力'; };
+      names.coaches.forEach((c, i) => { coachAlias[c] = ut('buildAiPlanText.1', { x: 'ABCDEFGH'.charAt(i) }); });
+      const coach = c => { const t = String(c || '').trim(); return t ? (mask ? coachAlias[t] : t) : ut('buildAiPlanText.2'); };
       const area = id => (FIELD_AREAS.find(a => a.id === id) || FIELD_AREAS[0]).name;
-      const flowList = key => (appState[key] || []).filter(d => d.minutes > 0).map(d => `${(d.name || '').trim() || '全体練習'}${d.minutes}分`).join('、') || 'なし';
-      L.push(`・練習日：${appState.practiceDate || '未入力'}／${sch.start}〜${sch.end}（全体${sch.totalAll}分）`);
+      const flowList = key => (appState[key] || []).filter(d => d.minutes > 0).map(d => ut('buildAiPlanText.4', { v: (d.name || '').trim() || ut('buildAiPlanText.3'), minutes: d.minutes })).join('、') || ut('buildAiPlanText.5');
+      L.push(ut('buildAiPlanText.7', { v: appState.practiceDate || ut('buildAiPlanText.6'), start: sch.start, end: sch.end, totalAll: sch.totalAll }));
       L.push(isPos()
-        ? `・方式：${layoutName()}（組は場所を動かず、各組でドリルを上から順に行う。ローテなし）`
-        : `・方式：ローテーション（班が時間ごとに次のステーションへ回る。全員が全部のメニューをやる）`);
-      L.push(`・全体練習（前）：${flowList('preDrills')}`);
-      L.push(`・集合（前）：${appState.gatherBefore > 0 ? appState.gatherBefore + '分' : 'なし'}`);
+        ? ut('buildAiPlanText.8', { layoutName: layoutName() })
+        : ut('buildAiPlanText.9'));
+      L.push(ut('buildAiPlanText.10', { flowList: flowList('preDrills') }));
+      L.push(ut('buildAiPlanText.13', { v: appState.gatherBefore > 0 ? ut('buildAiPlanText.11', { n: appState.gatherBefore }) : ut('buildAiPlanText.12') }));
       if (isPos()) {
-        L.push(`・分かれて練習する時間：${appState.totalMinutes}分（各組の持ち時間）／組の数：${groups().length}`);
+        L.push(ut('buildAiPlanText.14', { totalMinutes: appState.totalMinutes, length: groups().length }));
       } else {
         const r = calculateRotations();
-        L.push(`・分かれて練習する時間：${appState.totalMinutes}分／班の数：${appState.stationCount}／1ローテ${r.perMin}分 × ${appState.stationCount}ローテ／余り${r.rem}分${r.rem > 0 ? '（ローテの後）' : ''}`);
+        L.push(ut('buildAiPlanText.16', { totalMinutes: appState.totalMinutes, stationCount: appState.stationCount, perMin: r.perMin, stationCount2: appState.stationCount, rem: r.rem, v: r.rem > 0 ? ut('buildAiPlanText.15') : '' }));
       }
-      L.push(`・全体練習（後）：${flowList('postDrills')}`);
-      L.push(`・集合（後）・まとめ：${appState.gatherAfter > 0 ? appState.gatherAfter + '分' : 'なし'}`);
-      L.push('・時刻の流れ：');
+      L.push(ut('buildAiPlanText.17', { flowList: flowList('postDrills') }));
+      L.push(ut('buildAiPlanText.20', { v: appState.gatherAfter > 0 ? ut('buildAiPlanText.18', { n: appState.gatherAfter }) : ut('buildAiPlanText.19') }));
+      L.push(ut('buildAiPlanText.21'));
       sch.items.forEach(it => L.push(`　${it.start}〜${it.end} ${flowItemLabel(it)}`));
-      L.push(`　${sch.end} 終了`);
+      L.push(`　${ut('buildAiPlanText.22', { end: sch.end })}`);
       if (isPos()) {
         const ts = calculateGroupTimes();
-        L.push(`・組ごとのドリル（${layoutName()}）：`);
+        L.push(ut('buildAiPlanText.23', { layoutName: layoutName() }));
         groups().forEach((g, gi) => {
           const t = ts[gi];
-          L.push(`　【${groupName(g, gi)}】コーチ：${coach(g.coachName)}／エリア：${area(g.areaId)}`);
+          L.push(`　${ut('buildAiPlanText.24', { groupName: groupName(g, gi), coach: coach(g.coachName), area: area(g.areaId) })}`);
           g.drills.forEach((e, i) => {
             L.push(isBdEntry(e)
-              ? `　　${t.items[i].start}〜${t.items[i].end} BaseballDecodeの練習：${e.customDrillName}（肩・ひじの負担：${e.armLoad >= 2 ? '中' : '低'}）（${t.items[i].minutes}分・運動量${e.staminaLoad}）`
-              : `　　${t.items[i].start}〜${t.items[i].end} ${e.customDrillName}（段階${e.step}・${t.items[i].minutes}分・肩肘負荷${e.armLoad}・運動量${e.staminaLoad}）`);
+              ? `　　${ut('buildAiPlanText.27', { start: t.items[i].start, end: t.items[i].end, customDrillName: e.customDrillName, v: e.armLoad >= 2 ? ut('buildAiPlanText.25') : ut('buildAiPlanText.26'), minutes: t.items[i].minutes, staminaLoad: e.staminaLoad })}`
+              : `　　${ut('buildAiPlanText.28', { start: t.items[i].start, end: t.items[i].end, customDrillName: e.customDrillName, step: e.step, minutes: t.items[i].minutes, armLoad: e.armLoad, staminaLoad: e.staminaLoad })}`);
             const cue = aiCueText(e);
             if (cue) L.push(`　　　${cue}`);
           });
-          if (!g.drills.length) L.push('　　ドリルなし');
+          if (!g.drills.length) L.push(ut('buildAiPlanText.29'));
           L.push(`　　${groupSumText(t)}`);
         });
       } else {
         const r = calculateRotations();
-        L.push('・ステーションごとのドリル（班が順に回る）：');
+        L.push(ut('buildAiPlanText.30'));
         appState.stations.forEach((st, i) => {
-          L.push(`　【${stationName(i)}】${st.customDrillName}（段階${st.step}・1ローテ${r.perMin}分・肩肘負荷${st.armLoad}・運動量${st.staminaLoad}）／エリア：${area(st.areaId)}／コーチ：${coach(st.coachName)}`);
+          L.push(`　${ut('buildAiPlanText.31', { stationName: stationName(i), customDrillName: st.customDrillName, step: st.step, perMin: r.perMin, armLoad: st.armLoad, staminaLoad: st.staminaLoad, area: area(st.areaId), coach: coach(st.coachName) })}`);
           const cue = aiCueText(st);
           if (cue) L.push(`　　${cue}`);
         });
-        L.push('・ローテーション（どの班がどのステーションにいるか）：');
+        L.push(ut('buildAiPlanText.32'));
         r.slots.forEach((sl, ri) => L.push(`　R${sl.round} ${sl.start}〜${sl.end}：` + appState.stations.map((_, si) => `${stationName(si)}＝${STATION_LABELS[(si + ri) % appState.stationCount]}`).join('、')));
       }
-      L.push(`・全体テーマ：${(appState.overallTheme || '').trim() || '未入力'}`);
+      L.push(ut('buildAiPlanText.34', { v: (appState.overallTheme || '').trim() || ut('buildAiPlanText.33') }));
       const br = isPos() ? posBalanceResult() : rotBalanceResult();
       const wk = warnKind(isPos() ? groups().flatMap(g => g.drills) : appState.stations);
-      L.push(`・負荷バランス診断（アプリの判定）：肩肘負荷 ${br.totalArm} / ${br.max}、運動量 ${br.totalStamina} / ${br.max}。${br.head.replace(/^\S+\s/, '')}：${br.text}${wk ? `（${warnLabel(wk)}が投げるメニューあり）` : ''}`);
+      L.push(`${ut('buildAiPlanText.36', { totalArm: br.totalArm, max: br.max, totalStamina: br.totalStamina, max2: br.max, replace: br.head.replace(/^\S+\s/, ''), text: br.text, v: wk ? ut('buildAiPlanText.35', { warnLabel: warnLabel(wk) }) : '' })}`);
       const ov = areaOverlaps();
-      L.push(`・エリアの重なり（アプリの判定）：${ov.length ? '重なりあり（' + ov.map(o => `${o.area}に${o.who.join('・')}`).join('、') + '）' : `なし（同じエリアを選んだ${isPos() ? '組' : '班'}はありません）`}。打球の方向や飛距離による交錯は判定していません`);
+      L.push(`${ut('buildAiPlanText.43', { v: ov.length ? ut('buildAiPlanText.37', { list: ov.map(o => ut('buildAiPlanText.39', { area: o.area, join: o.who.join(ut('buildAiPlanText.38')) })).join(ut('buildAiPlanText.37b')) }) : ut('buildAiPlanText.42', { v: isPos() ? ut('buildAiPlanText.40') : ut('buildAiPlanText.41') }) })}`);
       const mem = String(appState.groupMembers || '').trim();
-      if (!mem) L.push(`・${isPos() ? '組' : '班'}分けメンバー：未入力`);
-      else if (mask) L.push(`・${isPos() ? '組' : '班'}分けメンバー（名前は伏せて人数だけ）：${memberCounts(mem).join('、')}`);
-      else { L.push(`・${isPos() ? '組' : '班'}分けメンバー：`); mem.split('\n').forEach(l => l.trim() && L.push('　' + l.trim())); }
+      if (!mem) L.push(ut('buildAiPlanText.46', { v: isPos() ? ut('buildAiPlanText.44') : ut('buildAiPlanText.45') }));
+      else if (mask) L.push(ut('buildAiPlanText.49', { v: isPos() ? ut('buildAiPlanText.47') : ut('buildAiPlanText.48'), join: memberCounts(mem).join('、') }));
+      else { L.push(ut('buildAiPlanText.52', { v: isPos() ? ut('buildAiPlanText.50') : ut('buildAiPlanText.51') })); mem.split('\n').forEach(l => l.trim() && L.push('　' + l.trim())); }
       let text = L.join('\n');
       if (mask) {
         // ほかの欄（テーマ・メニュー名など）に名前が書かれていても残さない
         names.coaches.forEach(c => { text = text.split(c).join(coachAlias[c]); const base = c.replace(/\s*(コーチ|監督|さん|先生)$/, ''); if (base.length >= 2 && base !== c) text = text.split(base).join(coachAlias[c]); });
-        names.members.sort((a, b) => b.length - a.length).forEach(n => { if (n.length >= 2) text = text.split(n).join('（名前）'); });
+        names.members.sort((a, b) => b.length - a.length).forEach(n => { if (n.length >= 2) text = text.split(n).join(ut('buildAiPlanText.53')); });
       }
       return text;
     }
     function buildAiQuestion() {
       const v = aiInputs();
-      const dr = DRILL_LIBRARY.map(d => `・${d.name}（${d.category}／向いている組：${fitsLabel(d)}／肩肘負荷${d.armLoad}）`).join('\n');
+      const dr = DRILL_LIBRARY.map(d => ut('buildAiQuestion.1', { name: d.name, category: d.category, fitsLabel: fitsLabel(d), armLoad: d.armLoad })).join('\n');
       const parts = [
-        'あなたは少年野球の指導経験が豊富なコーチです。以下の練習計画をレビューしてください。',
+        ut('buildAiQuestion.2'),
         '',
-        '【レビューの目的】子どもたちが安全かつ効率的に練習できる計画になっているか確認したいです。安全を保証してほしいのではなく、見落としや、現地で確かめるべき点を挙げてほしいです。',
-        `【チームの情報】学年：${AI_GRADES[v.grade]}／人数：${v.players ? v.players + '人' : '不明'}／コーチ：${v.coaches ? v.coaches + '人' : '不明'}／グラウンド：${v.ground || '不明'}`
+        ut('buildAiQuestion.3'),
+        ut('buildAiQuestion.9', { v: AI_GRADES[v.grade], v2: v.players ? ut('buildAiQuestion.4', { n: v.players }) : ut('buildAiQuestion.5'), v3: v.coaches ? ut('buildAiQuestion.6', { n: v.coaches }) : ut('buildAiQuestion.7'), v4: v.ground || ut('buildAiQuestion.8') })
       ];
-      if (v.ask) parts.push(`【相談したいこと】${v.ask}`);
+      if (v.ask) parts.push(ut('buildAiQuestion.10', { ask: v.ask }));
       parts.push(
-        '【確認してほしいこと】',
-        '1. 練習時間の配分に無理がないか',
-        `2. 子どもの待ち時間が多くないか${v.players ? '' : '（人数が不明なので、確認事項として挙げてください）'}`,
-        '3. 学年・経験に対して練習内容が適切か',
-        '4. 練習場所や移動動線に安全上の懸念がないか',
-        '5. 練習テーマと各メニュー・指導ポイント・声かけに一貫性があるか',
-        '6. 改善するとしたら、何をどう変更すべきか',
-        '【回答方法】良い点／問題点（重要度順）／具体的な改善案／修正後の練習計画の例',
-        '- 修正後の例は、次の範囲で書いてください：方式（ローテーション・ポジション別・レベル別）、班・組は2〜4、時間は分単位、ドリルは下の【使えるドリル】から選ぶ',
-        '- 根拠のない問題指摘は避けてください。情報が不足している場合は、推測せず確認事項として示してください',
-        '- 安全性については、現地の状況を確認できないため、危険がないと断定しないでください。このアプリはエリアの重なりだけを確認しており、打球の方向や飛距離による交錯は判定していません',
-        '- 肩やひじに痛み・違和感がある選手は、投げさせない前提で考えてください',
-        '【練習計画】（アプリが計算した値）',
+        ut('buildAiQuestion.11'),
+        ut('buildAiQuestion.12'),
+        ut('buildAiQuestion.14', { v: v.players ? '' : ut('buildAiQuestion.13') }),
+        ut('buildAiQuestion.15'),
+        ut('buildAiQuestion.16'),
+        ut('buildAiQuestion.17'),
+        ut('buildAiQuestion.18'),
+        ut('buildAiQuestion.19'),
+        ut('buildAiQuestion.20'),
+        ut('buildAiQuestion.21'),
+        ut('buildAiQuestion.22'),
+        ut('buildAiQuestion.23'),
+        ut('buildAiQuestion.24'),
         buildAiPlanText(v.mask),
-        '【使えるドリル】（段階1 基本・段階2 テンポ・段階3 実戦形式）',
+        ut('buildAiQuestion.25'),
         dr
       );
       return parts.join('\n');
@@ -2868,8 +3082,8 @@
     // 相談の対象のプラン（今作っているプラン）を1行で示す（1.9）
     function aiPlanLine() {
       const sch = calculateSchedule();
-      const method = isPos() ? layoutName() : 'ローテーション';
-      return `相談するプラン：${appState.practiceDate || '練習日未入力'}・${method}・${sch.start}〜${sch.end}`;
+      const method = isPos() ? layoutName() : ut('aiPlanLine.1');
+      return ut('aiPlanLine.3', { v: appState.practiceDate || ut('aiPlanLine.2'), method: method, start: sch.start, end: sch.end });
     }
     function openAiModal() {
       closeMenus();
@@ -2903,11 +3117,11 @@
         : copyPlain(text);
       let shareResult;
       if (window.DTShare && typeof window.DTShare.share === 'function') {
-        shareResult = window.DTShare.share({ title: 'CoachSync：練習計画の相談', text });
+        shareResult = window.DTShare.share({ title: ut('sendAiQuestion.1'), text });
       } else if (navigator.share) {
         // shared/share.v1.js が読み込めないときの予備（今までの共有処理）
         try {
-          shareResult = navigator.share({ title: 'CoachSync：練習計画の相談', text })
+          shareResult = navigator.share({ title: ut('sendAiQuestion.2'), text })
             .then(() => 'shared', (e) => (e && e.name === 'AbortError' ? 'cancelled' : 'failed'));
         } catch (e) {
           shareResult = Promise.resolve(e && e.name === 'AbortError' ? 'cancelled' : 'failed');
@@ -2920,11 +3134,11 @@
       done.hidden = false;
       done.textContent = copied
         ? ((result === 'shared' || result === 'cancelled')
-          ? '質問文をコピーしました。共有の画面でAIアプリを選ぶか、AIアプリを開いて貼り付けて送ってください。'
+          ? ut('sendAiQuestion.3')
           // 共有がない端末と、共有が開けなかった（failed）ときは同じ文
-          : '質問文をコピーしました。AIアプリ（チャット）を開いて、入力欄に貼り付けて送ってください。')
-        : 'コピーできませんでした。上の質問文を長押し（PCはドラッグ）して選び、コピーしてください。';
-      showToast(copied ? '質問文をコピーしました' : 'コピーできませんでした。質問文を選んでコピーしてください', !copied);
+          : ut('sendAiQuestion.4'))
+        : ut('sendAiQuestion.5');
+      showToast(copied ? ut('sendAiQuestion.6') : ut('sendAiQuestion.7'), !copied);
     }
 
     function copyTextFallback(text) {
@@ -3042,7 +3256,7 @@
         gs.forEach((g, i) => {
           const opt = document.createElement('option');
           opt.value = String(i);
-          opt.textContent = groupName(g, i) + `（ドリル${g.drills.length}件）`;
+          opt.textContent = groupName(g, i) + ut('openBdModal.1', { length: g.drills.length });
           sel.appendChild(opt);
         });
         // 初めに選ぶ班：1件目の向いている組（なければカテゴリ）に合う班。合う班がなければ1つ目の班
@@ -3050,11 +3264,11 @@
         const idx = fit ? gs.findIndex(g => g.fit === fit) : -1;
         sel.value = String(idx >= 0 ? idx : 0);
         note.textContent = bdPendingTarget.switchToPosition
-          ? 'ポジション別の画面に切りかえて足します。選んだ班の練習メニューに足します。1つの班は最大6件までです。'
-          : '選んだ班の練習メニューに足します。1つの班は最大6件までです。';
+          ? ut('openBdModal.2')
+          : ut('openBdModal.3');
       } else {
         wrap.hidden = true;
-        note.textContent = '今は班（組）のない方式です。「この班に足す」を押すと、ポジション別の班を1つ作って足します。';
+        note.textContent = ut('openBdModal.4');
       }
       document.getElementById('bd-modal').classList.remove('hidden');
       (gs.length ? sel : document.getElementById('bd-ok')).focus();
@@ -3099,9 +3313,9 @@
       syncInputsFromState();
       renderAll();
       if (dropped > 0) {
-        showToast(`班がいっぱいのため、${dropped}件は入れませんでした`, true);
+        showToast(ut('addBdDrills.1', { dropped: dropped }), true);
       } else {
-        showToast(`${groupName(g, gi)}にBaseballDecodeのドリルを${add.length}件足しました`);
+        showToast(ut('addBdDrills.2', { groupName: groupName(g, gi), length: add.length }));
       }
     }
     window.addEventListener('hashchange', checkBdHash);
