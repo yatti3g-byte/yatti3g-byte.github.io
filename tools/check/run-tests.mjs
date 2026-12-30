@@ -1,76 +1,100 @@
+// 自動テストをまとめて動かす。
+//   npm run test                    すべて
+//   npm run test -- --group=1/3     3つに分けたうちの1つ目だけ（GitHub Actions で同時に動かすため。全部の組を合わせると、すべてになる）
 import { spawnSync } from "node:child_process";
+import fs from "node:fs";
+import { fileURLToPath } from "node:url";
 
-const timezones = ["Asia/Tokyo", "UTC", "America/Los_Angeles"];
+// ブラウザを使わないテスト。3つのタイムゾーンで動かす
+const TIMEZONES = ["Asia/Tokyo", "UTC", "America/Los_Angeles"];
+const UNIT = [
+  "datetime.v1.test.js",
+  "storage.v1.test.js",
+  "share.v1.test.js",
+  "qr.v1.test.js",
+  "apps.test.js",
+  "playread.test.js",
+  "run-tests.test.js"
+];
 
-for (const timezone of timezones) {
-  const result = spawnSync(process.execPath, [
-    "--test",
-    "datetime.v1.test.js",
-    "storage.v1.test.js",
-    "share.v1.test.js",
-    "qr.v1.test.js",
-    "apps.test.js",
-    "playread.test.js"
-  ], {
-    cwd: process.cwd(),
-    env: { ...process.env, TZ: timezone },
-    stdio: "inherit"
-  });
-  if (result.status !== 0) process.exit(result.status || 1);
+// ブラウザを使うテスト。数字はかかる時間の目安（秒）で、組の長さをそろえるためだけに使う
+const BROWSER = {
+  "pitchcount.datetime.browser.test.js": 160,
+  "tapscore.datetime.browser.test.js": 120,
+  "share-rest.browser.test.js": 79,
+  "ai-consult-share.browser.test.js": 66,
+  "popup.browser.test.js": 130,
+  "tapscore.i18n.browser.test.js": 58,
+  "baseballdecode-i18n.browser.test.js": 49,
+  "bd-coachsync.browser.test.js": 46,
+  "pitchcount.i18n.browser.test.js": 44,
+  "baseballdecode-ui.browser.test.js": 26,
+  "series-share.browser.test.js": 25,
+  "share-apps.browser.test.js": 20,
+  "tapscore.storage.browser.test.js": 19,
+  "pitchcount.en.browser.test.js": 18,
+  "pitchcount.es.browser.test.js": 17,
+  "baseballdecode-words.browser.test.js": 14,
+  "cross-links.browser.test.js": 14,
+  "qr.browser.test.js": 10,
+  "pitchcount.storage.browser.test.js": 9,
+  "tapscore.en.browser.test.js": 9,
+  "series-links.browser.test.js": 9,
+  "tapscore.es.browser.test.js": 8,
+  "baseballdecode-search.browser.test.js": 7,
+  "playread.browser.test.js": 7,
+  "baseballdecode-history.browser.test.js": 6,
+  "pitchcount.lang.browser.test.js": 6,
+  "tokens.browser.test.js": 6,
+  "baseballdecode-diagrams.browser.test.js": 5,
+  "tapscore.entry.browser.test.js": 5,
+  "pitchcount.rules.browser.test.js": 5,
+  "storage-migration.browser.test.js": 5,
+  "baseballdecode-counters.browser.test.js": 3,
+  "baseballdecode.browser.test.js": 2,
+  "tapscore.lang.browser.test.js": 2,
+  "baseballdecode-split.browser.test.js": 2,
+  "datetime.browser.test.js": 1
+};
+// ほかのテストが終わってから、これだけで動かす
+const ALONE = ["tokens.browser.test.js"];
+
+// 長いものから順に、いちばん短い組へ入れる
+export function groupFiles(count) {
+  const groups = Array.from({ length: count }, () => ({ seconds: 0, files: [] }));
+  for (const [file, seconds] of Object.entries(BROWSER).sort((a, b) => b[1] - a[1])) {
+    const g = groups.reduce((x, y) => (y.seconds < x.seconds ? y : x));
+    g.files.push(file); g.seconds += seconds;
+  }
+  return groups.map(g => g.files);
+}
+// 一覧に書き忘れたテスト・もうないテスト
+export function listProblems(names) {
+  const listed = [...UNIT, ...Object.keys(BROWSER)];
+  return { missing: names.filter(n => !listed.includes(n)), gone: listed.filter(n => !names.includes(n)) };
 }
 
-const browser = spawnSync(process.execPath, [
-  "--test",
-  "datetime.browser.test.js",
-  "pitchcount.datetime.browser.test.js",
-  "pitchcount.i18n.browser.test.js",
-  "pitchcount.storage.browser.test.js",
-  "pitchcount.rules.browser.test.js",
-  "pitchcount.lang.browser.test.js",
-  "pitchcount.en.browser.test.js",
-  "pitchcount.es.browser.test.js",
-  "storage-migration.browser.test.js",
-  "tapscore.storage.browser.test.js",
-  "tapscore.datetime.browser.test.js",
-  "tapscore.i18n.browser.test.js",
-  "tapscore.lang.browser.test.js",
-  "tapscore.en.browser.test.js",
-  "tapscore.entry.browser.test.js",
-  "tapscore.es.browser.test.js",
-  "share-apps.browser.test.js",
-  "ai-consult-share.browser.test.js",
-  "share-rest.browser.test.js",
-  "series-share.browser.test.js",
-  "series-links.browser.test.js",
-  "popup.browser.test.js",
-  "qr.browser.test.js",
-  "baseballdecode.browser.test.js",
-  "baseballdecode-words.browser.test.js",
-  "baseballdecode-counters.browser.test.js",
-  "baseballdecode-search.browser.test.js",
-  "baseballdecode-ui.browser.test.js",
-  "baseballdecode-split.browser.test.js",
-  "baseballdecode-diagrams.browser.test.js",
-  "baseballdecode-i18n.browser.test.js",
-  "baseballdecode-history.browser.test.js",
-  "bd-coachsync.browser.test.js",
-  "cross-links.browser.test.js",
-  "playread.browser.test.js"
-], {
-  cwd: process.cwd(),
-  env: { ...process.env, TZ: "Asia/Tokyo" },
-  stdio: "inherit"
-});
+function run(files, timezone) {
+  if (!files.length) return;
+  const r = spawnSync(process.execPath, ["--test", ...files], { cwd: HERE, env: { ...process.env, TZ: timezone }, stdio: "inherit" });
+  if (r.status !== 0) process.exit(r.status || 1);
+}
 
-if (browser.status !== 0) process.exit(browser.status || 1);
+const HERE = fileURLToPath(new URL(".", import.meta.url));
 
-const tokensBrowser = spawnSync(process.execPath, [
-  "--test",
-  "tokens.browser.test.js"
-], {
-  cwd: process.cwd(),
-  env: { ...process.env, TZ: "Asia/Tokyo" },
-  stdio: "inherit"
-});
+function main() {
+  const { missing, gone } = listProblems(fs.readdirSync(HERE).filter(n => n.endsWith(".test.js")));
+  if (missing.length || gone.length) {
+    console.error(`run-tests.mjs の一覧を直してください。書き忘れ：${missing.join("、") || "なし"}／ファイルがない：${gone.join("、") || "なし"}`);
+    process.exit(1);
+  }
+  const arg = process.argv.slice(2);
+  const m = arg.length ? /^--group=([1-9])\/([1-9])$/.exec(arg[0]) : [null, "1", "1"];
+  if (!m || arg.length > 1 || +m[1] > +m[2]) { console.error("使い方：npm run test -- --group=1/3"); process.exit(1); }
+  const files = groupFiles(+m[2])[+m[1] - 1];
+  if (m[1] === "1") for (const tz of TIMEZONES) run(UNIT, tz);
+  run(files.filter(f => !ALONE.includes(f)), "Asia/Tokyo");
+  for (const f of files.filter(f => ALONE.includes(f))) run([f], "Asia/Tokyo");
+}
 
-if (tokensBrowser.status !== 0) process.exit(tokensBrowser.status || 1);
+if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) main();

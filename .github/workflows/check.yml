@@ -1,4 +1,8 @@
 # リリース前の確認（DUGOUTTOOLS.md §9）を自動で行う。くわしくは tools/check/README.md
+#   plan   … 文書だけの変更かを見て、コードと台帳の確認をする（いつも動く）
+#   pages  … 全ページをブラウザで開く確認（文書だけのPRでは動かさない）
+#   test   … 自動テスト。3つに分けて同時に動かす（文書だけのPRでは動かさない）
+#   check  … 上の結果をまとめる。main を守る設定で必須にしているのは、この名前
 name: check
 
 on:
@@ -14,13 +18,49 @@ concurrency:
   group: check-${{ github.ref }}
   cancel-in-progress: true
 
+defaults:
+  run:
+    working-directory: tools/check
+
 jobs:
-  check:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      docs: ${{ steps.plan.outputs.docs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/check/package-lock.json
+      - name: 文書だけの変更か（main への push では、いつもすべて動かす）
+        id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = pull_request ]; then
+            git diff --name-only --no-renames "$BASE...$HEAD" | node docs-only.mjs | tee -a "$GITHUB_OUTPUT"
+          else
+            echo "docs=false" | tee -a "$GITHUB_OUTPUT"
+          fi
+      - run: npm ci
+      - name: コードと台帳の確認
+        run: npm run check -- --no-pages
+      - name: 台帳のテスト
+        run: node --test apps.test.js run-tests.test.js
+
+  pages:
+    needs: plan
+    if: needs.plan.outputs.docs != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    defaults:
-      run:
-        working-directory: tools/check
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,5 +76,51 @@ jobs:
           npx playwright install --with-deps chromium
       - name: リリース前の確認（結果はこのジョブのまとめに出る）
         run: npm run check
+
+  test:
+    needs: plan
+    if: needs.plan.outputs.docs != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/check/package-lock.json
+      - name: Playwright（Chromium）を入れる
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
       - name: 自動テスト
-        run: npm run test
+        run: npm run test -- --group=${{ matrix.group }}/3
+
+  check:
+    needs: [plan, pages, test]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # 「動かさなかった（skipped）」を成功とみなすのは、文書だけのときだけ
+      - name: 結果をまとめる
+        working-directory: .
+        env:
+          DOCS: ${{ needs.plan.outputs.docs }}
+          PLAN: ${{ needs.plan.result }}
+          PAGES: ${{ needs.pages.result }}
+          TEST: ${{ needs.test.result }}
+        run: |
+          echo "文書だけ：$DOCS ／ plan：$PLAN ／ pages：$PAGES ／ test：$TEST"
+          [ "$PLAN" = success ] || exit 1
+          if [ "$DOCS" = true ]; then
+            [ "$PAGES" = skipped ] && [ "$TEST" = skipped ]
+          else
+            [ "$PAGES" = success ] && [ "$TEST" = success ]
+          fi

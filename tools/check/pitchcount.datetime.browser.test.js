@@ -185,7 +185,10 @@ test("PitchCount matches the base version across rule, date, time, and timezone 
   let comparisons = 0;
 
   try {
-    for (const timezone of TIMEZONES) {
+    // 時間を短くするため、タイムゾーンとルールの組を4つに分けて同時に比べる（組み合わせの数は同じ。下の件数の確認で確かめる）
+    const half = Math.ceil(RULES.length / 2);
+    const lanes = TIMEZONES.flatMap(timezone => [RULES.slice(0, half), RULES.slice(half)].map((rules, i) => ({ timezone, rules, first: i === 0 })));
+    await Promise.all(lanes.map(async ({ timezone, rules, first }) => {
       const context = await browser.newContext({
         timezoneId: timezone,
         viewport: { width: 375, height: 844 },
@@ -201,7 +204,7 @@ test("PitchCount matches the base version across rule, date, time, and timezone 
       before.on("pageerror", error => errors.push(`base: ${error.message}`));
       after.on("pageerror", error => errors.push(`changed: ${error.message}`));
 
-      for (const profile of RULES) {
+      for (const profile of rules) {
         for (const date of DATES) {
           for (const time of TIMES) {
             const fixture = fixtureFor(profile, date);
@@ -218,7 +221,7 @@ test("PitchCount matches the base version across rule, date, time, and timezone 
           }
         }
       }
-      if (timezone === "Asia/Tokyo") {
+      if (first && timezone === "Asia/Tokyo") {
         const fixture = fixtureFor(RULES[0], "2028-03-01");
         const epoch = wallTime("2028-03-01", "00:30", timezone);
         await after.route("**/shared/datetime.v1.js", route => route.fulfill({
@@ -235,7 +238,7 @@ test("PitchCount matches the base version across rule, date, time, and timezone 
       }
       assert.deepEqual(errors, [], `Browser errors in ${timezone}`);
       await context.close();
-    }
+    }));
   } finally {
     await browser.close();
     await close(baselineServer);
