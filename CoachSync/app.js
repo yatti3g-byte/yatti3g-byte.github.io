@@ -731,7 +731,221 @@
         'bd-group-wrap.1': '足す班',
         'bd-cancel.1': '足さない',
         'bd-ok.1': 'この班に足す',
-        'saved-modal.3': '保存済みの練習プラン・振り返り履歴'
+        'saved-modal.3': '保存済みの練習プラン・振り返り履歴',
+        // 段階3b：画面を作る文・知らせ・確認・保存の文・時間の表示（key は「関数の名前.番号」）
+        'FIT_LABELS.1': 'バッテリー',
+        'FIT_LABELS.2': '内野',
+        'FIT_LABELS.3': '外野',
+        'FIT_LABELS.4': '全員',
+        'STEP_TITLES.1': '段階1 基本',
+        'STEP_TITLES.2': '段階2 テンポ',
+        'STEP_TITLES.3': '段階3 実戦形式',
+        'PITCHER_WARN.1': '肩やひじに痛み・違和感がある選手は、投げさせないでください。',
+        'layoutName.1': 'レベル別',
+        'layoutName.2': 'ポジション別',
+        'warnLabel.1': '投手',
+        'warnLabel.2': '投げる選手',
+        'groupName.1': '組{v}',
+        'fitsLabel.1': '・',
+        'normalizeGroup.1': '組{v}',
+        'groupSumText.1': '合計{sum}分。持ち時間（{totalMinutes}分）を{over}分超えています',
+        'groupSumText.2': '（あと{left}分）',
+        'groupSumText.3': '合計{sum}分 / 持ち時間 {totalMinutes}分{v}',
+        'applySample.1': 'サンプル「{name}」を読み込みました',
+        'applySample.2': 'レベル別のサンプルプラン（上級・中級・初級）を読み込みました',
+        'applySample.3': 'ポジション別のサンプルプラン（バッテリー組・内野組・外野組）を読み込みました',
+        'applySample.4': 'バランス重視のサンプルプラン（守備・打撃・走塁）を読み込みました',
+        'chooseSample.1': '今の内容を置きかえますか？',
+        'chooseSample.2': 'まだ保存していない変更があります。サンプル「{name}」を開くと、今の画面の内容（練習の枠・メニュー・振り返り）が置きかわります。置きかえた内容は元に戻せません。残すときは「やめる」を押して、先に上の「保存」で保存してください。',
+        'chooseSample.3': '保存せずにサンプルを開く',
+        'syncInputsFromState.1': '1組',
+        'setThemePreset.1': '全体テーマを設定しました',
+        'SAFETY_NOTE.1': '※打球方向や打球の飛距離による交錯は判定しません。実際の練習前に、周囲の安全を確認してください。',
+        'REM_NOTE.1': '移動・給水や、まとめの前に使えます',
+        'remText.1': '余り{rem}分（{REM_NOTE}）',
+        'flowItemLabel.1': '{title}（{minutes}分）',
+        'calculateSchedule.1': '組別練習',
+        'calculateSchedule.2': 'ローテ',
+        'calculateSchedule.3': '組分け',
+        'calculateSchedule.4': '班分け',
+        'calculateSchedule.5': '全体練習：{name}',
+        'calculateSchedule.6': '全体練習',
+        'calculateSchedule.7': '集合（{W}前）',
+        'calculateSchedule.8': '全体テーマ「{theme}」と{split}を伝える',
+        'calculateSchedule.9': '全体テーマと{split}を伝える',
+        'calculateSchedule.10': '{layoutName}練習（{length}組・ローテなし）',
+        'calculateSchedule.11': '・',
+        'calculateSchedule.12': '{join}が、それぞれのドリルを順に',
+        'calculateSchedule.13': '班別ローテーション（R1〜R{length}）',
+        'calculateSchedule.14': '{perMin}分 × {length}ローテ',
+        'calculateSchedule.15': '余り',
+        'calculateSchedule.16': '全体練習（後）：{name}',
+        'calculateSchedule.17': '全体練習',
+        'calculateSchedule.18': '集合（{W}後）・まとめ',
+        'calculateSchedule.19': '全体テーマ「{theme}」に沿って振り返る',
+        'calculateSchedule.20': '全体テーマに沿って振り返る',
+        'renderFlowTimetable.1': '{start}〜{end}（全体{totalAll}分）',
+        'renderFlowTimetable.2': '終了（全体 {totalAll}分）',
+        'FLOW_KIND.1': '全体練習（前）',
+        'FLOW_KIND.2': '全体練習（後）',
+        'renderFlowDrillInputs.1': 'メニュー名',
+        'renderFlowDrillInputs.2': 'メニュー',
+        'renderFlowDrillInputs.3': '（{length} / {MAX_PRE_DRILLS}個）',
+        'renderTimetable.1': '{sum} / {totalMinutes}分',
+        'rotBalanceResult.1': '⚠️ 肩肘注意',
+        'rotBalanceResult.2': '送球負荷が高いメニューが{highArmCount}つ重なっています。ローテーションで連続投球になるため、1つを「打撃」または「走塁」に変えると肩肘を守れます。',
+        'rotBalanceResult.3': '💡 構成ヒント',
+        'rotBalanceResult.4': '全ステーションが「{v}」になっています。異なる要素（例：守備＋打撃＋走塁）を組み合わせると集中力が持続します。',
+        'rotBalanceResult.5': '✅ 最適バランス',
+        'rotBalanceResult.6': '運動・技術・肩肘負荷が分散されています。全ローテーションを通しても集中力とフォームの質を保てる構成です。',
+        'renderBalanceChecker.1': '全体負荷バランス自動診断',
+        'renderBalanceChecker.2': '肩肘負荷:',
+        'renderBalanceChecker.3': '運動量:',
+        'posBalanceResult.1': '⚠️ 肩肘注意',
+        'posBalanceResult.2': '{name}に、肩肘の負荷が高いメニュー（2以上）が{n}つ',
+        'posBalanceResult.3': '{join}あります。同じ子が何度も投げることになるため、球数・本数を先に決め、合計が多くなりすぎないようにしてください。',
+        'posBalanceResult.4': '💡 構成ヒント',
+        'posBalanceResult.5': 'どの組にもドリルがありません。下のボードで、組ごとにドリルを足してください。',
+        'posBalanceResult.6': '✅ 最適バランス',
+        'posBalanceResult.7': 'どの組でも、肩肘の負荷が高いメニューが重なっていません。',
+        'renderPosBalance.1': '⚠️ 肩肘注意：',
+        'renderPosBalance.2': '{escapeHtml}に、肩肘の負荷が高いメニュー（2以上）が{n}つ',
+        'renderPosBalance.3': '{join}あります。同じ子が何度も投げることになるため、球数・本数を先に決め、合計が多くなりすぎないようにしてください。',
+        'renderPosBalance.4': '💡 構成ヒント：',
+        'renderPosBalance.5': 'どの組にもドリルがありません。下のボードで、組ごとにドリルを足してください。',
+        'renderPosBalance.6': '✅ 最適バランス：',
+        'renderPosBalance.7': 'どの組でも、肩肘の負荷が高いメニューが重なっていません。',
+        'renderPosBalance.8': '全体負荷バランス自動診断（{layoutName}）',
+        'renderPosBalance.9': '肩肘負荷:',
+        'renderPosBalance.10': '運動量:',
+        'renderFieldMap.1': '⚠️ エリア重複あり',
+        'renderFieldMap.2': '<strong class="text-ink">注意：</strong>同じエリアに複数の組が配置されています。打球や送球が交錯しないよう配置を分けるか、防球ネットを挟んでください。',
+        'renderFieldMap.3': '<strong class="text-ink">注意：</strong>同じエリアに複数のステーションが配置されています。打球や送球が交錯しないよう配置を分けるか、防球ネットを挟んでください。',
+        'renderFieldMap.6': '✅ エリア重複なし',
+        'renderFieldMap.7': '各組が別々のエリアに配置されています（同じエリアの重複はありません）。',
+        'renderFieldMap.8': '各ステーションが別々のエリアに配置されています（同じエリアの重複はありません）。',
+        'renderStations.1': '守備',
+        'renderStations.2': '打撃',
+        'renderStations.3': '送球・捕球',
+        'renderStations.4': '走塁・反応',
+        'renderStations.5': 'バッテリー',
+        'renderStations.6': '肩負荷: {repeat}{repeat2}',
+        'renderStations.7': '担当コーチ',
+        'renderStations.8': '例：田中コーチ',
+        'renderStations.9': '配置エリア',
+        'renderStations.10': '意図的練習ドリル（図鑑から選択）',
+        'renderStations.11': 'メニュー名を微調整できます',
+        'renderStations.12': '段階（レベルアップ）',
+        'renderStations.13': '切り替えると文も変わります',
+        'renderStations.14': 'コーチ陣の統一指導ポイント（1点集中）',
+        'renderStations.15': '見逃さないNG例（全コーチ共通チェック）',
+        'renderStations.16': '選手同士の声かけミッション',
+        'renderStations.17': '待機中・ペア用',
+        'renderStations.18': '観察するポイント（何を見るか）',
+        'renderStations.19': '具体的な声かけワード例',
+        'changeStationDrill.1': '{stationName}のメニューを更新しました',
+        'changeStationStep.1': '{stationName}を段階{stepNum}の指導ポイントへ切り替えました',
+        'applyLayoutUI.1': '「組」は場所を動かず、メニューを上から順に行います（ローテなし）。',
+        'applyLayoutUI.2': '「班」は、時間ごとに次のステーションへ回ります（全員が全部のメニューをやります）。',
+        'applyLayoutUI.3': '各組の持ち時間です。組ごとのドリルの合計が超えたら知らせます。',
+        'applyLayoutUI.4': '班別ローテの合計です。班の数で割って1ローテの分数を出します。',
+        'applyLayoutUI.5': '組別練習',
+        'applyLayoutUI.6': 'ローテ',
+        'applyLayoutUI.7': '組分け',
+        'applyLayoutUI.8': '班分け',
+        'applyLayoutUI.9': '{layoutName}ボード（組ごとのドリル・統一基準・声かけ）',
+        'applyLayoutUI.10': 'ステーション設計ボード（各ステーションのメニュー・統一基準・声かけ）',
+        'applyLayoutUI.11': '1つの組は3〜5人が目安です。多いときは、同じドリルを2か所に分けると待ち時間が減ります。',
+        'applyLayoutUI.12': '1つの班は3〜5人が目安です。多いときは、同じメニューを2か所に分けると待ち時間が減ります。',
+        'applyLayoutUI.13': '例：\nA班（4名）：たろう、けんた、ゆうと、そうた\nB班（4名）：はるき、りく、あおい、みなと\nC班（4名）：だいち、れん、いつき、ひなた',
+        'applyLayoutUI.14': '例：\n上級（4名）：たろう、けんた、ゆうと、そうた\n中級（4名）：はるき、りく、あおい、みなと\n初級（4名）：だいち、れん、いつき、ひなた',
+        'applyLayoutUI.15': '例：\nバッテリー組（3名）：たろう、けんた、ゆうと\n内野組（5名）：そうた、はるき、りく、あおい、みなと\n外野組（4名）：だいち、れん、いつき、ひなた',
+        'setLayout.1': '方式を「ローテーション」にしました',
+        'setLayout.2': '方式を「{layoutName}（ローテなし）」にしました',
+        'drillOptionsFor.1': 'この組に向く（{v}）',
+        'drillOptionsFor.2': '全員向け',
+        'drillOptionsFor.3': 'ほかのドリル',
+        'timeLabel.1': '（持ち時間を過ぎます）',
+        'renderPosBoard.1': '{gname}の{v}番目',
+        'renderPosBoard.2': 'BaseballDecodeより',
+        'renderPosBoard.3': '<span class="cs-bd-src">BaseballDecodeより</span>',
+        'renderPosBoard.4': '向いている組：{fitsLabel}',
+        'renderPosBoard.5': '肩肘負荷 {repeat}{repeat2}',
+        'renderPosBoard.6': '分',
+        'renderPosBoard.7': '指導ポイント・声かけ',
+        'renderPosBoard.8': 'メニュー名',
+        'renderPosBoard.9': 'コーチ陣の統一指導ポイント',
+        'renderPosBoard.10': '見逃さないNG例',
+        'renderPosBoard.11': '観察するポイント（選手どうし）',
+        'renderPosBoard.12': '声かけワード例',
+        'renderPosBoard.13': '担当コーチ',
+        'renderPosBoard.14': '例：田中コーチ',
+        'renderPosBoard.15': '配置エリア',
+        'renderPosBoard.16': '先に出すドリル（この組の向き）',
+        'renderPosBoard.17': 'ドリル（上から順にやります）',
+        'renderPosBoard.18': '<p class="cs-flow-note">ドリルがありません。「＋ ドリルを足す」で足してください。</p>',
+        'renderPosBoard.19': '＋ ドリルを足す',
+        'addGroupDrill.1': '段階{step}・',
+        'addGroupDrill.2': '{groupName}に「{name}」（{v}{m}分）を足しました',
+        'removeGroupDrill.1': '{groupName}から「{name}」を外しました',
+        'moveGroupDrill.1': '上へ',
+        'moveGroupDrill.2': '下へ',
+        'changeGroupDrill.1': '{groupName}の{v}番目を「{customDrillName}」にしました',
+        'changeGroupStep.1': '{groupName}の「{customDrillName}」を段階{n}の指導ポイントへ切り替えました',
+        'qrSvg.1': 'CoachSyncを開くQRコード',
+        'copyTextFallback.1': 'LINE用の文をコピーしました。LINEのトークに貼り付けて送ってください',
+        'copyTextFallback.2': 'コピーに失敗しました。ブラウザの権限をご確認ください',
+        'MSG_SAVE_FAIL.1': '保存できませんでした。端末の空き容量か、プライベートブラウズでないかを確かめてください。今の内容は画面に残っています。',
+        'MSG_DELETE_FAIL.1': '削除できませんでした。端末の空き容量か、プライベートブラウズでないかを確かめてください。',
+        'MSG_UNAVAILABLE.1': 'このブラウザでは、保存したプランを読み書きできません。プライベートブラウズやサイトデータの設定を確かめてください。',
+        'MSG_BROKEN.1': '保存したプランのデータを読めませんでした。データは消さずに残してあり、そのあいだはプランを保存しません（上書きしないため）。必要な内容は「A4ブリーフィング出力」か「LINE用の文をコピー」で残してください。',
+        'saveCurrentPlan.1': '保存しました。保存履歴の1件目です（全{length}件・最大{MAX_PLANS}件）',
+        'saveCurrentPlan.2': '・',
+        'saveCurrentPlan.3': '日付のないプラン',
+        'saveCurrentPlan.4': '保存できるのは{n}件までです',
+        'saveCurrentPlan.6': '保存すると、いちばん古いプラン（{label}）が消えます。消したプランは元に戻せません。',
+        'saveCurrentPlan.8': '古いプランを消して保存する',
+        'openSavedPlansModal.1': 'まだ保存されたプランはありません。',
+        'openSavedPlansModal.2': '上の「保存」から記録できます。',
+        'openSavedPlansModal.3': '{escapeHtml}（{savedLayoutLabel} / {escapeHtml2}分{flowExtraLabel}）',
+        'openSavedPlansModal.4': '保存: {escapeHtml}',
+        'openSavedPlansModal.5': 'テーマ：{escapeHtml}',
+        'openSavedPlansModal.6': 'メニュー：{savedMenuLabel}',
+        'openSavedPlansModal.7': '削除',
+        'openSavedPlansModal.8': 'このプランを読み込む',
+        'openSavedPlansModal.9': '読めないプランが1件あります（{v}件目）',
+        'openSavedPlansModal.10': '削除',
+        'flowExtraLabel.1': '＋ 前後{n}分',
+        'savedLayoutLabel.1': 'ポジション別・{length}組',
+        'savedLayoutLabel.2': 'レベル別・{length}組',
+        'savedLayoutLabel.3': '{escapeHtml}班',
+        'savedMenuLabel.1': '（段階{step}）',
+        'savedMenuLabel.2': 'なし',
+        'savedMenuLabel.3': '{escapeHtml}（段階{escapeHtml2}）',
+        'restoreSavedPlan.1': '今の内容を置きかえますか？',
+        'restoreSavedPlan.2': 'まだ保存していない変更があります。読み込むと、今の画面の内容（練習の枠・メニュー・振り返り）が、選んだプランに置きかわります。置きかえた内容は元に戻せません。残すときは「やめる」を押して、先に上の「保存」で保存してください。',
+        'restoreSavedPlan.3': '保存せずに読み込む',
+        'doRestoreSavedPlan.1': 'このプランは読み込めませんでした。保存履歴を開き直してください。',
+        'doRestoreSavedPlan.2': '保存プラン（{layoutName}）を読み込みました。段階を1つ上げると、次の練習になります。',
+        'doRestoreSavedPlan.3': '保存プランを読み込みました。段階を1つ上げると、次の練習になります。',
+        'clearBrokenPlans.1': '読めない保存データを消しますか？',
+        'clearBrokenPlans.2': '保存したプランのデータ（読めない状態のもの）をすべて消して、また保存できるようにします。消したデータは元に戻せません。',
+        'clearBrokenPlans.3': '読めないデータを消す',
+        'clearBrokenPlans.4': '読めない保存データを消しました。プランをまた保存できます',
+        'renderFlowDrillInputs.a1': '{label}{n}の名前',
+        'renderFlowDrillInputs.a2': '{label}{n}の分数（分）',
+        'renderFlowDrillInputs.a3': '{label}{n}（{name}）を外す',
+        'renderPosBoard.a1': '{no}のドリル',
+        'renderPosBoard.a2': '{no}の分数（分）',
+        'renderPosBoard.a3': '{no}を上へ',
+        'renderPosBoard.a4': '{no}を下へ',
+        'renderPosBoard.a5': '{no}（{name}）を外す',
+        'renderPosBoard.a6': '{no}の段階',
+        'renderPosBoard.a7': '組{n}',
+        'renderPosBoard.a8': '組{n}の名前',
+        'RATINGS.hit': '◎ 狙い通り',
+        'RATINGS.good': '○ おおむね良好',
+        'RATINGS.again': '△ 次回も継続'
       }
     };
     const UI_LANG = 'ja'; // 段階4で、入口の言語（langs.js）から選ぶ
@@ -895,16 +1109,16 @@
     // stations は position のときも消さずに持つ（保存の形を変えない・切り替えて戻れるように）
     const MIN_GROUPS = 2, MAX_GROUPS = 4, MAX_GROUP_DRILLS = 6;
     const FIT_KEYS = ['battery', 'infield', 'outfield', 'all'];
-    const FIT_LABELS = { battery: 'バッテリー', infield: '内野', outfield: '外野', all: '全員' };
-    const STEP_TITLES = ['段階1 基本', '段階2 テンポ', '段階3 実戦形式'];
-    const PITCHER_WARN = '肩やひじに痛み・違和感がある選手は、投げさせないでください。';
+    const FIT_LABELS = { battery: ut('FIT_LABELS.1'), infield: ut('FIT_LABELS.2'), outfield: ut('FIT_LABELS.3'), all: ut('FIT_LABELS.4') };
+    const STEP_TITLES = [ut('STEP_TITLES.1'), ut('STEP_TITLES.2'), ut('STEP_TITLES.3')];
+    const PITCHER_WARN = ut('PITCHER_WARN.1');
     //   level（1.4）：position と同じ仕組み（組ごとにドリルを順に）。levelGroups を使い、向きでの並べかえはしない
     // isPos()：組ごとにドリルを順に並べる組み方（ポジション別・レベル別）のとき true
     function isPos() { return appState.layout === 'position' || appState.layout === 'level'; }
     function isLevel() { return appState.layout === 'level'; }
     function groups() { return isLevel() ? appState.levelGroups : appState.posGroups; }
     function setGroups(list) { if (isLevel()) appState.levelGroups = list; else appState.posGroups = list; }
-    function layoutName() { return isLevel() ? 'レベル別' : 'ポジション別'; }
+    function layoutName() { return isLevel() ? ut('layoutName.1') : ut('layoutName.2'); }
     // レベル別：ドリルを足したときの段階の初期値（組の順に 3・2・1。4つ目も 1）
     function levelStep(gi) { return Math.max(1, 3 - gi); }
     function drillById(id) { return DRILL_LIBRARY.find(d => d.id === id); }
@@ -919,10 +1133,10 @@
       }
       return k;
     }
-    function warnLabel(k) { return k === 'pitcher' ? '投手' : '投げる選手'; }
+    function warnLabel(k) { return k === 'pitcher' ? ut('warnLabel.1') : ut('warnLabel.2'); }
     function needsPitcherWarn(list) { return !!warnKind(list); }
-    function groupName(g, i) { return String(g.name || '').trim() || `組${i + 1}`; }
-    function fitsLabel(d) { return d ? (d.fits || ['all']).map(f => FIT_LABELS[f]).join('・') : ''; }
+    function groupName(g, i) { return String(g.name || '').trim() || ut('groupName.1', { v: i + 1 }); }
+    function fitsLabel(d) { return d ? (d.fits || ['all']).map(f => FIT_LABELS[f]).join(ut('fitsLabel.1')) : ''; }
 
     function createDrillEntry(drillId, step = 1, minutes = 15) {
       const d = drillById(drillId) || DRILL_LIBRARY[0];
@@ -1000,7 +1214,7 @@
     }
     function normalizeGroup(g, i) {
       return {
-        name: (typeof g.name === 'string' ? g.name : `組${i + 1}`).slice(0, 12),
+        name: (typeof g.name === 'string' ? g.name : ut('normalizeGroup.1', { v: i + 1 })).slice(0, 12),
         fit: FIT_KEYS.includes(g.fit) ? g.fit : 'all',
         coachName: (typeof g.coachName === 'string' ? g.coachName : '').slice(0, 30),
         areaId: FIELD_AREAS.some(a => a.id === g.areaId) ? g.areaId : FIELD_AREAS[0].id,
@@ -1050,8 +1264,8 @@
     }
     function groupSumText(t) {
       return t.over > 0
-        ? `合計${t.sum}分。持ち時間（${appState.totalMinutes}分）を${t.over}分超えています`
-        : `合計${t.sum}分 / 持ち時間 ${appState.totalMinutes}分${t.left > 0 ? `（あと${t.left}分）` : ''}`;
+        ? ut('groupSumText.1', { sum: t.sum, totalMinutes: appState.totalMinutes, over: t.over })
+        : `${ut('groupSumText.3', { sum: t.sum, totalMinutes: appState.totalMinutes, v: t.left > 0 ? ut('groupSumText.2', { left: t.left }) : '' })}`;
     }
 
     // 初期ステーション生成ヘルパー
@@ -1149,12 +1363,12 @@
       renderAll();
       markClean();
       if (silent) return;
-      if (id !== 'standard') { showToast(`サンプル「${sampleById(id).name}」を読み込みました`); return; }
+      if (id !== 'standard') { showToast(ut('applySample.1', { name: sampleById(id).name })); return; }
       showToast(isLevel()
-        ? 'レベル別のサンプルプラン（上級・中級・初級）を読み込みました'
+        ? ut('applySample.2')
         : isPos()
-          ? 'ポジション別のサンプルプラン（バッテリー組・内野組・外野組）を読み込みました'
-          : 'バランス重視のサンプルプラン（守備・打撃・走塁）を読み込みました');
+          ? ut('applySample.3')
+          : ut('applySample.4'));
     }
     // 前の版からの呼び名（標準のサンプル）
     function loadSamplePreset(silent = false) { applySample('standard', silent); }
@@ -1168,9 +1382,9 @@
       closeSampleModal();
       if (isDirty()) {
         openConfirm({
-          title: '今の内容を置きかえますか？',
-          body: `まだ保存していない変更があります。サンプル「${sampleById(id).name}」を開くと、今の画面の内容（練習の枠・メニュー・振り返り）が置きかわります。置きかえた内容は元に戻せません。残すときは「やめる」を押して、先に上の「保存」で保存してください。`,
-          ok: '保存せずにサンプルを開く',
+          title: ut('chooseSample.1'),
+          body: ut('chooseSample.2', { name: sampleById(id).name }),
+          ok: ut('chooseSample.3'),
           onOk: () => applySample(id)
         });
         return;
@@ -1194,7 +1408,7 @@
       const gc = document.getElementById('group-count');
       // BaseballDecodeから班を1つ作ったときだけ「1組」を出す（ふだんは2〜4組）
       let one = gc.querySelector('option[value="1"]');
-      if (groups().length === 1 && !one) { one = document.createElement('option'); one.value = '1'; one.textContent = '1組'; gc.prepend(one); }
+      if (groups().length === 1 && !one) { one = document.createElement('option'); one.value = '1'; one.textContent = ut('syncInputsFromState.1'); gc.prepend(one); }
       if (groups().length !== 1 && one) one.remove();
       gc.value = String(groups().length || 3);
       renderPreDrillInputs();
@@ -1220,15 +1434,15 @@
       appState.overallTheme = text;
       document.getElementById('overall-theme').value = text;
       renderTimetable();
-      showToast('全体テーマを設定しました');
+      showToast(ut('setThemePreset.1'));
     }
 
     // 評価の表示（1.6）。保存する値は前の版と同じ。知らない値は、そのまま出す
-    // 練習の評価は固定の値（hit・good・again）で保存する（DUGOUTTOOLS.md §6）。段階1より前は表示の文で保存していたので、読むときに読みかえる
+    // 練習の評価は固定の値（hit・good・again）で保存する（DUGOUTTOOLS.md §6）。表示の文（label）は画面の文言の表から出す。old は前の版の保存の文なので、どの言語でも日本語のまま。段階1より前は表示の文で保存していたので、読むときに読みかえる
     const RATINGS = [
-      { v: 'hit', old: '◎ 狙い通り達成', label: '◎ 狙い通り' },
-      { v: 'good', old: '○ 概ね良好', label: '○ おおむね良好' },
-      { v: 'again', old: '△ 要継続反復', label: '△ 次回も継続' }
+      { v: 'hit', old: '◎ 狙い通り達成', label: ut('RATINGS.hit') },
+      { v: 'good', old: '○ 概ね良好', label: ut('RATINGS.good') },
+      { v: 'again', old: '△ 要継続反復', label: ut('RATINGS.again') }
     ];
     function normalizeRating(v) {
       const r = RATINGS.find(x => x.v === v || x.old === v);
@@ -1299,11 +1513,11 @@
       const rem = Math.max(0, appState.totalMinutes - perMin * appState.stationCount);
       return { perMin, slots, rem, remStart: fmtMins(currentMins), remEnd: fmtMins(currentMins + rem) };
     }
-    const SAFETY_NOTE = '※打球方向や打球の飛距離による交錯は判定しません。実際の練習前に、周囲の安全を確認してください。';
-    const REM_NOTE = '移動・給水や、まとめの前に使えます';
-    function remText(rem) { return `余り${rem}分（${REM_NOTE}）`; }
+    const SAFETY_NOTE = ut('SAFETY_NOTE.1');
+    const REM_NOTE = ut('REM_NOTE.1');
+    function remText(rem) { return ut('remText.1', { rem: rem, REM_NOTE: REM_NOTE }); }
     // 練習の流れの1行の太字の部分（余りは「余り○分（…）」の形で出す）
-    function flowItemLabel(it) { return it.kind === 'rem' ? remText(it.minutes) : `${it.title}（${it.minutes}分）`; }
+    function flowItemLabel(it) { return it.kind === 'rem' ? remText(it.minutes) : ut('flowItemLabel.1', { title: it.title, minutes: it.minutes }); }
 
     // ローテ前の全体の時間（全体練習＋集合）
     function preMinutesBeforeRotation() {
@@ -1314,45 +1528,45 @@
     function calculateSchedule() {
       const { perMin, slots, rem } = calculateRotations();
       const theme = (appState.overallTheme || '').trim();
-      const W = isPos() ? '組別練習' : 'ローテ';
-      const split = isPos() ? '組分け' : '班分け';
+      const W = isPos() ? ut('calculateSchedule.1') : ut('calculateSchedule.2');
+      const split = isPos() ? ut('calculateSchedule.3') : ut('calculateSchedule.4');
       const items = [];
       let cur = startMinutes();
       (appState.preDrills || []).forEach(d => {
         if (!(d.minutes > 0)) return;
         items.push({ kind: 'pre', start: fmtMins(cur), end: fmtMins(cur + d.minutes), minutes: d.minutes,
-          title: '全体練習：' + ((d.name || '').trim() || '全体練習'), note: '' });
+          title: ut('calculateSchedule.5', { name: (d.name || '').trim() || ut('calculateSchedule.6') }), note: '' });
         cur += d.minutes;
       });
       if (appState.gatherBefore > 0) {
         items.push({ kind: 'gather', start: fmtMins(cur), end: fmtMins(cur + appState.gatherBefore), minutes: appState.gatherBefore,
-          title: `集合（${W}前）`, note: theme ? `全体テーマ「${theme}」と${split}を伝える` : `全体テーマと${split}を伝える` });
+          title: ut('calculateSchedule.7', { W: W }), note: theme ? ut('calculateSchedule.8', { theme: theme, split: split }) : ut('calculateSchedule.9', { split: split }) });
         cur += appState.gatherBefore;
       }
       const rotStart = cur;
       if (isPos()) {
         cur += appState.totalMinutes;
         items.push({ kind: 'rot', start: fmtMins(rotStart), end: fmtMins(cur), minutes: appState.totalMinutes,
-          title: `${layoutName()}練習（${groups().length}組・ローテなし）`,
-          note: `${groups().map(groupName).join('・')}が、それぞれのドリルを順に` });
+          title: ut('calculateSchedule.10', { layoutName: layoutName(), length: groups().length }),
+          note: ut('calculateSchedule.12', { join: groups().map(groupName).join(ut('calculateSchedule.11')) }) });
       } else {
         cur += perMin * slots.length;
         items.push({ kind: 'rot', start: fmtMins(rotStart), end: fmtMins(cur), minutes: perMin * slots.length,
-          title: `班別ローテーション（R1〜R${slots.length}）`, note: `${perMin}分 × ${slots.length}ローテ` });
+          title: ut('calculateSchedule.13', { length: slots.length }), note: ut('calculateSchedule.14', { perMin: perMin, length: slots.length }) });
         if (rem > 0) {
-          items.push({ kind: 'rem', start: fmtMins(cur), end: fmtMins(cur + rem), minutes: rem, title: '余り', note: '' });
+          items.push({ kind: 'rem', start: fmtMins(cur), end: fmtMins(cur + rem), minutes: rem, title: ut('calculateSchedule.15'), note: '' });
           cur += rem;
         }
       }
       (appState.postDrills || []).forEach(d => {
         if (!(d.minutes > 0)) return;
         items.push({ kind: 'post', start: fmtMins(cur), end: fmtMins(cur + d.minutes), minutes: d.minutes,
-          title: '全体練習（後）：' + ((d.name || '').trim() || '全体練習'), note: '' });
+          title: ut('calculateSchedule.16', { name: (d.name || '').trim() || ut('calculateSchedule.17') }), note: '' });
         cur += d.minutes;
       });
       if (appState.gatherAfter > 0) {
         items.push({ kind: 'gather', start: fmtMins(cur), end: fmtMins(cur + appState.gatherAfter), minutes: appState.gatherAfter,
-          title: `集合（${W}後）・まとめ`, note: theme ? `全体テーマ「${theme}」に沿って振り返る` : '全体テーマに沿って振り返る' });
+          title: ut('calculateSchedule.18', { W: W }), note: theme ? ut('calculateSchedule.19', { theme: theme }) : ut('calculateSchedule.20') });
         cur += appState.gatherAfter;
       }
       const hasFlow = items.some(it => it.kind !== 'rot' && it.kind !== 'rem'); // 余りだけでは「流れ」を出さない（前後なしは今まで通り）
@@ -1364,27 +1578,27 @@
       const box = document.getElementById('flow-timetable');
       box.hidden = !sch.hasFlow;
       if (!sch.hasFlow) return;
-      document.getElementById('flow-sum').textContent = `${sch.start}〜${sch.end}（全体${sch.totalAll}分）`;
+      document.getElementById('flow-sum').textContent = ut('renderFlowTimetable.1', { start: sch.start, end: sch.end, totalAll: sch.totalAll });
       document.getElementById('flow-list').innerHTML = sch.items.map(it => `
         <li class="${it.kind === 'rot' ? 'cs-rot' : ''}">
           <span class="cs-ft">${it.start}〜${it.end}</span>
           <span class="cs-fl"><b>${escapeHtml(flowItemLabel(it))}</b>${it.note ? `<span>${escapeHtml(it.note)}</span>` : ''}</span>
         </li>`).join('') + `
-        <li class="cs-end"><span class="cs-ft">${sch.end}</span><span class="cs-fl"><b>終了（全体 ${sch.totalAll}分）</b></span></li>`;
+        <li class="cs-end"><span class="cs-ft">${sch.end}</span><span class="cs-fl"><b>${ut('renderFlowTimetable.2', { totalAll: sch.totalAll })}</b></span></li>`;
     }
 
     // 全体練習（前・後）の入力。kind：'pre'＝前（preDrills）、'post'＝後（postDrills）
-    const FLOW_KIND = { pre: { key: 'preDrills', label: '全体練習（前）' }, post: { key: 'postDrills', label: '全体練習（後）' } };
+    const FLOW_KIND = { pre: { key: 'preDrills', label: ut('FLOW_KIND.1') }, post: { key: 'postDrills', label: ut('FLOW_KIND.2') } };
     function renderFlowDrillInputs(kind) {
       const K = FLOW_KIND[kind];
       const list = appState[K.key] || [];
       document.getElementById(kind + '-drill-rows').innerHTML = list.map((d, i) => `
         <div class="cs-pre-row">
-          <input type="text" class="cs-in cs-name" list="${kind}-candidates" maxlength="40" value="${escapeHtml(d.name)}" placeholder="メニュー名" aria-label="${K.label}${i + 1}の名前" oninput="updateFlowDrill('${kind}', ${i}, 'name', this.value)" />
-          <input type="number" inputmode="numeric" class="cs-in cs-min" min="0" max="120" step="1" value="${d.minutes}" aria-label="${K.label}${i + 1}の分数（分）" oninput="updateFlowDrill('${kind}', ${i}, 'minutes', this.value)" />
-          <button type="button" class="cs-del" aria-label="${K.label}${i + 1}（${escapeHtml(d.name || 'メニュー')}）を外す" onclick="removeFlowDrill('${kind}', ${i})">✕</button>
+          <input type="text" class="cs-in cs-name" list="${kind}-candidates" maxlength="40" value="${escapeHtml(d.name)}" placeholder="${ut('renderFlowDrillInputs.1')}" aria-label="${ut('renderFlowDrillInputs.a1', { label: K.label, n: i + 1 })}" oninput="updateFlowDrill('${kind}', ${i}, 'name', this.value)" />
+          <input type="number" inputmode="numeric" class="cs-in cs-min" min="0" max="120" step="1" value="${d.minutes}" aria-label="${ut('renderFlowDrillInputs.a2', { label: K.label, n: i + 1 })}" oninput="updateFlowDrill('${kind}', ${i}, 'minutes', this.value)" />
+          <button type="button" class="cs-del" aria-label="${ut('renderFlowDrillInputs.a3', { label: K.label, n: i + 1, name: escapeHtml(d.name || ut('renderFlowDrillInputs.2')) })}" onclick="removeFlowDrill('${kind}', ${i})">✕</button>
         </div>`).join('');
-      document.getElementById(kind + '-count').textContent = `（${list.length} / ${MAX_PRE_DRILLS}個）`;
+      document.getElementById(kind + '-count').textContent = ut('renderFlowDrillInputs.3', { length: list.length, MAX_PRE_DRILLS: MAX_PRE_DRILLS });
       document.getElementById(kind + '-add').hidden = list.length >= MAX_PRE_DRILLS;
       document.getElementById(kind + '-head').hidden = list.length === 0;
     }
@@ -1442,7 +1656,7 @@
         document.getElementById('pos-block-min').textContent = appState.totalMinutes;
         document.getElementById('pos-bar-name').textContent = layoutName();
         document.getElementById('pos-pills').innerHTML = groups().map((g, i) => `
-          <span class="cs-pill${ts[i].over ? ' cs-pill-over' : ''}">${ts[i].over ? '⚠️ ' : ''}<b>${escapeHtml(groupName(g, i))}</b> ${ts[i].sum} / ${appState.totalMinutes}分</span>`).join('');
+          <span class="cs-pill${ts[i].over ? ' cs-pill-over' : ''}">${ts[i].over ? '⚠️ ' : ''}<b>${escapeHtml(groupName(g, i))}</b> ${ut('renderTimetable.1', { sum: ts[i].sum, totalMinutes: appState.totalMinutes })}</span>`).join('');
         renderPosTimes();
       }
     }
@@ -1459,12 +1673,12 @@
       const totalArm = appState.stations.reduce((acc, s) => acc + s.armLoad, 0);
       const totalStamina = appState.stations.reduce((acc, s) => acc + s.staminaLoad, 0);
       const max = appState.stationCount * 3;
-      if (highArmCount >= 2) return { kind: 'warn', head: '⚠️ 肩肘注意', totalArm, totalStamina, max, highArmCount,
-        text: `送球負荷が高いメニューが${highArmCount}つ重なっています。ローテーションで連続投球になるため、1つを「打撃」または「走塁」に変えると肩肘を守れます。` };
-      if (categories.length === 1 && appState.stations.length > 1) return { kind: 'hint', head: '💡 構成ヒント', totalArm, totalStamina, max, highArmCount,
-        text: `全ステーションが「${categories[0]}」になっています。異なる要素（例：守備＋打撃＋走塁）を組み合わせると集中力が持続します。` };
-      return { kind: 'ok', head: '✅ 最適バランス', totalArm, totalStamina, max, highArmCount,
-        text: '運動・技術・肩肘負荷が分散されています。全ローテーションを通しても集中力とフォームの質を保てる構成です。' };
+      if (highArmCount >= 2) return { kind: 'warn', head: ut('rotBalanceResult.1'), totalArm, totalStamina, max, highArmCount,
+        text: ut('rotBalanceResult.2', { highArmCount: highArmCount }) };
+      if (categories.length === 1 && appState.stations.length > 1) return { kind: 'hint', head: ut('rotBalanceResult.3'), totalArm, totalStamina, max, highArmCount,
+        text: ut('rotBalanceResult.4', { v: categories[0] }) };
+      return { kind: 'ok', head: ut('rotBalanceResult.5'), totalArm, totalStamina, max, highArmCount,
+        text: ut('rotBalanceResult.6') };
     }
     function renderBalanceChecker() {
       if (isPos()) { renderPosBalance(); return; }
@@ -1480,10 +1694,10 @@
 
       container.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <span class="text-xs font-bold text-muted">全体負荷バランス自動診断</span>
+          <span class="text-xs font-bold text-muted">${ut('renderBalanceChecker.1')}</span>
           <div class="flex items-center gap-3 text-xs font-bold">
-            <span class="text-ink">肩肘負荷: <strong class="${highArmCount >= 2 ? 'text-hit' : 'text-accent-text'}">${totalArm} / ${appState.stationCount * 3}</strong></span>
-            <span class="text-ink">運動量: <strong class="text-ink">${totalStamina} / ${appState.stationCount * 3}</strong></span>
+            <span class="text-ink">${ut('renderBalanceChecker.2')} <strong class="${highArmCount >= 2 ? 'text-hit' : 'text-accent-text'}">${totalArm} / ${appState.stationCount * 3}</strong></span>
+            <span class="text-ink">${ut('renderBalanceChecker.3')} <strong class="text-ink">${totalStamina} / ${appState.stationCount * 3}</strong></span>
           </div>
         </div>
         ${adviceHtml}${warnBoxHtml(appState.stations)}
@@ -1498,9 +1712,9 @@
       const totalArm = all.reduce((a, e) => a + e.armLoad, 0);
       const totalStamina = all.reduce((a, e) => a + e.staminaLoad, 0);
       const r = { all, heavy, totalArm, totalStamina, max: all.length * 3 };
-      if (heavy.length) return Object.assign(r, { head: '⚠️ 肩肘注意', text: `${heavy.map(h => `${h.name}に、肩肘の負荷が高いメニュー（2以上）が${h.n}つ`).join('、')}あります。同じ子が何度も投げることになるため、球数・本数を先に決め、合計が多くなりすぎないようにしてください。` });
-      if (all.length === 0) return Object.assign(r, { head: '💡 構成ヒント', text: 'どの組にもドリルがありません。下のボードで、組ごとにドリルを足してください。' });
-      return Object.assign(r, { head: '✅ 最適バランス', text: 'どの組でも、肩肘の負荷が高いメニューが重なっていません。' });
+      if (heavy.length) return Object.assign(r, { head: ut('posBalanceResult.1'), text: `${ut('posBalanceResult.3', { join: heavy.map(h => ut('posBalanceResult.2', { name: h.name, n: h.n })).join('、') })}` });
+      if (all.length === 0) return Object.assign(r, { head: ut('posBalanceResult.4'), text: ut('posBalanceResult.5') });
+      return Object.assign(r, { head: ut('posBalanceResult.6'), text: ut('posBalanceResult.7') });
     }
     function renderPosBalance() {
       const container = document.getElementById('balance-checker');
@@ -1509,28 +1723,28 @@
       if (heavy.length) {
         adviceHtml = `
           <div class="flex items-start gap-2 text-xs text-ink bg-wn border border-line rounded-xl p-2.5">
-            <span class="font-extrabold shrink-0">⚠️ 肩肘注意：</span>
-            <span>${heavy.map(h => `${escapeHtml(h.name)}に、肩肘の負荷が高いメニュー（2以上）が${h.n}つ`).join('、')}あります。同じ子が何度も投げることになるため、球数・本数を先に決め、合計が多くなりすぎないようにしてください。</span>
+            <span class="font-extrabold shrink-0">${ut('renderPosBalance.1')}</span>
+            <span>${ut('renderPosBalance.3', { join: heavy.map(h => ut('renderPosBalance.2', { escapeHtml: escapeHtml(h.name), n: h.n })).join('、') })}</span>
           </div>`;
       } else if (all.length === 0) {
         adviceHtml = `
           <div class="flex items-start gap-2 text-xs text-ink bg-paper border border-line rounded-xl p-2.5">
-            <span class="font-extrabold shrink-0">💡 構成ヒント：</span>
-            <span>どの組にもドリルがありません。下のボードで、組ごとにドリルを足してください。</span>
+            <span class="font-extrabold shrink-0">${ut('renderPosBalance.4')}</span>
+            <span>${ut('renderPosBalance.5')}</span>
           </div>`;
       } else {
         adviceHtml = `
           <div class="flex items-start gap-2 text-xs text-accent-text bg-accent2 border border-line rounded-xl p-2.5">
-            <span class="font-extrabold shrink-0">✅ 最適バランス：</span>
-            <span>どの組でも、肩肘の負荷が高いメニューが重なっていません。</span>
+            <span class="font-extrabold shrink-0">${ut('renderPosBalance.6')}</span>
+            <span>${ut('renderPosBalance.7')}</span>
           </div>`;
       }
       container.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <span class="text-xs font-bold text-muted">全体負荷バランス自動診断（${layoutName()}）</span>
+          <span class="text-xs font-bold text-muted">${ut('renderPosBalance.8', { layoutName: layoutName() })}</span>
           <div class="flex items-center gap-3 text-xs font-bold">
-            <span class="text-ink">肩肘負荷: <strong class="${heavy.length ? 'text-hit' : 'text-accent-text'}">${totalArm} / ${all.length * 3}</strong></span>
-            <span class="text-ink">運動量: <strong class="text-ink">${totalStamina} / ${all.length * 3}</strong></span>
+            <span class="text-ink">${ut('renderPosBalance.9')} <strong class="${heavy.length ? 'text-hit' : 'text-accent-text'}">${totalArm} / ${all.length * 3}</strong></span>
+            <span class="text-ink">${ut('renderPosBalance.10')} <strong class="text-ink">${totalStamina} / ${all.length * 3}</strong></span>
           </div>
         </div>
         ${adviceHtml}${warnBoxHtml(all)}
@@ -1588,15 +1802,15 @@
       const badge = document.getElementById('safety-badge');
       const msg = document.getElementById('safety-message');
       if (conflictFound) {
-        badge.textContent = '⚠️ エリア重複あり';
+        badge.textContent = ut('renderFieldMap.1');
         badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-wn text-ink';
-        msg.innerHTML = '<strong class="text-ink">注意：</strong>同じエリアに複数の' + (isPos() ? '組' : 'ステーション') + 'が配置されています。打球や送球が交錯しないよう配置を分けるか、防球ネットを挟んでください。';
+        msg.innerHTML = isPos() ? ut('renderFieldMap.2') : ut('renderFieldMap.3');
       } else {
-        badge.textContent = '✅ エリア重複なし';
+        badge.textContent = ut('renderFieldMap.6');
         badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-accent2 text-accent-text';
         msg.textContent = isPos()
-          ? '各組が別々のエリアに配置されています（同じエリアの重複はありません）。'
-          : '各ステーションが別々のエリアに配置されています（同じエリアの重複はありません）。';
+          ? ut('renderFieldMap.7')
+          : ut('renderFieldMap.8');
       }
     }
 
@@ -1637,7 +1851,7 @@
         const currentDrill = DRILL_LIBRARY.find(d => d.id === st.drillId);
 
         // ドリル選択肢生成（カテゴリ別グループ化）
-        const categories = ['守備', '打撃', '送球・捕球', '走塁・反応', 'バッテリー'];
+        const categories = [ut('renderStations.1'), ut('renderStations.2'), ut('renderStations.3'), ut('renderStations.4'), ut('renderStations.5')];
         const drillOptionsHtml = categories.map(cat => {
           const items = DRILL_LIBRARY.filter(d => d.category === cat);
           return `<optgroup label="【${cat}】">
@@ -1659,7 +1873,7 @@
               </div>
               <div class="flex items-center gap-1.5">
                 <span class="text-[11px] font-bold bg-surface ${theme.text} px-2 py-0.5 rounded-md">
-                  肩負荷: ${'●'.repeat(st.armLoad)}${'○'.repeat(3 - st.armLoad)}
+                  ${ut('renderStations.6', { repeat: '●'.repeat(st.armLoad), repeat2: '○'.repeat(3 - st.armLoad) })}
                 </span>
               </div>
             </div>
@@ -1668,14 +1882,14 @@
               <!-- 担当コーチ & 配置場所 -->
               <div class="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label class="block text-[11px] font-bold text-muted mb-1">担当コーチ</label>
+                  <label class="block text-[11px] font-bold text-muted mb-1">${ut('renderStations.7')}</label>
                   <input type="text" value="${escapeHtml(st.coachName)}"
                     oninput="updateStationField(${idx}, 'coachName', this.value)"
-                    placeholder="例：田中コーチ"
+                    placeholder="${ut('renderStations.8')}"
                     class="w-full rounded-lg border border-line px-2.5 py-1.5 text-xs font-bold text-ink focus:outline-none focus:ring-2 focus:ring-accent" />
                 </div>
                 <div>
-                  <label class="block text-[11px] font-bold text-muted mb-1">配置エリア</label>
+                  <label class="block text-[11px] font-bold text-muted mb-1">${ut('renderStations.9')}</label>
                   <select onchange="updateStationField(${idx}, 'areaId', this.value)"
                     class="w-full rounded-lg border border-line px-2 py-1.5 text-xs font-semibold bg-surface focus:outline-none focus:ring-2 focus:ring-accent">
                     ${areaOptionsHtml}
@@ -1685,14 +1899,14 @@
 
               <!-- ドリル選択 -->
               <div>
-                <label class="block text-[11px] font-bold text-muted mb-1">意図的練習ドリル（図鑑から選択）</label>
+                <label class="block text-[11px] font-bold text-muted mb-1">${ut('renderStations.10')}</label>
                 <select onchange="changeStationDrill(${idx}, this.value)"
                   class="w-full rounded-xl border border-line px-3 py-2 text-xs sm:text-sm font-extrabold text-ink bg-paper focus:outline-none focus:ring-2 focus:ring-accent">
                   ${drillOptionsHtml}
                 </select>
                 <input type="text" value="${escapeHtml(st.customDrillName)}"
                   oninput="updateStationField(${idx}, 'customDrillName', this.value)"
-                  placeholder="メニュー名を微調整できます"
+                  placeholder="${ut('renderStations.11')}"
                   class="mt-1.5 w-full rounded-lg border border-line px-2.5 py-1 text-xs text-ink focus:outline-none focus:border-muted" />
               </div>
 
@@ -1700,8 +1914,8 @@
               <!-- 段階1〜3の切り替え -->
               <div>
                 <div class="flex items-center justify-between mb-1">
-                  <label class="text-[11px] font-bold text-muted">段階（レベルアップ）</label>
-                  <span class="text-[10px] font-bold ${theme.text}">切り替えると文も変わります</span>
+                  <label class="text-[11px] font-bold text-muted">${ut('renderStations.12')}</label>
+                  <span class="text-[10px] font-bold ${theme.text}">${ut('renderStations.13')}</span>
                 </div>
                 <div class="grid grid-cols-3 gap-1 bg-paper p-1 rounded-xl">
                   ${[1, 2, 3].map(stepNum => {
@@ -1719,12 +1933,12 @@
               <div class="rounded-xl bg-paper border border-line p-3 space-y-2">
                 <div class="flex items-center gap-1.5 text-xs font-extrabold text-ink">
                   <span class="w-2 h-2 rounded-full bg-ink"></span>
-                  コーチ陣の統一指導ポイント（1点集中）
+                  ${ut('renderStations.14')}
                 </div>
                 <textarea rows="2" oninput="updateStationField(${idx}, 'coachFocus', this.value)"
                   class="w-full rounded-lg border border-line bg-surface p-2 text-xs font-semibold text-ink focus:outline-none focus:ring-1 focus:ring-accent">${escapeHtml(st.coachFocus)}</textarea>
                 <div>
-                  <label class="block text-[10px] font-bold text-hit mb-0.5">見逃さないNG例（全コーチ共通チェック）</label>
+                  <label class="block text-[10px] font-bold text-hit mb-0.5">${ut('renderStations.15')}</label>
                   <input type="text" value="${escapeHtml(st.coachNg)}"
                     oninput="updateStationField(${idx}, 'coachNg', this.value)"
                     class="w-full rounded-lg border border-line bg-surface px-2.5 py-1 text-xs text-ink focus:outline-none" />
@@ -1737,17 +1951,17 @@
                 <div class="flex items-center justify-between">
                   <span class="text-xs font-extrabold text-accent-text flex items-center gap-1.5">
                     <svg class="w-4 h-4 text-accent-text" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" /></svg>
-                    選手同士の声かけミッション
+                    ${ut('renderStations.16')}
                   </span>
-                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-surface text-accent-text">待機中・ペア用</span>
+                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-surface text-accent-text">${ut('renderStations.17')}</span>
                 </div>
                 <div>
-                  <label class="block text-[10px] font-bold text-accent-text mb-0.5">観察するポイント（何を見るか）</label>
+                  <label class="block text-[10px] font-bold text-accent-text mb-0.5">${ut('renderStations.18')}</label>
                   <textarea rows="2" oninput="updateStationField(${idx}, 'buddyWatch', this.value)"
                     class="w-full rounded-lg border border-line bg-surface p-2 text-xs text-ink focus:outline-none focus:ring-1 focus:ring-accent">${escapeHtml(st.buddyWatch)}</textarea>
                 </div>
                 <div>
-                  <label class="block text-[10px] font-bold text-accent-text mb-0.5">具体的な声かけワード例</label>
+                  <label class="block text-[10px] font-bold text-accent-text mb-0.5">${ut('renderStations.19')}</label>
                   <input type="text" value="${escapeHtml(st.buddyVoice)}"
                     oninput="updateStationField(${idx}, 'buddyVoice', this.value)"
                     class="w-full rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs font-extrabold text-accent-text focus:outline-none" />
@@ -1770,7 +1984,7 @@
       const current = appState.stations[idx];
       appState.stations[idx] = createStationFromDrill(idx, drillId, 1, current.coachName, current.areaId);
       renderAll();
-      showToast(`${stationName(idx)}のメニューを更新しました`);
+      showToast(ut('changeStationDrill.1', { stationName: stationName(idx) }));
     }
 
     function changeStationStep(idx, stepNum) {
@@ -1784,7 +1998,7 @@
         current.buddyWatch = sData.buddyWatch;
         current.buddyVoice = sData.buddyVoice;
         renderStations();
-        showToast(`${stationName(idx)}を段階${stepNum}の指導ポイントへ切り替えました`);
+        showToast(ut('changeStationStep.1', { stationName: stationName(idx), stepNum: stepNum }));
       }
     }
 
@@ -1804,32 +2018,32 @@
       document.querySelectorAll('#layout-modes [data-mode]').forEach(li => { const on = li.dataset.mode === appState.layout; li.classList.toggle('on', on); li.hidden = !on; });
       // 用語：ローテーション＝「班」がステーションを順に回る／ポジション別・レベル別＝「組」が場所を動かずメニューを順に行う
       document.getElementById('layout-note').textContent = pos
-        ? '「組」は場所を動かず、メニューを上から順に行います（ローテなし）。'
-        : '「班」は、時間ごとに次のステーションへ回ります（全員が全部のメニューをやります）。';
+        ? ut('applyLayoutUI.1')
+        : ut('applyLayoutUI.2');
       document.getElementById('total-hint').textContent = pos
-        ? '各組の持ち時間です。組ごとのドリルの合計が超えたら知らせます。'
-        : '班別ローテの合計です。班の数で割って1ローテの分数を出します。';
+        ? ut('applyLayoutUI.3')
+        : ut('applyLayoutUI.4');
       document.getElementById('station-count-wrap').hidden = pos;
       document.getElementById('group-count-wrap').hidden = !pos;
-      document.querySelectorAll('.cs-w').forEach(el => { el.textContent = pos ? '組別練習' : 'ローテ'; });
-      document.querySelectorAll('.cs-split').forEach(el => { el.textContent = pos ? '組分け' : '班分け'; });
+      document.querySelectorAll('.cs-w').forEach(el => { el.textContent = pos ? ut('applyLayoutUI.5') : ut('applyLayoutUI.6'); });
+      document.querySelectorAll('.cs-split').forEach(el => { el.textContent = pos ? ut('applyLayoutUI.7') : ut('applyLayoutUI.8'); });
       document.getElementById('stations-grid').hidden = pos;
       document.getElementById('pos-board').hidden = !pos;
       document.getElementById('board-title').textContent = pos
-        ? `${layoutName()}ボード（組ごとのドリル・統一基準・声かけ）`
-        : 'ステーション設計ボード（各ステーションのメニュー・統一基準・声かけ）';
+        ? ut('applyLayoutUI.9', { layoutName: layoutName() })
+        : ut('applyLayoutUI.10');
       document.getElementById('board-desc-rot').hidden = pos;
       document.getElementById('board-desc-pos').hidden = !pos;
       document.getElementById('board-desc-level').hidden = !isLevel();
       // 班分けメモ：組の方式では「組」の言い方と例にする（1.10。入力した文はそのまま）
       document.getElementById('members-note').textContent = pos
-        ? '1つの組は3〜5人が目安です。多いときは、同じドリルを2か所に分けると待ち時間が減ります。'
-        : '1つの班は3〜5人が目安です。多いときは、同じメニューを2か所に分けると待ち時間が減ります。';
+        ? ut('applyLayoutUI.11')
+        : ut('applyLayoutUI.12');
       document.getElementById('group-members').placeholder = !pos
-        ? '例：\nA班（4名）：たろう、けんた、ゆうと、そうた\nB班（4名）：はるき、りく、あおい、みなと\nC班（4名）：だいち、れん、いつき、ひなた'
+        ? ut('applyLayoutUI.13')
         : isLevel()
-          ? '例：\n上級（4名）：たろう、けんた、ゆうと、そうた\n中級（4名）：はるき、りく、あおい、みなと\n初級（4名）：だいち、れん、いつき、ひなた'
-          : '例：\nバッテリー組（3名）：たろう、けんた、ゆうと\n内野組（5名）：そうた、はるき、りく、あおい、みなと\n外野組（4名）：だいち、れん、いつき、ひなた';
+          ? ut('applyLayoutUI.14')
+          : ut('applyLayoutUI.15');
     }
 
     function setLayout(v) {
@@ -1841,7 +2055,7 @@
       openEntries.clear();
       syncInputsFromState();
       renderAll();
-      showToast(v === 'rotation' ? '方式を「ローテーション」にしました' : `方式を「${layoutName()}（ローテなし）」にしました`);
+      showToast(v === 'rotation' ? ut('setLayout.1') : ut('setLayout.2', { layoutName: layoutName() }));
     }
 
     function changeGroupCount() {
@@ -1869,9 +2083,9 @@
     // ドリルの選択肢（ポジション別）：その組に向くもの → 全員向け → ほか の順に出す
     function drillOptionsFor(fit, selectedId) {
       const sets = [];
-      if (fit !== 'all') sets.push([`この組に向く（${FIT_LABELS[fit]}）`, DRILL_LIBRARY.filter(d => d.fits.includes(fit))]);
-      sets.push(['全員向け', DRILL_LIBRARY.filter(d => d.fits.includes('all'))]);
-      sets.push(['ほかのドリル', DRILL_LIBRARY.filter(d => !d.fits.includes('all') && (fit === 'all' || !d.fits.includes(fit)))]);
+      if (fit !== 'all') sets.push([ut('drillOptionsFor.1', { v: FIT_LABELS[fit] }), DRILL_LIBRARY.filter(d => d.fits.includes(fit))]);
+      sets.push([ut('drillOptionsFor.2'), DRILL_LIBRARY.filter(d => d.fits.includes('all'))]);
+      sets.push([ut('drillOptionsFor.3'), DRILL_LIBRARY.filter(d => !d.fits.includes('all') && (fit === 'all' || !d.fits.includes(fit)))]);
       return sets.filter(([, list]) => list.length).map(([label, list]) => `<optgroup label="${label}">
         ${list.map(d => `<option value="${d.id}" ${d.id === selectedId ? 'selected' : ''}>${escapeHtml(d.name)}</option>`).join('')}
       </optgroup>`).join('');
@@ -1879,7 +2093,7 @@
 
     const openEntries = new Set(); // 開いている「指導ポイント・声かけ」（組-番号）
     function toggleEntry(key, open) { if (open) openEntries.add(key); else openEntries.delete(key); }
-    function timeLabel(t) { return t ? `${t.start}〜${t.end}${t.over ? '（持ち時間を過ぎます）' : ''}` : ''; }
+    function timeLabel(t) { return t ? `${t.start}〜${t.end}${t.over ? ut('timeLabel.1') : ''}` : ''; }
 
     function renderPosBoard() {
       const box = document.getElementById('pos-board');
@@ -1891,31 +2105,31 @@
         const entries = g.drills.map((e, i) => {
           const d = drillById(e.drillId);
           const key = gi + '-' + i;
-          const no = `${gname}の${i + 1}番目`;
+          const no = ut('renderPosBoard.1', { gname: gname, v: i + 1 });
           return `<li class="cs-entry">
             <div class="cs-entry-top"><span class="cs-entry-no">${i + 1}</span><span class="cs-entry-time" id="gt-${gi}-${i}"></span></div>
             ${isBdEntry(e)
               ? `<p class="cs-bd-name" style="margin:0;font-size:15px;font-weight:800;color:var(--ink);line-height:1.45;word-break:break-word">${escapeHtml(e.customDrillName)}</p>`
-              : `<select class="cs-in cs-full" aria-label="${no}のドリル" onchange="changeGroupDrill(${gi}, ${i}, this.value)">${isLevel() ? categoryOptions(e.drillId) : drillOptionsFor(g.fit, e.drillId)}</select>`}
+              : `<select class="cs-in cs-full" aria-label="${ut('renderPosBoard.a1', { no })}" onchange="changeGroupDrill(${gi}, ${i}, this.value)">${isLevel() ? categoryOptions(e.drillId) : drillOptionsFor(g.fit, e.drillId)}</select>`}
             <p class="cs-fit">${isBdEntry(e)
-              ? (e.termId ? `<a class="cs-bd-src" href="/BaseballDecode/#${e.termId}" target="_blank" rel="noopener">BaseballDecodeより</a>` : '<span class="cs-bd-src">BaseballDecodeより</span>')
-              : `向いている組：${fitsLabel(d)}`}　肩肘負荷 ${'●'.repeat(e.armLoad)}${'○'.repeat(3 - e.armLoad)}</p>
+              ? (e.termId ? `<a class="cs-bd-src" href="/BaseballDecode/#${e.termId}" target="_blank" rel="noopener">${ut('renderPosBoard.2')}</a>` : ut('renderPosBoard.3'))
+              : ut('renderPosBoard.4', { fitsLabel: fitsLabel(d) })}　${ut('renderPosBoard.5', { repeat: '●'.repeat(e.armLoad), repeat2: '○'.repeat(3 - e.armLoad) })}</p>
             ${needsPitcherWarn([e]) ? `<p class="cs-warn">⚠️ ${PITCHER_WARN}</p>` : ''}
             <div class="cs-entry-ctl">
-              <input type="number" inputmode="numeric" class="cs-in cs-min" min="0" max="120" step="1" value="${e.minutes}" aria-label="${no}の分数（分）" oninput="updateEntryMinutes(${gi}, ${i}, this.value)" /><span class="cs-unit">分</span>
+              <input type="number" inputmode="numeric" class="cs-in cs-min" min="0" max="120" step="1" value="${e.minutes}" aria-label="${ut('renderPosBoard.a2', { no })}" oninput="updateEntryMinutes(${gi}, ${i}, this.value)" /><span class="cs-unit">${ut('renderPosBoard.6')}</span>
               <span class="cs-sp"></span>
-              <button type="button" class="cs-icon" aria-label="${no}を上へ" onclick="moveGroupDrill(${gi}, ${i}, -1)" ${i === 0 ? 'disabled' : ''}>↑</button>
-              <button type="button" class="cs-icon" aria-label="${no}を下へ" onclick="moveGroupDrill(${gi}, ${i}, 1)" ${i === g.drills.length - 1 ? 'disabled' : ''}>↓</button>
-              <button type="button" class="cs-del" aria-label="${no}（${escapeHtml(e.customDrillName)}）を外す" onclick="removeGroupDrill(${gi}, ${i})">✕</button>
+              <button type="button" class="cs-icon" aria-label="${ut('renderPosBoard.a3', { no })}" onclick="moveGroupDrill(${gi}, ${i}, -1)" ${i === 0 ? 'disabled' : ''}>↑</button>
+              <button type="button" class="cs-icon" aria-label="${ut('renderPosBoard.a4', { no })}" onclick="moveGroupDrill(${gi}, ${i}, 1)" ${i === g.drills.length - 1 ? 'disabled' : ''}>↓</button>
+              <button type="button" class="cs-del" aria-label="${ut('renderPosBoard.a5', { no, name: escapeHtml(e.customDrillName) })}" onclick="removeGroupDrill(${gi}, ${i})">✕</button>
             </div>
             <details class="cs-det" ${openEntries.has(key) ? 'open' : ''} ontoggle="toggleEntry('${key}', this.open)">
-              <summary><span class="cs-step-tag">${isBdEntry(e) ? 'BaseballDecode' : STEP_TITLES[e.step - 1]}</span>指導ポイント・声かけ</summary>
-              ${isBdEntry(e) ? '' : `<div class="cs-seg cs-seg3" role="group" aria-label="${no}の段階">${[1, 2, 3].map(n => `<button type="button" aria-pressed="${e.step === n}" onclick="changeGroupStep(${gi}, ${i}, ${n})">${STEP_TITLES[n - 1]}</button>`).join('')}</div>`}
-              <label class="cs-lab">メニュー名<input class="cs-in cs-full" maxlength="60" value="${escapeHtml(e.customDrillName)}" oninput="updateEntryField(${gi}, ${i}, 'customDrillName', this.value)" /></label>
-              <label class="cs-lab">コーチ陣の統一指導ポイント<textarea class="cs-in cs-ta" rows="3" oninput="updateEntryField(${gi}, ${i}, 'coachFocus', this.value)">${escapeHtml(e.coachFocus)}</textarea></label>
-              <label class="cs-lab cs-lab-ng">見逃さないNG例<textarea class="cs-in cs-ta" rows="2" oninput="updateEntryField(${gi}, ${i}, 'coachNg', this.value)">${escapeHtml(e.coachNg)}</textarea></label>
-              <label class="cs-lab">観察するポイント（選手どうし）<textarea class="cs-in cs-ta" rows="2" oninput="updateEntryField(${gi}, ${i}, 'buddyWatch', this.value)">${escapeHtml(e.buddyWatch)}</textarea></label>
-              <label class="cs-lab">声かけワード例<input class="cs-in cs-full" value="${escapeHtml(e.buddyVoice)}" oninput="updateEntryField(${gi}, ${i}, 'buddyVoice', this.value)" /></label>
+              <summary><span class="cs-step-tag">${isBdEntry(e) ? 'BaseballDecode' : STEP_TITLES[e.step - 1]}</span>${ut('renderPosBoard.7')}</summary>
+              ${isBdEntry(e) ? '' : `<div class="cs-seg cs-seg3" role="group" aria-label="${ut('renderPosBoard.a6', { no })}">${[1, 2, 3].map(n => `<button type="button" aria-pressed="${e.step === n}" onclick="changeGroupStep(${gi}, ${i}, ${n})">${STEP_TITLES[n - 1]}</button>`).join('')}</div>`}
+              <label class="cs-lab">${ut('renderPosBoard.8')}<input class="cs-in cs-full" maxlength="60" value="${escapeHtml(e.customDrillName)}" oninput="updateEntryField(${gi}, ${i}, 'customDrillName', this.value)" /></label>
+              <label class="cs-lab">${ut('renderPosBoard.9')}<textarea class="cs-in cs-ta" rows="3" oninput="updateEntryField(${gi}, ${i}, 'coachFocus', this.value)">${escapeHtml(e.coachFocus)}</textarea></label>
+              <label class="cs-lab cs-lab-ng">${ut('renderPosBoard.10')}<textarea class="cs-in cs-ta" rows="2" oninput="updateEntryField(${gi}, ${i}, 'coachNg', this.value)">${escapeHtml(e.coachNg)}</textarea></label>
+              <label class="cs-lab">${ut('renderPosBoard.11')}<textarea class="cs-in cs-ta" rows="2" oninput="updateEntryField(${gi}, ${i}, 'buddyWatch', this.value)">${escapeHtml(e.buddyWatch)}</textarea></label>
+              <label class="cs-lab">${ut('renderPosBoard.12')}<input class="cs-in cs-full" value="${escapeHtml(e.buddyVoice)}" oninput="updateEntryField(${gi}, ${i}, 'buddyVoice', this.value)" /></label>
               ${isBdEntry(e) ? '' : bdTermLinksHtml(e.drillId)}
             </details>
           </li>`;
@@ -1923,17 +2137,17 @@
         return `<article class="cs-group" style="border-color:${theme.hex}">
           <div class="${theme.badge} ${theme.ink} cs-group-head">
             <span class="cs-group-no bg-surface ${theme.text}">${gi + 1}</span>
-            <input class="cs-in cs-gname" maxlength="12" value="${escapeHtml(g.name)}" placeholder="組${gi + 1}" aria-label="組${gi + 1}の名前" oninput="updateGroupField(${gi}, 'name', this.value)" />
+            <input class="cs-in cs-gname" maxlength="12" value="${escapeHtml(g.name)}" placeholder="${ut('renderPosBoard.a7', { n: gi + 1 })}" aria-label="${ut('renderPosBoard.a8', { n: gi + 1 })}" oninput="updateGroupField(${gi}, 'name', this.value)" />
           </div>
           <div class="cs-group-body">
             <div class="cs-grid2">
-              <label class="cs-lab">担当コーチ<input class="cs-in cs-full" maxlength="30" value="${escapeHtml(g.coachName)}" placeholder="例：田中コーチ" oninput="updateGroupField(${gi}, 'coachName', this.value)" /></label>
-              <label class="cs-lab">配置エリア<select class="cs-in cs-full" onchange="updateGroupField(${gi}, 'areaId', this.value)">${areaOpts}</select></label>
+              <label class="cs-lab">${ut('renderPosBoard.13')}<input class="cs-in cs-full" maxlength="30" value="${escapeHtml(g.coachName)}" placeholder="${ut('renderPosBoard.14')}" oninput="updateGroupField(${gi}, 'coachName', this.value)" /></label>
+              <label class="cs-lab">${ut('renderPosBoard.15')}<select class="cs-in cs-full" onchange="updateGroupField(${gi}, 'areaId', this.value)">${areaOpts}</select></label>
             </div>
-            <label class="cs-lab" ${isLevel() ? 'hidden' : ''}>先に出すドリル（この組の向き）<select class="cs-in cs-full" onchange="updateGroupField(${gi}, 'fit', this.value)">${fitOpts}</select></label>
-            <p class="cs-flow-sub">ドリル（上から順にやります）</p>
-            ${g.drills.length ? `<ol class="cs-entries">${entries}</ol>` : '<p class="cs-flow-note">ドリルがありません。「＋ ドリルを足す」で足してください。</p>'}
-            <button type="button" class="cs-chip" onclick="addGroupDrill(${gi})" ${g.drills.length >= MAX_GROUP_DRILLS ? 'hidden' : ''}>＋ ドリルを足す</button>
+            <label class="cs-lab" ${isLevel() ? 'hidden' : ''}>${ut('renderPosBoard.16')}<select class="cs-in cs-full" onchange="updateGroupField(${gi}, 'fit', this.value)">${fitOpts}</select></label>
+            <p class="cs-flow-sub">${ut('renderPosBoard.17')}</p>
+            ${g.drills.length ? `<ol class="cs-entries">${entries}</ol>` : ut('renderPosBoard.18')}
+            <button type="button" class="cs-chip" onclick="addGroupDrill(${gi})" ${g.drills.length >= MAX_GROUP_DRILLS ? 'hidden' : ''}>${ut('renderPosBoard.19')}</button>
             <p class="cs-gsum" id="gsum-${gi}" aria-live="polite"></p>
           </div>
         </article>`;
@@ -1977,7 +2191,7 @@
       const step = isLevel() ? levelStep(gi) : 1;
       g.drills.push(createDrillEntry(pick.id, step, m));
       renderAll();
-      showToast(`${groupName(g, gi)}に「${pick.name}」（${isLevel() ? `段階${step}・` : ''}${m}分）を足しました`);
+      showToast(`${ut('addGroupDrill.2', { groupName: groupName(g, gi), name: pick.name, v: isLevel() ? ut('addGroupDrill.1', { step: step }) : '', m: m })}`);
     }
     function removeGroupDrill(gi, i) {
       const g = groups()[gi];
@@ -1986,7 +2200,7 @@
       g.drills.splice(i, 1);
       openEntries.clear();
       renderAll();
-      showToast(`${groupName(g, gi)}から「${name}」を外しました`);
+      showToast(ut('removeGroupDrill.1', { groupName: groupName(g, gi), name: name }));
     }
     function moveGroupDrill(gi, i, dir) {
       const g = groups()[gi];
@@ -1996,7 +2210,7 @@
       openEntries.clear();
       renderPosBoard();
       renderTimetable();
-      const btn = document.querySelector(`#pos-board article:nth-child(${gi + 1}) .cs-entries > li:nth-child(${j + 1}) .cs-icon[aria-label$="${dir < 0 ? '上へ' : '下へ'}"]`);
+      const btn = document.querySelector(`#pos-board article:nth-child(${gi + 1}) .cs-entries > li:nth-child(${j + 1}) .cs-icon[aria-label$="${dir < 0 ? ut('moveGroupDrill.1') : ut('moveGroupDrill.2')}"]`);
       if (btn && !btn.disabled) btn.focus();
     }
     function changeGroupDrill(gi, i, drillId) {
@@ -2004,7 +2218,7 @@
       if (!g || !g.drills[i]) return;
       g.drills[i] = createDrillEntry(drillId, isLevel() ? levelStep(gi) : 1, g.drills[i].minutes);
       renderAll();
-      showToast(`${groupName(g, gi)}の${i + 1}番目を「${g.drills[i].customDrillName}」にしました`);
+      showToast(ut('changeGroupDrill.1', { groupName: groupName(g, gi), v: i + 1, customDrillName: g.drills[i].customDrillName }));
     }
     function changeGroupStep(gi, i, n) {
       const g = groups()[gi];
@@ -2015,7 +2229,7 @@
       Object.assign(e, { step: n, coachFocus: s.coachFocus, coachNg: s.coachNg, buddyWatch: s.buddyWatch, buddyVoice: s.buddyVoice });
       openEntries.add(gi + '-' + i);
       renderPosBoard();
-      showToast(`${groupName(g, gi)}の「${e.customDrillName}」を段階${n}の指導ポイントへ切り替えました`);
+      showToast(ut('changeGroupStep.1', { groupName: groupName(g, gi), customDrillName: e.customDrillName, n: n }));
     }
     function updateEntryMinutes(gi, i, value) {
       const e = groups()[gi] && groups()[gi].drills[i];
@@ -2086,7 +2300,7 @@
       const n = q.length, Z = 4, W = n + Z * 2; // まわりに4マスの余白（読み取りに必要）
       let d = '';
       for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q[r][c]) d += `M${c + Z} ${r + Z}h1v1h-1z`;
-      return `<svg class="cs-qr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${W}" width="${px}" height="${px}" shape-rendering="crispEdges" role="img" aria-label="CoachSyncを開くQRコード"><rect width="${W}" height="${W}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+      return `<svg class="cs-qr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${W}" width="${px}" height="${px}" shape-rendering="crispEdges" role="img" aria-label="${ut('qrSvg.1')}"><rect width="${W}" height="${W}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
     }
     function creditBandHtml() {
       const mark = `<svg class="cs-credit-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2f7d4f"/><g transform="translate(9 9) scale(.72)"><rect x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)" fill="#fff"/><rect x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)" fill="#fff"/><rect x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)" fill="#fff"/><path d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z" fill="#1f2a22"/></g></svg>`;
@@ -2715,8 +2929,8 @@
 
     function copyTextFallback(text) {
       const done = (ok) => showToast(ok
-        ? 'LINE用の文をコピーしました。LINEのトークに貼り付けて送ってください'
-        : 'コピーに失敗しました。ブラウザの権限をご確認ください', !ok);
+        ? ut('copyTextFallback.1')
+        : ut('copyTextFallback.2'), !ok);
       if (window.DTShare && typeof window.DTShare.copy === 'function') {
         window.DTShare.copy(text).then(done);
         return;
@@ -2897,10 +3111,10 @@
     // =========================================================================
     const STORAGE_KEY = 'coachsync_saved_plans_v1';
     const MAX_PLANS = 20;
-    const MSG_SAVE_FAIL = '保存できませんでした。端末の空き容量か、プライベートブラウズでないかを確かめてください。今の内容は画面に残っています。';
-    const MSG_DELETE_FAIL = '削除できませんでした。端末の空き容量か、プライベートブラウズでないかを確かめてください。';
-    const MSG_UNAVAILABLE = 'このブラウザでは、保存したプランを読み書きできません。プライベートブラウズやサイトデータの設定を確かめてください。';
-    const MSG_BROKEN = '保存したプランのデータを読めませんでした。データは消さずに残してあり、そのあいだはプランを保存しません（上書きしないため）。必要な内容は「A4ブリーフィング出力」か「LINE用の文をコピー」で残してください。';
+    const MSG_SAVE_FAIL = ut('MSG_SAVE_FAIL.1');
+    const MSG_DELETE_FAIL = ut('MSG_DELETE_FAIL.1');
+    const MSG_UNAVAILABLE = ut('MSG_UNAVAILABLE.1');
+    const MSG_BROKEN = ut('MSG_BROKEN.1');
 
     // 保存の読み書きは shared/storage.v1.js（DTStorage）を使う（DUGOUTTOOLS.md §6）。
     // 読みこめなかったときも動くように、今までの読み書きを予備に残す（localStorage をじかに触るのは、この予備だけ）
@@ -2994,18 +3208,18 @@
         if (writeSavedPlans(next)) {
           markClean();
           // 新しいプランは保存履歴のいちばん上（1件目）に入る
-          showToast(`保存しました。保存履歴の1件目です（全${next.length}件・最大${MAX_PLANS}件）`);
+          showToast(ut('saveCurrentPlan.1', { length: next.length, MAX_PLANS: MAX_PLANS }));
         } else {
           showToast(MSG_SAVE_FAIL, true);
         }
       };
       if (r.plans.length >= MAX_PLANS) {
         const oldest = r.plans[r.plans.length - 1] || {};
-        const label = [oldest.practiceDate, oldest.overallTheme].filter(Boolean).map(String).join('・') || '日付のないプラン';
+        const label = [oldest.practiceDate, oldest.overallTheme].filter(Boolean).map(String).join(ut('saveCurrentPlan.2')) || ut('saveCurrentPlan.3');
         openConfirm({
-          title: '保存できるのは' + MAX_PLANS + '件までです',
-          body: '保存すると、いちばん古いプラン（' + label + '）が消えます。消したプランは元に戻せません。',
-          ok: '古いプランを消して保存する',
+          title: ut('saveCurrentPlan.4', { n: MAX_PLANS }),
+          body: ut('saveCurrentPlan.6', { label }),
+          ok: ut('saveCurrentPlan.8'),
           onOk: doSave
         });
         return;
@@ -3022,17 +3236,17 @@
         list.innerHTML = `<p class="text-sm text-ink bg-wn border border-line rounded-xl p-3"></p>`;
         list.firstElementChild.textContent = readFailMessage(r.reason);
       } else if (r.plans.length === 0) {
-        list.innerHTML = `<p class="text-sm text-muted text-center py-8">まだ保存されたプランはありません。<br>上の「保存」から記録できます。</p>`;
+        list.innerHTML = `<p class="text-sm text-muted text-center py-8">${ut('openSavedPlansModal.1')}<br>${ut('openSavedPlansModal.2')}</p>`;
       } else {
         list.innerHTML = r.plans.map((p, index) => isUsablePlan(p) ? `
           <div class="border border-line rounded-xl p-3 hover:border-accent transition bg-paper">
             <div class="flex items-center justify-between gap-2 mb-1">
-              <span class="text-xs font-extrabold text-ink">${escapeHtml(p.practiceDate)}（${savedLayoutLabel(p)} / ${escapeHtml(p.totalMinutes)}分${flowExtraLabel(p)}）</span>
-              <span class="text-[11px] text-muted">保存: ${escapeHtml(p.savedAt)}</span>
+              <span class="text-xs font-extrabold text-ink">${ut('openSavedPlansModal.3', { escapeHtml: escapeHtml(p.practiceDate), savedLayoutLabel: savedLayoutLabel(p), escapeHtml2: escapeHtml(p.totalMinutes), flowExtraLabel: flowExtraLabel(p) })}</span>
+              <span class="text-[11px] text-muted">${ut('openSavedPlansModal.4', { escapeHtml: escapeHtml(p.savedAt) })}</span>
             </div>
-            <div class="text-xs font-bold text-accent-text mb-1.5">テーマ：${escapeHtml(p.overallTheme)}</div>
+            <div class="text-xs font-bold text-accent-text mb-1.5">${ut('openSavedPlansModal.5', { escapeHtml: escapeHtml(p.overallTheme) })}</div>
             <div class="text-[11px] text-muted mb-2">
-              メニュー：${savedMenuLabel(p)}
+              ${ut('openSavedPlansModal.6', { savedMenuLabel: savedMenuLabel(p) })}
             </div>
             ${p.rating || p.reflectionNote ? `
               <div class="text-[11px] bg-surface border border-line rounded-lg p-2 mb-2 text-ink">
@@ -3041,14 +3255,14 @@
               </div>
             ` : ''}
             <div class="flex items-center justify-end gap-2">
-              <button onclick="deleteSavedPlan(${index})" class="text-xs text-hit hover:underline px-2 py-1">削除</button>
-              <button onclick="restoreSavedPlan(${index})" class="text-xs font-bold bg-accent text-accent-ink px-3 py-1.5 rounded-lg hover:bg-accent-text">このプランを読み込む</button>
+              <button onclick="deleteSavedPlan(${index})" class="text-xs text-hit hover:underline px-2 py-1">${ut('openSavedPlansModal.7')}</button>
+              <button onclick="restoreSavedPlan(${index})" class="text-xs font-bold bg-accent text-accent-ink px-3 py-1.5 rounded-lg hover:bg-accent-text">${ut('openSavedPlansModal.8')}</button>
             </div>
           </div>
         ` : `
           <div class="border border-line rounded-xl p-3 bg-paper flex items-center justify-between gap-2">
-            <span class="text-xs text-muted">読めないプランが1件あります（${index + 1}件目）</span>
-            <button onclick="deleteSavedPlan(${index})" class="text-xs text-hit hover:underline px-2 py-1">削除</button>
+            <span class="text-xs text-muted">${ut('openSavedPlansModal.9', { v: index + 1 })}</span>
+            <button onclick="deleteSavedPlan(${index})" class="text-xs text-hit hover:underline px-2 py-1">${ut('openSavedPlansModal.10')}</button>
           </div>
         `).join('');
       }
@@ -3060,23 +3274,23 @@
     function flowExtraLabel(p) {
       const f = normalizeFlow({ preDrills: p.preDrills, postDrills: p.postDrills, gatherBefore: p.gatherBefore, gatherAfter: p.gatherAfter });
       const n = f.preDrills.concat(f.postDrills).reduce((a, d) => a + d.minutes, 0) + f.gatherBefore + f.gatherAfter;
-      return n > 0 ? ` ＋ 前後${n}分` : '';
+      return n > 0 ? ` ${ut('flowExtraLabel.1', { n: n })}` : '';
     }
 
     // 保存一覧：組み方の見出しとメニュー（前の版のプランは「ローテーション」）
     function savedLayoutOf(p) { return normalizeLayout({ layout: p.layout, posGroups: p.posGroups, levelGroups: p.levelGroups }); }
     function savedLayoutLabel(p) {
       const q = savedLayoutOf(p);
-      if (q.layout === 'position') return `ポジション別・${q.posGroups.length}組`;
-      if (q.layout === 'level') return `レベル別・${q.levelGroups.length}組`;
-      return `${escapeHtml(p.stationCount)}班`;
+      if (q.layout === 'position') return ut('savedLayoutLabel.1', { length: q.posGroups.length });
+      if (q.layout === 'level') return ut('savedLayoutLabel.2', { length: q.levelGroups.length });
+      return ut('savedLayoutLabel.3', { escapeHtml: escapeHtml(p.stationCount) });
     }
     function savedMenuLabel(p) {
       const q = savedLayoutOf(p);
       if (q.layout !== 'rotation') {
-        return (q.layout === 'level' ? q.levelGroups : q.posGroups).map((g, i) => `${escapeHtml(groupName(g, i))}：${g.drills.map(e => escapeHtml(e.customDrillName) + (q.layout === 'level' ? `（段階${e.step}）` : '')).join('→') || 'なし'}`).join(' / ');
+        return (q.layout === 'level' ? q.levelGroups : q.posGroups).map((g, i) => `${escapeHtml(groupName(g, i))}：${g.drills.map(e => escapeHtml(e.customDrillName) + (q.layout === 'level' ? ut('savedMenuLabel.1', { step: e.step }) : '')).join('→') || ut('savedMenuLabel.2')}`).join(' / ');
       }
-      return p.stations.map(s => `${escapeHtml(s.customDrillName)}（段階${escapeHtml(s.step)}）`).join(' / ');
+      return p.stations.map(s => ut('savedMenuLabel.3', { escapeHtml: escapeHtml(s.customDrillName), escapeHtml2: escapeHtml(s.step) })).join(' / ');
     }
 
     function closeSavedPlansModal() {
@@ -3093,9 +3307,9 @@
       if (isDirty()) {
         closeSavedPlansModal();
         openConfirm({
-          title: '今の内容を置きかえますか？',
-          body: 'まだ保存していない変更があります。読み込むと、今の画面の内容（練習の枠・メニュー・振り返り）が、選んだプランに置きかわります。置きかえた内容は元に戻せません。残すときは「やめる」を押して、先に上の「保存」で保存してください。',
-          ok: '保存せずに読み込む',
+          title: ut('restoreSavedPlan.1'),
+          body: ut('restoreSavedPlan.2'),
+          ok: ut('restoreSavedPlan.3'),
           onOk: () => doRestoreSavedPlan(index)
         });
         return;
@@ -3110,7 +3324,7 @@
       }
       const plan = r.plans[index];
       if (!isUsablePlan(plan)) {
-        showToast('このプランは読み込めませんでした。保存履歴を開き直してください。', true);
+        showToast(ut('doRestoreSavedPlan.1'), true);
         return;
       }
       // 1.0 で保存したプランには前後の項目が無い → 「前後なし」（0分・空）として読む
@@ -3123,8 +3337,8 @@
       markClean();
       closeSavedPlansModal();
       showToast(isPos()
-        ? `保存プラン（${layoutName()}）を読み込みました。段階を1つ上げると、次の練習になります。`
-        : '保存プランを読み込みました。段階を1つ上げると、次の練習になります。');
+        ? ut('doRestoreSavedPlan.2', { layoutName: layoutName() })
+        : ut('doRestoreSavedPlan.3'));
     }
 
     function deleteSavedPlan(index) {
@@ -3145,13 +3359,13 @@
     // 読めないデータを、本人が確かめてから消す（黙って消さない）
     function clearBrokenPlans() {
       openConfirm({
-        title: '読めない保存データを消しますか？',
-        body: '保存したプランのデータ（読めない状態のもの）をすべて消して、また保存できるようにします。消したデータは元に戻せません。',
-        ok: '読めないデータを消す',
+        title: ut('clearBrokenPlans.1'),
+        body: ut('clearBrokenPlans.2'),
+        ok: ut('clearBrokenPlans.3'),
         onOk: () => {
           if (removeSavedPlans()) {
             updateStartSample();
-            showToast('読めない保存データを消しました。プランをまた保存できます');
+            showToast(ut('clearBrokenPlans.4'));
           } else {
             showToast(MSG_DELETE_FAIL, true);
           }

@@ -101,6 +101,23 @@ async function capture(page, url) {
     openSavedPlansModal(); await wait();
     out.savedList = bodyHtml();
     out.saved = localStorage.getItem("coachsync_saved_plans_v1");
+    // 知らせ（トースト）・確認の画面・保存の知らせの帯の文（段階3b）。いろいろな操作をして、出た文を順に集める
+    const msgs = [];
+    window.showToast = (m, err) => msgs.push("toast" + (err ? "!" : "") + "：" + m);
+    window.openConfirm = o => { msgs.push("confirm：" + [o.title, o.body, o.ok].join(" ｜ ")); if (o.onOk) o.onOk(); };
+    const step = async (name, fn) => { msgs.push("# " + name); try { fn(); } catch (e) { msgs.push("例外：" + e.message); } await wait(); };
+    await step("見本", () => SAMPLES.forEach(x => applySample(x.id)));
+    for (const v of ["rotation", "position", "level"]) await step("組み方 " + v, () => { setLayout(v); applySample("standard"); });
+    await step("テーマ", () => setThemePreset("speed"));
+    await step("ローテのドリル", () => { setLayout("rotation"); changeStationDrill(0, "bunt_control"); changeStationStep(0, 3); });
+    for (const v of ["position", "level"]) await step("組のドリル " + v, () => { setLayout(v); addGroupDrill(0); changeGroupDrill(0, 0, "rundown"); changeGroupStep(0, 0, 2); removeGroupDrill(0, 0); });
+    await step("見本を開く（変更あり）", () => chooseSample("rain"));
+    await step("保存", () => saveCurrentPlan());
+    await step("同じ内容を保存", () => saveCurrentPlan());
+    await step("保存したプランを開く", () => { setThemePreset("attack"); restoreSavedPlan(0); });
+    await step("保存したプランを消す", () => deleteSavedPlan(0));
+    await step("読めないデータ", () => { localStorage.setItem("coachsync_saved_plans_v1", "{壊れた"); updateStorageBanner(); msgs.push("帯：" + document.getElementById("storage-banner").innerText); saveCurrentPlan(); clearBrokenPlans(); updateStorageBanner(); });
+    out.msgs = msgs;
     return out;
   });
 }
@@ -142,7 +159,7 @@ test("CoachSync の日本語版が、main の版と同じ", { timeout: 5 * 60 * 
     const fixTheme = html => html.replace(/setThemePreset\('([^']*)'\)/g, (m, t) => `setThemePreset('${THEME_KEY[t] || t}')`);
     const fix = html => fixTheme(html).replace(/'◎ 狙い通り達成'|"◎ 狙い通り達成"|'○ 概ね良好'|"○ 概ね良好"|'△ 要継続反復'|"△ 要継続反復"/g, m => m[0] + OLD_RATING[m.slice(1, -1)] + m[0]).replace(/<!-- 評価：[^>]*-->/g, "").replace(/ data-i18n(?:-attr)?="[^"]*"/g, "");
     // ↑ 段階3a の文の key の印は、場所の図を写した A4シートなどにも入るので、どこでも外して比べる
-    const strip = o => typeof o === "string" ? fix(o) : o && typeof o === "object" ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, strip(v)])) : o;
+    const strip = o => typeof o === "string" ? fix(o) : Array.isArray(o) ? o.map(strip) : o && typeof o === "object" ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, strip(v)])) : o;
     delete before.saved; delete after.saved;
     const b2 = dropUpdated(strip(before)), a2 = dropUpdated(strip(after)); // 更新日は、アプリを変えるたびに変わる
     assert.equal(a2.start, b2.start, "最初の画面の文");
@@ -150,6 +167,9 @@ test("CoachSync の日本語版が、main の版と同じ", { timeout: 5 * 60 * 
     assert.deepEqual(Object.keys(a2.cases), Object.keys(b2.cases));
     assert.equal(a2.ratingScreen, b2.ratingScreen, "評価のボタン");
     assert.equal(a2.savedList, b2.savedList, "保存したプランの一覧");
+    assert.deepEqual(a2.msgs, b2.msgs, "知らせ・確認の画面・保存の知らせの帯の文");
+    assert.ok(b2.msgs.filter(x => /^toast|^confirm/.test(x)).length > 15, "知らせ・確認の文をいくつも集めた");
+    assert.deepEqual(a2.msgs.filter(x => x.startsWith("例外")), [], "操作で例外が出ない");
     await a.context.close(); await b.context.close();
   } finally {
     await browser.close();
@@ -283,4 +303,24 @@ test("CoachSync：入口の HTML の文がすべて表（UI_STRINGS）から出�
     await browser.close();
     server.close();
   }
+});
+
+// 段階3b：app.js の中で、日本語の文が残ってよいのは、言語別の表（CS_TEXT・UI_STRINGS）・前の版の評価の読みかえ（RATINGS）と、
+// 段階3c で移す出力の文（A4シート・LINE用の文・AI相談の文・BaseballDecode とのつながり）の関数だけ。コメントは除く
+test("CoachSync：app.js の日本語の文は、表と段階3cで移す関数のほかにない", async () => {
+  const fs = await import("node:fs");
+  const lines = fs.readFileSync(new URL("../../CoachSync/app.js", import.meta.url), "utf8").split("\n");
+  const LATER = new Set(["openBriefingModal", "openPosBriefing", "a4BottomHtml", "flowTableHtml", "creditBandHtml", "copyLineText", "posLineText",
+    "buildAiPlanText", "buildAiQuestion", "aiPlanLine", "AI_GRADES", "AI_ARM_NOTE", "aiCueText", "sendAiQuestion", "personNames",
+    "BD_TERM_LINKS", "bdTermLinksHtml", "openBdModal", "addBdDrills", "bdFitForCat", "bdArmLoad", "splitMemberNames", "memberCounts", "checkBdHash"]);
+  const TABLES = new Set(["CS_TEXT", "UI_STRINGS", "RATINGS"]);
+  const JP = /[\u3040-\u30ff\u3400-\u9fff]/;
+  let top = "", left = [];
+  lines.forEach((l, i) => {
+    const m = l.match(/^    (?:async\s+)?(?:function\s+(\w+)|const\s+(\w+)|let\s+(\w+))/);
+    if (m) top = m[1] || m[2] || m[3];
+    const code = l.replace(/^\s*\/\/.*$/, "").replace(/\s\/\/ .*$/, "").replace(/\/\*.*?\*\//g, "").replace(/<!--.*?-->/g, "");
+    if (JP.test(code) && !LATER.has(top) && !TABLES.has(top)) left.push(`${i + 1}行目（${top}）：${l.trim().slice(0, 60)}`);
+  });
+  assert.deepEqual(left, []);
 });
