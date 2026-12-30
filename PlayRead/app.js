@@ -133,8 +133,10 @@
   function find(id) { return D.scenes.filter(function (s) { return s.id === id; })[0]; }
   function cat(id) { return D.categories.filter(function (c) { return c.id === id; })[0]; }
   function noticeHtml() { return '<p class="msg" id="notice" role="status"' + (notice ? '' : ' hidden') + '>' + esc(notice) + '</p>'; }
-  function show(html, focus) {
+  var about = document.getElementById('about');   // 紹介の文。検索エンジンにも読まれるよう index.html に直接書く
+  function show(html, focus, isHome) {
     main.innerHTML = html;
+    if (about) about.hidden = !isHome;   // 場面を選んでいる間は出さない
     if (focus) { var t = main.querySelector('[data-focus]'); root.scrollTo(0, 0); if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); } }
   }
 
@@ -154,7 +156,7 @@
     h += '<p class="muted">答えた場面：' + n + ' / ' + D.scenes.length + '</p>';
     if (n || locked) h += '<div id="erase"><button type="button" class="btn small" data-act="erase">' + (locked ? '読めない記録を消す…' : '記録を消す…') + '</button></div>';
     h += '<div class="card"><h2>このアプリの見方</h2><p>野球の判断は、点差や選手の力で変わります。ここで見せるのは、考え方の目安です。監督・コーチの考えとちがうときは、チームの決まりを優先してください。</p><p>「得点の目安」は、<b>大人のプロ野球</b>（アメリカの大リーグ）の平均から作られた数字です。少年野球や中学野球の点の入り方とはちがいます。大きさをくらべるために使ってください。</p></div>';
-    show(h, focus);
+    show(h, focus, true);
   }
   function count(s) { return s.start.count[0] + 'ボール' + s.start.count[1] + 'ストライク'; }
   function head(s) {

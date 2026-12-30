@@ -56,6 +56,10 @@ for (const [width, dark] of [[375, false], [375, true], [1280, false]]) {
       await page.locator("a.scene").first().waitFor();
     }
     assert.match(await page.locator("#app").innerText(), /答えた場面：9 \/ 9/);
+    // 紹介の文は、場面の一覧だけに出す
+    assert.equal(await page.locator("#about").isVisible(), true);
+    await page.click('a[href="#def-001"]'); await page.waitForFunction(() => document.querySelector("#about").hidden);
+    await page.goBack(); await page.locator("#about").waitFor({ state: "visible" });
     assert.deepEqual(Object.keys((await saved(page))).sort(), ["answers", "v"]);
     assert.deepEqual(errors, []);
     await close();
