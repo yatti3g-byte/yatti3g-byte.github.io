@@ -52,8 +52,9 @@ async function capture(page, url) {
   await page.waitForFunction(() => typeof applySample === "function" && document.querySelector("#station-cards, main"));
   return page.evaluate(async () => {
     const wait = () => new Promise(r => setTimeout(r, 30));
-    // 画面の HTML（段階1で <script> と <style> を別のファイルに移したので、それらを外して比べる）
-    const bodyHtml = () => { const c = document.body.cloneNode(true); c.querySelectorAll("script, style").forEach(x => x.remove()); return c.innerHTML.replace(/\n\s*\n/g, "\n"); };
+    // 画面の HTML（段階1で <script> と <style> を別のファイルに移したので、それらを外して比べる。
+    // 知らせ（トースト）は消えるまでの時間で残ったり消えたりするので外す）
+    const bodyHtml = () => { const c = document.body.cloneNode(true); c.querySelectorAll("script, style, #toast-container > *").forEach(x => x.remove()); return c.innerHTML.replace(/\n\s*\n/g, "\n"); };
     const out = { start: document.body.innerText, cases: {} };
     let copied = null;
     window.copyTextFallback = text => { copied = text; };
