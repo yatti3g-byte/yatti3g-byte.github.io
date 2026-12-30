@@ -1,0 +1,276 @@
+/* CoachSync の画面だけの見た目（段階1で index.html の <style> から移した。coachsync.css は Tailwind から書き出したもので、手で直さない。CoachSync/I18N.md） */
+/* 本体の幅（DUGOUTTOOLS.md §4：PC でも max 540px） */
+.cs-wrap{max-width:540px}
+/* 色（DUGOUTTOOLS.md §4）。--cs-* は CoachSync だけの色（A4出力などの橙、A班の青、D班の紫） */
+:root{
+  --cs-orange:#c2410c;--cs-orange-hover:#9a3412;--cs-orange-ink:#fff;--cs-orange-text:#b23c0b;
+  --cs-blue:#2563eb;--cs-blue-ink:#fff;--cs-blue-text:#1e40af;
+  --cs-purple:#9333ea;--cs-purple-ink:#fff;--cs-purple-text:#6b21a8;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --cs-orange:#f08a4b;--cs-orange-hover:#f4a06c;--cs-orange-ink:#1f1006;--cs-orange-text:#f4a06c;
+  --cs-blue:#7aa2f7;--cs-blue-ink:#0d1526;--cs-blue-text:#9dbbff;
+  --cs-purple:#c39bf0;--cs-purple-ink:#1c0f2b;--cs-purple-text:#d2b3f5;
+}}
+:root[data-theme="dark"]{
+  --cs-orange:#f08a4b;--cs-orange-hover:#f4a06c;--cs-orange-ink:#1f1006;--cs-orange-text:#f4a06c;
+  --cs-blue:#7aa2f7;--cs-blue-ink:#0d1526;--cs-blue-text:#9dbbff;
+  --cs-purple:#c39bf0;--cs-purple-ink:#1c0f2b;--cs-purple-text:#d2b3f5;
+}
+/* A4 ブリーフィングシートは、暗い画面でも白地・濃い文字（印刷と同じ見た目） */
+#briefing-sheet{
+  --cs-orange:#c2410c;--cs-orange-hover:#9a3412;--cs-orange-ink:#fff;--cs-orange-text:#b23c0b;
+  --cs-blue:#2563eb;--cs-blue-ink:#fff;--cs-blue-text:#1e40af;
+  --cs-purple:#9333ea;--cs-purple-ink:#fff;--cs-purple-text:#6b21a8;
+  color-scheme:light;
+}
+body {
+  font-family: var(--font);
+  background-color: var(--paper, Canvas);
+  color: var(--ink, CanvasText);
+}
+.bg-surface { background-color: var(--surface, Canvas); }
+input, select, textarea { background-color: var(--surface, Canvas); color: var(--ink, CanvasText); }
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark; }
+  :root:not([data-theme="light"]) body { background-color: var(--paper, Canvas); color: var(--ink, CanvasText); }
+  :root:not([data-theme="light"]) .bg-surface { background-color: var(--surface, Canvas); }
+}
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+/* カスタムスクロールバー */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--line);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--muted);
+  border-radius: 9999px;
+}
+
+/* 全体の時間（ローテの前後）。coachsync.css に無いクラスを使わないよう、ここで書く */
+/* A4の下の帯（1.7）。地 #14201c 固定。印刷でも色を出す */
+.cs-credit{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px 12px;border-radius:10px;background:#14201c;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid;page-break-inside:avoid}
+.cs-credit-mark{flex:none}
+.cs-credit-text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;line-height:1.35}
+.cs-credit-text b{font-size:14px;color:#fff}
+.cs-credit-url{font-size:12px;color:#ffd23f;word-break:break-all}
+.cs-credit-hint{font-size:11px;color:#b9cbc1}
+.cs-qr{flex:none;display:block;border-radius:2px}
+.cs-a4-opt{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 16px;background:var(--surface);border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cs-a4-opt label{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer}
+.cs-a4-opt input{width:22px;height:22px;min-height:0;accent-color:var(--accent)}
+.cs-a4-opt p{margin:0;font-size:12px;color:var(--muted)}
+.cs-sample-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.cs-sample{width:100%;min-height:56px;text-align:left;display:flex;flex-direction:column;gap:2px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer}
+.cs-sample:hover{background:var(--accent2);border-color:var(--accent)}
+.cs-sample b{font-size:15px}
+.cs-sample span{font-size:12px;color:var(--muted);line-height:1.5}
+/* 相談の画面は画面の高さに収める（max-h-[92vh] は coachsync.css に無いので、ここで書く。1.9） */
+#ai-modal > div{max-height:92vh;max-height:92dvh}
+.cs-ai-body{display:flex;flex-direction:column;gap:8px;padding-right:2px;min-height:0}
+.cs-ai-lead{margin:0;font-size:13px;line-height:1.6;color:var(--ink)}
+.cs-ai-warn{margin:0;font-size:13px;line-height:1.5;font-weight:700;color:var(--ink);background:var(--wn);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.cs-ai-sub{margin:4px 0 0;font-size:12px;color:var(--muted)}
+.cs-ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cs-ai-grid label,.cs-ai-full{display:flex;flex-direction:column;gap:2px;font-size:12px;font-weight:700;color:var(--ink);min-width:0}
+.cs-ai-grid .cs-in,.cs-ai-full .cs-in{width:100%;min-width:0}
+.cs-ai-full textarea{padding:8px 10px;line-height:1.5}
+.cs-ai-check{display:flex;align-items:center;gap:8px;min-height:44px;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
+.cs-ai-check input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--accent)}
+.cs-ai-text{width:100%;min-height:200px;padding:8px 10px;font-size:16px;line-height:1.5;font-family:inherit;resize:vertical}
+.cs-ai-done{margin:0;font-size:13px;line-height:1.5;color:var(--accent-text);background:var(--accent2);border-radius:10px;padding:8px 10px}
+.cs-ai-send{margin-top:10px;min-height:48px;border-radius:10px;border:0;background:var(--accent);color:var(--accent-ink);font-size:15px;font-weight:800;cursor:pointer}
+[hidden]{display:none!important}
+.cs-bd-list{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:8px}
+.cs-bd-list li{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:8px 12px}
+.cs-bd-list b{display:block;font-size:15px;color:var(--ink);line-height:1.45;word-break:break-word}
+.cs-bd-list span{display:block;font-size:12px;color:var(--muted);line-height:1.5;word-break:break-word}
+.cs-bd-note{margin:0 0 12px;font-size:13px;line-height:1.6;color:var(--ink)}
+.cs-bd-src{font-size:12px;font-weight:700;color:var(--accent-text)}
+.cs-cross-links{margin-top:8px;font-size:13px;line-height:1.6;color:var(--ink)}
+.cs-cross-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;margin:2px 4px 2px 0;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--accent-text);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.cs-flow-box{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:16px}
+.cs-flow-box h3{font-size:14px;font-weight:800;margin:0;color:var(--ink)}
+.cs-flow-note{font-size:12px;line-height:1.5;color:var(--muted);margin:2px 0 0}
+.cs-flow-sub{font-size:13px;font-weight:800;color:var(--ink);margin:12px 0 6px}
+.cs-chips{display:flex;flex-wrap:wrap;gap:8px}
+.cs-chip{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--ink);font-size:14px;font-weight:700;cursor:pointer}
+.cs-pre-row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.cs-in{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font-size:16px;background:var(--surface);color:var(--ink)}
+.cs-pre-row .cs-name{flex:1 1 auto;min-width:0}
+.cs-min{width:56px;text-align:right;padding:0 8px}
+.cs-pre-head{display:flex;gap:8px;font-size:12px;font-weight:700;color:var(--muted);margin:0 0 2px}
+.cs-pre-head span:first-child{flex:1 1 auto}
+.cs-pre-head-min{width:56px;text-align:center}
+.cs-pre-head-del{width:44px}
+.cs-unit{font-size:14px;color:var(--ink);flex-shrink:0}
+.cs-x{flex-shrink:0;width:44px;height:44px;border:0;border-radius:10px;background:transparent;font-size:18px;font-weight:700;cursor:pointer}
+.cs-del{min-width:44px;min-height:44px;border:1px solid var(--hit);color:var(--hit);background:var(--surface);border-radius:10px;font-weight:700;cursor:pointer;flex-shrink:0}
+.cs-gather{display:grid;grid-template-columns:1fr;gap:10px}
+.cs-gather-item label{display:block;font-size:13px;font-weight:800;color:var(--ink)}
+.cs-gather-item .cs-flow-note{margin:0 0 4px}
+.cs-gather-line{display:flex;align-items:center;gap:8px}
+.cs-flow-list{list-style:none;margin:0 0 16px;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.cs-flow-list li{display:grid;grid-template-columns:96px 1fr;gap:8px;padding:8px 12px;border-top:1px solid var(--line);font-size:14px;line-height:1.45;color:var(--ink)}
+.cs-flow-list li:first-child{border-top:none}
+.cs-flow-list .cs-ft{font-variant-numeric:tabular-nums;font-weight:800}
+.cs-flow-list .cs-fl b{display:block;font-weight:800}
+.cs-flow-list .cs-fl span{display:block;font-size:13px;color:var(--muted)}
+.cs-flow-list li.cs-rot{background:var(--accent2)}
+.cs-flow-list li.cs-rot .cs-fl b{color:var(--accent-text)}
+.cs-flow-list li.cs-end{font-weight:800}
+.cs-flow-title{font-size:13px;font-weight:800;color:var(--ink);margin:0 0 6px}
+.cs-flow-sum{margin:-2px 0 8px;font-size:15px;font-weight:800;color:var(--ink)}
+.cs-step-tag{flex:none;margin-right:8px;padding:2px 8px;border-radius:99px;background:var(--ink);color:var(--surface);font-size:12px;font-weight:800}
+
+/* 組み方（1.3）：ローテーション／ポジション別 */
+.cs-layout{margin:0 0 16px}
+.cs-seg{display:flex;gap:8px;flex-wrap:wrap}
+.cs-seg button{flex:1 1 0;min-height:44px;padding:4px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:14px;font-weight:700;cursor:pointer;line-height:1.3}
+.cs-seg button[aria-checked="true"],.cs-seg button[aria-pressed="true"]{background:var(--accent2);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent-text)}
+.cs-seg button[aria-checked="true"]::before,.cs-seg button[aria-pressed="true"]::before{content:"✓ "}
+.cs-seg3 button{font-size:13px;padding:4px 6px}
+#layout-seg{gap:6px}
+#layout-seg button{white-space:nowrap;font-size:13px;padding:4px 2px;letter-spacing:-.02em}
+.cs-layout .cs-flow-note{margin-top:6px}
+/* 押す所は44px以上（1.6）。ボタン・入力欄・選択欄すべて */
+button,select,input:not([type="checkbox"]):not([type="radio"]){min-height:44px}
+/* ヘッダー（1.9）：スマホは2段（高さ120px以内）。PC（640px以上）は副題と説明も出す */
+.cs-head-in{padding:6px 12px 8px;display:flex;flex-direction:column;gap:6px}
+.cs-head-row1{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cs-brand{display:flex;align-items:center;gap:8px;min-width:0}
+.cs-logo{flex:none;width:32px;height:32px}
+.cs-brand-text{min-width:0}
+.cs-brand-line{display:flex;align-items:center;gap:8px}
+.cs-title{margin:0;font-size:20px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+.cs-series{margin:0;font-size:11px;line-height:1.2;font-weight:700;color:var(--muted)}
+.cs-sub{display:none}
+.cs-desc{margin:-4px 0 0;font-size:12px;line-height:1.4;color:var(--muted)}
+.cs-head-row2{display:flex;gap:8px}
+.cs-head-row2 > *{flex:1 0 auto}
+.cs-hbtn{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:44px;padding:0 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:14px;font-weight:700;white-space:nowrap;cursor:pointer}
+.cs-hbtn:hover{background:var(--paper)}
+.cs-hbtn[aria-expanded="true"]{background:var(--accent2);border-color:var(--accent);color:var(--accent-text)}
+.cs-hai{width:auto;background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:800}
+.cs-hai:hover{background:var(--accent);filter:brightness(1.08)}
+.cs-hsave{flex:none;width:auto;padding:0 14px;border-color:var(--accent);background:var(--accent2);color:var(--accent-text);font-weight:800}
+.cs-hsave:hover{background:var(--accent2);border-color:var(--accent)}
+.cs-hico{flex:none;width:16px;height:16px}
+.cs-caret{font-size:11px;line-height:1;color:var(--muted)}
+.cs-hbtn[aria-expanded="true"] .cs-caret{color:var(--accent-text)}
+.cs-menu{position:relative}
+.cs-menu-pop{position:absolute;top:calc(100% + 6px);left:0;z-index:40;min-width:232px;padding:6px;display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.22)}
+.cs-mi{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:0 12px;border:0;border-radius:10px;background:var(--surface);color:var(--ink);font-size:15px;font-weight:700;text-align:left;text-decoration:none;white-space:nowrap;cursor:pointer}
+.cs-mi:hover{background:var(--paper)}
+.cs-mi .cs-hico{width:18px;height:18px;color:var(--muted)}
+.cs-mi .cs-ico-orange{color:var(--cs-orange-text)}
+.cs-mi-line,.cs-mi-line:hover{background:#06c755;color:#fff}
+.cs-mi-line .cs-hico{color:#fff}
+@media (max-width:359px){.cs-head-row2{gap:6px}.cs-hbtn{font-size:13px;padding:0 6px;gap:3px}.cs-hsave{padding:0 12px}}
+@media (min-width:640px){
+  .cs-head-in{padding:8px 16px 10px;gap:8px}
+  .cs-logo{width:40px;height:40px}
+  .cs-sub{display:block}
+  .cs-brand-line .cs-sub{display:inline-block}
+  .cs-series{font-size:11px}
+}
+/* 固定ヘッダーが見出しを隠さない（ページ内リンクで移動したときも）。値は JS がヘッダーの高さに合わせる */
+main [id],main h2,main h3{scroll-margin-top:var(--cs-head-h,116px)}
+.cs-start{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:48px;padding:0 14px;border:1px solid var(--accent);border-radius:12px;background:var(--accent2);color:var(--accent-text);cursor:pointer;text-align:left}
+.cs-start-main{font-size:15px;font-weight:800;white-space:nowrap}
+.cs-start-sub{font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap}
+.cs-ai-after{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;margin:0 0 4px;border-radius:10px;border:1px solid var(--accent);background:var(--accent2);color:var(--accent-text);font-size:15px;font-weight:800;cursor:pointer}
+.cs-ai-plan{margin:0;font-size:14px;line-height:1.5;font-weight:800;color:var(--ink);background:var(--accent2);border:1px solid var(--accent);border-radius:10px;padding:8px 10px}
+.cs-rating{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 8px}
+.cs-rating button{min-height:44px;padding:4px 6px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:13px;font-weight:800;line-height:1.3}
+.cs-rating button[aria-pressed="true"]{background:var(--accent2);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent-text)}
+.cs-modes{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:2px;font-size:13px;line-height:1.5;color:var(--muted)}
+.cs-modes li{padding:2px 8px;border-radius:8px;border:1px solid transparent}
+.cs-modes li.on{color:var(--ink);background:var(--accent2);border-color:var(--accent)}
+.cs-modes b{color:var(--ink)}
+.cs-pos-bar{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:16px}
+.cs-pos-bar p{margin:0 0 8px;font-size:13px;color:var(--ink);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.cs-pos-tag{background:var(--ink);color:var(--surface);border-radius:8px;padding:2px 10px;font-weight:800;font-size:13px}
+.cs-pills{display:flex;flex-wrap:wrap;gap:6px}
+.cs-pill{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font-size:13px;color:var(--ink)}
+.cs-pill-over{background:var(--wn);border-color:var(--hit)}
+.cs-rem{flex-basis:100%;font-size:12px;font-weight:700;color:var(--ink);background:var(--wn);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
+.cs-safe-note{margin:8px 0 0;font-size:12px;line-height:1.5;font-weight:700;color:var(--ink)}
+.cs-warn{margin:0;font-size:13px;line-height:1.5;font-weight:700;color:var(--ink);background:var(--wn);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.cs-warn-box{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--ink);background:var(--wn);border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px}
+.cs-pos-board{display:grid;grid-template-columns:1fr;gap:20px}
+.cs-group{background:var(--surface);border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.cs-group-head{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.cs-group-no{min-width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px}
+.cs-gname{flex:1 1 auto;min-width:0;font-weight:800}
+.cs-group-body{padding:12px;display:flex;flex-direction:column;gap:10px}
+.cs-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cs-lab{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:var(--muted)}
+.cs-lab-ng{color:var(--hit)}
+.cs-full{width:100%;min-width:0}
+select.cs-in{padding:0 6px}
+.cs-ta{padding:8px 10px;line-height:1.5;resize:vertical}
+.cs-group .cs-flow-sub{margin:4px 0 0}
+.cs-entries{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.cs-entry{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--paper);display:flex;flex-direction:column;gap:8px}
+.cs-entry-top{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:var(--ink)}
+.cs-entry-no{min-width:24px;height:24px;border-radius:99px;background:var(--ink);color:var(--surface);display:flex;align-items:center;justify-content:center;font-size:13px}
+.cs-entry-time{font-variant-numeric:tabular-nums}
+.cs-over{color:var(--hit)}
+.cs-fit{margin:0;font-size:12px;color:var(--muted)}
+.cs-entry-ctl{display:flex;align-items:center;gap:8px}
+.cs-sp{flex:1 1 auto}
+.cs-icon{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:18px;font-weight:700;cursor:pointer}
+.cs-icon:disabled{opacity:.4;cursor:default}
+.cs-det{border-top:1px solid var(--line);padding-top:6px}
+.cs-det summary{min-height:44px;display:flex;align-items:center;font-size:14px;font-weight:800;color:var(--accent-text);cursor:pointer}
+.cs-det > * + *{margin-top:8px}
+.cs-gsum{margin:0;font-size:14px;font-weight:800;color:var(--ink)}
+.cs-gsum-over{background:var(--wn);border:1px solid var(--hit);border-radius:10px;padding:8px 10px}
+
+/* 印刷用スタイル（A4 1枚に美しく収める設定） */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+  body {
+    background: #FFFFFF !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    margin: 0;
+    padding: 0;
+  }
+  .no-print {
+    display: none !important;
+  }
+  #briefing-modal {
+    position: static !important;
+    inset: auto !important;
+    background: transparent !important;
+    padding: 0 !important;
+    display: block !important;
+    overflow: visible !important;
+  }
+  #briefing-sheet-container {
+    box-shadow: none !important;
+    border: none !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #briefing-sheet {
+    border: 1.5px solid #1f2a22 !important;
+    padding: 12px !important;
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+    page-break-inside: avoid;
+  }
+}
