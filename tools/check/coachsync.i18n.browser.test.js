@@ -11,6 +11,7 @@ import http from "node:http";
 import { test } from "node:test";
 import { chromium } from "playwright";
 import { startServer } from "./server.mjs";
+import { dropUpdated } from "./updated-date.mjs";
 
 const ROOT = new URL("../../", import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1");
 const NOW = new Date("2026-05-03T03:00:00Z"); // 日本時間 2026-05-03（日）12:00
@@ -131,7 +132,7 @@ test("CoachSync の日本語版が、main の版と同じ", { timeout: 5 * 60 * 
     const fix = html => html.replace(/'◎ 狙い通り達成'|"◎ 狙い通り達成"|'○ 概ね良好'|"○ 概ね良好"|'△ 要継続反復'|"△ 要継続反復"/g, m => m[0] + OLD_RATING[m.slice(1, -1)] + m[0]).replace(/<!-- 評価：[^>]*-->/g, "");
     const strip = o => typeof o === "string" ? fix(o) : o && typeof o === "object" ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, strip(v)])) : o;
     delete before.saved; delete after.saved;
-    const b2 = strip(before), a2 = strip(after);
+    const b2 = dropUpdated(strip(before)), a2 = dropUpdated(strip(after)); // 更新日は、アプリを変えるたびに変わる
     assert.equal(a2.start, b2.start, "最初の画面の文");
     for (const k of Object.keys(b2.cases)) assert.deepEqual(a2.cases[k], b2.cases[k], k);
     assert.deepEqual(Object.keys(a2.cases), Object.keys(b2.cases));
