@@ -101,6 +101,29 @@ async function capture(page, url) {
     openSavedPlansModal(); await wait();
     out.savedList = bodyHtml();
     out.saved = localStorage.getItem("coachsync_saved_plans_v1");
+    // BaseballDecode から届いたドリル（段階3c）：確かめる画面と、足したあとの画面・A4シート・LINE用の文・AI相談の文
+    const bdItems = [
+      { id: "bat-001", name: "体の開きを抑えるティー", cat: "打撃", goal: "前の肩を残して打つ", fit: "all", arm: 1 },
+      { id: "pit-003", name: "けん制の足の運び", cat: "投手", goal: "プレートを外す足を速く", fit: "battery", arm: 2 }
+    ];
+    for (const layout of ["rotation", "position", "level"]) {
+      applySample("standard", true); await wait();
+      if (layout !== "rotation") { setLayout(layout); await wait(); }
+      openBdModal(bdItems); await wait();
+      const bd = { modal: bodyHtml() };
+      addBdDrills(); await wait();
+      bd.screen = bodyHtml();
+      openBriefingModal(); await wait();
+      bd.sheet = document.getElementById("briefing-sheet").innerHTML;
+      closeBriefingModal(); await wait();
+      copied = null; copyLineText(); bd.line = copied;
+      openAiModal(); await wait();
+      document.getElementById("ai-mask").checked = false; refreshAiText();
+      bd.ai = document.getElementById("ai-text").value;
+      document.getElementById("ai-mask").checked = true;
+      closeAiModal(); await wait();
+      out.cases["bd/" + layout] = bd;
+    }
     // 知らせ（トースト）・確認の画面・保存の知らせの帯の文（段階3b）。いろいろな操作をして、出た文を順に集める
     const msgs = [];
     window.showToast = (m, err) => msgs.push("toast" + (err ? "!" : "") + "：" + m);
@@ -305,14 +328,13 @@ test("CoachSync：入口の HTML の文がすべて表（UI_STRINGS）から出�
   }
 });
 
-// 段階3b：app.js の中で、日本語の文が残ってよいのは、言語別の表（CS_TEXT・UI_STRINGS）・前の版の評価の読みかえ（RATINGS）と、
-// 段階3c で移す出力の文（A4シート・LINE用の文・AI相談の文・BaseballDecode とのつながり）の関数だけ。コメントは除く
-test("CoachSync：app.js の日本語の文は、表と段階3cで移す関数のほかにない", async () => {
+// 段階3b・3c：app.js の中で、日本語の文が残ってよいのは、言語別の表（CS_TEXT・UI_STRINGS）・前の版の評価の読みかえ（RATINGS）と、
+// 利用者が入れた日本語の文を読み分ける正規表現（班分けメンバー・名前を伏せる・BaseballDecode のカテゴリ）だけ。コメントは除く。
+// 読み分ける正規表現は、段階4で言語ごとの決まりにする（CoachSync/I18N.md）
+test("CoachSync：app.js の日本語の文は、表と読み分けの正規表現のほかにない", async () => {
   const fs = await import("node:fs");
   const lines = fs.readFileSync(new URL("../../CoachSync/app.js", import.meta.url), "utf8").split("\n");
-  const LATER = new Set(["openBriefingModal", "openPosBriefing", "a4BottomHtml", "flowTableHtml", "creditBandHtml", "copyLineText", "posLineText",
-    "buildAiPlanText", "buildAiQuestion", "aiPlanLine", "AI_GRADES", "AI_ARM_NOTE", "aiCueText", "sendAiQuestion", "personNames",
-    "BD_TERM_LINKS", "bdTermLinksHtml", "openBdModal", "addBdDrills", "bdFitForCat", "bdArmLoad", "splitMemberNames", "memberCounts", "checkBdHash"]);
+  const PARSERS = new Set(["bdFitForCat", "bdArmLoad", "splitMemberNames", "memberCounts", "personNames", "buildAiPlanText"]);
   const TABLES = new Set(["CS_TEXT", "UI_STRINGS", "RATINGS"]);
   const JP = /[\u3040-\u30ff\u3400-\u9fff]/;
   let top = "", left = [];
@@ -320,7 +342,9 @@ test("CoachSync：app.js の日本語の文は、表と段階3cで移す関数�
     const m = l.match(/^    (?:async\s+)?(?:function\s+(\w+)|const\s+(\w+)|let\s+(\w+))/);
     if (m) top = m[1] || m[2] || m[3];
     const code = l.replace(/^\s*\/\/.*$/, "").replace(/\s\/\/ .*$/, "").replace(/\/\*.*?\*\//g, "").replace(/<!--.*?-->/g, "");
-    if (JP.test(code) && !LATER.has(top) && !TABLES.has(top)) left.push(`${i + 1}行目（${top}）：${l.trim().slice(0, 60)}`);
+    // 読み分けの関数では、正規表現（/…/）の中の日本語だけを許す
+    const rest = PARSERS.has(top) ? code.replace(/\/(?:\\.|\[[^\]]*\]|[^/\n])+\/[gimsuy]*/g, "") : code;
+    if (JP.test(rest) && !TABLES.has(top)) left.push(`${i + 1}行目（${top}）：${l.trim().slice(0, 60)}`);
   });
   assert.deepEqual(left, []);
 });
