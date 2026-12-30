@@ -550,6 +550,225 @@
     const TX = CS_TEXT.ja;
     function txFill(t, vars) { return String(t).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m)); }
 
+    // =========================================================================
+    // 画面の文言（CoachSync/I18N.md 段階3）
+    // UI_STRINGS.ja が原本。key は「近くの要素の id ＋ 番号」。言語ごとに同じ key の表を持つ。
+    // 表にない key は CS_UI_MISSING_STRINGS に記録し（テストで落とす）、日本語を出す。
+    // 段階3a：入口の HTML の文。HTML に data-i18n（文の key。要素の中の日本語の文ごとに1つ）・
+    // data-i18n-attr（「属性:key」を ; でつなぐ）を付け、applyStaticStrings() で表の文に置きかえる。
+    // =========================================================================
+    const UI_STRINGS = {
+      ja: {
+        'pre-add.1': 'ウォームアップ',
+        'pre-add.2': 'ランニング',
+        'pre-add.3': 'キャッチボール',
+        'pre-add.4': 'シートノック',
+        'post-add.1': 'ベースランニング',
+        'post-add.2': 'クールダウン',
+        'post-add.3': 'グラウンド整備',
+        'overall-theme.1': '例：スピードの中で正確に処理する（捕ってから投げるまでを早く）',
+        'group-members.1': '例：\nA班（4名）：たろう、けんた、ゆうと、そうた\nB班（4名）：はるき、りく、あおい、みなと\nC班（4名）：だいち、れん、いつき、ひなた',
+        'rating-buttons.1': '今日の練習の評価',
+        'reflection-note.1': '練習後に記録：選手同士の声かけは機能したか？次回どの班を段階2へ上げるか？',
+        'pre-candidates.1': 'ウォームアップ',
+        'pre-candidates.2': 'ランニング',
+        'pre-candidates.3': 'キャッチボール',
+        'pre-candidates.4': 'シートノック',
+        'pre-candidates.5': 'グラウンド整備',
+        'post-candidates.1': 'ベースランニング',
+        'post-candidates.2': 'クールダウン',
+        'post-candidates.3': 'グラウンド整備',
+        'briefing-modal.1': 'A4 1枚ブリーフィングシート プレビュー',
+        'briefing-sheet-container.1': '閉じる',
+        'ai-modal.1': '閉じる',
+        'ai-players.1': '例：14',
+        'ai-coaches.1': '例：3',
+        'ai-ground.1': '例：学校の校庭',
+        'ai-ground-list.1': '学校の校庭',
+        'ai-ground-list.2': '野球場1面',
+        'ai-ground-list.3': '野球場の半面',
+        'ai-ground-list.4': '河川敷のグラウンド',
+        'ai-ask.1': '例：待ち時間を減らしたい／低学年が飽きないようにしたい',
+        'sample-modal.1': '閉じる',
+        'bd-group.1': '足す班',
+        'saved-modal.1': '保存済みの練習プラン・振り返り履歴',
+        'saved-modal.2': '閉じる',
+        'cs-head.1': '少年野球 同時並行プランナー',
+        'save-btn.1': '保存',
+        'cs-head.2': '練習前日に「コーチの統一基準」と「選手の声かけ」を設計し、1枚シートで共有',
+        'cs-head.3': 'AIに相談',
+        'menu-share-btn.1': '共有・出力',
+        'menu-share.1': 'LINE用の文をコピー',
+        'menu-share.2': 'A4ブリーフィング出力',
+        'menu-more-btn.1': 'その他',
+        'menu-more.1': 'サンプルを選ぶ',
+        'menu-more.2': '保存履歴・振り返り',
+        'menu-more.3': '使い方ページ',
+        'start-sample.1': 'サンプルから始める',
+        'start-sample.2': 'はじめての方へ ›',
+        'storage-banner-clear.1': '読めないデータを消す…',
+        'page.1': '練習の枠組み＆コーチ間の「全体テーマ」設定',
+        'page.2': '練習日',
+        'page.3': '開始時刻',
+        'layout-label.1': '練習の方式',
+        'layout-seg.1': 'ローテーション',
+        'layout-seg.2': 'ポジション別',
+        'layout-seg.3': 'レベル別',
+        'layout-modes.1': '：班が、ステーション（場所とメニュー）を順に回る',
+        'layout-modes.2': 'ローテーション',
+        'layout-modes.3': '：バッテリー・内野・外野などの組に分かれる',
+        'layout-modes.4': 'ポジション別',
+        'layout-modes.5': '：上達度で組に分かれ、組ごとに段階を変える',
+        'layout-modes.6': 'レベル別',
+        'station-count-wrap.1': '班の数',
+        'station-count.1': '2班（2ローテ）',
+        'station-count.2': '3班（3ローテ）',
+        'station-count.3': '4班（4ローテ）',
+        'group-count-wrap.1': '組の数',
+        'group-count.1': '2組',
+        'group-count.2': '3組',
+        'group-count.3': '4組',
+        'total-label.1': '分かれて練習する時間',
+        'total-minutes.1': '30分',
+        'total-minutes.2': '45分（標準）',
+        'total-minutes.3': '60分',
+        'total-minutes.4': '75分',
+        'total-minutes.5': '90分',
+        'flow-inputs.1': '全体の時間（',
+        'flow-inputs.2': 'の前後）',
+        'flow-inputs.3': 'ローテ',
+        'flow-inputs.4': '分かれて練習する前と後に、全員でやる時間です。時刻は自動で出ます。',
+        'flow-inputs.5': '全体練習（前）',
+        'pre-head.1': 'メニュー名',
+        'pre-head.2': '分',
+        'pre-add.5': '＋ ウォームアップ',
+        'pre-add.6': '＋ ランニング',
+        'pre-add.7': '＋ キャッチボール',
+        'pre-add.8': '＋ シートノック',
+        'pre-add.9': '＋ 自由に書く',
+        'flow-inputs.6': '集合（',
+        'flow-inputs.7': '前）',
+        'flow-inputs.8': 'ローテ',
+        'flow-inputs.9': '全体テーマと',
+        'flow-inputs.10': 'を伝える',
+        'flow-inputs.11': '班分け',
+        'flow-inputs.12': '分（0で出さない）',
+        'flow-inputs.13': '全体練習（後）',
+        'flow-inputs.14': '分かれて練習した後、集合（後）・まとめの前にやります。',
+        'post-head.1': 'メニュー名',
+        'post-head.2': '分',
+        'post-add.4': '＋ ベースランニング',
+        'post-add.5': '＋ クールダウン',
+        'post-add.6': '＋ グラウンド整備',
+        'post-add.7': '＋ 自由に書く',
+        'flow-inputs.15': '集合（',
+        'flow-inputs.16': '後）・まとめ',
+        'flow-inputs.17': 'ローテ',
+        'flow-inputs.18': '全体テーマに沿って振り返る',
+        'flow-inputs.19': '分（0で出さない）',
+        'page.4': '今日の全体テーマ（分散するコーチ全員の共通目標）',
+        'page.5': '+ スピード＆正確性',
+        'page.6': '+ 一歩目＆声かけ',
+        'page.7': '+ 攻めの姿勢',
+        'pos-bar.1': '（ローテなし）。組ごとの合計：',
+        'pos-bar.2': '持ち時間',
+        'pos-bar.3': '分',
+        'pos-bar-name.1': 'ポジション別',
+        'rot-bar.1': '1ローテ',
+        'rot-bar.2': '分',
+        'rot-bar.3': '（移動・給水の2分ほども、1ローテの時間に含みます）',
+        'flow-timetable.1': '練習の流れ（時刻つき）',
+        'ai-after-btn.1': 'この練習計画をAIに相談する',
+        'page.8': 'グラウンド配置＆エリア重複チェック',
+        'safety-badge.1': 'エリア重複なし',
+        'field-svg.1': 'バックネット・ベンチ側',
+        'safety-message.1': '※ 各ステーションの場所を変更すると、上の図に自動配置され、同じエリアの重複を検知します。',
+        'safety-note.1': '※打球方向や打球の飛距離による交錯は判定しません。実際の練習前に、周囲の安全を確認してください。',
+        'board-title.1': 'ステーション設計ボード（各ステーションのメニュー・統一基準・声かけ）',
+        'board-desc-pos.1': '組ごとに、ドリルを上から順にやります（ローテなし）。',
+        'board-desc-pos.2': '分数を入れると時刻が出ます。各ドリルの「段階・指導ポイント・声かけ」を開くと、段階の切り替えと文の書き直しができます。',
+        'board-desc-level.1': 'ドリルを足したときの段階は、組の順に3・2・1になります。',
+        'board-desc-rot.1': '各班が同じ時間に別々のステーションで練習し、時間ごとに次のステーションへ回ります。',
+        'board-desc-rot.2': 'を切り替えると、指導ポイントや声かけが次の段階の文に変わります。',
+        'board-desc-rot.3': '「段階」',
+        'page.9': '・メンバーメモ（任意・シートに掲載）',
+        'page.10': '班分け',
+        'members-note.1': '1つの班は3〜5人が目安です。多いときは、同じメニューを2か所に分けると待ち時間が減ります。',
+        'page.11': '練習後の振り返り・次回への申し送り',
+        'rating-buttons.2': '◎ 狙い通り',
+        'rating-buttons.3': '○ おおむね良好',
+        'rating-buttons.4': '△ 次回も継続',
+        'page.12': '保存したプランは、この端末のブラウザ（localStorage）にだけ残ります。外に出るのは、「LINE用の文をコピー」でコピーした文を自分で貼ったときと、印刷したときだけです。手順やよくある質問は',
+        'page.13': 'にまとめています。',
+        'page.14': '使い方ページ',
+        'briefing-sheet-container.2': 'A4 1枚ブリーフィングシート プレビュー',
+        'briefing-sheet-container.3': '（印刷してバインダーに挟むか、スクショで共有）',
+        'briefing-sheet-container.4': 'LINE用の文をコピー',
+        'briefing-sheet-container.5': '印刷 / PDF保存',
+        'briefing-sheet-container.6': 'メンバー名を載せない',
+        'briefing-sheet-container.7': 'SNSに載せるときは、子どもの名前が出ないようにしましょう。',
+        'ai-title.1': 'AIに練習計画を相談する',
+        'ai-modal.2': '今の練習計画から、AIへの質問文を作ります。時間の配分・待ち時間・内容の難しさ・場所と動線・テーマとのずれを見直して、見落としを挙げてもらう文です。このアプリからAIには送りません。コピーして、使っているAIアプリに貼り付けてください。',
+        'ai-modal.3': '⚠️ 肩やひじに痛み・違和感がある選手は、AIに相談せず、投げさせないでください。',
+        'ai-modal.4': 'わかる範囲で入れてください（空欄は「不明」と書きます。保存はしません）',
+        'ai-modal.5': '学年',
+        'ai-grade.1': '選ばない',
+        'ai-grade.2': '低学年',
+        'ai-grade.3': '高学年',
+        'ai-grade.4': '中学生',
+        'ai-grade.5': '混在',
+        'ai-modal.6': '人数（選手）',
+        'ai-modal.7': 'コーチの人数',
+        'ai-modal.8': 'グラウンドの広さ',
+        'ai-modal.9': '相談したいこと（自由に）',
+        'ai-modal.10': 'メンバーの名前を伏せる（コーチは「コーチA」、選手は人数だけ）',
+        'ai-modal.11': '質問文（このまま直せます。上の項目を変えると作り直します）',
+        'ai-modal.12': '質問文をコピーして、AIアプリに送る',
+        'sample-title.1': 'サンプルを選ぶ',
+        'sample-modal.2': '選ぶと、今の画面の内容がサンプルに置きかわります。中身はあとから自由に変えられます。',
+        'confirm-cancel.1': 'やめる',
+        'bd-title.1': 'BaseballDecodeから届いたドリル',
+        'bd-group-wrap.1': '足す班',
+        'bd-cancel.1': '足さない',
+        'bd-ok.1': 'この班に足す',
+        'saved-modal.3': '保存済みの練習プラン・振り返り履歴'
+      }
+    };
+    const UI_LANG = 'ja'; // 段階4で、入口の言語（langs.js）から選ぶ
+    window.CS_UI_MISSING_STRINGS = window.CS_UI_MISSING_STRINGS || [];
+    function ut(key, vars) {
+      const table = UI_STRINGS[UI_LANG] || {};
+      let v = table[key];
+      if (v === undefined) {
+        if (!window.CS_UI_MISSING_STRINGS.includes(key)) window.CS_UI_MISSING_STRINGS.push(key);
+        v = UI_STRINGS.ja[key];
+        if (v === undefined) return key;
+      }
+      return vars ? txFill(v, vars) : v;
+    }
+    // 入口の HTML の文を、表の文に置きかえる（日本語の文の前後の空白・改行はそのまま残す）
+    function applyStaticStrings(root) {
+      const JP = /[\u3040-\u30ff\u3400-\u9fff]/;
+      (root || document).querySelectorAll('[data-i18n]').forEach(el => {
+        const keys = el.getAttribute('data-i18n').split(' ');
+        let i = 0;
+        for (const n of [...el.childNodes]) {
+          if (n.nodeType !== 3 || !JP.test(n.nodeValue)) continue;
+          const k = keys[i++];
+          if (!k) break;
+          const m = n.nodeValue.match(/^(\s*)[\s\S]*?(\s*)$/);
+          n.nodeValue = m[1] + ut(k) + m[2];
+        }
+      });
+      (root || document).querySelectorAll('[data-i18n-attr]').forEach(el => {
+        el.getAttribute('data-i18n-attr').split(';').forEach(pair => {
+          const i = pair.indexOf(':');
+          if (i > 0) el.setAttribute(pair.slice(0, i), ut(pair.slice(i + 1)));
+        });
+      });
+    }
+    applyStaticStrings();
+
     // ドリル図鑑の計算に使う値（id・カテゴリ・向いている組・負担）。文は CS_TEXT の drills から引く（CoachSync/I18N.md 段階2）
     // cat：fielding（守備）・batting（打撃）・throwing（送球・捕球）・running（走塁・反応）・battery（バッテリー）
     // fits：向いている組（battery / infield / outfield / all）。armLoad・staminaLoad：1:低, 2:中, 3:高
