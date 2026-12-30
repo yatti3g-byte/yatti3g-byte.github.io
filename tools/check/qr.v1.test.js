@@ -21,7 +21,7 @@ const ROOT = path.join(__dirname, "..", "..");
 //   なので、公開URLでは次の形になる
 const PAGES = [
   { name: "TapScore", file: "TapScore/app.js", url: "https://yatti3g-byte.github.io/TapScore/" },
-  { name: "CoachSync", file: "CoachSync/index.html", url: "https://yatti3g-byte.github.io/CoachSync/" },
+  { name: "CoachSync", file: "CoachSync/app.js", url: "https://yatti3g-byte.github.io/CoachSync/" },
   { name: "FormNote (ja)", file: "form-note/index.html", url: "https://yatti3g-byte.github.io/form-note/" },
   { name: "FormNote (en)", file: "form-note-en/index.html", url: "https://yatti3g-byte.github.io/form-note-en/" },
   { name: "FormNote (es)", file: "form-note-es/index.html", url: "https://yatti3g-byte.github.io/form-note-es/" }
