@@ -27,6 +27,7 @@ const BROWSER = {
   "tapscore.i18n.browser.test.js": 58,
   "baseballdecode-i18n.browser.test.js": 49,
   "bd-coachsync.browser.test.js": 46,
+  "coachsync.i18n.browser.test.js": 10,
   "pitchcount.i18n.browser.test.js": 44,
   "baseballdecode-ui.browser.test.js": 26,
   "series-share.browser.test.js": 25,
