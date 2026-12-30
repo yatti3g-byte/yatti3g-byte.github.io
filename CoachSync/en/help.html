@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to use CoachSync | Youth baseball practice plans and station rotations</title><meta name="theme-color" content="#f6f5f0">
+<meta name="description" content="How to use CoachSync when you split youth baseball practice into groups that work at the same time. Put each group's menu, the coaches' coaching points and the rotation schedule together, then print one sheet or share it as text.">
+<meta property="og:type" content="article"><meta property="og:title" content="How to use CoachSync"><meta property="og:description" content="How to build menus, coaching points and a rotation schedule when practice is split into groups that work at the same time.">
+<meta property="og:url" content="https://yatti3g-byte.github.io/CoachSync/en/help.html"><link rel="canonical" href="https://yatti3g-byte.github.io/CoachSync/en/help.html">
+<link rel="alternate" hreflang="ja" href="https://yatti3g-byte.github.io/CoachSync/help.html">
+<link rel="alternate" hreflang="en" href="https://yatti3g-byte.github.io/CoachSync/en/help.html">
+<link rel="alternate" hreflang="x-default" href="https://yatti3g-byte.github.io/CoachSync/help.html">
+<meta property="og:image" content="https://yatti3g-byte.github.io/CoachSync/en/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="/shared/tokens.v1.css">
+<style>
+/* Same layout as the Japanese help page: one column (720px). Heading, diagram, getting started, main features, your data, questions, series list. */
+:root{
+--cs-orange:#c2410c;--cs-orange-ink:#fff;--cs-blue:#2563eb;--cs-blue-ink:#fff;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+--cs-orange:#f08a4b;--cs-orange-ink:#1f1006;--cs-blue:#7aa2f7;--cs-blue-ink:#0d1526;}}
+:root[data-theme="dark"]{
+--cs-orange:#f08a4b;--cs-orange-ink:#1f1006;--cs-blue:#7aa2f7;--cs-blue-ink:#0d1526;}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:15px/1.7 var(--font);-webkit-text-size-adjust:100%;overflow-x:clip}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a{color:var(--accent-text)}
+main{max-width:720px;margin:0 auto;padding:20px 16px 64px;display:flex;flex-direction:column;gap:16px}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:20px;line-height:1.3;margin:0 0 8px}
+h3{font-size:16px;margin:16px 0 4px}
+p{margin:0 0 10px}
+.lead{color:var(--muted);font-size:16px;margin:8px 0 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:800;text-decoration:none;font-size:16px}
+.apphead{display:flex;align-items:center;gap:12px}
+.apphead .series-tag{display:block;font-size:12px;color:var(--muted);font-weight:400;line-height:1.3}
+.applogo{flex:none}.applogo .on{fill:#2f7d4f}.applogo .plate{fill:#1f2a22}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .applogo .on{fill:#58b87e}:root:not([data-theme="light"]) .applogo .plate{fill:#e8ede9}}
+:root[data-theme="dark"] .applogo .on{fill:#58b87e}:root[data-theme="dark"] .applogo .plate{fill:#e8ede9}
+.rot{width:100%;max-width:480px;height:auto;display:block;margin:0 auto}
+.rot text{font-family:var(--font)}
+.cap{color:var(--muted);font-size:13px;margin:8px 0 0}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.n{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:800}
+.steps b{display:block;font-size:16px;margin-top:5px}
+.steps p{margin:2px 0 0}
+ul{margin:0;padding-left:1.3em}
+li{margin:4px 0}
+.note{background:var(--wn);border-radius:10px;padding:12px 14px;margin:12px 0 0}
+details{border-top:1px solid var(--line);padding:10px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;min-height:32px}
+details p{margin:6px 0 0}
+.data h3{margin:14px 0 4px}
+.notelinks{margin:0;padding-left:1.2em}.notelinks li{margin:4px 0}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="apphead"><svg class="applogo" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect class="on" x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)"/><rect class="on" x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)"/><rect class="on" x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)"/><path class="plate" d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z"/></svg><h1>How to use CoachSync<span class="series-tag">DugoutTools</span></h1></div>
+    <p class="lead">When you split practice into 2 to 4 groups that work at the same time, CoachSync puts each group's menu, the coaches' shared coaching points, the player-to-player calls, and the rotation schedule in one place. You can print it on one sheet or share it as text.</p>
+  </header>
+
+  <figure class="card" style="margin:0">
+    <svg class="rot" viewBox="0 0 360 236" role="img" aria-label="Example rotation schedule. With 3 groups and 45 minutes in all, each rotation is 15 minutes. In R1, Group A is with Coach Miller, Group B with Coach Davis, and Group C with Coach Johnson. In R2 it is Groups B, C and A, and in R3 Groups C, A and B, each group moving over by one.">
+      <g font-size="14" font-weight="700" style="fill:var(--ink)">
+        <text x="0" y="24">Time</text>
+        <text x="143" y="24" text-anchor="middle">Miller</text><text x="230" y="24" text-anchor="middle">Davis</text><text x="317" y="24" text-anchor="middle">Johnson</text>
+        <text x="0" y="78">R1</text><text x="0" y="146">R2</text><text x="0" y="214">R3</text>
+      </g>
+      <g font-size="13" style="fill:var(--muted)"><text x="0" y="96">09:30–09:45</text><text x="0" y="164">09:45–10:00</text><text x="0" y="232">10:00–10:15</text></g>
+      <line x1="0" y1="38" x2="360" y2="38" style="stroke:var(--line)" stroke-width="2"/>
+      <defs>
+        <g id="ga"><rect x="-39" y="-20" width="78" height="40" rx="10" style="fill:var(--cs-blue)"/><text y="6" text-anchor="middle" font-size="15" font-weight="800" style="fill:var(--cs-blue-ink)">Group A</text></g>
+        <g id="gb"><rect x="-39" y="-20" width="78" height="40" rx="10" style="fill:var(--accent)"/><text y="6" text-anchor="middle" font-size="15" font-weight="800" style="fill:var(--accent-ink)">Group B</text></g>
+        <g id="gc"><rect x="-39" y="-20" width="78" height="40" rx="10" style="fill:var(--cs-orange)"/><text y="6" text-anchor="middle" font-size="15" font-weight="800" style="fill:var(--cs-orange-ink)">Group C</text></g>
+      </defs>
+      <use href="#ga" x="143" y="80"/><use href="#gb" x="230" y="80"/><use href="#gc" x="317" y="80"/>
+      <use href="#gb" x="143" y="148"/><use href="#gc" x="230" y="148"/><use href="#ga" x="317" y="148"/>
+      <use href="#gc" x="143" y="216"/><use href="#ga" x="230" y="216"/><use href="#gb" x="317" y="216"/>
+    </svg>
+    <figcaption class="cap">Example rotation schedule (3 groups, 45 minutes in all). Coaches stay in the same spot, and the groups move to the next coach when time is up. CoachSync makes this table for you.</figcaption>
+  </figure>
+
+  <p><a class="cta" href="./">Open CoachSync</a></p>
+
+  <section class="card" aria-labelledby="h-start">
+    <h2 id="h-start">Getting started</h2>
+    <ol class="steps">
+      <li><span class="n">1</span><div><b>Set the date, start time and practice layout</b><p>From the top, choose "Practice date", "Start time", "Practice layout" (Rotation, By position or By level; Rotation to start), "Number of groups" (2 to 4), and "Time in groups" (30 to 90 minutes). The practice date starts as today's date on your device. With Rotation, the minutes per rotation and the R1, R2… time slots appear automatically.</p></div></li>
+      <li><span class="n">2</span><div><b>Add whole-team time before and after the groups (leave it at 0 minutes if you don't need it)</b><p>Under "Whole-team time", add whole-team activities before and after the group work (0 to 4 each) and the minutes for the huddles before and after. See "Whole-team time (before and after)" below for details.</p></div></li>
+      <li><span class="n">3</span><div><b>Write today's team theme</b><p>Write the goal every coach shares in one line. You can also fill in a ready-made line with buttons such as "+ Speed and accuracy".</p></div></li>
+      <li><span class="n">4</span><div><b>Choose a coach, area and menu for each station</b><p>On the station board, choose the "Coach in charge", "Area" and "Focused drill" for each of Stations A to D, then choose Step 1, 2 or 3. You can rewrite the coaching points and calls right there. With By position or By level, put each group's drills in order and enter the minutes for each drill (see "By position (no rotation)" below).</p></div></li>
+      <li><span class="n">5</span><div><b>Save and share</b><p>Use "Save" at the top to keep the plan on this device. From "Share / print", print the "One-page briefing sheet", or use "Share as text" to send the plan to your coaches' group chat.</p></div></li>
+    </ol>
+    <p class="note">The first time you open CoachSync, a sample plan (3 groups: fielding, hitting, baserunning) is filled in. Use "More" → "Choose a sample" at the top to open one of these 6 samples. Until you have saved a plan, "Start from a sample" also appears at the top. You can change anything afterward.</p>
+    <ul>
+      <li><b>Usual practice (standard)</b>: 3 groups rotate through fielding, hitting and baserunning. Opens in the current layout.</li>
+      <li><b>Ages 6–8</b>: Step 1 menus only, 10 minutes per rotation, with drills that are light on shoulders and elbows.</li>
+      <li><b>Small team</b>: 2 groups, 30 minutes each of fielding and hitting.</li>
+      <li><b>After rain</b>: Field prep first. No menus with sliding or hard throws.</li>
+      <li><b>Defense day</b>: By position (battery, infield, outfield), fielding menus only.</li>
+      <li><b>Hitting day</b>: Mostly tee work and bunting. The team theme includes a reminder about where batted balls go.</li>
+    </ul>
+    <p>Opening a sample replaces what is on the screen. If you have changes that are not saved, a confirmation appears first.</p>
+  </section>
+
+  <section class="card" aria-labelledby="h-feat">
+    <h2 id="h-feat">Main features</h2>
+    <h3>Buttons at the top</h3>
+    <p>The top of the screen stays in place when you scroll.</p>
+    <ul>
+      <li><b>Save</b> (top right): saves the current plan on this device (see "Saved plans" below).</li>
+      <li><b>Ask AI</b>: makes a question for AI (see "Ask AI about the practice plan" below).</li>
+      <li><b>Share / print</b>: "Share as text" and "One-page briefing sheet".</li>
+      <li><b>More</b>: "Choose a sample", "Saved plans and reviews", "How to use" (this page), and a link to the Japanese version.</li>
+    </ul>
+    <p>"Share / print" and "More" open a menu below the button. Choose an item, or tap outside the menu to close it.</p>
+    <h3>Practice layout: Rotation, By position, By level</h3>
+    <p>This page and the app use these words:</p>
+    <ul>
+      <li><b>Group</b>: a set of players. With Rotation, groups move through the <b>stations</b> (a place and a menu, Stations A to D) as time passes. In R1, Group A starts at Station A, Group B at Station B, and so on. With By position and By level, groups stay in their area and do their own menus from top to bottom.</li>
+    </ul>
+    <ul>
+      <li><b>Rotation</b> (the starting layout): groups move through the stations in turn. Everyone does every menu.</li>
+      <li><b>By position (no rotation)</b>: split into groups such as battery, infield and outfield. Use it on days when pitchers and catchers, infielders and outfielders work on different things.</li>
+      <li><b>By level (no rotation)</b>: split into groups by skill level, with a different step for each group. It works the same way as By position.</li>
+    </ul>
+    <p>Switching layouts doesn't erase the other layouts' content (Rotation groups, By position groups and By level groups are kept separately).</p>
+    <h3>Time in groups</h3>
+    <p>The time spent working in groups (30 to 90 minutes). It is the same setting for every layout. With Rotation, it is the total for the group rotation, divided by the number of groups to get the minutes per rotation. With By position and By level, it is the time each group has.</p>
+    <h3>By position (no rotation)</h3>
+    <p>There are 2 to 4 groups. They start as "Battery group", "Infield group" and "Outfield group", and you can rename them. For each group, choose the coach in charge, the area and the drills (up to 6 per group).</p>
+    <ul>
+      <li><b>Drill order and minutes</b>: add drills with "+ Add a drill", reorder them with "↑" and "↓", and remove them with "✕". Enter the minutes for each drill, and start and end times appear from the top down.</li>
+      <li><b>Time per group</b>: with By position and By level, "Time in groups" is the time each group has. If a group's drills add up to more, "⚠️ Total ○ min. That is ○ min over the time per group (○ min)" appears under that group and in the time area, and the drills past the limit are marked "(past the time per group)". This also appears on the sheet and in the shared text.</li>
+      <li><b>Drills that fit the group first</b>: choose Battery, Infield, Outfield or Everyone in "Shown first (good for this group)" for each group, and the drills that suit that group are listed first. You can still choose any other drill.</li>
+      <li><b>Step, coaching points and calls</b>: open "Coaching points and calls" on a drill to switch between Steps 1 to 3 and rewrite the text. Even when it is closed, you can see the current step (such as "Step 1 Basics").</li>
+    </ul>
+    <p>Whole-team time, the team theme, the load-balance check, the field layout, the sheet, the shared text and saving all follow the By position layout. If you lower the number of groups, the last groups are dropped. Their content is kept, not erased, and comes back when you raise the number again (separately for By position and By level, up to 4 groups).</p>
+    <p>The group notes area shows: "Aim for 3 to 5 players per group. With more, run the same drill in 2 spots to cut waiting time."</p>
+    <h3>By level (no rotation)</h3>
+    <p>As with By position, choose the coach in charge, the area and the drills for each group, put the drills in order and enter the minutes. There are 3 differences:</p>
+    <ul>
+      <li>The groups start as "Advanced", "Intermediate" and "Beginner" (the 4th is "First-timers"). You can rename them.</li>
+      <li>When you add or change a drill, its step is set to 3, 2 and 1 in group order (the 4th group is also 1). You can change it for each group afterward.</li>
+      <li>Drills are not reordered by "good for this group". As with Rotation, the drill list is grouped by type.</li>
+    </ul>
+    <p>It starts with the 3 groups doing the same drills (grounders, tee work, running through first) at Steps 3, 2 and 1.</p>
+    <h3>Rotation schedule</h3>
+    <p>"Time in groups" is divided by the number of groups to get the minutes per rotation (rounded down to whole minutes) and the time slot for each round. Every group gets the same minutes per rotation. The 2 minutes or so to move and get water are part of each rotation (no separate time is set aside for them).</p>
+    <p>When it doesn't divide evenly, "Time in groups − minutes per rotation × number of groups" is left over. When at least 1 minute is left over, "○ min left over (use it to move and get water, or before the wrap-up)" appears after the last rotation (in the schedule, the practice flow, the sheet and the shared text). The times for the huddle, wrap-up and end after the rotation include the leftover time.</p>
+    <ul>
+      <li>45 min, 4 groups: 11 min × 4 rotations (44 min) + 1 min left over</li>
+      <li>60 min, 4 groups: 15 min × 4 rotations (60 min). Nothing left over</li>
+      <li>90 min, 4 groups: 22 min × 4 rotations (88 min) + 2 min left over</li>
+    </ul>
+    <h3>Whole-team time (before and after)</h3>
+    <p>You can add time for the whole team before and after the group work. Times are filled in automatically from the start time, in this order. The top of "Practice flow" shows the start and end times and the total minutes.</p>
+    <ol>
+      <li><b>Whole-team practice (before)</b>: 0 to 4 activities. Add them with "+ Warm-up", "+ Running", "+ Catch play" or "+ Infield/outfield practice", or name your own with "+ Write your own". Enter the minutes for each (10 minutes when added). Remove one with "✕".</li>
+      <li><b>Huddle (before the rotation)</b>: time to share the team theme and the groups (5 minutes to start).</li>
+      <li><b>Group rotation</b>: as in "Rotation schedule" above.</li>
+      <li><b>Whole-team practice (after)</b>: 0 to 4 activities. Add them with "+ Baserunning", "+ Cool-down" or "+ Field prep", or name your own with "+ Write your own". If there is leftover rotation time, this comes after it.</li>
+      <li><b>Huddle (after the rotation) and wrap-up</b>: time to look back on the team theme (5 minutes to start).</li>
+      <li><b>End</b>: shows the end time and the total minutes.</li>
+    </ol>
+    <p>Example: starting at 9:00 with a 15-minute warm-up, a 5-minute huddle, a 45-minute rotation, a 10-minute cool-down (after) and a 5-minute wrap-up, the rotation runs from 9:20 to 10:05, the cool-down from 10:05 to 10:15, and practice ends at 10:20.</p>
+    <p>Huddles set to 0 minutes and whole-team practice with no activities are not shown. If everything before and after is 0 or empty, the schedule is the rotation only (starting right at the start time). With By position and By level, the huddles are called "Huddle (before the group practice)" and "Huddle (after the group practice) and wrap-up".</p>
+    <h3>Automatic load-balance check</h3>
+    <p>Each drill in the drill list has an "arm load" and an "activity level" from 0 to 3. The totals are shown like "Arm load: 2 / 9", with one of these:</p>
+    <ul>
+      <li>When 2 or more menus have an arm load of 2 or more: "⚠️ Arm care" (with By position and By level, when 2 or more are in the same group)</li>
+      <li>When every station is the same type (fielding, hitting, and so on): "💡 Setup tip"</li>
+      <li>Otherwise: "✅ Well balanced"</li>
+    </ul>
+    <p>When you choose a drill where pitchers throw (bullpen, pickoffs and fielding, bunt defense) or a drill with an arm load of 2 or more, "Don't let players with shoulder or elbow pain or discomfort throw." always appears under the check, on that drill, on the sheet and in the shared text. The heading is "Pitchers" if a pitcher throws in one of the drills, and "Throwing players" otherwise.</p>
+    <p>The numbers are just the drill list's estimates added together. They don't look at how players are feeling or how many pitches they have thrown.</p>
+    <h3>Field layout and area overlap</h3>
+    <p>Each station's mark (A to D; with By position and By level, the first letter of the group name) and the coach's name appear in the area you chose (Infield, foul territory on the 1st-base or 3rd-base side, the left or right side of the outfield, or in front of the backstop). If 2 or more choose the same area, "⚠️ Areas overlap" appears; otherwise "✅ No area overlap".</p>
+    <p>The only thing checked is whether the same area was chosen. Under the map and on the sheet, it says: "This does not check for batted or thrown balls crossing because of direction or distance. Check the area around you before practice."</p>
+    <h3>Drill list and Steps 1 to 3</h3>
+    <p>There are 18 drills of 5 types: Fielding, Hitting, Throwing &amp; catching, Baserunning &amp; reaction, and Battery. The 4 battery drills are "Bullpen with a set pitch count", "Catcher receiving and blocking", "Pitcher pickoffs and fielding" and "Catcher throws to second". Step 3 of "Around the horn", "Rundowns", "Bunt defense", "Playing balls off the fence", "Catcher throws to second" and "Running through first" is for older players, and its coaching point starts with "[Ages 9+]". Each drill also has the groups it is good for (Battery, Infield, Outfield, Everyone), which is used with By position. Each drill has Step 1 Basics (the basic form), Step 2 Tempo (speed and reaction) and Step 3 Game-like (close to a game situation), and each step has these 4:</p>
+    <ul>
+      <li>A coaching point shared by all coaches</li>
+      <li>A mistake to watch for</li>
+      <li>What players watch for in each other</li>
+      <li>Example calls</li>
+    </ul>
+    <p>You can rewrite any of them. You can also rewrite the menu name after choosing a drill.</p>
+    <h3>Group notes and the post-practice review</h3>
+    <p>"Groups and member notes" goes on the sheet and in the shared text. In "Post-practice review", choose one of "◎ Hit the goal", "○ Mostly good" or "△ Keep working on it" and write notes. Tap it again to clear your choice. The review is kept when you save the plan.</p>
+    <h3>One-page briefing sheet</h3>
+    <p>"One-page briefing sheet" opens a preview with these on one sheet:</p>
+    <ul>
+      <li>The team theme</li>
+      <li>The practice flow (only when you added whole-team time; with times)</li>
+      <li>The rotation schedule (with By position, a schedule for each group with the times and totals of its drills)</li>
+      <li>The field layout (with the note that ball direction is not checked)</li>
+      <li>Each station's coaching points and calls (with By position, each group's coaching points and calls for every drill)</li>
+      <li>The groups</li>
+      <li>Post-practice notes</li>
+      <li>A band at the bottom: "Made with CoachSync · DugoutTools", the CoachSync URL and a QR code (scan it with a phone camera to open CoachSync)</li>
+    </ul>
+    <p>Turn on "Hide member names" above the preview to leave out the groups section. When posting on social media, make sure children's names are not shown. This setting turns off again when you reopen the page, and it is not saved with the plan.</p>
+    <p>"Print / save as PDF" opens your browser's print screen. The sheet shrinks to fit on one page of either A4 or Letter paper. Whether you can save a PDF depends on your device and browser. The sheet prints with a white background even if you use a dark screen.</p>
+    <h3>Share as text</h3>
+    <p>Puts the date, time and team theme, the practice flow (only when you added whole-team time; with times), each station's area, menu, coaching point, mistake to watch for and calls, the rotation schedule and the groups into one text. With By position, each group's drills (with times and minutes) and totals take the place of the rotation schedule. The text is copied, and on a phone the share screen opens so you can choose a messaging app. CoachSync never sends it anywhere by itself.</p>
+    <h3>Ask AI about the practice plan</h3>
+    <p>"Ask AI" at the top, or "Ask AI about this practice plan" just under the practice flow, makes a question asking AI to review your current practice plan. CoachSync doesn't send anything to AI. Copy it and paste it into the AI (chat) app you use.</p>
+    <ul>
+      <li>The top of the screen shows "Plan to ask about: date, layout, start–end". The plan you are working on is the one you ask about (to ask about a saved plan, open it first).</li>
+      <li>You can fill in the age group, number of players, number of coaches, field size and what you want to ask (all optional; blanks are written as "unknown"). These are not saved. They stay until you reload the page, even if you close the screen.</li>
+      <li>The [Practice plan] part has values calculated by the app: the date and times, the layout, whole-team time (before and after) and huddles, the minutes per rotation and leftover time (Rotation), each station's or group's drills, steps, minutes, areas, coaches, coaching points and calls, the team theme, the load-balance check and area overlap results, and the groups. At the end it lists the drills in the drill list (with the groups they are good for).</li>
+      <li>"Hide member names" is on to start. When it is on, coaches become "Coach A", "Coach B"… and the groups show only how many players are in each. Names written in other fields, such as the team theme, are hidden too.</li>
+      <li>You can edit the question right there. Changing the items above rebuilds it.</li>
+      <li>"Copy the question and send it to an AI app" copies the question, and on a phone opens the share screen (where you can choose an AI app). On a computer with no share screen, it only copies and tells you how to paste it.</li>
+      <li>Players with shoulder or elbow pain or discomfort should not consult AI or throw. AI answers are only a reference. Always check safety on site.</li>
+    </ul>
+    <h3>Saved plans</h3>
+    <p>"Save" at the top keeps what is on the screen on this device, up to 20 plans, newest first. If you already have 20, a confirmation tells you the oldest plan will be deleted (you can also cancel). When the plan is saved, you'll see "Saved. It is the first item in your saved plans (○ in all, up to 20)" (a new plan is always at the top of the list). If it can't be saved, a message tells you.</p>
+    <p>Open the list with "More" → "Saved plans and reviews", and open a plan with "Open this plan". Opening a plan replaces what is on the screen. A confirmation appears only when you have changes that are not saved. You can't overwrite a saved plan (saving always adds a new one). "Delete" removes a plan right away, without a confirmation.</p>
+  </section>
+
+  <section class="card data" id="data" aria-labelledby="h-data">
+    <h2 id="h-data">Your data</h2>
+    <h3>Where it is processed</h3>
+    <p>Working out the schedule, the load-balance check, the area overlap check and making the sheet and text all happen in the browser on this device.</p>
+    <h3>What is saved on this device</h3>
+    <ul>
+      <li>Only when you tap "Save", that plan (including the layout, By position groups, whole-team time before and after, group notes and the review) is saved in this browser's localStorage, up to 20 plans, newest first.</li>
+      <li>Plans are saved separately for each language. The English and Japanese (<a href="../" lang="ja">日本語</a>) versions do not share saved plans.</li>
+      <li>Changes you haven't saved are lost when you close or reload the page.</li>
+      <li>Saved plans are deleted with "Delete" in your saved plans, or when you clear your browser's browsing data (site data).</li>
+      <li>If your saved plan data can't be read, it is kept, not deleted, and a message appears at the top of the screen. Until then, saving is stopped so nothing is overwritten. The data is deleted only when you tap "Delete unreadable data…" and confirm.</li>
+    </ul>
+    <h3>When it connects to the internet</h3>
+    <ul>
+      <li>When the page opens, CoachSync's own files load from this site (yatti3g-byte.github.io). Nothing loads from anywhere else.</li>
+      <li>What you enter and the plans you save are never sent to a server. They leave your device only when you share the text yourself with "Share as text", or when you print.</li>
+      <li>The QR code on the sheet is made inside this page (it isn't sent to any other service). It holds only the CoachSync URL, not the content of your plan.</li>
+      <li>"Ask AI" only makes a question; it doesn't send anything to an AI service. It leaves your device only when you paste the copied question into an AI app yourself. Even with names hidden, read the question before you send it.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="h-faq">
+    <h2 id="h-faq">Questions</h2>
+    <details><summary>Do I need to install anything or sign up?</summary><p>No. Just open it in your browser.</p></details>
+    <details><summary>The coaching points I rewrote went back to the original text</summary><p>Switching the step replaces that station's coaching point, mistake to watch for, what to watch for and example calls with the drill list's text for that step. Choosing a different drill goes back to Step 1, and the menu name goes back to the drill list's name (the coach in charge and the area stay the same). Choose the step and the drill first, then rewrite the text.</p></details>
+    <details><summary>If I lower the number of groups, is that group's content erased?</summary><p>No. If you lower the number of groups, the last group (for example Group D when you go from 4 to 3) is dropped from the screen, the schedule, the sheet and the shared text, but its content is kept. Raise the number again and it comes back as it was (up to 4 groups). Saving a plan saves the dropped groups' content too. The same goes for By position and By level groups.</p></details>
+    <details><summary>I reopened the page and my plan is gone</summary><p>Changes in progress are not kept automatically. Each time you open the page, the sample plan is filled in. Plans you kept with "Save" can be opened from "More" → "Saved plans and reviews".</p></details>
+    <details><summary>Can other coaches open the same plan on their phones?</summary><p>Saved plans are only in the browser of the device they were saved on. Share with other coaches using the sheet (printed, as a PDF or a screenshot) or the text from "Share as text".</p></details>
+    <details><summary>If I switch layouts, is my work erased?</summary><p>No. Rotation groups and By position groups are kept separately, so when you switch back, your earlier content is there. Saving keeps both.</p></details>
+    <details><summary>With By position, what happens if a group's total goes over its time?</summary><p>The times are still shown. Instead, "⚠️ Total ○ min. That is ○ min over the time per group (○ min)" appears under that group, in the time area, on the sheet and in the shared text. Shorten a drill or make "Time in groups" longer.</p></details>
+    <details><summary>Can I add drills to the drill list?</summary><p>The drill list has a fixed set of 18. Choose a similar drill and rewrite its menu name and each text to fit.</p></details>
+    <details><summary>If it says "Well balanced", is it safe to go ahead with practice?</summary><p>The check only adds up the load estimates set in the drill list. It doesn't look at how players are feeling or how many pitches they threw that day. Don't put players with shoulder or elbow pain or discomfort in throwing drills.</p></details>
+  </section>
+
+  <div id="dt-series" data-version="1.12"></div>
+</main>
+<script src="/shared/series.js" defer></script>
+</body>
+</html>

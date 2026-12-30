@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CoachSync | Youth baseball practice planner for station rotations</title><meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="Plan a youth baseball practice where groups rotate through stations at the same time. Set shared coaching points and player-to-player calls, and share it all on one sheet. Free, no sign-up.">
+  <link rel="canonical" href="https://yatti3g-byte.github.io/CoachSync/en/">
+  <link rel="alternate" hreflang="ja" href="https://yatti3g-byte.github.io/CoachSync/">
+  <link rel="alternate" hreflang="en" href="https://yatti3g-byte.github.io/CoachSync/en/">
+  <link rel="alternate" hreflang="x-default" href="https://yatti3g-byte.github.io/CoachSync/">
+  <meta property="og:type" content="website"><meta property="og:title" content="CoachSync | Youth baseball station practice planner"><meta property="og:description" content="Plan practice drills that run at the same time, with shared coaching points and player-to-player calls on one sheet. Free, no sign-up, and your plans stay on your device.">
+  <meta property="og:url" content="https://yatti3g-byte.github.io/CoachSync/en/"><meta property="og:image" content="https://yatti3g-byte.github.io/CoachSync/en/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="/CoachSync/coachsync.css">
+  <link rel="stylesheet" href="/shared/tokens.v1.css">
+  <script src="/shared/share.v1.js"></script>
+  <script src="/shared/qr.v1.js"></script>
+  <link rel="stylesheet" href="/CoachSync/app.css">
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <div id="toast-container" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <header id="cs-head" class="no-print bg-surface text-ink shadow-lg sticky top-0 z-30 border-b border-line">
+    <div class="cs-wrap mx-auto cs-head-in">
+      <div class="cs-head-row1">
+        <div class="cs-brand">
+          <svg class="cs-logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2f7d4f"/><g transform="translate(9.24 9.24) scale(.711)"><rect fill="#fff" x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)"/><rect fill="#fff" x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)"/><rect fill="#fff" x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)"/><path fill="#1f2a22" d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z"/></g></svg>
+          <div class="cs-brand-text">
+            <div class="cs-brand-line">
+              <h1 class="cs-title">CoachSync</h1>
+              <span class="cs-sub text-[11px] font-bold px-2 py-0.5 rounded-full bg-accent2 text-accent-text border border-accent" data-i18n="cs-head.1">Youth baseball station practice planner</span>
+            </div>
+            <p class="cs-series">DugoutTools</p>
+          </div>
+        </div>
+        <button type="button" id="save-btn" onclick="saveCurrentPlan()" class="cs-hbtn cs-hsave">
+          <svg class="cs-hico" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" /></svg>
+          <span data-i18n="save-btn.1">Save</span>
+        </button>
+      </div>
+      <p class="cs-sub cs-desc" data-i18n="cs-head.2">The day before practice, set shared coaching points and player-to-player calls, and share them on one sheet</p>
+      <div class="cs-head-row2">
+        <button type="button" onclick="openAiModal()" class="cs-hbtn cs-hai">
+          <svg class="cs-hico" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h8M8 14h5m-9 6l2.5-3H18a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v14z"/></svg>
+          <span data-i18n="cs-head.3">Ask AI</span>
+        </button>
+        <div class="cs-menu">
+          <button type="button" id="menu-share-btn" class="cs-hbtn" aria-haspopup="true" aria-expanded="false" aria-controls="menu-share" onclick="toggleMenu('menu-share')">
+            <svg class="cs-hico" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 12v7a2 2 0 002 2h12a2 2 0 002-2v-7M16 6l-4-4-4 4M12 2v13"/></svg>
+            <span data-i18n="menu-share-btn.1">Share / print</span><span class="cs-caret" aria-hidden="true">▾</span>
+          </button>
+          <div id="menu-share" class="cs-menu-pop" hidden>
+            <button type="button" class="cs-mi cs-mi-line" onclick="closeMenus();copyLineText()">
+              <svg class="cs-hico" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 5.82 2 10.53c0 4.21 3.74 7.74 8.79 8.41.34.07.81.23.93.52.1.26.07.67.03.94l-.15.9c-.05.27-.21 1.06.93.58 1.14-.48 6.16-3.63 8.41-6.21C22.43 13.99 22 12.31 22 10.53 22 5.82 17.52 2 12 2z"/></svg>
+              <span data-i18n="menu-share.1">Share as text</span>
+            </button>
+            <button type="button" class="cs-mi" onclick="closeMenus();openBriefingModal()">
+              <svg class="cs-hico cs-ico-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
+              <span data-i18n="menu-share.2">One-page briefing sheet</span>
+            </button>
+          </div>
+        </div>
+        <div class="cs-menu">
+          <button type="button" id="menu-more-btn" class="cs-hbtn" aria-haspopup="true" aria-expanded="false" aria-controls="menu-more" onclick="toggleMenu('menu-more')">
+            <svg class="cs-hico" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+            <span data-i18n="menu-more-btn.1">More</span><span class="cs-caret" aria-hidden="true">▾</span>
+          </button>
+          <div id="menu-more" class="cs-menu-pop" hidden>
+            <button type="button" class="cs-mi" onclick="closeMenus();openSampleModal()">
+              <svg class="cs-hico" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
+              <span data-i18n="menu-more.1">Choose a sample</span>
+            </button>
+            <button type="button" class="cs-mi" onclick="closeMenus();openSavedPlansModal()">
+              <svg class="cs-hico" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" /></svg>
+              <span data-i18n="menu-more.2">Saved plans and reviews</span>
+            </button>
+            <a class="cs-mi" href="help.html" onclick="closeMenus()">
+              <svg class="cs-hico" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-width="2"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.5 9a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg>
+              <span data-i18n="menu-more.3">How to use</span>
+            </a>
+            <div id="menu-langs"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="no-print flex-1 cs-wrap w-full mx-auto px-4 py-6 space-y-6">
+
+    <button type="button" id="start-sample" class="cs-start" onclick="openSampleModal()" hidden>
+      <span class="cs-start-main" data-i18n="start-sample.1">Start from a sample</span><span class="cs-start-sub" data-i18n="start-sample.2">New here? ›</span>
+    </button>
+
+    <div id="storage-banner" class="hidden bg-wn border border-line rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3" role="alert">
+      <p id="storage-banner-text" class="text-sm text-ink flex-1 min-w-[240px]"></p>
+      <button id="storage-banner-clear" type="button" onclick="clearBrokenPlans()" class="min-h-[44px] px-4 rounded-lg border border-hit text-hit bg-surface text-sm font-bold" data-i18n="storage-banner-clear.1">Delete unreadable data…</button>
+    </div>
+
+    <div class="grid grid-cols-1 gap-5">
+
+      <section class="bg-surface rounded-2xl shadow-sm border border-line p-5 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between border-b border-line pb-3 mb-4">
+            <h2 class="text-base font-extrabold text-ink flex items-center gap-2" data-i18n="page.1">
+              <span class="w-6 h-6 rounded-lg bg-ink text-surface text-xs flex items-center justify-center font-bold">1</span>
+              Practice setup and the coaches' shared "team theme"
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mb-4">
+            <div>
+              <label class="block text-xs font-bold text-muted mb-1" for="practice-date" data-i18n="page.2">Practice date</label>
+              <input type="date" id="practice-date" onchange="updateState()" class="w-full rounded-xl border border-line px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-accent" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-muted mb-1" for="start-time" data-i18n="page.3">Start time</label>
+              <input type="time" id="start-time" value="09:30" onchange="updateState()" class="w-full rounded-xl border border-line px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-accent" />
+            </div>
+          </div>
+
+          <div class="cs-layout">
+            <p class="cs-flow-sub" id="layout-label" style="margin-top:0" data-i18n="layout-label.1">Practice layout</p>
+            <div class="cs-seg" id="layout-seg" role="radiogroup" aria-labelledby="layout-label">
+              <button type="button" role="radio" data-layout="rotation" aria-checked="true" onclick="setLayout('rotation')" data-i18n="layout-seg.1">Rotation</button>
+              <button type="button" role="radio" data-layout="position" aria-checked="false" onclick="setLayout('position')" data-i18n="layout-seg.2">By position</button>
+              <button type="button" role="radio" data-layout="level" aria-checked="false" onclick="setLayout('level')" data-i18n="layout-seg.3">By level</button>
+            </div>
+            <ul class="cs-modes" id="layout-modes">
+              <li data-mode="rotation" data-i18n="layout-modes.1"><b data-i18n="layout-modes.2">Rotation</b>: groups rotate through the stations (place and menu) in turn</li>
+              <li data-mode="position" data-i18n="layout-modes.3"><b data-i18n="layout-modes.4">By position</b>: split into groups such as battery, infield and outfield</li>
+              <li data-mode="level" data-i18n="layout-modes.5"><b data-i18n="layout-modes.6">By level</b>: split into groups by skill level, with a different step for each group</li>
+            </ul>
+            <p class="cs-flow-note" id="layout-note"></p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3 mb-4">
+            <div id="station-count-wrap">
+              <label class="block text-xs font-bold text-muted mb-1" for="station-count" data-i18n="station-count-wrap.1">Number of groups</label>
+              <select id="station-count" onchange="changeStationCount()" class="w-full rounded-xl border border-line px-3 py-2 text-sm font-bold text-ink bg-paper focus:outline-none focus:ring-2 focus:ring-accent">
+                <option value="2" data-i18n="station-count.1">2 groups (2 rotations)</option>
+                <option value="3" selected data-i18n="station-count.2">3 groups (3 rotations)</option>
+                <option value="4" data-i18n="station-count.3">4 groups (4 rotations)</option>
+              </select>
+            </div>
+            <div id="group-count-wrap" hidden>
+              <label class="block text-xs font-bold text-muted mb-1" for="group-count" data-i18n="group-count-wrap.1">Number of groups</label>
+              <select id="group-count" onchange="changeGroupCount()" class="w-full rounded-xl border border-line px-3 py-2 text-sm font-bold text-ink bg-paper focus:outline-none focus:ring-2 focus:ring-accent">
+                <option value="2" data-i18n="group-count.1">2 groups</option>
+                <option value="3" selected data-i18n="group-count.2">3 groups</option>
+                <option value="4" data-i18n="group-count.3">4 groups</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-muted mb-1" id="total-label" for="total-minutes" data-i18n="total-label.1">Time in groups</label>
+              <select id="total-minutes" onchange="updateState()" aria-describedby="total-hint" class="w-full rounded-xl border border-line px-3 py-2 text-sm font-semibold bg-surface focus:outline-none focus:ring-2 focus:ring-accent">
+                <option value="30" data-i18n="total-minutes.1">30 min</option>
+                <option value="45" selected data-i18n="total-minutes.2">45 min (standard)</option>
+                <option value="60" data-i18n="total-minutes.3">60 min</option>
+                <option value="75" data-i18n="total-minutes.4">75 min</option>
+                <option value="90" data-i18n="total-minutes.5">90 min</option>
+              </select>
+              <p class="cs-flow-note" id="total-hint" style="margin-top:4px"></p>
+            </div>
+          </div>
+
+          <div class="cs-flow-box" id="flow-inputs">
+            <h3 data-i18n="flow-inputs.1 flow-inputs.2">Whole-team time (before and after the <span class="cs-w" data-i18n="flow-inputs.3">rotation</span>)</h3>
+            <p class="cs-flow-note" data-i18n="flow-inputs.4">Time the whole team spends together before and after the group work. Times are filled in automatically.</p>
+            <p class="cs-flow-sub" data-i18n="flow-inputs.5">Whole-team practice (before)<span id="pre-count" style="font-weight:400;color:var(--muted)"></span></p>
+            <div class="cs-pre-head" id="pre-head" aria-hidden="true"><span data-i18n="pre-head.1">Activity</span><span class="cs-pre-head-min" data-i18n="pre-head.2">Min</span><span class="cs-pre-head-del"></span></div>
+            <div id="pre-drill-rows"></div>
+            <div class="cs-chips" id="pre-add">
+              <button type="button" class="cs-chip" data-pre="Warm-up" data-i18n="pre-add.5" data-i18n-attr="data-pre:pre-add.1">+ Warm-up</button>
+              <button type="button" class="cs-chip" data-pre="Running" data-i18n="pre-add.6" data-i18n-attr="data-pre:pre-add.2">+ Running</button>
+              <button type="button" class="cs-chip" data-pre="Catch play" data-i18n="pre-add.7" data-i18n-attr="data-pre:pre-add.3">+ Catch play</button>
+              <button type="button" class="cs-chip" data-pre="Infield/outfield practice" data-i18n="pre-add.8" data-i18n-attr="data-pre:pre-add.4">+ Infield/outfield practice</button>
+              <button type="button" class="cs-chip" data-pre="" data-i18n="pre-add.9">+ Write your own</button>
+            </div>
+            <div class="cs-gather" style="margin-top:12px">
+              <div class="cs-gather-item">
+                <label for="gather-before" data-i18n="flow-inputs.6 flow-inputs.7">Huddle (before the <span class="cs-w" data-i18n="flow-inputs.8">rotation</span>)</label>
+                <p class="cs-flow-note" data-i18n="flow-inputs.9 flow-inputs.10">Share the team theme and the <span class="cs-split" data-i18n="flow-inputs.11">groups</span></p>
+                <div class="cs-gather-line"><input type="number" inputmode="numeric" id="gather-before" class="cs-in cs-min" min="0" max="60" step="1" value="5" oninput="updateFlowField('gatherBefore', this.value)" /><span class="cs-unit" data-i18n="flow-inputs.12">min (0 hides it)</span></div>
+              </div>
+            </div>
+            <p class="cs-flow-sub" data-i18n="flow-inputs.13">Whole-team practice (after)<span id="post-count" style="font-weight:400;color:var(--muted)"></span></p>
+            <p class="cs-flow-note" style="margin:-4px 0 6px" data-i18n="flow-inputs.14">Done after the group work, before the huddle (after) and wrap-up.</p>
+            <div class="cs-pre-head" id="post-head" aria-hidden="true"><span data-i18n="post-head.1">Activity</span><span class="cs-pre-head-min" data-i18n="post-head.2">Min</span><span class="cs-pre-head-del"></span></div>
+            <div id="post-drill-rows"></div>
+            <div class="cs-chips" id="post-add">
+              <button type="button" class="cs-chip" data-post="Baserunning" data-i18n="post-add.4" data-i18n-attr="data-post:post-add.1">+ Baserunning</button>
+              <button type="button" class="cs-chip" data-post="Cool-down" data-i18n="post-add.5" data-i18n-attr="data-post:post-add.2">+ Cool-down</button>
+              <button type="button" class="cs-chip" data-post="Field prep" data-i18n="post-add.6" data-i18n-attr="data-post:post-add.3">+ Field prep</button>
+              <button type="button" class="cs-chip" data-post="" data-i18n="post-add.7">+ Write your own</button>
+            </div>
+            <div class="cs-gather" style="margin-top:12px">
+              <div class="cs-gather-item">
+                <label for="gather-after" data-i18n="flow-inputs.15 flow-inputs.16">Huddle (after the <span class="cs-w" data-i18n="flow-inputs.17">rotation</span>) and wrap-up</label>
+                <p class="cs-flow-note" data-i18n="flow-inputs.18">Look back on the team theme</p>
+                <div class="cs-gather-line"><input type="number" inputmode="numeric" id="gather-after" class="cs-in cs-min" min="0" max="60" step="1" value="5" oninput="updateFlowField('gatherAfter', this.value)" /><span class="cs-unit" data-i18n="flow-inputs.19">min (0 hides it)</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <label class="text-xs font-bold text-ink" data-i18n="page.4">Today's team theme (the shared goal for every coach at every station)</label>
+              <div class="flex flex-wrap gap-1">
+                <button type="button" onclick="setThemePreset('speed')" class="text-[11px] bg-paper hover:bg-line text-ink px-2 py-0.5 rounded-md font-medium transition" data-i18n="page.5">+ Speed and accuracy</button>
+                <button type="button" onclick="setThemePreset('firstStep')" class="text-[11px] bg-paper hover:bg-line text-ink px-2 py-0.5 rounded-md font-medium transition" data-i18n="page.6">+ First step and calls</button>
+                <button type="button" onclick="setThemePreset('attack')" class="text-[11px] bg-paper hover:bg-line text-ink px-2 py-0.5 rounded-md font-medium transition" data-i18n="page.7">+ Play aggressive</button>
+              </div>
+            </div>
+            <input type="text" id="overall-theme" oninput="updateState()" placeholder="e.g., Make clean plays at game speed (get from catch to throw faster)" class="w-full rounded-xl border-2 border-accent bg-accent2 px-3.5 py-2.5 text-sm font-bold text-ink focus:outline-none focus:border-accent"  data-i18n-attr="placeholder:overall-theme.1"/>
+          </div>
+
+          <div id="pos-bar" class="cs-pos-bar" hidden>
+            <p data-i18n="pos-bar.1"><span class="cs-pos-tag" data-i18n="pos-bar.2 pos-bar.3">Time per group <span id="pos-block-min">45</span> min</span><span id="pos-bar-name" data-i18n="pos-bar-name.1">By position</span> (no rotation). Totals by group:</p>
+            <div id="pos-pills" class="cs-pills"></div>
+          </div>
+          <div id="rot-bar" class="bg-paper rounded-xl p-3 border border-line mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-ink text-surface text-xs font-extrabold" data-i18n="rot-bar.1 rot-bar.2">Per rotation <span id="per-rotation-min">15</span> min</span>
+              <span class="text-xs text-muted font-medium" data-i18n="rot-bar.3">(Each rotation includes about 2 minutes to move and get water.)</span>
+            </div>
+            <div id="timetable-pills" class="flex flex-wrap items-center gap-1.5 text-xs font-bold text-ink">
+            </div>
+          </div>
+
+          <div id="flow-timetable" hidden>
+            <p class="cs-flow-title" data-i18n="flow-timetable.1">Practice flow (with times)</p>
+            <p class="cs-flow-sum" id="flow-sum"></p>
+            <ol class="cs-flow-list" id="flow-list"></ol>
+          </div>
+          <button type="button" id="ai-after-btn" class="cs-ai-after" onclick="openAiModal()">
+            <svg class="cs-hico" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h8M8 14h5m-9 6l2.5-3H18a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v14z"/></svg>
+            <span data-i18n="ai-after-btn.1">Ask AI about this practice plan</span>
+          </button>
+        </div>
+
+        <div id="balance-checker" class="mt-4 pt-3 border-t border-line">
+        </div>
+      </section>
+
+      <section class="bg-surface rounded-2xl shadow-sm border border-line p-5 flex flex-col">
+        <div class="flex items-center justify-between border-b border-line pb-3 mb-3">
+          <h2 class="text-base font-extrabold text-ink flex items-center gap-2" data-i18n="page.8">
+            <span class="w-6 h-6 rounded-lg bg-accent text-accent-ink text-xs flex items-center justify-center font-bold">2</span>
+            Field layout and area overlap check
+          </h2>
+          <span id="safety-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-accent2 text-accent-text" data-i18n="safety-badge.1">No area overlap</span>
+        </div>
+
+        <div class="flex-1 flex flex-col items-center justify-center bg-paper rounded-xl p-3 border border-line">
+          <svg id="field-svg" viewBox="0 0 360 260" class="w-full max-w-[340px] h-auto select-none">
+            <path d="M 180 235 L 25 110 A 210 210 0 0 1 335 110 Z" fill="#22C55E" fill-opacity="0.22" stroke="#16A34A" stroke-width="2"/>
+            <path d="M 25 110 A 210 210 0 0 1 335 110" fill="none" stroke="#15803D" stroke-width="3" stroke-linecap="round"/>
+            <polygon points="180,225 115,165 180,105 245,165" fill="#D97706" fill-opacity="0.25" stroke="#B45309" stroke-width="1.5"/>
+            <line x1="180" y1="235" x2="25" y2="110" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="180" y1="235" x2="335" y2="110" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <rect x="176" y="101" width="8" height="8" transform="rotate(45 180 105)" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+            <rect x="111" y="161" width="8" height="8" transform="rotate(45 115 165)" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+            <rect x="241" y="161" width="8" height="8" transform="rotate(45 245 165)" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+            <polygon points="180,232 175,227 175,222 185,222 185,227" fill="#FFFFFF" stroke="#475569" stroke-width="1.5"/>
+            <circle cx="180" cy="168" r="7" fill="#D97706" fill-opacity="0.4" stroke="#B45309" stroke-width="1"/>
+            <path d="M 145 246 Q 180 256 215 246" fill="none" stroke="#475569" stroke-width="2.5"/>
+            <text x="180" y="255" text-anchor="middle" font-size="9" style="fill:var(--muted)" font-weight="bold" data-i18n="field-svg.1">Backstop / dugout side</text>
+
+            <g id="field-markers"></g>
+          </svg>
+        </div>
+        <p id="safety-message" class="text-xs text-muted mt-2.5 leading-relaxed" data-i18n="safety-message.1">
+          * When you change a station's area, it is placed on the map above and any overlap in the same area is detected.
+        </p>
+        <p class="cs-safe-note" id="safety-note" data-i18n="safety-note.1">* This does not check for batted or thrown balls crossing because of direction or distance. Check the area around you before practice.</p>
+      </section>
+    </div>
+
+    <section>
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-ink flex items-center gap-2">
+            <span class="w-6 h-6 rounded-lg bg-cs-orange text-cs-orange-ink text-xs flex items-center justify-center font-bold">3</span>
+            <span id="board-title" data-i18n="board-title.1">Station board (menu, shared coaching points and calls for each station)</span>
+          </h2>
+          <p class="text-xs text-muted mt-0.5" id="board-desc-pos" hidden data-i18n="board-desc-pos.1 board-desc-pos.2">
+            Each group does its drills from top to bottom (no rotation). <span id="board-desc-level" data-i18n="board-desc-level.1">When you add a drill, the step is set to 3, 2 and 1 in group order. </span>Enter minutes to see the times. Open "Step, coaching points and calls" on a drill to switch the step or rewrite the text.
+          </p>
+          <p class="text-xs text-muted mt-0.5" id="board-desc-rot" data-i18n="board-desc-rot.1 board-desc-rot.2">
+            Each group practices at a different station at the same time, then moves to the next station when time is up. Switching the <strong data-i18n="board-desc-rot.3">"Step"</strong> changes the coaching points and calls to that step's text.
+          </p>
+        </div>
+      </div>
+
+      <div id="stations-grid" class="grid grid-cols-1 gap-5">
+      </div>
+      <div id="pos-board" class="cs-pos-board" hidden></div>
+    </section>
+
+    <section class="grid grid-cols-1 gap-5 pb-6">
+      <div class="bg-surface rounded-2xl shadow-sm border border-line p-5">
+        <h3 class="text-sm font-extrabold text-ink mb-2 flex items-center gap-2">
+          <svg class="w-4 h-4 text-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+          <span data-i18n="page.9"><span class="cs-split" data-i18n="page.10">Groups</span> and member notes (optional, shown on the sheet)</span>
+        </h3>
+        <p class="cs-flow-note" style="margin:0 0 8px" id="members-note" data-i18n="members-note.1">Aim for 3 to 5 players per group. With more, run the same menu in 2 spots to cut waiting time.</p>
+        <textarea id="group-members" rows="3" oninput="updateState()" placeholder="e.g.,
+Group A (4): Liam, Noah, Emma, Mason
+Group B (4): Lucas, Sofia, Owen, Mia
+Group C (4): Diego, Caleb, Ava, Ethan" class="w-full rounded-xl border border-line p-3 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-accent" data-i18n-attr="placeholder:group-members.1"></textarea>
+      </div>
+
+      <div class="bg-surface rounded-2xl shadow-sm border border-line p-5">
+        <h3 class="text-sm font-extrabold text-ink mb-2 flex items-center gap-2" data-i18n="page.11">
+          <svg class="w-4 h-4 text-cs-orange-text" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+          Post-practice review and notes for next time
+        </h3>
+        <div class="cs-rating" id="rating-buttons" role="group" aria-label="How did today's practice go?" data-i18n-attr="aria-label:rating-buttons.1">
+          <button type="button" onclick="setRating('hit')" data-val="hit" class="rating-btn" data-i18n="rating-buttons.2">◎ Hit the goal</button>
+          <button type="button" onclick="setRating('good')" data-val="good" class="rating-btn" data-i18n="rating-buttons.3">○ Mostly good</button>
+          <button type="button" onclick="setRating('again')" data-val="again" class="rating-btn" data-i18n="rating-buttons.4">△ Keep working on it</button>
+        </div>
+        <textarea id="reflection-note" rows="3" oninput="updateState()" placeholder="Write after practice: Did the player-to-player calls work? Which group moves up to Step 2 next time?" class="w-full rounded-xl border border-line p-3 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-accent" data-i18n-attr="placeholder:reflection-note.1"></textarea>
+      </div>
+    </section>
+
+    <p class="cs-data" style="margin:24px 0 0;font-size:13px;line-height:1.6;color:var(--muted);text-align:center" data-i18n="page.12 page.13">Saved plans stay only in this device's browser (localStorage). Plan text leaves the device only when you share it yourself with "Share as text", or when you print. For steps and common questions, see the <a href="help.html" style="color:var(--accent-text)" data-i18n="page.14">How to use page</a>.</p>
+    <div id="dt-series" data-version="1.12" data-updated="2026-12-31"></div>
+  </main>
+
+  <datalist id="pre-candidates"><option value="Warm-up" data-i18n-attr="value:pre-candidates.1"></option><option value="Running" data-i18n-attr="value:pre-candidates.2"></option><option value="Catch play" data-i18n-attr="value:pre-candidates.3"></option><option value="Infield/outfield practice" data-i18n-attr="value:pre-candidates.4"></option><option value="Field prep" data-i18n-attr="value:pre-candidates.5"></option></datalist>
+  <datalist id="post-candidates"><option value="Baserunning" data-i18n-attr="value:post-candidates.1"></option><option value="Cool-down" data-i18n-attr="value:post-candidates.2"></option><option value="Field prep" data-i18n-attr="value:post-candidates.3"></option></datalist>
+
+  <div id="briefing-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm overflow-y-auto p-3 sm:p-6" role="dialog" aria-modal="true" aria-label="One-page briefing sheet preview" data-i18n-attr="aria-label:briefing-modal.1">
+    <div id="briefing-sheet-container" class="max-w-4xl mx-auto">
+      <div class="no-print bg-surface text-ink border border-line rounded-t-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 shadow-lg">
+        <div class="flex items-center gap-2">
+          <span class="text-sm font-extrabold" data-i18n="briefing-sheet-container.2">One-page briefing sheet preview</span>
+          <span class="text-xs text-muted hidden sm:inline" data-i18n="briefing-sheet-container.3">(Print it for your clipboard, or share a screenshot)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="copyLineText()" class="px-3 py-1.5 rounded-lg bg-[#06c755] hover:bg-[#05b34c] text-white text-xs font-bold transition" data-i18n="briefing-sheet-container.4">
+            Share as text
+          </button>
+          <button onclick="window.print()" class="px-4 py-1.5 rounded-lg bg-cs-orange hover:bg-cs-orange-hover text-cs-orange-ink text-xs font-extrabold shadow transition flex items-center gap-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" /></svg>
+            <span data-i18n="briefing-sheet-container.5">Print / save as PDF</span>
+          </button>
+          <button type="button" onclick="closeBriefingModal()" aria-label="Close" class="cs-x text-muted hover:text-ink" data-i18n-attr="aria-label:briefing-sheet-container.1">✕</button>
+        </div>
+      </div>
+
+      <div class="no-print cs-a4-opt">
+        <label data-i18n="briefing-sheet-container.6"><input type="checkbox" id="a4-hide-members" onchange="toggleA4Members(this.checked)" />Hide member names</label>
+        <p data-i18n="briefing-sheet-container.7">When posting on social media, make sure children's names are not shown.</p>
+      </div>
+
+      <div id="briefing-sheet" class="bg-surface p-5 sm:p-7 rounded-b-2xl shadow-2xl border border-line text-ink">
+      </div>
+    </div>
+  </div>
+
+  <div id="ai-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3" role="dialog" aria-modal="true" aria-labelledby="ai-title">
+    <div class="bg-surface rounded-2xl max-w-xl w-full p-4 shadow-2xl border border-line max-h-[92vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-line pb-2 mb-2">
+        <h3 id="ai-title" class="text-base font-extrabold text-ink" data-i18n="ai-title.1">Ask AI about the practice plan</h3>
+        <button type="button" onclick="closeAiModal()" aria-label="Close" class="cs-x text-muted hover:text-ink" data-i18n-attr="aria-label:ai-modal.1">✕</button>
+      </div>
+      <div class="cs-ai-body flex-1 overflow-y-auto">
+        <p class="cs-ai-plan" id="ai-plan"></p>
+        <p class="cs-ai-lead" data-i18n="ai-modal.2">This makes a question for AI from your current practice plan. It asks AI to look over time, waiting, difficulty, space and movement, and fit with the theme, and to point out what you may have missed. This app does not send anything to AI. Copy it and paste it into the AI app you use.</p>
+        <p class="cs-ai-warn" data-i18n="ai-modal.3">⚠️ Players with shoulder or elbow pain or discomfort should not consult AI or throw.</p>
+        <p class="cs-ai-sub" data-i18n="ai-modal.4">Fill in what you know (blanks are written as "unknown"; nothing is saved)</p>
+        <div class="cs-ai-grid">
+          <label data-i18n="ai-modal.5">Age group<select id="ai-grade" class="cs-in" onchange="refreshAiText()"><option value="" data-i18n="ai-grade.1">Not selected</option><option value="low" data-i18n="ai-grade.2">Ages 6–8</option><option value="high" data-i18n="ai-grade.3">Ages 9–12</option><option value="jhs" data-i18n="ai-grade.4">Ages 13–15</option><option value="mix" data-i18n="ai-grade.5">Mixed ages</option></select></label>
+          <label data-i18n="ai-modal.6">Number of players<input id="ai-players" class="cs-in" type="number" inputmode="numeric" min="1" max="999" placeholder="e.g., 14" oninput="refreshAiText()"  data-i18n-attr="placeholder:ai-players.1"/></label>
+          <label data-i18n="ai-modal.7">Number of coaches<input id="ai-coaches" class="cs-in" type="number" inputmode="numeric" min="1" max="999" placeholder="e.g., 3" oninput="refreshAiText()"  data-i18n-attr="placeholder:ai-coaches.1"/></label>
+          <label data-i18n="ai-modal.8">Field size<input id="ai-ground" class="cs-in" type="text" maxlength="60" list="ai-ground-list" placeholder="e.g., School field" oninput="refreshAiText()"  data-i18n-attr="placeholder:ai-ground.1"/></label>
+        </div>
+        <datalist id="ai-ground-list"><option value="School field" data-i18n-attr="value:ai-ground-list.1"></option><option value="Full baseball field" data-i18n-attr="value:ai-ground-list.2"></option><option value="Half of a baseball field" data-i18n-attr="value:ai-ground-list.3"></option><option value="Park field" data-i18n-attr="value:ai-ground-list.4"></option></datalist>
+        <label class="cs-ai-full" data-i18n="ai-modal.9">What you want to ask (free text)<textarea id="ai-ask" class="cs-in" rows="2" maxlength="600" placeholder="e.g., I want less waiting / I want the youngest kids to stay engaged" oninput="refreshAiText()" data-i18n-attr="placeholder:ai-ask.1"></textarea></label>
+        <label class="cs-ai-check" data-i18n="ai-modal.10"><input type="checkbox" id="ai-mask" checked onchange="refreshAiText()" />Hide member names (coaches become "Coach A", players are shown only as a count)</label>
+        <label class="cs-ai-full" for="ai-text" data-i18n="ai-modal.11">Question (you can edit it here; changing the items above rebuilds it)</label>
+        <textarea id="ai-text" class="cs-in cs-ai-text" rows="10"></textarea>
+        <p id="ai-done" class="cs-ai-done" role="status" hidden></p>
+      </div>
+      <button type="button" onclick="sendAiQuestion()" class="cs-ai-send" data-i18n="ai-modal.12">Copy the question and send it to an AI app</button>
+    </div>
+  </div>
+
+  <div id="sample-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="sample-title">
+    <div class="bg-surface rounded-2xl max-w-md w-full p-5 shadow-2xl border border-line max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-line pb-3 mb-3">
+        <h3 id="sample-title" class="text-base font-extrabold text-ink" data-i18n="sample-title.1">Choose a sample</h3>
+        <button type="button" onclick="closeSampleModal()" aria-label="Close" class="cs-x text-muted hover:text-ink" data-i18n-attr="aria-label:sample-modal.1">✕</button>
+      </div>
+      <p class="text-xs text-muted mb-2" data-i18n="sample-modal.2">Choosing one replaces what is on the screen now with the sample. You can change anything afterward.</p>
+      <ul id="sample-list" class="cs-sample-list flex-1 overflow-y-auto"></ul>
+    </div>
+  </div>
+
+  <div id="confirm-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="bg-surface rounded-2xl max-w-md w-full p-5 shadow-2xl border border-line">
+      <h3 id="confirm-title" class="text-base font-extrabold text-ink mb-2"></h3>
+      <p id="confirm-body" class="text-sm text-ink mb-4"></p>
+      <div class="flex flex-wrap items-center justify-end gap-2">
+        <button id="confirm-cancel" type="button" onclick="closeConfirm(false)" class="min-h-[44px] px-4 rounded-lg border border-line bg-surface text-ink text-sm font-bold hover:bg-paper" data-i18n="confirm-cancel.1">Cancel</button>
+        <button id="confirm-ok" type="button" onclick="closeConfirm(true)" class="min-h-[44px] px-4 rounded-lg bg-hit text-on-color text-sm font-bold"></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="bd-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="bd-title">
+    <div class="bg-surface rounded-2xl max-w-md w-full p-5 shadow-2xl border border-line max-h-[85vh] overflow-y-auto">
+      <h3 id="bd-title" class="text-base font-extrabold text-ink mb-2" data-i18n="bd-title.1">Drills sent from BaseballDecode</h3>
+      <ul id="bd-list" class="cs-bd-list"></ul>
+      <p id="bd-note" class="cs-bd-note"></p>
+      <label id="bd-group-wrap" class="cs-lab" data-i18n="bd-group-wrap.1">Group to add to
+        <select id="bd-group" class="cs-in cs-full" aria-label="Group to add to" data-i18n-attr="aria-label:bd-group.1"></select>
+      </label>
+      <div class="flex flex-wrap items-center justify-end gap-2" style="margin-top:12px">
+        <button id="bd-cancel" type="button" onclick="closeBdModal()" class="min-h-[44px] px-4 rounded-lg border border-line bg-surface text-ink text-sm font-bold hover:bg-paper" data-i18n="bd-cancel.1">Don't add</button>
+        <button id="bd-ok" type="button" onclick="addBdDrills()" class="min-h-[44px] px-4 rounded-lg bg-accent text-accent-ink text-sm font-bold" data-i18n="bd-ok.1">Add to this group</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="saved-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Saved practice plans and reviews" data-i18n-attr="aria-label:saved-modal.1">
+    <div class="bg-surface rounded-2xl max-w-xl w-full p-5 shadow-2xl border border-line max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-line pb-3 mb-3">
+        <h3 class="text-base font-extrabold text-ink" data-i18n="saved-modal.3">Saved practice plans and reviews</h3>
+        <button type="button" onclick="closeSavedPlansModal()" aria-label="Close" class="cs-x text-muted hover:text-ink" data-i18n-attr="aria-label:saved-modal.2">✕</button>
+      </div>
+      <div id="saved-plans-list" class="flex-1 overflow-y-auto space-y-2.5 pr-1">
+      </div>
+    </div>
+  </div>
+
+  <script src="/shared/datetime.v1.js"></script>
+  <script src="/shared/popup.v1.js"></script>
+  <script src="/shared/storage.v1.js"></script>
+  <script src="/CoachSync/langs.js"></script>
+  <script src="/CoachSync/data/en/text.js"></script>
+  <script src="/CoachSync/data/en/ui.js"></script>
+  <script src="/CoachSync/app.js"></script>
+<script src="/shared/series.js" defer></script>
+</body>
+</html>

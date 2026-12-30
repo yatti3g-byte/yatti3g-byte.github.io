@@ -273,4 +273,8 @@ select.cs-in{padding:0 6px}
     line-height: 1.35 !important;
     page-break-inside: avoid;
   }
+  /* 紙に合わせる言語（英語・スペイン語。決定3）：A4 でも Letter でも1枚に収まる倍率（app.js の measureSheetFit） */
+  html.cs-paper-fit #briefing-sheet {
+    zoom: var(--cs-fit-zoom, 1);
+  }
 }

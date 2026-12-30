@@ -58,8 +58,9 @@ async function capture(page, url) {
     const wait = () => new Promise(r => setTimeout(r, 30));
     // 画面の HTML（段階1で <script> と <style> を別のファイルに移したので、それらを外して比べる。
     // 知らせ（トースト）は消えるまでの時間で残ったり消えたりするので外す）
+    // 段階4d で足した言語の切りかえ（#menu-langs）は比べない
     // 段階3a で付けた文の key の印（data-i18n・data-i18n-attr）も外して比べる
-    const bodyHtml = () => { const c = document.body.cloneNode(true); c.querySelectorAll("script, style, #toast-container > *").forEach(x => x.remove()); c.querySelectorAll("[data-i18n], [data-i18n-attr]").forEach(x => { x.removeAttribute("data-i18n"); x.removeAttribute("data-i18n-attr"); }); return c.innerHTML.replace(/ data-i18n(?:-attr)?="[^"]*"/g, "").replace(/\n\s*\n/g, "\n"); };
+    const bodyHtml = () => { const c = document.body.cloneNode(true); c.querySelectorAll("script, style, #toast-container > *, #menu-langs").forEach(x => x.remove()); c.querySelectorAll("[data-i18n], [data-i18n-attr]").forEach(x => { x.removeAttribute("data-i18n"); x.removeAttribute("data-i18n-attr"); }); return c.innerHTML.replace(/ data-i18n(?:-attr)?="[^"]*"/g, "").replace(/\n\s*\n/g, "\n"); };
     const out = { start: document.body.innerText, cases: {} };
     let copied = null;
     window.copyTextFallback = text => { copied = text; };
