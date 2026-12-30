@@ -16,6 +16,7 @@ const ROOT = new URL("../../", import.meta.url).pathname.replace(/^\/([A-Z]:)/, 
 const NOW = new Date("2026-05-03T03:00:00Z"); // 日本時間 2026-05-03（日）12:00
 const KEY = "coachsync_saved_plans_v1";
 const OLD_RATING = { "◎ 狙い通り達成": "hit", "○ 概ね良好": "good", "△ 要継続反復": "again" };
+// main の版がもう固定の値（hit など）なら、そのまま比べる
 
 const TYPES = {
   ".html": "text/html; charset=utf-8", ".js": "application/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
@@ -124,7 +125,7 @@ test("CoachSync の日本語版が、main の版と同じ", { timeout: 5 * 60 * 
     // 保存：評価だけ、前の版の表示の文を固定の値に読みかえて比べる
     const beforeSaved = JSON.parse(before.saved), afterSaved = JSON.parse(after.saved);
     assert.equal(afterSaved[0].rating, "hit", "評価は固定の値で保存する");
-    beforeSaved.forEach(p => { if (p.rating) p.rating = OLD_RATING[p.rating]; });
+    beforeSaved.forEach(p => { if (p.rating) p.rating = OLD_RATING[p.rating] ?? p.rating; });
     assert.deepEqual(afterSaved, beforeSaved, "保存したプランの中身");
     // 評価のボタン：data-val と onclick の値だけが変わる
     const fix = html => html.replace(/'◎ 狙い通り達成'|"◎ 狙い通り達成"|'○ 概ね良好'|"○ 概ね良好"|'△ 要継続反復'|"△ 要継続反復"/g, m => m[0] + OLD_RATING[m.slice(1, -1)] + m[0]).replace(/<!-- 評価：[^>]*-->/g, "");
