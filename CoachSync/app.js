@@ -547,7 +547,38 @@
       }
     };
     // 今の画面の言語の表（段階4で言語を選べるようにする。今は日本語だけ）
-    const TX = CS_TEXT.ja;
+    // 言語（段階4a）：入口ページの <html lang> と langs.js の一覧から選ぶ。langs.js が読めないときは日本語
+    const CS_LANG_LIST = (Array.isArray(window.CS_LANGS) && window.CS_LANGS.length) ? window.CS_LANGS
+      : [{ code: 'ja', label: '日本語', segment: '', storagePrefix: 'coachsync_', share: 'line', paper: 'a4', bd: '/BaseballDecode/', parse: 'ja', text: null, ui: null }];
+    const PAGE_LANG = String(document.documentElement.lang || 'ja').toLowerCase().split('-')[0];
+    const LANG_ENTRY = CS_LANG_LIST.find(x => x.code === PAGE_LANG) || CS_LANG_LIST[0];
+    // その言語の表（data/<言語>/text.js）を日本語の表に重ねる。欠けた所は日本語を使い、CS_TEXT_MISSING に記録する（テストで落とす）
+    window.CS_TEXT_MISSING = window.CS_TEXT_MISSING || [];
+    function overlayText(base, over, path) {
+      if (Array.isArray(base)) return base.map((v, i) => overlayText(v, over && over[i], path + '.' + i));
+      if (base && typeof base === 'object') {
+        const o = {};
+        for (const k of Object.keys(base)) o[k] = overlayText(base[k], over && over[k], path ? path + '.' + k : k);
+        return o;
+      }
+      if (over === undefined || over === null || over === '') { window.CS_TEXT_MISSING.push(path); return base; }
+      return over;
+    }
+    if (LANG_ENTRY.code !== 'ja') CS_TEXT[LANG_ENTRY.code] = overlayText(CS_TEXT.ja, (LANG_ENTRY.text && window[LANG_ENTRY.text]) || {}, '');
+    const TX = CS_TEXT[LANG_ENTRY.code] || CS_TEXT.ja;
+    // 利用者が入れた班分けメンバー・コーチ名を読み分ける決まり（言語ごと。段階4a）
+    //   groupHead：行の見出しが班・組の名前か（人の名前でないか）。groupWord：見出しに班・組の言葉が入っているか
+    //   countOnly：人数だけの字（「4名」など。名前として数えない）。coachTitle：コーチ名から外す呼び名（「〇〇コーチ」の「コーチ」など）
+    const MEMBER_PARSE = {
+      ja: { groupHead: /^[A-Za-zＡ-Ｚ0-9０-９一-龠ぁ-んァ-ヶー]{0,8}[班組級]$/, groupWord: /[班組級]$/, countOnly: /^[0-9０-９]+名?$/, coachTitle: /\s*(コーチ|監督|さん|先生)$/ },
+      en: { groupHead: /^(?:(?:group|team|squad|level|station)\s*[A-Za-z0-9]{0,3}|[A-Za-z0-9-]{1,12}\s+(?:group|team|squad|level))$/i, groupWord: /\b(?:group|team|squad|level|station)\b/i, countOnly: /^[0-9]+(?:\s*(?:players?|kids?))?$/i, coachTitle: /^(?:coach|mr\.?|ms\.?|mrs\.?)\s+|\s+coach$/i },
+      es: { groupHead: /^(?:(?:grupo|equipo|nivel|estación)\s*[A-Za-z0-9]{0,3}|(?:grupo|equipo|nivel)\s+[A-Za-zÁÉÍÓÚáéíóúñ0-9-]{1,12})$/i, groupWord: /\b(?:grupo|equipo|nivel|estación)\b/i, countOnly: /^[0-9]+(?:\s*(?:jugador(?:es|as?)?|niñ[oa]s?))?$/i, coachTitle: /^(?:coach|entrenador(?:a)?|profe(?:sor(?:a)?)?|sr\.?|sra\.?)\s+|\s+coach$/i }
+    };
+    const MP = MEMBER_PARSE[LANG_ENTRY.parse] || MEMBER_PARSE.ja;
+    // 保存日時の表示（その言語の形）
+    function savedAtText(ms) {
+      try { return new Date(ms).toLocaleString(LANG_ENTRY.code === 'ja' ? 'ja-JP' : LANG_ENTRY.code, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; }
+    }
     function txFill(t, vars) { return String(t).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m)); }
 
     // =========================================================================
@@ -1159,10 +1190,17 @@
         'openBdModal.3': '選んだ班の練習メニューに足します。1つの班は最大6件までです。',
         'openBdModal.4': '今は班（組）のない方式です。「この班に足す」を押すと、ポジション別の班を1つ作って足します。',
         'addBdDrills.1': '班がいっぱいのため、{dropped}件は入れませんでした',
-        'addBdDrills.2': '{groupName}にBaseballDecodeのドリルを{length}件足しました'
+        'addBdDrills.2': '{groupName}にBaseballDecodeのドリルを{length}件足しました',
+        // 段階4a：言語ごとに変わる動き
+        'p.list': '、', 'p.dot': '・', 'p.colon': '：', 'p.range': '〜', 'p.slash': '／', 'p.lb': '【', 'p.rb': '】', 'p.lp': '（', 'p.rp': '）', 'p.indent': '　', 'p.eq': '＝',
+        'sharePlanText.title': 'CoachSync 練習メニュー',
+        'sharePlanText.copied': '練習の文をコピーしました。送りたいアプリに貼り付けてください',
+        'checkBdHash.noCode': 'BaseballDecode から届いたドリルのうち{n}件は、組と肩ひじの負担の情報がないため入れませんでした'
       }
     };
-    const UI_LANG = 'ja'; // 段階4で、入口の言語（langs.js）から選ぶ
+    // 今の言語の画面の文言（data/<言語>/ui.js）。日本語は上の表
+    const UI_LANG = LANG_ENTRY.code;
+    if (UI_LANG !== 'ja') UI_STRINGS[UI_LANG] = (LANG_ENTRY.ui && window[LANG_ENTRY.ui]) || {};
     window.CS_UI_MISSING_STRINGS = window.CS_UI_MISSING_STRINGS || [];
     function ut(key, vars) {
       const table = UI_STRINGS[UI_LANG] || {};
@@ -1196,6 +1234,16 @@
       });
     }
     applyStaticStrings();
+    // 記号（段階4a）：一覧の区切り・範囲・かっこ・字下げなど。言語ごとに表で持つ
+    const PU = { list: ut('p.list'), dot: ut('p.dot'), colon: ut('p.colon'), range: ut('p.range'), slash: ut('p.slash'), lb: ut('p.lb'), rb: ut('p.rb'), lp: ut('p.lp'), rp: ut('p.rp'), indent: ut('p.indent'), eq: ut('p.eq') };
+    // 紙の大きさ（段階4a。決定3）：fit のときは、A4 でも Letter でも1枚に収まるよう、両方に共通する範囲（幅210mm・高さ279mm）に
+    // 余白を引いた大きさで印刷する（app.css の html.cs-paper-fit）
+    if (LANG_ENTRY.paper === 'fit') {
+      document.documentElement.classList.add('cs-paper-fit');
+      const st = document.createElement('style');
+      st.textContent = '@media print { @page { size: auto; margin: 10mm; } }';
+      document.head.appendChild(st);
+    }
 
     // ドリル図鑑の計算に使う値（id・カテゴリ・向いている組・負担）。文は CS_TEXT の drills から引く（CoachSync/I18N.md 段階2）
     // cat：fielding（守備）・batting（打撃）・throwing（送球・捕球）・running（走塁・反応）・battery（バッテリー）
@@ -1795,7 +1843,7 @@
       document.getElementById('flow-sum').textContent = ut('renderFlowTimetable.1', { start: sch.start, end: sch.end, totalAll: sch.totalAll });
       document.getElementById('flow-list').innerHTML = sch.items.map(it => `
         <li class="${it.kind === 'rot' ? 'cs-rot' : ''}">
-          <span class="cs-ft">${it.start}〜${it.end}</span>
+          <span class="cs-ft">${it.start}${PU.range}${it.end}</span>
           <span class="cs-fl"><b>${escapeHtml(flowItemLabel(it))}</b>${it.note ? `<span>${escapeHtml(it.note)}</span>` : ''}</span>
         </li>`).join('') + `
         <li class="cs-end"><span class="cs-ft">${sch.end}</span><span class="cs-fl"><b>${ut('renderFlowTimetable.2', { totalAll: sch.totalAll })}</b></span></li>`;
@@ -1858,10 +1906,10 @@
       const pillsContainer = document.getElementById('timetable-pills');
       pillsContainer.innerHTML = slots.map(s => `
         <span class="px-2 py-1 rounded-md bg-surface border border-line shadow-2xs">
-          <strong class="text-ink">R${s.round}</strong> ${s.start}〜${s.end}
+          <strong class="text-ink">R${s.round}</strong> ${s.start}${PU.range}${s.end}
         </span>
       `).join('') + (rot.rem > 0 ? `
-        <span class="cs-rem">${rot.remStart}〜${rot.remEnd} ${remText(rot.rem)}</span>` : '');
+        <span class="cs-rem">${rot.remStart}${PU.range}${rot.remEnd} ${remText(rot.rem)}</span>` : '');
 
       document.getElementById('rot-bar').hidden = isPos();
       document.getElementById('pos-bar').hidden = !isPos();
@@ -1878,7 +1926,7 @@
     // 負荷バランスチェッカー描画
     function warnBoxHtml(list) {
       const k = warnKind(list);
-      return k ? `<div class="cs-warn-box"><span class="font-extrabold shrink-0">⚠️ ${warnLabel(k)}：</span><span>${PITCHER_WARN}</span></div>` : '';
+      return k ? `<div class="cs-warn-box"><span class="font-extrabold shrink-0">⚠️ ${warnLabel(k)}${PU.colon}</span><span>${PITCHER_WARN}</span></div>` : '';
     }
     // 負荷バランス診断（ローテーション）の結果。画面と AI相談の質問文で同じものを使う
     function rotBalanceResult() {
@@ -1902,7 +1950,7 @@
       const box = { warn: 'text-ink bg-wn', hint: 'text-ink bg-paper', ok: 'text-accent-text bg-accent2' }[br.kind];
       const adviceHtml = `
           <div class="flex items-start gap-2 text-xs ${box} border border-line rounded-xl p-2.5">
-            <span class="font-extrabold shrink-0">${br.head}：</span>
+            <span class="font-extrabold shrink-0">${br.head}${PU.colon}</span>
             <span>${escapeHtml(br.text)}</span>
           </div>`;
 
@@ -1926,7 +1974,7 @@
       const totalArm = all.reduce((a, e) => a + e.armLoad, 0);
       const totalStamina = all.reduce((a, e) => a + e.staminaLoad, 0);
       const r = { all, heavy, totalArm, totalStamina, max: all.length * 3 };
-      if (heavy.length) return Object.assign(r, { head: ut('posBalanceResult.1'), text: `${ut('posBalanceResult.3', { join: heavy.map(h => ut('posBalanceResult.2', { name: h.name, n: h.n })).join('、') })}` });
+      if (heavy.length) return Object.assign(r, { head: ut('posBalanceResult.1'), text: `${ut('posBalanceResult.3', { join: heavy.map(h => ut('posBalanceResult.2', { name: h.name, n: h.n })).join(PU.list) })}` });
       if (all.length === 0) return Object.assign(r, { head: ut('posBalanceResult.4'), text: ut('posBalanceResult.5') });
       return Object.assign(r, { head: ut('posBalanceResult.6'), text: ut('posBalanceResult.7') });
     }
@@ -1938,7 +1986,7 @@
         adviceHtml = `
           <div class="flex items-start gap-2 text-xs text-ink bg-wn border border-line rounded-xl p-2.5">
             <span class="font-extrabold shrink-0">${ut('renderPosBalance.1')}</span>
-            <span>${ut('renderPosBalance.3', { join: heavy.map(h => ut('renderPosBalance.2', { escapeHtml: escapeHtml(h.name), n: h.n })).join('、') })}</span>
+            <span>${ut('renderPosBalance.3', { join: heavy.map(h => ut('renderPosBalance.2', { escapeHtml: escapeHtml(h.name), n: h.n })).join(PU.list) })}</span>
           </div>`;
       } else if (all.length === 0) {
         adviceHtml = `
@@ -2030,28 +2078,31 @@
 
     // BaseballDecode の語へのリンク（対応表のものだけ。印刷・画像・共有文・AI相談文には入れない）
     const BD_TERM_LINKS = {
-      grounder_transfer: [['fld-003', ut('BD_TERM_LINKS.1')], ['fld-002', ut('BD_TERM_LINKS.2')]],
-      relay_play: [['fld-006', ut('BD_TERM_LINKS.3')], ['tac-009', ut('BD_TERM_LINKS.4')]],
-      tee_batting_center: [['bat-001', ut('BD_TERM_LINKS.5')], ['bat-005', ut('BD_TERM_LINKS.6')]],
-      continuous_tee: [['bat-003', ut('BD_TERM_LINKS.7')]],
-      bunt_control: [['tac-006', ut('BD_TERM_LINKS.8')]],
-      quick_throw_accuracy: [['fld-003', ut('BD_TERM_LINKS.9')]],
-      lead_steal_reaction: [['run-003', ut('BD_TERM_LINKS.10')], ['run-001', ut('BD_TERM_LINKS.11')]],
-      baserunning_turn: [['run-002', ut('BD_TERM_LINKS.12')]],
-      bullpen_pitch: [['pit-003', ut('BD_TERM_LINKS.13')], ['pit-001', ut('BD_TERM_LINKS.14')]],
-      catcher_blocking: [['fld-007', ut('BD_TERM_LINKS.15')], ['fld-010', ut('BD_TERM_LINKS.16')]],
-      pitcher_pickoff_fielding: [['tac-005', ut('BD_TERM_LINKS.17')], ['pit-007', ut('BD_TERM_LINKS.18')]],
-      ball_around_infield: [['fld-008', ut('BD_TERM_LINKS.19')]],
-      rundown: [['run-008', ut('BD_TERM_LINKS.20')], ['tac-010', ut('BD_TERM_LINKS.21')]],
-      bunt_defense: [['tac-001', ut('BD_TERM_LINKS.22')]],
-      cushion_ball: [['tac-009', ut('BD_TERM_LINKS.23')]],
-      catcher_throw_second: [['fld-007', ut('BD_TERM_LINKS.24')]],
-      first_base_run: [['run-007', ut('BD_TERM_LINKS.25')]],
+      grounder_transfer: [['fld-003', ut('BD_TERM_LINKS.1'), 'BD_TERM_LINKS.1'], ['fld-002', ut('BD_TERM_LINKS.2'), 'BD_TERM_LINKS.2']],
+      relay_play: [['fld-006', ut('BD_TERM_LINKS.3'), 'BD_TERM_LINKS.3'], ['tac-009', ut('BD_TERM_LINKS.4'), 'BD_TERM_LINKS.4']],
+      tee_batting_center: [['bat-001', ut('BD_TERM_LINKS.5'), 'BD_TERM_LINKS.5'], ['bat-005', ut('BD_TERM_LINKS.6'), 'BD_TERM_LINKS.6']],
+      continuous_tee: [['bat-003', ut('BD_TERM_LINKS.7'), 'BD_TERM_LINKS.7']],
+      bunt_control: [['tac-006', ut('BD_TERM_LINKS.8'), 'BD_TERM_LINKS.8']],
+      quick_throw_accuracy: [['fld-003', ut('BD_TERM_LINKS.9'), 'BD_TERM_LINKS.9']],
+      lead_steal_reaction: [['run-003', ut('BD_TERM_LINKS.10'), 'BD_TERM_LINKS.10'], ['run-001', ut('BD_TERM_LINKS.11'), 'BD_TERM_LINKS.11']],
+      baserunning_turn: [['run-002', ut('BD_TERM_LINKS.12'), 'BD_TERM_LINKS.12']],
+      bullpen_pitch: [['pit-003', ut('BD_TERM_LINKS.13'), 'BD_TERM_LINKS.13'], ['pit-001', ut('BD_TERM_LINKS.14'), 'BD_TERM_LINKS.14']],
+      catcher_blocking: [['fld-007', ut('BD_TERM_LINKS.15'), 'BD_TERM_LINKS.15'], ['fld-010', ut('BD_TERM_LINKS.16'), 'BD_TERM_LINKS.16']],
+      pitcher_pickoff_fielding: [['tac-005', ut('BD_TERM_LINKS.17'), 'BD_TERM_LINKS.17'], ['pit-007', ut('BD_TERM_LINKS.18'), 'BD_TERM_LINKS.18']],
+      ball_around_infield: [['fld-008', ut('BD_TERM_LINKS.19'), 'BD_TERM_LINKS.19']],
+      rundown: [['run-008', ut('BD_TERM_LINKS.20'), 'BD_TERM_LINKS.20'], ['tac-010', ut('BD_TERM_LINKS.21'), 'BD_TERM_LINKS.21']],
+      bunt_defense: [['tac-001', ut('BD_TERM_LINKS.22'), 'BD_TERM_LINKS.22']],
+      cushion_ball: [['tac-009', ut('BD_TERM_LINKS.23'), 'BD_TERM_LINKS.23']],
+      catcher_throw_second: [['fld-007', ut('BD_TERM_LINKS.24'), 'BD_TERM_LINKS.24']],
+      first_base_run: [['run-007', ut('BD_TERM_LINKS.25'), 'BD_TERM_LINKS.25']],
     };
+    // BaseballDecode の入口（同じ言語の版。段階4a）
+    const BD_BASE = LANG_ENTRY.bd || '/BaseballDecode/';
     function bdTermLinksHtml(drillId) {
-      const links = BD_TERM_LINKS[drillId] || [];
+      // 語の名前がその言語の表にないときは、リンクを出さない（日本語の語の名前を出さない。I18N.md）
+      const links = (BD_TERM_LINKS[drillId] || []).filter(([, name, key]) => UI_LANG === 'ja' || (UI_STRINGS[UI_LANG] && UI_STRINGS[UI_LANG][key] !== undefined));
       if (!links.length) return '';
-      return `<p class="cs-cross-links">${ut('bdTermLinksHtml.1')}${links.map(([id, name]) => `<a href="/BaseballDecode/#${id}">${escapeHtml(name)}</a>`).join('')}</p>`;
+      return `<p class="cs-cross-links">${ut('bdTermLinksHtml.1')}${links.map(([id, name]) => `<a href="${BD_BASE}#${id}">${escapeHtml(name)}</a>`).join('')}</p>`;
     }
 
     // ステーション設計ボード描画
@@ -2068,7 +2119,7 @@
         const categories = [ut('renderStations.1'), ut('renderStations.2'), ut('renderStations.3'), ut('renderStations.4'), ut('renderStations.5')];
         const drillOptionsHtml = categories.map(cat => {
           const items = DRILL_LIBRARY.filter(d => d.category === cat);
-          return `<optgroup label="【${cat}】">
+          return `<optgroup label="${PU.lb}${cat}${PU.rb}">
             ${items.map(d => `<option value="${d.id}" ${d.id === st.drillId ? 'selected' : ''}>${d.name}</option>`).join('')}
           </optgroup>`;
         }).join('');
@@ -2290,7 +2341,7 @@
     // レベル別：向きで並べかえず、種類ごとに出す（ローテーションと同じ）
     const DRILL_CATEGORIES = CATEGORY_KEYS.map(k => TX.categories[k]);
     function categoryOptions(selectedId) {
-      return DRILL_CATEGORIES.map(cat => `<optgroup label="【${cat}】">
+      return DRILL_CATEGORIES.map(cat => `<optgroup label="${PU.lb}${cat}${PU.rb}">
         ${DRILL_LIBRARY.filter(d => d.category === cat).map(d => `<option value="${d.id}" ${d.id === selectedId ? 'selected' : ''}>${escapeHtml(d.name)}</option>`).join('')}
       </optgroup>`).join('');
     }
@@ -2307,7 +2358,7 @@
 
     const openEntries = new Set(); // 開いている「指導ポイント・声かけ」（組-番号）
     function toggleEntry(key, open) { if (open) openEntries.add(key); else openEntries.delete(key); }
-    function timeLabel(t) { return t ? `${t.start}〜${t.end}${t.over ? ut('timeLabel.1') : ''}` : ''; }
+    function timeLabel(t) { return t ? `${t.start}${PU.range}${t.end}${t.over ? ut('timeLabel.1') : ''}` : ''; }
 
     function renderPosBoard() {
       const box = document.getElementById('pos-board');
@@ -2326,8 +2377,8 @@
               ? `<p class="cs-bd-name" style="margin:0;font-size:15px;font-weight:800;color:var(--ink);line-height:1.45;word-break:break-word">${escapeHtml(e.customDrillName)}</p>`
               : `<select class="cs-in cs-full" aria-label="${ut('renderPosBoard.a1', { no })}" onchange="changeGroupDrill(${gi}, ${i}, this.value)">${isLevel() ? categoryOptions(e.drillId) : drillOptionsFor(g.fit, e.drillId)}</select>`}
             <p class="cs-fit">${isBdEntry(e)
-              ? (e.termId ? `<a class="cs-bd-src" href="/BaseballDecode/#${e.termId}" target="_blank" rel="noopener">${ut('renderPosBoard.2')}</a>` : ut('renderPosBoard.3'))
-              : ut('renderPosBoard.4', { fitsLabel: fitsLabel(d) })}　${ut('renderPosBoard.5', { repeat: '●'.repeat(e.armLoad), repeat2: '○'.repeat(3 - e.armLoad) })}</p>
+              ? (e.termId ? `<a class="cs-bd-src" href="${BD_BASE}#${e.termId}" target="_blank" rel="noopener">${ut('renderPosBoard.2')}</a>` : ut('renderPosBoard.3'))
+              : ut('renderPosBoard.4', { fitsLabel: fitsLabel(d) })}${PU.indent}${ut('renderPosBoard.5', { repeat: '●'.repeat(e.armLoad), repeat2: '○'.repeat(3 - e.armLoad) })}</p>
             ${needsPitcherWarn([e]) ? `<p class="cs-warn">⚠️ ${PITCHER_WARN}</p>` : ''}
             <div class="cs-entry-ctl">
               <input type="number" inputmode="numeric" class="cs-in cs-min" min="0" max="120" step="1" value="${e.minutes}" aria-label="${ut('renderPosBoard.a2', { no })}" oninput="updateEntryMinutes(${gi}, ${i}, this.value)" /><span class="cs-unit">${ut('renderPosBoard.6')}</span>
@@ -2469,8 +2520,8 @@
             <tbody>
               ${sch.items.map(it => `
                 <tr>
-                  <td class="border border-line px-2 py-1 font-extrabold bg-paper text-center">${it.start}〜${it.end}</td>
-                  <td class="border border-line px-2 py-1 text-ink"><strong>${escapeHtml(flowItemLabel(it))}</strong>${it.note ? `　${escapeHtml(it.note)}` : ''}${it.kind === 'rot' ? ut('flowTableHtml.2') : ''}</td>
+                  <td class="border border-line px-2 py-1 font-extrabold bg-paper text-center">${it.start}${PU.range}${it.end}</td>
+                  <td class="border border-line px-2 py-1 text-ink"><strong>${escapeHtml(flowItemLabel(it))}</strong>${it.note ? `${PU.indent}${escapeHtml(it.note)}` : ''}${it.kind === 'rot' ? ut('flowTableHtml.2') : ''}</td>
                 </tr>`).join('')}
               <tr>
                 <td class="border border-line px-2 py-1 font-extrabold bg-paper text-center">${sch.end}</td>
@@ -2507,7 +2558,8 @@
     }
 
     // A4の下の帯：アプリ名・URL・QRコード（DUGOUTTOOLS.md §7 の共有画像の帯と同じ作り。外部サービスは使わない）
-    const APP_URL = 'https://yatti3g-byte.github.io/CoachSync/';
+    // 帯と QR コードの飛び先：その言語の入口（段階4a）
+    const APP_URL = 'https://yatti3g-byte.github.io/CoachSync/' + (LANG_ENTRY.segment || '');
     function qrSvg(text, px) {
       const q = (window.DTQR && typeof window.DTQR.matrix === 'function') ? window.DTQR.matrix(text) : qrMatrix(text); // shared/qr.v1.js が読み込めないときは今の qrMatrix（予備）
       if (!q) return '';
@@ -2647,13 +2699,13 @@
 
         return `
           <tr>
-            <td class="border border-line px-2 py-1 font-extrabold bg-paper text-center">R${slot.round}（${slot.start}〜${slot.end}）</td>
+            <td class="border border-line px-2 py-1 font-extrabold bg-paper text-center">R${slot.round}${PU.lp}${slot.start}${PU.range}${slot.end}${PU.rp}</td>
             ${cells}
           </tr>
         `;
       }).join('') + (rem > 0 ? `
           <tr>
-            <td class="border border-line px-2 py-1 font-extrabold bg-paper text-center">${remStart}〜${remEnd}</td>
+            <td class="border border-line px-2 py-1 font-extrabold bg-paper text-center">${remStart}${PU.range}${remEnd}</td>
             <td class="border border-line px-2 py-1 font-bold text-ink" colspan="${appState.stations.length}">${remText(rem)}</td>
           </tr>` : '');
 
@@ -2722,7 +2774,7 @@
               <thead>
                 <tr class="bg-ink text-surface">
                   <th class="border border-line px-2 py-1">${ut('openBriefingModal.15')}</th>
-                  ${appState.stations.map(st => `<th class="border border-line px-2 py-1">${escapeHtml(st.coachName)}（${escapeHtml(st.customDrillName.slice(0, 10))}…）</th>`).join('')}
+                  ${appState.stations.map(st => `<th class="border border-line px-2 py-1">${escapeHtml(st.coachName)}${PU.lp}${escapeHtml(st.customDrillName.slice(0, 10))}…${PU.rp}</th>`).join('')}
                 </tr>
               </thead>
               <tbody>
@@ -2762,7 +2814,7 @@
       const matrix = Array.from({ length: rows }, (_, i) => `
         <tr>${gs.map((g, gi) => {
           const e = g.drills[i], t = ts[gi].items[i];
-          return e ? `<td class="border border-line px-2 py-1 text-ink"><span class="font-extrabold${t.over ? ' text-hit' : ''}">${t.start}〜${t.end}${t.over ? ut('openPosBriefing.3') : ''}</span><br>${ut('openPosBriefing.4', { escapeHtml: escapeHtml(e.customDrillName), minutes: t.minutes })}</td>`
+          return e ? `<td class="border border-line px-2 py-1 text-ink"><span class="font-extrabold${t.over ? ' text-hit' : ''}">${t.start}${PU.range}${t.end}${t.over ? ut('openPosBriefing.3') : ''}</span><br>${ut('openPosBriefing.4', { escapeHtml: escapeHtml(e.customDrillName), minutes: t.minutes })}</td>`
             : '<td class="border border-line px-2 py-1"></td>';
         }).join('')}</tr>`).join('');
       const sumRow = `<tr>${gs.map((g, gi) => `<td class="border border-line px-2 py-1 font-extrabold ${ts[gi].over ? 'text-hit' : 'text-ink'}">${ts[gi].over ? '⚠️ ' : ''}${escapeHtml(groupSumText(ts[gi]))}</td>`).join('')}</tr>`;
@@ -2810,7 +2862,7 @@
           <div class="sm:col-span-8">
             <div class="text-xs font-extrabold text-ink mb-1">${ut('openPosBriefing.18')}</div>
             <table class="w-full border-collapse text-xs">
-              <thead><tr class="bg-ink text-surface">${gs.map((g, gi) => `<th class="border border-line px-2 py-1">${escapeHtml(groupName(g, gi))}（${escapeHtml(g.coachName)}）</th>`).join('')}</tr></thead>
+              <thead><tr class="bg-ink text-surface">${gs.map((g, gi) => `<th class="border border-line px-2 py-1">${escapeHtml(groupName(g, gi))}${PU.lp}${escapeHtml(g.coachName)}${PU.rp}</th>`).join('')}</tr></thead>
               <tbody>${matrix}${sumRow}</tbody>
             </table>
           </div>
@@ -2831,7 +2883,7 @@
 
     // LINE共有用テキスト生成＆クリップボードコピー（iFrame安全対応）
     function copyLineText() {
-      if (isPos()) { copyTextFallback(posLineText()); return; }
+      if (isPos()) { sharePlanText(posLineText()); return; }
       const { perMin, slots, rem, remStart, remEnd } = calculateRotations();
       const lines = [];
       lines.push(ut('copyLineText.1', { practiceDate: appState.practiceDate }));
@@ -2846,7 +2898,7 @@
         lines.push(`━━━━━━━━━━━━━━`);
         lines.push(ut('copyLineText.5'));
         sch.items.forEach(it => {
-          lines.push(ut('copyLineText.6', { start: it.start, end: it.end, flowItemLabel: flowItemLabel(it), v: it.note ? '：' + it.note : '' }));
+          lines.push(ut('copyLineText.6', { start: it.start, end: it.end, flowItemLabel: flowItemLabel(it), v: it.note ? PU.colon + it.note : '' }));
         });
         lines.push(ut('copyLineText.7', { end: sch.end }));
       }
@@ -2854,13 +2906,13 @@
 
       appState.stations.forEach((st, idx) => {
         const area = FIELD_AREAS.find(a => a.id === st.areaId);
-        lines.push(`【${stationName(idx)}：${st.coachName}】`);
+        lines.push(`${PU.lb}${stationName(idx)}${PU.colon}${st.coachName}${PU.rb}`);
         lines.push(ut('copyLineText.8', { v: area ? area.name : '' }));
         lines.push(ut('copyLineText.9', { customDrillName: st.customDrillName, step: st.step }));
         lines.push(ut('copyLineText.10', { coachFocus: st.coachFocus }));
         lines.push(ut('copyLineText.11', { coachNg: st.coachNg }));
         lines.push(ut('copyLineText.12', { buddyWatch: st.buddyWatch, buddyVoice: st.buddyVoice }));
-        if (needsPitcherWarn([st])) lines.push(`⚠️${warnLabel(warnKind([st]))}：${PITCHER_WARN}`);
+        if (needsPitcherWarn([st])) lines.push(`⚠️${warnLabel(warnKind([st]))}${PU.colon}${PITCHER_WARN}`);
         lines.push(`--------------`);
       });
 
@@ -2882,7 +2934,7 @@
       lines.push(ut('copyLineText.17'));
 
       const fullText = lines.join('\n');
-      copyTextFallback(fullText);
+      sharePlanText(fullText);
     }
 
     // LINE（ポジション別）
@@ -2899,7 +2951,7 @@
       if (sch.hasFlow) {
         lines.push(`━━━━━━━━━━━━━━`);
         lines.push(ut('posLineText.5'));
-        sch.items.forEach(it => lines.push(ut('posLineText.6', { start: it.start, end: it.end, flowItemLabel: flowItemLabel(it), v: it.note ? '：' + it.note : '' })));
+        sch.items.forEach(it => lines.push(ut('posLineText.6', { start: it.start, end: it.end, flowItemLabel: flowItemLabel(it), v: it.note ? PU.colon + it.note : '' })));
         lines.push(ut('posLineText.7', { end: sch.end }));
       }
       lines.push(`━━━━━━━━━━━━━━`);
@@ -2911,13 +2963,13 @@
         lines.push(ut('posLineText.10', { v: area ? area.name : '' }));
         g.drills.forEach((e, i) => {
           lines.push(`${ut('posLineText.13', { start: t.items[i].start, end: t.items[i].end, customDrillName: e.customDrillName, v: isBdEntry(e) ? ut('posLineText.11') : ut('posLineText.12', { step: e.step }), minutes: t.items[i].minutes })}`);
-          if (e.coachFocus) lines.push(`　${ut('posLineText.14', { coachFocus: e.coachFocus })}`);
-          if (e.coachNg) lines.push(`　${ut('posLineText.15', { coachNg: e.coachNg })}`);
-          if (e.buddyWatch || e.buddyVoice) lines.push(`　${ut('posLineText.16', { buddyWatch: e.buddyWatch, buddyVoice: e.buddyVoice })}`);
+          if (e.coachFocus) lines.push(`${PU.indent}${ut('posLineText.14', { coachFocus: e.coachFocus })}`);
+          if (e.coachNg) lines.push(`${PU.indent}${ut('posLineText.15', { coachNg: e.coachNg })}`);
+          if (e.buddyWatch || e.buddyVoice) lines.push(`${PU.indent}${ut('posLineText.16', { buddyWatch: e.buddyWatch, buddyVoice: e.buddyVoice })}`);
         });
         if (!g.drills.length) lines.push(ut('posLineText.17'));
         lines.push(`${t.over > 0 ? '⚠️' : '⏱'} ${groupSumText(t)}`);
-        if (needsPitcherWarn(g.drills)) lines.push(`⚠️${warnLabel(warnKind(g.drills))}：${PITCHER_WARN}`);
+        if (needsPitcherWarn(g.drills)) lines.push(`⚠️${warnLabel(warnKind(g.drills))}${PU.colon}${PITCHER_WARN}`);
         lines.push(`--------------`);
       });
       if (appState.groupMembers.trim()) {
@@ -2944,7 +2996,7 @@
     // メンバーの1行を名前に分ける。「、 , ・ /」があればそれで分け、なければ空白で分ける（「中村 健」を2人にしないため）
     function splitMemberNames(body) {
       const sep = /[、,，・\/／]/.test(body) ? /[、,，・\/／]+/ : /[\s　]+/;
-      return body.split(sep).map(x => x.replace(/[（(][^）)]*[）)]/g, '').trim()).filter(x => x && !/^[0-9０-９]+名?$/.test(x));
+      return body.split(sep).map(x => x.replace(/[（(][^）)]*[）)]/g, '').trim()).filter(x => x && !MP.countOnly.test(x));
     }
     // 班分けメンバーの欄から、行ごとの見出し（「A班」など）と人数を出す（名前は出さない）
     // 見出しは「〜班・〜組・〜級」か、今の班・組の名前のときだけ使う（人の名前かもしれないので、ほかは「グループ1」など）
@@ -2954,7 +3006,7 @@
         const m = l.match(/^(.{0,20}?)[：:](.*)$/);
         const head = m ? m[1].replace(/[（(][^）)]*[）)]/g, '').trim() : '';
         const n = splitMemberNames(m ? m[2] : l).length;
-        const label = head && (known.has(head) || /^[A-Za-zＡ-Ｚ0-9０-９一-龠ぁ-んァ-ヶー]{0,8}[班組級]$/.test(head)) ? head : ut('memberCounts.1', { v: i + 1 });
+        const label = head && (known.has(head) || MP.groupHead.test(head)) ? head : ut('memberCounts.1', { v: i + 1 });
         return ut('memberCounts.2', { label: label, n: n });
       });
     }
@@ -2965,7 +3017,7 @@
         const m = l.match(/^(.{0,20}?)[：:](.*)$/);
         // 見出しが人の名前のこともあるので、見出しも伏せる対象に入れる（班・組・級の見出しは除く）
         const head = m ? m[1].replace(/[（(][^）)]*[）)]/g, '').trim() : '';
-        const extra = head && !/[班組級]$/.test(head) ? [head] : [];
+        const extra = head && !MP.groupWord.test(head) ? [head] : [];
         // 「中村 健」は「中村 健」「中村」「健」のどれも伏せる
         return splitMemberNames(m ? m[2] : l).flatMap(x => [x, ...x.split(/[\s　]+/)]).concat(extra);
       }).map(x => x.trim()).filter(Boolean);
@@ -2975,7 +3027,7 @@
     function aiCueText(d) {
       const one = v => String(v || '').replace(/\s+/g, ' ').trim();
       const f = one(d.coachFocus), v = one(d.buddyVoice);
-      return [f && ut('aiCueText.1', { f: f }), v && ut('aiCueText.2', { v: v })].filter(Boolean).join('／');
+      return [f && ut('aiCueText.1', { f: f }), v && ut('aiCueText.2', { v: v })].filter(Boolean).join(PU.slash);
     }
     function buildAiPlanText(mask) {
       const sch = calculateSchedule();
@@ -2985,7 +3037,7 @@
       names.coaches.forEach((c, i) => { coachAlias[c] = ut('buildAiPlanText.1', { x: 'ABCDEFGH'.charAt(i) }); });
       const coach = c => { const t = String(c || '').trim(); return t ? (mask ? coachAlias[t] : t) : ut('buildAiPlanText.2'); };
       const area = id => (FIELD_AREAS.find(a => a.id === id) || FIELD_AREAS[0]).name;
-      const flowList = key => (appState[key] || []).filter(d => d.minutes > 0).map(d => ut('buildAiPlanText.4', { v: (d.name || '').trim() || ut('buildAiPlanText.3'), minutes: d.minutes })).join('、') || ut('buildAiPlanText.5');
+      const flowList = key => (appState[key] || []).filter(d => d.minutes > 0).map(d => ut('buildAiPlanText.4', { v: (d.name || '').trim() || ut('buildAiPlanText.3'), minutes: d.minutes })).join(PU.list) || ut('buildAiPlanText.5');
       L.push(ut('buildAiPlanText.7', { v: appState.practiceDate || ut('buildAiPlanText.6'), start: sch.start, end: sch.end, totalAll: sch.totalAll }));
       L.push(isPos()
         ? ut('buildAiPlanText.8', { layoutName: layoutName() })
@@ -3001,34 +3053,34 @@
       L.push(ut('buildAiPlanText.17', { flowList: flowList('postDrills') }));
       L.push(ut('buildAiPlanText.20', { v: appState.gatherAfter > 0 ? ut('buildAiPlanText.18', { n: appState.gatherAfter }) : ut('buildAiPlanText.19') }));
       L.push(ut('buildAiPlanText.21'));
-      sch.items.forEach(it => L.push(`　${it.start}〜${it.end} ${flowItemLabel(it)}`));
-      L.push(`　${ut('buildAiPlanText.22', { end: sch.end })}`);
+      sch.items.forEach(it => L.push(`${PU.indent}${it.start}${PU.range}${it.end} ${flowItemLabel(it)}`));
+      L.push(`${PU.indent}${ut('buildAiPlanText.22', { end: sch.end })}`);
       if (isPos()) {
         const ts = calculateGroupTimes();
         L.push(ut('buildAiPlanText.23', { layoutName: layoutName() }));
         groups().forEach((g, gi) => {
           const t = ts[gi];
-          L.push(`　${ut('buildAiPlanText.24', { groupName: groupName(g, gi), coach: coach(g.coachName), area: area(g.areaId) })}`);
+          L.push(`${PU.indent}${ut('buildAiPlanText.24', { groupName: groupName(g, gi), coach: coach(g.coachName), area: area(g.areaId) })}`);
           g.drills.forEach((e, i) => {
             L.push(isBdEntry(e)
-              ? `　　${ut('buildAiPlanText.27', { start: t.items[i].start, end: t.items[i].end, customDrillName: e.customDrillName, v: e.armLoad >= 2 ? ut('buildAiPlanText.25') : ut('buildAiPlanText.26'), minutes: t.items[i].minutes, staminaLoad: e.staminaLoad })}`
-              : `　　${ut('buildAiPlanText.28', { start: t.items[i].start, end: t.items[i].end, customDrillName: e.customDrillName, step: e.step, minutes: t.items[i].minutes, armLoad: e.armLoad, staminaLoad: e.staminaLoad })}`);
+              ? `${PU.indent}${PU.indent}${ut('buildAiPlanText.27', { start: t.items[i].start, end: t.items[i].end, customDrillName: e.customDrillName, v: e.armLoad >= 2 ? ut('buildAiPlanText.25') : ut('buildAiPlanText.26'), minutes: t.items[i].minutes, staminaLoad: e.staminaLoad })}`
+              : `${PU.indent}${PU.indent}${ut('buildAiPlanText.28', { start: t.items[i].start, end: t.items[i].end, customDrillName: e.customDrillName, step: e.step, minutes: t.items[i].minutes, armLoad: e.armLoad, staminaLoad: e.staminaLoad })}`);
             const cue = aiCueText(e);
-            if (cue) L.push(`　　　${cue}`);
+            if (cue) L.push(`${PU.indent}${PU.indent}${PU.indent}${cue}`);
           });
           if (!g.drills.length) L.push(ut('buildAiPlanText.29'));
-          L.push(`　　${groupSumText(t)}`);
+          L.push(`${PU.indent}${PU.indent}${groupSumText(t)}`);
         });
       } else {
         const r = calculateRotations();
         L.push(ut('buildAiPlanText.30'));
         appState.stations.forEach((st, i) => {
-          L.push(`　${ut('buildAiPlanText.31', { stationName: stationName(i), customDrillName: st.customDrillName, step: st.step, perMin: r.perMin, armLoad: st.armLoad, staminaLoad: st.staminaLoad, area: area(st.areaId), coach: coach(st.coachName) })}`);
+          L.push(`${PU.indent}${ut('buildAiPlanText.31', { stationName: stationName(i), customDrillName: st.customDrillName, step: st.step, perMin: r.perMin, armLoad: st.armLoad, staminaLoad: st.staminaLoad, area: area(st.areaId), coach: coach(st.coachName) })}`);
           const cue = aiCueText(st);
-          if (cue) L.push(`　　${cue}`);
+          if (cue) L.push(`${PU.indent}${PU.indent}${cue}`);
         });
         L.push(ut('buildAiPlanText.32'));
-        r.slots.forEach((sl, ri) => L.push(`　R${sl.round} ${sl.start}〜${sl.end}：` + appState.stations.map((_, si) => `${stationName(si)}＝${STATION_LABELS[(si + ri) % appState.stationCount]}`).join('、')));
+        r.slots.forEach((sl, ri) => L.push(`${PU.indent}R${sl.round} ${sl.start}${PU.range}${sl.end}${PU.colon}` + appState.stations.map((_, si) => `${stationName(si)}${PU.eq}${STATION_LABELS[(si + ri) % appState.stationCount]}`).join(PU.list)));
       }
       L.push(ut('buildAiPlanText.34', { v: (appState.overallTheme || '').trim() || ut('buildAiPlanText.33') }));
       const br = isPos() ? posBalanceResult() : rotBalanceResult();
@@ -3038,12 +3090,12 @@
       L.push(`${ut('buildAiPlanText.43', { v: ov.length ? ut('buildAiPlanText.37', { list: ov.map(o => ut('buildAiPlanText.39', { area: o.area, join: o.who.join(ut('buildAiPlanText.38')) })).join(ut('buildAiPlanText.37b')) }) : ut('buildAiPlanText.42', { v: isPos() ? ut('buildAiPlanText.40') : ut('buildAiPlanText.41') }) })}`);
       const mem = String(appState.groupMembers || '').trim();
       if (!mem) L.push(ut('buildAiPlanText.46', { v: isPos() ? ut('buildAiPlanText.44') : ut('buildAiPlanText.45') }));
-      else if (mask) L.push(ut('buildAiPlanText.49', { v: isPos() ? ut('buildAiPlanText.47') : ut('buildAiPlanText.48'), join: memberCounts(mem).join('、') }));
-      else { L.push(ut('buildAiPlanText.52', { v: isPos() ? ut('buildAiPlanText.50') : ut('buildAiPlanText.51') })); mem.split('\n').forEach(l => l.trim() && L.push('　' + l.trim())); }
+      else if (mask) L.push(ut('buildAiPlanText.49', { v: isPos() ? ut('buildAiPlanText.47') : ut('buildAiPlanText.48'), join: memberCounts(mem).join(PU.list) }));
+      else { L.push(ut('buildAiPlanText.52', { v: isPos() ? ut('buildAiPlanText.50') : ut('buildAiPlanText.51') })); mem.split('\n').forEach(l => l.trim() && L.push(PU.indent + l.trim())); }
       let text = L.join('\n');
       if (mask) {
         // ほかの欄（テーマ・メニュー名など）に名前が書かれていても残さない
-        names.coaches.forEach(c => { text = text.split(c).join(coachAlias[c]); const base = c.replace(/\s*(コーチ|監督|さん|先生)$/, ''); if (base.length >= 2 && base !== c) text = text.split(base).join(coachAlias[c]); });
+        names.coaches.forEach(c => { text = text.split(c).join(coachAlias[c]); const base = c.replace(MP.coachTitle, '').trim(); if (base.length >= 2 && base !== c) text = text.split(base).join(coachAlias[c]); });
         names.members.sort((a, b) => b.length - a.length).forEach(n => { if (n.length >= 2) text = text.split(n).join(ut('buildAiPlanText.53')); });
       }
       return text;
@@ -3141,6 +3193,20 @@
       showToast(copied ? ut('sendAiQuestion.6') : ut('sendAiQuestion.7'), !copied);
     }
 
+    // 練習の文を外へ出す（段階4a）：日本語版は LINE用の文をコピー（今まで通り）。ほかの言語は端末の共有で送り、
+    // 共有できない端末ではコピーする（TapScore・PitchCount と同じ。コピーを先に始め、共有はコピーの完了を待たない）
+    async function sharePlanText(text) {
+      if (LANG_ENTRY.share !== 'native') { copyTextFallback(text); return; }
+      const copiedPromise = (window.DTShare && typeof window.DTShare.copy === 'function') ? window.DTShare.copy(text) : copyPlain(text);
+      let result = 'unsupported';
+      if (window.DTShare && typeof window.DTShare.share === 'function') result = await window.DTShare.share({ title: ut('sharePlanText.title'), text });
+      else if (navigator.share) {
+        try { await navigator.share({ title: ut('sharePlanText.title'), text }); result = 'shared'; } catch (e) { result = e && e.name === 'AbortError' ? 'cancelled' : 'failed'; }
+      }
+      const copied = await copiedPromise;
+      if (result === 'shared' || result === 'cancelled') return;
+      showToast(copied ? ut('sharePlanText.copied') : ut('copyTextFallback.2'), !copied);
+    }
     function copyTextFallback(text) {
       const done = (ok) => showToast(ok
         ? ut('copyTextFallback.1')
@@ -3199,6 +3265,7 @@
       }
       return { layout: 'position', groups: appState.posGroups, create: true, switchToPosition: true };
     }
+    let bdSkippedNoCode = 0; // コードがなくて受け取らなかったドリルの数（日本語版のほか）
     function parseBdHash() {
       const hash = location.hash || '';
       if (!hash.startsWith('#bd=')) return null;
@@ -3219,12 +3286,17 @@
         const out = { id, name, cat, goal };
         if (FIT_KEYS.includes(it.fit)) out.fit = it.fit;
         if (it.arm === 1 || it.arm === 2) out.arm = it.arm;
+        // 日本語版のほかは、向き（fit）と肩ひじの負担（arm）のコードがないドリルを受け取らない
+        // （カテゴリの日本語の文から決める予備が使えず、負担を軽く見てしまわないため。I18N.md）
+        if (UI_LANG !== 'ja' && (out.fit === undefined || out.arm === undefined)) { bdSkippedNoCode++; continue; }
         items.push(out);
       }
       return items.length ? items : null;
     }
     function checkBdHash() {
+      bdSkippedNoCode = 0;
       const items = parseBdHash();
+      if (bdSkippedNoCode) showToast(ut('checkBdHash.noCode', { n: bdSkippedNoCode }), true);
       if (items) openBdModal(items);
     }
     function openBdModal(items) {
@@ -3238,7 +3310,7 @@
         const b = document.createElement('b');
         b.textContent = it.name;
         li.appendChild(b);
-        const sub = [it.cat, it.goal].filter(Boolean).join('／');
+        const sub = [it.cat, it.goal].filter(Boolean).join(PU.slash);
         if (sub) {
           const span = document.createElement('span');
           span.textContent = sub;
@@ -3323,7 +3395,9 @@
     // =========================================================================
     // 5. ローカルストレージ保存＆履歴機能
     // =========================================================================
-    const STORAGE_KEY = 'coachsync_saved_plans_v1';
+    // 保存キー：日本語版は coachsync_saved_plans_v1（前のまま）。英語版は coachsync_en_saved_plans_v1 のように言語を入れる（段階4a）
+    const STORAGE_PREFIX = LANG_ENTRY.storagePrefix || 'coachsync_';
+    const STORAGE_KEY = STORAGE_PREFIX + 'saved_plans_v1';
     const MAX_PLANS = 20;
     const MSG_SAVE_FAIL = ut('MSG_SAVE_FAIL.1');
     const MSG_DELETE_FAIL = ut('MSG_DELETE_FAIL.1');
@@ -3332,7 +3406,7 @@
 
     // 保存の読み書きは shared/storage.v1.js（DTStorage）を使う（DUGOUTTOOLS.md §6）。
     // 読みこめなかったときも動くように、今までの読み書きを予備に残す（localStorage をじかに触るのは、この予備だけ）
-    const STORE = (window.DTStorage && typeof window.DTStorage.scope === 'function') ? window.DTStorage.scope('coachsync_') : null;
+    const STORE = (window.DTStorage && typeof window.DTStorage.scope === 'function') ? window.DTStorage.scope(STORAGE_PREFIX) : null;
 
     // 保存したプランを読む。{ ok:true, plans } か { ok:false, reason:'unavailable'|'broken' }
     // 読めない（JSON が壊れている・配列でない）ときは空として扱わない（上書きしないため）
@@ -3415,7 +3489,9 @@
       const planToSave = {
         ...JSON.parse(JSON.stringify(appState)),
         id: 'plan_' + Date.now(),
-        savedAt: new Date().toLocaleString('ja-JP', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+        // 保存日時：時刻の数（savedAtMs）で持ち、表示のときにその言語の形にする。savedAt（表示の文）は前の版でも読めるように残す
+        savedAtMs: Date.now(),
+        savedAt: savedAtText(Date.now())
       };
       const doSave = () => {
         const next = [planToSave, ...r.plans].slice(0, MAX_PLANS);
@@ -3456,7 +3532,7 @@
           <div class="border border-line rounded-xl p-3 hover:border-accent transition bg-paper">
             <div class="flex items-center justify-between gap-2 mb-1">
               <span class="text-xs font-extrabold text-ink">${ut('openSavedPlansModal.3', { escapeHtml: escapeHtml(p.practiceDate), savedLayoutLabel: savedLayoutLabel(p), escapeHtml2: escapeHtml(p.totalMinutes), flowExtraLabel: flowExtraLabel(p) })}</span>
-              <span class="text-[11px] text-muted">${ut('openSavedPlansModal.4', { escapeHtml: escapeHtml(p.savedAt) })}</span>
+              <span class="text-[11px] text-muted">${ut('openSavedPlansModal.4', { escapeHtml: escapeHtml(typeof p.savedAtMs === 'number' ? savedAtText(p.savedAtMs) : p.savedAt) })}</span>
             </div>
             <div class="text-xs font-bold text-accent-text mb-1.5">${ut('openSavedPlansModal.5', { escapeHtml: escapeHtml(p.overallTheme) })}</div>
             <div class="text-[11px] text-muted mb-2">
@@ -3502,7 +3578,7 @@
     function savedMenuLabel(p) {
       const q = savedLayoutOf(p);
       if (q.layout !== 'rotation') {
-        return (q.layout === 'level' ? q.levelGroups : q.posGroups).map((g, i) => `${escapeHtml(groupName(g, i))}：${g.drills.map(e => escapeHtml(e.customDrillName) + (q.layout === 'level' ? ut('savedMenuLabel.1', { step: e.step }) : '')).join('→') || ut('savedMenuLabel.2')}`).join(' / ');
+        return (q.layout === 'level' ? q.levelGroups : q.posGroups).map((g, i) => `${escapeHtml(groupName(g, i))}${PU.colon}${g.drills.map(e => escapeHtml(e.customDrillName) + (q.layout === 'level' ? ut('savedMenuLabel.1', { step: e.step }) : '')).join('→') || ut('savedMenuLabel.2')}`).join(' / ');
       }
       return p.stations.map(s => ut('savedMenuLabel.3', { escapeHtml: escapeHtml(s.customDrillName), escapeHtml2: escapeHtml(s.step) })).join(' / ');
     }

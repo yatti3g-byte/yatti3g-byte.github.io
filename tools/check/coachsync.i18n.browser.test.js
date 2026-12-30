@@ -174,6 +174,8 @@ test("CoachSync の日本語版が、main の版と同じ", { timeout: 5 * 60 * 
     // 保存：評価だけ、前の版の表示の文を固定の値に読みかえて比べる
     const beforeSaved = JSON.parse(before.saved), afterSaved = JSON.parse(after.saved);
     assert.equal(afterSaved[0].rating, "hit", "評価は固定の値で保存する");
+    // 段階4a：保存日時を時刻の数（savedAtMs）でも持つようにした。表示の文（savedAt）は前と同じ
+    afterSaved.forEach(p => { assert.equal(typeof p.savedAtMs, "number", "savedAtMs は時刻の数"); delete p.savedAtMs; });
     beforeSaved.forEach(p => { if (p.rating) p.rating = OLD_RATING[p.rating] ?? p.rating; });
     assert.deepEqual(afterSaved, beforeSaved, "保存したプランの中身");
     // 評価のボタン：data-val と onclick の値だけが変わる
@@ -334,9 +336,10 @@ test("CoachSync：入口の HTML の文がすべて表（UI_STRINGS）から出�
 test("CoachSync：app.js の日本語の文は、表と読み分けの正規表現のほかにない", async () => {
   const fs = await import("node:fs");
   const lines = fs.readFileSync(new URL("../../CoachSync/app.js", import.meta.url), "utf8").split("\n");
-  const PARSERS = new Set(["bdFitForCat", "bdArmLoad", "splitMemberNames", "memberCounts", "personNames", "buildAiPlanText"]);
-  const TABLES = new Set(["CS_TEXT", "UI_STRINGS", "RATINGS"]);
-  const JP = /[\u3040-\u30ff\u3400-\u9fff]/;
+  const PARSERS = new Set(["bdFitForCat", "bdArmLoad", "splitMemberNames", "memberCounts", "personNames", "buildAiPlanText", "MEMBER_PARSE"]);
+  const TABLES = new Set(["CS_TEXT", "UI_STRINGS", "RATINGS", "CS_LANG_LIST"]);
+  // 段階4a から、記号（、・：〜【】（）全角の空白など）も表の外に残さない
+  const JP = /[\u3000-\u303f\u3040-\u30ff\u3400-\u9fff\uff00-\uffef]/;
   let top = "", left = [];
   lines.forEach((l, i) => {
     const m = l.match(/^    (?:async\s+)?(?:function\s+(\w+)|const\s+(\w+)|let\s+(\w+))/);
