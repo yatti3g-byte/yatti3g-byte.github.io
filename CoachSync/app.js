@@ -1235,6 +1235,8 @@
     }
     applyStaticStrings();
     // 記号（段階4a）：一覧の区切り・範囲・かっこ・字下げなど。言語ごとに表で持つ
+    // 組の名前の長さの上限。日本語は12字のまま、英語・スペイン語は語が長いので24字（「Battery group」が13字）
+    const GROUP_NAME_MAX = UI_LANG === 'ja' ? 12 : 24;
     const PU = { list: ut('p.list'), dot: ut('p.dot'), colon: ut('p.colon'), range: ut('p.range'), slash: ut('p.slash'), lb: ut('p.lb'), rb: ut('p.rb'), lp: ut('p.lp'), rp: ut('p.rp'), indent: ut('p.indent'), eq: ut('p.eq') };
     // 紙の大きさ（段階4a。決定3）：fit のときは、A4 でも Letter でも1枚に収まるよう、両方に共通する範囲（幅210mm・高さ279mm）に
     // 余白を引いた大きさで印刷する（app.css の html.cs-paper-fit）
@@ -1476,7 +1478,7 @@
     }
     function normalizeGroup(g, i) {
       return {
-        name: (typeof g.name === 'string' ? g.name : ut('normalizeGroup.1', { v: i + 1 })).slice(0, 12),
+        name: (typeof g.name === 'string' ? g.name : ut('normalizeGroup.1', { v: i + 1 })).slice(0, GROUP_NAME_MAX),
         fit: FIT_KEYS.includes(g.fit) ? g.fit : 'all',
         coachName: (typeof g.coachName === 'string' ? g.coachName : '').slice(0, 30),
         areaId: FIELD_AREAS.some(a => a.id === g.areaId) ? g.areaId : FIELD_AREAS[0].id,
@@ -2024,6 +2026,11 @@
     }
 
     // ミニグラウンド配置図＆安全チェック描画
+    // 配置図の丸の中のコーチ名。日本語は前と同じ6字。英語・スペイン語は「Coach」などの呼び名を外して8字（「Coach Miller」→「Miller」）
+    function mapCoachLabel(name) {
+      if (UI_LANG === 'ja') return name.slice(0, 6);
+      return (name.replace(MP.coachTitle, '').trim() || name).slice(0, 8);
+    }
     function renderFieldMap() {
       const markersGroup = document.getElementById('field-markers');
       const areaUsage = {};
@@ -2054,7 +2061,7 @@
             <circle r="11" fill="${color}" stroke="#FFFFFF" stroke-width="1.5"/>
             <text y="3.5" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#FFFFFF">${escapeHtml(st.mark)}</text>
             <rect x="-28" y="13" width="56" height="13" rx="3" fill="#0F1C30" fill-opacity="0.88"/>
-            <text y="22" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#FFFFFF">${escapeHtml(st.coachName.slice(0, 6))}</text>
+            <text y="22" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#FFFFFF">${escapeHtml(mapCoachLabel(st.coachName))}</text>
           </g>
         `;
       });
@@ -2402,7 +2409,7 @@
         return `<article class="cs-group" style="border-color:${theme.hex}">
           <div class="${theme.badge} ${theme.ink} cs-group-head">
             <span class="cs-group-no bg-surface ${theme.text}">${gi + 1}</span>
-            <input class="cs-in cs-gname" maxlength="12" value="${escapeHtml(g.name)}" placeholder="${ut('renderPosBoard.a7', { n: gi + 1 })}" aria-label="${ut('renderPosBoard.a8', { n: gi + 1 })}" oninput="updateGroupField(${gi}, 'name', this.value)" />
+            <input class="cs-in cs-gname" maxlength="${GROUP_NAME_MAX}" value="${escapeHtml(g.name)}" placeholder="${ut('renderPosBoard.a7', { n: gi + 1 })}" aria-label="${ut('renderPosBoard.a8', { n: gi + 1 })}" oninput="updateGroupField(${gi}, 'name', this.value)" />
           </div>
           <div class="cs-group-body">
             <div class="cs-grid2">
@@ -2436,7 +2443,7 @@
     function updateGroupField(gi, field, value) {
       const g = groups()[gi];
       if (!g) return;
-      if (field === 'name') g.name = String(value).slice(0, 12);
+      if (field === 'name') g.name = String(value).slice(0, GROUP_NAME_MAX);
       else if (field === 'coachName') g.coachName = String(value).slice(0, 30);
       else if (field === 'areaId') { if (FIELD_AREAS.some(a => a.id === value)) g.areaId = value; }
       else if (field === 'fit') { g.fit = FIT_KEYS.includes(value) ? value : 'all'; renderPosBoard(); }
