@@ -2914,6 +2914,10 @@
       f.tabIndex = -1;
       f.style.cssText = 'position:absolute;left:-10000px;top:0;width:190mm;height:400px;border:0;visibility:hidden';
       window.csSheetFitReady = new Promise(resolve => {
+        let done = false;
+        const finish = () => { if (done) return; done = true; f.remove(); resolve(); };
+        // 読みこめないときも、印刷を止めたままにしない（前の倍率のまま）
+        setTimeout(finish, 2000);
         f.onload = () => {
           try {
             const s = f.contentDocument && f.contentDocument.getElementById('briefing-sheet');
@@ -2928,12 +2932,24 @@
             }
             if (seq === fitSeq && s) document.documentElement.style.setProperty('--cs-fit-zoom', String(z));
           } catch (e) { /* はかれないときは前の倍率のまま */ }
-          f.remove();
-          resolve();
+          finish();
         };
       });
       f.srcdoc = `<!DOCTYPE html><html lang="${escapeHtml(UI_LANG)}"><head><meta charset="utf-8">${links}<style>html,body{margin:0;padding:0;background:#fff}#briefing-sheet{border:1.5px solid #1f2a22!important;padding:12px!important;font-size:11px!important;line-height:1.35!important;border-radius:0!important;box-shadow:none!important}</style></head><body>${sheet.outerHTML}</body></html>`;
       document.body.appendChild(f);
+    }
+    // 印刷のボタン（シートの「印刷・PDF保存」）は、倍率をはかり終わってから印刷する。
+    // シートを開いた直後や、メンバー名の表示を切りかえた直後に押しても、はかり終わるのを待つ（日本語版は前と同じ、すぐ印刷）
+    if (LANG_ENTRY.paper === 'fit') {
+      document.addEventListener('click', e => {
+        const btn = e.target.closest && e.target.closest('#briefing-modal button[onclick="window.print()"]');
+        if (!btn) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (btn.disabled) return;
+        btn.disabled = true;
+        window.csSheetFitReady.then(() => { btn.disabled = false; window.print(); });
+      }, true);
     }
 
     function closeBriefingModal() {
@@ -3159,13 +3175,13 @@
       }
       return text;
     }
-    // 名前を伏せる。英語・スペイン語は、ラテン文字の語の途中を伏せない（「Sam」で「same」を壊さない）。
+    // 名前を伏せる。英語・スペイン語は、ラテン文字の語の途中を伏せない（「Sam」で「same」を壊さない）。大文字・小文字は区別しない（「sam」「SAM」も伏せる）。
     // 境目はラテン文字と数字だけで見るので、日本語の名前（「山田くん」の「山田」など）は前と同じく伏せる
     function maskName(text, name, rep) {
       if (!MP.word) return text.split(name).join(rep);
       const esc = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const W = '[\\p{Script=Latin}\\p{M}\\p{N}]';
-      return text.replace(new RegExp('(?<!' + W + ')' + esc + '(?!' + W + ')', 'gu'), () => rep);
+      return text.replace(new RegExp('(?<!' + W + ')' + esc + '(?!' + W + ')', 'giu'), () => rep);
     }
     function buildAiQuestion() {
       const v = aiInputs();

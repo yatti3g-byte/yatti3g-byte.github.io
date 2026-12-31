@@ -3,6 +3,8 @@
 // - head：lang・canonical・hreflang（ja・en・x-default）・og・英語の表を読む順
 // - 開いたとき、表にない文の記録が0件。その他のメニューに日本語版への切りかえ（日本語版には英語版への切りかえ）
 // - 紙：見本6つ × 3方式のシートが、A4 でも Letter でも1枚（印刷の PDF のページ数）。縮める倍率は 0.55 以上（読める大きさ）
+// - 印刷のボタン：倍率をはかり終わってから印刷する（日本語版は前と同じ、すぐ印刷）
+// - 使い方ページのデータの扱いの3つの見出しが、DUGOUTTOOLS.md §6 の英語の固定文
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
@@ -25,6 +27,10 @@ test("CoachSync の英語版の入口", { timeout: 6 * 60 * 1000 }, async () => 
   assert.doesNotMatch(html, /[\u3040-\u30ff\u3400-\u9fff]/, "日本語の字がない");
   const order = ["/CoachSync/langs.js", "/CoachSync/data/en/text.js", "/CoachSync/data/en/ui.js", "/CoachSync/app.js"].map(s => html.indexOf(`<script src="${s}">`));
   assert.ok(order.every(i => i > 0) && order.every((x, i) => !i || order[i - 1] < x), "表を app.js より先に読む");
+  // 使い方ページのデータの扱いの見出しは DUGOUTTOOLS.md §6 の英語の固定文
+  const help = readFileSync(ROOT + "CoachSync/en/help.html", "utf8");
+  assert.deepEqual([...help.slice(help.indexOf('id="data"')).matchAll(/<h3>([^<]*)<\/h3>/g)].slice(0, 3).map(m => m[1]),
+    ["Where it runs", "What is saved on this device", "When it connects to the internet"]);
   const ja = readFileSync(ROOT + "CoachSync/index.html", "utf8");
   assert.ok(ja.includes('<link rel="alternate" hreflang="en" href="https://yatti3g-byte.github.io/CoachSync/en/">'), "日本語の入口の hreflang");
 
@@ -91,11 +97,41 @@ test("CoachSync の英語版の入口", { timeout: 6 * 60 * 1000 }, async () => 
     });
     assert.ok(z2[1] >= z2[0], "メンバー名を外すと、同じか大きい倍率 " + z2);
 
+    // 印刷のボタン：シートを開いた直後・メンバー名の表示を切りかえた直後に押しても、倍率をはかり終わってから印刷する
+    const printed = await page.evaluate(async () => {
+      const zoomNow = () => getComputedStyle(document.documentElement).getPropertyValue("--cs-fit-zoom");
+      const calls = [];
+      window.print = () => calls.push(zoomNow());
+      const btn = () => document.querySelector('#briefing-modal button[onclick="window.print()"]');
+      applySample("standard", true); setLayout("rotation"); openBriefingModal(); await window.csSheetFitReady;
+      const before = zoomNow();
+      // 開いた直後に押す（はかる前の倍率は、前のシートのもの）
+      applySample("defense", true); setLayout("position"); openBriefingModal();
+      btn().click();
+      const disabled = btn().disabled;
+      await window.csSheetFitReady; await new Promise(r => setTimeout(r, 0));
+      const afterOpen = zoomNow();
+      // メンバー名を外した直後に押す
+      toggleA4Members(true);
+      btn().click();
+      await window.csSheetFitReady; await new Promise(r => setTimeout(r, 0));
+      const afterToggle = zoomNow();
+      toggleA4Members(false); await window.csSheetFitReady;
+      return { before, afterOpen, afterToggle, calls, disabled };
+    });
+    assert.notEqual(printed.before, printed.afterOpen, "前のシートと倍率がちがう");
+    assert.equal(printed.disabled, true, "はかっている間は、ボタンを押せない");
+    assert.deepEqual(printed.calls, [printed.afterOpen, printed.afterToggle], "はかり終わってから、その倍率で印刷する");
+
     // 日本語版：英語版への切りかえ。紙は前と同じ A4（倍率をはからない）
     await page.goto(base + "/CoachSync/");
     await page.waitForFunction(() => typeof applySample === "function");
     const j = await page.evaluate(async () => {
       applySample("standard", true); openBriefingModal(); await window.csSheetFitReady;
+      // 印刷のボタンは前と同じ、押したらすぐ印刷
+      let n = 0; window.print = () => { n++; };
+      document.querySelector('#briefing-modal button[onclick="window.print()"]').click();
+      if (n !== 1) throw new Error("日本語版の印刷のボタンが、すぐ印刷しない");
       return { langs: [...document.querySelectorAll("#menu-langs a")].map(a => [a.getAttribute("href"), a.getAttribute("hreflang"), a.textContent]), zoom: document.documentElement.style.getPropertyValue("--cs-fit-zoom"), fit: document.documentElement.classList.contains("cs-paper-fit") };
     });
     assert.deepEqual(j, { langs: [["/CoachSync/en/", "en", "English"]], zoom: "", fit: false });
