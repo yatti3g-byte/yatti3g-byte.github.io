@@ -206,7 +206,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       {
         id: 'run-008',
         added: '2026-12-13',
-        links: { tapscorebook: ['runner-out-on-base'] },
+        links: { tapscorebook: ['runner-out-on-base', 'rundown-out'] },
         layer: 'L1',
         category: 'run',
         roles: ['batter'],

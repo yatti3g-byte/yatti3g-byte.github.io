@@ -11,6 +11,7 @@ globalThis.window = globalThis;
 const BD = path.join(ROOT, "BaseballDecode/data");
 for (const f of fs.readdirSync(BD).filter(f => /^terms-.*\.js$/.test(f))) require(path.join(BD, f));
 require(path.join(BD, "positioning.js"));
+require(path.join(ROOT, "TapScorebook/data/plays.js"));
 require(path.join(ROOT, "PlayRead/data/scenes.js"));
 require(path.join(ROOT, "PlayRead/app.js"));
 const { scenes, categories, events, terms } = globalThis.PR_DATA;
@@ -72,6 +73,16 @@ test("用語の題名が BaseballDecode と同じで、リンク先の用語が�
   for (const s of scenes) for (const id of [...s.terms, ...(s.preTerms || [])]) used.add(id);
   for (const r of globalThis.BD_POSITIONING.rows) for (const id of r.terms) used.add(id);
   for (const id of used) assert.ok(terms[id], `${id} の題名が scenes.js の TERMS にない`);
+});
+
+test("スコアの書き方へのリンク先が TapScorebook に実在し、名前が同じ", () => {
+  const { plays, cardText } = globalThis.TSB_DATA;
+  const ids = new Set(plays.map(p => p.id));
+  for (const s of scenes) {
+    assert.ok(Array.isArray(s.tsb) && s.tsb.length, `${s.id}：スコアの書き方へのリンク`);
+    for (const id of s.tsb) { assert.ok(ids.has(id), `${s.id} → ${id}`); assert.ok(globalThis.PR_DATA.tsb[id], `${id} の名前`); }
+  }
+  for (const [id, name] of Object.entries(globalThis.PR_DATA.tsb)) assert.equal(name, cardText[id][0], id);
 });
 
 test("打つ前の立ち位置を出す場面は、どの条件でも判断の表の行が1つ引ける", () => {

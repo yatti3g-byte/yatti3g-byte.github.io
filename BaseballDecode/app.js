@@ -161,6 +161,7 @@
         'play.stolenBase': '盗塁',
         'play.wpVsPb': '暴投（WP）・捕逸（PB）',
         'play.runnerOutOnBase': '牽制アウト・盗塁失敗',
+        'play.rundownOut': '挟殺（ランダウン）',
         'share.headline': 'BaseballDecode：「{title}」の意味と練習',
         'share.copied': 'リンクをコピーしました',
         'share.copyFailed': 'リンクをコピーできませんでした。URLを長押ししてコピーしてください',
@@ -1067,7 +1068,8 @@
           "double-play": t('play.doublePlay'),
           "stolen-base": t('play.stolenBase'),
           "wp-vs-pb": t('play.wpVsPb'),
-          "runner-out-on-base": t('play.runnerOutOnBase')
+          "runner-out-on-base": t('play.runnerOutOnBase'),
+          "rundown-out": t('play.rundownOut')
     };
 
     function openDetailModal(wordId, options) {

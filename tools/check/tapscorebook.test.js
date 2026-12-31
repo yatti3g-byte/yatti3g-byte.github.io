@@ -22,7 +22,8 @@ const IDS = new Set(plays.map(p => p.id));
 const PUBLISHED = ["fly-out", "ground-out", "single-hit", "double-hit", "triple-hit", "home-run", "inning-end", "infield-hit",
   "error-throwing", "error-fielding", "error-fly-drop", "fielders-choice", "unassisted-out", "strikeout-swinging-looking",
   "dropped-third-strike", "walk-hbp", "runner-advance", "stolen-base", "wp-vs-pb", "sacrifice-bunt", "sacrifice-fly",
-  "double-play", "runner-out-on-base", "force-tag-out", "position-swap", "pinch-hitter", "pitcher-change"];
+  "double-play", "runner-out-on-base", "force-tag-out", "position-swap", "pinch-hitter", "pitcher-change",
+  "rundown-out"];
 const CATEGORIES = ["basic", "batted", "strikeout", "runner", "sub"];
 const both = v => typeof v === "string" ? !!v : !!(v && v.waseda && v.keio);
 
