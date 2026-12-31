@@ -1,0 +1,61 @@
+// TapScorebook のプレーのデータ（data/plays.js。Issue #225）
+// - 公開したプレーの id が消えていない・重なっていない
+// - プレーの形（早稲田式・慶應式の両方、図、説明）
+// - 一覧カードの文と「違い」の組が、実在するプレーを指す
+// - BaseballDecode へのリンク先の用語が実在し、題名が BaseballDecode と同じ
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { createRequire } from "node:module";
+import { test } from "node:test";
+
+const require = createRequire(import.meta.url);
+const ROOT = path.resolve(process.cwd(), "../..");
+globalThis.window = globalThis;
+const BD = path.join(ROOT, "BaseballDecode/data");
+for (const f of fs.readdirSync(BD).filter(f => /^terms-.*\.js$/.test(f))) require(path.join(BD, f));
+require(path.join(ROOT, "TapScorebook/data/plays.js"));
+const { plays, cardText, diffs, bdLinks } = globalThis.TSB_DATA;
+const BD_TITLE = new Map(globalThis.BD_TERMS.map(t => [t.id, t.title]));
+const IDS = new Set(plays.map(p => p.id));
+
+const PUBLISHED = ["fly-out", "ground-out", "single-hit", "double-hit", "triple-hit", "home-run", "inning-end", "infield-hit",
+  "error-throwing", "error-fielding", "error-fly-drop", "fielders-choice", "unassisted-out", "strikeout-swinging-looking",
+  "dropped-third-strike", "walk-hbp", "runner-advance", "stolen-base", "wp-vs-pb", "sacrifice-bunt", "sacrifice-fly",
+  "double-play", "runner-out-on-base", "force-tag-out", "position-swap", "pinch-hitter", "pitcher-change"];
+const CATEGORIES = ["basic", "batted", "strikeout", "runner", "sub"];
+const both = v => typeof v === "string" ? !!v : !!(v && v.waseda && v.keio);
+
+test("公開したプレーの id が消えていない・重なっていない", () => {
+  for (const id of PUBLISHED) assert.ok(IDS.has(id), id);
+  assert.equal(IDS.size, plays.length);
+  for (const id of IDS) assert.match(id, /^[a-z0-9]+(-[a-z0-9]+)*$/, id);
+});
+
+test("プレーの形がそろっている（早稲田式と慶應式の両方）", () => {
+  for (const p of plays) {
+    for (const k of ["plainSummary", "catLabel", "title", "keywords", "conclusionText", "position", "reason"]) assert.ok(typeof p[k] === "string" && p[k], `${p.id} ${k}`);
+    assert.ok(CATEGORIES.includes(p.category), `${p.id} category`);
+    assert.ok(both(p.sym), `${p.id} sym`);
+    assert.ok(p.symbols && p.symbols.waseda && p.symbols.keio, `${p.id} symbols`);
+    assert.ok(p.diagram && Array.isArray(p.diagram.bases) && both(p.diagram.label), `${p.id} diagram`);
+    if (p.terms) for (const t of p.terms) assert.ok(t.term && t.desc, `${p.id} terms`);
+  }
+  // 同じ分類のプレーは、同じ見出し
+  for (const c of CATEGORIES) assert.equal(new Set(plays.filter(p => p.category === c).map(p => p.catLabel)).size, 1, c);
+});
+
+test("一覧カードの文と「違い」の組が、実在するプレーを指す", () => {
+  assert.deepEqual(Object.keys(cardText).sort(), [...IDS].sort());
+  for (const [id, t] of Object.entries(cardText)) assert.ok(t[0] && t[1], id);
+  for (const d of diffs) for (const id of d.ids) assert.ok(IDS.has(id), id);
+});
+
+test("BaseballDecode へのリンク先の用語が実在し、題名が同じ", () => {
+  for (const [id, links] of Object.entries(bdLinks)) {
+    assert.ok(IDS.has(id), id);
+    for (const [term, title] of links) assert.equal(title, BD_TITLE.get(term), `${id} → ${term}`);
+  }
+  // BaseballDecode の語から TapScorebook へのリンクも、実在するプレーを指す
+  for (const t of globalThis.BD_TERMS) for (const id of (t.links && t.links.tapscorebook) || []) assert.ok(IDS.has(id), `${t.id} → ${id}`);
+});
