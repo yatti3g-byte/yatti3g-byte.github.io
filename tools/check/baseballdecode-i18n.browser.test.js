@@ -254,7 +254,8 @@ test("BaseballDecode translated pages show their translated terms", async functi
               at + "文にまっすぐな引用符があります: " + text);
           }
         }
-        assert.equal(data.coachSyncHidden, true, at + "CoachSync のボタンが出ています");
+        // CoachSync の同じ言語の版がある言語（langs.js の coachSync）だけ、ドリルを渡すボタンを出す
+        assert.equal(data.coachSyncHidden, !lang.coachSync, at + (lang.coachSync ? "CoachSync のボタンが出ていません" : "CoachSync のボタンが出ています"));
         assert.equal(data.tapScorebookHidden, true, at + "TapScorebook のリンクが出ています");
         assert.equal(data.formNoteHref, lang.formNote, at + "FormNote のリンク先が合いません");
         if (rules.pitchCountHref) {
