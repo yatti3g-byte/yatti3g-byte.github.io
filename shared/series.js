@@ -44,7 +44,7 @@
       ja: 'チームの試合写真から、わが子の写真を探す',
       en: 'Find photos of your child in team game photos',
       es: 'Encuentra las fotos de tu hijo entre las fotos del equipo' },
-    { name: 'CoachSync', path: { ja: '/CoachSync/', en: '/CoachSync/en/' }, langs: ['ja', 'en'],
+    { name: 'CoachSync', path: { ja: '/CoachSync/', en: '/CoachSync/en/', es: '/CoachSync/es/' }, langs: ['ja', 'en', 'es'],
       ja: '同時に進める練習メニューを組み立てる',
       en: 'Plan practice drills that run at the same time',
       es: 'Organiza ejercicios de práctica que se hacen al mismo tiempo' },

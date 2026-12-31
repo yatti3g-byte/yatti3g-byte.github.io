@@ -31,7 +31,7 @@ const BROWSER = {
   "coachsync.lang.browser.test.js": 5,
   "coachsync.en.text.browser.test.js": 5,
   "coachsync.en.ui.browser.test.js": 15,
-  "coachsync.en.browser.test.js": 25,
+  "coachsync.entry.browser.test.js": 50,
   "coachsync.es.text.browser.test.js": 5,
   "coachsync.es.ui.browser.test.js": 15,
   "pitchcount.i18n.browser.test.js": 44,

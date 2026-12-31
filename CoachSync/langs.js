@@ -10,5 +10,5 @@
 window.CS_LANGS = [
   { code: 'ja', label: '日本語', live: true, segment: '', storagePrefix: 'coachsync_', share: 'line', paper: 'a4', bd: '/BaseballDecode/', parse: 'ja', text: null, ui: null },
   { code: 'en', label: 'English', live: true, segment: 'en/', storagePrefix: 'coachsync_en_', share: 'native', paper: 'fit', bd: '/BaseballDecode/en/', parse: 'en', text: 'CS_TEXT_EN', ui: 'CS_UI_EN' },
-  { code: 'es', label: 'Español', segment: 'es/', storagePrefix: 'coachsync_es_', share: 'native', paper: 'fit', bd: '/BaseballDecode/es/', parse: 'es', text: 'CS_TEXT_ES', ui: 'CS_UI_ES' }
+  { code: 'es', label: 'Español', live: true, segment: 'es/', storagePrefix: 'coachsync_es_', share: 'native', paper: 'fit', bd: '/BaseballDecode/es/', parse: 'es', text: 'CS_TEXT_ES', ui: 'CS_UI_ES' }
 ];

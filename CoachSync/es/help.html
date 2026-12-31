@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo usar CoachSync | Planes de práctica y rotación por estaciones para béisbol juvenil</title><meta name="theme-color" content="#f6f5f0">
+<meta name="description" content="Cómo usar CoachSync cuando divides la práctica de béisbol juvenil en grupos que trabajan al mismo tiempo. Junta los ejercicios de cada grupo, los puntos de enseñanza de los coaches y el horario de rotación, e imprime una hoja o compártelo como texto.">
+<meta property="og:type" content="article"><meta property="og:title" content="Cómo usar CoachSync"><meta property="og:description" content="Cómo armar ejercicios, puntos de enseñanza y un horario de rotación cuando la práctica se divide en grupos que trabajan al mismo tiempo.">
+<meta property="og:url" content="https://yatti3g-byte.github.io/CoachSync/es/help.html"><link rel="canonical" href="https://yatti3g-byte.github.io/CoachSync/es/help.html">
+<link rel="alternate" hreflang="ja" href="https://yatti3g-byte.github.io/CoachSync/help.html">
+<link rel="alternate" hreflang="en" href="https://yatti3g-byte.github.io/CoachSync/en/help.html">
+<link rel="alternate" hreflang="es" href="https://yatti3g-byte.github.io/CoachSync/es/help.html">
+<link rel="alternate" hreflang="x-default" href="https://yatti3g-byte.github.io/CoachSync/help.html">
+<meta property="og:image" content="https://yatti3g-byte.github.io/CoachSync/es/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_419"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="/shared/tokens.v1.css">
+<style>
+/* Same layout as the Japanese help page: one column (720px). Heading, diagram, getting started, main features, your data, questions, series list. */
+:root{
+--cs-orange:#c2410c;--cs-orange-ink:#fff;--cs-blue:#2563eb;--cs-blue-ink:#fff;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+--cs-orange:#f08a4b;--cs-orange-ink:#1f1006;--cs-blue:#7aa2f7;--cs-blue-ink:#0d1526;}}
+:root[data-theme="dark"]{
+--cs-orange:#f08a4b;--cs-orange-ink:#1f1006;--cs-blue:#7aa2f7;--cs-blue-ink:#0d1526;}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:15px/1.7 var(--font);-webkit-text-size-adjust:100%;overflow-x:clip}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a{color:var(--accent-text)}
+main{max-width:720px;margin:0 auto;padding:20px 16px 64px;display:flex;flex-direction:column;gap:16px}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:20px;line-height:1.3;margin:0 0 8px}
+h3{font-size:16px;margin:16px 0 4px}
+p{margin:0 0 10px}
+.lead{color:var(--muted);font-size:16px;margin:8px 0 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:800;text-decoration:none;font-size:16px}
+.apphead{display:flex;align-items:center;gap:12px}
+.apphead .series-tag{display:block;font-size:12px;color:var(--muted);font-weight:400;line-height:1.3}
+.applogo{flex:none}.applogo .on{fill:#2f7d4f}.applogo .plate{fill:#1f2a22}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .applogo .on{fill:#58b87e}:root:not([data-theme="light"]) .applogo .plate{fill:#e8ede9}}
+:root[data-theme="dark"] .applogo .on{fill:#58b87e}:root[data-theme="dark"] .applogo .plate{fill:#e8ede9}
+.rot{width:100%;max-width:480px;height:auto;display:block;margin:0 auto}
+.rot text{font-family:var(--font)}
+.cap{color:var(--muted);font-size:13px;margin:8px 0 0}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.n{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:800}
+.steps b{display:block;font-size:16px;margin-top:5px}
+.steps p{margin:2px 0 0}
+ul{margin:0;padding-left:1.3em}
+li{margin:4px 0}
+.note{background:var(--wn);border-radius:10px;padding:12px 14px;margin:12px 0 0}
+details{border-top:1px solid var(--line);padding:10px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;min-height:32px}
+details p{margin:6px 0 0}
+.data h3{margin:14px 0 4px}
+.notelinks{margin:0;padding-left:1.2em}.notelinks li{margin:4px 0}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="apphead"><svg class="applogo" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect class="on" x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)"/><rect class="on" x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)"/><rect class="on" x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)"/><path class="plate" d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z"/></svg><h1>Cómo usar CoachSync<span class="series-tag">DugoutTools</span></h1></div>
+    <p class="lead">Cuando divides la práctica en 2 a 4 grupos que trabajan al mismo tiempo, CoachSync junta en un solo lugar los ejercicios de cada grupo, los puntos de enseñanza que comparten los coaches, los cantos entre jugadores y el horario de rotación. Puedes imprimirlo en una hoja o compartirlo como texto.</p>
+  </header>
+
+  <figure class="card" style="margin:0">
+    <svg class="rot" viewBox="0 0 360 236" role="img" aria-label="Ejemplo de horario de rotación. Con 3 grupos y 45 minutos en total, cada rotación dura 15 minutos. En R1, el Grupo A está con Coach García, el Grupo B con Coach Rodríguez y el Grupo C con Coach Martínez. En R2 son los Grupos B, C y A, y en R3 los Grupos C, A y B: cada grupo avanza un lugar.">
+      <g font-size="14" font-weight="700" style="fill:var(--ink)">
+        <text x="0" y="24">Hora</text>
+        <text x="143" y="24" text-anchor="middle">García</text><text x="230" y="24" text-anchor="middle">Rodríguez</text><text x="317" y="24" text-anchor="middle">Martínez</text>
+        <text x="0" y="78">R1</text><text x="0" y="146">R2</text><text x="0" y="214">R3</text>
+      </g>
+      <g font-size="13" style="fill:var(--muted)"><text x="0" y="96">09:30–09:45</text><text x="0" y="164">09:45–10:00</text><text x="0" y="232">10:00–10:15</text></g>
+      <line x1="0" y1="38" x2="360" y2="38" style="stroke:var(--line)" stroke-width="2"/>
+      <defs>
+        <g id="ga"><rect x="-39" y="-20" width="78" height="40" rx="10" style="fill:var(--cs-blue)"/><text y="6" text-anchor="middle" font-size="15" font-weight="800" style="fill:var(--cs-blue-ink)">Grupo A</text></g>
+        <g id="gb"><rect x="-39" y="-20" width="78" height="40" rx="10" style="fill:var(--accent)"/><text y="6" text-anchor="middle" font-size="15" font-weight="800" style="fill:var(--accent-ink)">Grupo B</text></g>
+        <g id="gc"><rect x="-39" y="-20" width="78" height="40" rx="10" style="fill:var(--cs-orange)"/><text y="6" text-anchor="middle" font-size="15" font-weight="800" style="fill:var(--cs-orange-ink)">Grupo C</text></g>
+      </defs>
+      <use href="#ga" x="143" y="80"/><use href="#gb" x="230" y="80"/><use href="#gc" x="317" y="80"/>
+      <use href="#gb" x="143" y="148"/><use href="#gc" x="230" y="148"/><use href="#ga" x="317" y="148"/>
+      <use href="#gc" x="143" y="216"/><use href="#ga" x="230" y="216"/><use href="#gb" x="317" y="216"/>
+    </svg>
+    <figcaption class="cap">Ejemplo de horario de rotación (3 grupos, 45 minutos en total). Los coaches se quedan en el mismo lugar y los grupos pasan al siguiente coach cuando se acaba el tiempo. CoachSync arma esta tabla por ti.</figcaption>
+  </figure>
+
+  <p><a class="cta" href="./">Abrir CoachSync</a></p>
+
+  <section class="card" aria-labelledby="h-start">
+    <h2 id="h-start">Para empezar</h2>
+    <ol class="steps">
+      <li><span class="n">1</span><div><b>Elige la fecha, la hora de inicio y la forma de la práctica</b><p>Desde arriba, elige “Fecha de la práctica”, “Hora de inicio”, “Forma de la práctica” (Rotación, Por posición o Por nivel; al principio, Rotación), “Número de grupos” (2 a 4) y “Tiempo en grupos” (30 a 90 minutos). La fecha empieza con la fecha de hoy de tu dispositivo. Con Rotación, los minutos por rotación y los horarios de R1, R2… aparecen solos.</p></div></li>
+      <li><span class="n">2</span><div><b>Agrega tiempo con todo el equipo antes y después de los grupos (déjalo en 0 minutos si no lo necesitas)</b><p>En “Tiempo con todo el equipo”, agrega actividades con todo el equipo antes y después del trabajo en grupos (0 a 4 en cada uno) y los minutos de las reuniones de antes y después. Mira “Tiempo con todo el equipo (antes y después)” más abajo.</p></div></li>
+      <li><span class="n">3</span><div><b>Escribe el tema del equipo de hoy</b><p>Escribe en una línea la meta que comparten todos los coaches. También puedes llenar una línea ya hecha con botones como “+ Velocidad y precisión”.</p></div></li>
+      <li><span class="n">4</span><div><b>Elige un coach, una zona y un ejercicio para cada estación</b><p>En el tablero de estaciones, elige el “Coach a cargo”, la “Zona” y el “Ejercicio principal” de las Estaciones A a D, y luego elige el Paso 1, 2 o 3. Puedes reescribir ahí mismo los puntos de enseñanza y los cantos. Con Por posición o Por nivel, ordena los ejercicios de cada grupo y escribe los minutos de cada uno (mira “Por posición (sin rotación)” más abajo).</p></div></li>
+      <li><span class="n">5</span><div><b>Guarda y comparte</b><p>Usa “Guardar” arriba para guardar el plan en este dispositivo. Desde “Compartir”, imprime la “Hoja de práctica (1 página)” o usa “Compartir como texto” para enviar el plan al grupo de mensajes de tus coaches.</p></div></li>
+    </ol>
+    <p class="note">La primera vez que abres CoachSync, aparece un plan de ejemplo (3 grupos: defensa, bateo, corrido de bases). Usa “Más” → “Elegir un ejemplo” arriba para abrir uno de estos 6 ejemplos. Mientras no hayas guardado un plan, arriba también aparece “Empezar con un ejemplo”. Después puedes cambiar todo.</p>
+    <ul>
+      <li><b>Práctica de siempre (estándar)</b>: 3 grupos rotan por defensa, bateo y corrido de bases. Se abre con la forma actual.</li>
+      <li><b>6 a 8 años</b>: solo ejercicios del Paso 1, 10 minutos por rotación, con ejercicios de poca carga para hombros y codos.</li>
+      <li><b>Equipo pequeño</b>: 2 grupos, 30 minutos de defensa y 30 de bateo.</li>
+      <li><b>Después de la lluvia</b>: primero el arreglo del terreno. Sin ejercicios con barridas ni tiros fuertes.</li>
+      <li><b>Día de defensa</b>: por posición (batería, cuadro, jardines), solo ejercicios de defensa.</li>
+      <li><b>Día de bateo</b>: sobre todo tee y toques de bola. El tema del equipo incluye un aviso sobre hacia dónde van los batazos.</li>
+    </ul>
+    <p>Al abrir un ejemplo, se reemplaza lo que está en la pantalla. Si tienes cambios sin guardar, primero aparece una confirmación.</p>
+  </section>
+
+  <section class="card" aria-labelledby="h-feat">
+    <h2 id="h-feat">Funciones principales</h2>
+    <h3>Botones de arriba</h3>
+    <p>La parte de arriba de la pantalla se queda fija cuando te desplazas.</p>
+    <ul>
+      <li><b>Guardar</b> (arriba a la derecha): guarda el plan actual en este dispositivo (mira “Planes guardados” más abajo).</li>
+      <li><b>Consultar IA</b>: arma una pregunta para la IA (mira “Consultar a la IA sobre el plan de práctica” más abajo).</li>
+      <li><b>Compartir</b>: “Compartir como texto” y “Hoja de práctica (1 página)”.</li>
+      <li><b>Más</b>: “Elegir un ejemplo”, “Planes guardados y evaluaciones”, “Cómo usarla” (esta página) y los enlaces a las versiones en japonés e inglés.</li>
+    </ul>
+    <p>“Compartir” y “Más” abren un menú debajo del botón. Elige una opción, o toca fuera del menú para cerrarlo.</p>
+    <h3>Forma de la práctica: Rotación, Por posición, Por nivel</h3>
+    <p>Esta página y la app usan estas palabras:</p>
+    <ul>
+      <li><b>Grupo</b>: un conjunto de jugadores. Con Rotación, los grupos pasan por las <b>estaciones</b> (un lugar y un ejercicio, Estaciones A a D) a medida que pasa el tiempo. En R1, el Grupo A empieza en la Estación A, el Grupo B en la Estación B, y así. Con Por posición y Por nivel, los grupos se quedan en su zona y hacen sus propios ejercicios de arriba hacia abajo.</li>
+    </ul>
+    <ul>
+      <li><b>Rotación</b> (la forma inicial): los grupos pasan por las estaciones por turnos. Todos hacen todos los ejercicios.</li>
+      <li><b>Por posición (sin rotación)</b>: se divide en grupos como batería, cuadro y jardines. Sirve para los días en que lanzadores y receptores, jugadores de cuadro y de jardines trabajan en cosas distintas.</li>
+      <li><b>Por nivel (sin rotación)</b>: se divide en grupos por nivel, con un paso distinto para cada grupo. Funciona igual que Por posición.</li>
+    </ul>
+    <p>Cambiar de forma no borra el contenido de las otras formas (los grupos de Rotación, de Por posición y de Por nivel se guardan por separado).</p>
+    <h3>Tiempo en grupos</h3>
+    <p>El tiempo de trabajo en grupos (30 a 90 minutos). Es el mismo ajuste para todas las formas. Con Rotación, es el total de la rotación de grupos, y se divide entre el número de grupos para sacar los minutos por rotación. Con Por posición y Por nivel, es el tiempo que tiene cada grupo.</p>
+    <h3>Por posición (sin rotación)</h3>
+    <p>Hay de 2 a 4 grupos. Empiezan como “Grupo batería”, “Grupo cuadro” y “Grupo jardines”, y puedes cambiarles el nombre. Para cada grupo, elige el coach a cargo, la zona y los ejercicios (hasta 6 por grupo).</p>
+    <ul>
+      <li><b>Orden y minutos de los ejercicios</b>: agrega ejercicios con “+ Agregar un ejercicio”, cámbialos de orden con “↑” y “↓”, y quítalos con “✕”. Escribe los minutos de cada ejercicio, y las horas de inicio y fin aparecen de arriba hacia abajo.</li>
+      <li><b>Tiempo por grupo</b>: con Por posición y Por nivel, “Tiempo en grupos” es el tiempo que tiene cada grupo. Si los ejercicios de un grupo suman más, aparece “⚠️ Total ○ min. Son ○ min más que el tiempo por grupo (○ min)” debajo de ese grupo y en la zona del tiempo, y los ejercicios que se pasan se marcan con “(pasa del tiempo por grupo)”. Esto también sale en la hoja y en el texto para compartir.</li>
+      <li><b>Primero los ejercicios que van con el grupo</b>: elige Batería, Cuadro, Jardines o Todos en “Mostrar primero (buenos para este grupo)” de cada grupo, y los ejercicios que van con ese grupo salen primero en la lista. Igual puedes elegir cualquier otro.</li>
+      <li><b>Paso, puntos de enseñanza y cantos</b>: abre “Puntos de enseñanza y cantos” en un ejercicio para cambiar entre los Pasos 1 a 3 y reescribir el texto. Aunque esté cerrado, puedes ver el paso actual (por ejemplo, “Paso 1 Base”).</li>
+    </ul>
+    <p>El tiempo con todo el equipo, el tema del equipo, la revisión de la carga, la distribución del campo, la hoja, el texto para compartir y el guardado siguen la forma Por posición. Si bajas el número de grupos, los últimos grupos se quitan. Su contenido se conserva, no se borra, y vuelve cuando subes el número otra vez (por separado para Por posición y Por nivel, hasta 4 grupos).</p>
+    <p>La zona de notas de grupos muestra: “Lo ideal son de 3 a 5 jugadores por grupo. Si son más, haz el mismo ejercicio en 2 lugares para reducir la espera.”</p>
+    <h3>Por nivel (sin rotación)</h3>
+    <p>Como en Por posición, elige el coach a cargo, la zona y los ejercicios de cada grupo, ordénalos y escribe los minutos. Hay 3 diferencias:</p>
+    <ul>
+      <li>Los grupos empiezan como “Avanzado”, “Intermedio” y “Principiante” (el 4.º es “Primera vez”). Puedes cambiarles el nombre.</li>
+      <li>Al agregar o cambiar un ejercicio, su paso queda en 3, 2 y 1 según el orden de los grupos (el 4.º grupo también en 1). Después puedes cambiarlo en cada grupo.</li>
+      <li>Los ejercicios no se ordenan por “buenos para este grupo”. Como en Rotación, la lista está agrupada por tipo.</li>
+    </ul>
+    <p>Empieza con los 3 grupos haciendo los mismos ejercicios (rodados, tee, pasar corriendo la primera) en los Pasos 3, 2 y 1.</p>
+    <h3>Horario de rotación</h3>
+    <p>El “Tiempo en grupos” se divide entre el número de grupos para sacar los minutos por rotación (redondeados hacia abajo a minutos enteros) y el horario de cada vuelta. Todos los grupos tienen los mismos minutos por rotación. Los 2 minutos más o menos para moverse y tomar agua están dentro de cada rotación (no se separa tiempo aparte para eso).</p>
+    <p>Cuando no se divide exacto, sobra “Tiempo en grupos − minutos por rotación × número de grupos”. Cuando sobra 1 minuto o más, aparece “Sobran ○ min (úsalo para moverse y tomar agua, o antes del cierre)” después de la última rotación (en el horario, el desarrollo de la práctica, la hoja y el texto para compartir). Las horas de la reunión, el cierre y el fin después de la rotación incluyen el tiempo que sobra.</p>
+    <ul>
+      <li>45 min, 4 grupos: 11 min × 4 rotaciones (44 min) + sobra 1 min</li>
+      <li>60 min, 4 grupos: 15 min × 4 rotaciones (60 min). No sobra nada</li>
+      <li>90 min, 4 grupos: 22 min × 4 rotaciones (88 min) + sobran 2 min</li>
+    </ul>
+    <h3>Tiempo con todo el equipo (antes y después)</h3>
+    <p>Puedes agregar tiempo con todo el equipo antes y después del trabajo en grupos. Las horas se llenan solas desde la hora de inicio, en este orden. Arriba de “Desarrollo de la práctica” se ven la hora de inicio y de fin y los minutos en total.</p>
+    <ol>
+      <li><b>Práctica con todo el equipo (antes)</b>: de 0 a 4 actividades. Agrégalas con “+ Calentamiento”, “+ Carrera”, “+ Pases de calentamiento” o “+ Práctica de cuadro y jardines”, o ponle tu propio nombre con “+ Escribir otra”. Escribe los minutos de cada una (10 minutos al agregarla). Quita una con “✕”.</li>
+      <li><b>Reunión (antes de la rotación)</b>: tiempo para compartir el tema del equipo y los grupos (5 minutos al principio).</li>
+      <li><b>Rotación de grupos</b>: como en “Horario de rotación” arriba.</li>
+      <li><b>Práctica con todo el equipo (después)</b>: de 0 a 4 actividades. Agrégalas con “+ Corrido de bases”, “+ Enfriamiento” o “+ Arreglo del terreno”, o ponle tu propio nombre con “+ Escribir otra”. Si sobra tiempo de la rotación, va después de eso.</li>
+      <li><b>Reunión (después de la rotación) y cierre</b>: tiempo para repasar el tema del equipo (5 minutos al principio).</li>
+      <li><b>Fin</b>: muestra la hora de fin y los minutos en total.</li>
+    </ol>
+    <p>Ejemplo: si empiezas a las 9:00 con 15 minutos de calentamiento, 5 minutos de reunión, 45 minutos de rotación, 10 minutos de enfriamiento (después) y 5 minutos de cierre, la rotación va de 9:20 a 10:05, el enfriamiento de 10:05 a 10:15, y la práctica termina a las 10:20.</p>
+    <p>Las reuniones en 0 minutos y la práctica con todo el equipo sin actividades no se muestran. Si todo lo de antes y después está en 0 o vacío, el horario es solo la rotación (empieza justo a la hora de inicio). Con Por posición y Por nivel, las reuniones se llaman “Reunión (antes de la práctica en grupos)” y “Reunión (después de la práctica en grupos) y cierre”.</p>
+    <h3>Revisión automática de la carga</h3>
+    <p>Cada ejercicio de la lista tiene una “carga del brazo” y un “nivel de actividad” de 0 a 3. Los totales se muestran como “Carga del brazo: 2 / 9”, con uno de estos:</p>
+    <ul>
+      <li>Cuando 2 o más ejercicios tienen una carga del brazo de 2 o más: “⚠️ Cuidado del brazo” (con Por posición y Por nivel, cuando hay 2 o más en el mismo grupo)</li>
+      <li>Cuando todas las estaciones son del mismo tipo (defensa, bateo, etc.): “💡 Consejo para armar”</li>
+      <li>En los demás casos: “✅ Bien equilibrado”</li>
+    </ul>
+    <p>Cuando eliges un ejercicio en el que tiran los lanzadores (bullpen, pickoff y defensa, defensa del toque) o un ejercicio con carga del brazo de 2 o más, siempre aparece “No dejes lanzar ni tirar a jugadores con dolor o molestias en el hombro o el codo.” debajo de la revisión, en ese ejercicio, en la hoja y en el texto para compartir. El encabezado es “Lanzadores” si un lanzador tira en alguno de los ejercicios, y “Jugadores que tiran” en los demás casos.</p>
+    <p>Los números son solo la suma de los cálculos de la lista de ejercicios. No miran cómo se sienten los jugadores ni cuántos lanzamientos llevan.</p>
+    <h3>Distribución del campo y zonas repetidas</h3>
+    <p>La marca de cada estación (A a D; con Por posición y Por nivel, la primera letra del nombre del grupo) y el nombre del coach aparecen en la zona que elegiste (cuadro, terreno de foul del lado de primera o de tercera, lado izquierdo o derecho de los jardines, o frente al backstop). Si 2 o más eligen la misma zona, aparece “⚠️ Zonas repetidas”; si no, “✅ Sin zonas repetidas”.</p>
+    <p>Solo se revisa si se eligió la misma zona. Debajo del mapa y en la hoja dice: “No revisa si los batazos o tiros se cruzan por la dirección o la distancia. Revisa los alrededores antes de la práctica.”</p>
+    <h3>Lista de ejercicios y Pasos 1 a 3</h3>
+    <p>Hay 18 ejercicios de 5 tipos: Defensa, Bateo, Tirar y atrapar, Corrido de bases y reacción, y Batería. Los 4 de batería son “Bullpen con un número de lanzamientos fijo”, “Recepción y bloqueo del receptor”, “Pickoff y defensa del lanzador” y “Tiro del receptor a segunda”. El Paso 3 de “Bola alrededor del cuadro”, “Corredor atrapado entre bases”, “Defensa del toque”, “Bolas que rebotan en la barda”, “Tiro del receptor a segunda” y “Pasar corriendo la primera” es para jugadores más grandes, y su punto de enseñanza empieza con “[9 años o más]”. Cada ejercicio también tiene los grupos para los que es bueno (Batería, Cuadro, Jardines, Todos), que se usan con Por posición. Cada ejercicio tiene el Paso 1 Base (la forma básica), el Paso 2 Ritmo (velocidad y reacción) y el Paso 3 Juego (cerca de una situación de juego), y cada paso tiene estos 4:</p>
+    <ul>
+      <li>Un punto de enseñanza en común para todos los coaches</li>
+      <li>Un error a vigilar</li>
+      <li>Qué observan los jugadores entre sí</li>
+      <li>Ejemplos de cantos</li>
+    </ul>
+    <p>Puedes reescribir cualquiera de ellos. También puedes reescribir el nombre del ejercicio después de elegirlo.</p>
+    <h3>Notas de grupos y evaluación después de la práctica</h3>
+    <p>“Grupos y notas de integrantes” sale en la hoja y en el texto para compartir. En “Evaluación después de la práctica”, elige “◎ Se logró la meta”, “○ Bien en general” o “△ Hay que seguir practicando” y escribe notas. Tócalo otra vez para quitar la elección. La evaluación se guarda cuando guardas el plan.</p>
+    <h3>Hoja de práctica (1 página)</h3>
+    <p>“Hoja de práctica (1 página)” abre una vista previa con esto en una hoja:</p>
+    <ul>
+      <li>El tema del equipo</li>
+      <li>El desarrollo de la práctica (solo si agregaste tiempo con todo el equipo; con horas)</li>
+      <li>El horario de rotación (con Por posición, un horario por grupo con las horas y el total de sus ejercicios)</li>
+      <li>La distribución del campo (con el aviso de que no se revisa la dirección de la bola)</li>
+      <li>Los puntos de enseñanza y cantos de cada estación (con Por posición, los de cada ejercicio de cada grupo)</li>
+      <li>Los grupos</li>
+      <li>Notas después de la práctica</li>
+      <li>Una franja abajo: “Hecho con CoachSync · DugoutTools”, la URL de CoachSync y un código QR (escanéalo con la cámara de un celular para abrir CoachSync)</li>
+    </ul>
+    <p>Activa “Ocultar los nombres de los integrantes” arriba de la vista previa para quitar la parte de los grupos. Si la publicas en redes sociales, revisa que no se vean los nombres de los niños. Este ajuste se apaga otra vez cuando vuelves a abrir la página, y no se guarda con el plan.</p>
+    <p>“Imprimir / guardar como PDF” abre la pantalla de impresión de tu navegador. La hoja se reduce para caber en una página, sea A4 o Carta. Si puedes guardar un PDF depende de tu dispositivo y navegador. La hoja se imprime con fondo blanco aunque uses la pantalla oscura.</p>
+    <h3>Compartir como texto</h3>
+    <p>Junta en un texto la fecha, la hora y el tema del equipo, el desarrollo de la práctica (solo si agregaste tiempo con todo el equipo; con horas), la zona, el ejercicio, el punto de enseñanza, el error a vigilar y los cantos de cada estación, el horario de rotación y los grupos. Con Por posición, en lugar del horario de rotación van los ejercicios de cada grupo (con horas y minutos) y los totales. El texto se copia, y en un celular se abre la pantalla de compartir para que elijas una app de mensajes. CoachSync nunca lo envía a ningún lado por sí sola.</p>
+    <h3>Consultar a la IA sobre el plan de práctica</h3>
+    <p>“Consultar IA” arriba, o “Consultar a la IA sobre este plan de práctica” justo debajo del desarrollo de la práctica, arma una pregunta que le pide a la IA revisar tu plan de práctica actual. CoachSync no envía nada a la IA. Cópiala y pégala en la app de IA (chat) que uses.</p>
+    <ul>
+      <li>Arriba de la pantalla se ve “Plan que se consulta: fecha, forma, inicio–fin”. El plan en el que estás trabajando es el que se consulta (para consultar un plan guardado, ábrelo primero).</li>
+      <li>Puedes llenar las edades, el número de jugadores, el número de coaches, el tamaño del campo y lo que quieres preguntar (todo es opcional; lo vacío se escribe como “sin dato”). Esto no se guarda. Se queda hasta que recargues la página, aunque cierres la pantalla.</li>
+      <li>La parte [Plan de práctica] tiene valores calculados por la app: la fecha y las horas, la forma, el tiempo con todo el equipo (antes y después) y las reuniones, los minutos por rotación y el tiempo que sobra (Rotación), los ejercicios, pasos, minutos, zonas, coaches, puntos de enseñanza y cantos de cada estación o grupo, el tema del equipo, los resultados de la revisión de la carga y de zonas repetidas, y los grupos. Al final lista los ejercicios de la lista de ejercicios (con los grupos para los que son buenos). También le pide a la IA que responda en español.</li>
+      <li>“Ocultar los nombres” está activado al principio. Así, los coaches pasan a ser “Coach A”, “Coach B”… y de los grupos solo se muestra cuántos integrantes hay en cada uno. Los nombres escritos en otros campos, como el tema del equipo, también se ocultan.</li>
+      <li>Puedes editar la pregunta ahí mismo. Si cambias lo de arriba, se vuelve a armar.</li>
+      <li>“Copiar la pregunta y enviarla a una app de IA” copia la pregunta y, en un celular, abre la pantalla de compartir (donde puedes elegir una app de IA). En una computadora sin pantalla de compartir, solo la copia y te dice cómo pegarla.</li>
+      <li>Los jugadores con dolor o molestias en el hombro o el codo no deben consultar a la IA ni lanzar. Las respuestas de la IA son solo una referencia. Revisa siempre la seguridad en el lugar.</li>
+    </ul>
+    <h3>Planes guardados</h3>
+    <p>“Guardar” arriba guarda lo que está en la pantalla en este dispositivo, hasta 20 planes, del más nuevo al más antiguo. Si ya tienes 20, una confirmación te avisa que se borrará el plan más antiguo (también puedes cancelar). Cuando el plan se guarda, ves “Guardado. Es el primero de tus planes guardados (○ en total, hasta 20)” (un plan nuevo siempre queda arriba de la lista). Si no se puede guardar, un mensaje te avisa.</p>
+    <p>Abre la lista con “Más” → “Planes guardados y evaluaciones”, y abre un plan con “Abrir este plan”. Al abrir un plan, se reemplaza lo que está en la pantalla. Solo aparece una confirmación cuando tienes cambios sin guardar. No puedes sobrescribir un plan guardado (al guardar siempre se agrega uno nuevo). “Borrar” quita un plan enseguida, sin confirmación.</p>
+  </section>
+
+  <section class="card data" id="data" aria-labelledby="h-data">
+    <h2 id="h-data">Tus datos</h2>
+    <h3>Dónde se procesa</h3>
+    <p>El cálculo del horario, la revisión de la carga, la revisión de zonas repetidas y el armado de la hoja y del texto se hacen en el navegador de este dispositivo.</p>
+    <h3>Qué se guarda en este dispositivo</h3>
+    <ul>
+      <li>Solo cuando tocas “Guardar”, ese plan (con la forma, los grupos por posición, el tiempo con todo el equipo antes y después, las notas de grupos y la evaluación) se guarda en el localStorage de este navegador, hasta 20 planes, del más nuevo al más antiguo.</li>
+      <li>Los planes se guardan por separado para cada idioma. Las versiones en español, japonés (<a href="../help.html" lang="ja">日本語</a>) e inglés (<a href="../en/help.html" lang="en">English</a>) no comparten los planes guardados.</li>
+      <li>Los cambios que no guardaste se pierden al cerrar o recargar la página.</li>
+      <li>Los planes guardados se borran con “Borrar” en tus planes guardados, o al borrar los datos de navegación (datos de sitios) de tu navegador.</li>
+      <li>Si los datos de tus planes guardados no se pueden leer, se conservan, no se borran, y aparece un mensaje arriba de la pantalla. Mientras tanto, el guardado se detiene para no sobrescribir nada. Los datos solo se borran cuando tocas “Borrar los datos que no se pueden leer…” y confirmas.</li>
+    </ul>
+    <h3>Cuándo se conecta a internet</h3>
+    <ul>
+      <li>Al abrir la página, los archivos propios de CoachSync se cargan desde este sitio (yatti3g-byte.github.io). No se carga nada desde otro lugar.</li>
+      <li>Lo que escribes y los planes que guardas nunca se envían a un servidor. Salen de tu dispositivo solo cuando tú compartes el texto con “Compartir como texto” o cuando imprimes.</li>
+      <li>El código QR de la hoja se hace dentro de esta página (no se envía a ningún otro servicio). Solo contiene la URL de CoachSync, no el contenido de tu plan.</li>
+      <li>“Consultar IA” solo arma una pregunta; no envía nada a un servicio de IA. Sale de tu dispositivo solo cuando tú pegas la pregunta copiada en una app de IA. Aunque los nombres estén ocultos, lee la pregunta antes de enviarla.</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="h-faq">
+    <h2 id="h-faq">Preguntas</h2>
+    <details><summary>¿Tengo que instalar algo o registrarme?</summary><p>No. Solo ábrela en tu navegador.</p></details>
+    <details><summary>Los puntos de enseñanza que reescribí volvieron al texto original</summary><p>Al cambiar el paso, el punto de enseñanza, el error a vigilar, qué observar y los ejemplos de cantos de esa estación se reemplazan por el texto de la lista de ejercicios para ese paso. Al elegir otro ejercicio, vuelve al Paso 1, y el nombre del ejercicio vuelve al de la lista (el coach a cargo y la zona se quedan igual). Elige primero el paso y el ejercicio, y después reescribe el texto.</p></details>
+    <details><summary>Si bajo el número de grupos, ¿se borra el contenido de ese grupo?</summary><p>No. Si bajas el número de grupos, el último grupo (por ejemplo, el Grupo D al pasar de 4 a 3) se quita de la pantalla, el horario, la hoja y el texto para compartir, pero su contenido se conserva. Sube el número otra vez y vuelve como estaba (hasta 4 grupos). Al guardar un plan, también se guarda el contenido de los grupos quitados. Lo mismo pasa con los grupos de Por posición y Por nivel.</p></details>
+    <details><summary>Volví a abrir la página y mi plan ya no está</summary><p>Los cambios en curso no se guardan solos. Cada vez que abres la página, aparece el plan de ejemplo. Los planes que guardaste con “Guardar” se abren desde “Más” → “Planes guardados y evaluaciones”.</p></details>
+    <details><summary>¿Otros coaches pueden abrir el mismo plan en su celular?</summary><p>Los planes guardados solo están en el navegador del dispositivo donde se guardaron. Compártelo con otros coaches usando la hoja (impresa, en PDF o como captura de pantalla) o el texto de “Compartir como texto”.</p></details>
+    <details><summary>Si cambio de forma, ¿se borra lo que hice?</summary><p>No. Los grupos de Rotación y los de Por posición se guardan por separado, así que al volver, tu contenido anterior sigue ahí. Al guardar se guardan los dos.</p></details>
+    <details><summary>Con Por posición, ¿qué pasa si el total de un grupo se pasa del tiempo?</summary><p>Las horas se siguen mostrando. En su lugar, aparece “⚠️ Total ○ min. Son ○ min más que el tiempo por grupo (○ min)” debajo de ese grupo, en la zona del tiempo, en la hoja y en el texto para compartir. Acorta un ejercicio o alarga el “Tiempo en grupos”.</p></details>
+    <details><summary>¿Puedo agregar ejercicios a la lista?</summary><p>La lista tiene un conjunto fijo de 18. Elige un ejercicio parecido y reescribe su nombre y cada texto para que se ajuste.</p></details>
+    <details><summary>Si dice “Bien equilibrado”, ¿es seguro seguir con la práctica?</summary><p>La revisión solo suma los cálculos de carga de la lista de ejercicios. No mira cómo se sienten los jugadores ni cuántos lanzamientos hicieron ese día. No pongas en ejercicios de tiro a jugadores con dolor o molestias en el hombro o el codo.</p></details>
+  </section>
+
+  <div id="dt-series" data-version="1.12"></div>
+</main>
+<script src="/shared/series.js" defer></script>
+</body>
+</html>

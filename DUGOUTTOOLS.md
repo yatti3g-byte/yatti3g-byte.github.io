@@ -24,7 +24,7 @@ MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存�
 | pitchcount | PitchCount | 二塁 | /PitchCount/ /PitchCount/en/ /PitchCount/es/ | ja en es | `pitchcount-`（英語版は `pitchcount-en-`、スペイン語版は `pitchcount-es-`） | あり |
 | formnote | FormNote | 三塁 | /form-note/ /form-note-en/ /form-note-es/ | ja en es | `formnote-<lang>-` | なし |
 | shotfind | ShotFind | 本塁 | /ShotFind/ | ja | `shotfind-` | なし |
-| coachsync | CoachSync | なし | /CoachSync/ /CoachSync/en/ | ja en | `coachsync_`（英語版は `coachsync_en_`） | なし |
+| coachsync | CoachSync | なし | /CoachSync/ /CoachSync/en/ /CoachSync/es/ | ja en es | `coachsync_`（英語版は `coachsync_en_`、スペイン語版は `coachsync_es_`） | なし |
 | tapscorebook | TapScorebook | なし | /TapScorebook/ | ja | `tapscorebook_` | なし |
 | baseballdecode | BaseballDecode | なし | /BaseballDecode/ /BaseballDecode/en/ /BaseballDecode/es/ | ja en es | `baseballdecode-` | なし |
 | playread | PlayRead | なし | /PlayRead/ | ja | `playread-` | なし |

@@ -37,6 +37,7 @@ window.BD_LANGS = [
     help: 'es/help.html',
     storagePrefix: 'baseballdecode-es-',
     formNote: '/form-note-es/',
+    coachSync: '/CoachSync/es/',
     files: { terms: 'data/es/terms.js', ui: 'data/es/ui.js', diagramLabels: 'data/es/diagram-labels.js' },
     globals: { terms: 'BD_TERMS_ES', ui: 'BD_UI_STRINGS_ES', diagramLabels: 'BD_DIAGRAM_LABELS_ES' }
   }
