@@ -1,4 +1,4 @@
-# DugoutTools 共通仕様 v60（2026-12-30）
+# DugoutTools 共通仕様 v61（2026-12-31）
 
 リポジトリ `yatti3g-byte.github.io` の直下に置く。各アプリは直下のフォルダ（フォルダ名＝URLのパス。変えない）。アプリ固有の仕様と矛盾したらアプリ固有を優先し、その差分を §10 に書き足す。
 MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存データ・ファイル形式は壊さない（変えるときは移行処理を付ける）。
@@ -56,7 +56,6 @@ note 記事（使い方ページ・ポータルからリンクする。別タブ
 | CoachSync | 経験と勘に、AIという新しい視点を。少年野球の練習計画を進化させる | https://note.com/hearty_quokka171/n/n82e3402a6cb8 |
 | ShotFind | 何百枚の試合写真から、自分の子どもを探す。AIで見つける少年野球の写真整理 | https://note.com/hearty_quokka171/n/n0710e1d2f323 |
 | シリーズ（ポータル） | 野球の「ちょっと不便」を、自分で解決してみる。DugoutToolsを作っています。 | https://note.com/hearty_quokka171/n/n3125e677fe2a |
-- 使い方ページのないアプリ（TapScorebook）は、本体のページ下部、シリーズ一覧の前に「noteの記事」を置く
 - 記事を足すときは、この表と、そのアプリの使い方ページ（ja）の「noteの記事」に足す（シリーズの記事はポータルとDugoutToolsの専用ページの「DugoutToolsについて」と PORTAL.md §3-4）
 
 ## 3. ロゴ
