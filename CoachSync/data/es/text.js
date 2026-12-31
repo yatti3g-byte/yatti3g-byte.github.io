@@ -26,7 +26,7 @@ window.CS_TEXT_ES = {
     position: 'Grupo batería (3): Mateo, Santiago, Valentina\nGrupo cuadro (5): Diego, Sofía, Lucas, Camila, Daniel\nGrupo jardines (4): Emiliano, Isabella, Gabriel, Andrés'
   },
   themes: {
-    speed: 'Jugadas limpias a velocidad de juego (atrapa y pasa la bola rápido, a ritmo de “1-2”)',
+    speed: 'Jugadas limpias a velocidad de juego (atrapa y pasa la bola rápido, a ritmo de 1-2)',
     firstStep: 'Un primer paso más rápido y comunicación clara con tus compañeros',
     attack: 'Juega con decisión: sin miedo a equivocarte, siempre un paso hacia adelante',
     lowgrade: 'Buena técnica y diversión cantando en voz alta',
