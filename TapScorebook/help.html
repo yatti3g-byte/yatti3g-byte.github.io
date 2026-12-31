@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TapScorebookの使い方｜野球スコアブックの書き方を場面から引く</title><meta name="theme-color" content="#f6f5f0">
+<meta name="description" content="TapScorebookの使い方です。迷ったプレーの探し方、早稲田式と慶應式の切りかえ、記号と書く場所の見方、記録の扱いをまとめています。">
+<meta property="og:type" content="article"><meta property="og:title" content="TapScorebookの使い方"><meta property="og:description" content="TapScorebookの使い方です。迷ったプレーの探し方、早稲田式と慶應式の切りかえ、記号と書く場所の見方、記録の扱いをまとめています。">
+<meta property="og:url" content="https://yatti3g-byte.github.io/TapScorebook/help.html"><link rel="canonical" href="https://yatti3g-byte.github.io/TapScorebook/help.html"><meta property="og:image" content="https://yatti3g-byte.github.io/TapScorebook/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="/shared/tokens.v1.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:15px/1.7 var(--font);-webkit-text-size-adjust:100%;overflow-x:clip}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a{color:var(--accent-text)}
+main{max-width:720px;margin:0 auto;padding:20px 16px 64px;display:flex;flex-direction:column;gap:16px}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:20px;line-height:1.3;margin:0 0 8px}
+h3{font-size:16px;margin:16px 0 4px}
+p{margin:0 0 10px}
+.lead{color:var(--muted);font-size:16px;margin:8px 0 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:800;text-decoration:none;font-size:16px}
+.apphead{display:flex;align-items:center;gap:12px}
+.apphead .series-tag{display:block;font-size:12px;color:var(--muted);font-weight:400;line-height:1.3}
+.applogo{flex:none}.applogo .on{fill:#2f7d4f}.applogo .plate{fill:#1f2a22}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .applogo .on{fill:#58b87e}:root:not([data-theme="light"]) .applogo .plate{fill:#e8ede9}}
+:root[data-theme="dark"] .applogo .on{fill:#58b87e}:root[data-theme="dark"] .applogo .plate{fill:#e8ede9}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start}
+.n{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:800}
+.steps b{display:block;font-size:16px;margin-top:5px}
+.steps p{margin:2px 0 0}
+ul{margin:0;padding-left:1.3em}
+li{margin:4px 0}
+.note{background:var(--wn);border-radius:10px;padding:12px 14px;margin:12px 0 0}
+details{border-top:1px solid var(--line);padding:10px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;min-height:44px;padding:8px 0}
+details p{margin:6px 0 0}
+.data h3{margin:14px 0 4px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="apphead"><svg class="applogo" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect class="on" x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)"/><rect class="on" x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)"/><rect class="on" x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)"/><path class="plate" d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z"/></svg><h1>TapScorebookの使い方<span class="series-tag">DugoutTools</span></h1></div>
+    <p class="lead">試合中に迷ったプレーを、言葉で探して、スコアブックに書く記号と書く場所をすぐ確かめるガイドです。スコア係になった保護者の方を考えて作っています。</p>
+  </header>
+  <p style="margin:0"><a class="cta" href="./">TapScorebookを開く</a></p>
+
+  <section class="card" aria-labelledby="h-start">
+    <h2 id="h-start">はじめる手順</h2>
+    <ol class="steps">
+      <li><span class="n">1</span><div><b>チームの書き方に合わせる</b><p>右上の「早稲田式」「慶應式」で、チームのスコアブックと同じ方式を選びます。一度選ぶと、次に開いたときも覚えています。分からないときは、チームのスコアブックやほかの記録係の書き方を見てください。</p></div></li>
+      <li><span class="n">2</span><div><b>起きたことを言葉で探す</b><p>「ショートゴロ」「振り逃げ」「そらした」「走った」のように、見たままの言葉で探せます。ひらがなや略語（「ゲッツー」「6-4-3」など）でも出ます。言葉が浮かばないときは、下の「絞り込み」で分類から選べます。</p></div></li>
+      <li><span class="n">3</span><div><b>カードを押して、記号と書く場所を見る</b><p>何が起きたか・具体例・書く記号・書く場所（図）の順に出ます。急いでいるときは「くわしく」を閉じると、記号と書く場所だけになります。</p></div></li>
+    </ol>
+  </section>
+
+  <section class="card" aria-labelledby="h-feat">
+    <h2 id="h-feat">主な機能</h2>
+    <h3>カードの記号</h3>
+    <p>カードのプレー名の右にある小さな文字が、スコアブックに書く記号です（例：E6＝ショートの失策）。記号の数字は守備番号です（1 ピッチャー〜9 ライト）。下の「守備番号」を押すと、位置の図が出ます。</p>
+    <h3>まちがえやすい組の「違い」</h3>
+    <p>内野安打と送球失策のように、まちがえやすい組には、どこで見分けるかを書いています。記録係の判断が入るところは、言い切らずにそう書いています。</p>
+    <h3>お気に入り</h3>
+    <p>カードの☆を押すと、お気に入りに入ります。「絞り込み」でお気に入りだけを出せるので、自分のチームでよく起きるプレーを入れておくと、試合中にすぐ開けます。</p>
+    <h3>カードを送る</h3>
+    <p>開いたカードの「このプレーのリンクを送る」で、プレー名とそのカードのリンクを、LINEなどで送れます。送るのはプレー名とリンクだけです。</p>
+    <h3>関係する言葉</h3>
+    <p>バント・盗塁・ダブルプレーなどのカードからは、BaseballDecode の関係する用語（守り方や走り方）へ進めます。</p>
+  </section>
+
+  <section class="card data" id="data" aria-labelledby="h-data">
+    <h2 id="h-data">データの扱い</h2>
+    <h3>どこで処理するか</h3>
+    <p>探す・絞り込む・カードを開く、はすべてこの端末のブラウザの中で行います。</p>
+    <h3>この端末に保存するもの</h3>
+    <ul>
+      <li>選んだ書き方（早稲田式・慶應式）、「くわしく」を開いておくか、お気に入りのプレーだけを、このブラウザの localStorage に保存します。</li>
+      <li>ブラウザの閲覧データ（サイトデータ）を消すと削除されます。</li>
+      <li>保存できなかったときは、画面でお知らせします。</li>
+    </ul>
+    <h3>外と通信するとき</h3>
+    <ul>
+      <li>ページを開くときに、TapScorebook自身のファイルを、このサイト（yatti3g-byte.github.io）から読み込みます。ほかの配信元からは何も読み込みません。</li>
+      <li>探した言葉やお気に入りを、サーバーに送ることはありません。</li>
+      <li>「このプレーのリンクを送る」を押すと、プレー名とリンクが、選んだアプリ（LINEなど）に渡ります。</li>
+    </ul>
+  </section>
+
+  <section class="card" aria-labelledby="h-faq">
+    <h2 id="h-faq">よくある質問</h2>
+    <details><summary>アプリのインストールや登録は必要ですか？</summary><p>いりません。ブラウザで開くだけで使えます。無料です。</p></details>
+    <details><summary>早稲田式と慶應式、どちらを使えばいいですか？</summary><p>チームのスコアブックに合わせてください。一般に広く使われているのは早稲田式で、プロ野球の公式記録員は慶應式で書きます。迷ったら、ほかの記録係の書き方に合わせてください。</p></details>
+    <details><summary>チームの書き方と、記号が少しちがいます</summary><p>スコアの記号は、流派・連盟・チームで慣例や書き方が少しずつちがいます。ここにあるのは、少年野球で広く使われる代表的な記入例です。チームのルールに合わせて書いてください。</p></details>
+    <details><summary>探しているプレーが見つかりません</summary><p>見たままの別の言葉でも探してみてください（「エラー」「落とした」「そらした」など）。それでもないプレーは、これから足していきます。</p></details>
+    <details><summary>試合の記録をスマホでつけたいです</summary><p>スマホで1球ずつタップして記録するなら、<a href="/TapScore/">TapScore</a> を使ってください。紙のスコアブックの書き方を知らなくても、打率や球数が自動で集計されます。</p></details>
+    <details><summary>インターネットがなくても使えますか？</summary><p>使えません。ページを開くときに通信が必要です。</p></details>
+  </section>
+
+  <section class="card" aria-labelledby="h-note">
+    <h2 id="h-note">noteの記事</h2>
+    <ul><li><a href="https://note.com/hearty_quokka171/n/n455b749e24db" target="_blank" rel="noopener">スコアブック、書けるようになったらいいな。少年野球の記録を少しずつ覚える方法</a></li></ul>
+  </section>
+
+  <div id="dt-series" data-version="1.6"></div>
+</main>
+<script src="/shared/share.v1.js"></script>
+<script src="/shared/series.js" defer></script>
+</body>
+</html>
