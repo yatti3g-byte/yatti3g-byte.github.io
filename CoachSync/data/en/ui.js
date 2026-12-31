@@ -239,7 +239,7 @@ window.CS_UI_EN = {
   'FLOW_KIND.2': 'Whole-team practice (after)',
   'renderFlowDrillInputs.1': 'Activity',
   'renderFlowDrillInputs.2': 'Activity',
-  'renderFlowDrillInputs.3': '({length} / {MAX_PRE_DRILLS})',
+  'renderFlowDrillInputs.3': ' ({length} / {MAX_PRE_DRILLS})',
   'renderTimetable.1': '{sum} / {totalMinutes} min',
   'rotBalanceResult.1': '⚠️ Arm care',
   'rotBalanceResult.2': '{highArmCount} menus with a high throwing load overlap. Because the rotation means throwing back to back, changing one of them to "Hitting" or "Baserunning" protects shoulders and elbows.',

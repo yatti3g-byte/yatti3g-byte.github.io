@@ -59,7 +59,7 @@
       "id": "coachsync",
       "name": "CoachSync",
       "tagline": "同時に進める練習メニューを組み立てる",
-      "url": {"ja": "/CoachSync/"},
+      "url": {"ja": "/CoachSync/", "en": "/CoachSync/en/"},
       "category": "baseball",
       "series": "dugouttools",
       "audience": "指導者",

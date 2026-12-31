@@ -1234,6 +1234,13 @@
       });
     }
     applyStaticStrings();
+    // 言語の切りかえ（その他のメニュー）。公開している、ほかの言語の入口へのリンク。記録は言語ごとに別（使い方ページに書く）
+    (function renderLangLinks() {
+      const box = document.getElementById('menu-langs');
+      if (!box) return;
+      box.innerHTML = CS_LANG_LIST.filter(x => x.live && x.code !== LANG_ENTRY.code).map(x =>
+        `<a class="cs-mi" lang="${escapeHtml(x.code)}" hreflang="${escapeHtml(x.code)}" href="/CoachSync/${escapeHtml(x.segment || '')}"><svg class="cs-hico" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-width="2"/><path stroke-linecap="round" stroke-width="2" d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>${escapeHtml(x.label)}</span></a>`).join('');
+    })();
     // 記号（段階4a）：一覧の区切り・範囲・かっこ・字下げなど。言語ごとに表で持つ
     // 組の名前の長さの上限。日本語は12字のまま、英語・スペイン語は語が長いので24字（「Battery group」が13字）
     const GROUP_NAME_MAX = UI_LANG === 'ja' ? 12 : 24;
@@ -2686,6 +2693,12 @@
   return best;
 }
 
+    // シートの進行表の見出しのメニュー名。日本語は前と同じ10字＋「…」。英語・スペイン語は語が長いので、かっこの前までを24字まで
+    function sheetMenuShort(name) {
+      if (UI_LANG === 'ja') return name.slice(0, 10) + '…';
+      const n = String(name).replace(/\s*\(.*$/, '').trim() || String(name);
+      return n.length > 24 ? n.slice(0, 23).trim() + '…' : n;
+    }
     function openBriefingModal() {
       if (isPos()) { openPosBriefing(); return; }
       const { perMin, slots, rem, remStart, remEnd } = calculateRotations();
@@ -2781,7 +2794,7 @@
               <thead>
                 <tr class="bg-ink text-surface">
                   <th class="border border-line px-2 py-1">${ut('openBriefingModal.15')}</th>
-                  ${appState.stations.map(st => `<th class="border border-line px-2 py-1">${escapeHtml(st.coachName)}${PU.lp}${escapeHtml(st.customDrillName.slice(0, 10))}…${PU.rp}</th>`).join('')}
+                  ${appState.stations.map(st => `<th class="border border-line px-2 py-1">${escapeHtml(st.coachName)}${PU.lp}${escapeHtml(sheetMenuShort(st.customDrillName))}${PU.rp}</th>`).join('')}
                 </tr>
               </thead>
               <tbody>
@@ -2805,7 +2818,7 @@
         ${a4BottomHtml(ut('openBriefingModal.17'), ut('openBriefingModal.18'))}
       `;
 
-      document.getElementById('briefing-modal').classList.remove('hidden');
+      document.getElementById('briefing-modal').classList.remove('hidden');      measureSheetFit();
     }
 
     // A4（ポジション別）：組ごとの進行表（ローテなし）＋ 組ごとのドリルと指導ポイント
@@ -2881,7 +2894,62 @@
         </div>
         <div class="grid grid-cols-1 ${gs.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'} gap-3 mb-3">${cards}</div>
         ${a4BottomHtml(ut('openPosBriefing.20'), ut('openPosBriefing.21'))}`;
-      document.getElementById('briefing-modal').classList.remove('hidden');
+      document.getElementById('briefing-modal').classList.remove('hidden');      measureSheetFit();
+    }
+
+    // 紙に合わせる（paper が fit の言語。決定3）：A4 でも Letter でも1枚に収まるよう、シートを縮める倍率を決める。
+    // 印刷のときの幅（両方の紙に共通する 190mm）で、印刷と同じ文字の大きさのシートを、見えない iframe の中で組んで高さをはかり、
+    // 高さの上限（Letter の 279mm から余白を引いた 259mm）に収まる倍率を --cs-fit-zoom に入れる（app.css の @media print で使う）。
+    // 印刷のボタンは、シートを開いたあとに押すので、開いたときにはかっておく。はかり終わるまでは前の倍率のまま
+    let fitSeq = 0;
+    window.csSheetFitReady = Promise.resolve();
+    function measureSheetFit() {
+      if (LANG_ENTRY.paper !== 'fit') return;
+      const sheet = document.getElementById('briefing-sheet');
+      if (!sheet) return;
+      const seq = ++fitSeq;
+      const links = [...document.querySelectorAll('link[rel="stylesheet"]')].map(l => `<link rel="stylesheet" href="${escapeHtml(l.href)}">`).join('');
+      const f = document.createElement('iframe');
+      f.setAttribute('aria-hidden', 'true');
+      f.tabIndex = -1;
+      f.style.cssText = 'position:absolute;left:-10000px;top:0;width:190mm;height:400px;border:0;visibility:hidden';
+      window.csSheetFitReady = new Promise(resolve => {
+        let done = false;
+        const finish = () => { if (done) return; done = true; f.remove(); resolve(); };
+        // 読みこめないときも、印刷を止めたままにしない（前の倍率のまま）
+        setTimeout(finish, 2000);
+        f.onload = () => {
+          try {
+            const s = f.contentDocument && f.contentDocument.getElementById('briefing-sheet');
+            const max = 259 * 96 / 25.4;
+            // 縮めると1行に入る字が増えて高さがさらに減るので、収まるいちばん大きい倍率を、はかりながら探す
+            const fits = z => { s.style.zoom = String(z); return s.getBoundingClientRect().height <= max; };
+            let z = 1;
+            if (s && !fits(1)) {
+              let lo = 0.3, hi = 1;
+              for (let i = 0; i < 8; i++) { const mid = (lo + hi) / 2; if (fits(mid)) lo = mid; else hi = mid; }
+              z = Math.floor(lo * 1000) / 1000;
+            }
+            if (seq === fitSeq && s) document.documentElement.style.setProperty('--cs-fit-zoom', String(z));
+          } catch (e) { /* はかれないときは前の倍率のまま */ }
+          finish();
+        };
+      });
+      f.srcdoc = `<!DOCTYPE html><html lang="${escapeHtml(UI_LANG)}"><head><meta charset="utf-8">${links}<style>html,body{margin:0;padding:0;background:#fff}#briefing-sheet{border:1.5px solid #1f2a22!important;padding:12px!important;font-size:11px!important;line-height:1.35!important;border-radius:0!important;box-shadow:none!important}</style></head><body>${sheet.outerHTML}</body></html>`;
+      document.body.appendChild(f);
+    }
+    // 印刷のボタン（シートの「印刷・PDF保存」）は、倍率をはかり終わってから印刷する。
+    // シートを開いた直後や、メンバー名の表示を切りかえた直後に押しても、はかり終わるのを待つ（日本語版は前と同じ、すぐ印刷）
+    if (LANG_ENTRY.paper === 'fit') {
+      document.addEventListener('click', e => {
+        const btn = e.target.closest && e.target.closest('#briefing-modal button[onclick="window.print()"]');
+        if (!btn) return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (btn.disabled) return;
+        btn.disabled = true;
+        window.csSheetFitReady.then(() => { btn.disabled = false; window.print(); });
+      }, true);
     }
 
     function closeBriefingModal() {
@@ -3107,13 +3175,13 @@
       }
       return text;
     }
-    // 名前を伏せる。英語・スペイン語は、ラテン文字の語の途中を伏せない（「Sam」で「same」を壊さない）。
+    // 名前を伏せる。英語・スペイン語は、ラテン文字の語の途中を伏せない（「Sam」で「same」を壊さない）。大文字・小文字は区別しない（「sam」「SAM」も伏せる）。
     // 境目はラテン文字と数字だけで見るので、日本語の名前（「山田くん」の「山田」など）は前と同じく伏せる
     function maskName(text, name, rep) {
       if (!MP.word) return text.split(name).join(rep);
       const esc = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const W = '[\\p{Script=Latin}\\p{M}\\p{N}]';
-      return text.replace(new RegExp('(?<!' + W + ')' + esc + '(?!' + W + ')', 'gu'), () => rep);
+      return text.replace(new RegExp('(?<!' + W + ')' + esc + '(?!' + W + ')', 'giu'), () => rep);
     }
     function buildAiQuestion() {
       const v = aiInputs();
