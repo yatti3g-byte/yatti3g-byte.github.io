@@ -249,10 +249,13 @@
 
     function initApp() {
       applyStaticStrings();
-      if (UI_LANG !== 'ja') {
-        // CoachSync と TapScorebook は日本語だけのアプリのため、日本語以外のページでは出さない
+      if (!UI_LANG_ENTRY.coachSync) {
+        // CoachSync の同じ言語の版がない言語では、ドリルを渡すボタンを出さない（langs.js の coachSync）
         document.getElementById('pinned-coachsync-btn').classList.add('hidden');
         document.getElementById('modal-coachsync-btn').classList.add('hidden');
+      }
+      if (UI_LANG !== 'ja') {
+        // TapScorebook は日本語だけのアプリのため、日本語以外のページでは出さない
         document.getElementById('modal-tapscorebook-links').classList.add('hidden');
         const formNoteAnchor = document.querySelector('#modal-formnote-link a');
         if (formNoteAnchor && UI_LANG_ENTRY.formNote) formNoteAnchor.setAttribute('href', UI_LANG_ENTRY.formNote);
@@ -1362,20 +1365,31 @@
       const text = [word.drill.name].concat(Array.isArray(word.drill.steps) ? word.drill.steps : []).join('\n');
       return /送球|スロー|投げ|牽制/.test(text) ? 2 : 1;
     }
+    // CoachSync が受け取るドリル名は60字まで。日本語は前と同じく60字で切る。
+    // ほかの言語は語の途中で切らず、60字に入る最後の空白の前で切って「…」を付ける
+    function coachSyncName(name) {
+      if (UI_LANG === 'ja' || name.length <= 60) return name.slice(0, 60);
+      const cut = name.slice(0, 59);
+      const sp = cut.lastIndexOf(' ');
+      return (sp > 30 ? cut.slice(0, sp) : cut).replace(/[\s,:;]+$/, '') + '…';
+    }
     function coachSyncItem(word) {
+      // 向く組と肩ひじの負担は、言語によらず日本語の語のデータ（役割とドリルの文）から決める。
+      // ほかの言語のページでも同じ語なら同じ値になる（ドリル名・カテゴリ・goal はその言語の文）
+      const base = UI_LANG === 'ja' ? word : (RAW_WORDS.find(w => w.id === word.id && w.drill) || word);
       return {
         id: word.id,
-        name: String(word.drill.name || '').slice(0, 60),
-        cat: CATEGORY_NAMES[word.category] || String(word.category || ''),
+        name: coachSyncName(String(word.drill.name || '')),
+        cat: UI_LANG === 'ja' ? (CATEGORY_NAMES[word.category] || String(word.category || '')) : (CATEGORY_LABELS[word.category] || ''),
         goal: String(word.drill.goal || '').slice(0, 300),
-        fit: coachSyncFit(word),
-        arm: coachSyncArm(word)
+        fit: coachSyncFit(base),
+        arm: coachSyncArm(base)
       };
     }
     function openCoachSyncWithDrills(words) {
-      if (UI_LANG !== 'ja') return;
+      if (!UI_LANG_ENTRY.coachSync) return;
       const data = { v: 1, items: words.slice(0, 6).map(coachSyncItem) };
-      location.href = '/CoachSync/#bd=' + encodeURIComponent(JSON.stringify(data));
+      location.href = UI_LANG_ENTRY.coachSync + '#bd=' + encodeURIComponent(JSON.stringify(data));
     }
     function sendDrillToCoachSync() {
       const word = WORDS_DATA.find(w => w.id === state.currentModalWordId);

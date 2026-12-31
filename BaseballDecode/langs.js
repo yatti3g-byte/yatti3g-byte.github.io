@@ -2,6 +2,7 @@
 // 新しい言語を足すときは、この一覧に1行足し、data/<言語>/ に
 // terms.js・ui.js・diagram-labels.js を置き、<言語>/ に入口ページ
 // （index.html・help.html）を作ります。手順は README の「新しい言語を足すとき」。
+// coachSync：ドリルを渡す CoachSync の同じ言語の版。ない言語（まだ出していない言語）では、渡すボタンを出さない。
 // 日本語は元の言語のため、画面の文言は app.js、図の言葉は diagrams.js にあります。
 window.BD_LANGS = [
   {
@@ -12,6 +13,7 @@ window.BD_LANGS = [
     help: 'help.html',
     storagePrefix: 'baseballdecode-',
     formNote: '/form-note/',
+    coachSync: '/CoachSync/',
     files: { terms: 'data/terms-*.js', ui: null, diagramLabels: null },
     globals: { terms: 'BD_TERMS', ui: null, diagramLabels: null }
   },
@@ -23,6 +25,7 @@ window.BD_LANGS = [
     help: 'en/help.html',
     storagePrefix: 'baseballdecode-en-',
     formNote: '/form-note-en/',
+    coachSync: '/CoachSync/en/',
     files: { terms: 'data/en/terms.js', ui: 'data/en/ui.js', diagramLabels: 'data/en/diagram-labels.js' },
     globals: { terms: 'BD_TERMS_EN', ui: 'BD_UI_STRINGS_EN', diagramLabels: 'BD_DIAGRAM_LABELS_EN' }
   },
