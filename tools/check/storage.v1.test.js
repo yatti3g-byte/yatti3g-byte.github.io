@@ -139,7 +139,8 @@ test("message provides Japanese, English, and Spanish text", function () {
 
 test("TapScorebook keeps working without the shared storage module", function () {
   const __filename = fileURLToPath(import.meta.url);
-  const html = fs.readFileSync(path.join(path.dirname(__filename), "..", "..", "TapScorebook", "index.html"), "utf8");
+  // 本体のページと、そこから分けたプログラム（app.js）を合わせて見る
+  const html = ["index.html", "app.js"].map(f => fs.readFileSync(path.join(path.dirname(__filename), "..", "..", "TapScorebook", f), "utf8")).join("\n");
   assert.match(html, /if \(window\.DTStorage && typeof window\.DTStorage\.scope === "function"\)/);
   assert.match(html, /storageUnavailable = true/);
   assert.match(html, /この端末では設定を保存できません。/);

@@ -257,7 +257,8 @@ test("message provides Japanese, English, and Spanish text", function () {
 
 test("TapScorebook and ShotFind load share.v1.js and keep their fallback code", function () {
   const root = path.join(__dirname, "..", "..");
-  const tapScorebook = fs.readFileSync(path.join(root, "TapScorebook", "index.html"), "utf8");
+  // 本体のページと、そこから分けたプログラム（app.js）を合わせて見る
+  const tapScorebook = ["index.html", "app.js"].map(f => fs.readFileSync(path.join(root, "TapScorebook", f), "utf8")).join("\n");
   assert.match(tapScorebook, /<script src="\/shared\/share\.v1\.js"><\/script>/);
   assert.match(tapScorebook, /window\.DTShare\.share\(\{ title: play\.title, url: url \}\)/);
   assert.match(tapScorebook, /window\.DTShare\.copy\(all, \{ fallbackElement: box \}\)/);
