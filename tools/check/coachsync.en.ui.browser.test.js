@@ -6,6 +6,7 @@
 // - 表にない文を使った記録（CS_UI_MISSING_STRINGS・CS_TEXT_MISSING）が0件
 // - 肩・ひじの文（DUGOUTTOOLS.md §7 の英語の形）が、AI相談の画面と質問文にある
 // - 共有の文の最後の行が「(Recorded with CoachSync · DugoutTools)」
+// - AI相談の質問文に、英語で答える指示がある（I18N.md）
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { chromium } from "playwright";
@@ -133,6 +134,7 @@ test("CoachSync の英語の画面の文", { timeout: 5 * 60 * 1000 }, async () 
       check(tag, s);
       assert.ok(s.includes("shoulder or elbow pain or discomfort"), tag + "：肩・ひじの文");
       assert.match(s, /Age group: Ages 9–12/, tag + "：年齢");
+      assert.match(s, /Answer in English/, tag + "：答える言葉の指示");
     }
     // 組の名前は日本語版の12字で切らない（「Battery group」は13字）
     assert.match(out.ais.find(([tag]) => tag === "defense/position")[1], /\[Battery group\] Coach:/);

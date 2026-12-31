@@ -585,7 +585,7 @@ window.CS_UI_EN = {
   'buildAiQuestion.16': '4. Are there safety concerns about the practice areas or how players move between them?',
   'buildAiQuestion.17': '5. Are the theme, each menu, the coaching points and the calls consistent with each other?',
   'buildAiQuestion.18': '6. If anything should be improved, what should change and how?',
-  'buildAiQuestion.19': '[How to answer] Good points / problems (most important first) / specific improvements / an example of the revised practice plan',
+  'buildAiQuestion.19': '[How to answer] Good points / problems (most important first) / specific improvements / an example of the revised practice plan. Answer in English',
   'buildAiQuestion.20': '- Keep the revised example within these limits: layout (rotation, by position or by level), 2 to 4 groups, times in minutes, drills chosen from [Drills you can use] below',
   'buildAiQuestion.21': '- Avoid pointing out problems without a reason. If information is missing, don\'t guess; list it as something to confirm',
   'buildAiQuestion.22': '- On safety, you can\'t see the site, so don\'t state that there is no danger. This app only checks whether areas overlap; it does not check for batted or thrown balls crossing because of direction or distance',

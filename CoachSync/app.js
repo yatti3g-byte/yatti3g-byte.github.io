@@ -572,7 +572,7 @@
     const MEMBER_PARSE = {
       ja: { groupHead: /^[A-Za-zＡ-Ｚ0-9０-９一-龠ぁ-んァ-ヶー]{0,8}[班組級]$/, groupWord: /[班組級]$/, countOnly: /^[0-9０-９]+名?$/, coachTitle: /\s*(コーチ|監督|さん|先生)$/ },
       en: { groupHead: /^(?:(?:group|team|squad|level|station)\s*[A-Za-z0-9]{0,3}|[A-Za-z0-9-]{1,12}\s+(?:group|team|squad|level))$/i, groupWord: /\b(?:group|team|squad|level|station)\b/i, countOnly: /^[0-9]+(?:\s*(?:players?|kids?))?$/i, word: true, coachTitle: /^(?:coach|mr\.?|ms\.?|mrs\.?)\s+|\s+coach$/i },
-      es: { groupHead: /^(?:(?:grupo|equipo|nivel|estación)\s*[A-Za-z0-9]{0,3}|(?:grupo|equipo|nivel)\s+[A-Za-zÁÉÍÓÚáéíóúñ0-9-]{1,12})$/i, groupWord: /\b(?:grupo|equipo|nivel|estación)\b/i, countOnly: /^[0-9]+(?:\s*(?:jugador(?:es|as?)?|niñ[oa]s?))?$/i, word: true, coachTitle: /^(?:coach|entrenador(?:a)?|profe(?:sor(?:a)?)?|sr\.?|sra\.?)\s+|\s+coach$/i }
+      es: { groupHead: /^(?:(?:grupo|equipo|nivel|estación)\s*[A-Za-z0-9]{0,3}|(?:grupo|equipo|nivel)\s+[A-Za-zÁÉÍÓÚáéíóúñ0-9-]{1,12})$/i, groupWord: /\b(?:grupo|equipo|nivel|estación)\b/i, countOnly: /^[0-9]+(?:\s*(?:jugador(?:es|as?)?|niñ[oa]s?|integrantes?))?$/i, word: true, coachTitle: /^(?:coach|entrenador(?:a)?|profe(?:sor(?:a)?)?|sr\.?|sra\.?)\s+|\s+coach$/i }
     };
     const MP = MEMBER_PARSE[LANG_ENTRY.parse] || MEMBER_PARSE.ja;
     // 保存日時の表示（その言語の形）
@@ -2033,10 +2033,10 @@
     }
 
     // ミニグラウンド配置図＆安全チェック描画
-    // 配置図の丸の中のコーチ名。日本語は前と同じ6字。英語・スペイン語は「Coach」などの呼び名を外して8字（「Coach Miller」→「Miller」）
+    // 配置図の丸の中のコーチ名。日本語は前と同じ6字。英語・スペイン語は「Coach」などの呼び名を外して10字（「Coach Miller」→「Miller」、「Coach Rodríguez」→「Rodríguez」）
     function mapCoachLabel(name) {
       if (UI_LANG === 'ja') return name.slice(0, 6);
-      return (name.replace(MP.coachTitle, '').trim() || name).slice(0, 8);
+      return (name.replace(MP.coachTitle, '').trim() || name).slice(0, 10);
     }
     function renderFieldMap() {
       const markersGroup = document.getElementById('field-markers');
