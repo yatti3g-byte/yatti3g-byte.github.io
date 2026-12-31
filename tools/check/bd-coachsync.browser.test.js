@@ -691,6 +691,31 @@ test("BD English sends drills to CoachSync English with the same fit and arm as 
   } finally { await browser.close(); server.close(); }
 });
 
+// f. langs.js が読めないとき：app.js の予備の一覧でも、日本語版・英語版はボタンを出し、同じ言語の CoachSync へ渡す
+test("BD CoachSync button works with the fallback language list when langs.js fails", async function () {
+  const server = await startServer(ROOT);
+  const origin = "http://127.0.0.1:" + server.address().port;
+  const browser = await chromium.launch();
+  try {
+    for (const [path, dest] of [["/BaseballDecode/", "/CoachSync/"], ["/BaseballDecode/en/", "/CoachSync/en/"]]) {
+      const { context } = await openContext(browser, { origin });
+      await context.route(/\/BaseballDecode\/langs\.js$/, route => route.abort());
+      const page = await context.newPage();
+      try {
+        await page.goto(origin + path + "#fld-007");
+        await page.waitForTimeout(300);
+        assert.equal(await page.evaluate(() => Array.isArray(window.BD_LANGS)), false, path + "：langs.js が止まっていない");
+        assert.equal(await page.locator("#modal-coachsync-btn").isVisible(), true, path + "：ボタンが出ていません");
+        assert.equal(await page.evaluate(() => document.getElementById("pinned-coachsync-btn").classList.contains("hidden")), false, path + "：見返すカードのボタンが出ていません");
+        await page.locator("#modal-coachsync-btn").scrollIntoViewIfNeeded();
+        await page.locator("#modal-coachsync-btn").click();
+        await page.waitForURL(u => new URL(u).pathname === dest);
+        assert.equal(new URL(page.url()).pathname, dest, path + "：送り先");
+      } finally { await context.close(); }
+    }
+  } finally { await browser.close(); server.close(); }
+});
+
 // d. 今までの保存データとサンプル6つが、読みこんだ結果変わらない
 // （main と並べた比較は手元で実施。ここでは代表例の期待値を固定して守る）
 test("existing saved plans and samples load unchanged", async function () {

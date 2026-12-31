@@ -6,8 +6,8 @@
     const BD_LANGS = (Array.isArray(window.BD_LANGS) && window.BD_LANGS.length)
       ? window.BD_LANGS
       : [
-        { code: 'ja', label: '日本語', segment: '', storagePrefix: 'baseballdecode-', formNote: '/form-note/', globals: {} },
-        { code: 'en', label: 'English', segment: 'en/', storagePrefix: 'baseballdecode-en-', formNote: '/form-note-en/', globals: { terms: 'BD_TERMS_EN', ui: 'BD_UI_STRINGS_EN', diagramLabels: 'BD_DIAGRAM_LABELS_EN' } }
+        { code: 'ja', label: '日本語', segment: '', storagePrefix: 'baseballdecode-', formNote: '/form-note/', coachSync: '/CoachSync/', globals: {} },
+        { code: 'en', label: 'English', segment: 'en/', storagePrefix: 'baseballdecode-en-', formNote: '/form-note-en/', coachSync: '/CoachSync/en/', globals: { terms: 'BD_TERMS_EN', ui: 'BD_UI_STRINGS_EN', diagramLabels: 'BD_DIAGRAM_LABELS_EN' } }
       ];
     const UI_LANG_ENTRY = BD_LANGS.find(lang =>
       lang.code === String(document.documentElement.lang || 'ja').slice(0, 2))
