@@ -173,6 +173,8 @@ button,select,input:not([type="checkbox"]):not([type="radio"]){min-height:44px}
 .cs-mi-line,.cs-mi-line:hover{background:#06c755;color:#fff}
 .cs-mi-line .cs-hico{color:#fff}
 @media (max-width:359px){.cs-head-row2{gap:6px}.cs-hbtn{font-size:13px;padding:0 6px;gap:3px}.cs-hsave{padding:0 12px}}
+/* スペイン語はボタンの語が長いので、せまい画面（320px など）では2段目のボタンの絵を外して横にはみ出さないようにする */
+@media (max-width:359px){html[lang="es"] .cs-head-row2 .cs-hico{display:none}}
 @media (min-width:640px){
   .cs-head-in{padding:8px 16px 10px;gap:8px}
   .cs-logo{width:40px;height:40px}

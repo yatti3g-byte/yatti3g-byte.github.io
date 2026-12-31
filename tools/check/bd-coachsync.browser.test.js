@@ -623,9 +623,8 @@ test("BD fit and arm are sent from BaseballDecode and used by CoachSync", async 
   } finally { await browser.close(); server.close(); }
 });
 
-// e. 英語版：BaseballDecode の英語版から CoachSync の英語版へ渡す。
-//    向く組と負担は日本語版と同じ値（言語によらず日本語の語のデータから決める）。名前・カテゴリ・goal は英語。
-//    スペイン語版は CoachSync のスペイン語版がまだないので、ボタンを出さない
+// e. 英語版・スペイン語版：BaseballDecode のその言語版から、同じ言語の CoachSync へ渡す。
+//    向く組と負担は日本語版と同じ値（言語によらず日本語の語のデータから決める）。名前・カテゴリ・goal はその言語
 test("BD English sends drills to CoachSync English with the same fit and arm as Japanese", async function () {
   const server = await startServer(ROOT);
   const origin = "http://127.0.0.1:" + server.address().port;
@@ -651,9 +650,19 @@ test("BD English sends drills to CoachSync English with the same fit and arm as 
     const es = await collect("/BaseballDecode/es/");
     assert.equal(ja.hidden, false);
     assert.equal(en.hidden, false, "英語版にボタンが出ていません");
-    assert.equal(es.hidden, true, "スペイン語版にボタンが出ています（CoachSync のスペイン語版はまだない）");
+    assert.equal(es.hidden, false, "スペイン語版にボタンが出ていません");
+    for (const [name, L] of [["英語版", en], ["スペイン語版", es]]) {
+      for (const id of Object.keys(L.items)) {
+        assert.ok(ja.items[id], name + " " + id + "：日本語版にない");
+        assert.equal(L.items[id].fit, ja.items[id].fit, name + " " + id + "：向く組が日本語版とちがう");
+        assert.equal(L.items[id].arm, ja.items[id].arm, name + " " + id + "：負担が日本語版とちがう");
+        assert.doesNotMatch(L.items[id].name + L.items[id].cat + L.items[id].goal, /[\u3040-\u30ff\u3400-\u9fff]/, name + " " + id + "：日本語の字");
+        assert.ok(L.items[id].name.length <= 60 && L.items[id].goal.length <= 300, name + " " + id + "：長さ");
+      }
+    }
     const ids = Object.keys(en.items);
     assert.ok(ids.length >= 50, "英語版のドリル：" + ids.length);
+    assert.equal(Object.keys(es.items).length, ids.length, "スペイン語版のドリルの数");
     assert.equal(en.items["tac-005"].name, "Pitcher, first baseman, second baseman: pickoff sign and…");
     for (const id of ids) {
       assert.ok(ja.items[id], id + "：日本語版にない");
@@ -686,6 +695,35 @@ test("BD English sends drills to CoachSync English with the same fit and arm as 
       assert.equal(e.category, en.items["fld-007"].cat);
       assert.equal(await page.evaluate(() => bdSkippedNoCode), 0, "コードのないドリルとして捨てられた");
       assert.equal(await page.evaluate(() => localStorage.getItem("coachsync_saved_plans_v1")), null, "日本語版の保存に触れない");
+      assert.deepEqual(errors, []);
+    } finally { await context.close(); }
+  } finally { await browser.close(); server.close(); }
+});
+
+// e2. スペイン語版のカード詳細のボタンから、CoachSync のスペイン語版へ渡す
+test("BD Spanish sends drills to CoachSync Spanish", async function () {
+  const server = await startServer(ROOT);
+  const origin = "http://127.0.0.1:" + server.address().port;
+  const browser = await chromium.launch();
+  try {
+    const { context, errors } = await openContext(browser, { origin });
+    const page = await context.newPage();
+    try {
+      await page.goto(origin + "/BaseballDecode/es/#fld-007");
+      await page.waitForTimeout(300);
+      const name = await page.evaluate(() => coachSyncItem(WORDS_DATA.find(w => w.id === "fld-007")).name);
+      await page.locator("#modal-coachsync-btn").scrollIntoViewIfNeeded();
+      await page.locator("#modal-coachsync-btn").click();
+      await page.waitForURL("**/CoachSync/es/**");
+      await page.waitForTimeout(300);
+      assert.ok((await page.locator("#bd-list").innerText()).includes(name), "確認画面にスペイン語のドリル名がありません");
+      await page.locator("#bd-ok").click();
+      await page.waitForTimeout(200);
+      const st = await state(page);
+      const e = st.posGroups[0].drills.find(x => x.termId === "fld-007");
+      assert.ok(e, "バッテリー組に入っていません");
+      assert.equal(e.armLoad, 2);
+      assert.equal(await page.evaluate(() => bdSkippedNoCode), 0, "コードのないドリルとして捨てられた");
       assert.deepEqual(errors, []);
     } finally { await context.close(); }
   } finally { await browser.close(); server.close(); }
