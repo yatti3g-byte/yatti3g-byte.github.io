@@ -89,8 +89,9 @@ test("CoachSync の英語のドリル図鑑と見本の文", { timeout: 3 * 60 *
       assert.ok(s.counts.every(c => !JP.test(c) || /\d/.test(c)), id + "：人数が読める " + JSON.stringify(s.counts));
       assert.ok(s.names.members.length >= 8, id + "：メンバーの名前が読める " + JSON.stringify(s.names.members));
       for (const n of [...s.names.members, ...s.names.coaches, ...s.names.coaches.map(c => c.replace(/^Coach\s+/, ""))]) {
-        assert.match(s.plain, new RegExp("\\b" + n + "\\b"), `${id}：伏せないときは ${n} が出る`);
-        assert.doesNotMatch(s.masked, new RegExp("\\b" + n + "\\b"), `${id}：伏せると ${n} が出ない`);
+        const re = new RegExp("(?<![\\p{L}\\p{N}])" + n + "(?![\\p{L}\\p{N}])", "u");
+        assert.match(s.plain, re, `${id}：伏せないときは ${n} が出る`);
+        assert.doesNotMatch(s.masked, re, `${id}：伏せると ${n} が出ない`);
       }
       // 見出し（Group A など）は残る
       assert.match(s.masked, /Group A|Battery group/, id + "：班の見出しは残る");
