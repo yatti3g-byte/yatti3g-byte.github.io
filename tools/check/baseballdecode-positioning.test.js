@@ -18,7 +18,8 @@ require(path.join(DATA, "positioning.js"));
 const TERMS = new Set(globalThis.BD_TERMS.map(t => t.id));
 const { shapes, rows } = globalThis.BD_POSITIONING;
 
-const PUBLISHED = ["pp-001", "pp-002", "pp-003", "pp-004", "pp-005", "pp-006", "pp-007", "pp-008", "pp-009"];
+const PUBLISHED = ["pp-001", "pp-002", "pp-003", "pp-004", "pp-005", "pp-006", "pp-007", "pp-008", "pp-009",
+  "pp-010", "pp-011", "pp-012", "pp-013", "pp-014", "pp-015", "pp-016", "pp-017", "pp-018"];
 const key = r => [...r.runners].sort().join(",");
 
 test("公開した行の id が消えていない・重なっていない", () => {
