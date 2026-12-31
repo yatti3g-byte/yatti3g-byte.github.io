@@ -174,7 +174,9 @@ test("BaseballDecode translated pages show their translated terms", async functi
             diagramProblems,
             coachSyncHidden: document.getElementById("pinned-coachsync-btn").classList.contains("hidden")
               && document.getElementById("modal-coachsync-btn").classList.contains("hidden"),
-            tapScorebookHidden: document.getElementById("modal-tapscorebook-links").classList.contains("hidden"),
+            tapScorebookHidden: document.getElementById("modal-tapscorebook-links").classList.contains("hidden")
+              // TapScorebook へのリンクを持つ語（run-008）を開いても出ない
+              && (openDetailModal("run-008"), document.getElementById("modal-tapscorebook-links").classList.contains("hidden")),
             formNoteHref: document.querySelector("#modal-formnote-link a").getAttribute("href"),
             pitchCountHrefs: [...document.querySelectorAll('a[data-i18n="common.pitchCountLink"]')].map((a) => a.getAttribute("href")),
             pitchCountText: document.getElementById("modal-pitchcount-link").textContent,

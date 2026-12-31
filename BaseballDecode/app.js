@@ -1144,7 +1144,8 @@
       const showSafety = word.category === 'pit' && word.layer !== 'L2';
       document.getElementById('modal-safety').classList.toggle('hidden', !showSafety);
       document.getElementById('modal-pitchcount-link').classList.toggle('hidden', !showSafety);
-      const tsbIds = (word.links && Array.isArray(word.links.tapscorebook)) ? word.links.tapscorebook : [];
+      // TapScorebook は日本語だけのアプリなので、日本語以外のページではリンクを出さない
+      const tsbIds = (UI_LANG === 'ja' && word.links && Array.isArray(word.links.tapscorebook)) ? word.links.tapscorebook : [];
       const tsbEl = document.getElementById('modal-tapscorebook-links');
       tsbEl.innerHTML = tsbIds.length
         ? t('modal.tapScorebookPrefix') + tsbIds.map(id => `<a href="/TapScorebook/#${id}">${TAP_SCOREBOOK_PLAY_NAMES[id] || id}</a>`).join('')
