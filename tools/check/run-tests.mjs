@@ -14,6 +14,7 @@ const UNIT = [
   "qr.v1.test.js",
   "apps.test.js",
   "playread.test.js",
+  "baseballdecode-positioning.test.js",
   "run-tests.test.js"
 ];
 
@@ -58,6 +59,7 @@ const BROWSER = {
   "pitchcount.rules.browser.test.js": 5,
   "storage-migration.browser.test.js": 5,
   "baseballdecode-counters.browser.test.js": 3,
+  "baseballdecode-positioning.browser.test.js": 4,
   "baseballdecode.browser.test.js": 2,
   "tapscore.lang.browser.test.js": 2,
   "baseballdecode-split.browser.test.js": 2,

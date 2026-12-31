@@ -1138,6 +1138,7 @@
 
       document.getElementById('modal-why').innerHTML = word.why.map(line => `<p>${line}</p>`).join('');
       document.getElementById('modal-misconception').textContent = word.misconception;
+      renderPositioning(word.id);
       const showSafety = word.category === 'pit' && word.layer !== 'L2';
       document.getElementById('modal-safety').classList.toggle('hidden', !showSafety);
       document.getElementById('modal-pitchcount-link').classList.toggle('hidden', !showSafety);
@@ -1179,6 +1180,57 @@
       modal.scrollTop = 0;
       document.body.style.overflow = 'hidden';
       document.getElementById('detail-close-btn').focus();
+    }
+
+    // 判断の表（data/positioning.js）のうち、この語を根拠にしている行を「条件ごとの立ち位置」として出す。
+    // 表は日本語だけなので、ほかの言語・表が読めないときは欄を出さない（DUGOUTTOOLS.md §13）
+    const PP_BASES = { B1: '一塁', B2: '二塁', B3: '三塁' };
+    function positioningCondition(row) {
+      const runners = row.runners.length ? '走者 ' + row.runners.map(b => PP_BASES[b] || b).join('・') : '走者なし';
+      const outs = row.outs.length === 3 ? '' : row.outs.join('・') + 'アウト';
+      const late = row.late === null ? '' : (row.late ? '終盤で同点・1点差' : '序盤・点差あり');
+      return [runners, outs, late].filter(Boolean).join('／');
+    }
+    function renderPositioning(wordId) {
+      let section = document.getElementById('modal-positioning-section');
+      const table = window.BD_POSITIONING;
+      const rows = (UI_LANG === 'ja' && table && Array.isArray(table.rows))
+        ? table.rows.filter(r => Array.isArray(r.terms) && r.terms.includes(wordId))
+        : [];
+      if (!rows.length) {
+        if (section) section.classList.add('hidden');
+        return;
+      }
+      if (!section) {
+        const anchorSection = document.getElementById('modal-why').closest('section');
+        section = document.createElement('section');
+        section.id = 'modal-positioning-section';
+        section.className = 'bd-pp';
+        anchorSection.after(section);
+      }
+      section.classList.remove('hidden');
+      section.textContent = '';
+      const h = document.createElement('h3');
+      h.textContent = '条件ごとの立ち位置（打つ前）';
+      const lead = document.createElement('p');
+      lead.className = 'bd-pp-lead';
+      lead.textContent = 'この用語を根拠にした、立ち位置の判断の表です。打者の強さやチームの決まりで変わるときは、チームの決まりを優先してください。';
+      section.append(h, lead);
+      for (const row of rows) {
+        const d = document.createElement('details');
+        const sum = document.createElement('summary');
+        const cond = document.createElement('span');
+        cond.className = 'bd-pp-cond';
+        cond.textContent = positioningCondition(row);
+        const name = document.createElement('b');
+        name.textContent = row.name;
+        sum.append(cond, name);
+        const shape = document.createElement('p');
+        shape.className = 'bd-pp-shape';
+        shape.textContent = `内野：${table.shapes.inf[row.inf]}　外野：${table.shapes.of[row.of]}　#${row.id.toUpperCase()}`;
+        d.append(sum, shape, ...row.why.map(line => { const p = document.createElement('p'); p.textContent = line; return p; }));
+        section.append(d);
+      }
     }
 
     function updateModalActionButtons(wordId) {
