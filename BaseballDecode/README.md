@@ -13,6 +13,7 @@
 - `app.js`：日本語の画面の文言の対応表、状態、絞り込み、描画、詳細、共有などのプログラム（`index.html` から読みこみます。言語は入口ページの `<html lang>` で決まります）
 - `lang-switch.js`：ヘッダー右上の言語の切りかえ（全言語のページ共通。`langs.js` の一覧から作ります）
 - `data/terms-*.js`：用語データ（部門ごと。日本語）
+- `data/positioning.js`：判断の表「条件ごとの立ち位置（打つ前）」（`window.BD_POSITIONING`）。走者・アウトの数・試合の状況から、内野と外野の立ち位置と理由を引きます。シリーズで1か所だけに持ち、PlayRead もこのファイルを読みます。行の `terms` にある語のカードに出ます。行の id（`pp-001` など）は公開したら変えない・消さない。同じ条件に当てはまる行は1つだけにします（`tools/check/baseballdecode-positioning.test.js` が確かめます）。まだ訳していないので、日本語の入口ページだけが読みこみます。根拠の語の説明を直したときは、この表の理由の文も食いちがわないか確かめます
 - `data/en/terms.js`・`data/es/terms.js`：英語・スペイン語の訳（`window.BD_TERMS_EN`・`window.BD_TERMS_ES`。id ごとに、訳した項目だけを置きます。id・部門・役割・layer・図の種類・added は日本語のデータを使い、訳がある語だけがその言語版に出ます）
 - `data/en/ui.js`・`data/es/ui.js`：英語・スペイン語の画面の文言（key は日本語版とそろえます）
 - `data/en/diagram-labels.js`・`data/es/diagram-labels.js`：英語・スペイン語の図の中の言葉（key は日本語版とそろえます）
