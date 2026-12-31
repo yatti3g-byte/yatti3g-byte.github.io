@@ -50,7 +50,7 @@ const BROWSER = {
   "series-links.browser.test.js": 9,
   "tapscore.es.browser.test.js": 8,
   "baseballdecode-search.browser.test.js": 7,
-  "playread.browser.test.js": 7,
+  "playread.browser.test.js": 50,
   "baseballdecode-history.browser.test.js": 6,
   "pitchcount.lang.browser.test.js": 6,
   "tokens.browser.test.js": 6,
