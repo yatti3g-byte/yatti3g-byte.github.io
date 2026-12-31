@@ -523,6 +523,14 @@
         document.getElementById("modalBdLinks").innerHTML = bdLinks.map(function (link) {
           return '<a href="/BaseballDecode/#' + link[0] + '">' + esc(link[1]) + "</a>";
         }).join("");
+        // PlayRead の場面のうち、このプレーの書き方を案内している場面（PlayRead の data/scenes.js の tsb から引く。読めないときは出さない）
+        const prScenes = window.PR_DATA && Array.isArray(window.PR_DATA.scenes)
+          ? window.PR_DATA.scenes.filter(function (s) { return Array.isArray(s.tsb) && s.tsb.indexOf(play.id) !== -1; })
+          : [];
+        document.getElementById("modalPlayReadBox").hidden = !prScenes.length;
+        document.getElementById("modalPlayReadLinks").innerHTML = prScenes.map(function (s) {
+          return '<a href="/PlayRead/#coach/' + s.id + '">' + esc(s.title) + "</a>";
+        }).join("");
 
         // 何が起きたか → 具体例
         modalWhatHappenedEl.textContent = play.plainSummary || play.title;

@@ -163,8 +163,11 @@
     h += '<p class="muted">確認した日：' + D.checked + '。答えは、よく教えられる形の一例です。チームの決まりがちがうときは、チームの決まりを優先してください。' + (s.rule ? '日本の大会では、公認野球規則と大会のルールにしたがってください。' : '') + '</p>';
     return '<details><summary>根拠とルール</summary><div>' + h + '</div></details>';
   }
+  function scoreLinks(s) {
+    return s.tsb && s.tsb.length ? '<p class="links">スコアにどう書く？：' + s.tsb.map(function (id) { return '<a href="/TapScorebook/#' + id + '">TapScorebook「' + esc(D.tsb[id] || id) + '」</a>'; }).join('、') + '</p>' : '';
+  }
   function practice(s) {
-    var h = s.terms.length ? '<p class="links">練習するなら：' + termLinks(s.terms) + '（カードの「練習メニューに入れる」から CoachSync へ）</p>' : '';
+    var h = scoreLinks(s) + (s.terms.length ? '<p class="links">練習するなら：' + termLinks(s.terms) + '（カードの「練習メニューに入れる」から CoachSync へ）</p>' : '');
     if (s.cat === 'pit') h += '<p class="msg">肩やひじに痛み・違和感がある選手は、投げさせないでください。球数が上限に近いときも、無理に投げさせません。</p><p class="links"><a href="/PitchCount/">投球数を記録する（PitchCount）</a></p>';
     return h;
   }

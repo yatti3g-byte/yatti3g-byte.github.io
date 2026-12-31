@@ -72,6 +72,26 @@ test("よく使う言葉で探せる", async () => {
   await close();
 });
 
+test("PlayRead の場面へつながる（場面のデータが読めないときは出さない）", async () => {
+  {
+    const { page, errors, close } = await open({ hash: "#rundown-out" });
+    await page.locator("#modalBackdrop.open").waitFor();
+    assert.equal(await page.locator('#modalPlayReadLinks a[href="/PlayRead/#coach/run-004"]').count(), 1);
+    await page.goto(url + "#position-swap");
+    await page.locator("#modalBackdrop.open").waitFor();
+    assert.equal(await page.locator("#modalPlayReadBox").isHidden(), true);
+    assert.deepEqual(errors, []);
+    await close();
+  }
+  {
+    const { page, close } = await open({ block: "**/PlayRead/data/scenes.js", hash: "#double-play" });
+    await page.locator("#modalBackdrop.open").waitFor();
+    assert.equal(await page.locator("#modalPlayReadBox").isHidden(), true);
+    assert.ok(await page.locator("#modalTitle").innerText());
+    await close();
+  }
+});
+
 test("shared の部品がなくても動く", async () => {
   const { page, close } = await open({ block: "**/shared/*.js", hash: "#wp-vs-pb" });
   await page.locator("#modalBackdrop.open").waitFor();

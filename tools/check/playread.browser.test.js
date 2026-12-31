@@ -136,6 +136,11 @@ test("開き直しても記録が残り、確かめてから消せる", async ()
   await page.click('[data-act="erase-yes"]');
   assert.equal(await saved(page), null);
   assert.match(await page.locator("#notice").innerText(), /消しました/);
+  // 答えのあとに、スコアの書き方（TapScorebook）へのリンク
+  await page.goto(url + "#def-001");
+  await page.click('[data-pos="SS"]');
+  await page.click('[data-choice="double"]');
+  assert.equal(await page.locator('a[href="/TapScorebook/#double-play"]').count(), 1);
   await close();
 });
 
