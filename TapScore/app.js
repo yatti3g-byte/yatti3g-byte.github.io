@@ -484,7 +484,11 @@ const UI_STRINGS={
     'edit.save':'訂正を保存','edit.insertHere':'この記録の前に、記録を追加する','edit.delete':'この記録を削除',
     'edit.kdBad':'この場面では振り逃げにできません。一塁が空いているか、2アウトのときだけです',
     'edit.sacBad':'この場面では犠打にできません。犠打は、0・1アウトで走者がいるときだけです。ほかの結果を選んでください',
-    'edit.sacLead':'先の走者がアウトになって打者が出塁したときは、犠打になりません。「野選」を選んでください（打数に入ります）','edit.saved':'訂正しました。後ろの記録も計算し直しました',
+    'edit.sacLead':'先の走者がアウトになって打者が出塁したときは、犠打になりません。「野選」を選んでください（打数に入ります）',
+    'edit.sacDP':'打者も走者もアウトになったときは、犠打になりません。「併殺打」を選んでください',
+    'edit.sacNone':'走者が1人も進んでいないときは、犠打になりません。走者の行き先を直すか、「ゴロ」などを選んでください',
+    'edit.sfBad':'この場面では犠牲フライにできません。犠牲フライは、0・1アウトで三塁に走者がいるときだけです。ほかの結果を選んでください',
+    'edit.sfShape':'犠牲フライは、打者がアウトで、三塁走者が生還したときだけです。行き先を直すか、ほかの結果を選んでください','edit.saved':'訂正しました。後ろの記録も計算し直しました',
     'edit.insertStart':'この時点の状況から記録してください。終わったら「追加を終える」','edit.deleted':'記録を削除しました','edit.undone':'訂正を取り消しました',
     'ins.done':'{n}件を途中に追加しました。後ろの記録も計算し直しました','ins.cancel':'途中への追加をやめました',
     // 打球のあとの知らせ
@@ -2056,8 +2060,16 @@ function kdOk(S){return !S.bases[1]||S.outs===2;}
 function kdEditBad(d){return !!d&&d.e.t==='pa'&&d.e.k==='KD'&&!kdOk(d.pre);}
 // 犠打は0・1アウトで走者がいるときだけ（規則9.08(a)）。先の走者がアウトで打者が出塁したら犠打ではなく野選（9.08(c)）。全員セーフの犠打（9.08(b)）は残す
 function sacOk(P){return P.outs<2&&[1,2,3].some(k=>P.bases[k]);}
-function sacEditWhy(d){if(!d||d.e.t!=='bip'||d.e.res!=='SAC')return '';if(!sacOk(d.pre))return 'edit.sacBad';
-  return (d.e.b|0)>=1&&d.e.r&&Object.keys(d.e.r).some(k=>d.pre.bases[k]&&d.e.r[k]===0)?'edit.sacLead':'';}
+// 犠打として残せるのは、走者がだれもアウトにならず、1人以上進んだ形（打者アウト、または全員セーフ）だけ
+function sacEditWhy(d){if(!d||d.e.t!=='bip'||d.e.res!=='SAC')return '';const P=d.pre,e=d.e;if(!sacOk(P))return 'edit.sacBad';
+  const on=[1,2,3].filter(k=>P.bases[k]),to=k=>e.r&&e.r[k]!=null?e.r[k]:k;
+  if(on.some(k=>to(k)===0))return (e.b|0)>=1?'edit.sacLead':'edit.sacDP';
+  return on.some(k=>to(k)>k)?'':'edit.sacNone';}
+// 犠牲フライは0・1アウトで三塁に走者がいるときだけ。打者がアウトで、三塁走者が生還した形だけを残す（規則9.08(d)）
+function sfOk(P){return P.outs<2&&!!P.bases[3];}
+function sfEditWhy(d){if(!d||d.e.t!=='bip'||d.e.res!=='SF')return '';if(!sfOk(d.pre))return 'edit.sfBad';
+  return (d.e.b|0)===0&&d.e.r&&d.e.r[3]===4?'':'edit.sfShape';}
+function bipEditWhy(d){return sacEditWhy(d)||sfEditWhy(d);}
 function kdEditNote(P,e){if(kdOk(P))return '';
   const why=ut('kd.why',{outs:P.outs});
   return e.t==='pa'&&e.k==='KD'?'<p class="warn">'+ut('kd.bad',{why})+'</p>':'<p class="sum">'+why+'</p>';}
@@ -2700,12 +2712,12 @@ function renderSheet(){
     h+='<h3>'+ut('edit.title')+'</h3>';
     if(e.t==='bip'){
       h+='<p class="sum">'+ut('edit.at',{inning:ET.inning(P.inn,bt),n:P.cur.i+1,who:esc(P.cur.n)})+'</p><h4>'+ut('edit.result')+'</h4><div class="chips">'+
-        Object.keys(RES).map(c=>'<button class="chip'+(e.res===c?' on':'')+'" data-act="ed-res" data-v="'+c+'"'+(c==='SAC'&&!sacOk(P)?' disabled':'')+'>'+RES[c].l+'</button>').join('')+'</div>'+
+        Object.keys(RES).map(c=>'<button class="chip'+(e.res===c?' on':'')+'" data-act="ed-res" data-v="'+c+'"'+((c==='SAC'&&!sacOk(P))||(c==='SF'&&!sfOk(P))?' disabled':'')+'>'+RES[c].l+'</button>').join('')+'</div>'+
         '<h4>'+ut('edit.fielder')+'</h4><div class="chips">'+[0,1,2,3,4,5,6,7,8,9].map(f=>'<button class="chip'+((e.f|0)===f?' on':'')+'" data-act="ed-f" data-v="'+f+'">'+(f?POS[f]:ut('sheet.none'))+'</button>').join('')+'</div>'+
         destBlock(e,P.bases,P.lu,bt,P.cur);
       h+='<h4>'+ut('edit.rbi')+'</h4><div class="chips">'+[-1,0,1,2,3,4].map(v=>'<button class="chip'+((e.rbi==null?-1:e.rbi)===v?' on':'')+'" data-act="ed-rbi" data-v="'+v+'">'+(v<0?ut('edit.rbiAuto'):v)+'</button>').join('')+'</div>';
       if(destConflict(e.b,e.r))h+='<p class="warn">'+ut('adv.conflict')+'</p>';
-      if(sacEditWhy(d))h+='<p class="warn">'+ut(sacEditWhy(d))+'</p>';
+      if(bipEditWhy(d))h+='<p class="warn">'+ut(bipEditWhy(d))+'</p>';
     }else if(e.t==='run'){
       const rn=P.bases[e.from];
       h+='<p class="sum">'+ut('edit.runnerAt',{inning:ET.inning(P.inn,bt),base:e.from,who:rn?esc(pname(P.lu[bt][rn.i],rn.i)):''})+'</p><h4>'+ut('run.what')+'</h4><div class="chips">'+
@@ -2728,7 +2740,7 @@ function renderSheet(){
       h+='<p class="sum">'+ut('edit.newPitcher',{team:esc(P.teams[e.tm])})+'</p><label class="fld" for="ed-n"><span>'+ut('edit.name')+'</span><input id="ed-n" maxlength="20" value="'+esc(e.n||'')+'"></label>';
     }else h+='<p class="sum">'+ut('edit.deleteOnly')+'</p>';
     h+='<p class="sum">'+ut('edit.note')+'</p><div class="row">'+
-      '<button class="btn" data-act="sheet-close">'+ut('sheet.cancel')+'</button>'+((e.t==='pc'&&e.i!=null)||e.t==='tb'||e.t==='bat'||e.t==='cut'?'':'<button class="btn primary" data-act="ed-save"'+((e.t==='bip'&&destConflict(e.b,e.r))||kdEditBad(d)||sacEditWhy(d)?' disabled':'')+'>'+ut('edit.save')+'</button>')+
+      '<button class="btn" data-act="sheet-close">'+ut('sheet.cancel')+'</button>'+((e.t==='pc'&&e.i!=null)||e.t==='tb'||e.t==='bat'||e.t==='cut'?'':'<button class="btn primary" data-act="ed-save"'+((e.t==='bip'&&destConflict(e.b,e.r))||kdEditBad(d)||bipEditWhy(d)?' disabled':'')+'>'+ut('edit.save')+'</button>')+
       '</div><button class="btn" data-act="ins-here">'+ut('edit.insertHere')+'</button><button class="link danger" data-act="ed-del">'+ut('edit.delete')+'</button>';
   }else if(ui.sheet==='share'){
     h+=sheadX(ut('share.title'))+'<p class="sum">'+ut('share.body')+'</p>'+
@@ -2928,7 +2940,7 @@ const acts={
     const pre=replay(Object.assign({},g,{ev:g.ev.slice(0,ei)})),c=JSON.parse(JSON.stringify(e));
     if(c.t==='bip'){c.b=c.b|0;c.r=c.r||{};[1,2,3].forEach(k=>{if(pre.bases[k]){if(c.r[k]==null)c.r[k]=k;}else delete c.r[k];});}
     ui.ed={ei,e:c,pre};openSheet('edit');},
-  'ed-res'(el){if(el.dataset.v==='SAC'&&!sacOk(ui.ed.pre))return;const e=ui.ed.e,d=defaults(el.dataset.v,ui.ed.pre.bases);e.res=el.dataset.v;e.b=d.b;e.r=d.r;delete e.rbi;renderSheet();},
+  'ed-res'(el){if((el.dataset.v==='SAC'&&!sacOk(ui.ed.pre))||(el.dataset.v==='SF'&&!sfOk(ui.ed.pre)))return;const e=ui.ed.e,d=defaults(el.dataset.v,ui.ed.pre.bases);e.res=el.dataset.v;e.b=d.b;e.r=d.r;delete e.rbi;renderSheet();},
   'ed-f'(el){const e=ui.ed.e,f=+el.dataset.v;if(f){e.f=f;e.x=FP[f][0];e.y=FP[f][1];}else{delete e.f;delete e.x;delete e.y;}renderSheet();},
   'ed-rbi'(el){const v=+el.dataset.v;if(v<0)delete ui.ed.e.rbi;else ui.ed.e.rbi=v;renderSheet();},
   'ed-to'(el){const e=ui.ed.e;e.to=+el.dataset.v;const outK=e.k==='CS'||e.k==='PO';if(e.to===0&&!outK)e.k='CS';if(e.to!==0&&outK)e.k='SB';renderSheet();},
@@ -2939,7 +2951,7 @@ const acts={
     if(e.t==='sub'||e.t==='add'||e.t==='pc'){const n=$('#ed-n');if(n&&n.value.trim()!==String(e.n||'')){e.n=n.value.trim().slice(0,20);const gg=games[ui.gid],pl=gg&&e.tm!=null?rosterFind((gg.rt||[])[e.tm],e.n):null;if(pl)e.pid=pl.id;else delete e.pid;}const no=$('#ed-no');if(no)e.no=digits(no.value).slice(0,3);const ps=$('#ed-p');if(ps)e.p=+ps.value;}
     if(e.t==='bip'){if(destConflict(e.b,e.r))return;if(!Object.keys(e.r).length)delete e.r;}
     if(kdEditBad(d)){toast(ut('edit.kdBad'));return;}
-    if(sacEditWhy(d)){toast(ut(sacEditWhy(d)));return;}
+    if(bipEditWhy(d)){toast(ut(bipEditWhy(d)));return;}
     applyEdit(g.ev.slice(0,d.ei).concat([e],g.ev.slice(d.ei+1)),ut('edit.saved'));},
   'ins-here'(){const d=ui.ed;if(!d)return;ui.ins=d.ei;ui.insN=0;ui.redo=[];closeSheet();ui.tab='score';ui.mode='idle';ui.pend=null;render();window.scrollTo(0,0);
     toast(ut('edit.insertStart'));},

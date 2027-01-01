@@ -1,6 +1,7 @@
 // TapScore の記録の決まりの境目を確かめる（Issue #235 PR2。PR #237 のレビュー対応）
 // - 犠牲フライ：外野手のフライ・ライナーで三塁走者が生還したら自動で犠飛。内野手・野手を選んでいないときは自動では変えず、走者の確認で選べる
-// - 犠打：2アウトや走者なしでは、ふつうの入力（2か所）と訂正の画面で選べない。先の走者がアウトで打者が出塁したら犠打のまま保存できない。全員セーフの犠打は残る
+// - 犠打：2アウトや走者なしでは、ふつうの入力（2か所）と訂正の画面で選べない。訂正の画面で、先の走者アウト・打者出塁（野選）、打者も走者もアウト（併殺）、走者が進まない形は犠打のまま保存できない。全員セーフの犠打は残る
+// - 犠牲フライ（訂正の画面）：2アウトや三塁走者なしでは選べない。打者が出塁した形・三塁走者が生還しない形は保存できない
 // - ホールド：NPB の規定（3点差以内は1回以上、同点の走者が塁・打席・次打者、3回以上）
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -85,7 +86,7 @@ test("犠牲フライ：外野手なら自動、内野手・野手なしは自�
   });
 });
 
-test("犠打：2アウト・走者なしでは選べない。先の走者アウト・打者出塁は犠打で保存できない。全員セーフの犠打は残る", async () => {
+test("犠打・犠飛：場面に合わないものは選べず、形の合わないものは保存できない。全員セーフの犠打・ふつうの犠飛は残る", async () => {
   await withPage(async page => {
     const r = await page.evaluate(() => {
       const g = games.t1;
@@ -102,17 +103,18 @@ test("犠打：2アウト・走者なしでは選べない。先の走者アウ�
         return { sheet, quick };
       };
       // 訂正の画面：最後の記録（犠打）を開く
-      const edit = (ev, sac) => {
-        g.ev = ev.concat([sac]); ui.S = replay(g); render();
+      const edit = (ev, rec) => {
+        g.ev = ev.concat([rec]); ui.S = replay(g); render();
         acts.edit({ dataset: { ei: String(g.ev.length - 1) } });
-        const chip = document.querySelector('[data-act="ed-res"][data-v="SAC"]');
+        const chip = document.querySelector('[data-act="ed-res"][data-v="' + rec.res + '"]');
         const save = document.querySelector('[data-act="ed-save"]');
         const warn = [...document.querySelectorAll("#sheet .warn")].map(x => x.textContent);
         closeSheet();
         return { chipDisabled: chip.disabled, saveDisabled: save.disabled, warn };
       };
       const sacAt = (ev, sac) => { g.ev = ev.concat([sac]); const B = [...replay(g).bst[0].values()]; return { sh: B.reduce((a, x) => a + x.sh, 0), ab: B.reduce((a, x) => a + x.ab, 0) }; };
-      const oneOn = [single], twoOut = [single, K, K];
+      const triple = { t: "bip", res: "3B", b: 3, q: 1 };
+      const oneOn = [single], twoOut = [single, K, K], third = [triple], thirdTwoOut = [triple, K, K];
       return {
         normal0: normal(oneOn), normal2: normal(twoOut), normalEmpty: normal([]),
         edit2: edit(twoOut, { t: "bip", res: "SAC", b: 0, q: 1, r: { 1: 2 } }),
@@ -120,10 +122,19 @@ test("犠打：2アウト・走者なしでは選べない。先の走者アウ�
         editLeadOut: edit(oneOn, { t: "bip", res: "SAC", b: 1, q: 1, r: { 1: 0 } }),
         editAllSafe: edit(oneOn, { t: "bip", res: "SAC", b: 1, q: 1, r: { 1: 2 } }),
         editOk: edit(oneOn, { t: "bip", res: "SAC", b: 0, q: 1, r: { 1: 2 } }),
+        editSacDP: edit(oneOn, { t: "bip", res: "SAC", b: 0, q: 1, r: { 1: 0 } }),
+        editSacNone: edit(oneOn, { t: "bip", res: "SAC", b: 0, q: 1, r: { 1: 1 } }),
+        // 訂正の画面の犠牲フライ
+        sf2: edit(thirdTwoOut, { t: "bip", res: "SF", b: 0, q: 1, r: { 3: 4 } }),
+        sfNo3: edit(oneOn, { t: "bip", res: "SF", b: 0, q: 1, r: { 1: 1 } }),
+        sfSafe: edit(third, { t: "bip", res: "SF", b: 1, q: 1, r: { 3: 4 } }),
+        sfNoScore: edit(third, { t: "bip", res: "SF", b: 0, q: 1, r: { 3: 3 } }),
+        sfOk: edit(third, { t: "bip", res: "SF", b: 0, q: 1, r: { 3: 4 } }),
         // 先の走者アウト・打者出塁を野選で入れると打数に入る。全員セーフの犠打は打数に入らない
         fc: sacAt(oneOn, { t: "bip", res: "FC", b: 1, q: 1, r: { 1: 0 } }),
         allSafe: sacAt(oneOn, { t: "bip", res: "SAC", b: 1, q: 1, r: { 1: 2 } }),
-        sacBad: ut("edit.sacBad"), sacLead: ut("edit.sacLead")
+        sacBad: ut("edit.sacBad"), sacLead: ut("edit.sacLead"), sacDP: ut("edit.sacDP"), sacNone: ut("edit.sacNone"),
+        sfBad: ut("edit.sfBad"), sfShape: ut("edit.sfShape")
       };
     });
     assert.deepEqual(r.normal0, { sheet: false, quick: false }, "0アウト一塁では犠打を選べる");
@@ -134,6 +145,13 @@ test("犠打：2アウト・走者なしでは選べない。先の走者アウ�
     assert.deepEqual(r.editLeadOut, { chipDisabled: false, saveDisabled: true, warn: [r.sacLead] }, "先の走者アウト・打者出塁は犠打で保存できない");
     assert.deepEqual(r.editAllSafe, { chipDisabled: false, saveDisabled: false, warn: [] }, "全員セーフの犠打（9.08(b)）は残る");
     assert.deepEqual(r.editOk, { chipDisabled: false, saveDisabled: false, warn: [] });
+    assert.deepEqual(r.editSacDP, { chipDisabled: false, saveDisabled: true, warn: [r.sacDP] }, "打者も走者もアウト（併殺の形）は犠打で保存できない");
+    assert.deepEqual(r.editSacNone, { chipDisabled: false, saveDisabled: true, warn: [r.sacNone] }, "走者が進んでいない形は犠打で保存できない");
+    assert.deepEqual(r.sf2, { chipDisabled: true, saveDisabled: true, warn: [r.sfBad] }, "訂正の画面：2アウトの犠飛は選べず、保存できない");
+    assert.deepEqual(r.sfNo3, { chipDisabled: true, saveDisabled: true, warn: [r.sfBad] }, "三塁走者なしの犠飛は選べず、保存できない");
+    assert.deepEqual(r.sfSafe, { chipDisabled: false, saveDisabled: true, warn: [r.sfShape] }, "打者が出塁した犠飛は保存できない");
+    assert.deepEqual(r.sfNoScore, { chipDisabled: false, saveDisabled: true, warn: [r.sfShape] }, "三塁走者が生還していない犠飛は保存できない");
+    assert.deepEqual(r.sfOk, { chipDisabled: false, saveDisabled: false, warn: [] }, "ふつうの犠飛は保存できる");
     // 前の単打の打数1をふくむ
     assert.deepEqual([r.fc.sh, r.fc.ab], [0, 2], "野選は打数に入る（単打1＋野選1）");
     assert.deepEqual([r.allSafe.sh, r.allSafe.ab], [1, 1], "全員セーフの犠打は犠打1で、打数に入らない（単打の1だけ）");
