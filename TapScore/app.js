@@ -53,7 +53,7 @@ const ENGINE_TEXT={
     endAt:'　{inn}回{half}{outs}で終了',top:'表',bottom:'裏',endOuts:' {n}アウト',
     winRelief:'救援の{w}は1回未満で、登板した回に失点したため、勝利投手は次に登板した{next}。',
     winStarter:'先発・{st}は{inn}回未満で降板したため、勝利投手{who}{short}',winIs:'は救援の{w}。',winNone:'なし。',
-    winShort:'（5回未満の試合は、守備回数より1回少ない回数を条件にしています）',
+    winShort:'（規則には5回未満の試合の決まりがないため、このアプリでは守備回数より1回少ない回数を条件にしています。大会の決まりがあれば直してください）',
     winClose:'救援投手どうしの投球回の差が1回未満のため、本来は記録員が判断します。ここでは投球回が最も多い投手にしています。',
     // 回の表示（「5回表」）と、回の番号だけの表示（成績表の見出し・投手の登板した回）
     inning(inn,half){return inn+'回'+(half?'裏':'表');},
@@ -315,7 +315,8 @@ function replay(g){
     [0,1].forEach(t=>{S.pst[t].forEach(r=>{
       if(r.starter||!r.out||r.outs<1||r.kill)return;
       if((t===w&&(r.n===dec.W||r.n===dec.S))||(t===1-w&&r.n===dec.L))return;
-      const saveSit=r.lead>0&&(r.lead<=3||r.lead<=r.on+2)&&!r.lost&&r.leave>0;
+      // NPB のホールド：リードの場面で出て（3点差以内なら1回以上、同点の走者が塁・打席・次打者にいる、または3回以上）、リードを保って降板
+      const saveSit=r.lead>0&&((r.lead<=3&&r.outs>=3)||r.lead<=r.on+2||r.outs>=9)&&!r.lost&&r.leave>0;
       const tieSit=r.lead===0&&((r.ra===0&&r.leave>=0)||r.leave>0);
       if(saveSit||tieSit)dec.H.push(t+'|'+r.n);});});
     S.dec=dec;
@@ -434,7 +435,8 @@ const UI_STRINGS={
     'dpk.note':'ライナーやフライで走者が戻れずにアウトになったときは「ライナー」「フライ」。打者の「併殺打」に数えるのはゴロだけです。',
     // 走者の確認（打球のあと）
     'adv.title':'{what}：走者を確認','adv.dpOut':'戻れずにアウトになった走者を「アウト」にしてください。',
-    'adv.tagUp':'三塁走者がタッチアップで還ったら「生還」を選んでください。犠牲フライとして記録します。',
+    'adv.tagUp':'三塁走者がタッチアップで還ったら「生還」を選んでください。外野手が捕ったので、犠牲フライとして記録します。',
+    'adv.sfAsk':'三塁走者がタッチアップで還ったら「生還」を選び、犠牲フライにするかを選んでください。内野手が外野まで下がって捕ったときは犠牲フライです。','adv.sfYes':'犠牲フライにする','adv.sfNo':'犠牲フライにしない',
     'adv.sum':'この打席で　アウト {outs}　得点 {runs}','adv.conflict':'同じ塁に2人います。行き先を直してください。','adv.ok':'この内容で記録',
     'dest.out':'アウト','dest.1':'1塁','dest.2':'2塁','dest.3':'3塁','dest.home':'生還','dest.stay':'そのまま',
     'dest.batter':'打者　{n}番 {who}','dest.runner':'{base}塁走者　{n}番 {who}',
@@ -480,7 +482,13 @@ const UI_STRINGS={
     'edit.noPos':'守備なし','edit.dh':'指（DH）','edit.newPitcher':'{team}　新しく入った投手','edit.deleteOnly':'この記録は、削除だけできます。',
     'edit.note':'訂正すると、これより後の走者・アウト・得点・成績を自動で計算し直します。保存後に「経過」を確認してください。',
     'edit.save':'訂正を保存','edit.insertHere':'この記録の前に、記録を追加する','edit.delete':'この記録を削除',
-    'edit.kdBad':'この場面では振り逃げにできません。一塁が空いているか、2アウトのときだけです','edit.saved':'訂正しました。後ろの記録も計算し直しました',
+    'edit.kdBad':'この場面では振り逃げにできません。一塁が空いているか、2アウトのときだけです',
+    'edit.sacBad':'この場面では犠打にできません。犠打は、0・1アウトで走者がいるときだけです。ほかの結果を選んでください',
+    'edit.sacLead':'先の走者がアウトになって打者が出塁したときは、犠打になりません。「野選」を選んでください（打数に入ります）',
+    'edit.sacDP':'打者も走者もアウトになったときは、犠打になりません。「併殺打」を選んでください',
+    'edit.sacNone':'走者が1人も進んでいないときは、犠打になりません。走者の行き先を直すか、「ゴロ」などを選んでください',
+    'edit.sfBad':'この場面では犠牲フライにできません。犠牲フライは、0・1アウトで三塁に走者がいるときだけです。ほかの結果を選んでください',
+    'edit.sfShape':'犠牲フライは、打者がアウトで、三塁走者が生還したときだけです。行き先を直すか、ほかの結果を選んでください','edit.saved':'訂正しました。後ろの記録も計算し直しました',
     'edit.insertStart':'この時点の状況から記録してください。終わったら「追加を終える」','edit.deleted':'記録を削除しました','edit.undone':'訂正を取り消しました',
     'ins.done':'{n}件を途中に追加しました。後ろの記録も計算し直しました','ins.cancel':'途中への追加をやめました',
     // 打球のあとの知らせ
@@ -2024,7 +2032,7 @@ function scoreTab(g,S){
   const hasRun=[1,2,3].some(k=>S.bases[k]),n=(g.ev||[]).length;
   if(Q&&!midCount){
     const rb=(code,label,cls,span)=>{let dis=false;
-      if((code==='DP'||code==='SAC'||code==='FC')&&!hasRun)dis=true;if(code==='DP'&&S.outs>=2)dis=true;if(code==='SF'&&(!S.bases[3]||S.outs>=2))dis=true;
+      if((code==='DP'||code==='SAC'||code==='FC')&&!hasRun)dis=true;if((code==='DP'||code==='SAC')&&S.outs>=2)dis=true;if(code==='SF'&&(!S.bases[3]||S.outs>=2))dis=true;
       return '<button class="btn qb '+(cls||'')+(span?' span2':'')+'" data-act="qres" data-res="'+code+'"'+(dis?' disabled':'')+'>'+label+'</button>';};
     h+='<div class="lastrow"><p class="last" role="status">'+esc(lastText(g,S))+'</p>'+fixBtn(g)+'<button class="savest" data-act="save-retry"></button></div><div class="pad qpad">'+
       '<button class="btn sm" data-act="undo"'+((ui.ins!=null?ui.insN:n)?'':' disabled')+'>'+ut('rec.undo')+'</button><button class="btn sm" data-act="runner"'+(hasRun?'':' disabled')+'>'+ut('rec.runner')+'</button>'+
@@ -2050,6 +2058,18 @@ function scoreTab(g,S){
 function kdOk(S){return !S.bases[1]||S.outs===2;}
 // 訂正の画面で、振り逃げが選べない・成り立たないときの説明（P＝その記録の直前の場面）
 function kdEditBad(d){return !!d&&d.e.t==='pa'&&d.e.k==='KD'&&!kdOk(d.pre);}
+// 犠打は0・1アウトで走者がいるときだけ（規則9.08(a)）。先の走者がアウトで打者が出塁したら犠打ではなく野選（9.08(c)）。全員セーフの犠打（9.08(b)）は残す
+function sacOk(P){return P.outs<2&&[1,2,3].some(k=>P.bases[k]);}
+// 犠打として残せるのは、走者がだれもアウトにならず、1人以上進んだ形（打者アウト、または全員セーフ）だけ
+function sacEditWhy(d){if(!d||d.e.t!=='bip'||d.e.res!=='SAC')return '';const P=d.pre,e=d.e;if(!sacOk(P))return 'edit.sacBad';
+  const on=[1,2,3].filter(k=>P.bases[k]),to=k=>e.r&&e.r[k]!=null?e.r[k]:k;
+  if(on.some(k=>to(k)===0))return (e.b|0)>=1?'edit.sacLead':'edit.sacDP';
+  return on.some(k=>to(k)>k)?'':'edit.sacNone';}
+// 犠牲フライは0・1アウトで三塁に走者がいるときだけ。打者がアウトで、三塁走者が生還した形だけを残す（規則9.08(d)）
+function sfOk(P){return P.outs<2&&!!P.bases[3];}
+function sfEditWhy(d){if(!d||d.e.t!=='bip'||d.e.res!=='SF')return '';if(!sfOk(d.pre))return 'edit.sfBad';
+  return (d.e.b|0)===0&&d.e.r&&d.e.r[3]===4?'':'edit.sfShape';}
+function bipEditWhy(d){return sacEditWhy(d)||sfEditWhy(d);}
 function kdEditNote(P,e){if(kdOk(P))return '';
   const why=ut('kd.why',{outs:P.outs});
   return e.t==='pa'&&e.k==='KD'?'<p class="warn">'+ut('kd.bad',{why})+'</p>':'<p class="sum">'+why+'</p>';}
@@ -2578,7 +2598,8 @@ function closeSheet(){ui.sheet=null;ui.conf=null;const s=$('#sheet');s.hidden=tr
 function resBtn(code,S,cls,label){
   const hasRun=[1,2,3].some(k=>S.bases[k]);let dis=false;
   if((code==='DP'||code==='SAC'||code==='FC')&&!hasRun)dis=true;
-  if(code==='DP'&&S.outs>=2)dis=true;
+  // 2アウトの併殺打・犠打はない（犠打は0・1アウトだけ。規則9.08(a)）
+  if((code==='DP'||code==='SAC')&&S.outs>=2)dis=true;
   if(code==='SF'&&(!S.bases[3]||S.outs>=2))dis=true;
   return '<button class="btn '+(cls||'')+'" data-act="res" data-res="'+code+'"'+(dis?' disabled':'')+'>'+(label||RES[code].l)+'</button>';
 }
@@ -2610,8 +2631,10 @@ function renderSheet(){
       '<p class="sum">'+ut('dpk.note')+'</p><button class="btn" data-act="sheet-close">'+ut('sheet.cancel')+'</button>';
   }else if(ui.sheet==='adv'){
     const p=ui.pend,bt=S.half;
-    const tag=(p.res==='FO'||p.res==='LO')&&S.bases[3]&&S.outs<2;
-    h+='<h3>'+ut('adv.title',{what:esc(pendLabel(p))})+'</h3>'+(p.dp&&p.res!=='DP'?'<p class="sum">'+ut('adv.dpOut')+'</p>':'')+(tag?'<p class="sum">'+ut('adv.tagUp')+'</p>':'')+destBlock(p,S.bases,S.lu,bt,S.cur);
+    // タッチアップの場面：外野手（7〜9）が捕ったら、生還で自動で犠牲フライ。内野手を選んだときや、野手を選んでいないときは、犠牲フライにするかを選ぶ（既定はしない）
+    const tag=(p.res==='FO'||p.res==='LO')&&S.bases[3]&&S.outs<2,ofc=p.f>=7&&p.f<=9;
+    const sfAsk=tag&&!ofc?'<p class="sum">'+ut('adv.sfAsk')+'</p><div class="chips">'+[[true,ut('adv.sfYes')],[false,ut('adv.sfNo')]].map(x=>'<button class="chip'+(!!p.sf===x[0]?' on':'')+'" data-act="adv-sf" data-v="'+(x[0]?1:0)+'" aria-pressed="'+(!!p.sf===x[0])+'">'+x[1]+'</button>').join('')+'</div>':'';
+    h+='<h3>'+ut('adv.title',{what:esc(pendLabel(p))})+'</h3>'+(p.dp&&p.res!=='DP'?'<p class="sum">'+ut('adv.dpOut')+'</p>':'')+(tag&&ofc?'<p class="sum">'+ut('adv.tagUp')+'</p>':'')+sfAsk+destBlock(p,S.bases,S.lu,bt,S.cur);
     const ds=[p.b].concat(Object.keys(p.r).map(k=>p.r[k]));const bad=destConflict(p.b,p.r);
     h+='<p class="sum">'+ut('adv.sum',{outs:ds.filter(v=>v===0).length,runs:ds.filter(v=>v>=4).length})+'</p>';
     if(bad)h+='<p class="warn">'+ut('adv.conflict')+'</p>';
@@ -2689,11 +2712,12 @@ function renderSheet(){
     h+='<h3>'+ut('edit.title')+'</h3>';
     if(e.t==='bip'){
       h+='<p class="sum">'+ut('edit.at',{inning:ET.inning(P.inn,bt),n:P.cur.i+1,who:esc(P.cur.n)})+'</p><h4>'+ut('edit.result')+'</h4><div class="chips">'+
-        Object.keys(RES).map(c=>'<button class="chip'+(e.res===c?' on':'')+'" data-act="ed-res" data-v="'+c+'">'+RES[c].l+'</button>').join('')+'</div>'+
+        Object.keys(RES).map(c=>'<button class="chip'+(e.res===c?' on':'')+'" data-act="ed-res" data-v="'+c+'"'+((c==='SAC'&&!sacOk(P))||(c==='SF'&&!sfOk(P))?' disabled':'')+'>'+RES[c].l+'</button>').join('')+'</div>'+
         '<h4>'+ut('edit.fielder')+'</h4><div class="chips">'+[0,1,2,3,4,5,6,7,8,9].map(f=>'<button class="chip'+((e.f|0)===f?' on':'')+'" data-act="ed-f" data-v="'+f+'">'+(f?POS[f]:ut('sheet.none'))+'</button>').join('')+'</div>'+
         destBlock(e,P.bases,P.lu,bt,P.cur);
       h+='<h4>'+ut('edit.rbi')+'</h4><div class="chips">'+[-1,0,1,2,3,4].map(v=>'<button class="chip'+((e.rbi==null?-1:e.rbi)===v?' on':'')+'" data-act="ed-rbi" data-v="'+v+'">'+(v<0?ut('edit.rbiAuto'):v)+'</button>').join('')+'</div>';
       if(destConflict(e.b,e.r))h+='<p class="warn">'+ut('adv.conflict')+'</p>';
+      if(bipEditWhy(d))h+='<p class="warn">'+ut(bipEditWhy(d))+'</p>';
     }else if(e.t==='run'){
       const rn=P.bases[e.from];
       h+='<p class="sum">'+ut('edit.runnerAt',{inning:ET.inning(P.inn,bt),base:e.from,who:rn?esc(pname(P.lu[bt][rn.i],rn.i)):''})+'</p><h4>'+ut('run.what')+'</h4><div class="chips">'+
@@ -2716,7 +2740,7 @@ function renderSheet(){
       h+='<p class="sum">'+ut('edit.newPitcher',{team:esc(P.teams[e.tm])})+'</p><label class="fld" for="ed-n"><span>'+ut('edit.name')+'</span><input id="ed-n" maxlength="20" value="'+esc(e.n||'')+'"></label>';
     }else h+='<p class="sum">'+ut('edit.deleteOnly')+'</p>';
     h+='<p class="sum">'+ut('edit.note')+'</p><div class="row">'+
-      '<button class="btn" data-act="sheet-close">'+ut('sheet.cancel')+'</button>'+((e.t==='pc'&&e.i!=null)||e.t==='tb'||e.t==='bat'||e.t==='cut'?'':'<button class="btn primary" data-act="ed-save"'+((e.t==='bip'&&destConflict(e.b,e.r))||kdEditBad(d)?' disabled':'')+'>'+ut('edit.save')+'</button>')+
+      '<button class="btn" data-act="sheet-close">'+ut('sheet.cancel')+'</button>'+((e.t==='pc'&&e.i!=null)||e.t==='tb'||e.t==='bat'||e.t==='cut'?'':'<button class="btn primary" data-act="ed-save"'+((e.t==='bip'&&destConflict(e.b,e.r))||kdEditBad(d)||bipEditWhy(d)?' disabled':'')+'>'+ut('edit.save')+'</button>')+
       '</div><button class="btn" data-act="ins-here">'+ut('edit.insertHere')+'</button><button class="link danger" data-act="ed-del">'+ut('edit.delete')+'</button>';
   }else if(ui.sheet==='share'){
     h+=sheadX(ut('share.title'))+'<p class="sum">'+ut('share.body')+'</p>'+
@@ -2763,8 +2787,9 @@ function afterPlace(){
 }
 function commitBip(){
   const p=ui.pend;if(!p)return;
-  // フライ・ライナーで三塁走者がタッチアップして生還したら犠牲フライにする
-  if((p.res==='FO'||p.res==='LO')&&p.b===0&&p.r&&p.r[3]===4&&ui.S.outs<2)p.res='SF';
+  // フライ・ライナーで三塁走者がタッチアップして生還したら犠牲フライにする（規則9.08(d)）。
+  // 自動で変えるのは、外野手（7〜9）を選んだときだけ。内野手や、野手を選んでいないときは、走者の確認で「犠牲フライにする」を選んだときだけ
+  if((p.res==='FO'||p.res==='LO')&&p.b===0&&p.r&&p.r[3]===4&&ui.S.outs<2&&((p.f>=7&&p.f<=9)||p.sf===true))p.res='SF';
   const e={t:'bip',res:p.res,b:p.b};if(p.q)e.q=1;
   if(p.f)e.f=p.f;if(p.x!=null){e.x=Math.round(p.x);e.y=Math.round(p.y);}
   if(p.r&&Object.keys(p.r).length)e.r=p.r;
@@ -2840,6 +2865,7 @@ const acts={
   'place-cancel'(){ui.pend=null;ui.mode='idle';render();},
   dest(el){const v=+el.dataset.v,tg=ui.sheet==='edit'?ui.ed.e:ui.pend;if(el.dataset.who==='b')tg.b=v;else tg.r[el.dataset.who]=v;renderSheet();},
   'adv-ok'(){if(!destConflict(ui.pend.b,ui.pend.r))commitBip();},
+  'adv-sf'(el){ui.pend.sf=el.dataset.v==='1';renderSheet();},
   'adv-cancel'(){ui.pend=null;closeSheet();render();},
   runner(){openRun();},
   'rs-from'(el){ui.rs.from=+el.dataset.v;ui.rs.to=-1;ui.rs.why='';fixRs();renderSheet();},
@@ -2914,7 +2940,7 @@ const acts={
     const pre=replay(Object.assign({},g,{ev:g.ev.slice(0,ei)})),c=JSON.parse(JSON.stringify(e));
     if(c.t==='bip'){c.b=c.b|0;c.r=c.r||{};[1,2,3].forEach(k=>{if(pre.bases[k]){if(c.r[k]==null)c.r[k]=k;}else delete c.r[k];});}
     ui.ed={ei,e:c,pre};openSheet('edit');},
-  'ed-res'(el){const e=ui.ed.e,d=defaults(el.dataset.v,ui.ed.pre.bases);e.res=el.dataset.v;e.b=d.b;e.r=d.r;delete e.rbi;renderSheet();},
+  'ed-res'(el){if((el.dataset.v==='SAC'&&!sacOk(ui.ed.pre))||(el.dataset.v==='SF'&&!sfOk(ui.ed.pre)))return;const e=ui.ed.e,d=defaults(el.dataset.v,ui.ed.pre.bases);e.res=el.dataset.v;e.b=d.b;e.r=d.r;delete e.rbi;renderSheet();},
   'ed-f'(el){const e=ui.ed.e,f=+el.dataset.v;if(f){e.f=f;e.x=FP[f][0];e.y=FP[f][1];}else{delete e.f;delete e.x;delete e.y;}renderSheet();},
   'ed-rbi'(el){const v=+el.dataset.v;if(v<0)delete ui.ed.e.rbi;else ui.ed.e.rbi=v;renderSheet();},
   'ed-to'(el){const e=ui.ed.e;e.to=+el.dataset.v;const outK=e.k==='CS'||e.k==='PO';if(e.to===0&&!outK)e.k='CS';if(e.to!==0&&outK)e.k='SB';renderSheet();},
@@ -2925,6 +2951,7 @@ const acts={
     if(e.t==='sub'||e.t==='add'||e.t==='pc'){const n=$('#ed-n');if(n&&n.value.trim()!==String(e.n||'')){e.n=n.value.trim().slice(0,20);const gg=games[ui.gid],pl=gg&&e.tm!=null?rosterFind((gg.rt||[])[e.tm],e.n):null;if(pl)e.pid=pl.id;else delete e.pid;}const no=$('#ed-no');if(no)e.no=digits(no.value).slice(0,3);const ps=$('#ed-p');if(ps)e.p=+ps.value;}
     if(e.t==='bip'){if(destConflict(e.b,e.r))return;if(!Object.keys(e.r).length)delete e.r;}
     if(kdEditBad(d)){toast(ut('edit.kdBad'));return;}
+    if(bipEditWhy(d)){toast(ut(bipEditWhy(d)));return;}
     applyEdit(g.ev.slice(0,d.ei).concat([e],g.ev.slice(d.ei+1)),ut('edit.saved'));},
   'ins-here'(){const d=ui.ed;if(!d)return;ui.ins=d.ei;ui.insN=0;ui.redo=[];closeSheet();ui.tab='score';ui.mode='idle';ui.pend=null;render();window.scrollTo(0,0);
     toast(ut('edit.insertStart'));},

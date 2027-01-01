@@ -60,7 +60,7 @@ window.TS_ENGINE_TEXT_ES = {
   endAt: ' — terminó en la {half} de la entrada {inn}{outs}', top: 'parte alta', bottom: 'parte baja', endOuts: ', {n} out(s)',
   winRelief: 'El relevista {w} lanzó menos de 1 entrada y permitió carreras en la entrada en que entró, así que el lanzador ganador es el siguiente relevista, {next}.',
   winStarter: 'El abridor {st} salió antes de completar {inn} entradas, así que el lanzador ganador{who}{short}', winIs: ' es el relevista {w}.', winNone: ': ninguno.',
-  winShort: ' (En juegos de menos de 5 entradas, el requisito es una entrada menos que las entradas jugadas a la defensiva.)',
+  winShort: ' (Las reglas no cubren juegos de menos de 5 entradas, así que esta app pide una entrada menos que las entradas jugadas a la defensiva. Cámbialo si tu torneo tiene su propia regla.)',
   winClose: 'Las entradas lanzadas por los relevistas difieren en menos de 1 entrada, así que normalmente lo decide el anotador oficial. Aquí se le da la victoria al relevista con más entradas lanzadas.',
   // 回の表示（「Alta del 5」「Baja del 5」）と、回の番号だけの表示
   inning(inn, half) { return (half ? 'Baja del ' : 'Alta del ') + inn; },
