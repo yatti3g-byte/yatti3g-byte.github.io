@@ -55,6 +55,20 @@ test("早稲田式のフライの印（⌒）は、説明の文で番号の横�
   assert.equal(plays.find(p => p.id === "fly-out").sym, "7⌒");
 });
 
+test("早稲田式の記号が資料の形になっている（2027-01-01 に NPB 監修の少年野球のスコアの本などで確認）", () => {
+  const sym = id => plays.find(p => p.id === id).sym;
+  // ヒットは、ひし形の辺に沿った線（到達した塁まで）＋打球方向の番号。内野安打は番号を丸で囲む
+  assert.equal(sym("single-hit"), "／ 7");
+  assert.equal(sym("double-hit"), "／＼ 9");
+  assert.equal(sym("triple-hit"), "／＼／ 8");
+  assert.equal(sym("home-run"), "◇ 7");
+  assert.equal(sym("infield-hit"), "／ ⑥");
+  // 3アウトの区切りは、右下の角に斜線2本
+  assert.equal(sym("inning-end"), "//");
+  // 犠打の説明に、犠飛の印（△）を犠打の印として書かない
+  assert.doesNotMatch(plays.find(p => p.id === "sacrifice-bunt").symbols, /△/);
+});
+
 test("慶應式の記号や説明が残っていない", () => {
   const text = fs.readFileSync(path.join(ROOT, "TapScorebook/data/plays.js"), "utf8");
   assert.doesNotMatch(text, /keio|慶應/);
