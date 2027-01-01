@@ -186,7 +186,9 @@ test("CoachSync の日本語版が、main の版と同じ", { timeout: 5 * 60 * 
     const fixTheme = html => html.replace(/setThemePreset\('([^']*)'\)/g, (m, t) => `setThemePreset('${THEME_KEY[t] || t}')`);
     const fix = html => fixTheme(html).replace(/'◎ 狙い通り達成'|"◎ 狙い通り達成"|'○ 概ね良好'|"○ 概ね良好"|'△ 要継続反復'|"△ 要継続反復"/g, m => m[0] + OLD_RATING[m.slice(1, -1)] + m[0]).replace(/<!-- 評価：[^>]*-->/g, "").replace(/ data-i18n(?:-attr)?="[^"]*"/g, "");
     // ↑ 段階3a の文の key の印は、場所の図を写した A4シートなどにも入るので、どこでも外して比べる
-    const strip = o => typeof o === "string" ? fix(o) : Array.isArray(o) ? o.map(strip) : o && typeof o === "object" ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, strip(v)])) : o;
+    // Issue #232：ロゴの塁の点き方（三塁と本塁）を変えた。見出しと印刷の印のロゴ、その説明のコメントは比べない
+    const dropLogo = html => html.replace(/<svg class="cs-(?:logo|credit-mark)"[\s\S]*?<\/svg>/g, "<svg-logo>").replace(/<!-- ロゴ（DUGOUTTOOLS\.md §3）[^>]*-->/g, "");
+    const strip = o => typeof o === "string" ? dropLogo(fix(o)) : Array.isArray(o) ? o.map(strip) : o && typeof o === "object" ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, strip(v)])) : o;
     delete before.saved; delete after.saved;
     const b2 = dropUpdated(strip(before)), a2 = dropUpdated(strip(after)); // 更新日は、アプリを変えるたびに変わる
     assert.equal(a2.start, b2.start, "最初の画面の文");
