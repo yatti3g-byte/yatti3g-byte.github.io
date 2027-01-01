@@ -68,6 +68,15 @@ test("早稲田式の記号が資料の形になっている（2027-01-01 に NP
   assert.equal(sym("inning-end"), "//");
   // 犠打の説明に、犠飛の印（△）を犠打の印として書かない
   assert.doesNotMatch(plays.find(p => p.id === "sacrifice-bunt").symbols, /△/);
+  // Issue #235：記号の正は早稲田式の記入例1つ（bb-ump.com）。犠打・犠飛とも ◇、空振り K・見逃し Kc、四球 B・死球 DB
+  assert.equal(sym("sacrifice-bunt"), "◇ 1-3");
+  assert.equal(sym("sacrifice-fly"), "◇ 8⌒"); // 犠飛はフライなので、番号の上に ⌒ をのせる
+  assert.equal(sym("strikeout-swinging-looking"), "K / Kc");
+  assert.equal(sym("walk-hbp"), "B / DB");
+  for (const id of ["sacrifice-bunt", "sacrifice-fly", "strikeout-swinging-looking", "walk-hbp"]) {
+    const p = plays.find(x => x.id === id);
+    assert.equal(p.diagram.label, p.sym, id + "：図の文字と記号が同じ");
+  }
 });
 
 test("慶應式の記号や説明が残っていない", () => {
