@@ -115,6 +115,16 @@ test("PlayRead の場面へつながる（場面のデータが読めないと�
   }
 });
 
+test("投手交代のカードから PitchCount へ進める", async () => {
+  const { page, close } = await open({ hash: "#pitcher-change" });
+  await page.locator("#modalBackdrop.open").waitFor();
+  assert.equal(await page.locator('#modalAppsLinks a[href="/PitchCount/"]').count(), 1);
+  await page.goto(url + "#fly-out");
+  await page.locator("#modalBackdrop.open").waitFor();
+  assert.equal(await page.locator("#modalAppsBox").isHidden(), true);
+  await close();
+});
+
 test("shared の部品がなくても動く", async () => {
   const { page, close } = await open({ block: "**/shared/*.js", hash: "#wp-vs-pb" });
   await page.locator("#modalBackdrop.open").waitFor();

@@ -511,6 +511,12 @@
         document.getElementById("modalBdLinks").innerHTML = bdLinks.map(function (link) {
           return '<a href="/BaseballDecode/#' + link[0] + '">' + esc(link[1]) + "</a>";
         }).join("");
+        // このプレーに関係するシリーズのアプリ（data/plays.js の apps）
+        const apps = Array.isArray(play.apps) ? play.apps : [];
+        document.getElementById("modalAppsBox").hidden = !apps.length;
+        document.getElementById("modalAppsLinks").innerHTML = apps.map(function (a) {
+          return '<a href="' + esc(a[0]) + '">' + esc(a[1]) + "</a>";
+        }).join("");
         // PlayRead の場面のうち、このプレーの書き方を案内している場面（PlayRead の data/scenes.js の tsb から引く。読めないときは出さない）
         const prScenes = window.PR_DATA && Array.isArray(window.PR_DATA.scenes)
           ? window.PR_DATA.scenes.filter(function (s) { return Array.isArray(s.tsb) && s.tsb.indexOf(play.id) !== -1; })

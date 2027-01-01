@@ -32,17 +32,20 @@ const TAP = {
   "sacrifice-bunt": ["tac-001", "tac-006"],
   "sacrifice-fly": ["run-004"],
   "double-play": ["pos-003", "fld-008"],
-  "stolen-base": ["run-003", "tac-002"],
+  "stolen-base": ["run-003", "tac-002", "tac-017"],
   "wp-vs-pb": ["fld-007"],
   "runner-out-on-base": ["run-008"],
-  "rundown-out": ["run-008"]
+  "rundown-out": ["run-008", "tac-010"],
+  "squeeze": ["tac-006", "pos-005"],
+  "balk": ["pit-007"]
 };
 const BD_TO_TAP = {
-  "tac-001": ["sacrifice-bunt"], "tac-006": ["sacrifice-bunt"],
+  "tac-001": ["sacrifice-bunt"], "tac-006": ["sacrifice-bunt", "squeeze"],
   "run-004": ["sacrifice-fly"],
   "pos-003": ["double-play"], "fld-008": ["double-play"],
-  "run-003": ["stolen-base"], "tac-002": ["stolen-base"],
-  "fld-007": ["wp-vs-pb"], "run-008": ["runner-out-on-base", "rundown-out"]
+  "run-003": ["stolen-base"], "tac-002": ["stolen-base"], "tac-017": ["stolen-base"],
+  "fld-007": ["wp-vs-pb"], "run-008": ["runner-out-on-base", "rundown-out"],
+  "tac-010": ["rundown-out"], "pos-005": ["squeeze"], "pit-007": ["balk"]
 };
 const FORM = {
   bat: ["bat-001", "bat-002", "bat-003", "bat-004"],

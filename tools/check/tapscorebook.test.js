@@ -23,7 +23,8 @@ const PUBLISHED = ["fly-out", "ground-out", "single-hit", "double-hit", "triple-
   "error-throwing", "error-fielding", "error-fly-drop", "fielders-choice", "unassisted-out", "strikeout-swinging-looking",
   "dropped-third-strike", "walk-hbp", "runner-advance", "stolen-base", "wp-vs-pb", "sacrifice-bunt", "sacrifice-fly",
   "double-play", "runner-out-on-base", "force-tag-out", "position-swap", "pinch-hitter", "pitcher-change",
-  "rundown-out"];
+  "rundown-out",
+  "infield-fly", "batting-interference", "squeeze", "balk", "intentional-walk", "obstruction", "runner-interference", "pinch-runner"];
 const CATEGORIES = ["basic", "batted", "strikeout", "runner", "sub"];
 
 test("公開したプレーの id が消えていない・重なっていない", () => {
@@ -72,6 +73,15 @@ test("早稲田式の記号が資料の形になっている（2027-01-01 に NP
 test("慶應式の記号や説明が残っていない", () => {
   const text = fs.readFileSync(path.join(ROOT, "TapScorebook/data/plays.js"), "utf8");
   assert.doesNotMatch(text, /keio|慶應/);
+});
+
+test("シリーズのアプリへのリンク（apps）が、実在するアプリの入口を指す", () => {
+  for (const p of plays) for (const [href, text] of p.apps || []) {
+    assert.match(href, /^\/[A-Za-z]+\/$/, p.id);
+    assert.ok(fs.existsSync(path.join(ROOT, href, "index.html")), `${p.id} → ${href}`);
+    assert.ok(text, p.id);
+  }
+  assert.deepEqual(plays.find(p => p.id === "pitcher-change").apps.map(a => a[0]), ["/PitchCount/"]);
 });
 
 test("一覧カードの文と「違い」の組が、実在するプレーを指す", () => {

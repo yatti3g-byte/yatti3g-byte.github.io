@@ -152,7 +152,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       {
         id: 'tac-006',
         added: '2026-12-13',
-        links: { tapscorebook: ['sacrifice-bunt'] },
+        links: { tapscorebook: ['sacrifice-bunt', 'squeeze'] },
         layer: 'L2',
         category: 'tac',
         roles: ['catcher', 'pitcher', 'first', 'third', 'batter'],
@@ -273,6 +273,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       {
         id: 'tac-010',
         added: '2026-12-13',
+        links: { tapscorebook: ['rundown-out'] },
         layer: 'L2',
         category: 'tac',
         roles: ['batter', 'catcher', 'first', 'second', 'third', 'short'],
@@ -492,6 +493,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       {
         id: 'tac-017',
         added: '2026-12-18',
+        links: { tapscorebook: ['stolen-base'] },
         layer: 'L2',
         category: 'tac',
         roles: ['pitcher', 'catcher', 'first', 'second', 'third', 'short'],
