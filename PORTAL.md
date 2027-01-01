@@ -48,7 +48,7 @@
      - パスワードを設定してください。（ゲーム）— 条件をクリアしていく言葉のゲーム — `/password-game/`
    - **載せ方の決まり**：DugoutTools のカード（2）より小さく、目立たない見た目（`.card-sm`）にする。画像・おすすめ文・宣伝の言葉を足さない。データの扱いの欄（3）より前に置かない。**これらのアプリは DugoutTools ではない。** 各アプリのページの題名・`og:title`・見出しに「DugoutTools」を付けない（シリーズの一つに見えてしまうため）。ポータルのカード文言にも DugoutTools を付けない。
    - **入れないもの**：これらのアプリを `shared/series.js`（DugoutToolsのアプリ一覧・フッター）、DUGOUTTOOLS.md §2 の台帳、各アプリのページ、sitemap.xml には入れない。各アプリは別リポジトリ（CLAUDE.md）で、ここはリンクだけ。アプリを足す・消すときは、この欄と PORTAL.md を同じPRで直す。
-6. **フッター**：`<div id="dt-series" data-parts="foot"></div>` ＋ `/shared/series.js`（フッター1行目「DugoutTools」、紹介ボタン「📣 DugoutToolsを紹介する」（§1 の紹介文＋DugoutToolsの専用ページ（§7）のURLを送る。共有・コピーは `/shared/share.v1.js`（DTShare）を使い、読みこめないときは series.js の従来処理で動く。DUGOUTTOOLS.md §7）、応援の行（説明の一文＋リンク。DUGOUTTOOLS.md §1）だけを出す。アプリは2のカードで並べているので、series.js の一覧は出さない。応援リンクはこの1つだけ。ポータルで手書きしない）
+6. **フッター**：`<div id="dt-series" data-parts="foot"></div>` ＋ `/shared/series.js`（1行目は出さない（見出しに DugoutTools があるため）。紹介ボタン「📣 DugoutToolsを紹介する」（§1 の紹介文＋DugoutToolsの専用ページ（§7）のURLを送る。共有・コピーは `/shared/share.v1.js`（DTShare）を使い、読みこめないときは series.js の従来処理で動く。DUGOUTTOOLS.md §7）、応援のボタンと短い一文（DUGOUTTOOLS.md §1）だけを出す。アプリは2のカードで並べているので、series.js の一覧は出さない。応援リンクはこの1つだけ。ポータルで手書きしない）
 
 | アプリ | 困りごと | 使う場面 |
 |---|---|---|

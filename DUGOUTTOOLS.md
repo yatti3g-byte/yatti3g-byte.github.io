@@ -1,4 +1,4 @@
-# DugoutTools 共通仕様 v62（2027-01-01）
+# DugoutTools 共通仕様 v63（2027-01-01）
 
 リポジトリ `yatti3g-byte.github.io` の直下に置く。各アプリは直下のフォルダ（フォルダ名＝URLのパス。変えない）。アプリ固有の仕様と矛盾したらアプリ固有を優先し、その差分を §10 に書き足す。
 MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存データ・ファイル形式は壊さない（変えるときは移行処理を付ける）。
@@ -6,15 +6,15 @@ MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存�
 
 ## 1. ブランド
 - シリーズ名：`DugoutTools`（1語。読み「ダグアウトツールズ」は読みを示すときだけ）。NG：Dugout Tools / dugouttools / DUGOUTTOOLS
-- 日本語の文中で前後にスペースを入れない：「DugoutToolsのアプリ」「DugoutToolsを応援する」
+- 日本語の文中で前後にスペースを入れない：「DugoutToolsのアプリ」「DugoutToolsを紹介する」
 - アプリ名：2語をつないだ英字（TapScore など）。カタカナにしない。後ろの日本語との間にスペースを入れない（「TapScoreで記録」）
 - 紹介文：ja「少年野球・中学野球の現場で使える、無料・登録なしの道具」／en「Free baseball tools for the dugout. No sign-up.」／es「Herramientas de béisbol gratis, sin registro.」
 - データの一言（紹介文に添える場合）：「記録や写真を、こちらのサーバーに送ることはありません。外に出るのは、自分で共有したり、AIアプリに渡したりしたときだけです。」
 - バージョン表記：`<App> X.Y`（半角スペース）。試作は後ろに「（試作版）」/「(prototype)」/「(prototipo)」
-- 応援：URL `https://buymeacoffee.com/formnote`。説明の一文＋リンクの形で出す
-  - ja「DugoutToolsは無料・広告なしで、個人で作っています。役に立ったら応援をお願いします（任意です）。」＋「☕ DugoutToolsを応援する」
-  - en「DugoutTools is free, ad-free, and made by one person. If it helps, please consider supporting it (optional).」＋「☕ Support DugoutTools」
-  - es「DugoutTools es gratis, sin anuncios y lo hace una sola persona. Si te sirve, puedes apoyarlo (es opcional).」＋「☕ Apoya a DugoutTools」
+- 応援：URL `https://buymeacoffee.com/formnote`。ボタン＋その下の短い一文の形で出す（フッターの見出し・1行目に DugoutTools があるので、ここでは名前をくり返さない）
+  - ja ボタン「☕ 応援する」＋「無料・広告なし、個人で作っています。応援は任意です。」
+  - en ボタン「☕ Support」＋「Free, ad-free, and made by one person. Support is optional.」
+  - es ボタン「☕ Apoyar」＋「Gratis, sin anuncios y hecho por una sola persona. El apoyo es opcional.」
 - ロゴ・ファビコンに⚾などの絵文字を使わない
 
 ## 2. アプリ台帳（一覧は常にこの順）
@@ -34,16 +34,16 @@ MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存�
 BaseballDecode の用語 id（bat-001 など）は公開したら変えない・消さない（ほかのアプリやURLから参照するため）。TapScorebook のプレーの id と、PlayRead の場面の id（def-001 など）・選択肢の id も同じ（公開したら変えない・消さない）
 
 一言説明（全ページ同じ文。MUST）：
-| 名前 | ja | 短い形（狭い場所だけ） | en | es |
-|---|---|---|---|---|
-| TapScore | 1球ずつタップして記録するスコアブック | スコアブック | A scorebook you keep one tap per pitch | Anotador de béisbol, un toque por lanzamiento |
-| PitchCount | 投げた球を1球ずつ記録し、制限まであと何球かを出す | 球数カウンター | Logs every pitch thrown and shows how many are left under your league's limit | Registra cada lanzamiento y muestra cuántos quedan según el límite de tu liga |
-| TapScorebook | 迷ったプレーの記号と書き方を、場面から引けるガイド | スコアの書き方 | Look up how to mark tricky plays in a scorebook, by situation | Busca cómo anotar jugadas difíciles en el scorebook, por situación |
-| CoachSync | 同時に進める練習メニューを組み立てる | 練習メニュー作り | Plan practice drills that run at the same time | Organiza ejercicios de práctica que se hacen al mismo tiempo |
-| BaseballDecode | 指導の言葉を、体の動きと練習に訳す野球用語辞典 | 野球用語の翻訳 | Turns coaching phrases into body movements and drills | Traduce las frases de los entrenadores a movimientos y ejercicios |
-| PlayRead | 野球の状況判断や戦術を、シミュレーションで体験するアプリ | 状況判断の練習 | Practice baseball decisions with simulated game situations | Practica decisiones de béisbol con situaciones de juego simuladas |
-| FormNote | 打撃・投球のフォームを、2画面比較・コマ送り・角度測定で確認 | フォームの確認 | Check batting and pitching form with side-by-side video, frame-by-frame and angle tools | Revisa la técnica de bateo y pitcheo con dos videos lado a lado, cuadro a cuadro y medición de ángulos |
-| ShotFind | チームの試合写真から、わが子の写真を探す | わが子の写真探し | Find photos of your child in team game photos | Encuentra las fotos de tu hijo entre las fotos del equipo |
+| 名前 | ja | 短い形（狭い場所とシリーズ一覧） | en | es | 短い形 en | 短い形 es |
+|---|---|---|---|---|---|---|
+| TapScore | 1球ずつタップして記録するスコアブック | スコアブック | A scorebook you keep one tap per pitch | Anotador de béisbol, un toque por lanzamiento | Scorebook | Anotador |
+| PitchCount | 投げた球を1球ずつ記録し、制限まであと何球かを出す | 球数カウンター | Logs every pitch thrown and shows how many are left under your league's limit | Registra cada lanzamiento y muestra cuántos quedan según el límite de tu liga | Pitch counter | Contador de lanzamientos |
+| TapScorebook | 迷ったプレーの記号と書き方を、場面から引けるガイド | スコアの書き方 | Look up how to mark tricky plays in a scorebook, by situation | Busca cómo anotar jugadas difíciles en el scorebook, por situación | How to score tricky plays | Cómo anotar jugadas difíciles |
+| CoachSync | 同時に進める練習メニューを組み立てる | 練習メニュー作り | Plan practice drills that run at the same time | Organiza ejercicios de práctica que se hacen al mismo tiempo | Practice planner | Planificador de práctica |
+| BaseballDecode | 指導の言葉を、体の動きと練習に訳す野球用語辞典 | 野球用語の翻訳 | Turns coaching phrases into body movements and drills | Traduce las frases de los entrenadores a movimientos y ejercicios | Coaching phrases decoded | Frases de entrenador explicadas |
+| PlayRead | 野球の状況判断や戦術を、シミュレーションで体験するアプリ | 状況判断の練習 | Practice baseball decisions with simulated game situations | Practica decisiones de béisbol con situaciones de juego simuladas | Game-sense practice | Práctica de decisiones |
+| FormNote | 打撃・投球のフォームを、2画面比較・コマ送り・角度測定で確認 | フォームの確認 | Check batting and pitching form with side-by-side video, frame-by-frame and angle tools | Revisa la técnica de bateo y pitcheo con dos videos lado a lado, cuadro a cuadro y medición de ángulos | Form check | Revisión de técnica |
+| ShotFind | チームの試合写真から、わが子の写真を探す | わが子の写真探し | Find photos of your child in team game photos | Encuentra las fotos de tu hijo entre las fotos del equipo | Find your child's photos | Fotos de tu hijo |
 - en/es のページで日本語だけのアプリには「(Japanese only)」「(solo en japonés)」を添える。en/es の文はネイティブ未確認
 - 一覧では表示中のアプリ自身を太字・リンクなしにする
 - 対象外：ScoreScan（claude.ai 内のみで動くため一覧に入れない）
@@ -128,16 +128,17 @@ note 記事（使い方ページ・ポータルからリンクする。別タブ
 - 使い方ページ `help.html`：`og:type` は article、`og:url` と canonical は help.html
 - 言語版のあるアプリ（FormNote など）は、canonical の後に `<link rel="alternate" hreflang="ja|en|es|x-default" href="…">` を入れる（各言語の同じページを指す。x-default は ja）。スペイン語は `es` と書く（`es-419` はGoogleが読めない。`<html lang>` は `es-419` のままでよい）。`tools/check` が、どの形の言語版も確かめる
 - 本体の最後（設定画面やページ末尾）に、シリーズ一覧＋フッター（MUST）：
-  - シリーズ一覧：見出し「DugoutToolsのアプリ」＋紹介文（§1）＋ §2 の全アプリのカード（一言説明つき。自分は太字・リンクなし）
-  1. `{App} X.Y · DugoutTools`。「DugoutTools」は専用ページ `/DugoutTools/` へのリンク（記録中の画面を残すため、一覧と同じく新しいタブ。en/es では「(Japanese only)」「(solo en japonés)」を添える）
-  2. 紹介ボタン「📣 このアプリを紹介する」（en「📣 Share this app」／es「📣 Compartir esta app」。中身は §7）
-  3. 応援（§1 の説明の一文＋リンク）
+  - シリーズ一覧：見出し「DugoutToolsのアプリ」＋ §2 のまとまりごとの小見出し（試合の記録・練習と指導・試合のあと／en Game records・Practice & coaching・After the game／es Registro del partido・Práctica y entrenamiento・Después del partido）＋ 各アプリを1行ずつ（名前＋§2 の一言説明の「短い形」。枠で囲まず、行の間に線。600px以上で2列。自分は「このアプリ」の印・リンクなし）。紹介文（§1）はここに出さない（DugoutToolsのページにあるため）
+  - フッターは左揃え。中揃え・1項目1行にしない
+  1. `{App} X.Y · 更新日 YYYY-MM-DD · DugoutTools` を1行で。「DugoutTools」は専用ページ `/DugoutTools/` へのリンク（記録中の画面を残すため、一覧と同じく新しいタブ。en/es では「(Japanese only)」「(solo en japonés)」を添える）
+  2. 紹介ボタン「📣 このアプリを紹介する」（en「📣 Share this app」／es「📣 Compartir esta app」。中身は §7）と応援ボタン（§1）を横に並べる
+  3. 応援の短い一文（§1）
 - 応援リンクは1ページに1つ（series.js が出す）。ページに独自の応援欄を作らない
 - 一覧とフッターは /shared/series.js が描く。各ページには `<div id="dt-series" data-version="X.Y"></div>` と `<script src="/shared/series.js" defer></script>` だけを置き、手書きしない
-- **更新日（MUST）**：アプリの本体のページ（言語版も）の `#dt-series` に `data-updated="YYYY-MM-DD"` を付ける。フッターに「更新日」と出る。そのアプリのフォルダの中を変えたら、どの言語版も作業した日（日本時間）に直す（直し忘れは `tools/check/check-updated.mjs` がPRで止める）。版の番号とは別
-- `data-parts="foot"` を付けると、一覧の欄を出さず、フッター（1行目・紹介ボタン・応援）だけを出す（ポータルのように、ページ自身がアプリを並べるとき）。アプリのフォルダの外のページ（ポータルとDugoutToolsの専用ページ）では、紹介ボタンは「📣 DugoutToolsを紹介する」になる
+- **更新日（MUST）**：アプリの本体のページ（言語版も）の `#dt-series` に `data-updated="YYYY-MM-DD"` を付ける。フッターの1行目に「更新日」と出る。そのアプリのフォルダの中を変えたら、どの言語版も作業した日（日本時間）に直す（直し忘れは `tools/check/check-updated.mjs` がPRで止める）。版の番号とは別
+- `data-parts="foot"` を付けると、一覧の欄を出さず、フッター（紹介ボタン・応援）だけを出す（ポータルのように、ページ自身がアプリを並べるとき）。アプリの外のページでは、見出しに DugoutTools があるので1行目を出さない（`data-updated` があるときは更新日だけ出す）。アプリのフォルダの外のページ（ポータルとDugoutToolsの専用ページ）では、紹介ボタンは「📣 DugoutToolsを紹介する」になる
 - 使い方ページから本体へ戻るリンクは `./`（`index.html` と書かない。同じページのアドレスを1つにするため）
-- 使い方ページ（MUST）：はじめる手順 → 主な機能 → データの扱い（§6 の3つの見出し） → よくある質問 → noteの記事（そのアプリの記事があるときだけ。ja のページだけ。§2 の「note 記事」の表から） → シリーズ一覧（一言説明つき） → フッター
+- 使い方ページ（MUST）：はじめる手順 → 主な機能 → データの扱い（§6 の3つの見出し） → よくある質問 → noteの記事（そのアプリの記事があるときだけ。ja のページだけ。§2 の「note 記事」の表から） → シリーズ一覧（短い形つき） → フッター
 - 外部リンクは `target="_blank" rel="noopener"`
 
 ## 6. データとプライバシー
@@ -207,7 +208,7 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.a
 
 ## 12. 新しいアプリを追加するとき
 0. アプリを直下のフォルダとして作る（フォルダ名＝URL）
-1. どのまとまり（試合の記録・練習と指導・試合のあと）のどこに入るかを決め、§2 のその位置に行を足す（id、名前、塁＝まだ使っていない2つの組み合わせ（§3）、URL、言語、接頭辞、sw）と一言説明（ja／短い形／en／es）
+1. どのまとまり（試合の記録・練習と指導・試合のあと）のどこに入るかを決め、§2 のその位置に行を足す（id、名前、塁＝まだ使っていない2つの組み合わせ（§3）、URL、言語、接頭辞、sw）と一言説明（ja／短い形／en／es／短い形 en／短い形 es）
 2. §3 のロゴで、1で決めた2つの塁を `on` にした形の `favicon.svg`・`apple-touch-icon.png` を作る（全塁 `on` はシリーズ専用なので使わない）
 3. §4 のトークン、§5 の `<head>`・フッター・使い方ページ、§6 の保存の決まり、§9 のリリース前の確認を満たす
 4. shared/series.js の APPS と `apps.json` に、§2 と同じ位置で1行足す（全アプリの一覧とフッターに出る）
