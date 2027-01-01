@@ -226,6 +226,15 @@
       function symOf(play) {
         return play.sym[state.style];
       }
+      // 早稲田式のフライの印。データでは「7⌒」と書き、画面では ⌒ を守備番号の「上」にのせて描く
+      const FLY_ARC = /(\d)⌒/g;
+      function symHtml(text) {
+        return esc(text).replace(FLY_ARC, '<span class="sym-fly">$1<span class="sr-only">（上にフライの印）</span></span>');
+      }
+      // 読み上げ用。「7⌒」を「7、上にフライの印」と読む
+      function symSpeech(text) {
+        return String(text).replace(FLY_ARC, "$1（上にフライの印）");
+      }
 
       // マス目の図。進んだ塁は「赤い太線＋大きい丸」で示す（色だけに頼らない）。small はカード用（文字なし）
       function buildDiamondSvg(diagram, small) {
@@ -240,7 +249,9 @@
         const out = diagram && diagram.out ? diagram.out : "";
         const w = small ? 88 : 150;
         const h = small ? 70 : 120;
-        const desc = "マス目の図：" + (has4 ? "本塁まで1周" : has3 ? "三塁まで進塁" : has2 ? "二塁まで進塁" : has1 ? "一塁まで進塁" : "進塁なし") + (out ? "、アウト" + out : "") + (label && !small ? "、記入「" + label + "」" : "");
+        const desc = "マス目の図：" + (has4 ? "本塁まで1周" : has3 ? "三塁まで進塁" : has2 ? "二塁まで進塁" : has1 ? "一塁まで進塁" : "進塁なし") + (out ? "、アウト" + out : "") + (label && !small ? "、記入「" + symSpeech(label) + "」" : "");
+        // フライの印（1けたの番号＋⌒）は、番号の上に弧を描く
+        const fly = /^(\d)⌒$/.exec(label);
         return `
           <svg width="${w}" height="${h}" viewBox="0 0 150 120" role="img" aria-label="${esc(desc)}">
             <rect class="dg-bg" x="4" y="4" width="142" height="112" rx="8" />
@@ -254,7 +265,8 @@
             <circle class="dg-base${has2 ? " on" : ""}" cx="60" cy="16" r="${has2 ? 6 : 3.5}" />
             <circle class="dg-base${has3 ? " on" : ""}" cx="16" cy="60" r="${has3 ? 6 : 3}" />
             ${out ? `<text class="dg-out${out === "●" ? " run" : ""}" x="60" y="65" text-anchor="middle">${out}</text>` : ""}
-            ${label && !small ? `<text class="dg-label" x="112" y="106" text-anchor="end">${esc(label)}</text>` : ""}
+            ${label && !small && !fly ? `<text class="dg-label" x="112" y="106" text-anchor="end">${esc(label)}</text>` : ""}
+            ${fly && !small ? `<text class="dg-label" x="112" y="106" text-anchor="end">${fly[1]}</text><path class="dg-arc" d="M104.5 95 Q108.5 89 112.5 95" />` : ""}
           </svg>
         `;
       }
@@ -461,10 +473,10 @@
         cardListEl.innerHTML = items.map(function (play) {
           const favActive = isFav(play.id);
           return `
-            <article class="play-card" data-id="${play.id}" tabindex="0" role="button" aria-label="${esc(play.name)}。${esc(play.line)}。記号 ${esc(symOf(play))}。詳細を開く">
+            <article class="play-card" data-id="${play.id}" tabindex="0" role="button" aria-label="${esc(play.name)}。${esc(play.line)}。記号 ${esc(symSpeech(symOf(play)))}。詳細を開く">
               <div class="card-head">
                 <h3 class="card-name">${esc(play.name)}</h3>
-                <span class="card-sym" title="記号">${esc(symOf(play))}</span>
+                <span class="card-sym" title="記号">${symHtml(symOf(play))}</span>
                 <button
                   type="button"
                   class="fav-btn ${favActive ? "active" : ""}"
@@ -497,7 +509,7 @@
       function fillModalSymbol(play) {
         const altStyle = state.style === "waseda" ? "keio" : "waseda";
         modalStyleNameEl.textContent = "書く記号（" + STYLE_NAMES[state.style] + "）";
-        modalSymbolEl.textContent = symOf(play);
+        modalSymbolEl.innerHTML = symHtml(symOf(play));
         modalDiagramEl.innerHTML = buildDiamondSvg(play.diagram, false);
         modalHowEl.textContent = "書き方：" + play.symbols[state.style];
         modalConclusionTextEl.textContent = play.conclusionText;
