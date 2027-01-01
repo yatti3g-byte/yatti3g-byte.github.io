@@ -64,6 +64,7 @@ const BROWSER = {
   "baseballdecode-positioning.browser.test.js": 4,
   "baseballdecode.browser.test.js": 2,
   "tapscore.lang.browser.test.js": 2,
+  "tapscore.rules.browser.test.js": 6,
   "baseballdecode-split.browser.test.js": 2,
   "datetime.browser.test.js": 1
 };
