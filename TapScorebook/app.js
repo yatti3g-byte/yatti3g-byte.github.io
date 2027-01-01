@@ -235,8 +235,8 @@
         const w = small ? 88 : 150;
         const h = small ? 70 : 120;
         const desc = "マス目の図：" + (has4 ? "本塁まで1周" : has3 ? "三塁まで進塁" : has2 ? "二塁まで進塁" : has1 ? "一塁まで進塁" : "進塁なし") + (out ? "、アウト" + out : "") + (label && !small ? "、記入「" + symSpeech(label) + "」" : "");
-        // フライの印（1けたの番号＋⌒）は、番号の上に弧を描く
-        const fly = /^(\d)⌒$/.exec(label);
+        // フライの印（番号＋⌒。例：「7⌒」「◇ 8⌒」）は、⌒ を除いた文字を書き、最後の番号の上に弧を描く
+        const fly = /^(.*\d)⌒$/.exec(label);
         return `
           <svg width="${w}" height="${h}" viewBox="0 0 150 120" role="img" aria-label="${esc(desc)}">
             <rect class="dg-bg" x="4" y="4" width="142" height="112" rx="8" />
