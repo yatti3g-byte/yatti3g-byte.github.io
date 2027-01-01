@@ -207,11 +207,11 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.a
 
 ## 12. 新しいアプリを追加するとき
 0. アプリを直下のフォルダとして作る（フォルダ名＝URL）
-1. §2 に行を足す（id、名前、塁＝なし、URL、言語、接頭辞、sw）と一言説明（ja／短い形／en／es）
-2. §3 のロゴで `favicon.svg`・`apple-touch-icon.png` を作る
+1. どのまとまり（試合の記録・練習と指導・試合のあと）のどこに入るかを決め、§2 のその位置に行を足す（id、名前、塁＝まだ使っていない2つの組み合わせ（§3）、URL、言語、接頭辞、sw）と一言説明（ja／短い形／en／es）
+2. §3 のロゴで、1で決めた2つの塁を `on` にした形の `favicon.svg`・`apple-touch-icon.png` を作る（全塁 `on` はシリーズ専用なので使わない）
 3. §4 のトークン、§5 の `<head>`・フッター・使い方ページ、§6 の保存の決まり、§9 のリリース前の確認を満たす
-4. shared/series.js の APPS に1行足す（全アプリの一覧とフッターに出る）
-5. ポータルとDugoutToolsの専用ページのカード（PORTAL.md §3 の表）にも足す
+4. shared/series.js の APPS と `apps.json` に、§2 と同じ位置で1行足す（全アプリの一覧とフッターに出る）
+5. ポータルとDugoutToolsの専用ページのカード（PORTAL.md §3 の表）にも、同じ位置に、まとまりの名前の札で足す
 6. アプリのフォルダに sitemap.xml を作り（各URLに lastmod）、直下の sitemap.xml に1行足す
 7. この文書の版と日付を上げる
 
