@@ -46,6 +46,16 @@ test("プレーの形がそろっている（早稲田式と慶應式の両方�
   for (const c of CATEGORIES) assert.equal(new Set(plays.filter(p => p.category === c).map(p => p.catLabel)).size, 1, c);
 });
 
+test("早稲田式のフライの印（⌒）は、説明の文で番号の横に書かない（番号の上にのせる印のため）", () => {
+  for (const p of plays) {
+    for (const text of [p.symbols.waseda, p.symbols.keio, p.conclusionText, p.position, p.reason, p.symExample || ""]) {
+      assert.doesNotMatch(text, /\d\s*⌒/, `${p.id}：「数字⌒」は画面で上にのらない文の中にある`);
+    }
+  }
+  // 記号（sym・図の文字）は、画面で ⌒ を上にのせて描く
+  assert.equal(plays.find(p => p.id === "fly-out").sym.waseda, "7⌒");
+});
+
 test("一覧カードの文と「違い」の組が、実在するプレーを指す", () => {
   assert.deepEqual(Object.keys(cardText).sort(), [...IDS].sort());
   for (const [id, t] of Object.entries(cardText)) assert.ok(t[0] && t[1], id);

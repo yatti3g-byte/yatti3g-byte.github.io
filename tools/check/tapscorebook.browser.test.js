@@ -62,6 +62,30 @@ test("書き方とお気に入りが、開き直しても残る", async () => {
   await close();
 });
 
+test("早稲田式のフライの印は、守備番号の上に描く", async () => {
+  const { page, close } = await open({ hash: "#fly-out" });
+  await page.locator("#modalBackdrop.open").waitFor();
+  for (const sel of ["#modalSymbol", '#cardList [data-id="fly-out"] .card-sym']) {
+    const box = page.locator(sel);
+    assert.equal(await box.locator(".sym-fly").count(), 1, sel);
+    assert.ok(!(await box.evaluate(e => e.textContent)).includes("⌒"), sel + " に ⌒ の文字が横に出ている");
+    // 弧（::before）が数字より上にある
+    const [arcBottom, digitTop] = await box.locator(".sym-fly").evaluate(e => {
+      const r = e.getBoundingClientRect(), b = getComputedStyle(e, "::before");
+      return [r.top + parseFloat(b.top) + parseFloat(b.height), r.top + parseFloat(getComputedStyle(e).paddingTop)];
+    });
+    assert.ok(arcBottom <= digitTop + 1, `${sel}：弧が数字の上にない`);
+  }
+  assert.equal(await page.locator("#modalDiagram .dg-arc").count(), 1);
+  assert.ok(!(await page.locator("#modalDiagram svg").innerHTML()).includes("⌒"));
+  assert.match(await page.locator("#modalDiagram svg").getAttribute("aria-label"), /7（上にフライの印）/);
+  // 慶應式は F7（印を横に付ける書き方）のまま
+  await page.locator('#modalSheet .style-btn[data-style="keio"]').click();
+  assert.equal(await page.locator("#modalSymbol").innerText(), "F7");
+  assert.equal(await page.locator("#modalDiagram .dg-arc").count(), 0);
+  await close();
+});
+
 test("よく使う言葉で探せる", async () => {
   const { page, close } = await open();
   for (const [word, id] of [["振り逃げ", "dropped-third-strike"], ["盗塁", "stolen-base"], ["ゲッツー", "double-play"], ["タッチアップ", "sacrifice-fly"]]) {
