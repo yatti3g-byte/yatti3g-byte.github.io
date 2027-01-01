@@ -224,7 +224,7 @@ window.TS_UI_ES = {
   // adv
   "adv.title": "{what}: revisa los corredores",
   "adv.dpOut": "Marca como “Out” al corredor que sacaron en el doble play.",
-  "adv.tagUp": "Si el corredor de tercera pisó y anotó, elige “Anota”. Se anotará como elevado de sacrificio.",
+  "adv.tagUp": "Si el corredor de tercera pisó y anotó, elige “Anota”. Si un jardinero atrapó el elevado o la línea, se anotará como elevado de sacrificio.",
   "adv.sum": "En este turno: outs {outs} · carreras {runs}",
   "adv.conflict": "Hay dos corredores en la misma base. Corrige a dónde van.",
   "adv.ok": "Anotar esto",

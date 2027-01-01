@@ -59,7 +59,7 @@ window.TS_ENGINE_TEXT_EN = {
   endAt: ' — ended in the {half} of inning {inn}{outs}', top: 'top', bottom: 'bottom', endOuts: ', {n} out(s)',
   winRelief: 'Reliever {w} pitched less than 1 inning and allowed runs in the inning he entered, so the winning pitcher is the next reliever, {next}.',
   winStarter: 'Starter {st} left before completing {inn} innings, so the winning pitcher{who}{short}', winIs: ' is reliever {w}.', winNone: ': none.',
-  winShort: ' (In games shorter than 5 innings, the requirement is one inning less than the number of defensive innings.)',
+  winShort: ' (The rules don’t cover games shorter than 5 innings, so this app requires one inning less than the number of defensive innings. Change it if your tournament has its own rule.)',
   winClose: 'The relievers’ innings pitched differ by less than 1 inning, so this is normally the official scorer’s call. Here, the reliever with the most innings pitched gets the win.',
   // 回の表示（「Top 5」「Bot 5」）と、回の番号だけの表示
   inning(inn, half) { return (half ? 'Bot ' : 'Top ') + inn; },

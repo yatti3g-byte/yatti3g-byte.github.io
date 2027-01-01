@@ -53,7 +53,7 @@ const ENGINE_TEXT={
     endAt:'　{inn}回{half}{outs}で終了',top:'表',bottom:'裏',endOuts:' {n}アウト',
     winRelief:'救援の{w}は1回未満で、登板した回に失点したため、勝利投手は次に登板した{next}。',
     winStarter:'先発・{st}は{inn}回未満で降板したため、勝利投手{who}{short}',winIs:'は救援の{w}。',winNone:'なし。',
-    winShort:'（5回未満の試合は、守備回数より1回少ない回数を条件にしています）',
+    winShort:'（規則には5回未満の試合の決まりがないため、このアプリでは守備回数より1回少ない回数を条件にしています。大会の決まりがあれば直してください）',
     winClose:'救援投手どうしの投球回の差が1回未満のため、本来は記録員が判断します。ここでは投球回が最も多い投手にしています。',
     // 回の表示（「5回表」）と、回の番号だけの表示（成績表の見出し・投手の登板した回）
     inning(inn,half){return inn+'回'+(half?'裏':'表');},
@@ -315,7 +315,8 @@ function replay(g){
     [0,1].forEach(t=>{S.pst[t].forEach(r=>{
       if(r.starter||!r.out||r.outs<1||r.kill)return;
       if((t===w&&(r.n===dec.W||r.n===dec.S))||(t===1-w&&r.n===dec.L))return;
-      const saveSit=r.lead>0&&(r.lead<=3||r.lead<=r.on+2)&&!r.lost&&r.leave>0;
+      // NPB のホールド：リードの場面で出て（3点差以内なら1回以上、同点の走者が塁・打席・次打者にいる、または3回以上）、リードを保って降板
+      const saveSit=r.lead>0&&((r.lead<=3&&r.outs>=3)||r.lead<=r.on+2||r.outs>=9)&&!r.lost&&r.leave>0;
       const tieSit=r.lead===0&&((r.ra===0&&r.leave>=0)||r.leave>0);
       if(saveSit||tieSit)dec.H.push(t+'|'+r.n);});});
     S.dec=dec;
@@ -434,7 +435,7 @@ const UI_STRINGS={
     'dpk.note':'ライナーやフライで走者が戻れずにアウトになったときは「ライナー」「フライ」。打者の「併殺打」に数えるのはゴロだけです。',
     // 走者の確認（打球のあと）
     'adv.title':'{what}：走者を確認','adv.dpOut':'戻れずにアウトになった走者を「アウト」にしてください。',
-    'adv.tagUp':'三塁走者がタッチアップで還ったら「生還」を選んでください。犠牲フライとして記録します。',
+    'adv.tagUp':'三塁走者がタッチアップで還ったら「生還」を選んでください。外野手が捕ったフライ・ライナーなら、犠牲フライとして記録します。',
     'adv.sum':'この打席で　アウト {outs}　得点 {runs}','adv.conflict':'同じ塁に2人います。行き先を直してください。','adv.ok':'この内容で記録',
     'dest.out':'アウト','dest.1':'1塁','dest.2':'2塁','dest.3':'3塁','dest.home':'生還','dest.stay':'そのまま',
     'dest.batter':'打者　{n}番 {who}','dest.runner':'{base}塁走者　{n}番 {who}',
@@ -2024,7 +2025,7 @@ function scoreTab(g,S){
   const hasRun=[1,2,3].some(k=>S.bases[k]),n=(g.ev||[]).length;
   if(Q&&!midCount){
     const rb=(code,label,cls,span)=>{let dis=false;
-      if((code==='DP'||code==='SAC'||code==='FC')&&!hasRun)dis=true;if(code==='DP'&&S.outs>=2)dis=true;if(code==='SF'&&(!S.bases[3]||S.outs>=2))dis=true;
+      if((code==='DP'||code==='SAC'||code==='FC')&&!hasRun)dis=true;if((code==='DP'||code==='SAC')&&S.outs>=2)dis=true;if(code==='SF'&&(!S.bases[3]||S.outs>=2))dis=true;
       return '<button class="btn qb '+(cls||'')+(span?' span2':'')+'" data-act="qres" data-res="'+code+'"'+(dis?' disabled':'')+'>'+label+'</button>';};
     h+='<div class="lastrow"><p class="last" role="status">'+esc(lastText(g,S))+'</p>'+fixBtn(g)+'<button class="savest" data-act="save-retry"></button></div><div class="pad qpad">'+
       '<button class="btn sm" data-act="undo"'+((ui.ins!=null?ui.insN:n)?'':' disabled')+'>'+ut('rec.undo')+'</button><button class="btn sm" data-act="runner"'+(hasRun?'':' disabled')+'>'+ut('rec.runner')+'</button>'+
@@ -2578,7 +2579,8 @@ function closeSheet(){ui.sheet=null;ui.conf=null;const s=$('#sheet');s.hidden=tr
 function resBtn(code,S,cls,label){
   const hasRun=[1,2,3].some(k=>S.bases[k]);let dis=false;
   if((code==='DP'||code==='SAC'||code==='FC')&&!hasRun)dis=true;
-  if(code==='DP'&&S.outs>=2)dis=true;
+  // 2アウトの併殺打・犠打はない（犠打は0・1アウトだけ。規則9.08(a)）
+  if((code==='DP'||code==='SAC')&&S.outs>=2)dis=true;
   if(code==='SF'&&(!S.bases[3]||S.outs>=2))dis=true;
   return '<button class="btn '+(cls||'')+'" data-act="res" data-res="'+code+'"'+(dis?' disabled':'')+'>'+(label||RES[code].l)+'</button>';
 }
@@ -2610,7 +2612,7 @@ function renderSheet(){
       '<p class="sum">'+ut('dpk.note')+'</p><button class="btn" data-act="sheet-close">'+ut('sheet.cancel')+'</button>';
   }else if(ui.sheet==='adv'){
     const p=ui.pend,bt=S.half;
-    const tag=(p.res==='FO'||p.res==='LO')&&S.bases[3]&&S.outs<2;
+    const tag=(p.res==='FO'||p.res==='LO')&&S.bases[3]&&S.outs<2&&!(p.f>=1&&p.f<=6);
     h+='<h3>'+ut('adv.title',{what:esc(pendLabel(p))})+'</h3>'+(p.dp&&p.res!=='DP'?'<p class="sum">'+ut('adv.dpOut')+'</p>':'')+(tag?'<p class="sum">'+ut('adv.tagUp')+'</p>':'')+destBlock(p,S.bases,S.lu,bt,S.cur);
     const ds=[p.b].concat(Object.keys(p.r).map(k=>p.r[k]));const bad=destConflict(p.b,p.r);
     h+='<p class="sum">'+ut('adv.sum',{outs:ds.filter(v=>v===0).length,runs:ds.filter(v=>v>=4).length})+'</p>';
@@ -2763,8 +2765,9 @@ function afterPlace(){
 }
 function commitBip(){
   const p=ui.pend;if(!p)return;
-  // フライ・ライナーで三塁走者がタッチアップして生還したら犠牲フライにする
-  if((p.res==='FO'||p.res==='LO')&&p.b===0&&p.r&&p.r[3]===4&&ui.S.outs<2)p.res='SF';
+  // フライ・ライナーで三塁走者がタッチアップして生還したら犠牲フライにする（規則9.08(d)）。
+  // 捕った野手を内野手（1〜6）と選んだときは変えない（外野へ下がった内野手の捕球は、犠飛のボタンで入れる）
+  if((p.res==='FO'||p.res==='LO')&&p.b===0&&p.r&&p.r[3]===4&&ui.S.outs<2&&!(p.f>=1&&p.f<=6))p.res='SF';
   const e={t:'bip',res:p.res,b:p.b};if(p.q)e.q=1;
   if(p.f)e.f=p.f;if(p.x!=null){e.x=Math.round(p.x);e.y=Math.round(p.y);}
   if(p.r&&Object.keys(p.r).length)e.r=p.r;

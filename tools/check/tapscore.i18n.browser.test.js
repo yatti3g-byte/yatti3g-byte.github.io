@@ -104,7 +104,22 @@ const BASE_FIXES = [
 [
 "if(k.b>=3||/四球/.test(e.text))x.b3++;",
 "if(k.b>=3||KIND_RE.walk.test(e.text))x.b3++;"
-]
+],
+// 横断点検（Issue #235 PR2）：犠牲フライの自動変換（内野手を選んだときは変えない）、2アウトの犠打を選べない、NPB のホールドの条件（3点差以内は1回以上・3回以上）、5回未満の勝利投手の注記、タッチアップの案内。main の版にも同じ直しを当てて比べる
+["  if((p.res==='FO'||p.res==='LO')&&p.b===0&&p.r&&p.r[3]===4&&ui.S.outs<2)p.res='SF';",
+"  if((p.res==='FO'||p.res==='LO')&&p.b===0&&p.r&&p.r[3]===4&&ui.S.outs<2&&!(p.f>=1&&p.f<=6))p.res='SF';"],
+["    const tag=(p.res==='FO'||p.res==='LO')&&S.bases[3]&&S.outs<2;",
+"    const tag=(p.res==='FO'||p.res==='LO')&&S.bases[3]&&S.outs<2&&!(p.f>=1&&p.f<=6);"],
+["if(code==='DP'&&S.outs>=2)dis=true;if(code==='SF'",
+"if((code==='DP'||code==='SAC')&&S.outs>=2)dis=true;if(code==='SF'"],
+["  if(code==='DP'&&S.outs>=2)dis=true;\n",
+"  if((code==='DP'||code==='SAC')&&S.outs>=2)dis=true;\n"],
+["      const saveSit=r.lead>0&&(r.lead<=3||r.lead<=r.on+2)&&!r.lost&&r.leave>0;",
+"      const saveSit=r.lead>0&&((r.lead<=3&&r.outs>=3)||r.lead<=r.on+2||r.outs>=9)&&!r.lost&&r.leave>0;"],
+["    winShort:'（5回未満の試合は、守備回数より1回少ない回数を条件にしています）',",
+"    winShort:'（規則には5回未満の試合の決まりがないため、このアプリでは守備回数より1回少ない回数を条件にしています。大会の決まりがあれば直してください）',"],
+["    'adv.tagUp':'三塁走者がタッチアップで還ったら「生還」を選んでください。犠牲フライとして記録します。',",
+"    'adv.tagUp':'三塁走者がタッチアップで還ったら「生還」を選んでください。外野手が捕ったフライ・ライナーなら、犠牲フライとして記録します。',"]
 ];
 function patchBase(text) {
   let t = text;

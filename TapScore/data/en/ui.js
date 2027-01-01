@@ -224,7 +224,7 @@ window.TS_UI_EN = {
   // adv
   "adv.title": "{what}: check the runners",
   "adv.dpOut": "Mark the runner who was doubled off as “Out.”",
-  "adv.tagUp": "If the runner on third tagged up and scored, choose “Scores.” It will be recorded as a sacrifice fly.",
+  "adv.tagUp": "If the runner on third tagged up and scored, choose “Scores.” If an outfielder caught the fly or liner, it will be recorded as a sacrifice fly.",
   "adv.sum": "This at-bat: outs {outs} · runs {runs}",
   "adv.conflict": "Two runners are on the same base. Please fix where they go.",
   "adv.ok": "Record this",
