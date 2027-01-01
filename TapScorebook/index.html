@@ -30,12 +30,11 @@
       <div class="intro-body">
         <p><strong>TapScorebook</strong> は「野球のスコアブックの書き方・記入方法を学ぶ」ための無料Webツールです。試合の記録・スコア管理・分析を行う場合は
           <a href="https://yatti3g-byte.github.io/TapScore/">TapScore</a> をご利用ください。</p>
-        <p class="notice">※スコア記号は<strong>流派（早稲田式・慶應式）・連盟・チームごとに慣例や表記差</strong>があります。本ガイドは少年野球で広く使われる代表的な記入例です。最終的には所属チームのルールに合わせて記入してください。</p>
+        <p class="notice">※記号は、少年野球で広く使われている<strong>早稲田式</strong>の代表的な記入例です。スコア記号は連盟・チームごとに慣例や表記差があります。最終的には所属チームのルールに合わせて記入してください。</p>
         <h2>画面の見方</h2>
         <ul>
           <li>カードのプレー名の右にある小さな文字が、スコアブックに書く記号です（例：E6＝遊撃手の失策）。カードを押すと、何が起きたか・具体例・記号・書く場所（図）の順に出ます。説明がいらないときは「くわしく」を閉じると、記号と書く場所だけになります（次に開いたときも覚えています）。</li>
           <li>記号の数字は守備番号です（1 投手〜9 右翼手）。下の「守備番号」を押すと、位置の図が出ます。</li>
-          <li>「早稲田式」「慶應式」を押すと、その方式の記号に切りかわります。</li>
         </ul>
       </div>
     </details>
@@ -66,15 +65,8 @@
         <span id="resultCount">28件</span>
         <button type="button" class="filter-clear" id="filterClearBtn" hidden>✕ 絞り込みを解除</button>
       </div>
-      <div class="style-switch" role="group" aria-label="記入の方式">
-        <button type="button" class="style-btn" data-style="waseda" aria-pressed="true">早稲田式</button>
-        <button type="button" class="style-btn" data-style="keio" aria-pressed="false">慶應式</button>
-      </div>
+      <span class="style-label">記号：早稲田式</span>
     </div>
-    <details class="style-help" id="styleHelpList">
-      <summary><span>早稲田式・慶應式とは？</span><span class="intro-more">詳しく</span></summary>
-      <p class="style-help-body"></p>
-    </details>
 
     <section class="card-list" id="cardList" aria-live="polite" aria-label="プレーの一覧"></section>
   </main>
@@ -103,10 +95,6 @@
       <div class="sym-hero">
         <div class="sym-hero-head">
           <span class="hero-label" id="modalStyleName">書く記号（早稲田式）</span>
-          <div class="style-switch" role="group" aria-label="記入の方式">
-            <button type="button" class="style-btn" data-style="waseda" aria-pressed="true">早稲田式</button>
-            <button type="button" class="style-btn" data-style="keio" aria-pressed="false">慶應式</button>
-          </div>
         </div>
         <div class="sym-row">
           <div class="sym-big" id="modalSymbol">記号</div>
@@ -115,10 +103,6 @@
           <p class="sym-example" id="modalSymExample" hidden></p>
           <p id="modalConclusionText"></p>
         </div>
-        <details class="style-help" id="styleHelpModal">
-          <summary><span>早稲田式・慶應式とは？</span><span class="intro-more">詳しく</span></summary>
-          <p class="style-help-body"></p>
-        </details>
       </div>
 
       <div class="section-box position-box">
@@ -128,7 +112,6 @@
           <div class="position-text">
             <p class="how" id="modalHow"></p>
             <p id="modalPosition"></p>
-            <p class="alt-style-note" id="modalAltStyle"></p>
           </div>
         </div>
       </div>
@@ -235,7 +218,7 @@
   <script src="app.js"></script>
   <div class="dugout-footer">
     <p>※表示設定・お気に入りはこの端末のブラウザに保存し、外部のサーバーへは送りません。保存できなかったときは、画面でお知らせします。</p>
-    <div id="dt-series" data-version="1.8" data-updated="2027-01-01"></div>
+    <div id="dt-series" data-version="1.9" data-updated="2027-01-01"></div>
   </div>
 <script src="/shared/series.js" defer></script>
 </body>

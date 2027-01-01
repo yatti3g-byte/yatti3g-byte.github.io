@@ -1,6 +1,6 @@
 // TapScorebook のプレーのデータ（data/plays.js。Issue #225）
 // - 公開したプレーの id が消えていない・重なっていない
-// - プレーの形（早稲田式・慶應式の両方、図、説明）
+// - プレーの形（早稲田式の記号、図、説明）。慶應式は 2027-01-01 にやめた
 // - 一覧カードの文と「違い」の組が、実在するプレーを指す
 // - BaseballDecode へのリンク先の用語が実在し、題名が BaseballDecode と同じ
 import assert from "node:assert/strict";
@@ -25,7 +25,6 @@ const PUBLISHED = ["fly-out", "ground-out", "single-hit", "double-hit", "triple-
   "double-play", "runner-out-on-base", "force-tag-out", "position-swap", "pinch-hitter", "pitcher-change",
   "rundown-out"];
 const CATEGORIES = ["basic", "batted", "strikeout", "runner", "sub"];
-const both = v => typeof v === "string" ? !!v : !!(v && v.waseda && v.keio);
 
 test("公開したプレーの id が消えていない・重なっていない", () => {
   for (const id of PUBLISHED) assert.ok(IDS.has(id), id);
@@ -33,13 +32,13 @@ test("公開したプレーの id が消えていない・重なっていない"
   for (const id of IDS) assert.match(id, /^[a-z0-9]+(-[a-z0-9]+)*$/, id);
 });
 
-test("プレーの形がそろっている（早稲田式と慶應式の両方）", () => {
+test("プレーの形がそろっている（記号は早稲田式だけ）", () => {
   for (const p of plays) {
     for (const k of ["plainSummary", "catLabel", "title", "keywords", "conclusionText", "position", "reason"]) assert.ok(typeof p[k] === "string" && p[k], `${p.id} ${k}`);
     assert.ok(CATEGORIES.includes(p.category), `${p.id} category`);
-    assert.ok(both(p.sym), `${p.id} sym`);
-    assert.ok(p.symbols && p.symbols.waseda && p.symbols.keio, `${p.id} symbols`);
-    assert.ok(p.diagram && Array.isArray(p.diagram.bases) && both(p.diagram.label), `${p.id} diagram`);
+    assert.ok(typeof p.sym === "string" && p.sym, `${p.id} sym`);
+    assert.ok(typeof p.symbols === "string" && p.symbols, `${p.id} symbols`);
+    assert.ok(p.diagram && Array.isArray(p.diagram.bases) && typeof p.diagram.label === "string", `${p.id} diagram`);
     if (p.terms) for (const t of p.terms) assert.ok(t.term && t.desc, `${p.id} terms`);
   }
   // 同じ分類のプレーは、同じ見出し
@@ -48,12 +47,17 @@ test("プレーの形がそろっている（早稲田式と慶應式の両方�
 
 test("早稲田式のフライの印（⌒）は、説明の文で番号の横に書かない（番号の上にのせる印のため）", () => {
   for (const p of plays) {
-    for (const text of [p.symbols.waseda, p.symbols.keio, p.conclusionText, p.position, p.reason, p.symExample || ""]) {
+    for (const text of [p.symbols, p.conclusionText, p.position, p.reason, p.symExample || ""]) {
       assert.doesNotMatch(text, /\d\s*⌒/, `${p.id}：「数字⌒」は画面で上にのらない文の中にある`);
     }
   }
   // 記号（sym・図の文字）は、画面で ⌒ を上にのせて描く
-  assert.equal(plays.find(p => p.id === "fly-out").sym.waseda, "7⌒");
+  assert.equal(plays.find(p => p.id === "fly-out").sym, "7⌒");
+});
+
+test("慶應式の記号や説明が残っていない", () => {
+  const text = fs.readFileSync(path.join(ROOT, "TapScorebook/data/plays.js"), "utf8");
+  assert.doesNotMatch(text, /keio|慶應/);
 });
 
 test("一覧カードの文と「違い」の組が、実在するプレーを指す", () => {
