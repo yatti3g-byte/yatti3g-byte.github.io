@@ -28,9 +28,12 @@ export function readLedger(md) {
       return { id, name, url: Object.fromEntries(langs.map((l, i) => [l, urls[i]])) };
     });
   const head = lines.findIndex(l => /^\|\s*名前\s*\|\s*ja\s*\|/.test(l));
-  const taglines = new Map(head < 0 ? [] : lines.slice(head + 2).map(cells).filter(c => c.length === 5).map(c => [c[0], c[1]]));
+  // 一言説明の表：名前｜ja｜短い形｜en｜es｜短い形 en｜短い形 es
+  const rows = head < 0 ? [] : lines.slice(head + 2).map(cells).filter(c => c.length === 7);
+  const taglines = new Map(rows.map(c => [c[0], c[1]]));
+  const shorts = new Map(rows.map(c => [c[0], { ja: c[2], en: c[5], es: c[6] }]));
   if (!apps.length || apps.some(a => !taglines.get(a.name))) throw new Error("DUGOUTTOOLS.md §2 の表を読めません（表の形が変わった？）");
-  return apps.map(a => ({ ...a, tagline: taglines.get(a.name) }));
+  return apps.map(a => ({ ...a, tagline: taglines.get(a.name), short: shorts.get(a.name) }));
 }
 
 // shared/series.js の APPS（全ページの一覧とフッターに出るもの）
@@ -38,7 +41,7 @@ export function readSeriesJs(js) {
   const m = js.match(/var APPS = (\[[\s\S]*?\n {2}\]);/);
   if (!m) throw new Error("shared/series.js の APPS を読めません（書き方が変わった？）");
   return vm.runInNewContext(m[1]).map(a => ({
-    name: a.name, tagline: a.ja,
+    name: a.name, tagline: a.ja, short: a.short && { ...a.short },
     url: typeof a.path === "string" ? Object.fromEntries(Array.from(a.langs, l => [l, a.path])) : { ...a.path },
   }));
 }
@@ -118,6 +121,12 @@ export function checkApps(root) {
   const baseball = ok.filter(a => a.series === "dugouttools");
   compare(readLedger(read(root, "DUGOUTTOOLS.md")), baseball, "DUGOUTTOOLS.md §2", fail);
   compare(readSeriesJs(read(root, "shared/series.js")), baseball, "shared/series.js", fail);
+  // 一言説明の短い形（シリーズ一覧に出る）：§2 の表と series.js が同じ
+  const ledgerShort = new Map(readLedger(read(root, "DUGOUTTOOLS.md")).map(a => [a.name, a.short]));
+  for (const a of readSeriesJs(read(root, "shared/series.js"))) {
+    if (JSON.stringify(a.short) !== JSON.stringify(ledgerShort.get(a.name)))
+      fail(null, `${a.name} の一言説明の短い形が、DUGOUTTOOLS.md §2 と shared/series.js でちがいます：台帳 ${JSON.stringify(ledgerShort.get(a.name))}／series.js ${JSON.stringify(a.short)}`);
+  }
 
   // シリーズの専用ページ（あるときだけ）。アプリではないが、公開しているフォルダとして認める
   const seriesPages = data.series.filter(s => s.page !== undefined);
