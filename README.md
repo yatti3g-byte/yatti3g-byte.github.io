@@ -15,7 +15,7 @@
 | アプリ名 | ジャンル | 対象 | 概要 | 公開URL | ディレクトリ |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **TapScore** | 試合記録 | 保護者・指導者 | 試合記録をチームの資産にし、選手データや分析に活用 | https://yatti3g-byte.github.io/TapScore/ | `TapScore/` |
-| **TapScorebook** | スコア学習 | 初心者・保護者 | スコア記号や記入方法（早稲田式・慶應式）を学ぶ | https://yatti3g-byte.github.io/TapScorebook/ | `TapScorebook/` |
+| **TapScorebook** | スコア学習 | 初心者・保護者 | スコア記号や記入方法（早稲田式）を学ぶ | https://yatti3g-byte.github.io/TapScorebook/ | `TapScorebook/` |
 | **PitchCount** | 投球数管理 | 指導者・保護者 | 実際の投球数を記録し、上限超過時も履歴を管理 | https://yatti3g-byte.github.io/PitchCount/ | `PitchCount/` |
 | **FormNote（日本語）** | フォーム分析 | 選手・保護者・指導者 | 動画を比較し、フォーム確認やAI相談に活用 | https://yatti3g-byte.github.io/form-note/ | `form-note/` |
 | **FormNote English** | フォーム分析 | 英語圏ユーザー | 英語でフォーム比較・確認を支援 | https://yatti3g-byte.github.io/form-note-en/ | `form-note-en/` |

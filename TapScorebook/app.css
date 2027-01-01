@@ -254,38 +254,15 @@
       cursor: pointer;
     }
 
-    .style-switch {
-      display: inline-flex;
-      gap: 4px;
-      padding: 3px;
-      border: 1px solid var(--line);
-      border-radius: 99px;
-      background: var(--surface);
-      flex-shrink: 0;
-    }
-
-    .style-btn {
-      min-height: 44px;
-      padding: 0 12px;
-      border: 1px solid transparent;
-      border-radius: 99px;
-      background: transparent;
-      color: var(--muted);
+    .style-label {
       font-size: 13px;
       font-weight: 700;
-      cursor: pointer;
+      color: var(--muted);
     }
 
-    .style-btn[aria-pressed="true"] {
-      background: var(--accent2);
-      border-color: var(--accent);
-      box-shadow: inset 0 0 0 1px var(--accent);
-      color: var(--accent-text);
-    }
 
-    .style-btn[aria-pressed="true"]::before {
-      content: "✓ ";
-    }
+
+
 
     /* プレーのカード：記号が主役 */
     .card-list {
@@ -406,42 +383,11 @@
     }
 
     /* 方式の短い説明（「詳しく」で開く） */
-    .style-help {
-      margin: 0 0 10px;
-      font-size: 13px;
-    }
 
-    .style-help summary {
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      min-height: 44px;
-      cursor: pointer;
-      color: var(--ink);
-    }
 
-    .style-help summary::-webkit-details-marker {
-      display: none;
-    }
 
-    .style-help-body {
-      margin: 0;
-      padding: 8px 10px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      line-height: 1.6;
-    }
 
-    .sym-hero .style-help {
-      margin: 4px 0 0;
-    }
 
-    .style-help[open] .intro-more::after {
-      content: " ▲";
-    }
 
     .sym-row {
       display: flex;
@@ -954,10 +900,6 @@
       font-weight: 700;
     }
 
-    .position-text .alt-style-note {
-      font-size: 13px;
-      color: var(--muted);
-    }
 
     .section-box.reason-box .section-label {
       color: var(--tsb-reason);

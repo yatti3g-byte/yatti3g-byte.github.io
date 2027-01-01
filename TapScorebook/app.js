@@ -53,14 +53,7 @@
         return DIFFS.find(function (d) { return d.ids.indexOf(id) !== -1; }) || null;
       }
 
-      // 方式の短い説明（一覧と開いた画面の「早稲田式・慶應式とは？」）
-      const STYLE_HELP = "スコアの書き方には、早稲田式と慶應式があります。一般に広く使われているのは早稲田式で、プロ野球の公式記録員は慶應式で書きます。迷ったら、チームのスコアブックやほかの記録係の書き方に合わせてください。";
-
       const VALID_PLAY_IDS = new Set(PLAYS.map(function (p) { return p.id; }));
-
-      function isValidStyle(val) {
-        return val === "waseda" || val === "keio";
-      }
 
       function isValidFavorites(val) {
         return Array.isArray(val) && val.every(function (item) {
@@ -89,7 +82,6 @@
       }
 
       let state = {
-        style: readSafeJson("tapscorebook_style", isValidStyle, "waseda"),
         // 詳細の「くわしく」を開いておくか（初期は開く）
         detailOpen: readSafeJson("tapscorebook_detail_open", function (v) { return typeof v === "boolean"; }, true),
         favorites: loadSanitizedFavorites("tapscorebook_favs"),
@@ -107,14 +99,12 @@
         { id: "runner", label: "走者が動いた" },
         { id: "sub", label: "守備で起きたこと" }
       ];
-      const STYLE_NAMES = { waseda: "早稲田式", keio: "慶應式" };
 
       const cardListEl = document.getElementById("cardList");
       const searchInputEl = document.getElementById("searchInput");
       const clearSearchBtnEl = document.getElementById("clearSearchBtn");
       const resultCountEl = document.getElementById("resultCount");
       const filterClearBtnEl = document.getElementById("filterClearBtn");
-      const styleBtns = document.querySelectorAll(".style-btn");
 
       const filterBarBtnEl = document.getElementById("filterBarBtn");
       const filterBarLabelEl = document.getElementById("filterBarLabel");
@@ -127,7 +117,6 @@
       const closeModalBtnEl = document.getElementById("closeModalBtn");
       const modalCatEl = document.getElementById("modalCat");
       const modalTitleEl = document.getElementById("modalTitle");
-      const modalStyleNameEl = document.getElementById("modalStyleName");
       const modalWhatHappenedEl = document.getElementById("modalWhatHappened");
       const modalSituationExampleEl = document.getElementById("modalSituationExample");
       const modalExampleLabelEl = document.getElementById("modalExampleLabel");
@@ -135,15 +124,12 @@
       const modalDiffLabelEl = document.getElementById("modalDiffLabel");
       const modalDiffTextEl = document.getElementById("modalDiffText");
       const modalDiffLinkEl = document.getElementById("modalDiffLink");
-      const styleHelpModalEl = document.getElementById("styleHelpModal");
       let diffOtherId = null;
-      document.querySelectorAll(".style-help-body").forEach(function (el) { el.textContent = STYLE_HELP; });
       const modalSymbolEl = document.getElementById("modalSymbol");
       const modalHowEl = document.getElementById("modalHow");
       const modalConclusionTextEl = document.getElementById("modalConclusionText");
       const modalSymExampleEl = document.getElementById("modalSymExample");
       const modalExtraNoteEl = document.getElementById("modalExtraNote");
-      const modalAltStyleEl = document.getElementById("modalAltStyle");
       const modalPositionEl = document.getElementById("modalPosition");
       const modalDiagramEl = document.getElementById("modalDiagram");
       const modalRunnerFollowupBoxEl = document.getElementById("modalRunnerFollowupBox");
@@ -223,8 +209,9 @@
         }
       }
 
+      // 記号は早稲田式だけ（慶應式は 2027-01-01 にやめた。保存キー tapscorebook_style は、前の版の値が残っていても読まない）
       function symOf(play) {
-        return play.sym[state.style];
+        return play.sym;
       }
       // 早稲田式のフライの印。データでは「7⌒」と書き、画面では ⌒ を守備番号の「上」にのせて描く
       const FLY_ARC = /(\d)⌒/g;
@@ -243,9 +230,7 @@
         const has2 = bases.indexOf(2) !== -1;
         const has3 = bases.indexOf(3) !== -1;
         const has4 = bases.indexOf(4) !== -1;
-        // label は文字列か、方式ごとの { waseda, keio }（選んでいる方式の記号と合わせる）
-        const rawLabel = diagram && diagram.label ? diagram.label : "";
-        const label = typeof rawLabel === "string" ? rawLabel : (rawLabel[state.style] || "");
+        const label = diagram && diagram.label ? diagram.label : "";
         const out = diagram && diagram.out ? diagram.out : "";
         const w = small ? 88 : 150;
         const h = small ? 70 : 120;
@@ -309,7 +294,7 @@
         const mainRaw = [play.title, play.keywords, termsName, play.dirWords ? DIR_WORDS : ""].join(" ");
         const sub = normText([
           play.catLabel, play.plainSummary || "", play.situationExample || "", termsDesc,
-          play.sym.waseda, play.sym.keio, play.symbols.waseda, play.symbols.keio, play.conclusionText, play.reason
+          play.sym, play.symbols, play.conclusionText, play.reason
         ].join(" "));
         // キーワードの先頭のほう（そのプレーを指す主な呼び名）と完全に一致したら上に出す
         const kws = splitWords(play.keywords + " " + readingsOf(play.keywords));
@@ -409,12 +394,6 @@
           .map(function (x) { return x.play; });
       }
 
-      function updateStyleUI() {
-        styleBtns.forEach(function (btn) {
-          btn.setAttribute("aria-pressed", btn.getAttribute("data-style") === state.style ? "true" : "false");
-        });
-      }
-
       function updateFilterUI() {
         const filtered = state.category !== "all";
         filterBarLabelEl.textContent = categoryLabel(state.category);
@@ -507,17 +486,14 @@
       }
 
       function fillModalSymbol(play) {
-        const altStyle = state.style === "waseda" ? "keio" : "waseda";
-        modalStyleNameEl.textContent = "書く記号（" + STYLE_NAMES[state.style] + "）";
         modalSymbolEl.innerHTML = symHtml(symOf(play));
         modalDiagramEl.innerHTML = buildDiamondSvg(play.diagram, false);
-        modalHowEl.textContent = "書き方：" + play.symbols[state.style];
+        modalHowEl.textContent = "書き方：" + play.symbols;
         modalConclusionTextEl.textContent = play.conclusionText;
         modalSymExampleEl.hidden = !play.symExample;
         modalSymExampleEl.textContent = play.symExample || "";
         modalExtraNoteEl.hidden = !play.extraNote;
         modalExtraNoteEl.textContent = play.extraNote || "";
-        modalAltStyleEl.textContent = "別の目安（" + STYLE_NAMES[altStyle] + "）：" + play.symbols[altStyle];
       }
 
       const BD_TERM_LINKS = window.TSB_DATA.bdLinks;
@@ -552,7 +528,6 @@
         modalSituationExampleEl.textContent = example;
 
         // 記号 → 記入する位置（図）
-        updateStyleUI();
         fillModalSymbol(play);
         modalPositionEl.textContent = play.position;
 
@@ -566,7 +541,6 @@
         diffOtherId = other ? other.id : null;
         modalDiffLinkEl.hidden = !other;
         modalDiffLinkEl.textContent = other ? "「" + other.name + "」を見る ▶" : "";
-        styleHelpModalEl.open = false;
 
         // 続いて：ランナーはどう書く？（複雑パターン連動）
         if (play.runnerFollowup && Array.isArray(play.runnerFollowup.steps)) {
@@ -752,20 +726,6 @@
         }
       }
 
-      // 方式（早稲田式・慶應式）の切りかえ：一覧と開いた画面の両方にある
-      styleBtns.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          const nextStyle = btn.getAttribute("data-style");
-          if (!isValidStyle(nextStyle) || nextStyle === state.style) return;
-          state.style = nextStyle;
-          savePref("tapscorebook_style", state.style);
-          updateStyleUI();
-          renderList();
-          const play = state.activeModalId && PLAYS.find(function (p) { return p.id === state.activeModalId; });
-          if (play) fillModalSymbol(play);
-        });
-      });
-
       toggleReasonBtnEl.addEventListener("click", function () {
         const currentlyExpanded = toggleReasonBtnEl.getAttribute("aria-expanded") === "true";
         setReasonExpanded(!currentlyExpanded);
@@ -892,7 +852,6 @@
 
       window.addEventListener("hashchange", openFromHash);
 
-      updateStyleUI();
       renderList();
       openFromHash();
     })();

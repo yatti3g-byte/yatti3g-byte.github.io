@@ -1,6 +1,6 @@
 // TapScorebook の画面（Issue #225）
 // - すべてのプレーが #id で開き、題名・記号・図が出る（明るい画面・暗い画面、375px ではみ出さない、エラーなし）
-// - 書き方（早稲田式・慶應式）とお気に入りが、開き直しても残る
+// - お気に入りが開き直しても残る。前の版で慶應式を選んでいても、早稲田式で出る
 // - よく使う言葉で探せる
 // - shared の部品がなくても動く
 import assert from "node:assert/strict";
@@ -51,14 +51,17 @@ for (const dark of [false, true]) {
   });
 }
 
-test("書き方とお気に入りが、開き直しても残る", async () => {
+test("お気に入りが開き直しても残り、前の版の慶應式の設定があっても早稲田式で出る", async () => {
   const { page, close } = await open();
-  await page.locator('.style-btn[data-style="keio"]').first().click();
+  await page.evaluate(() => localStorage.setItem("tapscorebook_style", JSON.stringify("keio")));
   await page.locator('#cardList .fav-btn[data-fav-id="stolen-base"]').click();
   await page.reload();
-  assert.equal(await page.locator('.style-btn[data-style="keio"]').first().getAttribute("aria-pressed"), "true");
   assert.equal(await page.locator('#cardList .fav-btn[data-fav-id="stolen-base"]').getAttribute("aria-pressed"), "true");
-  assert.match(await page.locator('#cardList [data-id="fly-out"] .card-sym').innerText(), /F7/);
+  assert.equal(await page.locator('#cardList [data-id="stolen-base"] .card-sym').innerText(), "S");
+  assert.equal(await page.locator(".style-btn").count(), 0);
+  assert.ok(!(await page.locator("body").innerText()).includes("慶應"));
+  // 前の版の設定は消さない（使わないだけ）
+  assert.equal(await page.evaluate(() => localStorage.getItem("tapscorebook_style")), '"keio"');
   await close();
 });
 
@@ -79,10 +82,6 @@ test("早稲田式のフライの印は、守備番号の上に描く", async ()
   assert.equal(await page.locator("#modalDiagram .dg-arc").count(), 1);
   assert.ok(!(await page.locator("#modalDiagram svg").innerHTML()).includes("⌒"));
   assert.match(await page.locator("#modalDiagram svg").getAttribute("aria-label"), /7（上にフライの印）/);
-  // 慶應式は F7（印を横に付ける書き方）のまま
-  await page.locator('#modalSheet .style-btn[data-style="keio"]').click();
-  assert.equal(await page.locator("#modalSymbol").innerText(), "F7");
-  assert.equal(await page.locator("#modalDiagram .dg-arc").count(), 0);
   await close();
 });
 
