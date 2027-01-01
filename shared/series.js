@@ -25,7 +25,7 @@
 (function () {
   'use strict';
 
-  // §2 の台帳。並びは常にこの順。path が言語ごとに違うアプリは {ja,en,es}。
+  // §2 の台帳。並びは常にこの順（試合の記録 → 練習と指導 → 試合のあと。Issue #232）。path が言語ごとに違うアプリは {ja,en,es}。
   // langs：その言語版があるか。ない言語のページでは (Japanese only) などを添える。
   var APPS = [
     { name: 'TapScore', path: { ja: '/TapScore/', en: '/TapScore/en/', es: '/TapScore/es/' }, langs: ['ja', 'en', 'es'],
@@ -36,22 +36,14 @@
       ja: '投げた球を1球ずつ記録し、制限まであと何球かを出す',
       en: "Logs every pitch thrown and shows how many are left under your league's limit",
       es: 'Registra cada lanzamiento y muestra cuántos quedan según el límite de tu liga' },
-    { name: 'FormNote', path: { ja: '/form-note/', en: '/form-note-en/', es: '/form-note-es/' }, langs: ['ja', 'en', 'es'],
-      ja: '打撃・投球のフォームを、2画面比較・コマ送り・角度測定で確認',
-      en: 'Check batting and pitching form with side-by-side video, frame-by-frame and angle tools',
-      es: 'Revisa la técnica de bateo y pitcheo con dos videos lado a lado, cuadro a cuadro y medición de ángulos' },
-    { name: 'ShotFind', path: '/ShotFind/', langs: ['ja'],
-      ja: 'チームの試合写真から、わが子の写真を探す',
-      en: 'Find photos of your child in team game photos',
-      es: 'Encuentra las fotos de tu hijo entre las fotos del equipo' },
-    { name: 'CoachSync', path: { ja: '/CoachSync/', en: '/CoachSync/en/', es: '/CoachSync/es/' }, langs: ['ja', 'en', 'es'],
-      ja: '同時に進める練習メニューを組み立てる',
-      en: 'Plan practice drills that run at the same time',
-      es: 'Organiza ejercicios de práctica que se hacen al mismo tiempo' },
     { name: 'TapScorebook', path: '/TapScorebook/', langs: ['ja'],
       ja: '迷ったプレーの記号と書き方を、場面から引けるガイド',
       en: 'Look up how to mark tricky plays in a scorebook, by situation',
       es: 'Busca cómo anotar jugadas difíciles en el scorebook, por situación' },
+    { name: 'CoachSync', path: { ja: '/CoachSync/', en: '/CoachSync/en/', es: '/CoachSync/es/' }, langs: ['ja', 'en', 'es'],
+      ja: '同時に進める練習メニューを組み立てる',
+      en: 'Plan practice drills that run at the same time',
+      es: 'Organiza ejercicios de práctica que se hacen al mismo tiempo' },
     { name: 'BaseballDecode', path: { ja: '/BaseballDecode/', en: '/BaseballDecode/en/', es: '/BaseballDecode/es/' }, langs: ['ja', 'en', 'es'],
       ja: '指導の言葉を、体の動きと練習に訳す野球用語辞典',
       en: 'Turns coaching phrases into body movements and drills',
@@ -59,7 +51,15 @@
     { name: 'PlayRead', path: '/PlayRead/', langs: ['ja'],
       ja: '野球の状況判断や戦術を、シミュレーションで体験するアプリ',
       en: 'Practice baseball decisions with simulated game situations',
-      es: 'Practica decisiones de béisbol con situaciones de juego simuladas' }
+      es: 'Practica decisiones de béisbol con situaciones de juego simuladas' },
+    { name: 'FormNote', path: { ja: '/form-note/', en: '/form-note-en/', es: '/form-note-es/' }, langs: ['ja', 'en', 'es'],
+      ja: '打撃・投球のフォームを、2画面比較・コマ送り・角度測定で確認',
+      en: 'Check batting and pitching form with side-by-side video, frame-by-frame and angle tools',
+      es: 'Revisa la técnica de bateo y pitcheo con dos videos lado a lado, cuadro a cuadro y medición de ángulos' },
+    { name: 'ShotFind', path: '/ShotFind/', langs: ['ja'],
+      ja: 'チームの試合写真から、わが子の写真を探す',
+      en: 'Find photos of your child in team game photos',
+      es: 'Encuentra las fotos de tu hijo entre las fotos del equipo' }
   ];
 
   // §1 の文言

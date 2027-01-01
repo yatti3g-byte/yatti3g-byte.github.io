@@ -1,4 +1,4 @@
-# DugoutTools 共通仕様 v61（2026-12-31）
+# DugoutTools 共通仕様 v62（2027-01-01）
 
 リポジトリ `yatti3g-byte.github.io` の直下に置く。各アプリは直下のフォルダ（フォルダ名＝URLのパス。変えない）。アプリ固有の仕様と矛盾したらアプリ固有を優先し、その差分を §10 に書き足す。
 MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存データ・ファイル形式は壊さない（変えるときは移行処理を付ける）。
@@ -18,16 +18,18 @@ MUST＝必ず守る。SHOULD＝触った箇所で合わせる。既存の保存�
 - ロゴ・ファビコンに⚾などの絵文字を使わない
 
 ## 2. アプリ台帳（一覧は常にこの順）
+並びは3つのまとまり：試合の記録（TapScore・PitchCount・TapScorebook）→ 練習と指導（CoachSync・BaseballDecode・PlayRead・FormNote）→ 試合のあと（ShotFind）。アプリを足すときは、まとまりの中のどこに入るかを決めて、この表・`shared/series.js`・`apps.json`・ポータルのカードを同じ順にする（Issue #232）
+
 | id | 名前 | 塁 | URL（https://yatti3g-byte.github.io/…） | 言語 | 保存キー接頭辞 | sw |
 |---|---|---|---|---|---|---|
 | tapscore | TapScore | 一塁 | /TapScore/ /TapScore/en/ /TapScore/es/ | ja en es | `tapscore-`（英語版は `tapscore-en-`、スペイン語版は `tapscore-es-`） | あり |
 | pitchcount | PitchCount | 二塁 | /PitchCount/ /PitchCount/en/ /PitchCount/es/ | ja en es | `pitchcount-`（英語版は `pitchcount-en-`、スペイン語版は `pitchcount-es-`） | あり |
+| tapscorebook | TapScorebook | 一・二塁 | /TapScorebook/ | ja | `tapscorebook_` | なし |
+| coachsync | CoachSync | 三塁・本塁 | /CoachSync/ /CoachSync/en/ /CoachSync/es/ | ja en es | `coachsync_`（英語版は `coachsync_en_`、スペイン語版は `coachsync_es_`） | なし |
+| baseballdecode | BaseballDecode | 二・三塁 | /BaseballDecode/ /BaseballDecode/en/ /BaseballDecode/es/ | ja en es | `baseballdecode-` | なし |
+| playread | PlayRead | 一・三塁 | /PlayRead/ | ja | `playread-` | なし |
 | formnote | FormNote | 三塁 | /form-note/ /form-note-en/ /form-note-es/ | ja en es | `formnote-<lang>-` | なし |
 | shotfind | ShotFind | 本塁 | /ShotFind/ | ja | `shotfind-` | なし |
-| coachsync | CoachSync | なし | /CoachSync/ /CoachSync/en/ /CoachSync/es/ | ja en es | `coachsync_`（英語版は `coachsync_en_`、スペイン語版は `coachsync_es_`） | なし |
-| tapscorebook | TapScorebook | なし | /TapScorebook/ | ja | `tapscorebook_` | なし |
-| baseballdecode | BaseballDecode | なし | /BaseballDecode/ /BaseballDecode/en/ /BaseballDecode/es/ | ja en es | `baseballdecode-` | なし |
-| playread | PlayRead | なし | /PlayRead/ | ja | `playread-` | なし |
 
 BaseballDecode の用語 id（bat-001 など）は公開したら変えない・消さない（ほかのアプリやURLから参照するため）。TapScorebook のプレーの id と、PlayRead の場面の id（def-001 など）・選択肢の id も同じ（公開したら変えない・消さない）
 
@@ -36,12 +38,12 @@ BaseballDecode の用語 id（bat-001 など）は公開したら変えない・
 |---|---|---|---|---|
 | TapScore | 1球ずつタップして記録するスコアブック | スコアブック | A scorebook you keep one tap per pitch | Anotador de béisbol, un toque por lanzamiento |
 | PitchCount | 投げた球を1球ずつ記録し、制限まであと何球かを出す | 球数カウンター | Logs every pitch thrown and shows how many are left under your league's limit | Registra cada lanzamiento y muestra cuántos quedan según el límite de tu liga |
-| FormNote | 打撃・投球のフォームを、2画面比較・コマ送り・角度測定で確認 | フォームの確認 | Check batting and pitching form with side-by-side video, frame-by-frame and angle tools | Revisa la técnica de bateo y pitcheo con dos videos lado a lado, cuadro a cuadro y medición de ángulos |
-| ShotFind | チームの試合写真から、わが子の写真を探す | わが子の写真探し | Find photos of your child in team game photos | Encuentra las fotos de tu hijo entre las fotos del equipo |
-| CoachSync | 同時に進める練習メニューを組み立てる | 練習メニュー作り | Plan practice drills that run at the same time | Organiza ejercicios de práctica que se hacen al mismo tiempo |
 | TapScorebook | 迷ったプレーの記号と書き方を、場面から引けるガイド | スコアの書き方 | Look up how to mark tricky plays in a scorebook, by situation | Busca cómo anotar jugadas difíciles en el scorebook, por situación |
+| CoachSync | 同時に進める練習メニューを組み立てる | 練習メニュー作り | Plan practice drills that run at the same time | Organiza ejercicios de práctica que se hacen al mismo tiempo |
 | BaseballDecode | 指導の言葉を、体の動きと練習に訳す野球用語辞典 | 野球用語の翻訳 | Turns coaching phrases into body movements and drills | Traduce las frases de los entrenadores a movimientos y ejercicios |
 | PlayRead | 野球の状況判断や戦術を、シミュレーションで体験するアプリ | 状況判断の練習 | Practice baseball decisions with simulated game situations | Practica decisiones de béisbol con situaciones de juego simuladas |
+| FormNote | 打撃・投球のフォームを、2画面比較・コマ送り・角度測定で確認 | フォームの確認 | Check batting and pitching form with side-by-side video, frame-by-frame and angle tools | Revisa la técnica de bateo y pitcheo con dos videos lado a lado, cuadro a cuadro y medición de ángulos |
+| ShotFind | チームの試合写真から、わが子の写真を探す | わが子の写真探し | Find photos of your child in team game photos | Encuentra las fotos de tu hijo entre las fotos del equipo |
 - en/es のページで日本語だけのアプリには「(Japanese only)」「(solo en japonés)」を添える。en/es の文はネイティブ未確認
 - 一覧では表示中のアプリ自身を太字・リンクなしにする
 - 対象外：ScoreScan（claude.ai 内のみで動くため一覧に入れない）
@@ -68,7 +70,7 @@ note 記事（使い方ページ・ポータルからリンクする。別タブ
 <path class="plate" d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z"/><!--本塁-->
 </svg>
 ```
-- 5つ目以降のアプリ：持ち場なし＝シリーズ用と同じ形（全塁 `on`）。アプリの区別は見出しのアプリ名で付ける
+- 5つ目以降のアプリ：走者の状況に見立てて、塁を2つ `on` にする（§2 の表の「塁」）。本塁を `on` にするときは本塁を `on` の色にする。全塁 `on`（満塁の形）はシリーズ専用で、アプリには使わない。同じ組み合わせを2つのアプリに使わない（Issue #232）
 - ファイル（各アプリのフォルダ直下）：`favicon.svg`（上の形）、`apple-touch-icon.png`（180×180：地 #2f7d4f、on #fff、off #7fb592、plate #1f2a22、マークを 128px 相当で中央）
 - 傾け・色替え・影・縁取りをしない
 - 色の地（見出しの帯など）に置くときは、apple-touch-icon と同じ配色の角丸の四角で置く
@@ -205,11 +207,11 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.a
 
 ## 12. 新しいアプリを追加するとき
 0. アプリを直下のフォルダとして作る（フォルダ名＝URL）
-1. §2 に行を足す（id、名前、塁＝なし、URL、言語、接頭辞、sw）と一言説明（ja／短い形／en／es）
-2. §3 のロゴで `favicon.svg`・`apple-touch-icon.png` を作る
+1. どのまとまり（試合の記録・練習と指導・試合のあと）のどこに入るかを決め、§2 のその位置に行を足す（id、名前、塁＝まだ使っていない2つの組み合わせ（§3）、URL、言語、接頭辞、sw）と一言説明（ja／短い形／en／es）
+2. §3 のロゴで、1で決めた2つの塁を `on` にした形の `favicon.svg`・`apple-touch-icon.png` を作る（全塁 `on` はシリーズ専用なので使わない）
 3. §4 のトークン、§5 の `<head>`・フッター・使い方ページ、§6 の保存の決まり、§9 のリリース前の確認を満たす
-4. shared/series.js の APPS に1行足す（全アプリの一覧とフッターに出る）
-5. ポータルとDugoutToolsの専用ページのカード（PORTAL.md §3 の表）にも足す
+4. shared/series.js の APPS と `apps.json` に、§2 と同じ位置で1行足す（全アプリの一覧とフッターに出る）
+5. ポータルとDugoutToolsの専用ページのカード（PORTAL.md §3 の表）にも、同じ位置に、まとまりの名前の札で足す
 6. アプリのフォルダに sitemap.xml を作り（各URLに lastmod）、直下の sitemap.xml に1行足す
 7. この文書の版と日付を上げる
 

@@ -2583,7 +2583,7 @@
       return `<svg class="cs-qr" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${W}" width="${px}" height="${px}" shape-rendering="crispEdges" role="img" aria-label="${ut('qrSvg.1')}"><rect width="${W}" height="${W}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
     }
     function creditBandHtml() {
-      const mark = `<svg class="cs-credit-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2f7d4f"/><g transform="translate(9 9) scale(.72)"><rect x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)" fill="#fff"/><rect x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)" fill="#fff"/><rect x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)" fill="#fff"/><path d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z" fill="#1f2a22"/></g></svg>`;
+      const mark = `<svg class="cs-credit-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="36" height="36" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#2f7d4f"/><g transform="translate(9 9) scale(.72)"><rect x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)" fill="#7fb592"/><rect x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)" fill="#fff"/><rect x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)" fill="#7fb592"/><path d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z" fill="#fff"/></g></svg>`;
       return `
         <div class="cs-credit">
           ${mark}
