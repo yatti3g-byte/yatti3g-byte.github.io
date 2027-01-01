@@ -126,6 +126,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       {
         id: 'pos-005',
         added: '2026-12-13',
+        links: { tapscorebook: ['squeeze'] },
         layer: 'L2',
         category: 'pos',
         roles: ['catcher', 'pitcher', 'first', 'third'],

@@ -122,6 +122,8 @@ window.BD_UI_STRINGS_ES = {
   'play.wpVsPb': 'Wild pitch (WP) / passed ball (PB)',
   'play.runnerOutOnBase': 'Pickoff / out robando',
   'play.rundownOut': 'Corredor atrapado entre bases',
+  'play.squeeze': 'Squeeze',
+  'play.balk': 'Balk',
   'share.headline': 'BaseballDecode: qué significa “{title}” y cómo practicarlo',
   'share.copied': 'Enlace copiado',
   'share.copyFailed': 'No se pudo copiar el enlace. Mantén presionada la URL para copiarla',

@@ -182,6 +182,7 @@ window.BD_TERMS = (window.BD_TERMS || []).concat([
       {
         id: 'pit-007',
         added: '2026-12-13',
+        links: { tapscorebook: ['balk'] },
         layer: 'L2',
         category: 'pit',
         roles: ['pitcher', 'catcher', 'first', 'second', 'third', 'short'],

@@ -162,6 +162,8 @@
         'play.wpVsPb': '暴投（WP）・捕逸（PB）',
         'play.runnerOutOnBase': '牽制アウト・盗塁失敗',
         'play.rundownOut': '挟殺（ランダウン）',
+        'play.squeeze': 'スクイズ',
+        'play.balk': 'ボーク',
         'share.headline': 'BaseballDecode：「{title}」の意味と練習',
         'share.copied': 'リンクをコピーしました',
         'share.copyFailed': 'リンクをコピーできませんでした。URLを長押ししてコピーしてください',
@@ -1069,7 +1071,9 @@
           "stolen-base": t('play.stolenBase'),
           "wp-vs-pb": t('play.wpVsPb'),
           "runner-out-on-base": t('play.runnerOutOnBase'),
-          "rundown-out": t('play.rundownOut')
+          "rundown-out": t('play.rundownOut'),
+          "squeeze": t('play.squeeze'),
+          "balk": t('play.balk')
     };
 
     function openDetailModal(wordId, options) {
