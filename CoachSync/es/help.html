@@ -37,9 +37,9 @@ p{margin:0 0 10px}
 .cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:800;text-decoration:none;font-size:16px}
 .apphead{display:flex;align-items:center;gap:12px}
 .apphead .series-tag{display:block;font-size:12px;color:var(--muted);font-weight:400;line-height:1.3}
-.applogo{flex:none}.applogo .on{fill:#2f7d4f}.applogo .plate{fill:#1f2a22}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .applogo .on{fill:#58b87e}:root:not([data-theme="light"]) .applogo .plate{fill:#e8ede9}}
-:root[data-theme="dark"] .applogo .on{fill:#58b87e}:root[data-theme="dark"] .applogo .plate{fill:#e8ede9}
+.applogo{flex:none}.applogo .on{fill:#2f7d4f}.applogo .off{fill:#cfe3d6}.applogo .plate{fill:#1f2a22}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .applogo .on{fill:#58b87e}:root:not([data-theme="light"]) .applogo .off{fill:#33423a}:root:not([data-theme="light"]) .applogo .plate{fill:#e8ede9}}
+:root[data-theme="dark"] .applogo .on{fill:#58b87e}:root[data-theme="dark"] .applogo .off{fill:#33423a}:root[data-theme="dark"] .applogo .plate{fill:#e8ede9}
 .rot{width:100%;max-width:480px;height:auto;display:block;margin:0 auto}
 .rot text{font-family:var(--font)}
 .cap{color:var(--muted);font-size:13px;margin:8px 0 0}
@@ -62,7 +62,7 @@ details p{margin:6px 0 0}
 <body>
 <main>
   <header>
-    <div class="apphead"><svg class="applogo" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect class="on" x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)"/><rect class="on" x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)"/><rect class="on" x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)"/><path class="plate" d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z"/></svg><h1>Cómo usar CoachSync<span class="series-tag">DugoutTools</span></h1></div>
+    <div class="apphead"><svg class="applogo" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect class="off" x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)"/><rect class="on" x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)"/><rect class="off" x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)"/><path class="on" d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z"/></svg><h1>Cómo usar CoachSync<span class="series-tag">DugoutTools</span></h1></div>
     <p class="lead">Cuando divides la práctica en 2 a 4 grupos que trabajan al mismo tiempo, CoachSync junta en un solo lugar los ejercicios de cada grupo, los puntos de enseñanza que comparten los coaches, los cantos entre jugadores y el horario de rotación. Puedes imprimirlo en una hoja o compartirlo como texto.</p>
   </header>
 

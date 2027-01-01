@@ -17,11 +17,11 @@
 ## 3. ページの構成（この順。各見出しは h2）
 1. **先頭**：マーク（48px）＋ h1「DugoutTools」＋ 紹介文（§1 ja「少年野球・中学野球の現場で使える、無料・登録なしの道具」）＋ 小さなチップ2つ「ブラウザで使える」「記録は端末に保存」（紹介文の「無料」「登録なし」と重ねない）。画像・ボタンは置かない（すぐ下の一覧を1画面目に入れるため）
 2. **困りごとから探す**（ページの中心）：見出しのすぐ下に1行「登録なしで、開いたらすぐ使えます。」（`--muted`）。困りごとのあるアプリのカード。並びは DUGOUTTOOLS.md §2 の順。カード全体が1つのリンク（同じタブで開く）。カードの中身：
-   - 1行目：使う場面のラベル（下の表。チップの見た目で1つ。`--accent2` の地に `--accent-text` の文字）
+   - 1行目：使う場面のラベル（下の表。DUGOUTTOOLS.md §2 のまとまりの名前：試合の記録・練習と指導・試合のあと。チップの見た目で1つ。`--accent2` の地に `--accent-text` の文字）
    - 困りごと（下の表。太字）
    - アプリ名（`--accent-text`・太字）、その下に §2 の一言説明（`--muted`）
    - 行と行の間をあけ、文字の塊に見えないようにする
-   - カード一覧のすぐ下に1行：「英語版のあるアプリもあります：TapScore（English・Español）、PitchCount（English・Español）、FormNote（English・Español）、CoachSync（English・Español）、BaseballDecode（English・Español）」（TapScore の English・Español はそれぞれ /TapScore/en/・/TapScore/es/、PitchCount の English・Español はそれぞれ /PitchCount/en/・/PitchCount/es/、FormNote の English・Español はそれぞれ /form-note-en/・/form-note-es/、CoachSync の English・Español はそれぞれ /CoachSync/en/・/CoachSync/es/、BaseballDecode の English・Español はそれぞれ /BaseballDecode/en/・/BaseballDecode/es/ へのリンク。並びは §2 の台帳の順。カードの中に置かず、2列でもカードの間に隙間を作らない）
+   - カード一覧のすぐ下に1行：「英語版のあるアプリもあります：TapScore（English・Español）、PitchCount（English・Español）、CoachSync（English・Español）、BaseballDecode（English・Español）、FormNote（English・Español）」（TapScore の English・Español はそれぞれ /TapScore/en/・/TapScore/es/、PitchCount の English・Español はそれぞれ /PitchCount/en/・/PitchCount/es/、FormNote の English・Español はそれぞれ /form-note-en/・/form-note-es/、CoachSync の English・Español はそれぞれ /CoachSync/en/・/CoachSync/es/、BaseballDecode の English・Español はそれぞれ /BaseballDecode/en/・/BaseballDecode/es/ へのリンク。並びは §2 の台帳の順。カードの中に置かず、2列でもカードの間に隙間を作らない）
 3. **データの扱い**：次の3つの小見出し（h3）に分けて書く＋末尾に小さく（13px・`--muted`）「{日付}に各アプリのコードで確認」。言い切りの安全表現（「完全に安全」など）を使わない。アプリの通信や外部の読み込みが変わったら、各アプリのコードで確かめて文と日付を直す
    - **端末の中で**：記録・写真・動画は、使っている端末のブラウザの中で処理・保存します。各アプリのコードに、それらをサーバーへ送る処理はありません。
    - **外に出るとき**：外に出るのは、共有ボタンで送ったとき、AIアプリやLINEに渡したとき、控えファイルを自分で送ったときだけです。
@@ -52,14 +52,14 @@
 
 | アプリ | 困りごと | 使う場面 |
 |---|---|---|
-| TapScore | 試合のスコアをスマホでつけたい | 試合中 |
-| PitchCount | 投手の球数を、1球ずつ記録したい | 試合中 |
-| FormNote | 打ち方・投げ方を見比べたい | 練習後 |
-| ShotFind | チームの写真から、わが子を探したい | 写真整理 |
-| CoachSync | 練習を班に分けて、同時に回したい | 練習前日 |
-| TapScorebook | スコアブックの書き方が分からない | 迷ったとき |
-| BaseballDecode | コーチに言われた言葉の意味が分からない | 練習のあと |
-| PlayRead | 打球が来たとき、どこへ投げるか迷う | 判断の練習 |
+| TapScore | 試合のスコアをスマホでつけたい | 試合の記録 |
+| PitchCount | 投手の球数を、1球ずつ記録したい | 試合の記録 |
+| TapScorebook | スコアブックの書き方が分からない | 試合の記録 |
+| CoachSync | 練習を班に分けて、同時に回したい | 練習と指導 |
+| BaseballDecode | コーチに言われた言葉の意味が分からない | 練習と指導 |
+| PlayRead | 打球が来たとき、どこへ投げるか迷う | 練習と指導 |
+| FormNote | 打ち方・投げ方を見比べたい | 練習と指導 |
+| ShotFind | チームの写真から、わが子を探したい | 試合のあと |
 
 ## 4. 見た目
 - DUGOUTTOOLS.md §4 のトークン・部品（`.card` など）と暗い画面に合わせる。色を新しく決めない

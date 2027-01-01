@@ -34,24 +34,13 @@
       "repo": "yatti3g-byte.github.io"
     },
     {
-      "id": "formnote",
-      "name": "FormNote",
-      "tagline": "打撃・投球のフォームを、2画面比較・コマ送り・角度測定で確認",
-      "url": {"ja": "/form-note/", "en": "/form-note-en/", "es": "/form-note-es/"},
+      "id": "tapscorebook",
+      "name": "TapScorebook",
+      "tagline": "迷ったプレーの記号と書き方を、場面から引けるガイド",
+      "url": {"ja": "/TapScorebook/"},
       "category": "baseball",
       "series": "dugouttools",
-      "audience": "選手・保護者・指導者",
-      "status": "public",
-      "repo": "yatti3g-byte.github.io"
-    },
-    {
-      "id": "shotfind",
-      "name": "ShotFind",
-      "tagline": "チームの試合写真から、わが子の写真を探す",
-      "url": {"ja": "/ShotFind/"},
-      "category": "baseball",
-      "series": "dugouttools",
-      "audience": "保護者",
+      "audience": "初心者・保護者",
       "status": "public",
       "repo": "yatti3g-byte.github.io"
     },
@@ -63,17 +52,6 @@
       "category": "baseball",
       "series": "dugouttools",
       "audience": "指導者",
-      "status": "public",
-      "repo": "yatti3g-byte.github.io"
-    },
-    {
-      "id": "tapscorebook",
-      "name": "TapScorebook",
-      "tagline": "迷ったプレーの記号と書き方を、場面から引けるガイド",
-      "url": {"ja": "/TapScorebook/"},
-      "category": "baseball",
-      "series": "dugouttools",
-      "audience": "初心者・保護者",
       "status": "public",
       "repo": "yatti3g-byte.github.io"
     },
@@ -96,6 +74,28 @@
       "category": "baseball",
       "series": "dugouttools",
       "audience": "選手・保護者・指導者",
+      "status": "public",
+      "repo": "yatti3g-byte.github.io"
+    },
+    {
+      "id": "formnote",
+      "name": "FormNote",
+      "tagline": "打撃・投球のフォームを、2画面比較・コマ送り・角度測定で確認",
+      "url": {"ja": "/form-note/", "en": "/form-note-en/", "es": "/form-note-es/"},
+      "category": "baseball",
+      "series": "dugouttools",
+      "audience": "選手・保護者・指導者",
+      "status": "public",
+      "repo": "yatti3g-byte.github.io"
+    },
+    {
+      "id": "shotfind",
+      "name": "ShotFind",
+      "tagline": "チームの試合写真から、わが子の写真を探す",
+      "url": {"ja": "/ShotFind/"},
+      "category": "baseball",
+      "series": "dugouttools",
+      "audience": "保護者",
       "status": "public",
       "repo": "yatti3g-byte.github.io"
     },
