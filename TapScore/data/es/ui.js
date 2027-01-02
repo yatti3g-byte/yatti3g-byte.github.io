@@ -69,7 +69,7 @@ window.TS_UI_ES = {
   "home.other": "Otros",
   "home.sampleDelete": "Borrar los juegos y la lista de muestra",
   "home.tours": "Tutoriales",
-  "home.help": "Cómo usar · Preguntas",
+  "home.help": "Cómo usar",
   "home.lang": "Idioma",
   "home.footLocal": "Los registros se guardan solo en este teléfono (no se envía nada a un servidor).",
   "home.footShared": "Los registros se comparten con tu equipo.",
