@@ -556,7 +556,7 @@ test("BD fit and arm are sent from BaseballDecode and used by CoachSync", async 
     for (const scene of [
       { id: "fld-007", name: "膝つけブロッキング＆2ステップ二塁送球" },
       { id: "fld-006", name: "3人1組「カット！・スルー！」声出し中継ドリル" },
-      { id: "tac-005", name: "投手・一塁手・二塁手「牽制サイン＆ベース入り」実戦練習" }
+      { id: "tac-005", name: "ピッチャー・ファースト・セカンド「牽制サイン＆ベース入り」実戦練習" }
     ]) {
       const { context, errors } = await openContext(browser, { origin, dark: true });
       const page = await context.newPage();
