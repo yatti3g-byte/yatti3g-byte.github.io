@@ -37,7 +37,13 @@ const TAP = {
   "runner-out-on-base": ["run-008"],
   "rundown-out": ["run-008", "tac-010"],
   "squeeze": ["tac-006", "pos-005"],
-  "balk": ["pit-007"]
+  "balk": ["pit-007"],
+  "infield-fly": ["tac-018"],
+  "dropped-third-strike": ["tac-019"],
+  "force-tag-out": ["run-011"],
+  "batting-interference": ["tac-020"],
+  "runner-interference": ["tac-020"],
+  "obstruction": ["tac-020"]
 };
 const BD_TO_TAP = {
   "tac-001": ["sacrifice-bunt"], "tac-006": ["sacrifice-bunt", "squeeze"],
@@ -45,7 +51,9 @@ const BD_TO_TAP = {
   "pos-003": ["double-play"], "fld-008": ["double-play"],
   "run-003": ["stolen-base"], "tac-002": ["stolen-base"], "tac-017": ["stolen-base"],
   "fld-007": ["wp-vs-pb"], "run-008": ["runner-out-on-base", "rundown-out"],
-  "tac-010": ["rundown-out"], "pos-005": ["squeeze"], "pit-007": ["balk"]
+  "tac-010": ["rundown-out"], "pos-005": ["squeeze"], "pit-007": ["balk"],
+  "tac-018": ["infield-fly"], "tac-019": ["dropped-third-strike"], "run-011": ["force-tag-out"],
+  "tac-020": ["batting-interference", "runner-interference", "obstruction"]
 };
 const FORM = {
   bat: ["bat-001", "bat-002", "bat-003", "bat-004"],
