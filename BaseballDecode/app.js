@@ -1208,7 +1208,7 @@
     // 表は日本語だけなので、ほかの言語・表が読めないときは欄を出さない（DUGOUTTOOLS.md §13）
     const PP_BASES = { B1: '一塁', B2: '二塁', B3: '三塁' };
     function positioningCondition(row) {
-      const runners = row.runners.length ? '走者 ' + row.runners.map(b => PP_BASES[b] || b).join('・') : '走者なし';
+      const runners = row.runners.length ? 'ランナー ' + row.runners.map(b => PP_BASES[b] || b).join('・') : 'ランナーなし';
       const outs = row.outs.length === 3 ? '' : row.outs.join('・') + 'アウト';
       const late = row.late === null ? '' : (row.late ? '終盤で同点・1点差' : '序盤・点差あり');
       return [runners, outs, late].filter(Boolean).join('／');
@@ -1236,7 +1236,7 @@
       h.textContent = '条件ごとの立ち位置（打つ前）';
       const lead = document.createElement('p');
       lead.className = 'bd-pp-lead';
-      lead.textContent = 'この用語を根拠にした、立ち位置の判断の表です。打者の強さやチームの決まりで変わるときは、チームの決まりを優先してください。二塁だけ・一三塁の条件は、まだ表にありません。';
+      lead.textContent = 'この用語を根拠にした、立ち位置の判断の表です。バッターの強さやチームの決まりで変わるときは、チームの決まりを優先してください。二塁だけ・一三塁の条件は、まだ表にありません。';
       section.append(h, lead);
       for (const row of rows) {
         const d = document.createElement('details');
