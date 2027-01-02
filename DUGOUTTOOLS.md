@@ -36,13 +36,13 @@ BaseballDecode の用語 id（bat-001 など）は公開したら変えない・
 一言説明（全ページ同じ文。MUST）：
 | 名前 | ja | 短い形（狭い場所とシリーズ一覧） | en | es | 短い形 en | 短い形 es |
 |---|---|---|---|---|---|---|
-| TapScore | 1球ずつタップして記録するスコアブック | スコアブック | A scorebook you keep one tap per pitch | Anotador de béisbol, un toque por lanzamiento | Scorebook | Anotador |
-| PitchCount | 投げた球を1球ずつ記録し、制限まであと何球かを出す | 球数カウンター | Logs every pitch thrown and shows how many are left under your league's limit | Registra cada lanzamiento y muestra cuántos quedan según el límite de tu liga | Pitch counter | Contador de lanzamientos |
-| TapScorebook | 迷ったプレーの記号と書き方を、場面から引けるガイド | スコアの書き方 | Look up how to mark tricky plays in a scorebook, by situation | Busca cómo anotar jugadas difíciles en el scorebook, por situación | How to score tricky plays | Cómo anotar jugadas difíciles |
+| TapScore | 1球ずつタップして、試合のスコアを記録する | スコア記録 | Keep score one tap per pitch | Anota el partido con un toque por lanzamiento | Scorebook | Anotador |
+| PitchCount | 投げた球を1球ずつ記録し、制限まであと何球かを出す | 球数カウンター | Log every pitch thrown and see how many are left under your league's limit | Registra cada lanzamiento y muestra cuántos quedan según el límite de tu liga | Pitch counter | Contador de lanzamientos |
+| TapScorebook | 迷ったプレーの記号と書き方を、場面から引く | スコアの書き方 | Look up how to mark tricky plays in a scorebook, by situation | Busca cómo anotar jugadas difíciles en el scorebook, por situación | How to score tricky plays | Cómo anotar jugadas difíciles |
 | CoachSync | 同時に進める練習メニューを組み立てる | 練習メニュー作り | Plan practice drills that run at the same time | Organiza ejercicios de práctica que se hacen al mismo tiempo | Practice planner | Planificador de práctica |
-| BaseballDecode | 指導の言葉を、体の動きと練習に訳す野球用語辞典 | 野球用語の翻訳 | Turns coaching phrases into body movements and drills | Traduce las frases de los entrenadores a movimientos y ejercicios | Coaching phrases decoded | Frases de entrenador explicadas |
-| PlayRead | 野球の状況判断や戦術を、シミュレーションで体験するアプリ | 状況判断の練習 | Practice baseball decisions with simulated game situations | Practica decisiones de béisbol con situaciones de juego simuladas | Game-sense practice | Práctica de decisiones |
-| FormNote | 打撃・投球のフォームを、2画面比較・コマ送り・角度測定で確認 | フォームの確認 | Check batting and pitching form with side-by-side video, frame-by-frame and angle tools | Revisa la técnica de bateo y pitcheo con dos videos lado a lado, cuadro a cuadro y medición de ángulos | Form check | Revisión de técnica |
+| BaseballDecode | 指導の言葉を、体の動きと練習に訳す | 野球用語の翻訳 | Turn coaching phrases into body movements and drills | Traduce las frases de los entrenadores a movimientos y ejercicios | Coaching phrases decoded | Frases de entrenador explicadas |
+| PlayRead | 野球の状況判断や戦術を、シミュレーションで体験する | 状況判断の練習 | Practice baseball decisions with simulated game situations | Practica decisiones de béisbol con situaciones de juego simuladas | Game-sense practice | Práctica de decisiones |
+| FormNote | 打撃・投球のフォームを、2画面比較・コマ送り・角度測定で確かめる | フォームの確認 | Check batting and pitching form with side-by-side video, frame-by-frame and angle tools | Revisa la técnica de bateo y pitcheo con dos videos lado a lado, cuadro a cuadro y medición de ángulos | Form check | Revisión de técnica |
 | ShotFind | チームの試合写真から、わが子の写真を探す | わが子の写真探し | Find photos of your child in team game photos | Encuentra las fotos de tu hijo entre las fotos del equipo | Find your child's photos | Fotos de tu hijo |
 - en/es のページで日本語だけのアプリには「(Japanese only)」「(solo en japonés)」を添える。en/es の文はネイティブ未確認
 - 一覧では表示中のアプリ自身を太字・リンクなしにする

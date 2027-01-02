@@ -14,7 +14,7 @@
     {
       "id": "tapscore",
       "name": "TapScore",
-      "tagline": "1球ずつタップして記録するスコアブック",
+      "tagline": "1球ずつタップして、試合のスコアを記録する",
       "url": {"ja": "/TapScore/", "en": "/TapScore/en/", "es": "/TapScore/es/"},
       "category": "baseball",
       "series": "dugouttools",
@@ -36,7 +36,7 @@
     {
       "id": "tapscorebook",
       "name": "TapScorebook",
-      "tagline": "迷ったプレーの記号と書き方を、場面から引けるガイド",
+      "tagline": "迷ったプレーの記号と書き方を、場面から引く",
       "url": {"ja": "/TapScorebook/"},
       "category": "baseball",
       "series": "dugouttools",
@@ -58,7 +58,7 @@
     {
       "id": "baseballdecode",
       "name": "BaseballDecode",
-      "tagline": "指導の言葉を、体の動きと練習に訳す野球用語辞典",
+      "tagline": "指導の言葉を、体の動きと練習に訳す",
       "url": {"ja": "/BaseballDecode/", "en": "/BaseballDecode/en/", "es": "/BaseballDecode/es/"},
       "category": "baseball",
       "series": "dugouttools",
@@ -69,7 +69,7 @@
     {
       "id": "playread",
       "name": "PlayRead",
-      "tagline": "野球の状況判断や戦術を、シミュレーションで体験するアプリ",
+      "tagline": "野球の状況判断や戦術を、シミュレーションで体験する",
       "url": {"ja": "/PlayRead/"},
       "category": "baseball",
       "series": "dugouttools",
@@ -80,7 +80,7 @@
     {
       "id": "formnote",
       "name": "FormNote",
-      "tagline": "打撃・投球のフォームを、2画面比較・コマ送り・角度測定で確認",
+      "tagline": "打撃・投球のフォームを、2画面比較・コマ送り・角度測定で確かめる",
       "url": {"ja": "/form-note/", "en": "/form-note-en/", "es": "/form-note-es/"},
       "category": "baseball",
       "series": "dugouttools",

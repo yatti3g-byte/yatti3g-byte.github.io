@@ -33,13 +33,13 @@
 
 少年野球の現場で使える、無料・登録なしの道具（一覧：https://yatti3g-byte.github.io/DugoutTools/）
 
-- [TapScore](https://yatti3g-byte.github.io/TapScore/) 1球ずつタップして記録するスコアブック
+- [TapScore](https://yatti3g-byte.github.io/TapScore/) 1球ずつタップして、試合のスコアを記録する
 - PitchCount 投げた球を1球ずつ記録し、制限まであと何球かを出す（このアプリ）
-- [TapScorebook](https://yatti3g-byte.github.io/TapScorebook/) 迷ったプレーの記号と書き方を、場面から引けるガイド
+- [TapScorebook](https://yatti3g-byte.github.io/TapScorebook/) 迷ったプレーの記号と書き方を、場面から引く
 - [CoachSync](https://yatti3g-byte.github.io/CoachSync/) 同時に進める練習メニューを組み立てる
-- [BaseballDecode](https://yatti3g-byte.github.io/BaseballDecode/) 指導の言葉を、体の動きと練習に訳す野球用語辞典
-- [PlayRead](https://yatti3g-byte.github.io/PlayRead/) 野球の状況判断や戦術を、シミュレーションで体験するアプリ
-- [FormNote](https://yatti3g-byte.github.io/form-note/) 打撃・投球のフォームを、2画面比較・コマ送り・角度測定で確認
+- [BaseballDecode](https://yatti3g-byte.github.io/BaseballDecode/) 指導の言葉を、体の動きと練習に訳す
+- [PlayRead](https://yatti3g-byte.github.io/PlayRead/) 野球の状況判断や戦術を、シミュレーションで体験する
+- [FormNote](https://yatti3g-byte.github.io/form-note/) 打撃・投球のフォームを、2画面比較・コマ送り・角度測定で確かめる
 - [ShotFind](https://yatti3g-byte.github.io/ShotFind/) チームの試合写真から、わが子の写真を探す
 
 DugoutToolsの応援：https://buymeacoffee.com/formnote
