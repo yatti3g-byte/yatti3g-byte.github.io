@@ -568,14 +568,14 @@ window.CS_TEXT_EN = {
         },
         2: {
           label: 'Step 2 Tempo: with a ball, get behind the throw',
-          coachFocus: 'Field a fungo, throw it, and the backup player (right fielder behind first, pitcher behind home) gets there before the throw',
+          coachFocus: 'Field a fungo, throw it, and the backup player (right fielder behind first, pitcher behind home) gets there before the throw. Each player makes up to 5 throws, then switch',
           coachNg: 'Starting to run only after the throw goes wild',
           buddyWatch: 'Waiting kids watch: "Did they get behind before the throw?"',
           buddyVoice: '"Beat the throw!" "Backup OK!"'
         },
         3: {
           label: 'Step 3 Game-like: with runners, call out where you are going',
-          coachFocus: '[Ages 9+] Hit fungoes with runners on, and everyone calls "Base!", "Cover!", or "Behind!" as they run',
+          coachFocus: '[Ages 9+] Hit fungoes with runners on, and everyone calls "Base!", "Cover!", or "Behind!" as they run. Each player makes up to 5 throws, then switch',
           coachNg: 'Two players going to the same spot without talking',
           buddyWatch: 'Waiting kids read out ball cards that list where each player goes',
           buddyVoice: '"Base!" "Behind!"'
@@ -622,14 +622,14 @@ window.CS_TEXT_EN = {
         },
         2: {
           label: 'Step 2 Tempo: take the first baseman’s throw and step on the bag',
-          coachFocus: 'The first baseman fields the grounder and gives the running pitcher a light underhand toss. The pitcher catches it, steps on the corner of the bag, and runs on into foul territory',
+          coachFocus: 'The first baseman fields the grounder and gives the running pitcher a light underhand toss. The pitcher catches it, steps on the corner of the bag, and runs on into foul territory. Pitchers and first basemen each do up to 10 reps, then switch',
           coachNg: 'Stopping on the bag / standing in the runner’s path',
           buddyWatch: 'Waiting kids watch: "Did they run on into foul territory after stepping on it?"',
           buddyVoice: '"Stepped on it!" "Got out of the way!"'
         },
         3: {
           label: 'Step 3 Game-like: with a runner, talk to each other',
-          coachFocus: '[Ages 9+] A runner runs to first. The first baseman calls "Cover!", the pitcher answers "Here!", then takes the throw. Up to 10 reps each. On days with pitching practice, check for fatigue together with the pitch count',
+          coachFocus: '[Ages 9+] A runner runs to first. The first baseman calls "Cover!", the pitcher answers "Here!", then takes the throw. Pitchers and first basemen each do up to 10 reps, then switch. On days with pitching practice, check for fatigue together with the pitch count',
           coachNg: 'Not talking, so both the first baseman and the pitcher go for the ball',
           buddyWatch: 'A waiting kid is the runner and says whether they heard the pitcher’s call',
           buddyVoice: '"Cover!" "Here!"'

@@ -569,14 +569,14 @@ window.CS_TEXT_ES = {
         },
         2: {
           label: 'Paso 2 Ritmo: con pelota, ponte detrás del tiro',
-          coachFocus: 'Se fildea un rodado de práctica y se tira, y quien respalda (el derecho detrás de primera, el lanzador detrás de home) llega antes que el tiro',
+          coachFocus: 'Se fildea un rodado de práctica y se tira, y quien respalda (el derecho detrás de primera, el lanzador detrás de home) llega antes que el tiro. Cada jugador hace hasta 5 tiros y se cambia',
           coachNg: 'Empezar a correr solo después de que el tiro se desvía',
           buddyWatch: 'Quienes esperan miran: “¿Llegó detrás antes que el tiro?”',
           buddyVoice: '“¡Llegaste antes!” “¡Respaldo bien!”'
         },
         3: {
           label: 'Paso 3 Juego real: con corredores, di a dónde vas',
-          coachFocus: '[9 años o más] Se batea con corredores en base, y todos dicen “¡Base!”, “¡Cubro!” o “¡Detrás!” mientras corren',
+          coachFocus: '[9 años o más] Se batea con corredores en base, y todos dicen “¡Base!”, “¡Cubro!” o “¡Detrás!” mientras corren. Cada jugador hace hasta 5 tiros y se cambia',
           coachNg: 'Dos jugadores van al mismo lugar sin hablar',
           buddyWatch: 'Quienes esperan leen en voz alta tarjetas de batazos que dicen a dónde va cada uno',
           buddyVoice: '“¡Base!” “¡Detrás!”'
@@ -623,14 +623,14 @@ window.CS_TEXT_ES = {
         },
         2: {
           label: 'Paso 2 Ritmo: recibe el tiro del de primera y pisa la base',
-          coachFocus: 'El de primera fildea el rodado y le da al lanzador que corre un pase suave por abajo. El lanzador atrapa, pisa la esquina de la base y sigue hacia el terreno de foul',
+          coachFocus: 'El de primera fildea el rodado y le da al lanzador que corre un pase suave por abajo. El lanzador atrapa, pisa la esquina de la base y sigue hacia el terreno de foul. El lanzador y el de primera hacen hasta 10 repeticiones cada uno y se cambian',
           coachNg: 'Pararse sobre la base / quedarse en el camino del corredor',
           buddyWatch: 'Quienes esperan miran: “¿Siguió hacia el terreno de foul después de pisar?”',
           buddyVoice: '“¡La pisó!” “¡Se quitó del camino!”'
         },
         3: {
           label: 'Paso 3 Juego real: con corredor, hablen entre ustedes',
-          coachFocus: '[9 años o más] Un corredor va a primera. El de primera dice “¡Cubre!”, el lanzador responde “¡Aquí!” y luego recibe. Hasta 10 repeticiones cada uno. Los días con práctica de pitcheo, revisen el cansancio junto con el número de lanzamientos',
+          coachFocus: '[9 años o más] Un corredor va a primera. El de primera dice “¡Cubre!”, el lanzador responde “¡Aquí!” y luego recibe. El lanzador y el de primera hacen hasta 10 repeticiones cada uno y se cambian. Los días con práctica de pitcheo, revisen el cansancio junto con el número de lanzamientos',
           coachNg: 'No hablar, y tanto el de primera como el lanzador van por la pelota',
           buddyWatch: 'Quien espera hace de corredor y dice si oyó la voz del lanzador',
           buddyVoice: '“¡Cubre!” “¡Aquí!”'
