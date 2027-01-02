@@ -238,7 +238,7 @@ window.BD_TERMS_ES = {
       '[El cortador no puede ver hacia atrás] El jugador de cuadro en el medio mira hacia el jardinero, y no puede ver hasta dónde ha corrido el corredor. La voz del receptor o de tercera base, que sí ven hacia atrás, es la que salva la jugada.',
       '[Una pared contra los tiros malos] Si un tiro fuerte desde los jardines se desvía, un cortador en la línea recta puede atraparlo y sacar out a otro corredor.'
     ],
-    misconception: 'Atrapar la bola y luego mirar alrededor para decidir a dónde tirar es demasiado tarde. Decide antes de que venga la bola: sin voz, déjala pasar; con la voz “¡Corta!”, atrápala y tira a segunda (o a tercera).',
+    misconception: 'Atrapar la bola y luego mirar alrededor para decidir a dónde tirar es demasiado tarde. Decidan en equipo, antes de que venga la bola, qué hacer si no se oye la voz (atraparla o dejarla pasar), y que quien da la voz diga también la base, como “¡Corta, segunda!”.',
     drill: {
       name: 'Ejercicio del cortador con voces, en grupos de 3: “¡Corta! ¡Déjala pasar!”',
       steps: [
@@ -256,7 +256,7 @@ window.BD_TERMS_ES = {
     symptoms: ['Te sacan out robando', 'No puedes tomar la base siguiente', 'Primer paso lento'],
     translation: 'Al salir hacia la base siguiente, no balancees tu peso primero hacia el otro lado. Usa el pie del lado hacia donde vas como eje, inclina tu cuerpo hacia ese lado y cruza el otro pie por delante para un primer paso grande.',
     why: [
-      '[Perder 0.2 segundos es out] De primera a segunda es un mundo de como 3.5 segundos. La costumbre de balancearte hacia atrás primero para tomar impulso alcanza para que te saquen out por un paso.',
+      '[Perder 0.2 segundos es out] De primera a segunda son como 3.5 segundos en el béisbol de adultos (menos en el infantil, con bases más cortas). La costumbre de balancearte hacia atrás primero para tomar impulso alcanza para que te saquen out por un paso.',
       '[Llegas tarde a tu velocidad máxima] Con inclinación hacia adelante y paso cruzado desde el inicio, puedes llegar a tu velocidad máxima en tu tercer paso.'
     ],
     misconception: 'Si levantas primero tu parte de arriba porque te dijeron que salgas rápido, tus pies no pueden empujar el suelo y solo giran en el lugar. Mantén tu cabeza baja y da el paso como cayéndote hacia la base siguiente.',
@@ -485,7 +485,7 @@ window.BD_TERMS_ES = {
       name: 'Cuadro, lanzador y jardinero derecho: respaldar y cubrir el tiro a primera',
       steps: [
         'Los cuatro jugadores de cuadro, el lanzador y el jardinero derecho toman sus posiciones, como si viniera un rodado al campocorto o a segunda base.',
-        'Cuando sale el batazo, primera base cubre la primera, la otra persona del centro del cuadro cubre segunda, y el lanzador cubre la primera si la bola va hacia el lado de primera; si no, se pone detrás de tercera o de home, según hacia dónde vaya el tiro. El jardinero derecho corre detrás de la línea de foul de primera.',
+        'Cuando sale el batazo, primera base cubre la primera, la otra persona del centro del cuadro cubre segunda, y el lanzador cubre la primera si la bola va hacia el lado de primera. Con otras bolas, sin corredores, se queda cerca del montículo listo para el siguiente tiro, y solo se pone detrás de tercera o de home cuando el tiro va hacia ahí. El jardinero derecho corre detrás de la línea de foul de primera.',
         'Como si el tiro se hubiera desviado, el jardinero derecho recoge la bola y tira a la base siguiente. Se hace la jugada completa, de principio a fin.'
       ],
       reps: '6 veces, 2 series',
@@ -517,7 +517,7 @@ window.BD_TERMS_ES = {
   'run-003': {
     title: 'La medida de tu despegue y el regreso a la base (Rido no kijun to kirui no ishiki)',
     symptoms: ['Te sacan out con el tiro de pickoff', 'No puedes tomar un despegue grande', 'Tu primer paso llega tarde'],
-    translation: 'Aléjate de la primera base de 3 a 3.5 pasos grandes (como 3.5 m). Mantén tu peso de forma que puedas salir hacia segunda en cualquier momento y, a la vez, regresar en 0.5 segundos o menos a la esquina trasera de la base (la del lado del jardinero derecho), primero con el pie o con tu mano derecha.',
+    translation: 'Aléjate de la primera base de 3 a 3.5 pasos grandes (como 3.5 m) como primera guía (cámbialo según tu velocidad y el movimiento de pickoff del lanzador, y toma siempre un despegue del que puedas volver). Mantén tu peso de forma que puedas salir hacia segunda en cualquier momento y, a la vez, regresar enseguida a la esquina trasera de la base (la del lado del jardinero derecho), primero con el pie o con tu mano derecha.',
     why: [
       '[La tranquilidad hace más grande tu despegue] Si conoces la distancia y la postura con las que siempre regresas a tiempo ante el tiro de pickoff, puedes tomar un despegue grande sin miedo.',
       '[Busca la esquina para esquivar el toque] Si regresas al centro de la base, vas derecho al lugar donde espera el guante de quien defiende. Si regresas en posición baja a la esquina trasera, esquivas el toque con más facilidad. En el béisbol juvenil de Japón, algunos torneos prohíben lanzarse de cabeza al regresar; revisa las reglas de tu equipo y, como forma básica, regresa con el pie o con la mano.'
@@ -526,7 +526,7 @@ window.BD_TERMS_ES = {
     drill: {
       name: 'Revisión: despegue de 3 pasos, regreso en un paso',
       steps: [
-        'Con tu pie derecho en la primera base, da 3 pasos laterales grandes hacia segunda y para. Esa es la medida básica de tu despegue.',
+        'Con tu pie derecho en la primera base, da 3 pasos laterales grandes hacia segunda y para. Esa es tu primera guía. Revisa que puedas volver en un pickoff y luego decide tu propia medida.',
         'Desde ahí, como si viniera un tiro de pickoff, abre mucho tu pie izquierdo hacia primera y estira tu mano derecha hasta tocar la esquina de la primera base del lado del jardinero derecho. En el béisbol juvenil de Japón, algunos torneos prohíben lanzarse de cabeza al regresar; sigue las reglas de tu equipo.',
         'Revisa si con un paso más el alcance de tu brazo llegas a la esquina de la base.'
       ],
@@ -538,7 +538,7 @@ window.BD_TERMS_ES = {
   'run-004': {
     title: 'Leer el batazo y el pisa y corre (Dakyu handan to tacchiappu no kijun)',
     symptoms: ['Sales corriendo en una línea', 'Tu salida en el pisa y corre llega tarde', 'Tu salida para avanzar llega tarde'],
-    translation: 'En el momento en que sale el batazo, aléjate de la base solo 2 pasos (el segundo despegue) y lee la bola: rodado, línea o elevado. Si el elevado es cercano, espera a medio camino entre bases. Si el elevado es lejano, regresa enseguida a la base y sal en el momento en que lo atrapan. Esas son las reglas para decidir.',
+    translation: 'En el momento en que sale el batazo, aléjate de la base solo 2 pasos (el segundo despegue) y lee la bola: rodado, línea o elevado. Con cero o un out, lo que haces en un elevado depende de tu base. Los corredores de primera o segunda esperan a medio camino si no está claro que lo atrapen, y regresan a la base en un elevado lejano para estar listos para el pisa y corre. El corredor de tercera regresa a la base para el pisa y corre. En el pisa y corre puedes salir en el momento en que un defensor toca la bola por primera vez. Con dos outs, todos corren al batazo. Esas son las reglas para decidir.',
     why: [
       '[Evita el doble play por salir de más] Si en una línea o en un elevado cercano corres a toda velocidad en el momento del batazo, atrapan la bola, no alcanzas a regresar y sale el doble play.',
       '[A medio camino puedes ir para cualquier lado] En un elevado a los jardines que puede caer o pueden atrapar, si esperas cerca del centro entre las bases, tomas la base siguiente si cae y regresas a tu base si lo atrapan.'
@@ -634,7 +634,7 @@ window.BD_TERMS_ES = {
     translation: 'Cuando un tiro desde el jardín central, el callejón entre central y derecho o el jardín derecho va hacia home, primera base se pone en la línea recta entre el jardinero y home, y con la voz del receptor cambia entre “¡Corta!” (pararlo en el corte) y “¡Déjala pasar!” (dejarlo seguir hasta home).',
     note: 'Para lo básico del cortador, mira “La jugada del cortador: cortarla o dejarla pasar” y “El sistema del cortador en línea recta: cortarla o dejarla pasar”.',
     why: [
-      '[Cuándo entra primera base] En los tiros a home desde el jardín central, el callejón entre central y derecho o el jardín derecho, primera base entra de cortador muchas veces. Segunda base cubre segunda o corre detrás del cortador, así que con primera base en la línea también se cuida que el bateador-corredor no avance a segunda.',
+      '[Cuándo entra primera base] En los tiros a home desde el jardín central, el callejón entre central y derecho o el jardín derecho, primera base entra de cortador muchas veces. Cuando primera base sale de cortador, la primera queda libre, así que segunda base cubre primera y el campocorto cubre segunda, para cuidar el avance del bateador-corredor.',
       '[Párate en la línea recta] Primera base se para en la línea recta entre el jardinero y home y levanta las dos manos para que el jardinero vea dónde está. Ajusta la línea con las voces del receptor: “¡Derecha!” “¡Izquierda!” Si te acercas demasiado al jardinero, el cortador ya no sirve, así que guarda la distancia.',
       '[Cortarla o dejarla pasar lo decide la voz del receptor] Primera base no ve bien dónde va el corredor, así que la decisión sigue la voz del receptor. Con “¡Déjala pasar!”, se quita del camino y deja pasar la bola. Con “¡Corta!”, la atrapa y tira a la base siguiente, como segunda.',
       '[El reparto con la primera base] Cuando primera base entra de cortador, la primera base queda libre (muchas veces entra segunda base). Compártelo con todo el equipo desde antes: este trabajo es para parar al corredor en home, no para sacar el out en primera.'
@@ -904,12 +904,12 @@ window.BD_TERMS_ES = {
     translation: 'Es la medida para decidir, según la fuerza del bateador, la entrada, el marcador y dónde están los corredores, si los jardineros juegan profundo (cuidando el extrabase) o cerca (frenando el avance y la carrera en un sencillo).',
     why: [
       '[La regla grande: si te pasa por encima, se acabó] Un hit por el cuadro se para en primera, pero la bola que pasa por encima de la cabeza de un jardinero se vuelve doble o triple y las carreras entran de una vez. La base es: si dudas, juega profundo (sin dobles).',
-      '[Dos excepciones para jugar cerca] Acércate con decisión solo en dos casos: al final, con el juego empatado o por una carrera, dos outs y corredor en segunda (un sencillo deja en el terreno o da la ventaja), y con un out y corredor en tercera, cuando un elevado cercano te deja sacar out en home en el pisa y corre.'
+      '[Dos casos para acercarte con decisión] Acércate con decisión en dos casos: al final, con el juego empatado o por una carrera, dos outs y corredor en segunda (un sencillo deja en el terreno o da la ventaja), y con un out y corredor en tercera, cuando un elevado cercano te deja sacar out en home en el pisa y corre. En otros casos también puedes acercarte un poco, según los corredores y quien batea (mira la tabla de posiciones de cada situación).'
     ],
     theoryCompare: {
       traditional: 'Antes se enseñaba mucho: los jardineros siempre salen al frente a toda velocidad y la atrapan de un bote; jugar profundo es defender con miedo.',
       modern: 'Los datos dicen que las bolas que pasan por encima de la cabeza de los jardineros (los extrabases) son la mayor causa de carreras. En el béisbol de hoy, fuera de los casos de una carrera al final, la regla es jugar profundo, quitar el extrabase y aceptar el sencillo (defensa sin dobles).',
-      verdict: 'Al inicio y a mitad del juego, juega profundo y frena el extrabase. Cambia a jugar cerca solo cuando la próxima carrera decide el juego, como al final con dos outs y corredor en segunda, o con un out y corredor en tercera.'
+      verdict: 'Al inicio y a mitad del juego, juega profundo y frena el extrabase. Cambia a jugar cerca con decisión cuando la próxima carrera decide el juego, como al final con dos outs y corredor en segunda, o con un out y corredor en tercera. Para acercarte un poco, mira la tabla de posiciones de cada situación.'
     },
     misconception: 'Cuando los jardineros juegan cerca, correr hacia atrás mirando al frente es muy difícil. Jugar cerca es aceptar: si la bola te pasa por encima, ya no la alcanzas, y a cambio atrapas sin bote la línea que viene por delante. Hace falta esa decisión.',
     drill: {
@@ -1004,7 +1004,7 @@ window.BD_TERMS_ES = {
     note: 'Para la profundidad de los jardines, mira “La profundidad de los jardines y jugar cerca”. Para la línea recta del cortador y cortarla o dejarla pasar, mira “El sistema del cortador en línea recta: cortarla o dejarla pasar”.',
     why: [
       '[El cortador y las bases en el tiro a tercera] En un elevado al callejón entre izquierdo y central o al jardín izquierdo, si el tiro va a tercera, el campocorto sale de cortador y segunda base entra a segunda. En un elevado al callejón entre central y derecho o al jardín derecho, al tirar a tercera, el campocorto entra de cortador y segunda base entra a segunda. Con corredor en tercera, al tirar a home, el trabajo de cortador cambia. La voz del jardinero va primero para atraparla, y el cuadro persigue solo las bolas cercanas. Las reglas de tu equipo pueden cambiar esto, así que revísalo antes.',
-      '[Con corredor en tercera] Con cero o un out, el corredor de tercera se prepara para el pisa y corre. Cuando ese corredor deja tercera en el pisa y corre, en el tiro a home desde el jardín izquierdo o el callejón entre izquierdo y central, tercera base entra de cortador y el campocorto da la vuelta hasta tercera. Desde el jardín central, el callejón entre central y derecho o el jardín derecho, primera base entra de cortador. El receptor espera en home y dice cortarla o dejarla pasar con la voz. El lanzador se pone detrás del tiro a home. Las reglas de tu equipo pueden cambiar esto, así que revísalo antes.',
+      '[Con corredor en tercera] Con cero o un out, el corredor de tercera se prepara para el pisa y corre. Cuando ese corredor deja tercera en el pisa y corre, en el tiro a home desde el jardín izquierdo o el callejón entre izquierdo y central, tercera base entra de cortador y el campocorto da la vuelta hasta tercera. Desde el jardín central, el callejón entre central y derecho o el jardín derecho, primera base entra de cortador, y si hay corredor en primera, segunda base cubre la primera libre. El receptor espera en home y dice cortarla o dejarla pasar con la voz. El lanzador se pone detrás del tiro a home. Las reglas de tu equipo pueden cambiar esto, así que revísalo antes.',
       '[Prepárate también si cae] Si el elevado cae, los corredores avanzan. Con la cobertura de las bases lista, hay un blanco para pararlos en la base siguiente. Si todo el mundo corre a los jardines, no hay a dónde tirar cuando la bola no se atrapa.',
       '[Con dos outs cambia] Con dos outs, atrapar el elevado cierra la entrada, así que no hace falta prepararse para el pisa y corre. Si cae, los corredores avanzan, así que el cuadro mantiene la cobertura de las bases y el cortador, y se mueve al trabajo siguiente después de oír la voz de la atrapada.'
     ],
@@ -1053,7 +1053,7 @@ window.BD_TERMS_ES = {
     translation: 'En un caso donde se espera un toque de sacrificio, reparte los trabajos por completo antes del lanzamiento: quién va a fildear la bola (salir al frente) y quién entra a cada base (cubrir). Es una rotación de la defensa.',
     why: [
       '[Si todo el mundo persigue la bola, las bases quedan libres] Si primera base y tercera base salen al frente a la vez, la primera base y la tercera base quedan libres, y no hay a dónde tirar.',
-      '[Las dos rotaciones básicas] Una es la forma de ataque: primera base y tercera base salen al frente, segunda base cubre primera y el campocorto cubre segunda (tercera si el corredor está en segunda). La otra es la forma segura: primera base se queda en la base, y tercera base, el lanzador y el receptor la fildean.'
+      '[Las dos rotaciones básicas] Una es la forma de ataque: primera base y tercera base salen al frente, segunda base cubre primera y el campocorto cubre segunda (con corredor en segunda, el campocorto va a tercera y segunda queda libre; esta forma pone primero frenar al corredor en tercera). La otra es la forma segura: primera base se queda en la base, y tercera base, el lanzador y el receptor la fildean.'
     ],
     misconception: 'El error más grande es fildear el toque y después preguntarte a dónde tirar. Antes del lanzamiento, el receptor da la orden: el out seguro en primera, o buscar segunda. Quien la fildea tira a esa base sin dudar.',
     drill: {
@@ -1186,7 +1186,7 @@ window.BD_TERMS_ES = {
       steps: [
         'Antes de la práctica, ve a tu posición y camina desde la base (o desde la línea de foul) hasta tu posición normal de referencia. Cuéntala en largos de zapato o en pasos grandes.',
         'Imagina que entra un bateador derecho y luego uno izquierdo. Piensa a dónde te mueves 2 pasos con cada uno, si cuidas el lado de jalar o el lado contrario.',
-        'Si alcanzas a ver la seña del receptor, si el lanzamiento va pegado o de afuera, muévete 1 paso hacia ese lado antes de que el lanzador empiece su movimiento.'
+        'Si el receptor o la banca dan una señal (pegado o de afuera), muévete 1 paso hacia ese lado cuando el lanzador ya empezó su movimiento (si te mueves antes, quien batea se da cuenta). Los equipos sin señales deciden el lado según quien batea y el conteo.'
       ],
       reps: 'En cada entrada, con cada bateador',
       goal: 'Dejas de pararte sin saber por qué y puedes decir tu razón: este bateador puede llegar tarde, así que me muevo 2 pasos hacia segunda. Eso ya es jugar con criterio.'
@@ -1210,7 +1210,7 @@ window.BD_TERMS_ES = {
         'Quien cubre la base recibe la bola 1 paso antes de la base, pisa la base con el pie izquierdo (o el derecho) y tira a primera.'
       ],
       reps: '10 empezando el campocorto + 10 empezando segunda base',
-      goal: 'Desde que el bate toca la bola hasta que entra en el guante de primera base, terminar en 4.2 segundos o menos es nivel de equipo escolar fuerte.'
+      goal: 'Mide desde que el bate toca la bola hasta que entra en el guante de primera base. Bajar el tiempo anterior del equipo es aprobar (en equipos fuertes de preparatoria, la guía es 4.2 segundos o menos).'
     },
     diagramCaption: '[El movimiento a profundidad de doble play] Segunda base y el campocorto se cierran 2 pasos adelante y 2 pasos hacia segunda desde su posición normal, y así llegan antes a segunda.'
   },
@@ -1222,7 +1222,7 @@ window.BD_TERMS_ES = {
       '[En el squeeze y en el rodado a tercera, 1 segundo lo decide todo] Cuando el corredor de tercera ya salió, levantarte desde atrás hace que el toque en home o la jugada del toque llegue 0.5 segundos tarde, y el corredor llega quieto.',
       '[Ves más y puedes dar órdenes al cuadro] Un poco adelante, de medio lado o con el cuerpo bajo e inclinado, ves antes la salida del corredor de tercera y la posición de toque del bateador, y te cuesta menos hablarle al lanzador y al cuadro.'
     ],
-    misconception: 'Lo peor de salir adelante es atrapar la bola y quedarte sin moverte pensando a dónde tirar. Decídelo antes del lanzamiento: si es un lanzamiento de pitchout para frenar el squeeze, al atraparla toca enseguida al corredor de tercera (o tira a tercera); si es un toque, mira hacia dónde rueda y tira a primera si ese out es seguro, o a home (o a tercera) si el corredor de tercera se salió demasiado. Y no salgas de más: si el bate te toca, es interferencia del receptor. Sal solo de medio paso a 1 paso.',
+    misconception: 'Lo peor de salir adelante es atrapar la bola y quedarte sin moverte pensando a dónde tirar. Decídelo antes del lanzamiento: si es un lanzamiento de pitchout para frenar el squeeze, al atraparla toca al corredor de tercera que viene a home (o tira a tercera si ese corredor volvió); si es un toque, mira hacia dónde rueda y tira a primera si ese out es seguro, o a home (o a tercera) si el corredor de tercera se salió demasiado. Y no salgas de más: si el bate te toca, es interferencia del receptor. Sal solo de medio paso a 1 paso, y nunca atrapes delante de home ni encima de home.',
     drill: {
       name: 'El receptor sale adelante: squeeze y toque en 3 pasos',
       steps: [
@@ -1351,12 +1351,12 @@ window.BD_TERMS_ES = {
   'run-008': {
     title: 'Corredor atrapado entre bases (Ranna de hasamareta toki)',
     symptoms: ['Cuando quedas atrapado entre bases, te rindes y te tocan para out enseguida', 'Te juntas en la misma base con el corredor que viene detrás', 'No puedes ganar tiempo cuando quedas atrapado entre bases'],
-    translation: 'En el momento en que quedas atrapado, cambia tu objetivo por completo: ya no es llegar quieto tú, sino aguantar aunque sea 1 segundo más, ganar tiempo para que el corredor que viene detrás llegue a la base siguiente y provocar un tiro descontrolado.',
+    translation: 'Cuando quedas atrapado, lo primero es “que no te saquen out enseguida”: aguanta aunque sea 1 segundo más, gana tiempo para que el corredor que viene detrás llegue a la base siguiente y provoca un error. Si el tiro se desvía o esquivas el toque, busca también llegar quieto volviendo a tu base o pasando a la siguiente.',
     why: [
-      '[Tu trabajo es ganar tiempo y que avance el corredor de atrás] Sobre todo con corredores en primera y segunda, en primera y tercera o en segunda y tercera, si te sacan out enseguida, el corredor que viene detrás no puede avanzar. Si aguantas cerca de 10 segundos, el corredor de primera llega a segunda y el de segunda llega a tercera, sin falta.',
-      '[Desde la tercera ida y vuelta, los errores de la defensa suben de golpe] Mientras más veces se tiran la bola, más se apura la defensa. Sube mucho la probabilidad de que el tiro te pegue como corredor o de que el toque y quien cubre la base se crucen.'
+      '[Tu trabajo es ganar tiempo y que avance el corredor de atrás] Sobre todo con corredores en primera y segunda, en primera y tercera o en segunda y tercera, si te sacan out enseguida, el corredor que viene detrás no puede avanzar. Mientras más aguantes, más fácil es que el corredor de primera llegue a segunda y el de segunda llegue a tercera.',
+      '[Más tiros, más errores de la defensa] Mientras más veces se tiran la bola, más se apura la defensa, y aumentan los tiros malos y los choques al tocar. Si quien no tiene la bola te cierra el camino, es obstrucción.'
     ],
-    misconception: 'Lo peor es pararte a dudar en el medio. La regla básica es dejar que te persigan hacia el lado de la base siguiente (segunda, tercera o home), revisar que el corredor que viene detrás ya llegó a la base siguiente, y recién entonces dejar que te saquen out.',
+    misconception: 'Lo peor es pararte a dudar en el medio. La regla básica es que no te saquen out enseguida: deja que te persigan hacia el lado de la base siguiente (segunda, tercera o home) y haz avanzar al corredor que viene detrás. Si el tiro se desvía o esquivas el toque, vuelve a tu base o pasa a la siguiente sin dudar, buscando llegar quieto.',
     drill: {
       name: 'Corredor atrapado entre bases: amagues de tiro y cambios de dirección',
       steps: [
@@ -1367,7 +1367,7 @@ window.BD_TERMS_ES = {
       reps: '4 corridas, 2 series',
       goal: 'Cambias de dirección en el momento en que la bola sale de la mano de quien defiende y haces que la defensa tire 3 veces o más. Eso es una gran victoria para quien corre.'
     },
-    diagramCaption: '[La regla básica cuando quedas atrapado] Cambia tu objetivo a ganar tiempo, que avance el corredor de atrás y provocar un tiro descontrolado. Cambia de dirección en el momento en que quien defiende suelta la bola, y aguanta 3 idas y vueltas o más.'
+    diagramCaption: '[La regla básica cuando quedas atrapado] Cambia tu objetivo a ganar tiempo, que avance el corredor de atrás y provocar un tiro descontrolado. Cambia de dirección en el momento en que quien defiende suelta la bola, y aguanta todo lo que puedas. Si hay una oportunidad, vuelve a la base.'
   },
   'run-009': {
     title: 'Despegue desde segunda y tercera: salir con el rodado, regresar con la línea (Nirui sanrui kara no rido to sutato)',
@@ -1664,7 +1664,7 @@ window.BD_TERMS_ES = {
       modern: 'En los equipos escolares fuertes y en el béisbol profesional, la decisión sale en el momento en que el corredor pisa segunda, al ver la postura del jardinero para atrapar. Desde junto a la línea, hacia home, la seña queda decidida cuando el corredor está a 3 o 4 pasos de tercera. Ese sistema del semáforo se cumple a fondo.',
       verdict: 'El coach de tercera de un equipo fuerte se para hacia home, no en tercera, y termina todas sus decisiones y señas antes de que el corredor llegue a tercera.'
     },
-    misconception: 'No es “si dudas, mándalo” ni “si dudas, detenlo”. La base es esta: (1) con dos outs, mira la velocidad del corredor y el brazo y la exactitud del tiro del jardinero, y manda un poco más con decisión (en el béisbol juvenil de Japón, los tiros se desvían muchas veces, pero la diferencia de velocidad al correr también es grande, así que no mandes al corredor a una jugada sin salida); (2) sin outs o con un out, si en el momento en que el jardinero atrapa la bola el corredor todavía no llega a tercera, detenlo.',
+    misconception: 'No es “si dudas, mándalo” ni “si dudas, detenlo”. La base es esta: (1) con dos outs, mira la velocidad del corredor y el brazo y la exactitud del tiro del jardinero, y manda un poco más con decisión (en el béisbol juvenil de Japón, los tiros se desvían muchas veces, pero la diferencia de velocidad al correr también es grande, así que no mandes al corredor a una jugada sin salida); (2) sin outs o con un out, si en el momento en que el jardinero recoge el batazo de hit el corredor todavía no llega a tercera, detenlo.',
     drill: {
       name: 'Coach de tercera: parado hacia home y decisión con un out o dos outs',
       steps: [
@@ -2237,9 +2237,9 @@ window.BD_TERMS_ES = {
   'pit-006': {
     title: 'Slide step y cómo cambiar el tiempo del pickoff (Kuikku moshon to kensei no ma-ai)',
     symptoms: ['Te roban las bases con facilidad', 'Tu control se desordena desde la posición de set', 'El momento de tu tiro de pickoff no coincide'],
-    translation: 'Desde la posición de set, sin levantar mucho la pierna, deslizas tu pie de adelante casi pegado al suelo (slide step, un paso bajo y rápido) y lanzas al receptor en 1.15 a 1.25 segundos. También es cambiar la pausa para no lanzar siempre en el mismo número de segundos.',
+    translation: 'Desde la posición de set, sin levantar mucho la pierna, deslizas tu pie de adelante casi pegado al suelo (slide step, un paso bajo y rápido) y lanzas al receptor rápido (en preparatoria o más, la guía es de 1.15 a 1.25 segundos). También es cambiar la pausa para no lanzar siempre en el mismo número de segundos.',
     why: [
-      '[Evitar el robo es trabajo del lanzador y el receptor] Aunque el receptor tire a segunda en 1.9 segundos, si tu slide step tarda 1.5 segundos, el total es 3.4 segundos y un corredor rápido llega quieto con facilidad. Si lanzas en 1.2 segundos, el total es 3.1 segundos y puedes lograr el out.',
+      '[Evitar el robo es trabajo del lanzador y el receptor] Según la guía para preparatoria o más, aunque el receptor tire a segunda en 1.9 segundos, si tu slide step tarda 1.5 segundos, el total es 3.4 segundos y un corredor rápido llega quieto con facilidad. Si lanzas en 1.2 segundos, el total es 3.1 segundos y puedes lograr el out. En el béisbol infantil, más que perseguir números, cuida no levantar mucho la pierna y cambiar la pausa antes de cada lanzamiento.',
       '[Cambiar el ritmo frena el robo más que la rapidez] Si lanzas siempre en los mismos 1.2 segundos, el corredor te toma el tiempo. Mezclar un lanzamiento después de detenerte 1 segundo, otro después de detenerte 3 segundos y tiros de pickoff hace que el corredor salga robando más tarde.'
     ],
     misconception: 'Si piensas que “rápido es apurar el brazo”, solo se apura la parte de arriba de tu cuerpo y la bola se te escapa alta. El slide step solo baja a la mitad la altura a la que levantas la pierna para acortar el tiempo hasta que cae tu pie. El movimiento de tu brazo mantiene su ritmo de siempre.',
@@ -2247,7 +2247,7 @@ window.BD_TERMS_ES = {
       name: 'Slide step: lanzamientos de sombra midiendo 1.2 segundos',
       steps: [
         'Quieto en la posición de set, no levantes tu pie de adelante hasta la altura de la rodilla. Déjalo a 10 centímetros del suelo y da la zancada derecho hacia adelante (slide step).',
-        'Pide a alguien que mida con un cronómetro desde que tu pie empieza a moverse hasta que suena el guante del receptor (o hasta que sueltas la bola). La meta es el rango de 1.2 segundos.',
+        'Pide a alguien que mida con un cronómetro desde que tu pie empieza a moverse hasta que suena el guante del receptor (o hasta que sueltas la bola). En preparatoria o más, la guía es el rango de 1.2 segundos. En el béisbol infantil, revisa si bajaste tu tiempo anterior.',
         'Practica mezclando al azar: detente 1 segundo y lanza, detente 3 segundos y lanza, detente 2 segundos y tira de pickoff a primera.'
       ],
       reps: '5 veces cada patrón',
@@ -2260,7 +2260,7 @@ window.BD_TERMS_ES = {
     symptoms: ['Te da miedo el balk', 'El árbitro te llama la atención', 'Te cantan balk en el pickoff o en la posición de set'],
     translation: 'Con corredores en base, se canta balk (un movimiento ilegal del lanzador) cuando haces un movimiento que engaña al bateador o a los corredores, como detenerte a la mitad, amagar un tiro, dar un paso raro o no detenerte por completo. En principio, la bola queda muerta y todos los corredores avanzan una base.',
     why: [
-      '[Un solo lanzamiento regala bases] Con el balk, todos los corredores avanzan una base sin condiciones. Puede entrar una carrera o un corredor puede llegar a posición de anotar.',
+      '[Un solo lanzamiento regala bases] Con el balk, como regla, todos los corredores avanzan una base (con excepciones, como cuando quien batea le pega a ese lanzamiento y todos avanzan al menos una base). Puede entrar una carrera o un corredor puede llegar a posición de anotar.',
       '[Lo primero: sin corredores no hay balk] Cuando no hay ningún corredor en base, ningún movimiento es balk. Un lanzamiento ilegal al bateador solo se canta bola.'
     ],
     misconception: 'Si solo memorizas que “en el tiro de pickoff, tu pie tiene que apuntar hacia la base”, dudas con el ángulo. La base es esta: sin mover tu pie de pivote (el pie que toca la placa del lanzador), da el paso con tu pie de la zancada y voltea tu cuerpo hacia la base a la que quieres tirar (primera o segunda). Además, en la posición de set no puedes moverte hasta juntar las dos manos y detenerte por completo.',
@@ -2629,7 +2629,7 @@ window.BD_TERMS_ES = {
       name: 'La misma ventana, la misma trayectoria: práctica en parejas de recta y lanzamiento quebrado',
       steps: [
         'En la práctica de pitcheo, lanza una recta alta y pide a quien recibe (o usa una marca en la red) que recuerde la altura de la soltura y la primera parte de la trayectoria.',
-        'En el siguiente lanzamiento, lanza un slider (o un cambio) con exactamente el mismo movimiento del brazo y desde la misma ventana de altura, y pide que revisen si pasó por la misma trayectoria que la recta durante buena parte del camino.',
+        'En el siguiente lanzamiento, lanza un slider (o un cambio) con exactamente el mismo movimiento del brazo y desde la misma ventana de altura (solo con quienes, por su edad y su torneo, pueden lanzar quebrados), y pide que revisen si pasó por la misma trayectoria que la recta durante buena parte del camino.',
         'Repite en parejas de 2 lanzamientos (por ejemplo, recta alta y después slider por la misma trayectoria), cuidando que tu punto de soltura no se mueva.'
       ],
       reps: '6 series de parejas de 2 lanzamientos',
@@ -2644,7 +2644,7 @@ window.BD_TERMS_ES = {
     note: 'Para agarrar el bate más corto con dos strikes, mira “Con dos strikes, agarra el bate más corto”.',
     why: [
       '[En conteos a favor de quien batea, viene la recta] Con 2 bolas y 0 strikes, o 3 bolas y 1 strike, quien lanza no quiere dar la base por bolas, así que sube mucho la probabilidad de una recta tirada para buscar un strike (en un lugar fácil de batear). Hacer un swing completo sin dudar en ese momento es la regla de quien batea fuerte.',
-      '[En conteos a favor de quien lanza (después de 2 strikes), aumentan las bolas] En 0-2 o 1-2, quien lanza busca el swing sin contacto con un lanzamiento quebrado que cae de la zona de strike hacia abajo, o con un anzuelo alto. Quien batea amplía un poco la zona y espera más atrás, para poder responder también a los lanzamientos quebrados.'
+      '[En conteos a favor de quien lanza (después de 2 strikes), aumentan las bolas] En 0-2 o 1-2, quien lanza busca el swing sin contacto con un lanzamiento quebrado que cae de la zona de strike hacia abajo, o con un anzuelo alto (los lanzamientos quebrados pueden estar prohibidos o limitados según la edad o el torneo, como en el béisbol de primaria de Japón). Quien batea amplía un poco la zona y espera más atrás, para poder responder también a los lanzamientos quebrados.'
     ],
     theoryCompare: {
       traditional: 'Los consejos eran más por sensación: haz swing a todo desde el primer lanzamiento, espera el lanzamiento que te gusta hasta llegar a 2 strikes.',

@@ -1,5 +1,5 @@
 /* PlayRead：場面とポジションを選んで「打球の前に、どう動く？」を答える（選手）。
-   起きたことから場面を探し、打つ前の立ち位置と、打ったあとの全員の動きを見る（指導者）。通信はしない。
+   起きたことから場面を探し、打つ前の立ち位置と、打ったあとの主な人の動きを見る（指導者）。通信はしない。
    場面は data/scenes.js。打つ前の立ち位置は BaseballDecode の判断の表（/BaseballDecode/data/positioning.js）から引く。
    PR_PLAY（下）は tools/check/playread.test.js でも使う */
 (function (root) {
@@ -99,7 +99,7 @@
   function arrow(a, b, cls) {
     return '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" class="' + cls + '" marker-end="url(#pr-ar)"/>';
   }
-  // opt.all＝全員の動きの矢印、opt.pre＝打つ前の立ち位置（{人: [x, y]}）、opt.me＝選んだ人
+  // opt.all＝主な人の動きの矢印、opt.pre＝打つ前の立ち位置（{人: [x, y]}）、opt.me＝選んだ人
   function field(s, opt) {
     opt = opt || {};
     var g = '<path class="grass" d="M150 296 L8 150 A200 200 0 0 1 292 150 Z"/><path class="dirt" d="M150 236 L214 172 L150 108 L86 172 Z"/>';
@@ -124,9 +124,9 @@
       g += '<circle class="runner' + (me ? ' me' : '') + '" cx="' + q[0] + '" cy="' + q[1] + '" r="' + (me ? 9 : 7) + '"/>';
     });
     if (s.who.BR) g += '<circle class="runner' + (opt.me === 'BR' ? ' me' : '') + '" cx="' + PT.BR[0] + '" cy="' + PT.BR[1] + '" r="7"/>';
-    var label = sit(s) + 'の図' + (opt.pre ? '（打つ前の立ち位置）' : opt.all ? '（全員の動き）' : '');
+    var label = sit(s) + 'の図' + (opt.pre ? '（打つ前の立ち位置）' : opt.all ? '（主な人の動き）' : '');
     return '<svg class="fig" viewBox="0 0 300 300" role="img" aria-label="' + esc(label) + '"><defs><marker id="pr-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="a-move" d="M0 0L10 5L0 10z"/></marker></defs>' + g + '</svg>' +
-      '<p class="key"><span><i class="k-runner"></i>走者</span>' + (opt.pre ? '<span><i class="k-spot"></i>点線の丸：定位置</span><span><i class="k-moved"></i>色の丸：動かす人</span>' : (s.ball ? '<span><i class="k-ball"></i>打球・送球</span>' : '')) + (opt.all ? '<span><i class="k-move"></i>全員の動き</span>' : '') + '</p>';
+      '<p class="key"><span><i class="k-runner"></i>走者</span>' + (opt.pre ? '<span><i class="k-spot"></i>点線の丸：定位置</span><span><i class="k-moved"></i>色の丸：動かす人</span>' : (s.ball ? '<span><i class="k-ball"></i>打球・送球</span>' : '')) + (opt.all ? '<span><i class="k-move"></i>主な人の動き</span>' : '') + '</p>';
   }
   // ストライクゾーン。投手から見た図。左が右打者の外側
   function zone(aim) {
@@ -193,7 +193,7 @@
 
   function coachHome(focus) {
     var h = noticeHtml() + '<h1 data-focus>起きたことで探す</h1>' + modeBar(true);
-    h += '<p>練習の前の確認や、試合のあとの振り返りに使います。起きたことから場面を選ぶと、「打つ前の立ち位置」と「打ったあとの全員の動き」を見られます。</p>';
+    h += '<p>練習の前の確認や、試合のあとの振り返りに使います。起きたことから場面を選ぶと、「打つ前の立ち位置」と「打ったあとの主な人の動き」を見られます。</p>';
     D.events.forEach(function (ev) {
       var list = D.scenes.filter(function (s) { return s.events.indexOf(ev.id) >= 0; });
       h += '<h2>' + esc(ev.name) + '</h2>';
@@ -228,7 +228,7 @@
     h += '<h2>① 打つ前の立ち位置</h2><div id="pre">' + preHtml(s) + '</div>';
     h += '<h2>② 打ったあと（' + s.outs + 'アウトの例）</h2><p class="story">' + esc(s.story) + '</p>' + field(s, { all: true });
     if (s.who.P && s.who.P.zone) h += zone(s.who.P.zone);
-    h += '<div class="card"><h3>全員の動き</h3><ol class="all">' + s.order.map(function (p) {
+    h += '<div class="card"><h3>主な人の動き</h3><ol class="all">' + s.order.map(function (p) {
       var w = s.who[p]; return '<li><b>' + NAME[p] + '</b>：' + esc(label(w, w.answer)) + '<br><span class="muted">' + esc(w.pt) + '</span></li>';
     }).join('') + '</ol></div>';
     h += practice(s) + '<a class="btn" href="#' + s.id + '">選手として答える</a>' + sources(s);
@@ -270,7 +270,7 @@
         var ok = st.pick === me.answer;
         h += '<div class="ans' + (ok ? '' : ' no') + '" role="status"><h3 id="verdict" tabindex="-1">' + (ok ? '正解！' : 'おしい。正しくは「' + esc(label(me, me.answer)) + '」') + '</h3>' +
           '<p class="pt">' + esc(me.pt) + '</p><p><b>よくある失敗：</b>' + esc(me.ng) + '</p></div>';
-        h += '<div class="card"><h3>全員の動き（図の緑の矢印）</h3><ol class="all">' + s.order.map(function (p) {
+        h += '<div class="card"><h3>主な人の動き（図の緑の矢印）</h3><ol class="all">' + s.order.map(function (p) {
           return '<li' + (p === st.pos ? ' class="mine"' : '') + '><b>' + NAME[p] + '</b>：' + esc(label(s.who[p], s.who[p].answer)) + '</li>';
         }).join('') + '</ol></div>';
         if (s.order.length > 1) h += '<button type="button" class="btn primary" data-act="next-pos">ほかのポジションでも答える</button>';
