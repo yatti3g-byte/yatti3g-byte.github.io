@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ShotFind｜少年野球の試合写真から、わが子の写真をAIで探す無料アプリ</title>
 <meta name="google-site-verification" content="ITxa_inRuPYXshXMjW5c9h8XO8YNBbA4dsuDdqyTWBI" />
-<meta name="description" content="LINEアルバムに保存された何百枚もの少年野球・中学野球の試合写真から、わが子が写っている写真だけをAIの顔認識で探せる無料アプリ。登録不要・インストール不要で、写真はサーバーに送らずスマホの中で処理。見つけた写真はそのまま家族のLINEに送れます。">
+<meta name="description" content="LINEアルバムに保存された何百枚もの少年野球・中学野球の試合写真から、わが子が写っていそうな写真をAIの顔認識で探せる無料アプリ。登録不要・インストール不要で、写真はサーバーに送らずスマホの中で処理。見つけた写真はそのまま家族のLINEに送れます。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ShotFind｜少年野球の試合写真から、わが子の写真をAIで探す無料アプリ">
-<meta property="og:description" content="LINEアルバムの何百枚から、わが子の写真だけをAIで探して、そのまま家族のLINEに送れる。登録なし・無料、写真はスマホの中で処理します。">
+<meta property="og:description" content="LINEアルバムの何百枚から、わが子の写真をAIで探して、そのまま家族のLINEに送れる。登録なし・無料、写真はスマホの中で処理します。">
 <meta property="og:url" content="https://yatti3g-byte.github.io/ShotFind/">
 <meta property="og:image" content="https://yatti3g-byte.github.io/ShotFind/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -147,7 +147,7 @@ footer a{color:var(--accent)}
 <main>
   <header>
     <div class="apphead"><svg class="applogo" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><rect class="lb" x="25" y="7" width="14" height="14" rx="3" transform="rotate(45 32 14)"/><rect class="lb" x="7" y="25" width="14" height="14" rx="3" transform="rotate(45 14 32)"/><rect class="lb" x="43" y="25" width="14" height="14" rx="3" transform="rotate(45 50 32)"/><path class="lh" d="M24.5 44 H39.5 V51 L32 58 L24.5 51 Z"/></svg><h1>ShotFind<span class="series-tag">DugoutTools</span></h1></div>
-    <p class="lead">チームの試合写真から、わが子が写っている写真だけをAIで探します。登録なし・無料。写真と顔の特徴データは外部のサーバーに送らず、この端末の中で処理します。</p>
+    <p class="lead">チームの試合写真から、わが子が写っていそうな写真をAIで集めます。見落としや、ほかの子が混ざることがあるので、最後は目で確かめてください。登録なし・無料。写真と顔の特徴データは外部のサーバーに送らず、この端末の中で処理します。</p>
     <div class="row toplinks">
       <button class="btn sub" id="tourBtn" type="button">チュートリアル（1分）</button>
       <a class="btn sub" href="help.html">使い方・Q&amp;A</a>
@@ -168,11 +168,11 @@ footer a{color:var(--accent)}
 
   <section class="card" aria-labelledby="h-ref">
     <h2 id="h-ref"><span class="num">1</span>わが子の顔写真</h2>
-    <p class="hint">照合に使う、わが子の正面の顔写真を3〜10枚選んでください。帽子あり・なし、角度違いがあると見つけやすくなります。写真に何人か写っている場合は、いちばん大きい顔を使います。きょうだいの顔は混ぜずに、1人ずつ探してください。</p>
+    <p class="hint">照合に使う、わが子の正面の顔写真を選んでください。1枚から使えます。3〜10枚あると見つけやすくなります。帽子あり・なし、角度違いがあると見つけやすくなります。写真に何人か写っている場合は、いちばん大きい顔を使います。きょうだいの顔は混ぜずに、1人ずつ探してください。</p>
     <label class="pick" id="refPick">顔写真を選ぶ<input id="refInput" type="file" accept="image/*" multiple></label>
     <div class="refs" id="refs"></div>
     <label class="chk"><input type="checkbox" id="keepRefs">この端末に顔の特徴を保存して、次回も使う</label>
-    <p class="hint small-note">保存するのは照合用の数値と小さな顔の画像だけで、この端末のブラウザの中にだけ残ります。外部には送りません。初期設定はオフです。ブラウザの閲覧データを消したときも削除されます。<button class="linkbtn" id="forgetRefs" type="button" hidden>保存した顔を消す</button></p>
+    <p class="hint small-note">保存するのは照合用の数値と小さな顔の画像だけで、この端末のブラウザの中にだけ残ります。外部には送りません。初期設定はオフです。ブラウザの閲覧データを消したときも削除されます。家族で使う共用の端末では、次に開いた人も保存した顔を使えて、顔の画像も表示されます。共用の端末ではオフのままにしてください。成長して顔つきが変わったら、顔写真を選び直して保存し直してください。<button class="linkbtn" id="forgetRefs" type="button" hidden>保存した顔を消す</button></p>
   </section>
 
   <section class="card" aria-labelledby="h-pool">
@@ -208,7 +208,7 @@ footer a{color:var(--accent)}
       <label class="chk"><input type="checkbox" id="fine">小さく写った顔も探す（通常より時間がかかります。目安は約5倍）</label>
     </div>
     <div class="row">
-      <button class="btn" id="run" disabled>うちの子をさがす</button>
+      <button class="btn" id="run" disabled>わが子をさがす</button>
       <button class="btn sub" id="stop" type="button" hidden>ここで止める</button>
     </div>
     <div class="bar" id="bar"><i></i></div>
@@ -223,13 +223,14 @@ footer a{color:var(--accent)}
       <input type="range" id="thr" min="30" max="85" value="55">
       <output id="thrOut">55</output>
     </div>
-    <p class="hint">数字が高いほど、選んだ顔写真に似ています（正解の確率ではありません）。この数字以上の写真を「見つかった写真」にします。ほかの子が混ざるときは上げ、見落としが多いときは下げてください。</p>
+    <p class="hint">数字が高いほど、選んだ顔写真に似ています（正解の確率ではありません）。この数字以上の写真を「見つかった写真」にします。ほかの子が混ざるときは上げ、見落としが多いときは下げてください。数字を変えると、手で選んだり外したりした写真は、最初の状態に戻ります。</p>
     <div class="tabs" id="tabs" role="tablist" aria-label="表示する写真"></div>
     <p class="hint tabnote" id="tabNote"></p>
     <div class="row selrow">
       <button class="btn sub small" id="selAll" type="button">表示中をすべて選ぶ</button>
       <button class="btn sub small" id="selNone" type="button">表示中をすべて外す</button>
     </div>
+    <p class="hint share-note" role="note">最初は「見つかった写真」がすべて選ばれています。送る前に1枚ずつ大きく表示して確かめ、別の子の写真や、ほかのお子さんが大きく写った写真は外してください。</p>
     <div class="row">
       <button class="btn" id="share">選んだ写真を送る（LINEなど）</button>
       <button class="btn sub" id="save">端末に保存</button>
@@ -245,7 +246,7 @@ footer a{color:var(--accent)}
     <ul>
       <li>公式戦や大会のあと、チームのLINEアルバムに写真がまとめて上がったとき</li>
       <li>応援に来られなかった家族や祖父母に、わが子の活躍を送りたいとき</li>
-      <li>卒団アルバムや記念品づくりのために、1年分の写真から選びたいとき</li>
+      <li>卒団アルバムや記念品づくりのために、大会ごとの写真から選びたいとき（結果は保存されないので、見つけた写真はその場で保存してください）</li>
       <li>外野の守備やベンチの様子など、自分では撮れなかった場面を見つけたいとき</li>
     </ul>
     <h3>写真をどこにも預けない</h3>
@@ -262,6 +263,7 @@ footer a{color:var(--accent)}
       <li>写真と探した結果は保存しません。ページを閉じると消えます。</li>
       <li>「この端末に顔の特徴を保存」をオンにしたときだけ、照合用の顔の特徴データと、確認用の小さな顔の画像を、このブラウザに保存します。</li>
       <li>保存した顔は、「保存した顔を消す」を押すか、ブラウザの閲覧データ（サイトデータ）を消すと削除されます。</li>
+      <li>家族で使う共用の端末では、次に開いた人も保存した顔を使えて、顔の画像も表示されます。共用の端末では保存しないでください。成長して顔つきが変わったら、選び直して保存し直してください。</li>
       <li>ほかに保存するのは、チュートリアルを見たかどうかだけです。</li>
     </ul>
     <h3>外と通信するとき</h3>
@@ -271,7 +273,7 @@ footer a{color:var(--accent)}
     </ul>
   </section>
 
-  <div id="dt-series" data-version="1.0" data-updated="2026-12-30"></div>
+  <div id="dt-series" data-version="1.1" data-updated="2027-01-02"></div>
 </main>
 
 <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="写真を大きく表示">
@@ -646,7 +648,7 @@ const TABS = [
   { id: 'hit', label: '見つかった写真', note: '' },
   { id: 'check', label: '確認をおすすめ', note: '一致度がしきい値に近い写真です。わが子が写っていないか、大きく表示して確かめてください。' },
   { id: 'none', label: '顔を検出できなかった写真', note: 'AIが顔を見つけられなかった写真です（後ろ姿、帽子で隠れた顔、遠くて小さい顔など）。わが子が写っていることもあります。' },
-  { id: 'all', label: 'すべて', note: '' }
+  { id: 'all', label: 'すべて', note: '一致度が低い写真も含めた、すべての写真です。一致度が低い写真は、ここでだけ見られます。' }
 ];
 let tab = 'hit';
 let viewList = [];
@@ -872,15 +874,15 @@ function leaveSample() {
 }
 
 const STEPS = [
-  { t: 'ShotFindへようこそ', x: 'チームの試合写真から、わが子が写っている写真だけをAIで探します。サンプルの絵を使って、1分で流れを案内します。' },
-  { el: 'refPick', t: '① わが子の顔写真を登録', x: 'まず、わが子の顔写真を3〜10枚選びます。正面の顔に加えて、帽子をかぶった写真や角度の違う写真があると見つけやすくなります。' },
+  { t: 'ShotFindへようこそ', x: 'チームの試合写真から、わが子が写っていそうな写真をAIで集めます。サンプルの絵を使って、1分で流れを案内します。' },
+  { el: 'refPick', t: '① わが子の顔写真を登録', x: 'まず、わが子の顔写真を選びます。1枚から使えて、3〜10枚あると見つけやすくなります。正面の顔に加えて、帽子をかぶった写真や角度の違う写真があると見つけやすくなります。' },
   { el: 'drop', t: '② 試合写真を選ぶ', x: 'LINEアルバムの写真は、先にLINEでダウンロードしてスマホに保存しておきます。iPhoneは、写真を選ぶ画面で指でなぞるとまとめて選べます。' },
-  { el: 'run', t: '③ うちの子をさがす', x: 'このボタンを押すと、AIが1枚ずつ顔を照合します。照合はこの端末の中で行い、写真を外部のサーバーには送りません。' },
+  { el: 'run', t: '③ わが子をさがす', x: 'このボタンを押すと、AIが1枚ずつ顔を照合します。照合はこの端末の中で行い、写真を外部のサーバーには送りません。' },
   { el: 'grid', sample: true, t: '④ 結果を見る', x: '見つかった写真は一致度の高い順に並び、わが子の顔に緑の枠がつきます。左下の数字が「一致度」です（ここに出ているのはサンプルの絵です）。' },
   { el: 'thrBox', sample: true, t: '⑤ 一致度で調整', x: '数字が高いほど、選んだ顔写真に似ています（正解の確率ではありません）。ほかの子が混ざるときは上げ、見落としが多いときは下げます。写真を調べ直さないので、すぐに切り替わります。' },
   { el: 'tabs', sample: true, t: '⑥ 見落としを確かめる', x: '「確認をおすすめ」には一致度がしきい値に近い写真、「顔を検出できなかった写真」には後ろ姿や帽子で顔が隠れた写真が入ります。結果にないから写っていない、とは限りません。' },
   { el: 'grid', sample: true, first: true, t: '⑦ 確かめて選ぶ', x: '写真をタップすると大きく表示し、左右にスワイプして次の写真へ進めます。写真右上の丸をタップすると、選択・解除できます。✓ がついた写真が送る写真です。' },
-  { el: 'share', sample: true, t: '⑧ LINEで送る', x: 'このボタンを押すと共有メニューが開きます。LINEを選べば、選んだ写真をそのまま家族や祖父母に送れます。' },
+  { el: 'share', sample: true, t: '⑧ LINEで送る', x: 'このボタンを押すと共有メニューが開きます。LINEを選べば、選んだ写真をそのまま家族や祖父母に送れます。最初は「見つかった写真」がすべて選ばれているので、送る前に、別の子の写真が混ざっていないか確かめてください。' },
   { t: '準備完了です', x: 'さっそく、わが子の顔写真から登録してみましょう。困ったときは「使い方・Q&A」も見てください。' }
 ];
 $('thr').parentElement.id = 'thrBox';
