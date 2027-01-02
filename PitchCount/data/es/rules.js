@@ -17,7 +17,9 @@ window.PC_RULES_ES = {
         '- Límite diario según la edad de liga: 6-8: 50, 9-10: 75, 11-12: 85, 13-16: 95',
         '- Días de descanso (edad de liga de 14 o menos): 1-20 lanzamientos: ninguno, 21-35: 1 día, 36-50: 2 días, 51-65: 3 días, 66 o más: 4 días',
         '- Días de descanso (edad de liga 15-16): 1-30 lanzamientos: ninguno, 31-45: 1 día, 46-60: 2 días, 61-75: 3 días, 76 o más: 4 días',
-        '- Un jugador no puede lanzar 3 días seguidos'
+        '- Un jugador no puede lanzar 3 días seguidos',
+        '- Si llega al límite durante un turno al bate, el lanzador puede terminar con ese bateador. Los días de descanso se cuentan con los lanzamientos que llevaba en el primer lanzamiento a ese bateador. Esta app usa el total lanzado, así que puede mostrar un día de descanso de más cuando se cruza un límite durante un turno',
+        '- En Minors, Majors e Intermedia (50-70) solo se puede lanzar en un juego por día. Quien lanza 41 o más no puede ser receptor el resto del día, y quien es receptor 4 entradas o más no puede lanzar ese día (esta app no cuenta el trabajo de receptor)'
       ]
     },
     custom: {
