@@ -52,7 +52,7 @@
         'header.progressAria': '収録の予定を見る',
         'header.wordUnit': '語',
         'header.help': '使い方',
-        'header.lead': '指導の言葉を、体の動きと練習に訳す野球用語辞典',
+        'header.lead': '指導の言葉を、体の動きと練習に訳す',
         'tabs.navAria': '表示の切り替え',
         'tabs.all': '言葉から探す',
         'tabs.symptom': '悩みから探す',
