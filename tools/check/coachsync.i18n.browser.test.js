@@ -26,6 +26,250 @@ const TYPES = {
   ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg"
 };
 
+// 横断点検（Issue #235 PR5）で、わざと変えた文（負荷の診断の言い方・見本の説明・ドリルの安全とカバーの文・全体テーマ）。
+// main の版にこの直しがないときは、main の版のファイルにも同じ直しを当ててから比べる（main との差分から作った）
+const AUDIT_FIXES = {
+"/CoachSync/app.js": [
+[
+"          attack: '失敗を恐れず「攻めの姿勢（前への一歩）」を徹底する',\n          lowgrade: '正しい形で、元気に声を出してやってみる',",
+"          attack: '打球へ一歩目を早く出す。捕れない打球は体の前で止める（攻めの姿勢）',\n          lowgrade: '正しい形を1つ決めて、できたら声でほめ合う',"
+],
+[
+"          lowgrade: { name: '低学年向け', desc: '段階1中心・1ローテ10分・肩ひじの負担が軽いメニュー' },",
+"          lowgrade: { name: '低学年向け', desc: '段階1中心・1ローテ10分・投げる量の少ないメニュー' },"
+],
+[
+"                label: '段階1 基本：両手を上げ、半身で待つ',\n                coachFocus: '中継役は、投げる子と送球先を結ぶ一直線上に入り、両手を頭の上に上げて半身で呼ぶ',",
+"                label: '段階1 基本：両手を上げて呼び、捕る前に半身になる',\n                coachFocus: '中継役は、投げる子と送球先を結ぶ一直線上に入り、投げる子の方を向いて両手を頭の上に上げて呼ぶ。捕る直前に、グラブ側へ体を開いて半身になる',"
+],
+[
+"                label: '段階3 実戦形式：10往復のタイムを計る',\n                coachFocus: 'ペアでノーバウンドの送球を10回続け、タイムを計る（エラーしたら最初から）',",
+"                label: '段階3 実戦形式：10回の正確さとタイムを計る',\n                coachFocus: 'ペアで10回投げ合い、相手の胸に入った回数とタイムを数える（やり直しはしない。投げるのは1人15球まで）',"
+],
+[
+"                coachFocus: '頭の高さを変えずにサイドステップ3歩でリードし、合図で頭または足から素早く帰塁する',",
+"                coachFocus: '頭の高さを変えずにサイドステップ3歩（最初の目安）でリードし、合図で足から素早く帰塁する（頭から戻るのは、大会の決まりと指導者の確認があるときだけ）',"
+],
+[
+"                label: '段階1 基本：3歩手前からふくらみ、左足で踏む',\n                coachFocus: 'ベースの3歩手前から外へふくらみ、ベースの「内側の角」を左足で踏んで最短距離を走る',",
+"                label: '段階1 基本：手前からふくらみ、内側の角を踏む',\n                coachFocus: 'ベースの3歩ほど手前（目安。足の速さで変える）から外へふくらみ、ベースの「内側の角」を踏んで（左足で踏めるとよい）最短距離を走る',"
+],
+[
+"                buddyWatch: '待っている子は「ベースの3歩手前からふくらめているか」を見る',",
+"                buddyWatch: '待っている子は「ベースの手前からふくらめているか」を見る',"
+],
+[
+"                coachFocus: '投げる前に1人の球数を決め（例：20球）、捕手が構えたミットへ同じフォームで投げる',",
+"                coachFocus: '投げる前に、学年・前日までの投球・次の試合の予定を見て1人の球数を決め（例：高学年で20球。大会の上限を練習の目標にしない）、捕手が構えたミットへ同じフォームで投げる',"
+],
+[
+"                coachFocus: '防具を着けて低く構え、近い距離から投げてもらったボールを、ミットを動かさずに捕る（捕ったら1秒止める）',",
+"                coachFocus: '防具（マスク・ヘルメット・プロテクター・レガース・ファウルカップ）を着けて低く構え、近い距離から投げてもらったボールを、ミットを動かさずに捕る（捕ったら1秒止める）',"
+],
+[
+"                coachFocus: '近い距離からのワンバウンドを、ひざを地面について体の正面で止め、前に落とす',",
+"                coachFocus: '近い距離からの柔らかいボールのワンバウンドを、あごを引き、背中を丸め、ひざを地面について、ひざの間をミットでふさいで体の正面で止め、前に落とす',"
+],
+[
+"                coachFocus: '【高学年向け】捕ったらその場でタッチの形（走者に触る動き）を入れてから次へ投げる。投げたあとは、次の塁のカバーへ走る',",
+"                coachFocus: '【高学年向け】捕ったらその場でタッチの形（走者に触る動き）を入れてから次へ投げる。投げたあとは、送球がそれたときに備えて、投げた先の塁の後ろへ回る',"
+],
+[
+"                coachFocus: '転がった向きを見て、捕る子が「オーライ！」、ほかの子が「一つ！」と送球先を声で伝える。一塁へは二塁手（いなければコーチ）がカバーに入る',",
+"                coachFocus: '転がった向きを見て、捕る子が「オーライ！」、ほかの子が「一つ！」と送球先を声で伝える。一塁へは二塁手（いなければコーチ）がカバーに入る。三塁手が前に出たら三塁には遊撃手が、捕手が前に出たら本塁には投手（いなければコーチ）が入る',"
+],
+[
+"                coachFocus: '【高学年向け】コーチが当てる場所と強さを毎回変え、打者走者役が二塁を狙って走る。走者より先に、中継を通して二塁へ返す',",
+"                coachFocus: '【高学年向け】コーチが当てる場所と強さを毎回変え、打者走者役が二塁を狙って走る。走者より先に、中継を通して二塁へ返す（前の塁に走者を置くときは、中継役の声で返す塁を決める）',"
+],
+[
+"                coachFocus: '【高学年向け】本塁から二塁へ投げる。一塁走者役がスタートし、二塁に入った子がタッチする。ワンバウンドでもよいので、低く強く投げる。1人の本数を決めておく（例：5本）',",
+"                coachFocus: '【高学年向け】本塁から二塁へ投げる。一塁走者役がスタートし、二塁に入った子（ショートかセカンド。投げる前に決める）がタッチする。センター役は二塁の後ろへ回る。ワンバウンドでもよいので、低く強く投げる。1人の本数を決めておく（例：5本）',"
+],
+[
+"        'rotBalanceResult.5': '✅ 最適バランス',\n        'rotBalanceResult.6': '運動・技術・肩肘負荷が分散されています。全ローテーションを通しても集中力とフォームの質を保てる構成です。',",
+"        'rotBalanceResult.5': '✅ 重なりなし（目安）',\n        'rotBalanceResult.6': 'ドリルの目安では、運動・技術・肩肘の負荷が分かれています。実際の負担は、分数・回数・学年・前日までの投球で変わるので、選手の様子を見て決めてください。',"
+],
+[
+"        'posBalanceResult.6': '✅ 最適バランス',\n        'posBalanceResult.7': 'どの組でも、肩肘の負荷が高いメニューが重なっていません。',",
+"        'posBalanceResult.6': '✅ 重なりなし（目安）',\n        'posBalanceResult.7': 'ドリルの目安では、どの組でも肩肘の負荷が高いメニューが重なっていません。実際の負担は、分数・回数・学年・前日までの投球で変わります。',"
+],
+[
+"        'renderPosBalance.6': '✅ 最適バランス：',\n        'renderPosBalance.7': 'どの組でも、肩肘の負荷が高いメニューが重なっていません。',",
+"        'renderPosBalance.6': '✅ 重なりなし（目安）：',\n        'renderPosBalance.7': 'ドリルの目安では、どの組でも肩肘の負荷が高いメニューが重なっていません。実際の負担は、分数・回数・学年・前日までの投球で変わります。',"
+]
+],
+"/CoachSync/index.html": [
+[
+"    <div id=\"dt-series\" data-version=\"1.12\" data-updated=\"2027-01-01\"></div>",
+"    <div id=\"dt-series\" data-version=\"1.13\" data-updated=\"2027-01-02\"></div>"
+]
+],
+"/CoachSync/data/en/text.js": [
+[
+"    attack: 'Play aggressive — don\\'t fear mistakes, always take the step forward',\n    lowgrade: 'Use good form and have fun calling out loud',",
+"    attack: 'Get a quick first step to the ball, and block balls you can\\'t catch in front of you (play aggressive)',\n    lowgrade: 'Pick one good-form point, and cheer each other on when you get it',"
+],
+[
+"    lowgrade: { name: 'Ages 6–8', desc: 'Mostly Step 1, 10 minutes per rotation, drills that are light on the arm' },",
+"    lowgrade: { name: 'Ages 6–8', desc: 'Mostly Step 1, 10 minutes per rotation, drills with fewer throws' },"
+],
+[
+"          label: 'Step 1 Basics: hands up, wait turned sideways',\n          coachFocus: 'The relay player lines up between the thrower and the target, raises both hands over the head, and calls for the ball turned sideways',",
+"          label: 'Step 1 Basics: call with hands up, turn sideways before the catch',\n          coachFocus: 'The relay player lines up between the thrower and the target, faces the thrower, and calls for the ball with both hands over the head. Just before the catch, open up toward the glove side and turn sideways',"
+],
+[
+"          label: 'Step 3 Game-like: time 10 round trips',\n          coachFocus: 'Partners make 10 throws in a row with no bounce and time it (start over after an error)',",
+"          label: 'Step 3 Game-like: 10 throws for accuracy and time',\n          coachFocus: 'Partners make 10 throws and count how many hit the chest, plus the time (no starting over; up to 15 throws per player)',"
+],
+[
+"          coachFocus: 'Take a lead with 3 side shuffles without changing head height, and get back quickly on the signal, head-first or feet-first',",
+"          coachFocus: 'Take a lead with 3 side shuffles (a starting guide) without changing head height, and get back quickly feet-first on the signal (head-first only if your league allows it and the coach has checked)',"
+],
+[
+"          label: 'Step 1 Basics: start your curve 3 steps early, touch with the left foot',\n          coachFocus: 'Start curving out 3 steps before the base, touch the inside corner of the base with the left foot, and take the shortest path',",
+"          label: 'Step 1 Basics: curve out early, touch the inside corner',\n          coachFocus: 'Start curving out about 3 steps before the base (a guide; adjust for speed), touch the inside corner of the base (the left foot if you can), and take the shortest path',"
+],
+[
+"          buddyWatch: 'Waiting kids watch: \"Did they start the curve 3 steps before the base?\"',",
+"          buddyWatch: 'Waiting kids watch: \"Did they start the curve before the base?\"',"
+],
+[
+"          coachFocus: 'Set each pitcher\\'s count before starting (e.g., 20 pitches) and throw to the catcher\\'s glove with the same delivery',",
+"          coachFocus: 'Set each pitcher\\'s count before starting, based on age, recent pitching, and the next game (e.g., 20 pitches for ages 9+; don\\'t make the game limit a practice target) and throw to the catcher\\'s glove with the same delivery',"
+],
+[
+"          coachFocus: 'In full gear, set up low and catch balls tossed from close range without moving the glove (hold it 1 second after the catch)',",
+"          coachFocus: 'In full gear (mask, helmet, chest protector, shin guards, cup), set up low and catch balls tossed from close range without moving the glove (hold it 1 second after the catch)',"
+],
+[
+"          coachFocus: 'On bounced balls from close range, drop the knees to the ground, block in front of the body, and keep the ball in front',",
+"          coachFocus: 'On soft bounced balls from close range, tuck the chin, round the back, drop the knees to the ground, close the gap between the knees with the glove, block in front of the body, and keep the ball in front',"
+],
+[
+"          coachFocus: '[Ages 9+] After the catch, make a tag motion (as if touching a runner) before throwing to the next base. After throwing, run to cover the next base',",
+"          coachFocus: '[Ages 9+] After the catch, make a tag motion (as if touching a runner) before throwing to the next base. After throwing, get behind the base you threw to, in case the throw gets away',"
+],
+[
+"          coachFocus: 'Read where the ball is rolling: the fielder calls \"I got it!\" and the others call \"One!\" to give the base. The second baseman (or the coach if there isn\\'t one) covers first',",
+"          coachFocus: 'Read where the ball is rolling: the fielder calls \"I got it!\" and the others call \"One!\" to give the base. The second baseman (or the coach if there isn\\'t one) covers first. If the third baseman charges, the shortstop covers third; if the catcher comes out, the pitcher (or the coach) covers home',"
+],
+[
+"          coachFocus: '[Ages 9+] The coach changes where and how hard the ball hits the fence each time, and a batter-runner tries for second. Get the ball to second through the cutoff before the runner',",
+"          coachFocus: '[Ages 9+] The coach changes where and how hard the ball hits the fence each time, and a batter-runner tries for second. Get the ball to second through the cutoff before the runner (when a runner is placed on an earlier base, the cutoff calls which base to throw to)',"
+],
+[
+"          coachFocus: '[Ages 9+] Throw from home to second. A runner takes off from first, and the player covering second makes the tag. Throw low and hard — a one-hopper is fine. Set the number of reps per player in advance (e.g., 5)',",
+"          coachFocus: '[Ages 9+] Throw from home to second. A runner takes off from first, and the player covering second (shortstop or second baseman, decided before the pitch) makes the tag. The center fielder gets behind second. Throw low and hard — a one-hopper is fine. Set the number of reps per player in advance (e.g., 5)',"
+]
+],
+"/CoachSync/data/en/ui.js": [
+[
+"  'rotBalanceResult.5': '✅ Well balanced',\n  'rotBalanceResult.6': 'Activity, skills and arm load are spread out. Players can keep their focus and form through every rotation.',",
+"  'rotBalanceResult.5': '✅ No overlap (guide)',\n  'rotBalanceResult.6': 'By the drill guides, activity, skills and arm load are spread out. Real load depends on minutes, reps, age and recent pitching, so watch your players and decide.',"
+],
+[
+"  'posBalanceResult.6': '✅ Well balanced',\n  'posBalanceResult.7': 'No group has overlapping menus with a high arm load.',",
+"  'posBalanceResult.6': '✅ No overlap (guide)',\n  'posBalanceResult.7': 'By the drill guides, no group has overlapping menus with a high arm load. Real load depends on minutes, reps, age and recent pitching.',"
+],
+[
+"  'renderPosBalance.6': '✅ Well balanced:',\n  'renderPosBalance.7': 'No group has overlapping menus with a high arm load.',",
+"  'renderPosBalance.6': '✅ No overlap (guide):',\n  'renderPosBalance.7': 'By the drill guides, no group has overlapping menus with a high arm load. Real load depends on minutes, reps, age and recent pitching.',"
+]
+],
+"/CoachSync/data/es/text.js": [
+[
+"    attack: 'Juega con decisión: sin miedo a equivocarte, siempre un paso hacia adelante',\n    lowgrade: 'Buena técnica y diversión cantando en voz alta',",
+"    attack: 'Primer paso rápido hacia la bola, y bloquea delante del cuerpo la que no puedas atrapar (juega con decisión)',\n    lowgrade: 'Elige un punto de buena técnica y anímense en voz alta cuando lo logren',"
+],
+[
+"    lowgrade: { name: '6 a 8 años', desc: 'Sobre todo el Paso 1, 10 minutos por rotación, ejercicios con poca carga para el brazo' },",
+"    lowgrade: { name: '6 a 8 años', desc: 'Sobre todo el Paso 1, 10 minutos por rotación, ejercicios con pocos tiros' },"
+],
+[
+"          label: 'Paso 1 Base: manos arriba, espera de lado',\n          coachFocus: 'El cortador se pone en línea entre quien tira y el objetivo, sube las dos manos por encima de la cabeza y pide la bola de lado',",
+"          label: 'Paso 1 Base: pide con las manos arriba y ponte de lado antes de atrapar',\n          coachFocus: 'El cortador se pone en línea entre quien tira y el objetivo, mira a quien tira y pide la bola con las dos manos por encima de la cabeza. Justo antes de atrapar, ábrete hacia el lado del guante y ponte de lado',"
+],
+[
+"          label: 'Paso 3 Juego: toma el tiempo de 10 idas y vueltas',\n          coachFocus: 'Los compañeros hacen 10 tiros seguidos sin bote y toman el tiempo (si hay un error, vuelven a empezar)',",
+"          label: 'Paso 3 Juego: 10 tiros, precisión y tiempo',\n          coachFocus: 'Los compañeros hacen 10 tiros y cuentan cuántos llegan al pecho, y el tiempo (sin volver a empezar; hasta 15 tiros por jugador)',"
+],
+[
+"          coachFocus: 'Despega con 3 pasos laterales sin cambiar la altura de la cabeza y, con la señal, regresa rápido a la base, de cabeza o de pie',",
+"          coachFocus: 'Despega con 3 pasos laterales (una primera guía) sin cambiar la altura de la cabeza y, con la señal, regresa rápido a la base de pie (de cabeza solo si tu liga lo permite y el coach lo revisó)',"
+],
+[
+"          label: 'Paso 1 Base: empieza la curva 3 pasos antes, pisa con el pie izquierdo',\n          coachFocus: 'Empieza a abrir la curva 3 pasos antes de la base, pisa la esquina de adentro con el pie izquierdo y toma el camino más corto',",
+"          label: 'Paso 1 Base: abre la curva antes y pisa la esquina de adentro',\n          coachFocus: 'Empieza a abrir la curva unos 3 pasos antes de la base (una guía; cámbiala según tu velocidad), pisa la esquina de adentro (con el pie izquierdo si puedes) y toma el camino más corto',"
+],
+[
+"          buddyWatch: 'Quienes esperan miran: “¿Empezó la curva 3 pasos antes de la base?”',",
+"          buddyWatch: 'Quienes esperan miran: “¿Empezó la curva antes de la base?”',"
+],
+[
+"          coachFocus: 'Fija el conteo de lanzamientos de cada lanzador antes de empezar (por ejemplo, 20 lanzamientos) y lanza al guante del receptor con la misma mecánica',",
+"          coachFocus: 'Fija el conteo de lanzamientos de cada lanzador antes de empezar, según la edad, lo que lanzó los días anteriores y el próximo juego (por ejemplo, 20 lanzamientos para 9 años o más; no uses el límite del torneo como meta de práctica) y lanza al guante del receptor con la misma mecánica',"
+],
+[
+"          coachFocus: 'Con todo el equipo puesto, ponte bajo y atrapa bolas lanzadas de cerca sin mover el guante (déjalo quieto 1 segundo después de atrapar)',",
+"          coachFocus: 'Con todo el equipo puesto (careta, casco, peto, espinilleras y protector), ponte bajo y atrapa bolas lanzadas de cerca sin mover el guante (déjalo quieto 1 segundo después de atrapar)',"
+],
+[
+"          coachFocus: 'Con bolas que botan, lanzadas de cerca, baja las rodillas al suelo, bloquea delante del cuerpo y deja la bola enfrente',",
+"          coachFocus: 'Con bolas blandas que botan, lanzadas de cerca, mete la barbilla, curva la espalda, baja las rodillas al suelo, tapa con el guante el hueco entre las rodillas, bloquea delante del cuerpo y deja la bola enfrente',"
+],
+[
+"          coachFocus: '[9 años o más] Después de atrapar, haz el movimiento de tocar (como si tocaras a un corredor) antes de tirar a la siguiente base. Después de tirar, corre a cubrir la siguiente base',",
+"          coachFocus: '[9 años o más] Después de atrapar, haz el movimiento de tocar (como si tocaras a un corredor) antes de tirar a la siguiente base. Después de tirar, ponte detrás de la base a la que tiraste, por si el tiro se escapa',"
+],
+[
+"          coachFocus: 'Lee hacia dónde rueda la bola: quien fildea canta “¡Mía!” y los demás cantan “¡Primera!” para indicar la base. La segunda base (o el coach si no hay) cubre primera',",
+"          coachFocus: 'Lee hacia dónde rueda la bola: quien fildea canta “¡Mía!” y los demás cantan “¡Primera!” para indicar la base. La segunda base (o el coach si no hay) cubre primera. Si tercera base sale al frente, el campocorto cubre tercera; si el receptor sale, el lanzador (o el coach) cubre home',"
+],
+[
+"          coachFocus: '[9 años o más] El coach cambia dónde y qué tan fuerte pega la bola en la barda cada vez, y un bateador-corredor intenta llegar a segunda. Lleva la bola a segunda, por el cortador, antes que el corredor',",
+"          coachFocus: '[9 años o más] El coach cambia dónde y qué tan fuerte pega la bola en la barda cada vez, y un bateador-corredor intenta llegar a segunda. Lleva la bola a segunda, por el cortador, antes que el corredor (si pones un corredor en una base anterior, el cortador dice a qué base tirar)',"
+],
+[
+"          coachFocus: '[9 años o más] Tira de home a segunda. Un corredor sale desde primera, y quien cubre segunda hace el toque. Tira bajo y fuerte: un bote está bien. Fija antes cuántas repeticiones hace cada jugador (por ejemplo, 5)',",
+"          coachFocus: '[9 años o más] Tira de home a segunda. Un corredor sale desde primera, y quien cubre segunda (campocorto o segunda base, decidido antes del lanzamiento) hace el toque. El jardinero central se pone detrás de segunda. Tira bajo y fuerte: un bote está bien. Fija antes cuántas repeticiones hace cada jugador (por ejemplo, 5)',"
+]
+],
+"/CoachSync/data/es/ui.js": [
+[
+"  'rotBalanceResult.5': '✅ Bien equilibrado',\n  'rotBalanceResult.6': 'La actividad, las habilidades y la carga del brazo están repartidas. Los jugadores pueden mantener la concentración y la técnica en todas las rotaciones.',",
+"  'rotBalanceResult.5': '✅ Sin choques (guía)',\n  'rotBalanceResult.6': 'Según las guías de los ejercicios, la actividad, las habilidades y la carga del brazo están repartidas. La carga real depende de los minutos, las repeticiones, la edad y lo lanzado antes, así que mira a tus jugadores y decide.',"
+],
+[
+"  'posBalanceResult.6': '✅ Bien equilibrado',\n  'posBalanceResult.7': 'Ningún grupo junta ejercicios con mucha carga del brazo.',",
+"  'posBalanceResult.6': '✅ Sin choques (guía)',\n  'posBalanceResult.7': 'Según las guías de los ejercicios, ningún grupo junta ejercicios con mucha carga del brazo. La carga real depende de los minutos, las repeticiones, la edad y lo lanzado antes.',"
+],
+[
+"  'renderPosBalance.6': '✅ Bien equilibrado:',\n  'renderPosBalance.7': 'Ningún grupo junta ejercicios con mucha carga del brazo.',",
+"  'renderPosBalance.6': '✅ Sin choques (guía):',\n  'renderPosBalance.7': 'Según las guías de los ejercicios, ningún grupo junta ejercicios con mucha carga del brazo. La carga real depende de los minutos, las repeticiones, la edad y lo lanzado antes.',"
+]
+],
+"/CoachSync/en/index.html": [
+[
+"    <div id=\"dt-series\" data-version=\"1.12\" data-updated=\"2027-01-01\"></div>",
+"    <div id=\"dt-series\" data-version=\"1.13\" data-updated=\"2027-01-02\"></div>"
+]
+],
+"/CoachSync/es/index.html": [
+[
+"    <div id=\"dt-series\" data-version=\"1.12\" data-updated=\"2027-01-01\"></div>",
+"    <div id=\"dt-series\" data-version=\"1.13\" data-updated=\"2027-01-02\"></div>"
+]
+]
+};
+function patchBaseline(pathname, body) {
+  const fixes = AUDIT_FIXES[pathname.endsWith("/") ? pathname + "index.html" : pathname];
+  if (!body || !fixes) return body;
+  let t = body.toString("utf8");
+  for (const [from, to] of fixes) if (!t.includes(to) && t.includes(from)) t = t.replace(from, to);
+  return Buffer.from(t, "utf8");
+}
+
 function baselineFile(baseRef, pathname) {
   let rel = decodeURIComponent(pathname.slice(1));
   if (rel.endsWith("/")) rel += "index.html";
@@ -152,7 +396,7 @@ test("CoachSync の日本語版が、main の版と同じ", { timeout: 5 * 60 * 
   const current = `http://127.0.0.1:${currentServer.address().port}/CoachSync/`;
   const baselineServer = http.createServer((req, res) => {
     const pathname = new URL(req.url, "http://localhost").pathname;
-    const body = pathname.startsWith("/CoachSync/") ? baselineFile(baseRef, pathname) : null;
+    const body = pathname.startsWith("/CoachSync/") ? patchBaseline(pathname, baselineFile(baseRef, pathname)) : null;
     if (pathname.startsWith("/CoachSync/") && !body) { res.writeHead(404); res.end(); return; }
     if (body) {
       const ext = (pathname.endsWith("/") ? ".html" : pathname.slice(pathname.lastIndexOf("."))).toLowerCase();
@@ -284,7 +528,7 @@ test("CoachSync：ドリル図鑑と見本の文が表（CS_TEXT）からそろ�
     assert.deepEqual(r.out, []);
     assert.equal(r.drills, 18, "ドリル図鑑は18種類");
     assert.deepEqual(r.cats, ["守備", "打撃", "送球・捕球", "走塁・反応", "バッテリー"]);
-    assert.deepEqual(r.themes, ["スピードの中で正確に処理する（捕ってから1・2のリズム）", "一歩目の反応を早くし、仲間へ具体的な声を届ける", "失敗を恐れず「攻めの姿勢（前への一歩）」を徹底する"]);
+    assert.deepEqual(r.themes, ["スピードの中で正確に処理する（捕ってから1・2のリズム）", "一歩目の反応を早くし、仲間へ具体的な声を届ける", "打球へ一歩目を早く出す。捕れない打球は体の前で止める（攻めの姿勢）"]);
     assert.deepEqual(errors, []);
     await context.close();
   } finally {

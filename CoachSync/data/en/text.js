@@ -27,15 +27,15 @@ window.CS_TEXT_EN = {
   themes: {
     speed: 'Make clean plays at game speed (catch, then a quick 1-2 rhythm)',
     firstStep: 'Get a faster first step, and talk to teammates with clear calls',
-    attack: 'Play aggressive — don\'t fear mistakes, always take the step forward',
-    lowgrade: 'Use good form and have fun calling out loud',
+    attack: 'Get a quick first step to the ball, and block balls you can\'t catch in front of you (play aggressive)',
+    lowgrade: 'Pick one good-form point, and cheer each other on when you get it',
     rain: 'Watch your footing and don\'t overdo it (no sliding, no hard throws)',
     batting: 'Hit hard up the middle (aim batted balls at the net or away from people)'
   },
   flow: { warmup: 'Warm-up', catch: 'Catch play', cooldown: 'Cool-down', baserun: 'Baserunning', groundPrep: 'Field prep' },
   samples: {
     standard: { name: 'Usual practice (standard)', desc: '3 groups rotate through fielding, hitting and baserunning. Opens in the current layout' },
-    lowgrade: { name: 'Ages 6–8', desc: 'Mostly Step 1, 10 minutes per rotation, drills that are light on the arm' },
+    lowgrade: { name: 'Ages 6–8', desc: 'Mostly Step 1, 10 minutes per rotation, drills with fewer throws' },
     small: { name: 'Small team', desc: '2 groups, 30 minutes each of fielding and hitting' },
     rain: { name: 'After rain', desc: 'Field prep first. No sliding and no hard throws' },
     defense: { name: 'Defense day', desc: 'Fielding only, by position (battery, infield, outfield)' },
@@ -101,8 +101,8 @@ window.CS_TEXT_EN = {
       skillFocus: 'Sideways ready position and a straight throwing line',
       steps: {
         1: {
-          label: 'Step 1 Basics: hands up, wait turned sideways',
-          coachFocus: 'The relay player lines up between the thrower and the target, raises both hands over the head, and calls for the ball turned sideways',
+          label: 'Step 1 Basics: call with hands up, turn sideways before the catch',
+          coachFocus: 'The relay player lines up between the thrower and the target, faces the thrower, and calls for the ball with both hands over the head. Just before the catch, open up toward the glove side and turn sideways',
           coachNg: 'Waiting while facing the thrower (the throw to the next base takes longer)',
           buddyWatch: 'All three check together: "Are we in a straight line?"',
           buddyVoice: '"Straight line!" "I see your hands!"'
@@ -223,8 +223,8 @@ window.CS_TEXT_EN = {
           buddyVoice: '"Quick and accurate!" "Great control!"'
         },
         3: {
-          label: 'Step 3 Game-like: time 10 round trips',
-          coachFocus: 'Partners make 10 throws in a row with no bounce and time it (start over after an error)',
+          label: 'Step 3 Game-like: 10 throws for accuracy and time',
+          coachFocus: 'Partners make 10 throws and count how many hit the chest, plus the time (no starting over; up to 15 throws per player)',
           coachNg: 'The receiver tries a sloppy one-handed catch and drops it',
           buddyWatch: 'Partners remind each other: "Catch with two hands, then throw right away"',
           buddyVoice: '"Two hands!" "Good tempo — 3 more!"'
@@ -237,7 +237,7 @@ window.CS_TEXT_EN = {
       steps: {
         1: {
           label: 'Step 1 Basics: take a 3-shuffle lead and get back',
-          coachFocus: 'Take a lead with 3 side shuffles without changing head height, and get back quickly on the signal, head-first or feet-first',
+          coachFocus: 'Take a lead with 3 side shuffles (a starting guide) without changing head height, and get back quickly feet-first on the signal (head-first only if your league allows it and the coach has checked)',
           coachNg: 'Hopping during the lead so the head bounces up and down',
           buddyWatch: 'Waiting kids watch: "Is the head moving up and down during the lead?"',
           buddyVoice: '"Nice and low!" "Quick back!"'
@@ -263,10 +263,10 @@ window.CS_TEXT_EN = {
       skillFocus: 'Running without losing speed, and how to touch the base',
       steps: {
         1: {
-          label: 'Step 1 Basics: start your curve 3 steps early, touch with the left foot',
-          coachFocus: 'Start curving out 3 steps before the base, touch the inside corner of the base with the left foot, and take the shortest path',
+          label: 'Step 1 Basics: curve out early, touch the inside corner',
+          coachFocus: 'Start curving out about 3 steps before the base (a guide; adjust for speed), touch the inside corner of the base (the left foot if you can), and take the shortest path',
           coachNg: 'Running straight at the base, then swinging way wide',
-          buddyWatch: 'Waiting kids watch: "Did they start the curve 3 steps before the base?"',
+          buddyWatch: 'Waiting kids watch: "Did they start the curve before the base?"',
           buddyVoice: '"Perfect turn!" "No slowing down!"'
         },
         2: {
@@ -291,7 +291,7 @@ window.CS_TEXT_EN = {
       steps: {
         1: {
           label: 'Step 1 Basics: set a pitch count, throw to the target glove',
-          coachFocus: 'Set each pitcher\'s count before starting (e.g., 20 pitches) and throw to the catcher\'s glove with the same delivery',
+          coachFocus: 'Set each pitcher\'s count before starting, based on age, recent pitching, and the next game (e.g., 20 pitches for ages 9+; don\'t make the game limit a practice target) and throw to the catcher\'s glove with the same delivery',
           coachNg: 'Throwing without counting / overthrowing with just the arm',
           buddyWatch: 'The next pitcher counts pitches out loud every 10 pitches and when 5 are left',
           buddyVoice: '"Nice pitch!" "5 more!"'
@@ -318,14 +318,14 @@ window.CS_TEXT_EN = {
       steps: {
         1: {
           label: 'Step 1 Basics: set up low, stick the catch',
-          coachFocus: 'In full gear, set up low and catch balls tossed from close range without moving the glove (hold it 1 second after the catch)',
+          coachFocus: 'In full gear (mask, helmet, chest protector, shin guards, cup), set up low and catch balls tossed from close range without moving the glove (hold it 1 second after the catch)',
           coachNg: 'The glove drifts down or outward at the catch',
           buddyWatch: 'The thrower watches: "Is the glove still after the catch?"',
           buddyVoice: '"Stuck it!" "Great setup!"'
         },
         2: {
           label: 'Step 2 Tempo: block balls in the dirt with the body',
-          coachFocus: 'On bounced balls from close range, drop the knees to the ground, block in front of the body, and keep the ball in front',
+          coachFocus: 'On soft bounced balls from close range, tuck the chin, round the back, drop the knees to the ground, close the gap between the knees with the glove, block in front of the body, and keep the ball in front',
           coachNg: 'Reaching with just the glove and the ball gets by',
           buddyWatch: 'Waiting kids watch: "Did the ball drop in front of the body?"',
           buddyVoice: '"Nice stop!" "Kept it in front!"'
@@ -386,7 +386,7 @@ window.CS_TEXT_EN = {
         },
         3: {
           label: 'Step 3 Game-like: add a tag and a cover',
-          coachFocus: '[Ages 9+] After the catch, make a tag motion (as if touching a runner) before throwing to the next base. After throwing, run to cover the next base',
+          coachFocus: '[Ages 9+] After the catch, make a tag motion (as if touching a runner) before throwing to the next base. After throwing, get behind the base you threw to, in case the throw gets away',
           coachNg: 'Throwing right away without the tag motion / stopping to watch after the throw',
           buddyWatch: 'Waiting kids watch: "After the throw, did they run to cover?"',
           buddyVoice: '"Nice tag!" "Quick cover!"'
@@ -433,7 +433,7 @@ window.CS_TEXT_EN = {
         },
         2: {
           label: 'Step 2 Tempo: call out who takes it',
-          coachFocus: 'Read where the ball is rolling: the fielder calls "I got it!" and the others call "One!" to give the base. The second baseman (or the coach if there isn\'t one) covers first',
+          coachFocus: 'Read where the ball is rolling: the fielder calls "I got it!" and the others call "One!" to give the base. The second baseman (or the coach if there isn\'t one) covers first. If the third baseman charges, the shortstop covers third; if the catcher comes out, the pitcher (or the coach) covers home',
           coachNg: 'Two players go for the same ball and collide / fielding it without a call',
           buddyWatch: 'Waiting kids watch: "Was there a call before the catch?"',
           buddyVoice: '"I got it!" "One!"'
@@ -467,7 +467,7 @@ window.CS_TEXT_EN = {
         },
         3: {
           label: 'Step 3 Game-like: change where it hits, stop the double',
-          coachFocus: '[Ages 9+] The coach changes where and how hard the ball hits the fence each time, and a batter-runner tries for second. Get the ball to second through the cutoff before the runner',
+          coachFocus: '[Ages 9+] The coach changes where and how hard the ball hits the fence each time, and a batter-runner tries for second. Get the ball to second through the cutoff before the runner (when a runner is placed on an earlier base, the cutoff calls which base to throw to)',
           coachNg: 'Misreading the rebound and letting it get by',
           buddyWatch: 'Waiting kids judge: "Did the ball beat the runner to second?"',
           buddyVoice: '"Out!" "Perfect read!"'
@@ -494,7 +494,7 @@ window.CS_TEXT_EN = {
         },
         3: {
           label: 'Step 3 Game-like: home to second with a runner',
-          coachFocus: '[Ages 9+] Throw from home to second. A runner takes off from first, and the player covering second makes the tag. Throw low and hard — a one-hopper is fine. Set the number of reps per player in advance (e.g., 5)',
+          coachFocus: '[Ages 9+] Throw from home to second. A runner takes off from first, and the player covering second (shortstop or second baseman, decided before the pitch) makes the tag. The center fielder gets behind second. Throw low and hard — a one-hopper is fine. Set the number of reps per player in advance (e.g., 5)',
           coachNg: 'The throw sails high and the tag is late',
           buddyWatch: 'Waiting kids call "Out" or "Safe"',
           buddyVoice: '"Out!" "Low and hard!"'
