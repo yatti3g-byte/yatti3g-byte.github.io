@@ -50,10 +50,10 @@
         samples: {
           standard: { name: 'いつもの練習（標準）', desc: '守備・打撃・走塁を3班で回します。今の方式のまま開きます' },
           lowgrade: { name: '低学年向け', desc: '段階1中心・1ローテ10分・投げる量の少ないメニュー' },
-          small: { name: '少人数チーム', desc: '2班で、守備と打撃を30分ずつ' },
+          small: { name: '少人数チーム', desc: '2班で、守備と打撃を30分ずつ。途中で水分補給の休憩を入れ、1人の本数（例：ゴロ10本・スイング10球）を決めて交代します' },
           rain: { name: '雨天明け', desc: '最初にグラウンド整備。スライディングや強い送球はしません' },
-          defense: { name: '守備強化の日', desc: 'ポジション別（バッテリー・内野・外野）で守備だけ' },
-          batting: { name: '打撃強化の日', desc: 'ティー・バント中心。打球の向きに注意します' }
+          defense: { name: '守備強化の日', desc: 'ポジション別（バッテリー・内野・外野）で守備だけ。投げるドリルの間に投げないドリルを挟み、1人の球数を先に決めます' },
+          batting: { name: '打撃強化の日', desc: 'ティー・バント中心。1人の本数（例：1セット10球）を決めて交代し、打球の向きに注意します' }
         },
         // ドリル図鑑の文（DRILL_CODE の id → 名前・ねらい・段階ごとの文）
         drills: {
@@ -118,7 +118,7 @@
               1: {
                 label: '段階1 基本：両手を上げて呼び、捕る前に半身になる',
                 coachFocus: '中継役は、投げる子と送球先を結ぶ一直線上に入り、投げる子の方を向いて両手を頭の上に上げて呼ぶ。捕る直前に、グラブ側へ体を開いて半身になる',
-                coachNg: '正面を向いて待つ（次の塁へ投げるのに時間がかかる）',
+                coachNg: '捕る直前まで正面を向いたままで、半身にならない（次の塁へ投げるのに時間がかかる）',
                 buddyWatch: '3人で「一直線に並んでいるか」を確かめ合う',
                 buddyVoice: '「ライン一直線！」「両手見えてるよ！」'
               },
@@ -144,7 +144,7 @@
             steps: {
               1: {
                 label: '段階1 基本：顔を残してセンター返し',
-                coachFocus: '打ったあともボールがあった場所（ティー）を1秒見続け、センターへ強いライナーを打つ',
+                coachFocus: '打ったあともボールがあった場所（ティー）を1秒見続け、センターへ強いライナーを打つ。ネットに向けて打ち、ボールを置く役は置いたらバットの届かない所へ下がる。打球の飛ぶ範囲に人を置かない',
                 coachNg: '打つ瞬間に、顔が早くピッチャーの方へ向く（顔が早く開く）',
                 buddyWatch: 'ボールを置く役（ペア）は「打った瞬間にあごが上がっていないか」を見る',
                 buddyVoice: '「顔残ってる！」「今のライナー最高！」'
@@ -166,12 +166,12 @@
             }
           },
           continuous_tee: {
-            name: '連続ティー（スイングの軌道と体力）',
+            name: '連続トス打撃（スイングの軌道と体力）',
             skillFocus: '続けて振っても崩れないスイングと、下半身から動くこと',
             steps: {
               1: {
                 label: '段階1 基本：7割の力で、同じ軌道で10球',
-                coachFocus: '力まず7割の力で、フィニッシュまで振り切ってすぐ次の構えに戻る',
+                coachFocus: '力まず7割の力で、フィニッシュまで振り切ってすぐ次の構えに戻る。トス役は打者の斜め前、防球ネットの後ろからトスし、打者はネットに向けて打つ',
                 coachNg: '振り終わりがふらつく／手打ちになってバットが下がる',
                 buddyWatch: 'トス役は「打つ子が同じ構えに戻ったか」を見てから、次をトスする',
                 buddyVoice: '「リズムいいよ！」「あと3球、振り切ろう！」'
@@ -198,7 +198,7 @@
             steps: {
               1: {
                 label: '段階1 基本：バットは目の高さ、ひざで合わせる',
-                coachFocus: 'バットを目線の高さに構え、手ではなく「ひざの曲げ伸ばし」で高さを合わせる',
+                coachFocus: 'バットを目線の高さに構え、手ではなく「ひざの曲げ伸ばし」で高さを合わせる。投げる役は防球ネットの後ろから軽く投げ、転がす方向に人を置かない',
                 coachNg: 'バットを下げて手先でボールを押し出す',
                 buddyWatch: '観察役は「バットを前に突き出さず、ひざで高さを合わせているか」を見る',
                 buddyVoice: '「ひざ使えてる！」「勢い殺せた！」'
@@ -1600,11 +1600,11 @@
         stations: st([['grounder_transfer', 2, C[0], 'infield_diamond'], ['fly_ball_dropstep', 2, C[1], 'outfield_left'], ['relay_play', 1, C[2], 'outfield_right']]),
         posGroups: [
           { name: TX.posGroups.battery, fit: 'battery', coachName: C[0], areaId: 'first_base_area',
-            drills: [createDrillEntry('catcher_blocking', 1, 20), createDrillEntry('pitcher_pickoff_fielding', 2, 20), createDrillEntry('bunt_defense', 1, 20)] },
+            drills: [createDrillEntry('pitcher_pickoff_fielding', 2, 20), createDrillEntry('catcher_blocking', 1, 20), createDrillEntry('bunt_defense', 1, 20)] },
           { name: TX.posGroups.infield, fit: 'infield', coachName: C[1], areaId: 'infield_diamond',
             drills: [createDrillEntry('grounder_transfer', 2, 20), createDrillEntry('ball_around_infield', 2, 20), createDrillEntry('rundown', 1, 20)] },
           { name: TX.posGroups.outfield, fit: 'outfield', coachName: C[2], areaId: 'outfield_left',
-            drills: [createDrillEntry('fly_ball_dropstep', 2, 20), createDrillEntry('cushion_ball', 1, 20), createDrillEntry('relay_play', 1, 20)] }
+            drills: [createDrillEntry('cushion_ball', 1, 20), createDrillEntry('fly_ball_dropstep', 2, 20), createDrillEntry('relay_play', 1, 20)] }
         ],
         groupMembers: TX.members.position
       }, flow([[F.warmup, 10], [F.catch, 10]], [[F.cooldown, 5]]));

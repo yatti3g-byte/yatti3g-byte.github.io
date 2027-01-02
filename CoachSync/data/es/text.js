@@ -37,10 +37,10 @@ window.CS_TEXT_ES = {
   samples: {
     standard: { name: 'Práctica de siempre (estándar)', desc: '3 grupos rotan por defensa, bateo y corrido de bases. Se abre con la forma actual' },
     lowgrade: { name: '6 a 8 años', desc: 'Sobre todo el Paso 1, 10 minutos por rotación, ejercicios con pocos tiros' },
-    small: { name: 'Equipo pequeño', desc: '2 grupos, 30 minutos de defensa y 30 de bateo' },
+    small: { name: 'Equipo pequeño', desc: '2 grupos, 30 minutos de defensa y 30 de bateo. Haz una pausa para tomar agua a mitad, y fija las repeticiones por jugador (por ejemplo, 10 rodados, 10 swings) antes de cambiar' },
     rain: { name: 'Después de la lluvia', desc: 'Primero el arreglo del terreno. Sin barridas ni tiros fuertes' },
-    defense: { name: 'Día de defensa', desc: 'Solo defensa, por posición (batería, cuadro, jardines)' },
-    batting: { name: 'Día de bateo', desc: 'Sobre todo tee y toques de bola. Cuidado con hacia dónde van los batazos' }
+    defense: { name: 'Día de defensa', desc: 'Solo defensa, por posición (batería, cuadro, jardines). Pon un ejercicio sin tiros entre los ejercicios con tiros, y fija antes cuántos tiros hace cada jugador' },
+    batting: { name: 'Día de bateo', desc: 'Sobre todo tee y toques de bola. Fija las repeticiones por jugador (por ejemplo, series de 10) antes de cambiar, y cuidado con hacia dónde van los batazos' }
   },
   drills: {
     grounder_transfer: {
@@ -104,7 +104,7 @@ window.CS_TEXT_ES = {
         1: {
           label: 'Paso 1 Base: pide con las manos arriba y ponte de lado antes de atrapar',
           coachFocus: 'El cortador se pone en línea entre quien tira y el objetivo, mira a quien tira y pide la bola con las dos manos por encima de la cabeza. Justo antes de atrapar, ábrete hacia el lado del guante y ponte de lado',
-          coachNg: 'Esperar de frente a quien tira (el tiro a la siguiente base tarda más)',
+          coachNg: 'Seguir de frente hasta atrapar, sin ponerse de lado (el tiro a la siguiente base tarda más)',
           buddyWatch: 'Los tres revisan juntos: “¿Estamos en línea recta?”',
           buddyVoice: '“¡Línea recta!” “¡Veo tus manos!”'
         },
@@ -130,7 +130,7 @@ window.CS_TEXT_ES = {
       steps: {
         1: {
           label: 'Paso 1 Base: cabeza quieta, batea hacia el centro',
-          coachFocus: 'Sigue mirando el tee 1 segundo después del contacto y conecta una línea fuerte hacia el centro',
+          coachFocus: 'Sigue mirando el tee 1 segundo después del contacto y conecta una línea fuerte hacia el centro. Batea hacia la red; quien pone la bola se aleja fuera del alcance del bate después de ponerla. No pongas a nadie donde van los batazos',
           coachNg: 'La cabeza gira hacia el lanzador demasiado pronto en el contacto (sacar la cabeza)',
           buddyWatch: 'El compañero que pone la bola mira: “¿Subió la barbilla en el contacto?”',
           buddyVoice: '“¡La cabeza se quedó abajo!” “¡Qué línea!”'
@@ -157,7 +157,7 @@ window.CS_TEXT_ES = {
       steps: {
         1: {
           label: 'Paso 1 Base: 10 bolas al 70 %, misma trayectoria',
-          coachFocus: 'Haz el swing relajado al 70 %, termina completo y vuelve enseguida a la posición de bateo',
+          coachFocus: 'Haz el swing relajado al 70 %, termina completo y vuelve enseguida a la posición de bateo. Quien lanza el toss se pone en diagonal adelante, detrás de una red de protección, y quien batea le pega hacia la red',
           coachNg: 'Tambalearse al terminar / batear solo con los brazos y que el bate se caiga',
           buddyWatch: 'Quien lanza el toss revisa que la persona que batea vuelva a la misma posición antes del siguiente',
           buddyVoice: '“¡Buen ritmo!” “¡3 más, termina el swing!”'
@@ -184,7 +184,7 @@ window.CS_TEXT_ES = {
       steps: {
         1: {
           label: 'Paso 1 Base: bate a la altura de tus ojos, ajusta con las rodillas',
-          coachFocus: 'Pon el bate a la altura de tus ojos y ajusta la altura doblando las rodillas, no moviendo las manos',
+          coachFocus: 'Pon el bate a la altura de tus ojos y ajusta la altura doblando las rodillas, no moviendo las manos. Quien lanza tira suave desde detrás de una red de protección, y no pongas a nadie hacia donde rueda el toque',
           coachNg: 'Bajar el bate y empujar la bola con las manos',
           buddyWatch: 'Quien observa revisa: “¿Ajusta la altura con las rodillas, sin empujar el bate hacia adelante?”',
           buddyVoice: '“¡Buenas rodillas!” “¡La mataste!”'

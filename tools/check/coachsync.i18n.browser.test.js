@@ -35,12 +35,32 @@ const AUDIT_FIXES = {
 "          attack: '打球へ一歩目を早く出す。捕れない打球は体の前で止める（攻めの姿勢）',\n          lowgrade: '正しい形を1つ決めて、できたら声でほめ合う',"
 ],
 [
-"          lowgrade: { name: '低学年向け', desc: '段階1中心・1ローテ10分・肩ひじの負担が軽いメニュー' },",
-"          lowgrade: { name: '低学年向け', desc: '段階1中心・1ローテ10分・投げる量の少ないメニュー' },"
+"          lowgrade: { name: '低学年向け', desc: '段階1中心・1ローテ10分・肩ひじの負担が軽いメニュー' },\n          small: { name: '少人数チーム', desc: '2班で、守備と打撃を30分ずつ' },",
+"          lowgrade: { name: '低学年向け', desc: '段階1中心・1ローテ10分・投げる量の少ないメニュー' },\n          small: { name: '少人数チーム', desc: '2班で、守備と打撃を30分ずつ。途中で水分補給の休憩を入れ、1人の本数（例：ゴロ10本・スイング10球）を決めて交代します' },"
 ],
 [
-"                label: '段階1 基本：両手を上げ、半身で待つ',\n                coachFocus: '中継役は、投げる子と送球先を結ぶ一直線上に入り、両手を頭の上に上げて半身で呼ぶ',",
-"                label: '段階1 基本：両手を上げて呼び、捕る前に半身になる',\n                coachFocus: '中継役は、投げる子と送球先を結ぶ一直線上に入り、投げる子の方を向いて両手を頭の上に上げて呼ぶ。捕る直前に、グラブ側へ体を開いて半身になる',"
+"          defense: { name: '守備強化の日', desc: 'ポジション別（バッテリー・内野・外野）で守備だけ' },\n          batting: { name: '打撃強化の日', desc: 'ティー・バント中心。打球の向きに注意します' }",
+"          defense: { name: '守備強化の日', desc: 'ポジション別（バッテリー・内野・外野）で守備だけ。投げるドリルの間に投げないドリルを挟み、1人の球数を先に決めます' },\n          batting: { name: '打撃強化の日', desc: 'ティー・バント中心。1人の本数（例：1セット10球）を決めて交代し、打球の向きに注意します' }"
+],
+[
+"                label: '段階1 基本：両手を上げ、半身で待つ',\n                coachFocus: '中継役は、投げる子と送球先を結ぶ一直線上に入り、両手を頭の上に上げて半身で呼ぶ',\n                coachNg: '正面を向いて待つ（次の塁へ投げるのに時間がかかる）',",
+"                label: '段階1 基本：両手を上げて呼び、捕る前に半身になる',\n                coachFocus: '中継役は、投げる子と送球先を結ぶ一直線上に入り、投げる子の方を向いて両手を頭の上に上げて呼ぶ。捕る直前に、グラブ側へ体を開いて半身になる',\n                coachNg: '捕る直前まで正面を向いたままで、半身にならない（次の塁へ投げるのに時間がかかる）',"
+],
+[
+"                coachFocus: '打ったあともボールがあった場所（ティー）を1秒見続け、センターへ強いライナーを打つ',",
+"                coachFocus: '打ったあともボールがあった場所（ティー）を1秒見続け、センターへ強いライナーを打つ。ネットに向けて打ち、ボールを置く役は置いたらバットの届かない所へ下がる。打球の飛ぶ範囲に人を置かない',"
+],
+[
+"            name: '連続ティー（スイングの軌道と体力）',",
+"            name: '連続トス打撃（スイングの軌道と体力）',"
+],
+[
+"                coachFocus: '力まず7割の力で、フィニッシュまで振り切ってすぐ次の構えに戻る',",
+"                coachFocus: '力まず7割の力で、フィニッシュまで振り切ってすぐ次の構えに戻る。トス役は打者の斜め前、防球ネットの後ろからトスし、打者はネットに向けて打つ',"
+],
+[
+"                coachFocus: 'バットを目線の高さに構え、手ではなく「ひざの曲げ伸ばし」で高さを合わせる',",
+"                coachFocus: 'バットを目線の高さに構え、手ではなく「ひざの曲げ伸ばし」で高さを合わせる。投げる役は防球ネットの後ろから軽く投げ、転がす方向に人を置かない',"
 ],
 [
 "                label: '段階3 実戦形式：10往復のタイムを計る',\n                coachFocus: 'ペアでノーバウンドの送球を10回続け、タイムを計る（エラーしたら最初から）',",
@@ -97,6 +117,14 @@ const AUDIT_FIXES = {
 [
 "        'renderPosBalance.6': '✅ 最適バランス：',\n        'renderPosBalance.7': 'どの組でも、肩肘の負荷が高いメニューが重なっていません。',",
 "        'renderPosBalance.6': '✅ 重なりなし（目安）：',\n        'renderPosBalance.7': 'ドリルの目安では、どの組でも肩肘の負荷が高いメニューが重なっていません。実際の負担は、分数・回数・学年・前日までの投球で変わります。',"
+],
+[
+"            drills: [createDrillEntry('catcher_blocking', 1, 20), createDrillEntry('pitcher_pickoff_fielding', 2, 20), createDrillEntry('bunt_defense', 1, 20)] },",
+"            drills: [createDrillEntry('pitcher_pickoff_fielding', 2, 20), createDrillEntry('catcher_blocking', 1, 20), createDrillEntry('bunt_defense', 1, 20)] },"
+],
+[
+"            drills: [createDrillEntry('fly_ball_dropstep', 2, 20), createDrillEntry('cushion_ball', 1, 20), createDrillEntry('relay_play', 1, 20)] }",
+"            drills: [createDrillEntry('cushion_ball', 1, 20), createDrillEntry('fly_ball_dropstep', 2, 20), createDrillEntry('relay_play', 1, 20)] }"
 ]
 ],
 "/CoachSync/index.html": [
@@ -111,12 +139,28 @@ const AUDIT_FIXES = {
 "    attack: 'Get a quick first step to the ball, and block balls you can\\'t catch in front of you (play aggressive)',\n    lowgrade: 'Pick one good-form point, and cheer each other on when you get it',"
 ],
 [
-"    lowgrade: { name: 'Ages 6–8', desc: 'Mostly Step 1, 10 minutes per rotation, drills that are light on the arm' },",
-"    lowgrade: { name: 'Ages 6–8', desc: 'Mostly Step 1, 10 minutes per rotation, drills with fewer throws' },"
+"    lowgrade: { name: 'Ages 6–8', desc: 'Mostly Step 1, 10 minutes per rotation, drills that are light on the arm' },\n    small: { name: 'Small team', desc: '2 groups, 30 minutes each of fielding and hitting' },",
+"    lowgrade: { name: 'Ages 6–8', desc: 'Mostly Step 1, 10 minutes per rotation, drills with fewer throws' },\n    small: { name: 'Small team', desc: '2 groups, 30 minutes each of fielding and hitting. Take a water break partway, and set reps per player (e.g., 10 grounders, 10 swings) before switching' },"
 ],
 [
-"          label: 'Step 1 Basics: hands up, wait turned sideways',\n          coachFocus: 'The relay player lines up between the thrower and the target, raises both hands over the head, and calls for the ball turned sideways',",
-"          label: 'Step 1 Basics: call with hands up, turn sideways before the catch',\n          coachFocus: 'The relay player lines up between the thrower and the target, faces the thrower, and calls for the ball with both hands over the head. Just before the catch, open up toward the glove side and turn sideways',"
+"    defense: { name: 'Defense day', desc: 'Fielding only, by position (battery, infield, outfield)' },\n    batting: { name: 'Hitting day', desc: 'Mostly tee work and bunting. Watch where batted balls go' }",
+"    defense: { name: 'Defense day', desc: 'Fielding only, by position (battery, infield, outfield). Put a non-throwing drill between throwing drills, and set each player\\'s throw count first' },\n    batting: { name: 'Hitting day', desc: 'Mostly tee work and bunting. Set reps per player (e.g., sets of 10) before switching, and watch where batted balls go' }"
+],
+[
+"          label: 'Step 1 Basics: hands up, wait turned sideways',\n          coachFocus: 'The relay player lines up between the thrower and the target, raises both hands over the head, and calls for the ball turned sideways',\n          coachNg: 'Waiting while facing the thrower (the throw to the next base takes longer)',",
+"          label: 'Step 1 Basics: call with hands up, turn sideways before the catch',\n          coachFocus: 'The relay player lines up between the thrower and the target, faces the thrower, and calls for the ball with both hands over the head. Just before the catch, open up toward the glove side and turn sideways',\n          coachNg: 'Still facing straight on right up to the catch, never turning sideways (the throw to the next base takes longer)',"
+],
+[
+"          coachFocus: 'Keep looking at the tee for 1 second after contact, and drive a hard line drive up the middle',",
+"          coachFocus: 'Keep looking at the tee for 1 second after contact, and drive a hard line drive up the middle. Hit into the net; whoever sets the ball steps back out of bat range after setting it. Keep everyone out of where batted balls go',"
+],
+[
+"          coachFocus: 'Swing relaxed at 70% effort, finish all the way through, and get right back into the stance',",
+"          coachFocus: 'Swing relaxed at 70% effort, finish all the way through, and get right back into the stance. The tosser stands diagonally in front, behind a protective screen, and the batter hits into the net',"
+],
+[
+"          coachFocus: 'Hold the bat at eye level and adjust height by bending the knees, not by moving the hands',",
+"          coachFocus: 'Hold the bat at eye level and adjust height by bending the knees, not by moving the hands. The pitcher tosses lightly from behind a protective screen, and keep everyone out of where the bunts roll',"
 ],
 [
 "          label: 'Step 3 Game-like: time 10 round trips',\n          coachFocus: 'Partners make 10 throws in a row with no bounce and time it (start over after an error)',",
@@ -183,12 +227,28 @@ const AUDIT_FIXES = {
 "    attack: 'Primer paso rápido hacia la bola, y bloquea delante del cuerpo la que no puedas atrapar (juega con decisión)',\n    lowgrade: 'Elige un punto de buena técnica y anímense en voz alta cuando lo logren',"
 ],
 [
-"    lowgrade: { name: '6 a 8 años', desc: 'Sobre todo el Paso 1, 10 minutos por rotación, ejercicios con poca carga para el brazo' },",
-"    lowgrade: { name: '6 a 8 años', desc: 'Sobre todo el Paso 1, 10 minutos por rotación, ejercicios con pocos tiros' },"
+"    lowgrade: { name: '6 a 8 años', desc: 'Sobre todo el Paso 1, 10 minutos por rotación, ejercicios con poca carga para el brazo' },\n    small: { name: 'Equipo pequeño', desc: '2 grupos, 30 minutos de defensa y 30 de bateo' },",
+"    lowgrade: { name: '6 a 8 años', desc: 'Sobre todo el Paso 1, 10 minutos por rotación, ejercicios con pocos tiros' },\n    small: { name: 'Equipo pequeño', desc: '2 grupos, 30 minutos de defensa y 30 de bateo. Haz una pausa para tomar agua a mitad, y fija las repeticiones por jugador (por ejemplo, 10 rodados, 10 swings) antes de cambiar' },"
 ],
 [
-"          label: 'Paso 1 Base: manos arriba, espera de lado',\n          coachFocus: 'El cortador se pone en línea entre quien tira y el objetivo, sube las dos manos por encima de la cabeza y pide la bola de lado',",
-"          label: 'Paso 1 Base: pide con las manos arriba y ponte de lado antes de atrapar',\n          coachFocus: 'El cortador se pone en línea entre quien tira y el objetivo, mira a quien tira y pide la bola con las dos manos por encima de la cabeza. Justo antes de atrapar, ábrete hacia el lado del guante y ponte de lado',"
+"    defense: { name: 'Día de defensa', desc: 'Solo defensa, por posición (batería, cuadro, jardines)' },\n    batting: { name: 'Día de bateo', desc: 'Sobre todo tee y toques de bola. Cuidado con hacia dónde van los batazos' }",
+"    defense: { name: 'Día de defensa', desc: 'Solo defensa, por posición (batería, cuadro, jardines). Pon un ejercicio sin tiros entre los ejercicios con tiros, y fija antes cuántos tiros hace cada jugador' },\n    batting: { name: 'Día de bateo', desc: 'Sobre todo tee y toques de bola. Fija las repeticiones por jugador (por ejemplo, series de 10) antes de cambiar, y cuidado con hacia dónde van los batazos' }"
+],
+[
+"          label: 'Paso 1 Base: manos arriba, espera de lado',\n          coachFocus: 'El cortador se pone en línea entre quien tira y el objetivo, sube las dos manos por encima de la cabeza y pide la bola de lado',\n          coachNg: 'Esperar de frente a quien tira (el tiro a la siguiente base tarda más)',",
+"          label: 'Paso 1 Base: pide con las manos arriba y ponte de lado antes de atrapar',\n          coachFocus: 'El cortador se pone en línea entre quien tira y el objetivo, mira a quien tira y pide la bola con las dos manos por encima de la cabeza. Justo antes de atrapar, ábrete hacia el lado del guante y ponte de lado',\n          coachNg: 'Seguir de frente hasta atrapar, sin ponerse de lado (el tiro a la siguiente base tarda más)',"
+],
+[
+"          coachFocus: 'Sigue mirando el tee 1 segundo después del contacto y conecta una línea fuerte hacia el centro',",
+"          coachFocus: 'Sigue mirando el tee 1 segundo después del contacto y conecta una línea fuerte hacia el centro. Batea hacia la red; quien pone la bola se aleja fuera del alcance del bate después de ponerla. No pongas a nadie donde van los batazos',"
+],
+[
+"          coachFocus: 'Haz el swing relajado al 70 %, termina completo y vuelve enseguida a la posición de bateo',",
+"          coachFocus: 'Haz el swing relajado al 70 %, termina completo y vuelve enseguida a la posición de bateo. Quien lanza el toss se pone en diagonal adelante, detrás de una red de protección, y quien batea le pega hacia la red',"
+],
+[
+"          coachFocus: 'Pon el bate a la altura de tus ojos y ajusta la altura doblando las rodillas, no moviendo las manos',",
+"          coachFocus: 'Pon el bate a la altura de tus ojos y ajusta la altura doblando las rodillas, no moviendo las manos. Quien lanza tira suave desde detrás de una red de protección, y no pongas a nadie hacia donde rueda el toque',"
 ],
 [
 "          label: 'Paso 3 Juego: toma el tiempo de 10 idas y vueltas',\n          coachFocus: 'Los compañeros hacen 10 tiros seguidos sin bote y toman el tiempo (si hay un error, vuelven a empezar)',",

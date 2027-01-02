@@ -36,10 +36,10 @@ window.CS_TEXT_EN = {
   samples: {
     standard: { name: 'Usual practice (standard)', desc: '3 groups rotate through fielding, hitting and baserunning. Opens in the current layout' },
     lowgrade: { name: 'Ages 6–8', desc: 'Mostly Step 1, 10 minutes per rotation, drills with fewer throws' },
-    small: { name: 'Small team', desc: '2 groups, 30 minutes each of fielding and hitting' },
+    small: { name: 'Small team', desc: '2 groups, 30 minutes each of fielding and hitting. Take a water break partway, and set reps per player (e.g., 10 grounders, 10 swings) before switching' },
     rain: { name: 'After rain', desc: 'Field prep first. No sliding and no hard throws' },
-    defense: { name: 'Defense day', desc: 'Fielding only, by position (battery, infield, outfield)' },
-    batting: { name: 'Hitting day', desc: 'Mostly tee work and bunting. Watch where batted balls go' }
+    defense: { name: 'Defense day', desc: 'Fielding only, by position (battery, infield, outfield). Put a non-throwing drill between throwing drills, and set each player\'s throw count first' },
+    batting: { name: 'Hitting day', desc: 'Mostly tee work and bunting. Set reps per player (e.g., sets of 10) before switching, and watch where batted balls go' }
   },
   drills: {
     grounder_transfer: {
@@ -103,7 +103,7 @@ window.CS_TEXT_EN = {
         1: {
           label: 'Step 1 Basics: call with hands up, turn sideways before the catch',
           coachFocus: 'The relay player lines up between the thrower and the target, faces the thrower, and calls for the ball with both hands over the head. Just before the catch, open up toward the glove side and turn sideways',
-          coachNg: 'Waiting while facing the thrower (the throw to the next base takes longer)',
+          coachNg: 'Still facing straight on right up to the catch, never turning sideways (the throw to the next base takes longer)',
           buddyWatch: 'All three check together: "Are we in a straight line?"',
           buddyVoice: '"Straight line!" "I see your hands!"'
         },
@@ -129,7 +129,7 @@ window.CS_TEXT_EN = {
       steps: {
         1: {
           label: 'Step 1 Basics: keep your head still, hit it up the middle',
-          coachFocus: 'Keep looking at the tee for 1 second after contact, and drive a hard line drive up the middle',
+          coachFocus: 'Keep looking at the tee for 1 second after contact, and drive a hard line drive up the middle. Hit into the net; whoever sets the ball steps back out of bat range after setting it. Keep everyone out of where batted balls go',
           coachNg: 'The head turns toward the pitcher too early at contact (pulling the head)',
           buddyWatch: 'The partner who sets the ball watches: "Did the chin come up at contact?"',
           buddyVoice: '"Head stayed down!" "What a line drive!"'
@@ -156,7 +156,7 @@ window.CS_TEXT_EN = {
       steps: {
         1: {
           label: 'Step 1 Basics: 10 balls at 70% effort, same path',
-          coachFocus: 'Swing relaxed at 70% effort, finish all the way through, and get right back into the stance',
+          coachFocus: 'Swing relaxed at 70% effort, finish all the way through, and get right back into the stance. The tosser stands diagonally in front, behind a protective screen, and the batter hits into the net',
           coachNg: 'Wobbling at the finish / swinging with just the arms and the bat drops',
           buddyWatch: 'The tosser checks that the hitter is back in the same stance before the next toss',
           buddyVoice: '"Good rhythm!" "3 more, swing through!"'
@@ -183,7 +183,7 @@ window.CS_TEXT_EN = {
       steps: {
         1: {
           label: 'Step 1 Basics: bat at eye level, adjust with the knees',
-          coachFocus: 'Hold the bat at eye level and adjust height by bending the knees, not by moving the hands',
+          coachFocus: 'Hold the bat at eye level and adjust height by bending the knees, not by moving the hands. The pitcher tosses lightly from behind a protective screen, and keep everyone out of where the bunts roll',
           coachNg: 'Dropping the bat and pushing at the ball with the hands',
           buddyWatch: 'The watcher checks: "Are they adjusting height with the knees, not jabbing the bat forward?"',
           buddyVoice: '"Nice knees!" "You deadened it!"'
