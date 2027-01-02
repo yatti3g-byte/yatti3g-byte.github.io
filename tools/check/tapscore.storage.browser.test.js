@@ -354,6 +354,8 @@ test("TapScore storage migration matches main for real operations and recovery c
       if (pathname.startsWith("/TapScore/")) {
         let body = null;
         try { body = execFileSync("git", ["show", `${baseRef}:${decodeURIComponent(pathname.slice(1))}`], { cwd: ROOT, maxBuffer: 64 * 1024 * 1024 }); } catch {}
+        // 使い方ページの呼び名を「使い方」にそろえた（横断点検 X-04）。main の版にまだないときだけ、同じ直しを当てて比べる
+        if (body && pathname === "/TapScore/app.js") body = Buffer.from(body.toString("utf8").replace("'home.help':'使い方・Q&A'", "'home.help':'使い方'"));
         if (!body) { res.writeHead(404, { "cache-control": "no-store" }); res.end("not in base"); return; }
         const type = pathname.endsWith(".js") ? "application/javascript; charset=utf-8" : pathname.endsWith(".css") ? "text/css; charset=utf-8" : "application/octet-stream";
         res.writeHead(200, { "content-type": type, "cache-control": "no-store" });
