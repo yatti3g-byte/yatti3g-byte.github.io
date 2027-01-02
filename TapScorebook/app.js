@@ -96,8 +96,8 @@
         { id: "basic", label: "ヒット・アウトの基本" },
         { id: "batted", label: "バットで打った" },
         { id: "strikeout", label: "三振・フォアボール" },
-        { id: "runner", label: "走者が動いた" },
-        { id: "sub", label: "守備で起きたこと" }
+        { id: "runner", label: "ランナーが動いた" },
+        { id: "sub", label: "選手の交代・守備の変更" }
       ];
 
       const cardListEl = document.getElementById("cardList");
@@ -234,7 +234,7 @@
         const out = diagram && diagram.out ? diagram.out : "";
         const w = small ? 88 : 150;
         const h = small ? 70 : 120;
-        const desc = "マス目の図：" + (has4 ? "本塁まで1周" : has3 ? "三塁まで進塁" : has2 ? "二塁まで進塁" : has1 ? "一塁まで進塁" : "進塁なし") + (out ? "、アウト" + out : "") + (label && !small ? "、記入「" + symSpeech(label) + "」" : "");
+        const desc = "マス目の図：" + (has4 ? "ホームまで1周" : has3 ? "三塁まで進塁" : has2 ? "二塁まで進塁" : has1 ? "一塁まで進塁" : "進塁なし") + (out ? "、アウト" + out : "") + (label && !small ? "、記入「" + symSpeech(label) + "」" : "");
         // フライの印（番号＋⌒。例：「7⌒」「◇ 8⌒」）は、⌒ を除いた文字を書き、最後の番号の上に弧を描く
         const fly = /^(.*\d)⌒$/.exec(label);
         return `

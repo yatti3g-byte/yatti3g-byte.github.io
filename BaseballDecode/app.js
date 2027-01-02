@@ -159,7 +159,7 @@
         'play.sacrificeFly': '犠牲フライ',
         'play.doublePlay': 'ダブルプレー（併殺）',
         'play.stolenBase': '盗塁',
-        'play.wpVsPb': '暴投（WP）・捕逸（PB）',
+        'play.wpVsPb': 'ワイルドピッチ（WP）・パスボール（PB）',
         'play.runnerOutOnBase': '牽制アウト・盗塁失敗',
         'play.rundownOut': '挟殺（ランダウン）',
         'play.squeeze': 'スクイズ',
