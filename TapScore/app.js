@@ -8,15 +8,15 @@ const ENGINE_TEXT={
     posk:['','ピッチャー','キャッチャー','ファースト','セカンド','サード','ショート','レフト','センター','ライト'],
     why:{reg:'',time:'時間切れ',cold:'コールド',rain:'降雨',other:'打ち切り'},
     ended:'試合終了',endWhy:'（{why}）',
-    res:{'1B':'単打','2B':'二塁打','3B':'三塁打','HR':'本塁打',GO:'ゴロ',FO:'フライ',LO:'ライナー',DP:'併殺打',SAC:'犠打',SF:'犠牲フライ',E:'失策',FC:'野選'},
+    res:{'1B':'単打','2B':'二塁打','3B':'三塁打','HR':'本塁打',GO:'ゴロ',FO:'フライ',LO:'ライナー',DP:'併殺打',SAC:'犠打',SF:'犠牲フライ',E:'エラー',FC:'野選'},
     pl:{'1B':'安','2B':'2','3B':'3',HR:'本',GO:'ゴ',FO:'飛',LO:'直',DP:'併',SAC:'犠',SF:'犠飛',E:'失',FC:'野選'},
-    nl:{'1B':'安打','2B':'二塁打','3B':'三塁打',HR:'本塁打',GO:'ゴロ',FO:'飛球',LO:'直',DP:'併殺',SAC:'犠打',SF:'犠飛',E:'失策',FC:'野選'},
-    runk:{SB:'盗塁',WP:'暴投',PB:'捕逸',BK:'ボーク',ADV:'進塁',CS:'盗塁死',PO:'走塁死・けん制死'},
+    nl:{'1B':'ヒット','2B':'二塁打','3B':'三塁打',HR:'本塁打',GO:'ゴロ',FO:'飛球',LO:'直',DP:'ゲッツー',SAC:'犠打',SF:'犠飛',E:'エラー',FC:'野選'},
+    runk:{SB:'盗塁',WP:'ワイルドピッチ',PB:'パスボール',BK:'ボーク',ADV:'進塁',CS:'盗塁死',PO:'走塁死・けん制死'},
     // 打球の結果の文（新聞の書き方：方向が先、結果があと、かっこなし）
     resText(res,f,posk,resl){
       const k=posk[f]||'',inf=f>=1&&f<=6;
       switch(res){
-        case '1B':return !k?'ヒット':inf?k+'への内野安打':k+'前ヒット';
+        case '1B':return !k?'ヒット':inf?k+'への内野ヒット':k+'前ヒット';
         case '2B':return k?k+'への二塁打':'二塁打';
         case '3B':return k?k+'への三塁打':'三塁打';
         case 'HR':return k?k+'への本塁打':'本塁打';
@@ -36,16 +36,16 @@ const ENGINE_TEXT={
     unknownName:'名前不明（{n}番）',unknownShort:'名前不明',
     away:'先攻',home:'後攻',starter:'先発投手',reliever:'救援投手{n}',
     k:'三振',kLabel:'三振',kLabelL:'三振',bbLabel:'四球',hbpLabel:'死球',kd:'振逃',kdText:'振り逃げ（一塁へ）',kLooking:'見逃し三振',kSwinging:'空振り三振',bb:'四球',hbp:'死球',
-    triplePlay:'（三重殺）',doublePlay:'併殺',
-    bases:['','一塁','二塁','三塁','本塁'],
-    runnerOut:'{base}走者 {who}はアウト',runnerHome:'{base}走者 {who}は生還',runnerTo:'{base}走者 {who}は{to}へ',
-    batterOutTrying:'打者は次の塁をねらってアウト',batterOut:'打者はアウト',batterHome:'打者も生還',batterTo:'打者は{to}へ',
-    lostRuns:'3アウト目がフォースアウト（または打者のアウト）なので、生還の{n}点は得点になりません',
+    triplePlay:'（三重殺）',doublePlay:'ゲッツー',
+    bases:['','一塁','二塁','三塁','ホーム'],
+    runnerOut:'{base}ランナー {who}はアウト',runnerHome:'{base}ランナー {who}は生還',runnerTo:'{base}ランナー {who}は{to}へ',
+    batterOutTrying:'バッターは次の塁をねらってアウト',batterOut:'バッターはアウト',batterHome:'バッターも生還',batterTo:'バッターは{to}へ',
+    lostRuns:'3アウト目がフォースアウト（またはバッターのアウト）なので、生還の{n}点は得点になりません',
     listSep:'、',
-    runWho:'{n}番 {who}',runAdv:'進塁',runOut:'{lab}（{from}塁走者アウト）',runHome:'{lab}で生還',runTo:'{lab}で{to}塁へ',
+    runWho:'{n}番 {who}',runAdv:'進塁',runOut:'{lab}（{from}塁ランナーアウト）',runHome:'{lab}で生還',runTo:'{lab}で{to}塁へ',
     sub:'{team} {n}番：{change}（{pos}）',subChange:'{old} → {new}',noPos:'守備なし',
-    pc:'{team} 投手交代：{old} → {new}',
-    bat:'{team}：次の打者を{n}番に合わせた',
+    pc:'{team} ピッチャー交代：{old} → {new}',
+    bat:'{team}：次のバッターを{n}番に合わせた',
     drop:'{team}：{n}番 {who} が打順から外れた',
     add:'{team}：{n}番に {who} が入った',addPos:'（{pos}）',
     tb:'タイブレーク：無死{bases}から（{list}）',tbFull:'満塁',tbTwo:'一・二塁',tbRunner:'{k}塁 {who}',
@@ -54,19 +54,19 @@ const ENGINE_TEXT={
     winRelief:'救援の{w}は1回未満で、登板した回に失点したため、勝利投手は次に登板した{next}。',
     winStarter:'先発・{st}は{inn}回未満で降板したため、勝利投手{who}{short}',winIs:'は救援の{w}。',winNone:'なし。',
     winShort:'（規則には5回未満の試合の決まりがないため、このアプリでは守備回数より1回少ない回数を条件にしています。大会の決まりがあれば直してください）',
-    winClose:'救援投手どうしの投球回の差が1回未満のため、本来は記録員が判断します。ここでは投球回が最も多い投手にしています。',
-    // 回の表示（「5回表」）と、回の番号だけの表示（成績表の見出し・投手の登板した回）
+    winClose:'救援投手どうしの投球回の差が1回未満のため、本来は記録員が判断します。ここでは投球回が最も多いピッチャーにしています。',
+    // 回の表示（「5回表」）と、回の番号だけの表示（成績表の見出し・ピッチャーの登板した回）
     inning(inn,half){return inn+'回'+(half?'裏':'表');},
     innNo:'{n}回',
     // 打順・守備の表記で、守備に就かなかった選手（代走・代打）。posSep は、守備が変わったときに並べるつなぎ（日本語は「打遊」のように続けて書く）
     posPR:'走',posPH:'打',posSep:'',
     // 成績表の見出しと注記
-    statHead:['打数','安打','打点','三振','四死球','得点','打率','OPS'],
-    pitchHead:['投手','回','投球回','球数','打者','被安','三振','四死','失点','自責','防御率','三振率'],
-    extraHead:['打者','打席','二塁打','三塁打','本塁打','塁打','盗塁','盗塁刺','犠打','犠飛','四球','死球','併殺打','長打率','出塁率','盗塁成功率','得点圏打率'],
-    pitchCountNote:'累計は投手ごと。投手が替わった回は「前の投手の累計→新しい投手の球数」、球数は「合計（前＋後）」。',
-    legend:'結果：赤＝安打（本塁打は金の縁）／青＝凡退／緑＝四死球・犠打。名前の色は最初に就いた守備位置（ピンク＝投手、水色＝捕手、黄＝内野手、緑＝外野手）。紫の数字＝打点、●＝生還',
-    erNote:'自責点は簡易判定（失策で出た走者、失策・捕逸での生還、失策がなければチェンジだった後の得点を除く）。',
+    statHead:['打数','ヒット','打点','三振','四死球','得点','打率','OPS'],
+    pitchHead:['ピッチャー','回','投球回','球数','バッター','被安','三振','四死','失点','自責','防御率','三振率'],
+    extraHead:['バッター','打席','二塁打','三塁打','本塁打','塁打','盗塁','盗塁刺','犠打','犠飛','四球','死球','併殺打','長打率','出塁率','盗塁成功率','得点圏打率'],
+    pitchCountNote:'累計はピッチャーごと。ピッチャーが替わった回は「前のピッチャーの累計→新しいピッチャーの球数」、球数は「合計（前＋後）」。',
+    legend:'結果：赤＝ヒット（本塁打は金の縁）／青＝凡退／緑＝四死球・犠打。名前の色は最初に就いた守備位置（ピンク＝ピッチャー、水色＝キャッチャー、黄＝内野手、緑＝外野手）。紫の数字＝打点、●＝生還',
+    erNote:'自責点は簡易判定（エラーで出たランナー、エラー・パスボールでの生還、エラーがなければチェンジだった後の得点を除く）。',
     rateNote:'防御率・三振率は{reg}回換算。',
     // 日付：年月日（「2026年5月3日」）、月日（「5/3」）、日時と日（保存した時刻などの表示）。
     // dateLong は {y}{m}{d} の文か、関数（年・月・日の数を受けとる。月の名前を使う言語のため）
@@ -113,7 +113,7 @@ const POSK=ET.posk;
 function resText(res,f){return ET.resText(res,f,POSK,ET.res);}
 function defaultLineup(){return [8,6,4,3,5,7,9,2,1].map(p=>({n:'',p}));}
 function pname(pl,i){return (pl&&pl.n)?pl.n:tf(ET.unknownName,{n:i+1});}
-// 名前のない打者の表示名（「名前不明（3番）」）を、短い形（「名前不明」）にする。形は言語の表の unknownName から作る
+// 名前のないバッターの表示名（「名前不明（3番）」）を、短い形（「名前不明」）にする。形は言語の表の unknownName から作る
 const UNKNOWN_RE=new RegExp('^'+String(ET.unknownName).replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace('\\{n\\}','\\d+')+'$');
 const shortName=n=>String(n==null?'':n).replace(UNKNOWN_RE,ET.unknownShort);
 function defaults(res,bases){
@@ -165,7 +165,7 @@ function replay(g){
   const leaveMound=t=>{const r=S.pst[t].get(S.pit[t]);if(r){r.out=true;r.leave=S.R[t]-S.R[1-t];}};
   const pitch=pr=>{S.hasPitch=true;pr.np++;pr.byInn[S.inn]=(pr.byInn[S.inn]||0)+1;};
   const entry=o=>{S.log.push(Object.assign({ei:ci,inn:S.inn,half:S.half,sc:S.R[0]+'-'+S.R[1]},o));};
-  // 打席の場面（結果が出る直前のアウト数・走者）と、打者の選手ID
+  // 打席の場面（結果が出る直前のアウト数・ランナー）と、バッターの選手ID
   const snap=i=>{const t=bt(),p=S.lu[t][i];return {pid:(p&&p.pid)||'',o:S.outs,on:[1,2,3].filter(k=>S.bases[k]).join('')};};
   // Runs are charged to the pitcher who put the runner on. Earned unless: runner reached on an error, the play is an
   // error or passed ball (noER), or errors+outs already reached three in this half inning.
@@ -185,7 +185,7 @@ function replay(g){
   // looking：見逃し三振（成績表のマスの印を言語の表 kLabelL から。日本語はどちらも「三振」）
   const strikeout=(text,looking)=>{const t=bt(),c=cur(),st=bs(t,c.i),pr=ps(),sn=snap(c.i);st.pa++;st.ab++;st.k++;if(S.bases[2]||S.bases[3])st.rab++;pr.k++;pr.bf++;
     st.pas.push({inn:S.inn,type:'strikeout',lbl:looking?ET.kLabelL:ET.kLabel,rbi:0,run:false});entry(Object.assign({k:'pa',i:c.i,who:c.n,text,seq:S.seq.slice(),runs:0,pit:pr.n},sn));addOut(1);endPA();checkHalf();};
-  // 振り逃げ：打者と投手に三振を付け、打者は一塁へ（押し出された走者だけ進む）
+  // 振り逃げ：バッターとピッチャーに三振を付け、バッターは一塁へ（押し出されたランナーだけ進む）
   const dropped3=()=>{const t=bt(),c=cur(),st=bs(t,c.i),pr=ps(),sn=snap(c.i);st.pa++;st.ab++;st.k++;if(S.bases[2]||S.bases[3])st.rab++;pr.k++;pr.bf++;
     const pa={inn:S.inn,type:'strikeout',lbl:ET.kd,rbi:0,run:false};st.pas.push(pa);
     let carry={i:c.i,pr:pr.n,er:true,pa};const sc=[];for(let k=1;k<=3&&carry;k++){const o=S.bases[k];S.bases[k]=carry;carry=o;}
@@ -225,8 +225,8 @@ function replay(g){
           lbl:ET.paLabel(e.res,e.f,POS,PL,NL),hr:e.res==='HR',rbi:0,run:false};st.pas.push(pa);
         const me={i:c.i,pr:pr.n,er:e.res!=='E',pa};
         const d=e.b|0;if(d===0)outs++;else if(d>=4)sc.push(me);else nb[d]=me;
-        // 3アウト目が、打者走者が一塁に着く前のアウトか、フォースアウト（ゴロ・併殺・野選・犠打）なら、そのプレーの得点は認めない（規則5.08(a)）。
-        // フライ・ライナーの併殺（走者が戻れない）は、得点が先ならタイムプレーで認められるので、記録係の入力どおりにする
+        // 3アウト目が、バッターランナーが一塁に着く前のアウトか、フォースアウト（ゴロ・ゲッツー・野選・犠打）なら、そのプレーの得点は認めない（規則5.08(a)）。
+        // フライ・ライナーのゲッツー（ランナーが戻れない）は、得点が先ならタイムプレーで認められるので、記録係の入力どおりにする
         let lost=0;if(S.outs+outs>=3&&sc.length&&(['GO','DP','FC','SAC'].indexOf(e.res)>=0||(d===0&&!R.hit&&['FO','LO','SF'].indexOf(e.res)<0))){lost=sc.length;sc.length=0;}
         st.pa++;if(R.ab){st.ab++;if(risp)st.rab++;}
         if(R.hit){st.h++;st.tb+=R.tb;if(risp)st.rh++;S.H[t]++;pr.h++;if(e.res==='2B')st.d2++;else if(e.res==='3B')st.d3++;else if(e.res==='HR')st.hr++;}
@@ -234,7 +234,7 @@ function replay(g){
         if(e.res==='E'){S.E[1-t]++;S.errs++;}
         const rbi=e.rbi!=null?(e.rbi|0):((e.res==='E'||e.res==='DP')?0:sc.length);st.rbi+=rbi;pa.rbi=rbi;
         if(e.x!=null)S.spray[t].push({x:+e.x,y:+e.y,hit:!!R.hit,i:c.i,pid:(S.lu[t][c.i]&&S.lu[t][c.i].pid)||'',n:c.n});
-        // 経過に、打者の結果だけでなく走者の動きも書く（そのままの走者は書かない）
+        // 経過に、バッターの結果だけでなくランナーの動きも書く（そのままのランナーは書かない）
         const RB=ET.bases,mv=[];
         for(const k of [3,2,1]){const rn=S.bases[k];if(!rn)continue;const dd=(e.r&&e.r[k]!=null)?(e.r[k]|0):k;if(dd===k||e.res==='HR')continue;
           const rv={base:RB[k],who:shortName(pname(S.lu[t][rn.i],rn.i)),to:RB[dd]};mv.push(tf(dd===0?ET.runnerOut:dd>=4?ET.runnerHome:ET.runnerTo,rv));}
@@ -291,7 +291,7 @@ function replay(g){
   const pr=S.pst[ft()].get(S.pitcher);S.np=pr?pr.np:0;S.npInn=pr?(pr.byInn[S.inn]||0):0;
   S.win=S.ended&&S.R[0]!==S.R[1]?(S.R[0]>S.R[1]?0:1):-1;S.decNote=[];
   if(S.ended){
-    // 公認野球規則 9.17（勝投手・敗投手）・9.19（セーブ）と NPB のホールド規定。記録員の判断が要る所は注記を出し、手で直せる。
+    // 公認野球規則 9.17（勝投手・敗ピッチャー）・9.19（セーブ）と NPB のホールド規定。記録員の判断が要る所は注記を出し、手で直せる。
     const dec={W:null,L:null,S:null,H:[]},w=S.win;
     if(w>=0){
       const pw=[...S.pst[w].values()],starter=pw.find(r=>r.starter);
@@ -315,7 +315,7 @@ function replay(g){
     [0,1].forEach(t=>{S.pst[t].forEach(r=>{
       if(r.starter||!r.out||r.outs<1||r.kill)return;
       if((t===w&&(r.n===dec.W||r.n===dec.S))||(t===1-w&&r.n===dec.L))return;
-      // NPB のホールド：リードの場面で出て（3点差以内なら1回以上、同点の走者が塁・打席・次打者にいる、または3回以上）、リードを保って降板
+      // NPB のホールド：リードの場面で出て（3点差以内なら1回以上、同点のランナーが塁・打席・次バッターにいる、または3回以上）、リードを保って降板
       const saveSit=r.lead>0&&((r.lead<=3&&r.outs>=3)||r.lead<=r.on+2||r.outs>=9)&&!r.lost&&r.leave>0;
       const tieSit=r.lead===0&&((r.ra===0&&r.leave>=0)||r.leave>0);
       if(saveSit||tieSit)dec.H.push(t+'|'+r.n);});});
@@ -392,13 +392,13 @@ const UI_STRINGS={
     'nav.game':'試合（{tab}）','nav.karte':'選手カルテ','nav.players':'選手一覧','nav.roster':'名簿','nav.games':'試合一覧',
     // スコアボードとグラウンド図
     'board.label':'スコアボード','board.total':'計','board.hits':'安','board.errors':'失',
-    'field.label':'グラウンド図。守備位置と走者',
+    'field.label':'グラウンド図。守備位置とランナー',
     // 記録の画面
     'rec.insTitle':'途中に追加しています','rec.insFrom':'{inning}　{n}番 {who}の打席から（追加 {count}件）','rec.insDone':'追加を終える',
     'rec.bsoLabel':'ボール{b} ストライク{s} ','rec.outsLabel':'アウト{o}',
     'rec.limitOver':'上限{lim}球を{over}超え','rec.limitOverBy':'{n}球','rec.limitReached':'上限{lim}球に到達','rec.limitNear':'上限まであと{n}球',
     'rec.pitchesLabel':'投球数{n}球。押すと上限を設定','rec.pitchesUnit':'球','rec.pitchesInning':'（この回 {n}{lim}）','rec.pitchesLimit':'・上限{lim}','rec.limitSet':'上限',
-    'rec.batter':'打者','rec.pitcher':'投手','rec.batterNow':'{n}番 {who}','rec.batterPos':'（{pos}）',
+    'rec.batter':'バッター','rec.pitcher':'ピッチャー','rec.batterNow':'{n}番 {who}','rec.batterPos':'（{pos}）',
     'rec.share':'記録係を交代する・途中経過を送る','rec.undoEnd':'試合終了を取り消す',
     'rec.sideTitle':'先攻・後攻を選んでください','rec.sideBody':'打順はそのまま引き継がれます。{inn}回・{how}で記録します（',
     'rec.sideBodyEnd':'）。','rec.modePa':'打席の結果だけ','rec.modePitch':'1球ごと','rec.change':'変える',
@@ -406,9 +406,9 @@ const UI_STRINGS={
     'rec.placeHint':'：打球が飛んだ方向の野手をタップ（アウトなら捕った野手）。上の図で野手をドラッグすると、打球の位置も残せます。',
     'rec.placeGrid':'打球の方向の野手','rec.placeCancel':'やめる','rec.placeSkip':'野手を記録しない',
     'rec.undo':'↩ 取り消し','rec.runner':'盗塁・進塁','rec.subs':'選手交代','rec.more':'その他','rec.fix':'直す',
-    'rec.q2B':'二塁打','rec.q3B':'三塁打','rec.qHR':'本塁打','rec.qFC':'野選','rec.qSAC':'犠打','rec.qSF':'犠飛','rec.qDP':'併殺','rec.qKD':'振り逃げ',
-    'rec.qBB':'四球','rec.qHBP':'死球','rec.qE':'失策','rec.qLO':'ライナー','rec.q1B':'単打','rec.qGO':'ゴロ','rec.qFO':'フライ','rec.qK':'三振',
-    'rec.hbp':'死球','rec.kd':'振り逃げ','rec.hit':'打った','rec.hitInPlay':'打った（インプレー）',
+    'rec.q2B':'二塁打','rec.q3B':'三塁打','rec.qHR':'本塁打','rec.qFC':'野選','rec.qSAC':'犠打','rec.qSF':'犠飛','rec.qDP':'ゲッツー','rec.qKD':'振り逃げ',
+    'rec.qBB':'四球','rec.qHBP':'死球','rec.qE':'エラー','rec.qLO':'ライナー','rec.q1B':'単打','rec.qGO':'ゴロ','rec.qFO':'フライ','rec.qK':'三振',
+    'rec.hbp':'死球','rec.kd':'振り逃げ','rec.hit':'打った','rec.hitInPlay':'打った（前に飛んだ）',
     'rec.ball':'ボール','rec.strike':'ストライク','rec.looking':'見逃し','rec.swinging':'空振り','rec.foul':'ファウル',
     // 直前の記録（入力の上の1行）
     'last.startPa':'打席の結果を押してください。打球は、図の野手をタップしても入力できます。',
@@ -416,7 +416,7 @@ const UI_STRINGS={
     'last.prefix':'直前：','last.paWho':'{n}番 {who}','last.subSep':'。','last.runs':'（+{n}点）','last.record':'記録','last.count':'　カウント {b}-{s}',
     'pitch.B':'ボール','pitch.C':'見逃しストライク','pitch.S':'空振りストライク','pitch.F':'ファウル',
     // 振り逃げが選べないとき
-    'kd.why':'一塁に走者がいて{outs}アウトなので、振り逃げは選べません（一塁が空いているか、2アウトのときだけ）。',
+    'kd.why':'一塁にランナーがいて{outs}アウトなので、振り逃げは選べません（一塁が空いているか、2アウトのときだけ）。',
     'kd.bad':'この場面では振り逃げは成り立ちません。{why}ほかの結果に直してください。',
     // 経過
     'seq.B':'ボール','seq.C':'見逃し','seq.S':'空振り','seq.F':'ファウル','seq.X':'打','seq.D':'死球','seq.first':'初球打ち',
@@ -425,25 +425,25 @@ const UI_STRINGS={
     // 入力の選択画面（共通）
     'sheet.cancel':'やめる','sheet.close':'閉じる','sheet.save':'保存','sheet.none':'なし',
     // 打球の結果
-    'res.toward':'{pos}への打球','res.title':'打球の結果','res.SF':'犠飛','res.DP':'併殺',
-    'pend.DP':'ゴロの併殺打','pend.LO':'ライナーの併殺','pend.FO':'フライの併殺','pend.dp':'併殺',
+    'res.toward':'{pos}への打球','res.title':'打球の結果','res.SF':'犠飛','res.DP':'ゲッツー',
+    'pend.DP':'ゴロの併殺打','pend.LO':'ライナーのゲッツー','pend.FO':'フライのゲッツー','pend.dp':'ゲッツー',
     // 投球数の上限
-    'plim.title':'投球数の上限（1人の投手）','plim.value':'{n}球',
+    'plim.title':'投球数の上限（1人のピッチャー）','plim.value':'{n}球',
     'plim.note':'上限まであと10球になると残りの球数を、超えると超えた球数を出します。次の試合にも引き継ぎます。同じ日の別の試合で投げた球数は数えません。1日・1週間の上限や、次にいつ投げられるかは {link} で管理できます。',
-    // 併殺
-    'dpk.title':'併殺：どんな打球？','dpk.DP':'ゴロ','dpk.LO':'ライナー','dpk.FO':'フライ',
-    'dpk.note':'ライナーやフライで走者が戻れずにアウトになったときは「ライナー」「フライ」。打者の「併殺打」に数えるのはゴロだけです。',
-    // 走者の確認（打球のあと）
-    'adv.title':'{what}：走者を確認','adv.dpOut':'戻れずにアウトになった走者を「アウト」にしてください。',
-    'adv.tagUp':'三塁走者がタッチアップで還ったら「生還」を選んでください。外野手が捕ったので、犠牲フライとして記録します。',
-    'adv.sfAsk':'三塁走者がタッチアップで還ったら「生還」を選び、犠牲フライにするかを選んでください。内野手が外野まで下がって捕ったときは犠牲フライです。','adv.sfYes':'犠牲フライにする','adv.sfNo':'犠牲フライにしない',
+    // ゲッツー
+    'dpk.title':'ゲッツー：どんな打球？','dpk.DP':'ゴロ','dpk.LO':'ライナー','dpk.FO':'フライ',
+    'dpk.note':'ライナーやフライでランナーが戻れずにアウトになったときは「ライナー」「フライ」。バッターの「併殺打」に数えるのはゴロだけです。',
+    // ランナーの確認（打球のあと）
+    'adv.title':'{what}：ランナーを確認','adv.dpOut':'戻れずにアウトになったランナーを「アウト」にしてください。',
+    'adv.tagUp':'三塁ランナーがタッチアップで還ったら「生還」を選んでください。外野手が捕ったので、犠牲フライとして記録します。',
+    'adv.sfAsk':'三塁ランナーがタッチアップで還ったら「生還」を選び、犠牲フライにするかを選んでください。内野手が外野まで下がって捕ったときは犠牲フライです。','adv.sfYes':'犠牲フライにする','adv.sfNo':'犠牲フライにしない',
     'adv.sum':'この打席で　アウト {outs}　得点 {runs}','adv.conflict':'同じ塁に2人います。行き先を直してください。','adv.ok':'この内容で記録',
     'dest.out':'アウト','dest.1':'1塁','dest.2':'2塁','dest.3':'3塁','dest.home':'生還','dest.stay':'そのまま',
-    'dest.batter':'打者　{n}番 {who}','dest.runner':'{base}塁走者　{n}番 {who}',
-    // 走者の動き
-    'run.title':'走者の動き','run.which':'どの走者','run.base':'{base}塁 {who}','run.runner':'{base}塁走者　{who}',
+    'dest.batter':'バッター　{n}番 {who}','dest.runner':'{base}塁ランナー　{n}番 {who}',
+    // ランナーの動き
+    'run.title':'ランナーの動き','run.which':'どのランナー','run.base':'{base}塁 {who}','run.runner':'{base}塁ランナー　{who}',
     'run.what':'どうなった','run.out':'アウト','run.home':'生還','run.to':'{base}塁へ','run.reason':'理由を選ぶと記録します','run.other':'その他',
-    'run.cannot':'{to}へは進めません{blocked}。前の走者を先に動かすか、行き先を選んでください。','run.cannotHome':'本塁','run.cannotBase':'{n}塁','run.blocked':'（{n}塁に走者がいます）',
+    'run.cannot':'{to}へは進めません{blocked}。前のランナーを先に動かすか、行き先を選んでください。','run.cannotHome':'ホーム','run.cannotBase':'{n}塁','run.blocked':'（{n}塁にランナーがいます）',
     // 新しい試合
     'new.title':'新しい試合','new.own':'自チーム','new.ownPh':'例：〇〇少年野球クラブ','new.opp':'相手チーム','new.oppPh':'例：△△ジュニア（あとで入れてもよい）',
     'new.sum':'{date}・{inn}回・{how}で始めます。先攻・後攻は打順を入れた後に記録の画面で選びます。どれも「試合の設定」で変えられます。',
@@ -453,7 +453,7 @@ const UI_STRINGS={
     'dec.title':'勝敗・セーブ・ホールドを直す','dec.W':'勝利投手（{team}）','dec.L':'敗戦投手（{team}）','dec.S':'セーブ（{team}）',
     'dec.draw':'引き分けのため、勝敗とセーブはありません。','dec.H':'ホールド（複数可）','dec.hold':'{who}（{team}）',
     'dec.note':'自動判定は公認野球規則 9.17・9.19 と NPB のホールド規定によります。記録員の判断が要る場面や、大会独自の決まりがあるときに直してください。',
-    'dec.auto':'自動判定に戻す','dec.sameWS':'勝利投手とセーブは同じ投手にできません','dec.saved':'勝敗の記録を直しました','dec.autoDone':'自動判定に戻しました',
+    'dec.auto':'自動判定に戻す','dec.sameWS':'勝利投手とセーブは同じピッチャーにできません','dec.saved':'勝敗の記録を直しました','dec.autoDone':'自動判定に戻しました',
     // 試合の終了
     'end.title':'試合を終了する','end.now':'いまは {inning}{outs}。スコアは {away} {r0} − {r1} {home} です。','end.outs':'、{n}アウト',
     'end.why':'終了の理由','end.reg':'規定の回まで','end.note':'まだ攻撃していない回は空欄になります。{mid}あとで取り消して再開できます。',
@@ -475,20 +475,20 @@ const UI_STRINGS={
     'mode.pa':'打席の結果だけで入力します','mode.pitch':'1球ごとに入力します',
     // 記録の訂正
     'edit.title':'記録を訂正','edit.at':'{inning}　{n}番 {who}','edit.result':'結果','edit.fielder':'打球の方向の野手（アウトなら捕った野手）',
-    'edit.rbi':'打点','edit.rbiAuto':'自動','edit.runnerAt':'{inning}　{base}塁走者 {who}','edit.reason':'理由','edit.otherAdv':'その他の進塁',
+    'edit.rbi':'打点','edit.rbiAuto':'自動','edit.runnerAt':'{inning}　{base}塁ランナー {who}','edit.reason':'理由','edit.otherAdv':'その他の進塁',
     'edit.BB':'四球','edit.HBP':'死球','edit.K':'三振','edit.KD':'振り逃げ','edit.paNote':'打球の結果に直すときは、この記録を削除して入れ直してください。',
     'edit.lastPitch':'{inning}　{n}番 {who}　この打席の最後の1球','edit.pB':'ボール','edit.pC':'見逃し','edit.pS':'空振り','edit.pF':'ファウル','edit.pD':'死球','edit.pKD':'振り逃げ',
     'edit.added':'打順に加わった選手','edit.subbed':'{n}番に入った選手','edit.subAt':'{team}　{who}','edit.name':'名前','edit.number':'背番号','edit.pos':'守備位置',
-    'edit.noPos':'守備なし','edit.dh':'指（DH）','edit.newPitcher':'{team}　新しく入った投手','edit.deleteOnly':'この記録は、削除だけできます。',
-    'edit.note':'訂正すると、これより後の走者・アウト・得点・成績を自動で計算し直します。保存後に「経過」を確認してください。',
+    'edit.noPos':'守備なし','edit.dh':'指（DH）','edit.newPitcher':'{team}　新しく入ったピッチャー','edit.deleteOnly':'この記録は、削除だけできます。',
+    'edit.note':'訂正すると、これより後のランナー・アウト・得点・成績を自動で計算し直します。保存後に「経過」を確認してください。',
     'edit.save':'訂正を保存','edit.insertHere':'この記録の前に、記録を追加する','edit.delete':'この記録を削除',
     'edit.kdBad':'この場面では振り逃げにできません。一塁が空いているか、2アウトのときだけです',
-    'edit.sacBad':'この場面では犠打にできません。犠打は、0・1アウトで走者がいるときだけです。ほかの結果を選んでください',
-    'edit.sacLead':'先の走者がアウトになって打者が出塁したときは、犠打になりません。「野選」を選んでください（打数に入ります）',
-    'edit.sacDP':'打者も走者もアウトになったときは、犠打になりません。「併殺打」を選んでください',
-    'edit.sacNone':'走者が1人も進んでいないときは、犠打になりません。走者の行き先を直すか、「ゴロ」などを選んでください',
-    'edit.sfBad':'この場面では犠牲フライにできません。犠牲フライは、0・1アウトで三塁に走者がいるときだけです。ほかの結果を選んでください',
-    'edit.sfShape':'犠牲フライは、打者がアウトで、三塁走者が生還したときだけです。行き先を直すか、ほかの結果を選んでください','edit.saved':'訂正しました。後ろの記録も計算し直しました',
+    'edit.sacBad':'この場面では犠打にできません。犠打は、0・1アウトでランナーがいるときだけです。ほかの結果を選んでください',
+    'edit.sacLead':'先のランナーがアウトになってバッターが出塁したときは、犠打になりません。「野選」を選んでください（打数に入ります）',
+    'edit.sacDP':'バッターもランナーもアウトになったときは、犠打になりません。「併殺打」を選んでください',
+    'edit.sacNone':'ランナーが1人も進んでいないときは、犠打になりません。ランナーの行き先を直すか、「ゴロ」などを選んでください',
+    'edit.sfBad':'この場面では犠牲フライにできません。犠牲フライは、0・1アウトで三塁にランナーがいるときだけです。ほかの結果を選んでください',
+    'edit.sfShape':'犠牲フライは、バッターがアウトで、三塁ランナーが生還したときだけです。行き先を直すか、ほかの結果を選んでください','edit.saved':'訂正しました。後ろの記録も計算し直しました',
     'edit.insertStart':'この時点の状況から記録してください。終わったら「追加を終える」','edit.deleted':'記録を削除しました','edit.undone':'訂正を取り消しました',
     'ins.done':'{n}件を途中に追加しました。後ろの記録も計算し直しました','ins.cancel':'途中への追加をやめました',
     // 打球のあとの知らせ
@@ -504,23 +504,23 @@ const UI_STRINGS={
     'lu.insert':'{inning}の時点の交代として記録します','lu.attacking':'攻撃中','lu.fielding':'守備中',
     'lu.modeSub':'選手交代','lu.modeFix':'スタメンを直す',
     'lu.fixHint':'試合開始時の打順を直します。交代ではなく、最初から入力を間違えていたときに使います。名前を直すと、それまでの記録や成績の名前も直ります。',
-    'lu.subHint':'代打・代走・守備位置・投手の交代を、まとめて入れて保存できます。守備位置を選ぶと、その位置にいた選手と入れかわります（投手と野手の入れかえも1回で済みます）。',
+    'lu.subHint':'代打・代走・守備位置・ピッチャーの交代を、まとめて入れて保存できます。守備位置を選ぶと、その位置にいた選手と入れかわります（ピッチャーと野手の入れかえも1回で済みます）。',
     'lu.roster':'名簿','lu.rosterNone':'使わない','lu.clubNoName':'自チーム','lu.sample':'（サンプル）','lu.squad':'チーム','lu.squadNone':'区分なし',
     'lu.prev':'前回の打順を入れる（{date} 対 {opp}）',
     'lu.chipsTitle':'名簿から入れる（押すと{n}番に入ります。背番号を打っても入ります）',
     'lu.headNo':'背番号','lu.optNo':'背番号{no}','lu.optNick':'　{nick}','lu.headName':'名前','lu.headPos':'守備',
     'lu.noLabel':'{n}番の背番号','lu.nameLabel':'{n}番の名前','lu.posLabel':'{n}番の守備位置',
-    'lu.spFix':'先発投手（打順に入らない・DHのとき）','lu.sp':'投手（打順に入らない・DHのとき）','lu.spPh':'投手の名前',
-    'lu.add':'打者を追加（{n}番）','lu.del':'最後の打者を消す',
+    'lu.spFix':'先発投手（打順に入らない・DHのとき）','lu.sp':'ピッチャー（打順に入らない・DHのとき）','lu.spPh':'ピッチャーの名前',
+    'lu.add':'バッターを追加（{n}番）','lu.del':'最後のバッターを消す',
     'lu.saveFix':'スタメンを保存','lu.saveSub':'交代を記録','lu.save':'打順を保存',
-    'lu.noteFix':'途中から出た選手の名前は、「経過」でその交代の記録を押して直せます。打順の人数を直すと、それまでの打席の打者も数え直します。',
-    'lu.noteLive':'試合中の変更は、選手交代として「経過」に残ります。追加した打者は打順の最後に入り、打順が回ってきたときから打ちます。最後の打者を消すと、次からその打者を飛ばします。',
+    'lu.noteFix':'途中から出た選手の名前は、「経過」でその交代の記録を押して直せます。打順の人数を直すと、それまでの打席のバッターも数え直します。',
+    'lu.noteLive':'試合中の変更は、選手交代として「経過」に残ります。追加したバッターは打順の最後に入り、打順が回ってきたときから打ちます。最後のバッターを消すと、次からそのバッターを飛ばします。',
     'lu.noteTbd':'先攻・後攻が決まったら「記録」タブで選んでください。入れた打順はそのまま引き継がれます。',
-    'lu.note':'10人目以降も追加できます（全員打順のときなど）。DHを使うときは、打者の守備位置を「指（DH）」にして、投手を打順の外に入れてください。',
+    'lu.note':'10人目以降も追加できます（全員打順のときなど）。DHを使うときは、バッターの守備位置を「指（DH）」にして、ピッチャーを打順の外に入れてください。',
     'lu.dupPos':'守備位置「{pos}」が2人います','lu.dupName':'{name}が打順に2回入っています','lu.dupNo':'背番号{no}が2人います',
     'lu.fixSaved':'スタメンを直しました。記録と成績も直しました','lu.subSaved':'交代を記録しました','lu.saved':'打順を保存しました',
     'lu.prevDone':'前回の打順を入れました。直してから保存してください',
-    'lu.delAsk':'{n}番 {name}を打順から消しますか？{how}','lu.delFix':'これまでの打席の打者を数え直します。','lu.delLive':'次からこの打者を飛ばします。これまでの成績は残ります。','lu.delYes':'消す',
+    'lu.delAsk':'{n}番 {name}を打順から消しますか？{how}','lu.delFix':'これまでの打席のバッターを数え直します。','lu.delLive':'次からこのバッターを飛ばします。これまでの成績は残ります。','lu.delYes':'消す',
     'lu.sameNo':'背番号{no}の選手が何人かいます。名前を選んでください','lu.swapped':'{name}は{pos}へ','lu.thatPlayer':'その選手',
     // 背番号を名簿に合わせる
     'num.ask':'{n}人の背番号が名簿と違います（{list}{more}）。名簿を今の背番号に合わせますか？','num.item':'{name} {from}→{to}','num.more':' ほか',
@@ -530,11 +530,11 @@ const UI_STRINGS={
     'stat.state':'{inning}の途中','stat.notStarted':'開始前','stat.title':'{away} 対 {home}','stat.metaSep':' ／ ','stat.decSep':' ／ ',
     'stat.play':'{inning}　{who}　{text}（{runs}点、{sc}）','stat.pitMark':'（{m}）','stat.pcSplit':'{tot}（{list}）',
     'stat.teamTotal':'チーム合計','stat.batting':'打撃成績','stat.noPa':'まだ打席がありません。','stat.extra':'そのほかの打撃指標',
-    'stat.extraNote':'得点圏打率は、二塁か三塁に走者がいた打数での打率。表は横にスクロールできます。','stat.plays':'得点の場面',
-    'stat.pitching':'投手成績','stat.noPitch':'まだ投球がありません。','stat.markNote':'勝・敗・S・H は試合終了後に付きます。',
-    'stat.byInn':'回ごとの投球数','stat.innCount':'その回の球数','stat.cum':'投手ごとの累計',
-    'stat.spray':'打球の方向','stat.sprayLabel':'打球方向の図。塗りつぶしが安打',
-    'stat.sprayNote':'●安打　○アウトなど（選んだ野手の位置で記録しているので、だいたいの方向です。図で野手をドラッグした打球は、その位置です）',
+    'stat.extraNote':'得点圏打率は、二塁か三塁にランナーがいた打数での打率。表は横にスクロールできます。','stat.plays':'得点の場面',
+    'stat.pitching':'ピッチャー成績','stat.noPitch':'まだ投球がありません。','stat.markNote':'勝・敗・S・H は試合終了後に付きます。',
+    'stat.byInn':'回ごとの投球数','stat.innCount':'その回の球数','stat.cum':'ピッチャーごとの累計',
+    'stat.spray':'打球の方向','stat.sprayLabel':'打球方向の図。塗りつぶしがヒット',
+    'stat.sprayNote':'●ヒット　○アウトなど（選んだ野手の位置で記録しているので、だいたいの方向です。図で野手をドラッグした打球は、その位置です）',
     'stat.more':'詳しい成績（そのほかの打撃指標・打球の方向）',
     'stat.decManual':'勝敗・セーブ・ホールドは手で直した内容です。','stat.decEdit':'勝敗・セーブ・ホールドを直す',
     'stat.thanksTitle':'試合おつかれさまでした。','stat.thanksBody':'記録はこのスマホに自動で保存されています。控えファイルを作っておくと、スマホをなくしても戻せます。',
@@ -542,7 +542,7 @@ const UI_STRINGS={
     // 試合後のふりかえり
     'review.promptTitle':'選手カルテに入れるには',
     'review.promptBody':'この試合は、どちらが自チームか（名簿のどのチームか）が決まっていません。「打順」で自チームの側を開き、「名簿」でチームを選ぶと、選手ごとの成績に入ります。',
-    'review.promptBtn':'打順で名簿を選ぶ','review.title':'今日のふりかえり（{team}）','review.line':'{ab}打数{h}安打','review.rbi':' {n}打点','review.sb':' {n}盗塁',
+    'review.promptBtn':'打順で名簿を選ぶ','review.title':'今日のふりかえり（{team}）','review.line':'{ab}打数{h}ヒット','review.rbi':' {n}打点','review.sb':' {n}盗塁',
     'review.karte':'カルテ','review.notInRoster':'名簿にない名前','review.setRt':'自チームの側で、「名簿」のチームを選んでください',
     // 選手カルテ（一覧）
     'karte.title':'選手カルテ','karte.tagline':'試合の成績と今の課題が、選手ごとに貯まります',
@@ -560,26 +560,26 @@ const UI_STRINGS={
     'karte.goalChange':'次の課題に変える・直す','karte.goalWrite':'書く','karte.goalLog':'これまでの課題（{n}）','karte.goalRange':'{from}〜{to}',
     'karte.formNote':'FormNoteでフォームを見る ↗','karte.formNoteUrl':'https://yatti3g-byte.github.io/form-note/',
     'karte.batTotal':'打撃（通算）','karte.noBat':'まだ打席の記録がありません。',
-    'karte.tAvg':'打率','karte.tObp':'出塁率','karte.tOps':'OPS','karte.tH':'安打','karte.tRbi':'打点','karte.tBb':'四死球','karte.tSb':'盗塁','karte.tKr':'三振率',
+    'karte.tAvg':'打率','karte.tObp':'出塁率','karte.tOps':'OPS','karte.tH':'ヒット','karte.tRbi':'打点','karte.tBb':'四死球','karte.tSb':'盗塁','karte.tKr':'三振率',
     'karte.batNote':'{g}試合 {pa}打席 {ab}打数。直近{n}試合の打率は <b>{avg}</b>（{rab}打数{up}）。','karte.batUp':'。通算を上回っています',
-    'karte.batTrend':'打撃の推移','karte.pitTotal':'投手（通算）','karte.tIp':'投球回','karte.tNp':'球数','karte.tEra':'防御率','karte.tKr9':'奪三振率',
+    'karte.batTrend':'打撃の推移','karte.pitTotal':'ピッチャー（通算）','karte.tIp':'投球回','karte.tNp':'球数','karte.tEra':'防御率','karte.tKr9':'奪三振率',
     'karte.pitNote':'{g}試合{wl}。防御率・奪三振率は{inn}回換算（試合の回数設定でいちばん多いもの）。自責点は簡易判定です。{pa}','karte.pitWl':'　{w}勝{l}敗',
     'karte.pitPaNote':'打席の結果だけを入れた試合は、球数に入りません。','karte.pitTrend':'投球の推移',
     'karte.startOwn':'自分のチームで記録を始める','karte.sampleNote':'サンプルは、ホームの「そのほか」から消せます',
     'karte.byGame':'試合ごとの記録','karte.hDate':'日付','karte.hOpp':'相手','karte.hLine':'成績','karte.hRes':'打席の内容',
     'karte.line':'{ab}-{h}','karte.lineRbi':' {n}打点','karte.ip':'{ip}回','karte.ipK':' {n}K','karte.ipMark':' {m}','karte.lineSep':' / ','karte.resSep':'、',
     'karte.win':'○','karte.loss':'●','karte.draw':'△','karte.byGameNote':'行を押すと、その試合を開きます。○勝ち ●負け △引き分け',
-    'karte.sprayAll':'打球の方向（全試合）','karte.sprayLabel':'{name}の打球方向。塗りつぶしが安打','karte.sprayNote':'●安打　○アウトなど',
+    'karte.sprayAll':'打球の方向（全試合）','karte.sprayLabel':'{name}の打球方向。塗りつぶしがヒット','karte.sprayNote':'●ヒット　○アウトなど',
     'karte.goalSaveFail':'保存できませんでした（ブラウザの空き容量など）。書いた内容は残しています',
     'karte.goalSaved':'課題を保存しました','karte.goalSavedLog':'（前の課題は「これまでの課題」に残しました）','karte.goalDone':'課題を終えました（「これまでの課題」に残しました）',
     // 推移のグラフ
-    'tr.obp':'出塁率','tr.obpD':'安打と四死球で塁に出た割合','tr.kr':'三振率','tr.krD':'打席のうち三振の割合（低いほど良い）',
+    'tr.obp':'出塁率','tr.obpD':'ヒットと四死球で塁に出た割合','tr.kr':'三振率','tr.krD':'打席のうち三振の割合（低いほど良い）',
     'tr.whiff':'空振り率','tr.whiffD':'振ったうち空振りの割合（低いほど良い）。1球ずつ記録した試合だけ',
     'tr.ppp':'1打席あたりの投球数','tr.pppD':'1打席で投げさせた球数。粘れているか。1球ずつ記録した試合だけ',
     'tr.avg':'打率','tr.avgD':'少ない打数では偶然の差が大きい数字です',
-    'tr.fps':'初球ストライク率','tr.fpsD':'投球を記録した打者のうち、初球がストライク（見逃し・空振り・ファウル・打球）だった割合',
-    'tr.bbr':'四死球率','tr.bbrD':'対戦した打者のうち四死球の割合（低いほど良い）',
-    'tr.b3':'3ボールになった打者の割合','tr.b3D':'3ボールまでいった打者の割合（低いほど良い）。1球ずつ記録した試合だけ',
+    'tr.fps':'初球ストライク率','tr.fpsD':'投球を記録したバッターのうち、初球がストライク（見逃し・空振り・ファウル・打球）だった割合',
+    'tr.bbr':'四死球率','tr.bbrD':'対戦したバッターのうち四死球の割合（低いほど良い）',
+    'tr.b3':'3ボールになったバッターの割合','tr.b3D':'3ボールまでいったバッターの割合（低いほど良い）。1球ずつ記録した試合だけ',
     'tr.uPa':'打席','tr.uSwing':'スイング','tr.uAb':'打数','tr.uBf':'人',
     'tr.needTwo':'{d}。2試合以上になると推移が見えます。','tr.label':'{name}の推移。{n}試合。最新の試合 {last}、直近3試合 {recent}',
     'tr.read':'<b>{date} 対{opp}</b>　{name} {v}（{n}{unit}）　直近{rg}試合 <b>{r}</b>（{rn}{unit}）',
@@ -600,13 +600,13 @@ const UI_STRINGS={
     'imp.tooBig':'ファイルが大きすぎます','imp.htmlBroken':'TapScoreのHTMLですが、内容を読み取れませんでした',
     'imp.cannotOpen':'開けないファイルでした。TapScoreの控えファイルか、TapScoreで保存した試合のファイルを選んでください',
     'imp.teamN':'チーム{n}','imp.oppDefault':'相手チーム',
-    'imp.wOuts':'{inning}：アウトが3つを超えるため、{name}の「{lbl}」を失策での出塁として入れました','imp.wCut':'{inning}：アウトの記録が3つに足りないままチェンジにしました',
+    'imp.wOuts':'{inning}：アウトが3つを超えるため、{name}の「{lbl}」をエラーでの出塁として入れました','imp.wCut':'{inning}：アウトの記録が3つに足りないままチェンジにしました',
     'imp.wRuns':'{inning}：得点が合いません（読み取り {read}点／取り込み後 {got}点）','imp.wMissing':'片方のチームの打撃記録がないため、そのチームの攻撃は「記録なしでチェンジ」として入れました',
     'imp.title':'読み込みました','imp.sum':'打席の結果・打順・交代・得点を取り込みました。「経過」で記録をタップすると訂正できます。',
     'imp.limits':'取り込めないもの・推定したもの','imp.noPitch':'球数は読み取り結果にないため、打席の結果だけを入れています（投球数は空欄）。続きは「打席の結果だけ」の入力で記録できます。',
-    'imp.runners':'走者の進み方は、打点と生還の印から推定しています。','imp.more':'ほか{n}件','imp.ok':'経過を確認する',
+    'imp.runners':'ランナーの進み方は、打点と生還の印から推定しています。','imp.more':'ほか{n}件','imp.ok':'経過を確認する',
     // 名簿の画面
-    'roster.title':'自チームの名簿','roster.lead':'背番号と名前を登録しておくと、打順や投手の入力で選べます。クラブはいくつでも登録できます。',
+    'roster.title':'自チームの名簿','roster.lead':'背番号と名前を登録しておくと、打順やピッチャーの入力で選べます。クラブはいくつでも登録できます。',
     'roster.clubs':'クラブ','roster.noClubName':'（クラブ名なし）','roster.addClub':'＋ クラブを追加',
     'roster.clubName':'クラブ名','roster.clubPh':'例：〇〇少年野球クラブ','roster.alias':'別の書き方（複数なら読点「、」で区切る）','roster.aliasPh':'例：〇〇クラブ、〇〇野球部','roster.aliasSep':'、',
     'roster.opp':'対戦相手のチーム（1行に1チーム）','roster.oppPh':'例：△△ジュニア',
@@ -644,7 +644,7 @@ const UI_STRINGS={
     // LINE速報の文
     'line.ended':'【試合終了】','line.live':'【速報】','line.date':'{date} ','line.score':'{away} {r0} − {r1} {home}',
     'line.win':'（勝ち）','line.loss':'（負け）','line.draw':'（引き分け）','line.now':'{inning} {outs}アウト {runners}',
-    'line.attackOf':'（攻撃：{team}）','line.attacking':'（攻撃中）','line.fielding':'（守備中）','line.pitcher':'投手 {name} {n}球',
+    'line.attackOf':'（攻撃：{team}）','line.attacking':'（攻撃中）','line.fielding':'（守備中）','line.pitcher':'ピッチャー {name} {n}球',
     'line.row':'{team} {cells}｜{r}','line.runsHead':'得点','line.run':'{inning} {who}{text}（{n}点）','line.who':'{who} ','line.last':'直前の打席：{inning} {who}{text}',
     // 共有の文の最後の行（DUGOUTTOOLS.md §7）。URL は入れない
     'line.foot':'（TapScoreで記録 · DugoutTools）',
@@ -652,8 +652,8 @@ const UI_STRINGS={
     'line.openedNoCopy':'LINEを開きました。文が入っていないときは、速報の文を長押しでコピーして貼り付けてください','line.copyFail':'速報の文をコピーできませんでした。もう一度お試しください',
     // 端末の共有で送るとき（日本語のほかの言語版。I18N.md 決定5）
     'line.copiedNative':'速報の文をコピーしました。送りたいアプリに貼り付けてください',
-    // 走者の場面（LINE速報・AI相談の文）
-    'runners.none':'走者なし','runners.1':'一塁','runners.2':'二塁','runners.3':'三塁','runners.12':'一・二塁','runners.13':'一・三塁','runners.23':'二・三塁','runners.123':'満塁',
+    // ランナーの場面（LINE速報・AI相談の文）
+    'runners.none':'ランナーなし','runners.1':'一塁','runners.2':'二塁','runners.3':'三塁','runners.12':'一・二塁','runners.13':'一・三塁','runners.23':'二・三塁','runners.123':'満塁',
     // 記録係の交代・途中経過
     'share.title':'記録係を交代する・途中経過を送る',
     'share.body':'このリンクを開いた人のスマホに、いまの記録がそのまま入ります。次の記録係に送れば続きから入力でき、途中経過を見せたい人にも送れます。送ったあとの入力は自動では届かないので、交代のたびに送り直してください。',
@@ -670,41 +670,41 @@ const UI_STRINGS={
     'doc.saved':'HTMLを保存しました','doc.failed':'保存できませんでした',
     // 成績の画像
     'img.making':'画像を作っています…','img.fail':'画像を作れませんでした','img.hold':'画像を長押しして保存してください',
-    'img.title':'成績の画像','img.alt':'スコアボードと両チームの打撃成績・投手成績をまとめた画像','img.note':'保存できないときは、画像を長押しして保存してください。',
+    'img.title':'成績の画像','img.alt':'スコアボードと両チームの打撃成績・ピッチャー成績をまとめた画像','img.note':'保存できないときは、画像を長押しして保存してください。',
     'img.save':'端末に保存','img.share':'LINEなどで送る','img.board':'スコアボード','img.batting':'{label}（{team}）の打撃成績',
     'img.appHint':'QRコードを読み取ってアプリを開く',
     // 選手のAI相談：集計の名前（相談文の中で、名前と値を並べて出す。値を読み出すときもこの名前を使う）
-    'cq.s.pa':'打席','cq.s.ab':'打数','cq.s.h':'安打','cq.s.avg':'打率','cq.s.k':'三振','cq.s.bb':'四死球','cq.s.xbh':'長打','cq.s.rbi':'打点','cq.s.obp':'出塁率',
-    'cq.sp.all':'全打席','cq.sp.recent':'直近5試合','cq.sp.before':'それより前','cq.sp.risp':'得点圏','cq.sp.none':'走者なし','cq.sp.early':'1〜3回','cq.sp.late':'4回以降',
+    'cq.s.pa':'打席','cq.s.ab':'打数','cq.s.h':'ヒット','cq.s.avg':'打率','cq.s.k':'三振','cq.s.bb':'四死球','cq.s.xbh':'長打','cq.s.rbi':'打点','cq.s.obp':'出塁率',
+    'cq.sp.all':'全打席','cq.sp.recent':'直近5試合','cq.sp.before':'それより前','cq.sp.risp':'得点圏','cq.sp.none':'ランナーなし','cq.sp.early':'1〜3回','cq.sp.late':'4回以降',
     'cq.sp.pitched':'投球の記録がある打席','cq.sp.two':'追い込まれた打席','cq.sp.notTwo':'追い込まれる前に決着','cq.sp.firstSwing':'初球を振った打席','cq.sp.firstTake':'初球を見送った打席',
     'cq.sp.firstHit':'初球打ちの結果','cq.sp.whiffs':'空振りの数','cq.sp.called':'見逃しストライクの数','cq.sp.ppa':'1打席の平均球数',
-    'cq.ps.bf':'対戦打者','cq.ps.bb':'四死球','cq.ps.k':'三振','cq.ps.pitched':'投球の記録がある打者','cq.ps.fps':'初球ストライク','cq.ps.b3':'3ボールまでいった打者',
-    'cq.ps.strike':'ストライク率','cq.ps.ppb':'1打者あたりの球数','cq.ps.two3':'3球以内に2ストライクにした打者','cq.ps.two':'追い込んだ打者','cq.ps.lead':'イニングの先頭打者',
-    'cq.ps.strikeV':'{pct}%（{st}/{np}球）','cq.ps.twoV':'{n}（三振{k}・安打{h}・四死球{bb}）','cq.ps.leadV':'{n}人（出塁{on}）',
-    'cq.pb.b1':'1〜30球目','cq.pb.b2':'31〜50球目','cq.pb.b3':'51球目以降','cq.pb.line':'{band}：打者{n} 出塁{on} 三振{k}',
+    'cq.ps.bf':'対戦バッター','cq.ps.bb':'四死球','cq.ps.k':'三振','cq.ps.pitched':'投球の記録があるバッター','cq.ps.fps':'初球ストライク','cq.ps.b3':'3ボールまでいったバッター',
+    'cq.ps.strike':'ストライク率','cq.ps.ppb':'バッター1人あたりの球数','cq.ps.two3':'3球以内に2ストライクにしたバッター','cq.ps.two':'追い込んだバッター','cq.ps.lead':'イニングの先頭バッター',
+    'cq.ps.strikeV':'{pct}%（{st}/{np}球）','cq.ps.twoV':'{n}（三振{k}・ヒット{h}・四死球{bb}）','cq.ps.leadV':'{n}人（出塁{on}）',
+    'cq.pb.b1':'1〜30球目','cq.pb.b2':'31〜50球目','cq.pb.b3':'51球目以降','cq.pb.line':'{band}：バッター{n} 出塁{on} 三振{k}',
     // 過程の数字
     'cq.proc.none':'打席なし','cq.proc.head':'{n}打席：出塁率{obp}（{on}/{d}） 三振率{kr}（{k}/{n}）',
     'cq.proc.pitch':' 空振り率{wr}（{wh}/{sw}スイング） 1打席の球数{ppa}（{p}打席）','cq.proc.two':' 追い込まれてから1打席{v}球（{n}打席）','cq.proc.noPitch':' （球数の記録なし）',
     // 掛け合わせ
     'cq.x.line':'- {label}：{list}','cq.x.firstSwing':'初球を振った打席の結果','cq.x.firstTake':'初球を見送った打席の結果',
-    'cq.x.ahead':'結果の球が打者有利のカウント（ボールが多い）','cq.x.even':'結果の球が五分のカウント','cq.x.behind':'結果の球が投手有利のカウント（ストライクが多い）',
+    'cq.x.ahead':'結果の球がバッター有利のカウント（ボールが多い）','cq.x.even':'結果の球が五分のカウント','cq.x.behind':'結果の球がピッチャー有利のカウント（ストライクが多い）',
     'cq.x.two':'- 追い込まれてから：{n}打席で、2ストライクのあとに{after}球（うちファウル{foul}球、1打席平均{avg}球）',
     'cq.x.first01':'初球がストライク（見逃し・空振り・ファウル）で0-1から始まった打席','cq.x.first10':'初球がボールで1-0から始まった打席',
     'cq.x.takes':'- 見送った球{n}球のうちストライク（見逃し）{c}球（{pct}%）。初球のストライクを見逃した打席：{fc}/{p}打席',
     'cq.x.ks':'- 三振{n}の内訳：見逃し三振{kl}・空振り三振{ks}{other}','cq.x.ksOther':'・その他{n}',
-    'cq.x.outs0':'無死','cq.x.outs1':'1死','cq.x.outs2':'2死','cq.x.outs':'{x}の打席','cq.x.lead':'イニングの先頭打者',
-    'cq.x.tto1':'その試合で同じ投手との1打席目','cq.x.tto2':'同じ投手との2打席目以降',
-    'cq.x.third':'- 三塁に走者・2死未満の打席：{n}打席で、打点がついた打席{rbi}（犠飛{sf}・三振{k}）','cq.x.first':'- 一塁に走者・2死未満の打席：{n}打席で、併殺打{dp}',
-    'cq.x.go':'ゴロ','cq.x.fo':'フライ','cq.x.lo':'ライナー','cq.x.hit':'安打','cq.x.e':'失策','cq.x.other':'その他',
-    'cq.x.bat':'- 前に飛んだ打球{n}本の内訳：{list}（安打は打球の種類を記録していません）',
-    'cq.x.left':'左側（三塁・遊撃・左翼）','cq.x.right':'右側（一塁・二塁・右翼）','cq.x.center':'中央（投手・捕手・中堅）',
-    'cq.x.dir':'- 打球の方向（打球が飛んだ方向の野手）：{list}','cq.x.dirItem':'{side} {n}本（うち安打{h}）','cq.x.sep':'、',
+    'cq.x.outs0':'無死','cq.x.outs1':'1死','cq.x.outs2':'2死','cq.x.outs':'{x}の打席','cq.x.lead':'イニングの先頭バッター',
+    'cq.x.tto1':'その試合で同じピッチャーとの1打席目','cq.x.tto2':'同じピッチャーとの2打席目以降',
+    'cq.x.third':'- 三塁にランナー・2死未満の打席：{n}打席で、打点がついた打席{rbi}（犠飛{sf}・三振{k}）','cq.x.first':'- 一塁にランナー・2死未満の打席：{n}打席で、併殺打{dp}',
+    'cq.x.go':'ゴロ','cq.x.fo':'フライ','cq.x.lo':'ライナー','cq.x.hit':'ヒット','cq.x.e':'エラー','cq.x.other':'その他',
+    'cq.x.bat':'- 前に飛んだ打球{n}本の内訳：{list}（ヒットは打球の種類を記録していません）',
+    'cq.x.left':'左側（三塁・遊撃・左翼）','cq.x.right':'右側（一塁・二塁・右翼）','cq.x.center':'中央（ピッチャー・キャッチャー・中堅）',
+    'cq.x.dir':'- 打球の方向（打球が飛んだ方向の野手）：{list}','cq.x.dirItem':'{side} {n}本（うちヒット{h}）','cq.x.sep':'、',
     // 用語の定義
     'cq.def.head':'# 用語の定義（アプリの計算）',
     'cq.def.seq':'- 球の順番：B=ボール（見送り） C=見逃しストライク S=空振り F=ファウル X=打った（前に飛んだ） D=死球。「-」は打席の結果だけを記録した試合で、球の順番がない。',
     'cq.def.count':'- カウント：結果の球を投げる前のボール-ストライク。','cq.def.two':'- 追い込まれた打席：打席の途中で2ストライクになった打席（2ストライクからの三振を含む）。',
-    'cq.def.first':'- 初球を振った：初球が S・F・X。初球を見送った：初球が B・C。','cq.def.risp':'- 得点圏：二塁か三塁に走者がいた打席。四死球：四球と死球。打数に四死球・犠打・犠飛は入らない。',
-    'cq.def.hand':'- 打者・投手の左右（右打ち・左打ち）は記録していません。打球の方向から引っ張り・流しを決めつけないでください。ストライクゾーンのコース・高さも記録していません。',
+    'cq.def.first':'- 初球を振った：初球が S・F・X。初球を見送った：初球が B・C。','cq.def.risp':'- 得点圏：二塁か三塁にランナーがいた打席。四死球：四球と死球。打数に四死球・犠打・犠飛は入らない。',
+    'cq.def.hand':'- バッター・ピッチャーの左右（右打ち・左打ち）は記録していません。打球の方向から引っ張り・流しを決めつけないでください。ストライクゾーンのコース・高さも記録していません。',
     // 質問の候補
     'cq.q.goal.l':'課題は良くなっている？','cq.q.goal.q':'今の課題「{goal}」は、試合の記録で良くなっていますか？課題に取り組み始めた日の前と後、これまでの課題の期間とも、過程の数字で比べてください。',
     'cq.q.goal.h1':'1. 確認できる変化（期間・打席数とともに）','cq.q.goal.h2':'2. まだ確認できないこと（打席が足りないもの、記録がないもの）','cq.q.goal.h3':'3. 次の一手（次の練習か試合で確かめること1つ）',
@@ -712,38 +712,38 @@ const UI_STRINGS={
     'cq.q.grow.h2':'2. 変わっていないところ・伸び悩んでいるところ（以前から続いていて、改善が確かめられない数字。結果が出なかっただけでは伸び悩みとしない）',
     'cq.q.grow.h3':'3. 課題への取り組みとの関係（確かめられることと、まだ確かめられないことを分けて）','cq.q.grow.h4':'4. 次の一手（次の練習か試合で確かめること1つ）',
     'cq.q.grow.q':'試合ごとの推移（過程の数字）から、伸びているところと、伸び悩んでいるところを教えてください。課題に取り組み始めた時期との関係も見てください。',
-    'cq.q.strength.l':'隠れた強みは？','cq.q.strength.q':'結果（安打）が出ていても出ていなくても、1球ごとの記録を数えて初めて見える、この選手の隠れた強みと、打席内容の偏りを教えてください。',
+    'cq.q.strength.l':'隠れた強みは？','cq.q.strength.q':'結果（ヒット）が出ていても出ていなくても、1球ごとの記録を数えて初めて見える、この選手の隠れた強みと、打席内容の偏りを教えてください。',
     'cq.q.hidden.l':'見えていない傾向は？','cq.q.hidden.q':'試合を見ているだけでは気づきにくい、記録を数えて初めてわかるこの選手の傾向を教えてください。',
     'cq.q.sign.l':'待て・打ての判断は？','cq.q.sign.q':'初球・ボール先行・ストライク先行・追い込まれてからのカウントごとに、この選手に「打て」と「待て」のどちらを出すべきか、記録から判断材料を示してください。',
     'cq.q.sign.h1':'1. 打たせたいカウント（数字と打席数とともに）','cq.q.sign.h2':'2. 待たせたいカウント','cq.q.sign.h3':'3. 次の試合で出すサインや声かけ（1つ）',
     'cq.q.next.l':'次の練習で何をする？','cq.q.next.q':'記録から見て、次の練習で優先して取り組むことを1つ提案してください。',
-    'cq.q.pitch.l':'投手として崩れるきっかけは？','cq.q.pitch.q':'投手として、崩れ始めるきっかけ（回・球数・カウント・先頭打者・走者）が記録に表れていますか？交代のめやす（球数・回）も、記録から示してください。',
+    'cq.q.pitch.l':'ピッチャーとして崩れるきっかけは？','cq.q.pitch.q':'ピッチャーとして、崩れ始めるきっかけ（回・球数・カウント・先頭バッター・ランナー）が記録に表れていますか？交代のめやす（球数・回）も、記録から示してください。',
     'cq.q.free.l':'自分で書く',
-    // 投手の質問（体に関わる相談。DUGOUTTOOLS.md §7）：画面に出す注意と、相談文に入れる指示
+    // ピッチャーの質問（体に関わる相談。DUGOUTTOOLS.md §7）：画面に出す注意と、相談文に入れる指示
     'cq.armWarn':'肩やひじに痛み・違和感がある選手は、AIに相談せず、投げさせないでください。','cq.armRule':'- 肩やひじに痛み・違和感がある選手は、投げさせない前提で考えてください。',
     // 相談文（選手）
     'cq.hidden':'この選手（選手A）','cq.named':'{name}{no}','cq.no':'（背番号{no}）','cq.default':'記録から見て、この選手について気づくことを教えてください。',
     'cq.role':'あなたは少年野球チームの監督・コーチの、データ分析の参謀です。下の「記録」は、スコア記録アプリTapScoreが、試合中に1球ずつ（または1打席ずつ）記録したデータから計算したものです。',
     'cq.where':'日付・相手・回',
-    'cq.growRule1':'- 課題に取り組み始めた時期と数字の変化が重なっても、取り組みが原因だと断定しないでください。単に結果（安打）が出なかったことを「伸び悩み」としないでください。',
+    'cq.growRule1':'- 課題に取り組み始めた時期と数字の変化が重なっても、取り組みが原因だと断定しないでください。単に結果（ヒット）が出なかったことを「伸び悩み」としないでください。',
     'cq.growRule2':'- 比べられない項目や記録が足りない項目は、無理に分析せず「記録不足」と書いてください。',
     'cq.hAsk':'# 相談したいこと','cq.hHow':'# 答え方','cq.hRecord':'# 記録','cq.hPlayer':'## 選手','cq.player':'- {name}{left}','cq.left':'（退団・卒団）',
     'cq.goal':'- 今の課題：{goal}','cq.goalSince':'（取り組み始めた日：{date}）','cq.goalNone':'なし','cq.range':'- 記録の範囲：{n}試合{dates}','cq.rangeDates':'（{from}〜{to}）',
     'cq.hBat':'## 打撃の通算',
-    'cq.bat':'打席{pa}・打数{ab}・安打{h}（二塁打{d2}・三塁打{d3}・本塁打{hr}）・打点{rbi}・三振{k}・四死球{bb}・盗塁{sb}・打率{avg}・出塁率{obp}・OPS{ops}',
+    'cq.bat':'打席{pa}・打数{ab}・ヒット{h}（二塁打{d2}・三塁打{d3}・本塁打{hr}）・打点{rbi}・三振{k}・四死球{bb}・盗塁{sb}・打率{avg}・出塁率{obp}・OPS{ops}',
     'cq.hSplits':'## 場面別（アプリで計算）','cq.split':'- {k}：{v}','cq.hCross':'## 掛け合わせ（アプリで計算）',
     'cq.hGoals':'## 課題の履歴','cq.noGoals':'- 課題の記録はありません。課題との関係は分析しないでください。','cq.hGoalsCalc':'## 課題の履歴と、その期間の打撃（アプリで計算）',
-    'cq.goalLine':'- 課題{mark}「{text}」 {from}〜{to}：{v}{two}','cq.goalNow':'今','cq.goalNoPa':'この期間の打席なし','cq.goalTwo':'／追い込まれた打席：打席{pa} 三振{k} 安打{h}',
+    'cq.goalLine':'- 課題{mark}「{text}」 {from}〜{to}：{v}{two}','cq.goalNow':'今','cq.goalNoPa':'この期間の打席なし','cq.goalTwo':'／追い込まれた打席：打席{pa} 三振{k} ヒット{h}',
     'cq.goalProc':'  過程の数字　{proc}','cq.goalPre':'- 課題を記録する前（〜{from}）：{v}',
     'cq.hCompare':'## 以前と直近の比較（過程の数字、アプリで計算）','cq.compareOld':'- 以前（{n}試合、{range}）：{proc}','cq.compareNew':'- 直近（3試合、{range}）：{proc}','cq.range2':'{from}〜{to}',
     'cq.hCompareNo':'## 以前と直近の比較','cq.compareNo':'- 試合が{n}試合しかないので、以前と直近は比べられません。',
-    'cq.hTrend':'## 試合ごとの推移（古い順。直近3試合は、その試合を含む3試合をまとめた値）','cq.trendHead':'日付 | 相手 | 打席 | 安打 | 三振 | 四死球 | 出塁率（直近3試合） | 空振り/スイング | 1打席の球数',
+    'cq.hTrend':'## 試合ごとの推移（古い順。直近3試合は、その試合を含む3試合をまとめた値）','cq.trendHead':'日付 | 相手 | 打席 | ヒット | 三振 | 四死球 | 出塁率（直近3試合） | 空振り/スイング | 1打席の球数',
     'cq.trendObp':'{v}（{r}）','cq.hPas':'## 打席の一覧（新しい順{which}）','cq.pasLatest':'、最新{n}打席','cq.pasAll':'、全{n}打席',
-    'cq.pasHead':'日付 | 相手 | 回 | アウト | 走者 | 球の順番 | カウント | 結果','cq.paInn':'{n}回','cq.paOuts':'{n}死','cq.paRbi':'（打点{n}）',
+    'cq.pasHead':'日付 | 相手 | 回 | アウト | ランナー | 球の順番 | カウント | 結果','cq.paInn':'{n}回','cq.paOuts':'{n}死','cq.paRbi':'（打点{n}）',
     'cq.noPa':'（まだ打席の記録がありません）',
-    'cq.hPit':'## 投手','cq.pitHead':'試合ごと：日付 | 相手 | 投球回 | 球数 | 回ごとの球数 | 被安打 | 四死球 | 三振 | 失点 | 自責点','cq.pitInn':'{i}回{n}','cq.pitMark':'（{m}）',
-    'cq.pitSum':'- 対戦のまとめ：{list}','cq.pitByInn':'- 回ごとの対戦：{list}','cq.pitByInnItem':'{inn}回 打者{bf} 四死球{bb} 三振{k}','cq.pitBand':'- その試合の球数ごとの対戦（打者に投げ始めた時点の球数）：{list}',
-    'cq.pitTrend':'- 試合ごとの推移（古い順）：日付 | 打者 | 四死球 | 初球ストライク | 3ボールまで',
+    'cq.hPit':'## ピッチャー','cq.pitHead':'試合ごと：日付 | 相手 | 投球回 | 球数 | 回ごとの球数 | 被安打 | 四死球 | 三振 | 失点 | 自責点','cq.pitInn':'{i}回{n}','cq.pitMark':'（{m}）',
+    'cq.pitSum':'- 対戦のまとめ：{list}','cq.pitByInn':'- 回ごとの対戦：{list}','cq.pitByInnItem':'{inn}回 バッター{bf} 四死球{bb} 三振{k}','cq.pitBand':'- その試合の球数ごとの対戦（バッターに投げ始めた時点の球数）：{list}',
+    'cq.pitTrend':'- 試合ごとの推移（古い順）：日付 | バッター | 四死球 | 初球ストライク | 3ボールまで',
     // 共通の指示
     'cq.rules':'# 守ってほしいこと','cq.r1':'- 根拠は、下の記録の数字と場面だけにしてください。記録にないこと（フォーム・体格・性格・天気など）は推測しないでください。',
     'cq.r2':'- 数字を使うときは、何試合・何打席（何人）の中の数字かを添えてください。どちらかが10打席未満（または3試合未満）の比較は、結論を「まだ判断できない」と保留したうえで、その少ない打席に共通する特徴に絞って述べてください。',
@@ -771,44 +771,44 @@ const UI_STRINGS={
     // 試合の質問
     'cq.gq.turn.l':'試合を左右した要因は？','cq.gq.turn.live':'ここまでの試合の流れを左右している要因','cq.gq.turn.tie':'同点になった要因と、勝ち越せなかった（勝ち越されなかった）要因',
     'cq.gq.turn.win':'勝ちにつながった要因','cq.gq.turn.lose':'負けにつながった要因','cq.gq.turn.any':'試合結果を左右した要因',
-    'cq.gq.turn.q':'この試合で、{base}は何ですか？目立った場面を並べるのではなく、得点・失点の構造（何で出塁し、何で進み、何で得点したか）、自責点と失策、得点圏の打席と残塁から、記録を集計して初めてわかる要因を示してください。試合経過の説明は不要です。',
-    'cq.gq.opp.l':'相手投手の攻略は？','cq.gq.mineSubj':'自チームが',
-    'cq.gq.opp.pitch':'相手投手の投球（回ごとの球数・四死球・初球の入り方・カウント）から、次に対戦するときに{who}狙えることはありますか？',
-    'cq.gq.opp.noPitch':'相手投手の投球（回ごとの四死球・被安打・三振と、打者の結果）から、次に対戦するときに{who}狙えることはありますか？（この試合は球数を記録していません）',
-    'cq.gq.pchg.l':'投手交代のタイミングは？','cq.gq.pchg.mine':'自チームの','cq.gq.pchg.both':'両チームの','cq.gq.pchg.q':'{who}投手交代のタイミングは、記録から見て適切でしたか？{how}',
+    'cq.gq.turn.q':'この試合で、{base}は何ですか？目立った場面を並べるのではなく、得点・失点の構造（何で出塁し、何で進み、何で得点したか）、自責点とエラー、得点圏の打席と残塁から、記録を集計して初めてわかる要因を示してください。試合経過の説明は不要です。',
+    'cq.gq.opp.l':'相手ピッチャーの攻略は？','cq.gq.mineSubj':'自チームが',
+    'cq.gq.opp.pitch':'相手ピッチャーの投球（回ごとの球数・四死球・初球の入り方・カウント）から、次に対戦するときに{who}狙えることはありますか？',
+    'cq.gq.opp.noPitch':'相手ピッチャーの投球（回ごとの四死球・被安打・三振と、バッターの結果）から、次に対戦するときに{who}狙えることはありますか？（この試合は球数を記録していません）',
+    'cq.gq.pchg.l':'ピッチャー交代のタイミングは？','cq.gq.pchg.mine':'自チームの','cq.gq.pchg.both':'両チームの','cq.gq.pchg.q':'{who}ピッチャー交代のタイミングは、記録から見て適切でしたか？{how}',
     'cq.gq.pchg.pitch':'球数と、回ごとの四死球・被安打の変化から考えてください。','cq.gq.pchg.noPitch':'回ごとの四死球・被安打・失点の変化から考えてください（球数は記録していません）。',
-    // 得点した走者の出塁のしかた・打席以外の進塁
-    'cq.how.hit':'安打','cq.how.walk':'四球','cq.how.hbp':'死球','cq.how.error':'失策','cq.how.fc':'野選','cq.how.out':'凡打のあいだ','cq.how.sac':'犠打','cq.how.strikeout':'振り逃げ','cq.how.other':'その他',
-    'cq.adv.SB':'盗塁','cq.adv.WP':'暴投','cq.adv.PB':'捕逸','cq.adv.BK':'ボーク','cq.adv.ADV':'その他の進塁','cq.adv.CS':'盗塁死','cq.adv.PO':'けん制死','cq.adv.sh':'犠打','cq.adv.sf':'犠飛',
+    // 得点したランナーの出塁のしかた・打席以外の進塁
+    'cq.how.hit':'ヒット','cq.how.walk':'四球','cq.how.hbp':'死球','cq.how.error':'エラー','cq.how.fc':'野選','cq.how.out':'凡打のあいだ','cq.how.sac':'犠打','cq.how.strikeout':'振り逃げ','cq.how.other':'その他',
+    'cq.adv.SB':'盗塁','cq.adv.WP':'ワイルドピッチ','cq.adv.PB':'パスボール','cq.adv.BK':'ボーク','cq.adv.ADV':'その他の進塁','cq.adv.CS':'盗塁死','cq.adv.PO':'けん制死','cq.adv.sh':'犠打','cq.adv.sf':'犠飛',
     // 得点・失点の構造
-    'cq.rs.h':'安打','cq.rs.bb':'四死球','cq.rs.e':'失策で出塁','cq.rs.fc':'野選','cq.rs.kd':'振り逃げ',
-    'cq.rs.runs':'- 得点{r}（相手投手の失点{pr}、うち自責点{er}{unearned}）','cq.rs.unearned':'。自責にならない失点{n}は、失策・捕逸などがからんだもの',
-    'cq.rs.on':'- 出塁：{list}（打席{pa}）{lob}','cq.rs.lob':'　残塁{n}','cq.rs.how':'- 得点した走者の出塁のしかた：{list}','cq.rs.adv':'- 打席以外の進塁・走塁：{list}',
+    'cq.rs.h':'ヒット','cq.rs.bb':'四死球','cq.rs.e':'エラーで出塁','cq.rs.fc':'野選','cq.rs.kd':'振り逃げ',
+    'cq.rs.runs':'- 得点{r}（相手ピッチャーの失点{pr}、うち自責点{er}{unearned}）','cq.rs.unearned':'。自責にならない失点{n}は、エラー・パスボールなどがからんだもの',
+    'cq.rs.on':'- 出塁：{list}（打席{pa}）{lob}','cq.rs.lob':'　残塁{n}','cq.rs.how':'- 得点したランナーの出塁のしかた：{list}','cq.rs.adv':'- 打席以外の進塁・走塁：{list}',
     'cq.rs.scored':'- 得点が入ったプレー：{list}','cq.rs.scoredItem':'{inn} {play}（+{n}）','cq.rs.sep':'、',
-    'cq.rs.risp':'- 得点圏（二塁か三塁に走者）の打席：{pa}打席・{ab}打数{h}安打・三振{k}・四死球{bb}・打点{rbi}',
-    'cq.rs.lead':'- 先頭打者が出塁した回：{on}回中、得点した回{onS}（{onR}点）／出塁しなかった回：{off}回中、得点した回{offS}（{offR}点）',
+    'cq.rs.risp':'- 得点圏（二塁か三塁にランナー）の打席：{pa}打席・{ab}打数{h}ヒット・三振{k}・四死球{bb}・打点{rbi}',
+    'cq.rs.lead':'- 先頭バッターが出塁した回：{on}回中、得点した回{onS}（{onR}点）／出塁しなかった回：{off}回中、得点した回{offS}（{offR}点）',
     'cq.rs.two':'- 2死からの得点：{n}点（全{all}点）',
-    'cq.rs.ctl':'- 投げた投手の制球（打者 | 初球ストライク | ストライク率 | 3ボールまでいった打者）：{list}','cq.rs.ctlItem':'{name} {n}人 | {fs}/{n} | {pct}% | {b3}',
+    'cq.rs.ctl':'- 投げたピッチャーの制球（バッター | 初球ストライク | ストライク率 | 3ボールまでいったバッター）：{list}','cq.rs.ctlItem':'{name} {n}人 | {fs}/{n} | {pct}% | {b3}',
     // 試合の相談文
-    'cq.g.default':'この試合の記録から、気づくことを教えてください。','cq.g.mine':'・自チーム','cq.g.where':'回・表裏・打順・アウト・走者',
+    'cq.g.default':'この試合の記録から、気づくことを教えてください。','cq.g.mine':'・自チーム','cq.g.where':'回・表裏・打順・アウト・ランナー',
     'cq.g.rule1':'- 事実（記録にあること）と、記録からの解釈を分けて書いてください。個人を責めず、チームとして次に確かめられる形にしてください。',
-    'cq.g.rule2':'- 記録の数字どうしに食い違いがあれば、分析の前に1行で指摘してください。','cq.g.noPitch':'- この試合は球数を記録していません。球数や投手の負担については評価しないでください。',
+    'cq.g.rule2':'- 記録の数字どうしに食い違いがあれば、分析の前に1行で指摘してください。','cq.g.noPitch':'- この試合は球数を記録していません。球数やピッチャーの負担については評価しないでください。',
     'cq.g.how1':'1. 試合を分けた最大の要因（1つ。数字と場面で）','cq.g.how2':'2. 得点・失点の構造（自チームの得点と失点を比べて）',
-    'cq.g.how3':'3. 見逃せない場面（最大3つ。なぜ重要かを、回・表裏・打順・アウト・走者とともに）','cq.g.how4':'4. 次の練習・試合で確かめること（1〜2個）',
+    'cq.g.how3':'3. 見逃せない場面（最大3つ。なぜ重要かを、回・表裏・打順・アウト・ランナーとともに）','cq.g.how4':'4. 次の練習・試合で確かめること（1〜2個）',
     'cq.g.hGame':'## 試合','cq.g.game':'- {date}　{t0}（{s0}） {r0} - {r1} {t1}（{s1}）　{state}　{reg}回制','cq.g.mid':'{inn}の途中','cq.g.before':'開始前',
     'cq.g.played':'- 実際に攻撃した回：{list}{short}','cq.g.playedItem':'{team} {n}回','cq.g.short':'（{reg}回制だが、{mx}回まで行って{end}）',
     'cq.g.pitch':'- 投球数：{how}{hide}','cq.g.pitchYes':'1球ずつ記録','cq.g.pitchNo':'打席の結果だけを記録（球数なし）','cq.g.hide':'。選手の名前は伏せています（{how}）',
     'cq.g.hideMine':'自チーム：選手A〜、相手：相手1〜','cq.g.hideBoth':'先攻：選手A〜、後攻：相手1〜',
     'cq.g.hBoard':'## スコアボード','cq.g.board':'- {team}：{inns}　計{r} 安{h} 失{e}',
-    'cq.g.hBat':'## {team}（{side}）の打撃','cq.g.batHead':'打順 | 選手 | 守備 | 打席 | 打数 | 安打 | 打点 | 三振 | 四死球 | 盗塁 | 打席の結果','cq.g.paItem':'{i}回{lbl}',
-    'cq.g.hPit':'## {team}の投手','cq.g.pitHead':'投手 | 登板 | 投球回 | 球数 | 回ごとの球数 | 打者 | 被安打 | 四死球 | 三振 | 失点 | 自責点',
+    'cq.g.hBat':'## {team}（{side}）の打撃','cq.g.batHead':'打順 | 選手 | 守備 | 打席 | 打数 | ヒット | 打点 | 三振 | 四死球 | 盗塁 | 打席の結果','cq.g.paItem':'{i}回{lbl}',
+    'cq.g.hPit':'## {team}のピッチャー','cq.g.pitHead':'ピッチャー | 登板 | 投球回 | 球数 | 回ごとの球数 | バッター | 被安打 | 四死球 | 三振 | 失点 | 自責点',
     'cq.g.hStruct':'## 得点・失点の構造（アプリで計算）','cq.g.struct':'### {team}（{side}）の攻撃 ＝ {def}の守り',
-    'cq.g.hLog':'## 経過（記録した順）','cq.g.logNote':'アウト・走者は結果が出る直前。','cq.g.logHead':'回 | 打順・打者 | アウト | 走者 | 球の順番 | 結果 | 得点 | 投手',
+    'cq.g.hLog':'## 経過（記録した順）','cq.g.logNote':'アウト・ランナーは結果が出る直前。','cq.g.logHead':'回 | 打順・バッター | アウト | ランナー | 球の順番 | 結果 | 得点 | ピッチャー',
     'cq.g.outs':'{n}死','cq.g.sub':'（{v}）','cq.g.runs':'+{n}点（{sc}）','cq.g.runsCol':' | +{n}点（{sc}）',
-    'cq.g.intro':'質問とこの試合の記録（スコアボード・打撃・投手・1打席ずつの経過）をまとめた相談用の文章を作ります。',
+    'cq.g.intro':'質問とこの試合の記録（スコアボード・打撃・ピッチャー・1打席ずつの経過）をまとめた相談用の文章を作ります。',
     'cq.g.note':'渡すのは、この試合の両チームの記録と、チーム名です。名前を伏せると、両チームの選手の名前を記号に置きかえます。','cq.g.ph':'例：5回の守りで崩れた原因は記録に表れている？',
     // チームの質問
-    'cq.tq.wl.l':'勝ち試合と負け試合の違いは？','cq.tq.wl.q':'勝った試合と負けた試合で、記録の上で何が違いますか？打撃・投手・失策の数字で比べてください。',
+    'cq.tq.wl.l':'勝ち試合と負け試合の違いは？','cq.tq.wl.q':'勝った試合と負けた試合で、記録の上で何が違いますか？打撃・ピッチャー・エラーの数字で比べてください。',
     'cq.tq.order.l':'打順の組み方は？','cq.tq.order.q':'記録から見て、打順の組み方で見直せるところはありますか？選手ごとの出塁率・長打・得点圏の結果から考えてください。',
     'cq.tq.runs.l':'得点・失点のパターンは？','cq.tq.runs.q':'このチームは、どの回に、どんな形で点を取り、点を取られていますか？',
     'cq.tq.prac.l':'練習の優先順位は？','cq.tq.prac.q':'チームとして、次の練習で優先して取り組むことを2つまで、記録の根拠つきで提案してください。',
@@ -816,15 +816,15 @@ const UI_STRINGS={
     'cq.t.default':'このチームの記録から、気づくことを教えてください。','cq.t.hTeam':'## チーム',
     'cq.t.team':'- {team}{sq}　{n}試合（{range}）　{w}勝{l}敗{d}{live}','cq.t.sq':'（{v}の試合だけ）','cq.t.range':'{from}〜{to}','cq.t.draw':'{n}分','cq.t.live':'（途中の試合を含む）',
     'cq.t.pitch':'- 投球数を記録した試合：{n}試合{hide}','cq.t.hide':'。選手の名前は伏せています（選手A〜）','cq.t.none':'（まだ試合の記録がありません）',
-    'cq.t.hGames':'## 試合ごと','cq.t.gamesHead':'日付 | 相手 | 先攻/後攻 | スコア（自-相手） | 結果 | 安打（自-相手） | 失策（自-相手） | 回ごとの得点 | 回ごとの失点',
+    'cq.t.hGames':'## 試合ごと','cq.t.gamesHead':'日付 | 相手 | 先攻/後攻 | スコア（自-相手） | 結果 | ヒット（自-相手） | エラー（自-相手） | 回ごとの得点 | 回ごとの失点',
     'cq.t.W':'勝','cq.t.L':'負','cq.t.D':'分','cq.t.live2':'途中',
     'cq.t.rf':'- 回ごとの得点の合計：{v}','cq.t.ra':'- 回ごとの失点の合計：{v}',
     'cq.t.hBat':'## チームの打撃（場面別、アプリで計算）','cq.t.win':'勝った試合','cq.t.lose':'負けた試合',
     'cq.t.first':'- 初球を振った打席：{n}／{p}打席　1打席の平均球数：{avg}','cq.t.hCross':'## 掛け合わせ（チーム全体、アプリで計算）',
-    'cq.t.hPlayers':'## 選手ごとの打撃','cq.t.playersHead':'選手 | 打席 | 打数 | 安打 | 長打 | 打率 | 出塁率 | OPS | 三振 | 四死球 | 盗塁 | 打点 | 多い打順','cq.t.offRoster':'（名簿外）',
-    'cq.t.hPit':'## 投手ごと','cq.t.pitHead':'投手 | 試合 | 投球回 | 球数 | 被安打 | 四死球 | 三振 | 失点 | 自責点 | 防御率 | 勝敗','cq.t.era':'{v}（{n}回換算）','cq.t.wl':'{w}勝{l}敗',
-    'cq.t.hAvg':'## 勝ち・負けの1試合平均','cq.t.avg':'- {label}（{n}試合）：得点{r} 失点{ra} 安打{h} 失策{e} 与四死球{bb} 打線の三振{k}',
-    'cq.t.intro':'質問とこのチームの全試合の記録（試合ごとの結果・回ごとの得失点・場面別の打撃・選手ごと・投手ごと）をまとめた相談用の文章を作ります。',
+    'cq.t.hPlayers':'## 選手ごとの打撃','cq.t.playersHead':'選手 | 打席 | 打数 | ヒット | 長打 | 打率 | 出塁率 | OPS | 三振 | 四死球 | 盗塁 | 打点 | 多い打順','cq.t.offRoster':'（名簿外）',
+    'cq.t.hPit':'## ピッチャーごと','cq.t.pitHead':'ピッチャー | 試合 | 投球回 | 球数 | 被安打 | 四死球 | 三振 | 失点 | 自責点 | 防御率 | 勝敗','cq.t.era':'{v}（{n}回換算）','cq.t.wl':'{w}勝{l}敗',
+    'cq.t.hAvg':'## 勝ち・負けの1試合平均','cq.t.avg':'- {label}（{n}試合）：得点{r} 失点{ra} ヒット{h} エラー{e} 与四死球{bb} 打線の三振{k}',
+    'cq.t.intro':'質問とこのチームの全試合の記録（試合ごとの結果・回ごとの得失点・場面別の打撃・選手ごと・ピッチャーごと）をまとめた相談用の文章を作ります。',
     'cq.t.note':'渡すのは、このチームの試合の記録と、チーム名・相手チーム名です。打席ごとの細かい経過は入れず、集計だけを渡します。','cq.t.ph':'例：後攻の試合で負けが多いのはなぜ？',
     // チュートリアル（tour.<種類>.<手順の番号>.t＝見出し・b＝説明）
     'tour.view.t':'記録画面の見方',
@@ -832,23 +832,23 @@ const UI_STRINGS={
     'tour.view.1.t':'点数',
     'tour.view.1.b':'両チームの点数です。左が先攻、右が後攻。いま攻撃しているチームの名前に色がつきます。',
     'tour.view.2.t':'4つの画面',
-    'tour.view.2.b':'「記録」で入力、「経過」で打席ごとの記録、「成績」で打撃・投手成績、「打順」で打順と選手交代を見ます。',
+    'tour.view.2.b':'「記録」で入力、「経過」で打席ごとの記録、「成績」で打撃・ピッチャー成績、「打順」で打順と選手交代を見ます。',
     'tour.view.3.t':'グラウンド',
-    'tour.view.3.b':'白い丸が守っている選手、黒い丸の数字が打者の打順です。走者が出ると塁の上に打順の数字が出ます。走者を指で動かすと、盗塁や進塁を入れられます。',
+    'tour.view.3.b':'白い丸が守っている選手、黒い丸の数字がバッターの打順です。ランナーが出ると塁の上に打順の数字が出ます。ランナーを指で動かすと、盗塁や進塁を入れられます。',
     'tour.view.4.t':'いまの場面',
-    'tour.view.4.b':'何回の表か裏か、ボール・ストライク・アウトのランプ、打者の名前、投手の名前と球数（その回の球数）がわかります。',
+    'tour.view.4.b':'何回の表か裏か、ボール・ストライク・アウトのランプ、バッターの名前、ピッチャーの名前と球数（その回の球数）がわかります。',
     'tour.view.5.t':'直前の記録',
     'tour.view.5.b':'いま入れた記録が出ます。間違えたら「直す」。右はしの「保存済み」は、この端末に保存できている印です。',
     'tour.view.6.t':'入力ボタン',
     'tour.view.6.b':'1球ごとに押します。打ったら「打った」→結果→打球の方向の野手。「その他」から、打席の結果だけを入れる簡単な入力にも切りかえられます。',
     'tour.view.7.t':'経過',
-    'tour.view.7.b':'打席ごとの結果と、走者の動き、点が入った場面が新しい順に並びます。記録を押すと、あとから訂正できます。',
+    'tour.view.7.b':'打席ごとの結果と、ランナーの動き、点が入った場面が新しい順に並びます。記録を押すと、あとから訂正できます。',
     'tour.view.8.t':'スコアボード',
-    'tour.view.8.b':'回ごとの点数と、計（合計点）・安（安打）・失（失策）です。',
+    'tour.view.8.b':'回ごとの点数と、計（合計点）・安（ヒット）・失（エラー）です。',
     'tour.view.9.t':'打撃成績',
-    'tour.view.9.b':'選手ごとの打席の結果と、打数・安打・打点などです。下に投手成績や打球の方向も続きます。',
+    'tour.view.9.b':'選手ごとの打席の結果と、打数・ヒット・打点などです。下にピッチャー成績や打球の方向も続きます。',
     'tour.view.10.t':'打順',
-    'tour.view.10.b':'背番号・名前・守備位置です。試合中の代打・守備交代・投手交代も、ここ（または記録画面の「選手交代」）で入れます。',
+    'tour.view.10.b':'背番号・名前・守備位置です。試合中の代打・守備交代・ピッチャー交代も、ここ（または記録画面の「選手交代」）で入れます。',
     'tour.view.11.t':'見方は以上です',
     'tour.view.11.b':'このサンプル試合は自由にさわって大丈夫です。トップ画面の「サンプルの試合と名簿を消す」でまとめて消せます。',
     'tour.prep.t':'試合の準備',
@@ -872,7 +872,7 @@ const UI_STRINGS={
     'tour.karte.2.t':'選手の一覧',
     'tour.karte.2.b':'背番号・名前・出場試合数・打率と、課題があるかがわかります。押すと、その選手のページを開きます。',
     'tour.karte.3.t':'通算の成績',
-    'tour.karte.3.b':'打率・出塁率・OPSなどの通算と、直近5試合の打率です。直近の打率には打数も出ます。少ない打数の差は偶然のこともあります。',
+    'tour.karte.3.b':'打率・出塁率・OPS（出塁率と長打率を足した数字）などの通算と、直近5試合の打率です。直近の打率には打数も出ます。少ない打数の差は偶然のこともあります。',
     'tour.karte.4.t':'成長の推移',
     'tour.karte.4.b':'試合ごとの点と、直近3試合をまとめた線で、出塁率・三振率・空振り率などの変化を見ます。点を押すと、その試合の値と打席数が出ます。',
     'tour.karte.5.t':'今の課題',
@@ -892,7 +892,7 @@ const UI_STRINGS={
     'tour.ai.3.t':'名前を伏せてAIへ',
     'tour.ai.3.b':'名前は初めから「選手A」に置きかえてあります。「質問文をコピーして、AIアプリに送る」を押すと、ChatGPTなどに送れます。',
     'tour.ai.4.t':'試合について相談',
-    'tour.ai.4.b':'試合の成績タブでは、試合を左右した要因（得点・失点の構造）・相手投手の攻略・投手交代のタイミングを相談できます。',
+    'tour.ai.4.b':'試合の成績タブでは、試合を左右した要因（得点・失点の構造）・相手ピッチャーの攻略・ピッチャー交代のタイミングを相談できます。',
     'tour.ai.5.t':'チームについて相談',
     'tour.ai.5.b':'選手カルテの一覧のいちばん下では、勝ち試合と負け試合の違い・打順・得点と失点のパターン・練習の優先順位を相談できます。',
     'tour.ai.6.t':'AIに相談は以上です',
@@ -911,7 +911,7 @@ const UI_STRINGS={
     'tour.input.t':'記録の入力',
     'tour.input.d':'1球ずつの入れ方・打ったとき・訂正（実際に押しながら）',
     'tour.input.1.t':'1球ずつ押す',
-    'tour.input.1.b':'投手が1球投げるたびに押します。「ボール」を押してみましょう。',
+    'tour.input.1.b':'ピッチャーが1球投げるたびに押します。「ボール」を押してみましょう。',
     'tour.input.2.t':'ストライクは3つ',
     'tour.input.2.b':'見逃し・空振り・ファウルを分けて押します。どれか押してみましょう。',
     'tour.input.3.t':'打ったら「打った」',
@@ -919,25 +919,25 @@ const UI_STRINGS={
     'tour.input.4.t':'結果を選ぶ',
     'tour.input.4.b':'よく使う結果は下の大きいボタンです。「ゴロ」を押してみましょう。',
     'tour.input.5.t':'打球の方向',
-    'tour.input.5.b':'打球を捕った野手を押します。走者がいれば、行き先を確かめて記録します。',
+    'tour.input.5.b':'打球を捕った野手を押します。ランナーがいれば、行き先を確かめて記録します。',
     'tour.input.6.t':'間違えたら',
     'tour.input.6.b':'いま入れた記録がここに出ます。「直す」で訂正、「↩ 取り消し」で1つ前に戻せます。',
     'tour.input.7.t':'盗塁・進塁',
-    'tour.input.7.b':'走者を指で次の塁へ動かすか、「盗塁・進塁」で入れます。',
+    'tour.input.7.b':'ランナーを指で次の塁へ動かすか、「盗塁・進塁」で入れます。',
     'tour.input.8.t':'もっと簡単に',
     'tour.input.8.b':'「その他」から、打席の結果だけを入れる方法にも切りかえられます。',
     'tour.input.9.t':'入力は以上です',
     'tour.input.9.b':'このサンプル試合は、自由に入力して大丈夫です。',
     'tour.subs.t':'選手交代',
-    'tour.subs.d':'代打・代走・守備交代・投手交代の入れ方',
+    'tour.subs.d':'代打・代走・守備交代・ピッチャー交代の入れ方',
     'tour.subs.1.t':'選手交代はここから',
-    'tour.subs.1.b':'代打・代走・守備交代・投手交代は、記録画面の「選手交代」から入れます。',
+    'tour.subs.1.b':'代打・代走・守備交代・ピッチャー交代は、記録画面の「選手交代」から入れます。',
     'tour.subs.2.t':'交代するチーム',
     'tour.subs.2.b':'交代するチームを選びます。はじめは守っているチームが選ばれています。',
     'tour.subs.3.t':'名前と守備位置を書きかえる',
     'tour.subs.3.b':'代打・代走は、その打順の名前を新しい選手に書きかえます。守備位置を選ぶと、その位置にいた選手と入れかわります。',
-    'tour.subs.4.t':'投手交代',
-    'tour.subs.4.b':'控えの投手に代えるときは、投手の打順の名前を書きかえます。野手と入れかえるときは、その選手の守備位置を「投」にします。',
+    'tour.subs.4.t':'ピッチャー交代',
+    'tour.subs.4.b':'控えのピッチャーに代えるときは、ピッチャーの打順の名前を書きかえます。野手と入れかえるときは、その選手の守備位置を「投」にします。',
     'tour.subs.5.t':'交代を記録',
     'tour.subs.5.b':'まとめて入れたら「交代を記録」。経過に交代として残り、成績も交代の前と後で分かれます。',
     'tour.subs.6.t':'選手交代は以上です',
@@ -949,9 +949,9 @@ const UI_STRINGS={
     'tour.after.2.t':'LINE速報',
     'tour.after.2.b':'スコアと、自チームの得点の入ったプレーを、文が入った状態でLINEに送れます。試合中もいつでも使えます。',
     'tour.after.3.t':'成績を画像で送る',
-    'tour.after.3.b':'スコアと打撃・投手成績が1枚の画像になります。LINEなどで保護者に送れます。',
+    'tour.after.3.b':'スコアと打撃・ピッチャー成績が1枚の画像になります。LINEなどで保護者に送れます。',
     'tour.after.4.t':'試合をAIに相談',
-    'tour.after.4.b':'勝ち負けを分けた要因、先頭打者や四球からの失点、投手交代のタイミングを相談できます。',
+    'tour.after.4.b':'勝ち負けを分けた要因、先頭バッターや四球からの失点、ピッチャー交代のタイミングを相談できます。',
     'tour.after.5.t':'控えファイルを作る',
     'tour.after.5.b':'記録はスマホに自動で保存されています。ときどき控えファイルを作っておけば、スマホをなくしても戻せます。',
     'tour.after.6.t':'試合のあとは以上です',
@@ -1455,7 +1455,7 @@ function makeSample(done,o){o=o||{};
 }
 
 /* ---------- はじめての人向けの体験：8試合分のサンプルで、選手カルテとAI相談まで1分で ----------
-   1番・大西：5試合目から課題「追い込まれたらバットを短く持つ」に取り組む。安打はほぼ同じでも、
+   1番・大西：5試合目から課題「追い込まれたらバットを短く持つ」に取り組む。ヒットはほぼ同じでも、
    追い込まれてからの空振り・三振が減り、1打席で投げさせる球が増える（結果だけでは見えない「中身の伸び」）。 */
 const STORY={n:8,from:4,seed:STORY_SEED,goal:ut('sample.goal'),
   opp:[1,2,1,3,2,1,3,2].map(k=>ut('sample.opp'+k))};
@@ -1935,7 +1935,7 @@ function viewHome(){
   h+='<p class="foot">'+(ui.local?ut('home.footLocal'):ut('home.footShared'))+'</p>';
   return h;
 }
-// LINE速報：自チームの情報を中心に（スコア・回・自チームの得点の入ったプレー・自チームの直前の打席／投手の球数）
+// LINE速報：自チームの情報を中心に（スコア・回・自チームの得点の入ったプレー・自チームの直前の打席／ピッチャーの球数）
 // 自チーム：名簿をつないだ側。わからないときは両チームを同じように扱う
 function ownSideOf(g){const rt=g.rt||[];if(rt[0]&&!rt[1])return 0;if(rt[1]&&!rt[0])return 1;
   let on='';try{on=ownName(prefs().team);}catch(e){}const T=g.teams||[];if(on){if(T[0]===on&&T[1]!==on)return 0;if(T[1]===on&&T[0]!==on)return 1;}return null;}
@@ -2009,7 +2009,7 @@ function scoreTab(g,S){
   const Q=quickMode(g),midCount=S.b+S.s>0;
   h+='<section class="status"><div class="inn">'+(S.ended?ET.ended:ET.inning(S.inn,bt))+'</div>'+
     '<div class="bso" aria-label="'+(Q&&!midCount?'':ut('rec.bsoLabel',{b:S.b,s:S.s}))+ut('rec.outsLabel',{o:S.outs})+'">'+(Q&&!midCount?'':'<span class="g"><b>B</b>'+lamps('b',S.b,3)+'</span><span class="g"><b>S</b>'+lamps('s',S.s,2)+'</span>')+'<span class="g"><b>O</b>'+lamps('o',S.outs,2)+'</span></div>';
-  // 投球数の上限：近づいたら残りの球数、超えたら超えた球数を出す（その試合の、いまの投手の球数）
+  // 投球数の上限：近づいたら残りの球数、超えたら超えた球数を出す（その試合の、いまのピッチャーの球数）
   const lim=+g.plim||0,rest=lim-S.np;
   const pw=Q||!lim?'':rest<=0?'<span class="plw over" role="status">'+(rest<0?ut('rec.limitOver',{lim,over:ut('rec.limitOverBy',{n:-rest})}):ut('rec.limitReached',{lim}))+'</span>':rest<=10?'<span class="plw near" role="status">'+ut('rec.limitNear',{n:rest})+'</span>':'';
   const npb=Q?'':'<button class="npbtn" data-act="plim" aria-label="'+ut('rec.pitchesLabel',{n:S.np})+'"><b>'+S.np+'</b>'+ut('rec.pitchesUnit')+'<small class="ni">'+ut('rec.pitchesInning',{n:S.npInn,lim:lim&&rest>10?ut('rec.pitchesLimit',{lim}):''})+'</small>'+pw+(lim?'':'<span class="plset">'+ut('rec.limitSet')+'</span>')+'</button>';
@@ -2058,14 +2058,14 @@ function scoreTab(g,S){
 function kdOk(S){return !S.bases[1]||S.outs===2;}
 // 訂正の画面で、振り逃げが選べない・成り立たないときの説明（P＝その記録の直前の場面）
 function kdEditBad(d){return !!d&&d.e.t==='pa'&&d.e.k==='KD'&&!kdOk(d.pre);}
-// 犠打は0・1アウトで走者がいるときだけ（規則9.08(a)）。先の走者がアウトで打者が出塁したら犠打ではなく野選（9.08(c)）。全員セーフの犠打（9.08(b)）は残す
+// 犠打は0・1アウトでランナーがいるときだけ（規則9.08(a)）。先のランナーがアウトでバッターが出塁したら犠打ではなく野選（9.08(c)）。全員セーフの犠打（9.08(b)）は残す
 function sacOk(P){return P.outs<2&&[1,2,3].some(k=>P.bases[k]);}
-// 犠打として残せるのは、走者がだれもアウトにならず、1人以上進んだ形（打者アウト、または全員セーフ）だけ
+// 犠打として残せるのは、ランナーがだれもアウトにならず、1人以上進んだ形（バッターアウト、または全員セーフ）だけ
 function sacEditWhy(d){if(!d||d.e.t!=='bip'||d.e.res!=='SAC')return '';const P=d.pre,e=d.e;if(!sacOk(P))return 'edit.sacBad';
   const on=[1,2,3].filter(k=>P.bases[k]),to=k=>e.r&&e.r[k]!=null?e.r[k]:k;
   if(on.some(k=>to(k)===0))return (e.b|0)>=1?'edit.sacLead':'edit.sacDP';
   return on.some(k=>to(k)>k)?'':'edit.sacNone';}
-// 犠牲フライは0・1アウトで三塁に走者がいるときだけ。打者がアウトで、三塁走者が生還した形だけを残す（規則9.08(d)）
+// 犠牲フライは0・1アウトで三塁にランナーがいるときだけ。バッターがアウトで、三塁ランナーが生還した形だけを残す（規則9.08(d)）
 function sfOk(P){return P.outs<2&&!!P.bases[3];}
 function sfEditWhy(d){if(!d||d.e.t!=='bip'||d.e.res!=='SF')return '';if(!sfOk(d.pre))return 'edit.sfBad';
   return (d.e.b|0)===0&&d.e.r&&d.e.r[3]===4?'':'edit.sfShape';}
@@ -2160,7 +2160,7 @@ function fitAll(){document.querySelectorAll('.pwfit').forEach(f=>{const p=f.firs
 window.addEventListener('resize',fitAll);
 const f3=(n,d)=>d?(n/d).toFixed(3).replace(/^0\./,'.'):'-';
 // NPB's column order (打席・二塁打・三塁打・本塁打・塁打・盗塁・盗塁刺・犠打・犠飛・四球・死球・併殺打・長打率・出塁率),
-// leaving out what the chart above already shows (打数・得点・安打・打点・三振・打率). 盗塁成功率・得点圏打率 are TapScore extras.
+// leaving out what the chart above already shows (打数・得点・ヒット・打点・三振・打率). 盗塁成功率・得点圏打率 are TapScore extras.
 const XTH=ET.extraHead;
 function extraRow(label,r,cls){
   const od=r.ab+r.bb+r.hbp+r.sf,try2=r.sb+r.cs;
@@ -2752,7 +2752,7 @@ function renderSheet(){
   s.innerHTML=h+'</div>';s.hidden=false;
   const f=s.querySelector('input,button');if(f&&ui.sheet==='new')f.focus();
 }
-// 走者の行き先のボタンの文字（0＝アウト、4＝生還、ほかは塁）
+// ランナーの行き先のボタンの文字（0＝アウト、4＝生還、ほかは塁）
 function runTo(v){return v===0?ut('run.out'):v===4?ut('run.home'):ut('run.to',{base:v});}
 const PITCHCOUNT_LINK='<a href="'+esc(LANG_ENTRY.pitchcount||'https://yatti3g-byte.github.io/PitchCount/')+'" target="_blank" rel="noopener">PitchCount</a>';
 function runOpts(S,from){const o=[];let k=from+1;for(;k<=3;k++){if(S.bases[k])break;o.push(k);}if(k>3)o.push(4);o.push(0);return o;}
@@ -2762,17 +2762,17 @@ function openRun(from,to){
   const S=ui.S;if(!canInput())return;const occ=[1,2,3].filter(k=>S.bases[k]);if(!occ.length)return;
   if(!from||!S.bases[from])from=occ[occ.length-1];
   ui.rs={from,to:to==null?-1:to,k:'SB'};
-  // ドラッグした先へ進めないとき（前の塁に走者がいる）は、別の塁やアウトに置きかえず、未選択にして理由を出す
+  // ドラッグした先へ進めないとき（前の塁にランナーがいる）は、別の塁やアウトに置きかえず、未選択にして理由を出す
   if(to!=null&&!runOpts(S,from).includes(to)){const blk=[1,2,3].find(k=>k>from&&k<to&&S.bases[k]);ui.rs.to=-1;
     ui.rs.why=ut('run.cannot',{to:to>=4?ut('run.cannotHome'):ut('run.cannotBase',{n:to}),blocked:blk?ut('run.blocked',{n:blk}):''});}
   fixRs();openSheet('run');
 }
-// 走者の行き先が場面によって変わりやすいときだけ確認する（それ以外は標準の進塁で確定し、「直す」で訂正できる）
+// ランナーの行き先が場面によって変わりやすいときだけ確認する（それ以外は標準の進塁で確定し、「直す」で訂正できる）
 function askRunners(res,B,outs){
   const b1=!!B[1],b23=!!(B[2]||B[3]);
   if(res==='E')return true;
   if(!b1&&!b23)return false;
-  if(res==='1B'||res==='2B')return true;              // ヒットでは走者が2つ以上進むことがある
+  if(res==='1B'||res==='2B')return true;              // ヒットではランナーが2つ以上進むことがある
   if(res==='GO'||res==='FC'||res==='DP')return b23;
   if((res==='FO'||res==='LO')&&outs<2)return b23;     // タッチアップ（生還なら犠牲フライ）
   return false;
@@ -2780,15 +2780,15 @@ function askRunners(res,B,outs){
 function pendLabel(p){return p.dp?({DP:ut('pend.DP'),LO:ut('pend.LO'),FO:ut('pend.FO')}[p.res]||ut('pend.dp')):RES[p.res].l;}
 function afterPlace(){
   const S=ui.S,d=defaults(ui.pend.res,S.bases);ui.pend.b=d.b;ui.pend.r=d.r;ui.mode='idle';
-  // ライナー・フライの併殺：戻れなかった走者をアウトにする（走者が2人以上なら確認画面で選び直せる）
+  // ライナー・フライのゲッツー：戻れなかったランナーをアウトにする（ランナーが2人以上なら確認画面で選び直せる）
   if(ui.pend.dp&&ui.pend.res!=='DP'){const occ=[1,2,3].filter(k=>S.bases[k]);if(occ.length)ui.pend.r[occ[occ.length-1]]=0;
     if(occ.length>1){render();openSheet('adv');}else commitBip();return;}
   if(askRunners(ui.pend.res,S.bases,S.outs)){render();openSheet('adv');}else commitBip();
 }
 function commitBip(){
   const p=ui.pend;if(!p)return;
-  // フライ・ライナーで三塁走者がタッチアップして生還したら犠牲フライにする（規則9.08(d)）。
-  // 自動で変えるのは、外野手（7〜9）を選んだときだけ。内野手や、野手を選んでいないときは、走者の確認で「犠牲フライにする」を選んだときだけ
+  // フライ・ライナーで三塁ランナーがタッチアップして生還したら犠牲フライにする（規則9.08(d)）。
+  // 自動で変えるのは、外野手（7〜9）を選んだときだけ。内野手や、野手を選んでいないときは、ランナーの確認で「犠牲フライにする」を選んだときだけ
   if((p.res==='FO'||p.res==='LO')&&p.b===0&&p.r&&p.r[3]===4&&ui.S.outs<2&&((p.f>=7&&p.f<=9)||p.sf===true))p.res='SF';
   const e={t:'bip',res:p.res,b:p.b};if(p.q)e.q=1;
   if(p.f)e.f=p.f;if(p.x!=null){e.x=Math.round(p.x);e.y=Math.round(p.y);}
@@ -3141,11 +3141,11 @@ const TRP=[
   {k:'b3',l:ut('tr.b3'),f:'pct',num:g=>g.b3,den:g=>g.fn,unit:ut('tr.uBf'),n:g=>g.fn,d:ut('tr.b3D'),low:true,pitch:true}];
 // 経過の文から打席の種類を見分ける正規表現（言葉の表 ET.kindText から作る）
 const KIND_RE=Object.fromEntries(Object.entries(ET.kindText).map(([k,v])=>[k,new RegExp(v)]));
-// 打席の種類。安打・失策・野選は、文ではなく記録のコード（hit・res）で見分ける
-// （失策の文は「〜のエラーで出塁」、外野への単打は「〜前ヒット」で、「失策」「安打」の字を含まないため）
+// 打席の種類。ヒット・エラー・野選は、文ではなく記録のコード（hit・res）で見分ける
+// （エラーの文は「〜のエラーで出塁」、外野への単打は「〜前ヒット」で、「エラー」「ヒット」の字を含まないため）
 const isROE=a=>a.res==='E'||a.res==='FC';
 const paKindOf=a=>KIND_RE.k.test(a.text)?'K':a.hit?'H':KIND_RE.bb.test(a.text)?'BB':KIND_RE.sac.test(a.text)?'SAC':isROE(a)?'ROE':'OUT';
-// 出塁（安打・四死球・失策）。野選は入れない
+// 出塁（ヒット・四死球・エラー）。野選は入れない
 const reached=a=>!!a.hit||KIND_RE.bb.test(a.text)||a.res==='E';
 const fmtV=(v,f)=>!isFinite(v)?'-':f==='pct'?Math.round(v*100)+'%':f==='n1'?v.toFixed(1):v.toFixed(3).replace(/^0/,'');
 function batSeries(pid){const by=new Map();
@@ -3224,7 +3224,7 @@ function playerSplits(pid){const f=findPlayer(pid);if(!f)return null;const A=pla
     o[ut('cq.sp.ppa')]=+(P.reduce((x,a)=>x+a.pitches,0)/P.length).toFixed(1);}
   // 課題の前後は「課題の履歴と、その期間の打撃」に、過程の数字といっしょに出す（ここでは重ねない）
   return o;}
-// 投手として：試合ごとの成績と、対戦した打者の場面（その投手が投げた打席）
+// ピッチャーとして：試合ごとの成績と、対戦したバッターの場面（そのピッチャーが投げた打席）
 function pitcherData(pid){const games_=[],faced=[];
   Object.keys(games).forEach(id=>{const LL=gameLines(id);if(!LL)return;LL.filter(sqOK).forEach(L=>{
     const p=L.pit.filter(x=>x.pid===pid);if(!p.length)return;const names=new Set(p.map(x=>x.name)),pi=L.pitIn.filter(x=>x.pid===pid);
@@ -3281,7 +3281,7 @@ function crossTabs(list){const L=[],P=list.filter(a=>a.pitched);
     if(tb+tc)L.push(ut('cq.x.takes',{n:tb+tc,c:tc,pct:Math.round(tc/(tb+tc)*100),fc,p:P.length}));
     const KK=P.filter(a=>a.kind==='K'),kl=KK.filter(a=>/C$/.test(a.seq)).length,ks=KK.filter(a=>/S$/.test(a.seq)).length;
     if(KK.length)L.push(ut('cq.x.ks',{n:KK.length,kl,ks,other:KK.length-kl-ks?ut('cq.x.ksOther',{n:KK.length-kl-ks}):''}));}
-  // アウトカウント・先頭打者・同じ投手との対戦回数・三塁走者
+  // アウトカウント・先頭バッター・同じピッチャーとの対戦回数・三塁ランナー
   [ut('cq.x.outs0'),ut('cq.x.outs1'),ut('cq.x.outs2')].forEach((x,i)=>sl(ut('cq.x.outs',{x}),list.filter(a=>a.outs===i)));
   sl(ut('cq.x.lead'),list.filter(a=>a.lead));
   sl(ut('cq.x.tto1'),list.filter(a=>a.tto===1));sl(ut('cq.x.tto2'),list.filter(a=>a.tto>=2));
@@ -3317,7 +3317,7 @@ function consultText(pid,o){
   L.push(...consultRules(ut('cq.where')));
   // 成長を見る質問では、時期の一致を原因と決めつけない・結果だけで伸び悩みとしない・比べられないものははっきり書く
   L.push(ut('cq.growRule1'),ut('cq.growRule2'));
-  // 投手の質問は体に関わる相談なので、痛み・違和感のある選手は投げさせない前提にする（§7）
+  // ピッチャーの質問は体に関わる相談なので、痛み・違和感のある選手は投げさせない前提にする（§7）
   if(o.q==='pitch')L.push(ut('cq.armRule'));
   L.push('',ut('cq.hAsk'),q,...feelLine(o));
   if(o.q!=='free'&&c.how)L.push('',ut('cq.hHow'),...c.how);
@@ -3375,7 +3375,7 @@ function consultBox(scope,key,qs,build,intro,note,ph){
   const shown=o.edited!=null?o.edited:txt;
   let h='<section class="consult"><h2>'+ut('cq.box',{who:{player:ut('cq.boxPlayer'),game:ut('cq.boxGame'),team:ut('cq.boxTeam')}[scope]||''})+'</h2>'+
     '<div class="chips">'+qs.map(x=>'<button class="chip'+(o.q===x.k?' on':'')+'" data-act="cq" data-v="'+x.k+'" aria-pressed="'+(o.q===x.k)+'">'+esc(x.l)+'</button>').join('')+'</div>';
-  // 投手の質問（体に関わる相談）には、§7 の注意を出す
+  // ピッチャーの質問（体に関わる相談）には、§7 の注意を出す
   if(scope==='player'&&o.q==='pitch')h+='<p class="cqwarn" role="note">'+ut('cq.armWarn')+'</p>';
   if(o.q==='free')h+='<label class="fld" for="cq-free"><span>'+ut('cq.freeLabel')+'</span><textarea id="cq-free" rows="3" maxlength="300" placeholder="'+esc(ph||'')+'">'+esc(o.free)+'</textarea></label>';
   h+='<input id="cq-feel" class="cqin" maxlength="80" aria-label="'+ut('cq.feelLabel')+'" placeholder="'+ut('cq.feelPh')+'" value="'+esc(o.feel||'')+'">';
@@ -3428,12 +3428,12 @@ function runStructure(S,t,al){const f=1-t,L=[],P=[...S.pst[f].values()],r=P.redu
   const sc=S.log.filter(e=>e.half===t&&e.runs>0);if(sc.length)L.push(ut('cq.rs.scored',{list:sc.map(e=>ut('cq.rs.scoredItem',{inn:ET.inning(e.inn,e.half),play:e.k==='pa'?ut('cq.orderN',{n:e.i+1})+' '+e.text:al.text(e.text),n:e.runs})).join(ut('cq.rs.sep'))}));
   const rs=pas.filter(e=>/[23]/.test(e.on||''));if(rs.length){const k=rs.map(paKind),ab=k.filter(x=>x!=='BB'&&x!=='SAC').length;
     L.push(ut('cq.rs.risp',{pa:rs.length,ab,h:k.filter(x=>x==='H').length,k:k.filter(x=>x==='K').length,bb:k.filter(x=>x==='BB').length,rbi:rs.reduce((a,e)=>a+(e.rbi|0),0)}));}
-  // 先頭打者の出塁と、その回の得点（ベンチの定番の見方）
+  // 先頭バッターの出塁と、その回の得点（ベンチの定番の見方）
   const inns=[...new Set(pas.map(e=>e.inn))],runIn=i=>S.log.filter(e=>e.half===t&&e.inn===i).reduce((a,e)=>a+(e.runs|0),0),reach=e=>['H','BB'].indexOf(paKind(e))>=0||e.res==='E'||e.res==='FC';
   if(inns.length){const on1=inns.filter(i=>reach(pas.find(e=>e.inn===i))),off1=inns.filter(i=>!on1.includes(i)),sc_=x=>x.filter(i=>runIn(i)>0).length,pt=x=>x.reduce((a,i)=>a+runIn(i),0);
     L.push(ut('cq.rs.lead',{on:on1.length,onS:sc_(on1),onR:pt(on1),off:off1.length,offS:sc_(off1),offR:pt(off1)}));}
   const two=S.log.filter(e=>e.half===t&&(e.o|0)===2).reduce((a,e)=>a+(e.runs|0),0);if(S.R[t])L.push(ut('cq.rs.two',{n:two,all:S.R[t]}));
-  // 投げた側（この攻撃の相手投手）の制球：初球ストライク・ストライク率・3ボールまでいった打者
+  // 投げた側（この攻撃の相手ピッチャー）の制球：初球ストライク・ストライク率・3ボールまでいったバッター
   const byP={};pas.forEach(e=>{const sq=(e.seq||[]).join('');if(!sq||!e.pit)return;const x=byP[e.pit]||(byP[e.pit]={n:0,fs:0,st:0,np:0,b3:0});const k=paCount(sq);
     x.n++;if(/[CSFX]/.test(sq[0]))x.fs++;x.st+=(sq.match(/[CSFX]/g)||[]).length;x.np+=sq.length;if(k.b>=3||KIND_RE.walk.test(e.text))x.b3++;});
   const pk=Object.keys(byP);if(pk.length)L.push(ut('cq.rs.ctl',{list:pk.map(n=>{const x=byP[n];return ut('cq.rs.ctlItem',{name:al.text(n),n:x.n,fs:x.fs,pct:Math.round(x.st/x.np*100),b3:x.b3});}).join(ut('cq.rs.sep'))}));
@@ -3503,7 +3503,7 @@ function teamConsultText(teamId,o){
   // チームの打席（場面別）
   const A=[];TL.forEach(x=>{const seenI={},tt={};x.pas.forEach(a=>{const k=paCount(a.seq),lead=!seenI[a.inn];seenI[a.inn]=1;const kk=a.pit+'|'+a.pid;tt[kk]=(tt[kk]||0)+1;A.push({gid:x.id,date:x.date,win:x.win,inn:a.inn,runners:RUNNERS[a.on]||a.on,risp:/[23]/.test(a.on),seq:a.seq,pitched:x.hasPitch&&a.seq.length>0,two:k.two,first:k.first,pitches:k.n,outs:a.o,on:a.on,lead,tto:a.pit?tt[kk]:0,sf:a.res==='SF',
     kind:paKindOf(a),rbi:a.rbi,xbh:['2B','3B','HR'].indexOf(a.res)>=0,res:a.res,f:a.f,b:k.b,s:k.s});});});
-  // 先頭打者が出塁した回と、しなかった回の得点（全試合）
+  // 先頭バッターが出塁した回と、しなかった回の得点（全試合）
   let lo=[0,0,0],lf=[0,0,0];TL.forEach(x=>{const seen={};x.pas.forEach(a=>{if(seen[a.inn])return;seen[a.inn]=1;const r=(x.lineFor||[])[a.inn-1]|0,on=a.hit||KIND_RE.bb.test(a.text)||isROE(a),v=on?lo:lf;v[0]++;if(r>0)v[1]++;v[2]+=r;});});
   const P=A.filter(a=>a.pitched),sl=(lab,list)=>{const v=splitLine(list);if(v[SPL.pa])L.push(ut('cq.x.line',{label:lab,list:Object.keys(v).map(k=>k+(v[k]==null?'-':v[k])).join(' ')}));};
   L.push('',ut('cq.t.hBat'));
@@ -3517,7 +3517,7 @@ function teamConsultText(teamId,o){
   L.push('',ut('cq.t.hPlayers'),ut('cq.t.playersHead'));
   Object.values(by).map(v=>({v,s:sumBat(v.rows)})).sort((a,b)=>b.s.pa-a.s.pa).forEach(({v,s})=>{const f=v.pid&&findPlayer(v.pid);
     L.push([al(f?f.p.name:v.name,true)+(f?'':ut('cq.t.offRoster')),s.pa,s.ab,s.h,s.d2+s.d3+s.hr,r3(s.avg),r3(s.obp),r3(s.ops),s.k,s.bb+s.hbp,s.sb,s.rbi,ut('cq.orderN',{n:Object.keys(v.orders).sort((a,b)=>v.orders[b]-v.orders[a])[0]})].join(' | '));});
-  // 投手ごと
+  // ピッチャーごと
   const pb={};TL.forEach(x=>x.pit.forEach(p=>{const k=p.pid||('n:'+p.name);(pb[k]=pb[k]||{name:p.name,pid:p.pid,rows:[]}).rows.push(Object.assign({inn:x.inn},p));}));
   if(Object.keys(pb).length){L.push('',ut('cq.t.hPit'),ut('cq.t.pitHead'));
     Object.values(pb).map(v=>({v,q:sumPit(v.rows)})).sort((a,b)=>b.q.outs-a.q.outs).forEach(({v,q})=>{const f=v.pid&&findPlayer(v.pid);
