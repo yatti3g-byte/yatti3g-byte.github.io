@@ -112,6 +112,8 @@
       const filterSheetEl = document.getElementById("filterSheet");
       const filterGridEl = document.getElementById("filterGrid");
       const posSheetEl = document.getElementById("posSheet");
+      const basicsBarBtnEl = document.getElementById("basicsBarBtn");
+      const basicsSheetEl = document.getElementById("basicsSheet");
 
       const modalBackdropEl = document.getElementById("modalBackdrop");
       const closeModalBtnEl = document.getElementById("closeModalBtn");
@@ -621,7 +623,7 @@
 
       function closeSheets(restoreFocus) {
         let was = false;
-        [filterSheetEl, posSheetEl].forEach(function (el) {
+        [filterSheetEl, posSheetEl, basicsSheetEl].forEach(function (el) {
           if (el.classList.contains("open")) was = true;
           el.classList.remove("open");
         });
@@ -789,6 +791,9 @@
       posBarBtnEl.addEventListener("click", function () {
         openSheet(posSheetEl, posBarBtnEl);
       });
+      basicsBarBtnEl.addEventListener("click", function () {
+        openSheet(basicsSheetEl, basicsBarBtnEl);
+      });
       filterGridEl.addEventListener("click", function (e) {
         const b = e.target.closest("[data-cat]");
         if (!b) return;
@@ -797,7 +802,7 @@
         closeSheets();
         window.scrollTo(0, 0);
       });
-      [filterSheetEl, posSheetEl].forEach(function (el) {
+      [filterSheetEl, posSheetEl, basicsSheetEl].forEach(function (el) {
         el.addEventListener("click", function (e) {
           if (e.target.closest("[data-close-sheet]")) closeSheets();
         });
@@ -805,7 +810,7 @@
 
       // 閉じ方（戻る・Esc・外側）は shared/popup.v1.js
       if (window.DTPopup) {
-        [[modalBackdropEl, closeModal], [filterSheetEl, closeSheets], [posSheetEl, closeSheets]].forEach(function (x) {
+        [[modalBackdropEl, closeModal], [filterSheetEl, closeSheets], [posSheetEl, closeSheets], [basicsSheetEl, closeSheets]].forEach(function (x) {
           DTPopup.watch(x[0], { isOpen: function () { return x[0].classList.contains("open"); }, close: function () { x[1](); } });
         });
       }

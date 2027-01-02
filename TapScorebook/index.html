@@ -35,6 +35,7 @@
         <ul>
           <li>カードのプレー名の右にある小さな文字が、スコアブックに書く記号です（例：E6＝ショートのエラー）。カードを押すと、何が起きたか・具体例・記号・書く場所（図）の順に出ます。説明がいらないときは「くわしく」を閉じると、記号と書く場所だけになります（次に開いたときも覚えています）。</li>
           <li>記号の数字は守備番号です（1 ピッチャー〜9 ライト）。下の「守備番号」を押すと、位置の図が出ます。</li>
+          <li>1マスのどこに何を書くか、1球ごとの印、選手欄、検算は、下の「書き方」にまとめています。</li>
         </ul>
       </div>
     </details>
@@ -62,7 +63,7 @@
 
     <div class="result-meta">
       <div class="result-left">
-        <span id="resultCount">36件</span>
+        <span id="resultCount">38件</span>
         <button type="button" class="filter-clear" id="filterClearBtn" hidden>✕ 絞り込みを解除</button>
       </div>
       <span class="style-label">記号：早稲田式</span>
@@ -162,10 +163,11 @@
 
   <div id="toast" role="alert" hidden><span id="toastText"></span><button type="button" class="toast-close" id="toastClose" aria-label="知らせを閉じる">✕</button></div>
 
-  <nav class="bottom-bar" aria-label="絞り込みと守備番号">
+  <nav class="bottom-bar" aria-label="絞り込み・守備番号・書き方の基本">
     <div class="bottom-bar-inner">
       <button type="button" class="bar-btn" id="filterBarBtn" aria-haspopup="dialog">絞り込み<small id="filterBarLabel">すべて</small></button>
       <button type="button" class="bar-btn" id="posBarBtn" aria-haspopup="dialog">守備番号<small>1〜9の位置</small></button>
+      <button type="button" class="bar-btn" id="basicsBarBtn" aria-haspopup="dialog">書き方<small>1マス・投球欄</small></button>
     </div>
   </nav>
 
@@ -176,6 +178,63 @@
         <button type="button" class="close-btn" data-close-sheet aria-label="絞り込みを閉じる">✕</button>
       </div>
       <div class="filter-grid" id="filterGrid"></div>
+    </div>
+  </div>
+
+  <div class="sheet-backdrop" id="basicsSheet">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="basicsSheetTitle">
+      <div class="sheet-head">
+        <h2 id="basicsSheetTitle">書き方の基本（1マス・投球欄・選手欄・検算）</h2>
+        <button type="button" class="close-btn" data-close-sheet aria-label="書き方の基本を閉じる">✕</button>
+      </div>
+<div class="guide">
+  <p class="guide-note"><b>使うスコアブックに凡例（記号の説明）があれば、それを優先してください。</b>ここでは、少年野球で広く使われる早稲田式の一例を紹介します。</p>
+  <h3>1マスの見方</h3>
+  <svg class="box-svg" viewBox="0 0 300 170" role="img" aria-label="スコアブックの1マスの図。左の細い欄が投球欄。マスの中のひし形の右下が一塁まで（打席の結果）、右上が二塁、左上が三塁、左下がホーム。中央にアウト数や得点の印を書く。">
+    <rect x="8" y="8" width="34" height="154" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <text x="25" y="30" text-anchor="middle" font-size="13" fill="currentColor">○</text>
+    <text x="25" y="50" text-anchor="middle" font-size="13" fill="currentColor">●</text>
+    <text x="25" y="70" text-anchor="middle" font-size="13" fill="currentColor">×</text>
+    <text x="25" y="90" text-anchor="middle" font-size="13" fill="currentColor">△</text>
+    <text x="25" y="154" text-anchor="middle" font-size="10" fill="currentColor">投球</text>
+    <rect x="50" y="8" width="154" height="154" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <polygon points="127,22 190,85 127,148 64,85" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="127" y="90" text-anchor="middle" font-size="12" fill="currentColor">中央</text>
+    <text x="172" y="142" text-anchor="middle" font-size="11" fill="currentColor">右下</text>
+    <text x="172" y="34" text-anchor="middle" font-size="11" fill="currentColor">右上</text>
+    <text x="82" y="34" text-anchor="middle" font-size="11" fill="currentColor">左上</text>
+    <text x="82" y="142" text-anchor="middle" font-size="11" fill="currentColor">左下</text>
+    <text x="212" y="30" font-size="11" fill="currentColor">右上：二塁まで</text>
+    <text x="212" y="62" font-size="11" fill="currentColor">左上：三塁まで</text>
+    <text x="212" y="94" font-size="11" fill="currentColor">左下：ホーム</text>
+    <text x="212" y="126" font-size="11" fill="currentColor">右下：一塁まで</text>
+    <text x="212" y="140" font-size="10" fill="currentColor">（打席の結果）</text>
+  </svg>
+  <ul>
+    <li><b>左の細い欄</b>：1球ごとの印を、上から順に書きます（投球欄）。</li>
+    <li><b>右下</b>：ホームから一塁までの区画です。ヒット・アウト・フォアボールなど、打席の結果を書きます。</li>
+    <li><b>右上・左上・左下</b>：二塁・三塁・ホームまでの区画です。ランナーとして進んだときに、進んだ理由（次のバッターの打順番号など）を書きます。</li>
+    <li><b>中央</b>：アウトになったら何アウト目か（Ⅰ・Ⅱ・Ⅲ）、ホームにかえったら得点の印を書きます。</li>
+  </ul>
+  <h3>投球欄（1球ごとの印）</h3>
+  <ul>
+    <li>見逃しのストライク：<b>○</b></li>
+    <li>空振りのストライク：<b>×</b></li>
+    <li>ボール：<b>●</b></li>
+    <li>ファウル：<b>△</b></li>
+  </ul>
+  <p>例：ボール・見逃し・空振り・ボール・ファウル なら、上から「● ○ × ● △」です。こう書くチームも：ボールを「―」、ファウルを「―」や「V」、ストライクをすべて「○」。打った球（最後の1球）に印を付けるチームもあります。</p>
+  <h3>選手欄</h3>
+  <ul>
+    <li>打順の行に、選手の名前・背番号・守備位置（守備番号。ピッチャーは1）を書きます。</li>
+    <li>選手が交代したら、同じ打順の行の下の段に、新しい選手の名前と、代打（PH）・代走（PR）・守備位置を書きます。何回から出たかを書き添えると、あとで分かりやすくなります。</li>
+  </ul>
+  <h3>検算（書きもれがないか確かめる）</h3>
+  <ul>
+    <li><b>回ごと</b>：3アウトで終わった回は、「その回に打席に立ったバッターの数 ＝ 3（アウト）＋ 残塁 ＋ 得点」になります。合わないときは、どこかのマスが書きもれています。</li>
+    <li><b>試合のあと</b>：チームの「打数＋フォアボール・デッドボール＋犠打＋犠飛＋妨害で一塁へ進んだ数」は、「得点＋残塁＋相手チームの刺殺（アウトにした数）」と同じになります（公認野球規則 9.03(c)）。</li>
+  </ul>
+</div>
     </div>
   </div>
 
@@ -222,7 +281,7 @@
   <script src="app.js"></script>
   <div class="dugout-footer">
     <p>※表示設定・お気に入りはこの端末のブラウザに保存し、外部のサーバーへは送りません。保存できなかったときは、画面でお知らせします。</p>
-    <div id="dt-series" data-version="2.5" data-updated="2027-01-02"></div>
+    <div id="dt-series" data-version="2.6" data-updated="2027-01-02"></div>
   </div>
 <script src="/shared/series.js" defer></script>
 </body>
