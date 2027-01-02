@@ -24,7 +24,8 @@ const PUBLISHED = ["fly-out", "ground-out", "single-hit", "double-hit", "triple-
   "dropped-third-strike", "walk-hbp", "runner-advance", "stolen-base", "wp-vs-pb", "sacrifice-bunt", "sacrifice-fly",
   "double-play", "runner-out-on-base", "force-tag-out", "position-swap", "pinch-hitter", "pitcher-change",
   "rundown-out",
-  "infield-fly", "batting-interference", "squeeze", "balk", "intentional-walk", "obstruction", "runner-interference", "pinch-runner"];
+  "infield-fly", "batting-interference", "squeeze", "balk", "intentional-walk", "obstruction", "runner-interference", "pinch-runner",
+  "intentional-drop", "ground-rule-double"];
 const CATEGORIES = ["basic", "batted", "strikeout", "runner", "sub"];
 
 test("公開したプレーの id が消えていない・重なっていない", () => {
