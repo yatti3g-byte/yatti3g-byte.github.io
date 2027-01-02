@@ -542,6 +542,114 @@
                 buddyVoice: '「駆け抜け！」「回れ！」'
               }
             }
+          },
+          catch_ball_basics: {
+            name: 'キャッチボールの基本（握り・ステップ・胸へ投げる）',
+            skillFocus: '縫い目に指をかけた握りと、足を踏み出して相手の胸へ投げること',
+            steps: {
+              1: {
+                label: '段階1 基本：近い距離で、縫い目に指をかけて胸へ',
+                coachFocus: '10mほどの近い距離で、縫い目に人差し指と中指をかけて握り、相手の胸へ投げる。1人20球までにし、肩やひじが痛い子は投げない',
+                coachNg: '握りを見ずに投げる／手だけで投げて、胸から大きくそれる',
+                buddyWatch: 'ペアの子は「胸に来たか」を見て、胸に来たら「ナイス！」と言う',
+                buddyVoice: '「胸に来た！」「握りOK！」'
+              },
+              2: {
+                label: '段階2 テンポ：捕ったら足を踏み出して、すぐ投げる',
+                coachFocus: '捕ったらグラブから手へすぐ持ちかえ、投げる方向へ足を踏み出して投げる。距離は少しずつ広げるが、全力では投げない（1人20球まで）',
+                coachNg: '足を止めたまま、腕だけで投げる',
+                buddyWatch: '待っている子は「投げる方へ足を踏み出したか」を見る',
+                buddyVoice: '「ステップ！」「持ちかえ早い！」'
+              },
+              3: {
+                label: '段階3 実戦形式：相手が動いた先へ投げる',
+                coachFocus: '捕る子が左右に2〜3歩動き、投げる子は動いた先の胸へ投げる。投げる量は1人20球まで。終わったら肩を回してクールダウン',
+                coachNg: '相手が動いても、元の場所へ投げる',
+                buddyWatch: '捕る子が「ここ！」と手を上げ、投げる子に場所を知らせる',
+                buddyVoice: '「ここ！」「ナイス送球！」'
+              }
+            }
+          },
+          cover_backup: {
+            name: 'カバーとバックアップ（打球ごとに、だれがどこへ）',
+            skillFocus: 'ボールに関係ない人も、打球が飛んだらすぐに自分の行き先へ走ること',
+            steps: {
+              1: {
+                label: '段階1 基本：打球を言ったら、全員が行き先へ走る',
+                coachFocus: 'コーチが「ショートゴロ」「レフト前」などと打球を言い、ボールは使わずに全員が自分の行き先（ベースに入る・うしろへ回る）へ走る',
+                coachNg: 'ボールに関係ないと思って、その場で止まる',
+                buddyWatch: 'ペアの子は「打球を言ったらすぐ動いたか」を見る',
+                buddyVoice: '「ベース入った！」「うしろ回った！」'
+              },
+              2: {
+                label: '段階2 テンポ：ボールを使って、送球のうしろへ回る',
+                coachFocus: 'ノックの打球を捕って送球し、送球先のうしろ（一塁ならライト、ホームならピッチャー）へ回る人が、送球より早く着く',
+                coachNg: '送球がそれてから走り出す',
+                buddyWatch: '待っている子は「送球より先に、うしろに着いたか」を見る',
+                buddyVoice: '「先に着いた！」「バックアップOK！」'
+              },
+              3: {
+                label: '段階3 実戦形式：ランナーありで、どこへ行くか声を出す',
+                coachFocus: '【高学年向け】ランナーを置いてノックし、全員が「ベース！」「カバー！」「うしろ！」と行き先を声に出して走る',
+                coachNg: '声を出さずに、二人が同じ所へ行く',
+                buddyWatch: '待っている子が行き先を紙に書いた打球カードを読み上げる',
+                buddyVoice: '「ベース！」「うしろ！」'
+              }
+            }
+          },
+          tagup_advance: {
+            name: 'タッチアップと進塁の判断',
+            skillFocus: 'フライとゴロで、戻るか進むかを打った瞬間に決めること',
+            steps: {
+              1: {
+                label: '段階1 基本：コーチの声で、戻るか進むかを決める',
+                coachFocus: 'ランナーが塁に立ち、コーチが「ゴロ」「フライ」「ライナー」と言う。ゴロは次の塁へ、フライとライナーは塁に戻る',
+                coachNg: '声を聞いてから考えて、スタートが遅れる',
+                buddyWatch: 'ペアの子は「声のあと、すぐ動けたか」を見る',
+                buddyVoice: '「ゴロゴー！」「戻った！」'
+              },
+              2: {
+                label: '段階2 テンポ：フライが捕られたら、塁を踏んでスタート',
+                coachFocus: '三塁ランナーが塁に足をつけて待ち、外野役がフライを捕った瞬間に走る。コーチは捕る前に離れていないかを見る',
+                coachNg: '捕る前に塁から足が離れる',
+                buddyWatch: '待っている子が「捕った！」と声を出し、スタートの合図にする',
+                buddyVoice: '「捕った！」「ナイススタート！」'
+              },
+              3: {
+                label: '段階3 実戦形式：アウトの数で走り方を変える',
+                coachFocus: '【高学年向け】コーチがアウトの数を言ってからフライを上げる。2アウトは打った瞬間に走り、0・1アウトは捕れるかを見てから動く',
+                coachNg: 'アウトの数を確かめずに、いつも同じ走り方をする',
+                buddyWatch: '待っている子が、打つ前に「何アウト？」と聞いて答えさせる',
+                buddyVoice: '「2アウト、すぐゴー！」「見てから！」'
+              }
+            }
+          },
+          pitcher_cover_first: {
+            name: 'ピッチャーの一塁ベースカバー',
+            skillFocus: '一塁側のゴロで、ピッチャーがすぐ一塁へ走り、ベースの手前で受けて踏むこと',
+            steps: {
+              1: {
+                label: '段階1 基本：一塁側のゴロで、すぐ一塁へ走る',
+                coachFocus: 'コーチが一塁側へゴロを転がしたら、ピッチャーは投げ終わりの形からすぐに一塁へ走る。ボールは使わず、道筋（一塁線の手前から、線と平行に）を覚える',
+                coachNg: 'ゴロを見てから走り出す／まっすぐベースへ突っ込む',
+                buddyWatch: 'ペアの子は「打球が転がった瞬間に走り出したか」を見る',
+                buddyVoice: '「すぐ走った！」「道筋OK！」'
+              },
+              2: {
+                label: '段階2 テンポ：ファーストからの送球を受けて踏む',
+                coachFocus: 'ファーストがゴロを捕って、走ってくるピッチャーへ下から軽くトスする。ピッチャーは捕ってからベースの角を踏み、ファウル側へ抜ける',
+                coachNg: 'ベースの上で止まる／ランナーの走る道に立つ',
+                buddyWatch: '待っている子は「踏んだあと、ファウル側へ抜けたか」を見る',
+                buddyVoice: '「踏んだ！」「抜けた！」'
+              },
+              3: {
+                label: '段階3 実戦形式：ランナー役ありで、声をかけ合う',
+                coachFocus: '【高学年向け】ランナー役が一塁へ走る。ファーストが「カバー！」と言い、ピッチャーが「来い！」と答えてから受ける。1人10本まで。投球の練習をした日は、投げた球数と合わせて疲れを見る',
+                coachNg: '声を出さずに、ファーストとピッチャーが二人とも捕りに行く',
+                buddyWatch: '待っている子がランナー役になり、ピッチャーの声が聞こえたかを言う',
+                buddyVoice: '「カバー！」「来い！」'
+              }
+            }
           }
         }
       }
@@ -1003,6 +1111,13 @@
         'BD_TERM_LINKS.23': '中継（カットマン）の一直線システムと「切る・通す」',
         'BD_TERM_LINKS.24': 'キャッチャーのブロッキングと二塁送球の体勢',
         'BD_TERM_LINKS.25': '1塁コーチャーの判断基準（駆け抜けか二塁狙いか）',
+        'BD_TERM_LINKS.26': '縫い目に指をかけろ（まっすぐ投げる握り）',
+        'BD_TERM_LINKS.27': 'ハンドリング（捕ってから投げる手へ渡す動き）',
+        'BD_TERM_LINKS.28': 'アウトカウント・ランナー有無で変わるバックアップの原則',
+        'BD_TERM_LINKS.29': '内野手の連動（カバー・バックアップ・ゲッツーピボット）',
+        'BD_TERM_LINKS.30': '打球判断とタッチアップの基準',
+        'BD_TERM_LINKS.31': 'リタッチとフォース（戻るか、進むか）',
+        'BD_TERM_LINKS.32': 'ピッチャーの一塁ベースカバー（右側のゴロで走る道筋）',
         'bdTermLinksHtml.1': 'ポイントをBaseballDecodeで見る：',
         'flowTableHtml.1': '■ 練習の流れ（{start}〜{end}）',
         'flowTableHtml.2': '　※下の進行表',
@@ -1275,7 +1390,11 @@
       { id: 'bunt_defense', cat: 'fielding', fits: ['battery', 'infield'], armLoad: 2, staminaLoad: 2, pitcherWarn: true },
       { id: 'cushion_ball', cat: 'fielding', fits: ['outfield'], armLoad: 2, staminaLoad: 2 },
       { id: 'catcher_throw_second', cat: 'battery', fits: ['battery'], armLoad: 3, staminaLoad: 1 },
-      { id: 'first_base_run', cat: 'running', fits: ['all'], armLoad: 0, staminaLoad: 3 }
+      { id: 'first_base_run', cat: 'running', fits: ['all'], armLoad: 0, staminaLoad: 3 },
+      { id: 'catch_ball_basics', cat: 'throwing', fits: ['all'], armLoad: 2, staminaLoad: 1 },
+      { id: 'cover_backup', cat: 'fielding', fits: ['infield', 'outfield'], armLoad: 1, staminaLoad: 2 },
+      { id: 'tagup_advance', cat: 'running', fits: ['all'], armLoad: 0, staminaLoad: 2 },
+      { id: 'pitcher_cover_first', cat: 'battery', fits: ['battery', 'infield'], armLoad: 1, staminaLoad: 2, pitcherWarn: true }
     ];
     const CATEGORY_KEYS = ['fielding', 'batting', 'throwing', 'running', 'battery'];
     // 画面で使うドリル図鑑（計算に使う値と、今の言語の文を合わせたもの。前の版と同じ形）
@@ -2109,6 +2228,10 @@
       cushion_ball: [['tac-009', ut('BD_TERM_LINKS.23'), 'BD_TERM_LINKS.23']],
       catcher_throw_second: [['fld-007', ut('BD_TERM_LINKS.24'), 'BD_TERM_LINKS.24']],
       first_base_run: [['run-007', ut('BD_TERM_LINKS.25'), 'BD_TERM_LINKS.25']],
+      catch_ball_basics: [['fld-022', ut('BD_TERM_LINKS.26'), 'BD_TERM_LINKS.26'], ['fld-016', ut('BD_TERM_LINKS.27'), 'BD_TERM_LINKS.27']],
+      cover_backup: [['pos-007', ut('BD_TERM_LINKS.28'), 'BD_TERM_LINKS.28'], ['fld-008', ut('BD_TERM_LINKS.29'), 'BD_TERM_LINKS.29']],
+      tagup_advance: [['run-004', ut('BD_TERM_LINKS.30'), 'BD_TERM_LINKS.30'], ['run-011', ut('BD_TERM_LINKS.31'), 'BD_TERM_LINKS.31']],
+      pitcher_cover_first: [['pos-017', ut('BD_TERM_LINKS.32'), 'BD_TERM_LINKS.32']],
     };
     // BaseballDecode の入口（同じ言語の版。段階4a）
     const BD_BASE = LANG_ENTRY.bd || '/BaseballDecode/';

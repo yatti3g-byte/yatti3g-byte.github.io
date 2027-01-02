@@ -528,6 +528,114 @@ window.CS_TEXT_ES = {
           buddyVoice: '“¡Pasa!” “¡Redondea!”'
         }
       }
+    },
+    catch_ball_basics: {
+      name: 'Lo básico de la pelota: agarre, paso y tiro al pecho',
+      skillFocus: 'Agarrar la bola por las costuras y dar el paso hacia el compañero para tirar a su pecho',
+      steps: {
+        1: {
+          label: 'Paso 1 Base: a corta distancia, agarre por las costuras y al pecho',
+          coachFocus: 'A unos 10 m, agarra con el índice y el medio por las costuras y tira al pecho del compañero. Hasta 20 tiros cada uno. Quien tenga dolor en el hombro o el codo no tira',
+          coachNg: 'Tirar sin revisar el agarre / tirar solo con el brazo y errar mucho el pecho',
+          buddyWatch: 'El compañero mira: “¿Llegó a mi pecho?” y dice “¡Bien!” cuando llega',
+          buddyVoice: '“¡Al pecho!” “¡Buen agarre!”'
+        },
+        2: {
+          label: 'Paso 2 Ritmo: atrapa, da el paso y tira enseguida',
+          coachFocus: 'Después de atrapar, pasa rápido la bola del guante a la mano, da el paso hacia el objetivo y tira. Alarga la distancia poco a poco, pero no tires con toda la fuerza (hasta 20 tiros cada uno)',
+          coachNg: 'Tirar solo con el brazo, sin mover los pies',
+          buddyWatch: 'Quienes esperan miran: “¿Dio el paso hacia el objetivo?”',
+          buddyVoice: '“¡Paso!” “¡Cambio rápido!”'
+        },
+        3: {
+          label: 'Paso 3 Juego real: tira a donde se movió tu compañero',
+          coachFocus: 'Quien atrapa se mueve 2–3 pasos a la izquierda o a la derecha, y quien tira lanza a su pecho donde se movió. Hasta 20 tiros cada uno. Al final, gira los brazos para enfriar',
+          coachNg: 'Tirar al lugar de antes cuando el compañero ya se movió',
+          buddyWatch: 'Quien atrapa levanta la mano y dice “¡Aquí!” para mostrar el lugar',
+          buddyVoice: '“¡Aquí!” “¡Buen tiro!”'
+        }
+      }
+    },
+    cover_backup: {
+      name: 'Cubrir y respaldar: quién va a dónde en cada batazo',
+      skillFocus: 'Aunque la pelota no vaya hacia ti, corre a tu lugar en cuanto batean',
+      steps: {
+        1: {
+          label: 'Paso 1 Base: con la voz, todos corren a su lugar',
+          coachFocus: 'El entrenador dice un batazo como “rodado al campocorto” o “sencillo al izquierdo”, y sin pelota todos corren a su lugar (cubrir una base o respaldar detrás)',
+          coachNg: 'Quedarse quieto porque la pelota no es tuya',
+          buddyWatch: 'El compañero mira: “¿Se movió justo después de la voz?”',
+          buddyVoice: '“¡Base cubierta!” “¡Detrás!”'
+        },
+        2: {
+          label: 'Paso 2 Ritmo: con pelota, ponte detrás del tiro',
+          coachFocus: 'Se fildea un rodado de práctica y se tira, y quien respalda (el derecho detrás de primera, el lanzador detrás de home) llega antes que el tiro',
+          coachNg: 'Empezar a correr solo después de que el tiro se desvía',
+          buddyWatch: 'Quienes esperan miran: “¿Llegó detrás antes que el tiro?”',
+          buddyVoice: '“¡Llegaste antes!” “¡Respaldo bien!”'
+        },
+        3: {
+          label: 'Paso 3 Juego real: con corredores, di a dónde vas',
+          coachFocus: '[9 años o más] Se batea con corredores en base, y todos dicen “¡Base!”, “¡Cubro!” o “¡Detrás!” mientras corren',
+          coachNg: 'Dos jugadores van al mismo lugar sin hablar',
+          buddyWatch: 'Quienes esperan leen en voz alta tarjetas de batazos que dicen a dónde va cada uno',
+          buddyVoice: '“¡Base!” “¡Detrás!”'
+        }
+      }
+    },
+    tagup_advance: {
+      name: 'Pisa y corre y decidir si avanzar',
+      skillFocus: 'Decidir al batazo si volver o avanzar en elevados y rodados',
+      steps: {
+        1: {
+          label: 'Paso 1 Base: volver o avanzar con la voz del entrenador',
+          coachFocus: 'Los corredores están en una base, y el entrenador dice “Rodado”, “Elevado” o “Línea”. Con rodado van a la siguiente base; con elevado o línea vuelven a la base',
+          coachNg: 'Pensar después de la voz y salir tarde',
+          buddyWatch: 'El compañero mira: “¿Se movió justo después de la voz?”',
+          buddyVoice: '“¡Rodado, corre!” “¡Volvió!”'
+        },
+        2: {
+          label: 'Paso 2 Ritmo: con elevado atrapado, pisa la base y sal',
+          coachFocus: 'El corredor de tercera tiene un pie en la base y sale en el momento en que el jardinero atrapa el elevado. El entrenador mira que el pie no se separe antes de la atrapada',
+          coachNg: 'Separarse de la base antes de la atrapada',
+          buddyWatch: 'Quienes esperan dicen “¡Atrapó!” como señal de salida',
+          buddyVoice: '“¡Atrapó!” “¡Buena salida!”'
+        },
+        3: {
+          label: 'Paso 3 Juego real: corre distinto según los outs',
+          coachFocus: '[9 años o más] El entrenador dice los outs y luego lanza un elevado. Con dos outs, corre al batazo; con cero o un out, mira primero si lo atrapan',
+          coachNg: 'Correr siempre igual sin revisar los outs',
+          buddyWatch: 'Quienes esperan preguntan “¿Cuántos outs?” antes de cada pelota y el corredor responde',
+          buddyVoice: '“¡Dos outs, ya!” “¡Mira primero!”'
+        }
+      }
+    },
+    pitcher_cover_first: {
+      name: 'El lanzador cubre la primera base',
+      skillFocus: 'Con un rodado al lado derecho, el lanzador corre enseguida a primera, recibe antes de la base y la pisa',
+      steps: {
+        1: {
+          label: 'Paso 1 Base: con un rodado al lado derecho, corre a primera enseguida',
+          coachFocus: 'Cuando el entrenador rueda un rodado al lado derecho, el lanzador corre a primera desde el final del lanzamiento. Sin pelota, aprende el camino (hasta un punto antes de la línea y luego paralelo a ella)',
+          coachNg: 'Salir solo después de mirar la pelota / correr directo a la base',
+          buddyWatch: 'El compañero mira: “¿Salió en el momento del batazo?”',
+          buddyVoice: '“¡Saliste enseguida!” “¡Buen camino!”'
+        },
+        2: {
+          label: 'Paso 2 Ritmo: recibe el tiro del de primera y pisa la base',
+          coachFocus: 'El de primera fildea el rodado y le da al lanzador que corre un pase suave por abajo. El lanzador atrapa, pisa la esquina de la base y sigue hacia el terreno de foul',
+          coachNg: 'Pararse sobre la base / quedarse en el camino del corredor',
+          buddyWatch: 'Quienes esperan miran: “¿Siguió hacia el terreno de foul después de pisar?”',
+          buddyVoice: '“¡La pisó!” “¡Se quitó del camino!”'
+        },
+        3: {
+          label: 'Paso 3 Juego real: con corredor, hablen entre ustedes',
+          coachFocus: '[9 años o más] Un corredor va a primera. El de primera dice “¡Cubre!”, el lanzador responde “¡Aquí!” y luego recibe. Hasta 10 repeticiones cada uno. Los días con práctica de pitcheo, revisen el cansancio junto con el número de lanzamientos',
+          coachNg: 'No hablar, y tanto el de primera como el lanzador van por la pelota',
+          buddyWatch: 'Quien espera hace de corredor y dice si oyó la voz del lanzador',
+          buddyVoice: '“¡Cubre!” “¡Aquí!”'
+        }
+      }
     }
   }
 };

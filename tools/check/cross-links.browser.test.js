@@ -26,6 +26,10 @@ const COACH = {
   cushion_ball: ["tac-009"],
   catcher_throw_second: ["fld-007"],
   first_base_run: ["run-007"],
+  catch_ball_basics: ["fld-022", "fld-016"],
+  cover_backup: ["pos-007", "fld-008"],
+  tagup_advance: ["run-004", "run-011"],
+  pitcher_cover_first: ["pos-017"],
   fly_ball_dropstep: []
 };
 const TAP = {
@@ -105,7 +109,7 @@ test("CoachSync drills link to BaseballDecode terms in the table only", async fu
       assert.deepEqual([...drillIds].sort(), Object.keys(COACH).sort(),
         "図鑑のドリルと対応表のキーが合いません");
 
-      // ローテーション：全図鑑を1つずつステーションに出して確かめる（18場面）
+      // ローテーション：全図鑑を1つずつステーションに出して確かめる（22場面）
       const stationLinks = await page.evaluate((ids) => {
         const out = {};
         for (const id of ids) {
@@ -133,7 +137,7 @@ test("CoachSync drills link to BaseballDecode terms in the table only", async fu
       }
       await assertHeights(page, "#stations-grid article .cs-cross-links a");
 
-      // 組別（ポジション別）：全図鑑を1つずつ組のドリルにして確かめる（18場面）
+      // 組別（ポジション別）：全図鑑を1つずつ組のドリルにして確かめる（22場面）
       const posLinks = await page.evaluate((ids) => {
         setLayout("position");
         const out = {};
