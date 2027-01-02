@@ -25,7 +25,7 @@
  */
 (function (root) {
   'use strict';
-  var CHECKED = '2026-12-31';
+  var CHECKED = '2027-01-02';
   var OBR = 'https://content.mlb.com/documents/2/2/4/305750224/2019_Official_Baseball_Rules_FINAL_.pdf';
   function rule(no, use) { return { type: 'ルール', name: '野球規則 ' + no + '（英語。2019年版）', url: OBR, use: use }; }
   var YK = { type: '指導の記事', name: 'ヤキュイク「「バックアップ」と「カバーリング」の練習もしっかりと」（元高校野球監督のコラム）', url: 'https://baseballking.jp/yakyuiku/546610/', use: '暴投・ヒットのときのカバーとバックアップ' };
