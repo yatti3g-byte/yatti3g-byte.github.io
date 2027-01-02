@@ -3019,5 +3019,101 @@ window.BD_TERMS_EN = {
       goal: 'You can put your fingers on the seams without looking, and the spin on your throws lines up. That is a pass.'
     },
     diagramCaption: 'The grip on the ball. On the left, the fingers are not on the seams. On the right, the index and middle fingers are across the seams and the thumb rests underneath.'
+  },
+  'run-011': {
+    title: 'Retouch and force: go back or go ahead (Ritatchi to fosu)',
+    symptoms: ['You run on a fly ball that gets caught and it becomes a double play', 'On a grounder, you do not know if you have to run', 'You do not know when stepping on the base is enough and when a tag is needed'],
+    translation: 'When a fly ball is caught, runners must go back to their base (retouch). If the ball gets to that base, or the runner is tagged, before they get back, they are out. When the hitter runs on a grounder, a runner pushed from behind must go to the next base, and stepping on that base is enough for the out (force).',
+    why: [
+      '[Fly ball: back to your base] When a fielder catches a fly ball, runners go back to their base. If the defense steps on that base or tags the runner first, the runner is out. After the catch, touching the base again lets the runner go to the next base (tagging up).',
+      '[Grounder: forced] When the hitter hits a grounder and runs, the runner on first must go to second base. A forced runner is out when the next base is stepped on.',
+      '[When the force is gone] If a runner behind is put out first, the runner ahead is no longer forced. From then on, stepping on the base is not enough; a tag is needed.',
+      '[Runners who are not forced] A runner on second only or on third only is not forced on a grounder. They decide whether to run, and a tag is needed to get them out.'
+    ],
+    misconception: '“Run to the next base as soon as the ball is in the air” leads to a double play when the ball is caught. With no one or one out, watch whether the fly will be caught before you move. With two outs, a catch ends the inning, so you may run at the crack of the bat.',
+    drill: {
+      name: 'Go back or go ahead on the “Grounder” / “Fly” call',
+      steps: [
+        'Runner players stand on first base (or first and second), and the coach says the number of outs.',
+        'The coach calls “Grounder”, “Fly”, “Liner”, or “Fly caught”.',
+        'Runners go to the next base on a grounder, and on a fly they lead off a little and wait, going back on “caught”.',
+        'Fielders call out “step” for a force base or “tag” when it is not a force, and make the out.'
+      ],
+      reps: '12 times, changing the call',
+      goal: 'Runners choose to go back or go ahead without stopping, and fielders say “step” or “tag” correctly. That is a pass.'
+    },
+    source: 'Source: Official Baseball Rules 5.09(b)(5), 5.09(b)(6) and 5.09(c)(1) (numbers and content checked against the 2019 Official Baseball Rules). Checked 2027-01-02. Watch for tournament-specific rules too.'
+  },
+  'tac-018': {
+    title: 'Infield fly: once it is called, the hitter is out (Infirudo furai)',
+    symptoms: ['The umpire said something on an infield pop-up and you did not understand', 'You do not know if runners may run on an infield fly', 'You do not know what happens if an infielder drops a pop-up on purpose'],
+    translation: 'With no one or one out and runners on first and second or the bases loaded, the umpire calls “Infield fly” on a fair pop-up that an infielder can catch with ordinary effort. Once it is called, the hitter is out whether the ball is caught or dropped. Runners do not have to run, and if they run, they do so at their own risk.',
+    note: 'For the rule about returning to your base after a fly ball, see “Retouch and force: go back or go ahead”.',
+    why: [
+      '[A rule that stops dropping on purpose] If an infielder drops a pop-up on purpose, the runners are forced to the next base and the defense can get two outs at once. To stop this, the umpire calls the hitter out first.',
+      '[Runners are not forced] Because the hitter is out, the runners do not have to go to the next base. Staying on their base is safe.',
+      '[Caught: go back. Dropped: your own risk] If a fielder catches it, the runner goes back to the base first and then may advance, as on any fly ball (tagging up). If it drops, the runner may run, but can be tagged out.',
+      '[Line drives and bunts do not count] A line drive or a little pop-up on a bunt is not an infield fly. If the ball goes foul, it is an ordinary foul ball.'
+    ],
+    misconception: 'Many think runners must stay where they are on an infield fly. The ball is live, so runners may advance at their own risk. On the other hand, if the ball drops and a runner thinks they are forced and runs, they can be tagged out.',
+    drill: {
+      name: 'Check the “Infield fly!” call and the moves',
+      steps: [
+        'The coach says the situation (outs and runners) and hits a high pop-up to the infield.',
+        'When the conditions fit, the umpire player calls “Infield fly!”.',
+        'Runners decide: if it is caught, go back to the base; if it drops, stay and watch.',
+        'Mix in situations that do not fit (two outs, runner on first only, line drives) and practice not calling it.'
+      ],
+      reps: '8 times, changing the situation',
+      goal: 'The umpire player calls it only when the conditions fit, and runners do not run thinking they are forced. That is a pass.'
+    },
+    source: 'Source: Official Baseball Rules, Definitions of Terms (Infield Fly) and 5.09(a)(5) (numbers and content checked against the 2019 Official Baseball Rules). Checked 2027-01-02. Watch for tournament-specific rules too.'
+  },
+  'tac-019': {
+    title: 'Dropped third strike: when the catcher does not catch strike three (Furinige)',
+    symptoms: ['The hitter struck out but still ran to first base', 'You do not know when the hitter may run on a dropped third strike', 'You do not know where to throw when the catcher drops the ball'],
+    translation: 'If the catcher does not catch the third strike cleanly (catches it after it bounces, drops it, and so on), the hitter may run to first base when first base is open or there are two outs. With a runner on first and no one or one out, the hitter is out.',
+    why: [
+      '[The hitter runs right away] If the catcher drops it, run hard to first base without waiting for the umpire. Walking to the bench instead makes you out.',
+      '[The catcher tags or throws to first] Pick up the ball quickly and tag the hitter or throw to first base for the out. With two outs and the bases loaded, stepping on home plate also gets the out.',
+      '[First base and right field move too] The first baseman goes to the bag and gets ready for the catcher’s throw. The right fielder runs behind first base in case the throw goes wild.',
+      '[Runner on first, no one or one out: the hitter is out] Then the hitter cannot run. This stops the catcher from dropping the ball on purpose to get a double play.'
+    ],
+    misconception: 'Many think strike three is an out even if the ball is not caught. If the catcher does not catch it cleanly, the hitter may be safe, depending on the situation. The defense’s job is to pick up the ball and finish the out.',
+    drill: {
+      name: 'Throw to first after a bouncing strike three',
+      steps: [
+        'Throw a bouncing pitch in front of the catcher, who lets it drop in front on purpose.',
+        'The hitter player runs to first base as soon as the ball drops.',
+        'The catcher picks up the ball and throws to first base (or tags if close). The first baseman covers the bag, and the right fielder runs behind first base.',
+        'The coach calls situations such as “runner on first, one out” and mixes in cases where the hitter cannot run.'
+      ],
+      reps: '10 times, changing the situation',
+      goal: 'When the hitter may run, the hitter player runs without stopping, and the catcher gets the out at first base or with a tag. That is a pass.'
+    },
+    source: 'Source: Official Baseball Rules 5.05(a)(2) and 5.09(a)(3) (numbers and content checked against the 2019 Official Baseball Rules). Checked 2027-01-02. Watch for tournament-specific rules too.'
+  },
+  'tac-020': {
+    title: 'Interference and obstruction (Bogai to obusutorakushon)',
+    symptoms: ['The umpire called interference, and you do not know who was at fault', 'You do not know what happens when a runner and a fielder collide', 'You do not know what happens when the bat hits the catcher’s mitt'],
+    translation: 'There are three kinds, depending on who got in whose way. If the catcher gets in the way of the hitter’s swing, it is catcher’s interference, and the hitter goes to first base. If the hitter or a runner gets in the way of a fielder, it is offensive interference, and the player at fault is out. If a fielder without the ball blocks a runner’s path, it is obstruction, and the runner is given a base.',
+    why: [
+      '[Catcher’s interference: the hitter goes to first] If the catcher gets in the way of the swing, for example the bat hits the mitt, the hitter goes to first base. The offense may instead choose to keep the result of the play.',
+      '[Offensive interference: the player at fault is out] If a runner runs into a fielder trying to field a batted ball, or gets hit by a throw on purpose, the player at fault is out and the ball is dead. Other runners go back to their bases.',
+      '[Obstruction: the runner gets a base] If a fielder without the ball blocks a runner’s path, it is obstruction. If a play was being made on that runner, the ball is dead at once and the runner gets at least one base. If not, play goes on, and the umpire decides the bases afterward.',
+      '[What fielders should do] When you do not have the ball, do not stand on the base or in the runner’s path. When waiting for a throw, stand beside the base.'
+    ],
+    misconception: 'A collision is not always the runner’s fault. A fielder trying to field a batted ball has the right of way, but at other times a fielder without the ball who blocks the path commits obstruction.',
+    drill: {
+      name: 'Wait beside the base and leave the path open',
+      steps: [
+        'Infielders compare two shapes next to a runner player: standing on the base without the ball, and standing beside the base waiting for the throw.',
+        'The runner runs, and the fielder waits beside the base for the throw, then tags.',
+        'The coach calls “fielding a batted ball” or “waiting for a throw”, and players answer who has the right of way.'
+      ],
+      reps: '8 times, changing the situation',
+      goal: 'The fielder waiting for the throw tags without blocking the runner’s path. That is a pass.'
+    },
+    source: 'Source: Official Baseball Rules 6.01(a), 6.01(c) and 6.01(h)(1)(2) (numbers and content checked against the 2019 Official Baseball Rules). Checked 2027-01-02. Watch for tournament-specific rules too.'
   }
 };

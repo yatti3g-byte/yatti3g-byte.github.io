@@ -2,7 +2,7 @@
 
 訳すときは、この表の言い方にそろえます。表にない言葉を新しく決めたら、同じPRでこの表に足します。
 英語は data/en/terms.js で使っている言い方です。スペイン語は下書きで、ネイティブの確認はまだです（「要確認」の行は特に）。
-スペイン語版は日本語版の全語（123語）そろいましたが、ネイティブの確認はまだです。
+スペイン語版は日本語版の全語（127語）そろいましたが、ネイティブの確認はまだです。
 
 ## スペイン語版の決まり
 
@@ -552,3 +552,15 @@
 | 指先で握る | grip with your fingertips | agarrar con las yemas de los dedos | 手のひらでべったり握らない |
 | 回転の軸が傾く | the spin axis tilts | el eje de giro se inclina | 送球がそれる原因 |
 | 握りかえ | grip change | cambio de agarre | 見ないで縫い目を探す |
+
+## run-011・tac-018〜tac-020（ルールの境目の言葉）で決めた言葉
+
+| 日本語 | English | Español | メモ |
+|---|---|---|---|
+| インフィールドフライ | infield fly | infield fly | 英語のまま。説明は本文で |
+| 振り逃げ | dropped third strike | tercer strike no atrapado | |
+| リタッチ（元の塁へ戻る） | retouch (tag up) | retocar (pisa y corre) | |
+| 押し出し（フォース） | force | forzado (jugada forzada) | |
+| 守備妨害（攻める側の妨害） | offensive interference | interferencia ofensiva | |
+| 走塁妨害（オブストラクション） | obstruction | obstrucción | |
+| 審判役 | umpire player | quien hace de umpire | ドリルの役 |

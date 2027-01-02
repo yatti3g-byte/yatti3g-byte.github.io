@@ -164,6 +164,12 @@
         'play.rundownOut': '挟殺（ランダウン）',
         'play.squeeze': 'スクイズ',
         'play.balk': 'ボーク',
+        'play.infieldFly': 'インフィールドフライ',
+        'play.droppedThirdStrike': '振り逃げ',
+        'play.forceTagOut': 'フォースアウト・タッチアウト',
+        'play.battingInterference': '打撃妨害',
+        'play.runnerInterference': '守備妨害',
+        'play.obstruction': '走塁妨害',
         'share.headline': 'BaseballDecode：「{title}」の意味と練習',
         'share.copied': 'リンクをコピーしました',
         'share.copyFailed': 'リンクをコピーできませんでした。URLを長押ししてコピーしてください',
@@ -1088,7 +1094,13 @@
           "runner-out-on-base": t('play.runnerOutOnBase'),
           "rundown-out": t('play.rundownOut'),
           "squeeze": t('play.squeeze'),
-          "balk": t('play.balk')
+          "balk": t('play.balk'),
+          "infield-fly": t('play.infieldFly'),
+          "dropped-third-strike": t('play.droppedThirdStrike'),
+          "force-tag-out": t('play.forceTagOut'),
+          "batting-interference": t('play.battingInterference'),
+          "runner-interference": t('play.runnerInterference'),
+          "obstruction": t('play.obstruction')
     };
 
     function openDetailModal(wordId, options) {

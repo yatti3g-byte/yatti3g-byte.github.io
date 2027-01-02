@@ -3021,5 +3021,101 @@ window.BD_TERMS_ES = {
       goal: 'Puedes poner tus dedos en las costuras sin mirar y el giro de tus tiros se ordena. Eso es aprobar.'
     },
     diagramCaption: 'El agarre de la bola. A la izquierda, los dedos no están en las costuras. A la derecha, los dedos índice y medio están sobre las costuras y el pulgar se apoya por debajo.'
+  },
+  'run-011': {
+    title: 'Retocar y jugada forzada: volver o avanzar (Ritatchi to fosu)',
+    symptoms: ['Corres en un elevado que atrapan y termina en doble play', 'En un rodado, no sabes si tienes que correr', 'No sabes cuándo basta con pisar la base y cuándo hace falta tocar al corredor'],
+    translation: 'Cuando atrapan un elevado, los corredores deben volver a su base (retocar). Si la pelota llega a esa base, o tocan al corredor, antes de que vuelva, es out. Cuando el bateador corre en un rodado, el corredor empujado desde atrás debe ir a la siguiente base, y basta con pisar esa base para el out (jugada forzada).',
+    why: [
+      '[Elevado: vuelve a tu base] Cuando un jugador atrapa un elevado, los corredores vuelven a su base. Si la defensa pisa esa base o toca al corredor primero, es out. Después de la atrapada, volver a tocar la base permite avanzar a la siguiente (pisa y corre).',
+      '[Rodado: forzado] Cuando el bateador batea un rodado y corre, el corredor de primera debe ir a segunda. Un corredor forzado es out cuando pisan la siguiente base.',
+      '[Cuando se quita el forzado] Si sacan out primero a un corredor de atrás, el de adelante ya no está forzado. Desde ahí, pisar la base no basta; hay que tocarlo.',
+      '[Corredores que no están forzados] Un corredor solo en segunda o solo en tercera no está forzado en un rodado. Decide si corre, y para sacarlo out hay que tocarlo.'
+    ],
+    misconception: '“Corre a la siguiente base en cuanto la pelota sube” termina en doble play cuando la atrapan. Con cero o un out, mira si el elevado se va a atrapar antes de moverte. Con dos outs, una atrapada termina la entrada, así que puedes correr al batazo.',
+    drill: {
+      name: 'Volver o avanzar con la voz “Rodado” / “Elevado”',
+      steps: [
+        'Los corredores se paran en primera (o en primera y segunda), y el entrenador dice el número de outs.',
+        'El entrenador dice “Rodado”, “Elevado”, “Línea” o “Elevado atrapado”.',
+        'Los corredores van a la siguiente base con un rodado; con un elevado se separan un poco y esperan, y vuelven con “atrapado”.',
+        'Los defensores dicen “pisar” en una base forzada o “tocar” cuando no es forzada, y sacan el out.'
+      ],
+      reps: '12 veces, cambiando la voz',
+      goal: 'Los corredores eligen volver o avanzar sin dudar, y los defensores dicen “pisar” o “tocar” correctamente. Así está bien.'
+    },
+    source: 'Fuente: Reglas Oficiales del Béisbol (OBR) 5.09(b)(5), 5.09(b)(6) y 5.09(c)(1) (número y contenido revisados en las Reglas Oficiales del Béisbol de 2019). Revisado el 2027-01-02. Cuidado también con las reglas propias de cada torneo.'
+  },
+  'tac-018': {
+    title: 'Infield fly: cuando lo cantan, el bateador es out (Infirudo furai)',
+    symptoms: ['El umpire dijo algo en un elevado al cuadro y no lo entendiste', 'No sabes si los corredores pueden correr en un infield fly', 'No sabes qué pasa si un jugador de cuadro deja caer un elevado a propósito'],
+    translation: 'Con cero o un out y corredores en primera y segunda o con las bases llenas, el umpire canta “Infield fly” en un elevado justo (fair) que un jugador de cuadro puede atrapar con esfuerzo normal. Desde que lo canta, el bateador es out, se atrape o se caiga la pelota. Los corredores no tienen que avanzar; si avanzan, lo hacen bajo su propio riesgo.',
+    note: 'Para la regla de volver a tu base después de un elevado, mira “Retocar y jugada forzada: volver o avanzar”.',
+    why: [
+      '[Una regla para que no la dejen caer a propósito] Si un jugador de cuadro deja caer un elevado a propósito, los corredores quedan forzados a la siguiente base y la defensa puede sacar dos outs de una vez. Para evitarlo, el umpire declara out al bateador primero.',
+      '[Los corredores no quedan forzados] Como el bateador es out, los corredores no tienen que ir a la siguiente base. Quedarse en su base es seguro.',
+      '[Si la atrapan, vuelve; si cae, es tu riesgo] Si un jugador la atrapa, el corredor vuelve primero a su base y luego puede avanzar, como en cualquier elevado (pisa y corre). Si cae, puede correr, pero lo pueden tocar para out.',
+      '[Las líneas y los toques no cuentan] Una línea o un elevadito de toque no es infield fly. Si la pelota se va de foul, es un foul normal.'
+    ],
+    misconception: 'Muchos creen que con infield fly los corredores deben quedarse quietos. La pelota está viva, así que pueden avanzar bajo su propio riesgo. Al revés, si la pelota cae y un corredor cree que está forzado y corre, lo pueden tocar para out.',
+    drill: {
+      name: 'Practica el grito “¡Infield fly!” y los movimientos',
+      steps: [
+        'El entrenador dice la situación (outs y corredores) y batea un elevado alto al cuadro.',
+        'Cuando se cumplen las condiciones, quien hace de umpire grita “¡Infield fly!”.',
+        'Los corredores deciden: si la atrapan, vuelven a la base; si cae, se quedan mirando.',
+        'Mezcla situaciones que no cumplen (dos outs, solo corredor en primera, líneas) y practica no cantarlo.'
+      ],
+      reps: '8 veces, cambiando la situación',
+      goal: 'Quien hace de umpire lo canta solo cuando se cumplen las condiciones, y los corredores no corren creyendo que están forzados. Así está bien.'
+    },
+    source: 'Fuente: Reglas Oficiales del Béisbol (OBR), definiciones (Infield Fly) y 5.09(a)(5) (número y contenido revisados en las Reglas Oficiales del Béisbol de 2019). Revisado el 2027-01-02. Cuidado también con las reglas propias de cada torneo.'
+  },
+  'tac-019': {
+    title: 'Tercer strike no atrapado: cuando el receptor no atrapa el tercer strike (Furinige)',
+    symptoms: ['El bateador se ponchó pero igual corrió a primera', 'No sabes cuándo puede correr el bateador con un tercer strike no atrapado', 'No sabes a dónde tirar cuando el receptor suelta la pelota'],
+    translation: 'Si el receptor no atrapa limpio el tercer strike (la atrapa después de picar, se le cae, etc.), el bateador puede correr a primera cuando primera está libre o hay dos outs. Con corredor en primera y cero o un out, el bateador es out.',
+    why: [
+      '[El bateador corre enseguida] Si al receptor se le cae, corre con todo a primera sin esperar al umpire. Si caminas a la banca, eres out.',
+      '[El receptor toca o tira a primera] Recoge la pelota rápido y toca al bateador o tira a primera para el out. Con dos outs y las bases llenas, pisar home también da el out.',
+      '[Primera base y el jardín derecho también se mueven] El de primera va a la base y se prepara para el tiro del receptor. El jardinero derecho corre detrás de primera por si el tiro se desvía.',
+      '[Corredor en primera con cero o un out: el bateador es out] Entonces el bateador no puede correr. Así se evita que el receptor la deje caer a propósito para sacar doble play.'
+    ],
+    misconception: 'Muchos creen que el tercer strike es out aunque no se atrape. Si el receptor no la atrapa limpio, el bateador puede quedar safe según la situación. El trabajo de la defensa es recoger la pelota y terminar el out.',
+    drill: {
+      name: 'Tiro a primera después de un tercer strike que pica',
+      steps: [
+        'Lanza una pelota que pique delante del receptor, quien la deja caer delante a propósito.',
+        'Quien hace de bateador corre a primera en cuanto la pelota cae.',
+        'El receptor recoge la pelota y tira a primera (o toca si está cerca). El de primera cubre la base y el jardinero derecho corre detrás de primera.',
+        'El entrenador dice situaciones como “corredor en primera, un out” y mezcla casos en que el bateador no puede correr.'
+      ],
+      reps: '10 veces, cambiando la situación',
+      goal: 'Cuando el bateador puede correr, quien hace de bateador corre sin dudar, y el receptor saca el out en primera o con un toque. Así está bien.'
+    },
+    source: 'Fuente: Reglas Oficiales del Béisbol (OBR) 5.05(a)(2) y 5.09(a)(3) (número y contenido revisados en las Reglas Oficiales del Béisbol de 2019). Revisado el 2027-01-02. Cuidado también con las reglas propias de cada torneo.'
+  },
+  'tac-020': {
+    title: 'Interferencia y obstrucción (Bogai to obusutorakushon)',
+    symptoms: ['El umpire cantó interferencia y no sabes quién tuvo la culpa', 'No sabes qué pasa cuando un corredor y un defensor chocan', 'No sabes qué pasa cuando el bate le pega a la mascota del receptor'],
+    translation: 'Hay tres tipos, según quién estorbó a quién. Si el receptor estorba el swing del bateador, es interferencia del receptor, y el bateador va a primera. Si el bateador o un corredor estorba a un defensor, es interferencia ofensiva, y el que estorbó es out. Si un defensor sin la pelota bloquea el camino de un corredor, es obstrucción, y al corredor se le da una base.',
+    why: [
+      '[Interferencia del receptor: el bateador va a primera] Si el receptor estorba el swing, por ejemplo el bate le pega a la mascota, el bateador va a primera. La ofensiva puede elegir quedarse con el resultado de la jugada.',
+      '[Interferencia ofensiva: el que estorbó es out] Si un corredor choca con un defensor que intenta fildear una pelota bateada, o se deja pegar por un tiro a propósito, el que estorbó es out y la pelota queda muerta. Los demás corredores vuelven a sus bases.',
+      '[Obstrucción: el corredor recibe una base] Si un defensor sin la pelota bloquea el camino de un corredor, es obstrucción. Si había una jugada sobre ese corredor, la pelota queda muerta enseguida y el corredor recibe al menos una base. Si no, la jugada sigue y el umpire decide las bases después.',
+      '[Qué deben hacer los defensores] Cuando no tienes la pelota, no te pares sobre la base ni en el camino del corredor. Cuando esperas un tiro, párate al lado de la base.'
+    ],
+    misconception: 'Un choque no siempre es culpa del corredor. El defensor que intenta fildear una pelota bateada tiene preferencia, pero en otros momentos el defensor sin pelota que bloquea el camino comete obstrucción.',
+    drill: {
+      name: 'Espera al lado de la base y deja libre el camino',
+      steps: [
+        'Los jugadores de cuadro comparan dos formas junto a quien hace de corredor: pararse sobre la base sin la pelota y pararse al lado de la base esperando el tiro.',
+        'El corredor corre, y el defensor espera el tiro al lado de la base y luego toca.',
+        'El entrenador dice “fildear una pelota bateada” o “esperar un tiro”, y los jugadores responden quién tiene preferencia.'
+      ],
+      reps: '8 veces, cambiando la situación',
+      goal: 'El defensor que espera el tiro toca sin bloquear el camino del corredor. Así está bien.'
+    },
+    source: 'Fuente: Reglas Oficiales del Béisbol (OBR) 6.01(a), 6.01(c) y 6.01(h)(1)(2) (número y contenido revisados en las Reglas Oficiales del Béisbol de 2019). Revisado el 2027-01-02. Cuidado también con las reglas propias de cada torneo.'
   }
 };
