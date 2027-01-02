@@ -112,6 +112,8 @@
       const filterSheetEl = document.getElementById("filterSheet");
       const filterGridEl = document.getElementById("filterGrid");
       const posSheetEl = document.getElementById("posSheet");
+      const basicsBarBtnEl = document.getElementById("basicsBarBtn");
+      const basicsSheetEl = document.getElementById("basicsSheet");
 
       const modalBackdropEl = document.getElementById("modalBackdrop");
       const closeModalBtnEl = document.getElementById("closeModalBtn");
@@ -215,12 +217,15 @@
       }
       // 早稲田式のフライの印。データでは「7⌒」と書き、画面では ⌒ を守備番号の「上」にのせて描く
       const FLY_ARC = /(\d)⌒/g;
+      // 早稲田式のライナーの印。データでは「6‾」と書き、画面では横線を守備番号の「上」にのせて描く
+      const LINER_BAR = /(\d)‾/g;
       function symHtml(text) {
-        return esc(text).replace(FLY_ARC, '<span class="sym-fly">$1<span class="sr-only">（上にフライの印）</span></span>');
+        return esc(text).replace(FLY_ARC, '<span class="sym-fly">$1<span class="sr-only">（上にフライの印）</span></span>')
+          .replace(LINER_BAR, '<span class="sym-liner">$1<span class="sr-only">（上にライナーの印）</span></span>');
       }
       // 読み上げ用。「7⌒」を「7、上にフライの印」と読む
       function symSpeech(text) {
-        return String(text).replace(FLY_ARC, "$1（上にフライの印）");
+        return String(text).replace(FLY_ARC, "$1（上にフライの印）").replace(LINER_BAR, "$1（上にライナーの印）");
       }
 
       // マス目の図。進んだ塁は「赤い太線＋大きい丸」で示す（色だけに頼らない）。small はカード用（文字なし）
@@ -237,6 +242,8 @@
         const desc = "マス目の図：" + (has4 ? "ホームまで1周" : has3 ? "三塁まで進塁" : has2 ? "二塁まで進塁" : has1 ? "一塁まで進塁" : "進塁なし") + (out ? "、アウト" + out : "") + (label && !small ? "、記入「" + symSpeech(label) + "」" : "");
         // フライの印（番号＋⌒。例：「7⌒」「◇ 8⌒」）は、⌒ を除いた文字を書き、最後の番号の上に弧を描く
         const fly = /^(.*\d)⌒$/.exec(label);
+        // ライナーの印（番号＋‾。例：「6‾」）は、‾ を除いた文字を書き、最後の番号の上に横線を描く
+        const liner = /^(.*\d)‾$/.exec(label);
         return `
           <svg width="${w}" height="${h}" viewBox="0 0 150 120" role="img" aria-label="${esc(desc)}">
             <rect class="dg-bg" x="4" y="4" width="142" height="112" rx="8" />
@@ -250,8 +257,9 @@
             <circle class="dg-base${has2 ? " on" : ""}" cx="60" cy="16" r="${has2 ? 6 : 3.5}" />
             <circle class="dg-base${has3 ? " on" : ""}" cx="16" cy="60" r="${has3 ? 6 : 3}" />
             ${out ? `<text class="dg-out${out === "●" ? " run" : ""}" x="60" y="65" text-anchor="middle">${out}</text>` : ""}
-            ${label && !small && !fly ? `<text class="dg-label" x="112" y="106" text-anchor="end">${esc(label)}</text>` : ""}
+            ${label && !small && !fly && !liner ? `<text class="dg-label" x="112" y="106" text-anchor="end">${esc(label)}</text>` : ""}
             ${fly && !small ? `<text class="dg-label" x="112" y="106" text-anchor="end">${fly[1]}</text><path class="dg-arc" d="M104.5 95 Q108.5 89 112.5 95" />` : ""}
+            ${liner && !small ? `<text class="dg-label" x="112" y="106" text-anchor="end">${liner[1]}</text><path class="dg-arc" d="M104 92 H113" />` : ""}
           </svg>
         `;
       }
@@ -621,7 +629,7 @@
 
       function closeSheets(restoreFocus) {
         let was = false;
-        [filterSheetEl, posSheetEl].forEach(function (el) {
+        [filterSheetEl, posSheetEl, basicsSheetEl].forEach(function (el) {
           if (el.classList.contains("open")) was = true;
           el.classList.remove("open");
         });
@@ -789,6 +797,9 @@
       posBarBtnEl.addEventListener("click", function () {
         openSheet(posSheetEl, posBarBtnEl);
       });
+      basicsBarBtnEl.addEventListener("click", function () {
+        openSheet(basicsSheetEl, basicsBarBtnEl);
+      });
       filterGridEl.addEventListener("click", function (e) {
         const b = e.target.closest("[data-cat]");
         if (!b) return;
@@ -797,7 +808,7 @@
         closeSheets();
         window.scrollTo(0, 0);
       });
-      [filterSheetEl, posSheetEl].forEach(function (el) {
+      [filterSheetEl, posSheetEl, basicsSheetEl].forEach(function (el) {
         el.addEventListener("click", function (e) {
           if (e.target.closest("[data-close-sheet]")) closeSheets();
         });
@@ -805,7 +816,7 @@
 
       // 閉じ方（戻る・Esc・外側）は shared/popup.v1.js
       if (window.DTPopup) {
-        [[modalBackdropEl, closeModal], [filterSheetEl, closeSheets], [posSheetEl, closeSheets]].forEach(function (x) {
+        [[modalBackdropEl, closeModal], [filterSheetEl, closeSheets], [posSheetEl, closeSheets], [basicsSheetEl, closeSheets]].forEach(function (x) {
           DTPopup.watch(x[0], { isOpen: function () { return x[0].classList.contains("open"); }, close: function () { x[1](); } });
         });
       }
