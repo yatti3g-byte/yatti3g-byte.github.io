@@ -93,15 +93,15 @@
           <p id="role-filter-label" class="bd-filter-label" data-i18n="filter.roleLabel">自分のポジション</p>
           <div class="bd-chipwrap">
             <button onclick="setRoleFilter('all')" data-role="all" class="role-pill bd-chip" data-i18n="common.all">すべて</button>
-            <button onclick="setRoleFilter('pitcher')" data-role="pitcher" class="role-pill bd-chip" data-i18n="role.pitcher">投手</button>
-            <button onclick="setRoleFilter('catcher')" data-role="catcher" class="role-pill bd-chip" data-i18n="role.catcher">捕手</button>
-            <button onclick="setRoleFilter('first')" data-role="first" class="role-pill bd-chip" data-i18n="role.first">一塁</button>
-            <button onclick="setRoleFilter('second')" data-role="second" class="role-pill bd-chip" data-i18n="role.second">二塁</button>
-            <button onclick="setRoleFilter('third')" data-role="third" class="role-pill bd-chip" data-i18n="role.third">三塁</button>
-            <button onclick="setRoleFilter('short')" data-role="short" class="role-pill bd-chip" data-i18n="role.short">遊撃</button>
-            <button onclick="setRoleFilter('left')" data-role="left" class="role-pill bd-chip" data-i18n="role.left">左翼</button>
-            <button onclick="setRoleFilter('center')" data-role="center" class="role-pill bd-chip" data-i18n="role.center">中堅</button>
-            <button onclick="setRoleFilter('right')" data-role="right" class="role-pill bd-chip" data-i18n="role.right">右翼</button>
+            <button onclick="setRoleFilter('pitcher')" data-role="pitcher" class="role-pill bd-chip" data-i18n="role.pitcher">ピッチャー</button>
+            <button onclick="setRoleFilter('catcher')" data-role="catcher" class="role-pill bd-chip" data-i18n="role.catcher">キャッチャー</button>
+            <button onclick="setRoleFilter('first')" data-role="first" class="role-pill bd-chip" data-i18n="role.first">ファースト</button>
+            <button onclick="setRoleFilter('second')" data-role="second" class="role-pill bd-chip" data-i18n="role.second">セカンド</button>
+            <button onclick="setRoleFilter('third')" data-role="third" class="role-pill bd-chip" data-i18n="role.third">サード</button>
+            <button onclick="setRoleFilter('short')" data-role="short" class="role-pill bd-chip" data-i18n="role.short">ショート</button>
+            <button onclick="setRoleFilter('left')" data-role="left" class="role-pill bd-chip" data-i18n="role.left">レフト</button>
+            <button onclick="setRoleFilter('center')" data-role="center" class="role-pill bd-chip" data-i18n="role.center">センター</button>
+            <button onclick="setRoleFilter('right')" data-role="right" class="role-pill bd-chip" data-i18n="role.right">ライト</button>
           </div>
           <label id="common-role-row" class="bd-filter-check hidden">
             <input id="common-role-checkbox" type="checkbox" checked onchange="toggleCommonRoleFilter(this.checked)" class="w-4 h-4 accent-[#285C43]">
@@ -207,7 +207,7 @@
           <div>
             <div class="flex items-center gap-2 mb-1 flex-wrap">
               <span id="modal-layer" class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-400 text-ink">L3：個別技術</span>
-              <span id="modal-category" class="text-[11px] font-bold px-2 py-0.5 rounded bg-white/20 text-white">打者</span>
+              <span id="modal-category" class="text-[11px] font-bold px-2 py-0.5 rounded bg-white/20 text-white">バッター</span>
               <span id="modal-id-badge" class="text-[11px] text-white/75 font-mono">#BAT-001</span>
               <span id="modal-theory-badge" class="hidden text-[10px] font-bold px-2 py-0.5 rounded bg-amber-300 text-ink" data-i18n="modal.theoryBadge">昔と今の比較あり</span>
             </div>
@@ -391,7 +391,7 @@
   <script src="app.js"></script>
   <footer class="bd-foot">
     <p class="bd-data" data-i18n="footer.dataNote">※見返すカード・今日の確認の印・絞り込みは、この端末のブラウザに保存し、外部のサーバーへは送りません。保存できなかったときは、画面でお知らせします。</p>
-    <div id="dt-series" data-version="1.56" data-updated="2027-01-02"></div>
+    <div id="dt-series" data-version="1.57" data-updated="2027-01-02"></div>
   </footer>
   <script src="/shared/series.js" defer></script>
 </body>

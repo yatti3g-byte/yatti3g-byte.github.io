@@ -184,7 +184,7 @@ test("BaseballDecode category and theory counts follow the other filters", async
         "検索「前進守備」で pos-008 が見つかりません");
       assert.ok(cardsText.includes("内野が前進守備のときの外野"),
         "検索「前進守備」で pos-009 が見つかりません");
-      assert.ok(cardsText.includes("捕手自身が前に出る構え"),
+      assert.ok(cardsText.includes("キャッチャー自身が前に出る構え"),
         "検索「前進守備」で pos-005 が見つかりません");
 
       // 「バント守備」でもバントシフトの語が見つかる

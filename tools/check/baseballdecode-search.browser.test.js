@@ -38,9 +38,21 @@ function searchText(word) {
 }
 
 // 題名か悩みに当たった語（検索で先に出る）
+// 本文をカタカナの言い方にそろえたので、アプリは漢字の検索語をカタカナの言い方にも読みかえて探す（app.js の queryForms と同じ）
+const JA_TERM_FORMS = [["打者走者", "バッターランナー"], ["本塁打", "ホームラン"], ["打者", "バッター"], ["走者", "ランナー"],
+  ["投手", "ピッチャー"], ["本塁", "ホーム"], ["捕手", "キャッチャー"], ["遊撃手", "ショート"], ["一塁手", "ファースト"],
+  ["二塁手", "セカンド"], ["三塁手", "サード"], ["左翼手", "レフト"], ["中堅手", "センター"], ["右翼手", "ライト"],
+  ["安打", "ヒット"], ["失策", "エラー"], ["併殺", "ゲッツー"], ["暴投", "ワイルドピッチ"], ["捕逸", "パスボール"],
+  ["四球", "フォアボール"], ["死球", "デッドボール"]];
+function queryForms(query) {
+  const q = query.toLowerCase();
+  const k = JA_TERM_FORMS.reduce((s, [a, b]) => s.split(a).join(b), q);
+  return k === q ? [q] : [q, k];
+}
+function hitText(text, query) { return queryForms(query).some((q) => text.includes(q)); }
 function titleOrSymptomHit(word, query) {
   return [word.title, ...word.symptoms]
-    .some((text) => text.toLowerCase().includes(query.toLowerCase()));
+    .some((text) => hitText(text.toLowerCase(), query));
 }
 
 // 検索結果の期待順。words は分野順（WORDS_DATA の並び）で渡す。
@@ -49,7 +61,7 @@ function titleOrSymptomHit(word, query) {
 function expectedSearchTitles(words, query, sortOrder) {
   return words
     .map((word, index) => ({ word, index }))
-    .filter(({ word }) => searchText(word).includes(query.toLowerCase()))
+    .filter(({ word }) => hitText(searchText(word), query))
     .sort((a, b) => {
       const rank = Number(!titleOrSymptomHit(a.word, query))
         - Number(!titleOrSymptomHit(b.word, query));
@@ -127,7 +139,7 @@ test("BaseballDecode search also matches card body text", async function () {
           "検索「" + query + "」の結果が違います");
         // 題名・悩みに当たった語と本文だけに当たった語の両方がある検索では、
         // 題名・悩みの当たりが必ず前に来る
-        const hits = words.filter((w) => searchText(w).includes(query.toLowerCase()));
+        const hits = words.filter((w) => hitText(searchText(w), query));
         if (hits.some((w) => titleOrSymptomHit(w, query))
           && hits.some((w) => !titleOrSymptomHit(w, query))) {
           sawBothRanks = true;

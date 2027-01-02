@@ -74,15 +74,15 @@
         'filter.roleLabel': '自分のポジション',
         'filter.commonRole': '打撃・走塁の語も出す',
         'filter.commonRoleOffChip': '打撃・走塁の語なし',
-        'role.pitcher': '投手',
-        'role.catcher': '捕手',
-        'role.first': '一塁',
-        'role.second': '二塁',
-        'role.third': '三塁',
-        'role.short': '遊撃',
-        'role.left': '左翼',
-        'role.center': '中堅',
-        'role.right': '右翼',
+        'role.pitcher': 'ピッチャー',
+        'role.catcher': 'キャッチャー',
+        'role.first': 'ファースト',
+        'role.second': 'セカンド',
+        'role.third': 'サード',
+        'role.short': 'ショート',
+        'role.left': 'レフト',
+        'role.center': 'センター',
+        'role.right': 'ライト',
         'filter.layerLabel': '話の大きさ',
         'layer.L1': '原理・原則',
         'layer.L2': '場面・戦術',
@@ -757,16 +757,31 @@
       ].filter(text => typeof text === 'string').join('\n').toLowerCase();
     }
 
+    // 本文はカタカナの言い方（ピッチャー・ランナーなど）にそろえたので、漢字の言い方（投手・走者など）で
+    // 検索しても見つかるように、検索の言葉をカタカナの言い方にも読みかえる（日本語版だけ）
+    const JA_TERM_FORMS = [['打者走者', 'バッターランナー'], ['本塁打', 'ホームラン'], ['打者', 'バッター'], ['走者', 'ランナー'],
+      ['投手', 'ピッチャー'], ['本塁', 'ホーム'], ['捕手', 'キャッチャー'], ['遊撃手', 'ショート'], ['一塁手', 'ファースト'],
+      ['二塁手', 'セカンド'], ['三塁手', 'サード'], ['左翼手', 'レフト'], ['中堅手', 'センター'], ['右翼手', 'ライト'],
+      ['安打', 'ヒット'], ['失策', 'エラー'], ['併殺', 'ゲッツー'], ['暴投', 'ワイルドピッチ'], ['捕逸', 'パスボール'],
+      ['四球', 'フォアボール'], ['死球', 'デッドボール']];
+    function queryForms(query) {
+      const q = query.toLowerCase();
+      if (UI_LANG !== 'ja') return [q];
+      const k = JA_TERM_FORMS.reduce((s, [a, b]) => s.split(a).join(b), q);
+      return k === q ? [q] : [q, k];
+    }
+
     function matchesSearch(word) {
       if (!state.searchQuery) return true;
-      return searchText(word).includes(state.searchQuery.toLowerCase());
+      const text = searchText(word);
+      return queryForms(state.searchQuery).some(q => text.includes(q));
     }
 
     // 検索で題名か悩みに当たった語を先に、本文だけに当たった語を後に並べる
     function searchRank(word) {
-      const query = state.searchQuery.toLowerCase();
+      const queries = queryForms(state.searchQuery);
       const hit = [word.title, ...(word.symptoms || [])]
-        .some(text => typeof text === 'string' && text.toLowerCase().includes(query));
+        .some(text => typeof text === 'string' && queries.some(q => text.toLowerCase().includes(q)));
       return hit ? 0 : 1;
     }
 
