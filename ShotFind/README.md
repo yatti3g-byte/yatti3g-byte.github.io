@@ -5,7 +5,7 @@
 少年野球・中学野球の親のための無料ツールです。LINEアルバムなどから保存した何百枚の試合写真の中から、わが子が写っていそうな写真をAIで集め、確かめてから家族のLINEに送れます。見落としや、ほかの子が混ざることがあるので、最後は目で確かめます。
 
 **使う：** https://yatti3g-byte.github.io/ShotFind/
-**使い方・Q&A：** https://yatti3g-byte.github.io/ShotFind/help.html
+**使い方：** https://yatti3g-byte.github.io/ShotFind/help.html
 
 ## できること
 
@@ -42,7 +42,7 @@
 | ファイル | 内容 |
 |---|---|
 | `index.html` | アプリ本体 |
-| `help.html` | 使い方・Q&A |
+| `help.html` | 使い方 |
 | `og.jpg` | リンクを共有したときの画像 |
 | `favicon.svg` / `apple-touch-icon.png` | アイコン |
 | `sitemap.xml` | 検索エンジン向けのページ一覧 |
@@ -55,7 +55,7 @@
 
 ShotFindは、少年野球の現場で使える、無料・登録なしの道具「DugoutTools」のひとつです。
 
-- [TapScore](https://yatti3g-byte.github.io/TapScore/)：1球ずつタップして記録するスコアブック
+- [TapScore](https://yatti3g-byte.github.io/TapScore/)：1球ずつタップして、試合のスコアを記録する
 - [PitchCount](https://yatti3g-byte.github.io/PitchCount/)：球数制限に合わせた球数カウンター
 - [FormNote](https://yatti3g-byte.github.io/form-note/)：コマ送りと角度の測定で、フォームを確認
 - **ShotFind**：チームの試合写真から、わが子の写真を探す

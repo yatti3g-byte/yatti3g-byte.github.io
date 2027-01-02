@@ -37,7 +37,7 @@ test("今の台帳に失敗がなく、22本ある", () => {
 
 const cases = [
   ["一言説明のずれ", { edit: d => { app(d, "tapscore").tagline = "ちがう説明"; } }, /TapScore の一言説明が DUGOUTTOOLS\.md §2 とちがいます/],
-  ["series.js だけのずれ", { files: { "shared/series.js": s => s.replace("1球ずつタップして記録するスコアブック", "ちがう説明") } }, /一言説明が shared\/series\.js とちがいます/],
+  ["series.js だけのずれ", { files: { "shared/series.js": s => s.replace("1球ずつタップして、試合のスコアを記録する", "ちがう説明") } }, /一言説明が shared\/series\.js とちがいます/],
   ["短い形のずれ", { files: { "shared/series.js": s => s.replace("en: 'Pitch counter'", "en: 'Pitch count'") } }, /PitchCount の一言説明の短い形が、DUGOUTTOOLS\.md §2 と shared\/series\.js でちがいます/],
   ["言語の足し忘れ", { edit: d => { delete app(d, "pitchcount").url.en; } }, /PitchCount の URL・言語が/],
   ["DugoutTools のアプリの抜け", { edit: d => { d.apps = d.apps.filter(a => a.id !== "shotfind"); } }, /ShotFind が台帳にありません[\s\S]*フォルダ ShotFind\/ が台帳にありません/],

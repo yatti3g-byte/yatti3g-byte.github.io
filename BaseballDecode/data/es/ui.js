@@ -12,7 +12,7 @@ window.BD_UI_STRINGS_ES = {
   'header.progressAria': 'Ver qué incluye',
   'header.wordUnit': 'términos',
   'header.help': 'Cómo usar',
-  'header.lead': 'Un diccionario de béisbol que traduce las frases de los entrenadores a movimientos y ejercicios',
+  'header.lead': 'Traduce las frases de los entrenadores a movimientos y ejercicios',
   'tabs.navAria': 'Cambiar de vista',
   'tabs.all': 'Palabras',
   'tabs.symptom': 'Problemas',

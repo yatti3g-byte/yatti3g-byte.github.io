@@ -69,7 +69,7 @@ window.TS_UI_EN = {
   "home.other": "Other",
   "home.sampleDelete": "Delete the sample games and roster",
   "home.tours": "Tutorials",
-  "home.help": "How to use · Q&A",
+  "home.help": "How to use",
   "home.lang": "Language",
   "home.footLocal": "Records are saved only on this phone (nothing is sent to a server).",
   "home.footShared": "Records are shared with your team.",

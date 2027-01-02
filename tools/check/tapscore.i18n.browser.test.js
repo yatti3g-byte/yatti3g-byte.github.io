@@ -135,7 +135,9 @@ const BASE_FIXES = [
 ["  'ed-res'(el){const e=ui.ed.e,d=defaults(el.dataset.v,ui.ed.pre.bases);e.res=el.dataset.v;e.b=d.b;e.r=d.r;delete e.rbi;renderSheet();},",
 "  'ed-res'(el){if((el.dataset.v==='SAC'&&!sacOk(ui.ed.pre))||(el.dataset.v==='SF'&&!sfOk(ui.ed.pre)))return;const e=ui.ed.e,d=defaults(el.dataset.v,ui.ed.pre.bases);e.res=el.dataset.v;e.b=d.b;e.r=d.r;delete e.rbi;renderSheet();},"],
 ["    if(kdEditBad(d)){toast(ut('edit.kdBad'));return;}\n    applyEdit(g.ev.slice(0,d.ei).concat([e],g.ev.slice(d.ei+1)),ut('edit.saved'));},",
-"    if(kdEditBad(d)){toast(ut('edit.kdBad'));return;}\n    if(bipEditWhy(d)){toast(ut(bipEditWhy(d)));return;}\n    applyEdit(g.ev.slice(0,d.ei).concat([e],g.ev.slice(d.ei+1)),ut('edit.saved'));},"]
+"    if(kdEditBad(d)){toast(ut('edit.kdBad'));return;}\n    if(bipEditWhy(d)){toast(ut(bipEditWhy(d)));return;}\n    applyEdit(g.ev.slice(0,d.ei).concat([e],g.ev.slice(d.ei+1)),ut('edit.saved'));},"],
+// 使い方ページの呼び名を「使い方」にそろえた（横断点検 X-04）
+["'home.help':'使い方・Q&A','home.lang'","'home.help':'使い方','home.lang'"]
 ];
 function patchBase(text) {
   let t = text;

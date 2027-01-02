@@ -11,7 +11,7 @@ window.BD_UI_STRINGS_EN = {
   'header.progressAria': 'See what is included',
   'header.wordUnit': 'terms',
   'header.help': 'How to use',
-  'header.lead': 'A baseball dictionary that turns coaching words into body movements and practice',
+  'header.lead': 'Turn coaching phrases into body movements and drills',
   'tabs.navAria': 'Switch view',
   'tabs.all': 'Find by word',
   'tabs.symptom': 'Find by concern',

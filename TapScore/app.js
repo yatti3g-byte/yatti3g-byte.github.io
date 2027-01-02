@@ -382,7 +382,7 @@ const UI_STRINGS={
     'home.backupSub':'全試合と名簿を1つのファイルに',
     'home.open':'ファイルを開く','home.openSub':'控えファイル・送られてきた試合・名簿',
     'home.other':'そのほか','home.sampleDelete':'サンプルの試合と名簿を消す',
-    'home.tours':'チュートリアル','home.help':'使い方・Q&A','home.lang':'言語',
+    'home.tours':'チュートリアル','home.help':'使い方','home.lang':'言語',
     'home.footLocal':'記録はこのスマホの中にだけ保存されます（サーバーには送りません）。',
     'home.footShared':'記録はチームで共有されます。',
     // 試合の画面（上の帯・タブ・戻る）
