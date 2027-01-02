@@ -8,7 +8,7 @@
 
   /* ---------- 判断の表を引く・記録の形 ---------- */
   function runnersKey(r) { return r.slice().sort().join(','); }
-  // 走者・アウト・試合の状況に当てはまる行。表がない・当てはまらないときは null
+  // ランナー・アウト・試合の状況に当てはまる行。表がない・当てはまらないときは null
   function preRow(runners, outs, late) {
     var t = root.BD_POSITIONING;
     if (!t || !Array.isArray(t.rows)) return null;
@@ -37,12 +37,12 @@
 
   /* ---------- 言葉 ---------- */
   var NAME = { P: 'ピッチャー', C: 'キャッチャー', '1B': 'ファースト', '2B': 'セカンド', SS: 'ショート', '3B': 'サード', LF: 'レフト', CF: 'センター', RF: 'ライト',
-    MI: 'セカンド・ショート', R1: '一塁走者', R2: '二塁走者', R3: '三塁走者', BR: '打者走者' };
+    MI: 'セカンド・ショート', R1: '一塁ランナー', R2: '二塁ランナー', R3: '三塁ランナー', BR: 'バッターランナー' };
   var BASE = { B1: '一塁', B2: '二塁', B3: '三塁' };
   function runnersText(r) {
-    if (!r.length) return '走者なし';
+    if (!r.length) return 'ランナーなし';
     if (r.length === 3) return '満塁';
-    return '走者 ' + r.slice().sort().map(function (b) { return BASE[b]; }).join('・');
+    return 'ランナー ' + r.slice().sort().map(function (b) { return BASE[b]; }).join('・');
   }
   function sit(s) { return s.outs + 'アウト・' + runnersText(s.runners) + (s.count ? '・' + s.count[0] + 'ボール' + s.count[1] + 'ストライク' : ''); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -126,16 +126,16 @@
     if (s.who.BR) g += '<circle class="runner' + (opt.me === 'BR' ? ' me' : '') + '" cx="' + PT.BR[0] + '" cy="' + PT.BR[1] + '" r="7"/>';
     var label = sit(s) + 'の図' + (opt.pre ? '（打つ前の立ち位置）' : opt.all ? '（主な人の動き）' : '');
     return '<svg class="fig" viewBox="0 0 300 300" role="img" aria-label="' + esc(label) + '"><defs><marker id="pr-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="a-move" d="M0 0L10 5L0 10z"/></marker></defs>' + g + '</svg>' +
-      '<p class="key"><span><i class="k-runner"></i>走者</span>' + (opt.pre ? '<span><i class="k-spot"></i>点線の丸：定位置</span><span><i class="k-moved"></i>色の丸：動かす人</span>' : (s.ball ? '<span><i class="k-ball"></i>打球・送球</span>' : '')) + (opt.all ? '<span><i class="k-move"></i>主な人の動き</span>' : '') + '</p>';
+      '<p class="key"><span><i class="k-runner"></i>ランナー</span>' + (opt.pre ? '<span><i class="k-spot"></i>点線の丸：定位置</span><span><i class="k-moved"></i>色の丸：動かす人</span>' : (s.ball ? '<span><i class="k-ball"></i>打球・送球</span>' : '')) + (opt.all ? '<span><i class="k-move"></i>主な人の動き</span>' : '') + '</p>';
   }
-  // ストライクゾーン。投手から見た図。左が右打者の外側
+  // ストライクゾーン。ピッチャーから見た図。左が右バッターの外側
   function zone(aim) {
     var X = { e: 80, l: 100, m: 140, r: 180 }, Y = { h: 40, m: 88, l: 136 }, h = '', names = [];
     var NM = { h: '高め', m: '真ん中の高さ', l: '低め' }, CO = { e: '外側の端', l: '外側', m: '真ん中', r: '内側' };
     Object.keys(Y).forEach(function (y) { ['l', 'm', 'r'].forEach(function (x) { h += '<rect class="cell" x="' + X[x] + '" y="' + Y[y] + '" width="40" height="48"/>'; }); });
     (aim || []).forEach(function (a) { h += '<circle class="aim" cx="' + (X[a[1]] + 20) + '" cy="' + (Y[a[0]] + 24) + '" r="11"/>'; names.push(NM[a[0]] + 'の' + CO[a[1]]); });
-    return '<svg class="fig zone" viewBox="0 0 320 210" role="img" aria-label="投手から見たストライクゾーン。' + (names.length ? 'ねらう所：' + names.join('、') : '打者は右打ち') + '">' + h +
-      '<text x="160" y="203" text-anchor="middle">投手から見た図（右打者）</text><text x="92" y="92" text-anchor="end">外側</text><text x="228" y="92">内側</text></svg>' +
+    return '<svg class="fig zone" viewBox="0 0 320 210" role="img" aria-label="ピッチャーから見たストライクゾーン。' + (names.length ? 'ねらう所：' + names.join('、') : 'バッターは右打ち') + '">' + h +
+      '<text x="160" y="203" text-anchor="middle">ピッチャーから見た図（右バッター）</text><text x="92" y="92" text-anchor="end">外側</text><text x="228" y="92">内側</text></svg>' +
       (names.length ? '<p class="key">● ねらう所</p>' : '');
   }
 
@@ -187,7 +187,7 @@
     });
     h += '<p class="muted">答えたポジション：' + n + ' / ' + total + '</p>';
     if (n || locked) h += '<div id="erase"><button type="button" class="btn small" data-act="erase">' + (locked ? '読めない記録を消す…' : '記録を消す…') + '</button></div>';
-    h += '<div class="card"><h2>このアプリの見方</h2><p>答えは、よく教えられる形の一例です。点差・回・打者の力で変わることがあります。監督・コーチの考えとちがうときは、チームの決まりを優先してください。</p></div>';
+    h += '<div class="card"><h2>このアプリの見方</h2><p>答えは、よく教えられる形の一例です。点差・回・バッターの力で変わることがあります。監督・コーチの考えとちがうときは、チームの決まりを優先してください。</p></div>';
     show(h, focus, true);
   }
 
