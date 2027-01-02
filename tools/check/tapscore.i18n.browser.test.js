@@ -14,6 +14,7 @@ import { pathToFileURL } from "node:url";
 import { test } from "node:test";
 import { chromium } from "playwright";
 import { startServer } from "./server.mjs";
+import { tapscoreTerms } from "./tapscore-terms.mjs";
 
 const ROOT = new URL("../../", import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1");
 const NOW = new Date("2026-05-03T03:00:00Z"); // 日本時間 2026-05-03（日）12:00
@@ -1041,6 +1042,8 @@ test("TapScore の日本語版の画面と書き出しの本文が、main の版
         let body = baselineFile(baseRef, pathname);
         if (!body) { res.writeHead(404, { "cache-control": "no-store" }); res.end("not in base"); return; }
         if (pathname === "/TapScore/app.js") body = patchBase(body.toString("utf8"));
+        // 用語をカタカナにそろえた（横断点検 PR8）。main の版にも同じ置きかえを当てて比べる
+        if (pathname === "/TapScore/app.js" || pathname === "/TapScore/" || pathname === "/TapScore/index.html") body = tapscoreTerms(body.toString("utf8"));
         const ext = pathname.endsWith("/") ? ".html" : pathname.slice(pathname.lastIndexOf("."));
         res.writeHead(200, { "content-type": TYPES[ext] || "application/octet-stream", "cache-control": "no-store" });
         res.end(body);
