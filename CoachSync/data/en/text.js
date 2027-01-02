@@ -527,6 +527,114 @@ window.CS_TEXT_EN = {
           buddyVoice: '"Run through!" "Round it!"'
         }
       }
+    },
+    catch_ball_basics: {
+      name: 'Catch basics: grip, step, throw to the chest',
+      skillFocus: 'Gripping across the seams and stepping toward your partner to throw to their chest',
+      steps: {
+        1: {
+          label: 'Step 1 Basics: close range, grip across the seams, hit the chest',
+          coachFocus: 'At about 10 m, grip with the index and middle fingers across the seams and throw to your partner’s chest. Up to 20 throws each. Kids with shoulder or elbow pain do not throw',
+          coachNg: 'Throwing without checking the grip / throwing with the arm only and missing the chest by a lot',
+          buddyWatch: 'The partner watches: "Did it come to my chest?" and says "Nice!" when it does',
+          buddyVoice: '"Right to the chest!" "Good grip!"'
+        },
+        2: {
+          label: 'Step 2 Tempo: catch, step, and throw right away',
+          coachFocus: 'After catching, move the ball from glove to hand quickly, step toward the target, and throw. Widen the distance a little at a time, but do not throw all out (up to 20 throws each)',
+          coachNg: 'Throwing with the arm only, feet not moving',
+          buddyWatch: 'Waiting kids watch: "Did they step toward the target?"',
+          buddyVoice: '"Step!" "Quick transfer!"'
+        },
+        3: {
+          label: 'Step 3 Game-like: throw to where your partner moves',
+          coachFocus: 'The catcher moves 2–3 steps left or right, and the thrower throws to their chest where they moved. Up to 20 throws each. Finish with arm circles to cool down',
+          coachNg: 'Throwing to the old spot after the partner moves',
+          buddyWatch: 'The catching kid raises a hand and calls "Here!" to show the spot',
+          buddyVoice: '"Here!" "Nice throw!"'
+        }
+      }
+    },
+    cover_backup: {
+      name: 'Covering and backing up: who goes where on each ball',
+      skillFocus: 'Players not near the ball still run to their spot as soon as it is hit',
+      steps: {
+        1: {
+          label: 'Step 1 Basics: on the call, everyone runs to their spot',
+          coachFocus: 'The coach calls a ball such as "grounder to short" or "single to left", and without a ball everyone runs to their spot (cover a base or back up behind)',
+          coachNg: 'Stopping because the ball is not yours',
+          buddyWatch: 'The partner watches: "Did they move right after the call?"',
+          buddyVoice: '"Covered the base!" "Got behind!"'
+        },
+        2: {
+          label: 'Step 2 Tempo: with a ball, get behind the throw',
+          coachFocus: 'Field a fungo, throw it, and the backup player (right fielder behind first, pitcher behind home) gets there before the throw. Each player makes up to 5 throws, then switch',
+          coachNg: 'Starting to run only after the throw goes wild',
+          buddyWatch: 'Waiting kids watch: "Did they get behind before the throw?"',
+          buddyVoice: '"Beat the throw!" "Backup OK!"'
+        },
+        3: {
+          label: 'Step 3 Game-like: with runners, call out where you are going',
+          coachFocus: '[Ages 9+] Hit fungoes with runners on, and everyone calls "Base!", "Cover!", or "Behind!" as they run. Each player makes up to 5 throws, then switch',
+          coachNg: 'Two players going to the same spot without talking',
+          buddyWatch: 'Waiting kids read out ball cards that list where each player goes',
+          buddyVoice: '"Base!" "Behind!"'
+        }
+      }
+    },
+    tagup_advance: {
+      name: 'Tagging up and deciding to run',
+      skillFocus: 'Deciding at the crack of the bat whether to go back or go ahead on fly balls and grounders',
+      steps: {
+        1: {
+          label: 'Step 1 Basics: go back or go ahead on the coach’s call',
+          coachFocus: 'Runners stand on a base, and the coach calls "Grounder", "Fly", or "Liner". On a grounder go to the next base; on a fly or liner go back to the base',
+          coachNg: 'Thinking after the call and starting late',
+          buddyWatch: 'The partner watches: "Did they move right after the call?"',
+          buddyVoice: '"Grounder, go!" "Got back!"'
+        },
+        2: {
+          label: 'Step 2 Tempo: on a caught fly, touch the base and go',
+          coachFocus: 'A runner on third keeps a foot on the base, and runs the moment the outfield player catches the fly. The coach watches that the foot does not leave before the catch',
+          coachNg: 'Leaving the base before the catch',
+          buddyWatch: 'Waiting kids call "Caught!" as the start signal',
+          buddyVoice: '"Caught!" "Nice start!"'
+        },
+        3: {
+          label: 'Step 3 Game-like: change how you run with the outs',
+          coachFocus: '[Ages 9+] The coach says the number of outs, then tosses a fly. With two outs, run at contact; with no one or one out, watch whether it is caught first',
+          coachNg: 'Running the same way without checking the outs',
+          buddyWatch: 'Waiting kids ask "How many outs?" before each ball and have the runner answer',
+          buddyVoice: '"Two outs, go now!" "Watch first!"'
+        }
+      }
+    },
+    pitcher_cover_first: {
+      name: 'Pitcher covering first base',
+      skillFocus: 'On a grounder to the right side, the pitcher runs to first at once, takes the throw before the bag, and steps on it',
+      steps: {
+        1: {
+          label: 'Step 1 Basics: on a grounder to the right side, run to first at once',
+          coachFocus: 'When the coach rolls a grounder to the right side, the pitcher runs to first from the follow-through. Without a ball, learn the path (to a spot in front of the line, then parallel to it)',
+          coachNg: 'Starting only after watching the ball / running straight at the bag',
+          buddyWatch: 'The partner watches: "Did they start the moment the ball was hit?"',
+          buddyVoice: '"Off right away!" "Good path!"'
+        },
+        2: {
+          label: 'Step 2 Tempo: take the first baseman’s throw and step on the bag',
+          coachFocus: 'The first baseman fields the grounder and gives the running pitcher a light underhand toss. The pitcher catches it, steps on the corner of the bag, and runs on into foul territory. Pitchers and first basemen each do up to 10 reps, then switch',
+          coachNg: 'Stopping on the bag / standing in the runner’s path',
+          buddyWatch: 'Waiting kids watch: "Did they run on into foul territory after stepping on it?"',
+          buddyVoice: '"Stepped on it!" "Got out of the way!"'
+        },
+        3: {
+          label: 'Step 3 Game-like: with a runner, talk to each other',
+          coachFocus: '[Ages 9+] A runner runs to first. The first baseman calls "Cover!", the pitcher answers "Here!", then takes the throw. Pitchers and first basemen each do up to 10 reps, then switch. On days with pitching practice, check for fatigue together with the pitch count',
+          coachNg: 'Not talking, so both the first baseman and the pitcher go for the ball',
+          buddyWatch: 'A waiting kid is the runner and says whether they heard the pitcher’s call',
+          buddyVoice: '"Cover!" "Here!"'
+        }
+      }
     }
   }
 };
