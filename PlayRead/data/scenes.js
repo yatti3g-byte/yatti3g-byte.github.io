@@ -62,7 +62,7 @@
   var TSB = {
     'double-play': 'ダブルプレー（併殺）',
     'dropped-third-strike': '振り逃げ',
-    'error-throwing': '送球失策（悪送球）',
+    'error-throwing': '送球エラー（悪送球）',
     'fly-out': 'フライ・ライナーのアウト',
     'force-tag-out': 'フォースアウト・タッチアウト',
     'ground-out': '内野ゴロのアウト',
@@ -75,7 +75,7 @@
     'stolen-base': '盗塁',
     'strikeout-swinging-looking': '空振り三振・見逃し三振',
     'walk-hbp': 'フォアボール・デッドボール',
-    'wp-vs-pb': '暴投（WP）・捕逸（PB）'
+    'wp-vs-pb': 'ワイルドピッチ（WP）・パスボール（PB）'
   };
 
   var CATEGORIES = [
