@@ -99,7 +99,7 @@
   function arrow(a, b, cls) {
     return '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" class="' + cls + '" marker-end="url(#pr-ar)"/>';
   }
-  // opt.all＝全員の動きの矢印、opt.pre＝打つ前の立ち位置（{人: [x, y]}）、opt.me＝選んだ人
+  // opt.all＝主な人の動きの矢印、opt.pre＝打つ前の立ち位置（{人: [x, y]}）、opt.me＝選んだ人
   function field(s, opt) {
     opt = opt || {};
     var g = '<path class="grass" d="M150 296 L8 150 A200 200 0 0 1 292 150 Z"/><path class="dirt" d="M150 236 L214 172 L150 108 L86 172 Z"/>';
@@ -126,7 +126,7 @@
     if (s.who.BR) g += '<circle class="runner' + (opt.me === 'BR' ? ' me' : '') + '" cx="' + PT.BR[0] + '" cy="' + PT.BR[1] + '" r="7"/>';
     var label = sit(s) + 'の図' + (opt.pre ? '（打つ前の立ち位置）' : opt.all ? '（主な人の動き）' : '');
     return '<svg class="fig" viewBox="0 0 300 300" role="img" aria-label="' + esc(label) + '"><defs><marker id="pr-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="a-move" d="M0 0L10 5L0 10z"/></marker></defs>' + g + '</svg>' +
-      '<p class="key"><span><i class="k-runner"></i>走者</span>' + (opt.pre ? '<span><i class="k-spot"></i>点線の丸：定位置</span><span><i class="k-moved"></i>色の丸：動かす人</span>' : (s.ball ? '<span><i class="k-ball"></i>打球・送球</span>' : '')) + (opt.all ? '<span><i class="k-move"></i>全員の動き</span>' : '') + '</p>';
+      '<p class="key"><span><i class="k-runner"></i>走者</span>' + (opt.pre ? '<span><i class="k-spot"></i>点線の丸：定位置</span><span><i class="k-moved"></i>色の丸：動かす人</span>' : (s.ball ? '<span><i class="k-ball"></i>打球・送球</span>' : '')) + (opt.all ? '<span><i class="k-move"></i>主な人の動き</span>' : '') + '</p>';
   }
   // ストライクゾーン。投手から見た図。左が右打者の外側
   function zone(aim) {

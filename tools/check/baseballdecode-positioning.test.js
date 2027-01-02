@@ -50,3 +50,14 @@ test("同じ条件の行は1つだけで、表にある走者の組はすべて�
     }
   }
 });
+
+// 表にない走者の組（二塁だけ・一三塁）は、カードの案内文で「まだ表にありません」と知らせる（Issue #235 PR4、muse BD-01）。
+// 行を足したら、この確認と案内文の両方を直す
+test("表にない走者の組を、カードの案内文で知らせている", () => {
+  const has = set => rows.some(r => [...r.runners].sort().join() === set);
+  const app = fs.readFileSync(path.join(ROOT, "BaseballDecode/app.js"), "utf8");
+  const lead = app.match(/lead\.textContent = '([^']*)'/)[1];
+  assert.equal(has("B2"), false, "二塁だけの行を足したら、案内文を直す");
+  assert.equal(has("B1,B3"), false, "一三塁の行を足したら、案内文を直す");
+  assert.match(lead, /二塁だけ・一三塁の条件は、まだ表にありません。/);
+});

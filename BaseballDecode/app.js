@@ -1221,7 +1221,7 @@
       h.textContent = '条件ごとの立ち位置（打つ前）';
       const lead = document.createElement('p');
       lead.className = 'bd-pp-lead';
-      lead.textContent = 'この用語を根拠にした、立ち位置の判断の表です。打者の強さやチームの決まりで変わるときは、チームの決まりを優先してください。';
+      lead.textContent = 'この用語を根拠にした、立ち位置の判断の表です。打者の強さやチームの決まりで変わるときは、チームの決まりを優先してください。二塁だけ・一三塁の条件は、まだ表にありません。';
       section.append(h, lead);
       for (const row of rows) {
         const d = document.createElement('details');

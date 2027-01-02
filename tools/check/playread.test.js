@@ -111,3 +111,15 @@ test("作った確率や、大リーグの得点の目安を書いていない",
   assert.doesNotMatch(texts, /\d\.\d/);
   assert.doesNotMatch(texts, /\d+%|％|10回のうち/);
 });
+
+// 図の凡例と答えの図が、ことばと合っている（Issue #235 PR4 のレビュー）
+// - 場面ごとに出すのは一部の人なので、凡例は「主な人の動き」（「全員の動き」とは書かない）
+// - pit-001：捕手の正解は「低めの真ん中に構える」なので、投手のねらう所も低めだけ
+test("図の凡例が「主な人の動き」で、pit-001 のねらう所が捕手の構えと合う", () => {
+  const app = fs.readFileSync(path.join(ROOT, "PlayRead/app.js"), "utf8");
+  assert.ok(!app.includes("全員の動き"), "app.js に「全員の動き」が残っている");
+  assert.ok(app.includes('<i class="k-move"></i>主な人の動き</span>'), "凡例が「主な人の動き」");
+  const s = scene("pit-001");
+  assert.equal(s.who.C.answer, "middle");
+  assert.deepEqual(s.who.P.zone, ["lm"]);
+});
