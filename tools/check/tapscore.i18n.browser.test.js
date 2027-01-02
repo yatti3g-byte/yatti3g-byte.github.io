@@ -143,7 +143,8 @@ const BASE_FIXES = [
 function patchBase(text) {
   let t = text;
   // 直しの後の文がもう入っているときは当てない（直しの後の文が前の文を含む組では、2回当たってしまうため）
-  for (const [from, to] of BASE_FIXES) if (!t.includes(to) && t.includes(from)) t = t.replace(from, to);
+  // 用語をカタカナにした（PR8）あとの main では、直しの後の文もカタカナになっている。カタカナにした形でも入っていれば当てない
+  for (const [from, to] of BASE_FIXES) if (!t.includes(to) && !t.includes(tapscoreTerms(to)) && t.includes(from)) t = t.replace(from, to);
   return t;
 }
 
