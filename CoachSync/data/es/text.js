@@ -28,19 +28,19 @@ window.CS_TEXT_ES = {
   themes: {
     speed: 'Jugadas limpias a velocidad de juego (atrapa y pasa la bola rápido, a ritmo de 1-2)',
     firstStep: 'Un primer paso más rápido y comunicación clara con tus compañeros',
-    attack: 'Juega con decisión: sin miedo a equivocarte, siempre un paso hacia adelante',
-    lowgrade: 'Buena técnica y diversión cantando en voz alta',
+    attack: 'Primer paso rápido hacia la bola, y bloquea delante del cuerpo la que no puedas atrapar (juega con decisión)',
+    lowgrade: 'Elige un punto de buena técnica y anímense en voz alta cuando lo logren',
     rain: 'Cuida dónde pisas y no te excedas (sin barridas ni tiros fuertes)',
     batting: 'Batea fuerte hacia el centro (dirige los batazos a la red o lejos de las personas)'
   },
   flow: { warmup: 'Calentamiento', catch: 'Pases de calentamiento', cooldown: 'Enfriamiento', baserun: 'Corrido de bases', groundPrep: 'Arreglo del terreno' },
   samples: {
     standard: { name: 'Práctica de siempre (estándar)', desc: '3 grupos rotan por defensa, bateo y corrido de bases. Se abre con la forma actual' },
-    lowgrade: { name: '6 a 8 años', desc: 'Sobre todo el Paso 1, 10 minutos por rotación, ejercicios con poca carga para el brazo' },
-    small: { name: 'Equipo pequeño', desc: '2 grupos, 30 minutos de defensa y 30 de bateo' },
+    lowgrade: { name: '6 a 8 años', desc: 'Sobre todo el Paso 1, 10 minutos por rotación, ejercicios con pocos tiros' },
+    small: { name: 'Equipo pequeño', desc: '2 grupos, 30 minutos de defensa y 30 de bateo. Haz una pausa para tomar agua a mitad, y fija las repeticiones por jugador (por ejemplo, 10 rodados, 10 swings) antes de cambiar' },
     rain: { name: 'Después de la lluvia', desc: 'Primero el arreglo del terreno. Sin barridas ni tiros fuertes' },
-    defense: { name: 'Día de defensa', desc: 'Solo defensa, por posición (batería, cuadro, jardines)' },
-    batting: { name: 'Día de bateo', desc: 'Sobre todo tee y toques de bola. Cuidado con hacia dónde van los batazos' }
+    defense: { name: 'Día de defensa', desc: 'Solo defensa, por posición (batería, cuadro, jardines). Pon un ejercicio sin tiros entre los ejercicios con tiros, y fija antes cuántos tiros hace cada jugador' },
+    batting: { name: 'Día de bateo', desc: 'Sobre todo tee y toques de bola. Fija las repeticiones por jugador (por ejemplo, series de 10) antes de cambiar, y cuidado con hacia dónde van los batazos' }
   },
   drills: {
     grounder_transfer: {
@@ -102,9 +102,9 @@ window.CS_TEXT_ES = {
       skillFocus: 'Posición de lado para recibir y una línea recta de tiro',
       steps: {
         1: {
-          label: 'Paso 1 Base: manos arriba, espera de lado',
-          coachFocus: 'El cortador se pone en línea entre quien tira y el objetivo, sube las dos manos por encima de la cabeza y pide la bola de lado',
-          coachNg: 'Esperar de frente a quien tira (el tiro a la siguiente base tarda más)',
+          label: 'Paso 1 Base: pide con las manos arriba y ponte de lado antes de atrapar',
+          coachFocus: 'El cortador se pone en línea entre quien tira y el objetivo, mira a quien tira y pide la bola con las dos manos por encima de la cabeza. Justo antes de atrapar, ábrete hacia el lado del guante y ponte de lado',
+          coachNg: 'Seguir de frente hasta atrapar, sin ponerse de lado (el tiro a la siguiente base tarda más)',
           buddyWatch: 'Los tres revisan juntos: “¿Estamos en línea recta?”',
           buddyVoice: '“¡Línea recta!” “¡Veo tus manos!”'
         },
@@ -130,7 +130,7 @@ window.CS_TEXT_ES = {
       steps: {
         1: {
           label: 'Paso 1 Base: cabeza quieta, batea hacia el centro',
-          coachFocus: 'Sigue mirando el tee 1 segundo después del contacto y conecta una línea fuerte hacia el centro',
+          coachFocus: 'Sigue mirando el tee 1 segundo después del contacto y conecta una línea fuerte hacia el centro. Batea hacia la red; quien pone la bola se aleja fuera del alcance del bate después de ponerla. No pongas a nadie donde van los batazos',
           coachNg: 'La cabeza gira hacia el lanzador demasiado pronto en el contacto (sacar la cabeza)',
           buddyWatch: 'El compañero que pone la bola mira: “¿Subió la barbilla en el contacto?”',
           buddyVoice: '“¡La cabeza se quedó abajo!” “¡Qué línea!”'
@@ -157,7 +157,7 @@ window.CS_TEXT_ES = {
       steps: {
         1: {
           label: 'Paso 1 Base: 10 bolas al 70 %, misma trayectoria',
-          coachFocus: 'Haz el swing relajado al 70 %, termina completo y vuelve enseguida a la posición de bateo',
+          coachFocus: 'Haz el swing relajado al 70 %, termina completo y vuelve enseguida a la posición de bateo. Quien lanza el toss se pone en diagonal adelante, detrás de una red de protección, y quien batea le pega hacia la red',
           coachNg: 'Tambalearse al terminar / batear solo con los brazos y que el bate se caiga',
           buddyWatch: 'Quien lanza el toss revisa que la persona que batea vuelva a la misma posición antes del siguiente',
           buddyVoice: '“¡Buen ritmo!” “¡3 más, termina el swing!”'
@@ -184,7 +184,7 @@ window.CS_TEXT_ES = {
       steps: {
         1: {
           label: 'Paso 1 Base: bate a la altura de tus ojos, ajusta con las rodillas',
-          coachFocus: 'Pon el bate a la altura de tus ojos y ajusta la altura doblando las rodillas, no moviendo las manos',
+          coachFocus: 'Pon el bate a la altura de tus ojos y ajusta la altura doblando las rodillas, no moviendo las manos. Quien lanza tira suave desde detrás de una red de protección, y no pongas a nadie hacia donde rueda el toque',
           coachNg: 'Bajar el bate y empujar la bola con las manos',
           buddyWatch: 'Quien observa revisa: “¿Ajusta la altura con las rodillas, sin empujar el bate hacia adelante?”',
           buddyVoice: '“¡Buenas rodillas!” “¡La mataste!”'
@@ -224,8 +224,8 @@ window.CS_TEXT_ES = {
           buddyVoice: '“¡Rápido y preciso!” “¡Gran control!”'
         },
         3: {
-          label: 'Paso 3 Juego: toma el tiempo de 10 idas y vueltas',
-          coachFocus: 'Los compañeros hacen 10 tiros seguidos sin bote y toman el tiempo (si hay un error, vuelven a empezar)',
+          label: 'Paso 3 Juego: 10 tiros, precisión y tiempo',
+          coachFocus: 'Los compañeros hacen 10 tiros y cuentan cuántos llegan al pecho, y el tiempo (sin volver a empezar; hasta 15 tiros por jugador)',
           coachNg: 'Quien recibe intenta atrapar con una mano sin cuidado y se le cae',
           buddyWatch: 'Los compañeros se recuerdan: “Atrapa con las dos manos y tira enseguida”',
           buddyVoice: '“¡Dos manos!” “¡Buen ritmo, 3 más!”'
@@ -238,7 +238,7 @@ window.CS_TEXT_ES = {
       steps: {
         1: {
           label: 'Paso 1 Base: despega con 3 pasos laterales y regresa',
-          coachFocus: 'Despega con 3 pasos laterales sin cambiar la altura de la cabeza y, con la señal, regresa rápido a la base, de cabeza o de pie',
+          coachFocus: 'Despega con 3 pasos laterales (una primera guía) sin cambiar la altura de la cabeza y, con la señal, regresa rápido a la base de pie (de cabeza solo si tu liga lo permite y el coach lo revisó)',
           coachNg: 'Saltar durante el despegue y que la cabeza suba y baje',
           buddyWatch: 'Quienes esperan miran: “¿La cabeza sube y baja durante el despegue?”',
           buddyVoice: '“¡Bien abajo!” “¡Regreso rápido!”'
@@ -264,10 +264,10 @@ window.CS_TEXT_ES = {
       skillFocus: 'Correr sin perder velocidad y cómo pisar la base',
       steps: {
         1: {
-          label: 'Paso 1 Base: empieza la curva 3 pasos antes, pisa con el pie izquierdo',
-          coachFocus: 'Empieza a abrir la curva 3 pasos antes de la base, pisa la esquina de adentro con el pie izquierdo y toma el camino más corto',
+          label: 'Paso 1 Base: abre la curva antes y pisa la esquina de adentro',
+          coachFocus: 'Empieza a abrir la curva unos 3 pasos antes de la base (una guía; cámbiala según tu velocidad), pisa la esquina de adentro (con el pie izquierdo si puedes) y toma el camino más corto',
           coachNg: 'Correr recto a la base y luego abrirse demasiado',
-          buddyWatch: 'Quienes esperan miran: “¿Empezó la curva 3 pasos antes de la base?”',
+          buddyWatch: 'Quienes esperan miran: “¿Empezó la curva antes de la base?”',
           buddyVoice: '“¡Vuelta perfecta!” “¡Sin frenar!”'
         },
         2: {
@@ -292,7 +292,7 @@ window.CS_TEXT_ES = {
       steps: {
         1: {
           label: 'Paso 1 Base: fija el conteo de lanzamientos y lanza al guante',
-          coachFocus: 'Fija el conteo de lanzamientos de cada lanzador antes de empezar (por ejemplo, 20 lanzamientos) y lanza al guante del receptor con la misma mecánica',
+          coachFocus: 'Fija el conteo de lanzamientos de cada lanzador antes de empezar, según la edad, lo que lanzó los días anteriores y el próximo juego (por ejemplo, 20 lanzamientos para 9 años o más; no uses el límite del torneo como meta de práctica) y lanza al guante del receptor con la misma mecánica',
           coachNg: 'Lanzar sin contar / forzar el lanzamiento solo con el brazo',
           buddyWatch: 'El siguiente lanzador cuenta en voz alta cada 10 lanzamientos y cuando faltan 5',
           buddyVoice: '“¡Buen lanzamiento!” “¡5 más!”'
@@ -319,14 +319,14 @@ window.CS_TEXT_ES = {
       steps: {
         1: {
           label: 'Paso 1 Base: posición baja, atrapa y deja el guante quieto',
-          coachFocus: 'Con todo el equipo puesto, ponte bajo y atrapa bolas lanzadas de cerca sin mover el guante (déjalo quieto 1 segundo después de atrapar)',
+          coachFocus: 'Con todo el equipo puesto (careta, casco, peto, espinilleras y protector), ponte bajo y atrapa bolas lanzadas de cerca sin mover el guante (déjalo quieto 1 segundo después de atrapar)',
           coachNg: 'El guante se va hacia abajo o hacia afuera al atrapar',
           buddyWatch: 'Quien lanza mira: “¿El guante se queda quieto después de atrapar?”',
           buddyVoice: '“¡Bien quieto!” “¡Gran posición!”'
         },
         2: {
           label: 'Paso 2 Ritmo: bloquea con el cuerpo las bolas que botan en la tierra',
-          coachFocus: 'Con bolas que botan, lanzadas de cerca, baja las rodillas al suelo, bloquea delante del cuerpo y deja la bola enfrente',
+          coachFocus: 'Con bolas blandas que botan, lanzadas de cerca, mete la barbilla, curva la espalda, baja las rodillas al suelo, tapa con el guante el hueco entre las rodillas, bloquea delante del cuerpo y deja la bola enfrente',
           coachNg: 'Estirar solo el guante y que la bola pase',
           buddyWatch: 'Quienes esperan miran: “¿La bola cayó delante del cuerpo?”',
           buddyVoice: '“¡Buena parada!” “¡La dejaste enfrente!”'
@@ -387,7 +387,7 @@ window.CS_TEXT_ES = {
         },
         3: {
           label: 'Paso 3 Juego: agrega un toque y una cobertura',
-          coachFocus: '[9 años o más] Después de atrapar, haz el movimiento de tocar (como si tocaras a un corredor) antes de tirar a la siguiente base. Después de tirar, corre a cubrir la siguiente base',
+          coachFocus: '[9 años o más] Después de atrapar, haz el movimiento de tocar (como si tocaras a un corredor) antes de tirar a la siguiente base. Después de tirar, ponte detrás de la base a la que tiraste, por si el tiro se escapa',
           coachNg: 'Tirar enseguida sin el movimiento de tocar / quedarse mirando después del tiro',
           buddyWatch: 'Quienes esperan miran: “¿Después del tiro, corrió a cubrir?”',
           buddyVoice: '“¡Buen toque!” “¡Cobertura rápida!”'
@@ -434,7 +434,7 @@ window.CS_TEXT_ES = {
         },
         2: {
           label: 'Paso 2 Ritmo: canta quién la toma',
-          coachFocus: 'Lee hacia dónde rueda la bola: quien fildea canta “¡Mía!” y los demás cantan “¡Primera!” para indicar la base. La segunda base (o el coach si no hay) cubre primera',
+          coachFocus: 'Lee hacia dónde rueda la bola: quien fildea canta “¡Mía!” y los demás cantan “¡Primera!” para indicar la base. La segunda base (o el coach si no hay) cubre primera. Si tercera base sale al frente, el campocorto cubre tercera; si el receptor sale, el lanzador (o el coach) cubre home',
           coachNg: 'Dos jugadores van por la misma bola y chocan / fildear sin cantar',
           buddyWatch: 'Quienes esperan miran: “¿Hubo un canto antes de atrapar?”',
           buddyVoice: '“¡Mía!” “¡Primera!”'
@@ -468,7 +468,7 @@ window.CS_TEXT_ES = {
         },
         3: {
           label: 'Paso 3 Juego: cambia dónde pega, evita el doble',
-          coachFocus: '[9 años o más] El coach cambia dónde y qué tan fuerte pega la bola en la barda cada vez, y un bateador-corredor intenta llegar a segunda. Lleva la bola a segunda, por el cortador, antes que el corredor',
+          coachFocus: '[9 años o más] El coach cambia dónde y qué tan fuerte pega la bola en la barda cada vez, y un bateador-corredor intenta llegar a segunda. Lleva la bola a segunda, por el cortador, antes que el corredor (si pones un corredor en una base anterior, el cortador dice a qué base tirar)',
           coachNg: 'Leer mal el rebote y dejar que pase',
           buddyWatch: 'Quienes esperan juzgan: “¿La bola le ganó al corredor a segunda?”',
           buddyVoice: '“¡Out!” “¡Lectura perfecta!”'
@@ -495,7 +495,7 @@ window.CS_TEXT_ES = {
         },
         3: {
           label: 'Paso 3 Juego: de home a segunda con corredor',
-          coachFocus: '[9 años o más] Tira de home a segunda. Un corredor sale desde primera, y quien cubre segunda hace el toque. Tira bajo y fuerte: un bote está bien. Fija antes cuántas repeticiones hace cada jugador (por ejemplo, 5)',
+          coachFocus: '[9 años o más] Tira de home a segunda. Un corredor sale desde primera, y quien cubre segunda (campocorto o segunda base, decidido antes del lanzamiento) hace el toque. El jardinero central se pone detrás de segunda. Tira bajo y fuerte: un bote está bien. Fija antes cuántas repeticiones hace cada jugador (por ejemplo, 5)',
           coachNg: 'El tiro sale alto y el toque llega tarde',
           buddyWatch: 'Quienes esperan cantan “Out” o “Safe”',
           buddyVoice: '“¡Out!” “¡Bajo y fuerte!”'
