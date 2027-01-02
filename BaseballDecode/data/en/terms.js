@@ -237,7 +237,7 @@ window.BD_TERMS_EN = {
       '[The cutoff player cannot see behind] The infielder in the middle faces the outfielder, so they cannot see how far the runner has gone. The voice of the catcher or third baseman, who can see behind, is the lifeline.',
       '[A wall against bad throws] If a strong throw from the outfield goes off line, a cutoff player on the straight line can catch it and throw out another runner.'
     ],
-    misconception: 'Catching the ball and then looking around to decide where to throw is too late. Decide before the ball comes: no call means let it through, and a "Cut!" call means catch it and throw to second base (or third base).',
+    misconception: 'Catching the ball and then looking around to decide where to throw is too late. Decide as a team, before the ball comes, what to do if you can’t hear a call (catch it or let it through), and have the caller name the base too, like "Cut, second!"',
     drill: {
       name: 'Three-player "Cut! Let it go!" voice cutoff drill',
       steps: [
@@ -255,7 +255,7 @@ window.BD_TERMS_EN = {
     symptoms: ['Thrown out stealing', 'Cannot take the next base', 'A slow first step'],
     translation: 'When you start toward the next base, do not rock your weight the other way first. Use the foot on the side you are going as an axis, lean your body that way, and cross the other foot over for one big first step.',
     why: [
-      '[A 0.2 second loss is an out] First to second base is a world of about 3.5 seconds. A habit of rocking back first for momentum is enough to be out by a step.',
+      '[A 0.2 second loss is an out] First to second base takes about 3.5 seconds in adult baseball (less in youth baseball, with shorter base paths). A habit of rocking back first for momentum is enough to be out by a step.',
       '[You reach top speed late] With a forward lean and a crossover step from the start, you can reach top speed by your third step.'
     ],
     misconception: 'Standing your upper body up first, because you were told to start fast, means your feet cannot push the ground and just spin. Keep your head low and step out as if falling toward the next base.',
@@ -484,7 +484,7 @@ window.BD_TERMS_EN = {
       name: 'Infield, pitcher, and right fielder backup and cover drill',
       steps: [
         'The four infielders, the pitcher, and the right fielder take their positions, as if a grounder goes to shortstop or second base.',
-        'When the ball is hit, the first baseman covers first base, the other middle infielder covers second base, and the pitcher covers first base on a ball to the first-base side, or otherwise gets behind third base or home, matching the throw. The right fielder runs behind the first-base foul line.',
+        'When the ball is hit, the first baseman covers first base, the other middle infielder covers second base, and the pitcher covers first base on a ball to the first-base side. On other balls, with no runners, the pitcher stays near the mound ready for the next throw, and goes behind third base or home only when a throw is coming there. The right fielder runs behind the first-base foul line.',
         'As if the throw went wild, the right fielder picks the ball up and throws to the next base. Run through the whole play.'
       ],
       reps: '6 times, 2 sets',
@@ -516,7 +516,7 @@ window.BD_TERMS_EN = {
   'run-003': {
     title: 'Your lead and getting back (Rido no kijun to kirui no ishiki)',
     symptoms: ['Picked off', 'Cannot take a big lead', 'A slow first step'],
-    translation: 'Take a lead of 3 to 3.5 big steps (about 3.5 m) from first base. Keep your weight so you can start for second base at any time, and also get back within 0.5 seconds, foot or right hand first, to the back corner of the base (the right-field side).',
+    translation: 'Take a lead of 3 to 3.5 big steps (about 3.5 m) from first base as a starting guide (change it for your speed and the pitcher’s pickoff move, and always keep a lead you can get back from). Keep your weight so you can start for second base at any time, and also get back quickly, foot or right hand first, to the back corner of the base (the right-field side).',
     why: [
       '[Peace of mind makes the lead bigger] If you know the distance and posture that always get you back on a pickoff throw, you can take a big lead without fear.',
       '[Aim for the corner to dodge the tag] Going back to the middle of the base runs you into the place where the fielder waits with the glove. Going back low to the back corner dodges the tag more easily. In Japanese youth baseball, some tournaments ban headfirst dives back, so check your team rules and go back with your foot or hand as the basic way.'
@@ -525,7 +525,7 @@ window.BD_TERMS_EN = {
     drill: {
       name: '3-step lead, one-step back check',
       steps: [
-        'With your right foot on first base, side-step 3 big steps toward second base and stop. That is your standard lead.',
+        'With your right foot on first base, side-step 3 big steps toward second base and stop. That is your starting guide. Check that you can get back on a pickoff, then set your own lead.',
         'From there, as if for a pickoff throw, open your left foot big toward first base and reach your right hand to the right-field-side corner of first base and touch it. In Japanese youth baseball, some tournaments ban headfirst dives back, so follow your team rules.',
         'Check that one step plus your arm reach gets you to the corner of the base.'
       ],
@@ -537,7 +537,7 @@ window.BD_TERMS_EN = {
   'run-004': {
     title: 'Reading the ball and tagging up (Dakyu handan to tacchiappu no kijun)',
     symptoms: ['Taking off on a line drive', 'A late start on the tag-up', 'A late start to advance'],
-    translation: 'The moment the ball is hit, take only 2 steps off the base (the secondary lead) and read it: grounder, line drive, or fly ball. On a shallow fly, wait halfway. On a deep fly, go back to the base at once and start the moment it is caught. Those are the decision rules.',
+    translation: 'The moment the ball is hit, take only 2 steps off the base (the secondary lead) and read it: grounder, line drive, or fly ball. With 0 or 1 out, what you do on a fly depends on your base. Runners on first or second wait halfway on a fly that may or may not be caught, and go back to the base on a deep fly to be ready to tag up. A runner on third goes back to the base to be ready to tag up. On a tag-up, you may start the moment a fielder first touches the ball. With 2 outs, everyone runs on contact. Those are the decision rules.',
     why: [
       '[It prevents the double play] Running at full speed the moment the ball is hit, on a line drive or a shallow fly, gets you caught off the base for a double play.',
       '[Halfway, you can go either way] On an outfield fly that may be caught or may drop, waiting near the middle between bases lets you take the next base if it drops, and get back if it is caught.'
@@ -633,7 +633,7 @@ window.BD_TERMS_EN = {
     translation: 'When a throw from center field, right-center, or right field heads home, the first baseman gets on the straight line between the outfielder and home plate, and on the call from the catcher, switches between "Cut!" (stop it at the cutoff) and "Let it go!" (let it through to home).',
     note: 'For cutoff basics, see "The cutoff play: cut it or let it through" and "The cutoff line: cut it or let it through".',
     why: [
-      '[When the first baseman takes it] On throws home from center field, right-center, or right field, the first baseman often takes the cutoff. The second baseman covers second base or runs behind the cutoff, so the first baseman on the line also guards against the batter-runner going to second.',
+      '[When the first baseman takes it] On throws home from center field, right-center, or right field, the first baseman often takes the cutoff. When the first baseman goes out to the cutoff, first base is left open, so the second baseman covers first and the shortstop covers second to guard against the batter-runner moving up.',
       '[Stand on the straight line] The first baseman stands on the line between the outfielder and home plate and raises both hands so the outfielder can see them. They adjust the line with the calls from the catcher: "Right" and "Left". Getting too close to the outfielder makes the cutoff pointless, so keep some distance.',
       '[Cut or let go is the call from the catcher] The first baseman cannot see the runner well, so the decision follows the voice of the catcher. On "Let it go", they step aside and let the ball through. On "Cut", they catch it and throw to the next base, such as second base.',
       '[Sharing with first base] When the first baseman takes the cutoff, first base is empty (the second baseman often covers it). Share with everyone beforehand: this job is for stopping the runner at home, not for getting the out at first base.'
@@ -903,12 +903,12 @@ window.BD_TERMS_EN = {
     translation: 'The standard for deciding, by the power of the hitter, the inning, the score, and where the runners are, whether the outfielders play back (guarding against extra bases) or come in (stopping advances and runs on a single).',
     why: [
       '[The big rule: over your head is the end] An infield hit stops at first base, but a ball over an outfielder’s head becomes a double or triple and runs score at once. The basic rule is: when in doubt, play back (no doubles).',
-      '[Two exceptions for playing in] Come in boldly only in two spots: late in a tie game or a one-run game with two outs and a runner on second (one single ends it or takes the lead), and with one out and a runner on third, where a shallow fly lets you throw out the tag-up at home.'
+      '[Two spots to come in boldly] Come in boldly in two spots: late in a tie game or a one-run game with two outs and a runner on second (one single ends it or takes the lead), and with one out and a runner on third, where a shallow fly lets you throw out the tag-up at home. In other spots you may still move in a little, depending on the runners and the batter (see the positioning table for each situation).'
     ],
     theoryCompare: {
       traditional: 'Players were often told: outfielders always charge in at full speed and catch it on one hop; playing back is timid defense.',
       modern: 'The data says balls over the heads of the outfielders (extra-base hits) are the biggest cause of runs. In modern baseball, outside late one-run spots, the rule is to play deep, take away extra bases, and accept singles (no-doubles defense).',
-      verdict: 'Early and middle innings, play deep and stop extra bases. Switch to playing in only when the next run decides the game, such as late with two outs and a runner on second, or one out and a runner on third.'
+      verdict: 'Early and middle innings, play deep and stop extra bases. Switch to playing in boldly when the next run decides the game, such as late with two outs and a runner on second, or one out and a runner on third. For moving in a little, see the positioning table for each situation.'
     },
     misconception: 'When outfielders play in, running back while facing in is very hard. Playing in means accepting it: if the ball goes over your head, give up on it, and in exchange catch the liner in front on the fly. You need that resolve.',
     drill: {
@@ -1003,7 +1003,7 @@ window.BD_TERMS_EN = {
     note: 'For outfield depth, see "Outfield depth and playing in". For the cutoff line and cut or let go, see "The cutoff line: cut it or let it through".',
     why: [
       '[The cutoff and bases on a throw to third] On a fly to left-center or left field, if the throw goes to third base, the shortstop goes out for the cutoff and the second baseman goes to second base. On a fly to right-center or right field, throwing to third base, the shortstop takes the cutoff and the second baseman goes to second base. With a runner on third, throwing home, the cutoff job changes. The outfielder’s call comes first for catching it, and infielders chase only shallow balls. Team rules may change this, so check beforehand.',
-      '[With a runner on third] With zero or one out, the runner on third gets ready to tag up. When that runner leaves third on the tag-up, on a throw home from left field or left-center, the third baseman takes the cutoff and the shortstop goes around to third base. From center field, right-center, or right field, the first baseman takes the cutoff. The catcher waits at home plate and calls cut or let go by voice. The pitcher goes behind the throw home. Team rules may change this, so check beforehand.',
+      '[With a runner on third] With zero or one out, the runner on third gets ready to tag up. When that runner leaves third on the tag-up, on a throw home from left field or left-center, the third baseman takes the cutoff and the shortstop goes around to third base. From center field, right-center, or right field, the first baseman takes the cutoff, and if a runner is on first, the second baseman covers the open first base. The catcher waits at home plate and calls cut or let go by voice. The pitcher goes behind the throw home. Team rules may change this, so check beforehand.',
       '[Be ready if it drops] If the fly drops, the runners advance. With base cover set, there is a throw target to stop them at the next base. If everyone runs to the outfield, there is nowhere to throw when the ball is not caught.',
       '[Two outs changes it] With two outs, catching the fly ends the inning, so no tag-up readiness is needed. If it drops, the runners advance, so infielders keep base cover and the cutoff, and move to the next job after hearing the catch call.'
     ],
@@ -1052,7 +1052,7 @@ window.BD_TERMS_EN = {
     translation: 'In a spot where a sacrifice bunt is expected, split the jobs fully before the pitch: who goes to field the ball (charge), and who goes to which base (cover). It is a defensive rotation.',
     why: [
       '[If everyone chases the ball, the bases are empty] If the first baseman and third baseman both charge in at once, first base and third base are both empty, and there is nowhere to throw.',
-      '[The two basic rotations] One is the attacking shift: the first baseman and third baseman both charge, the second baseman covers first base, and the shortstop covers second base (third base if the runner is on second). The other is the safe shift: the first baseman stays at the base, and the third baseman, pitcher, and catcher field it.'
+      '[The two basic rotations] One is the attacking shift: the first baseman and third baseman both charge, the second baseman covers first base, and the shortstop covers second base (with a runner on second, the shortstop goes to third instead and second base is left open; this shape puts stopping the runner at third first). The other is the safe shift: the first baseman stays at the base, and the third baseman, pitcher, and catcher field it.'
     ],
     misconception: 'The biggest mistake is catching the bunt, then wondering where to throw. Before the pitch, the catcher gives the call: sure out at first, or go for second. The player who catches it throws to that base without hesitation.',
     drill: {
@@ -1184,7 +1184,7 @@ window.BD_TERMS_EN = {
       steps: [
         'Before practice, go to your position and walk from the base (or the foul line) to your standard spot. Count it in shoe lengths or big steps.',
         'Picture a right-handed hitter and a left-handed hitter. Decide where you move 2 steps for each (guarding the pull side or the opposite field).',
-        'When you can see the catcher’s sign (outside or inside), move 1 step that way before the pitcher starts.'
+        'If the catcher or bench gives a signal (outside or inside), move 1 step that way after the pitcher starts the delivery (moving early tips off the batter). Teams without signals decide the direction from the batter and the count.'
       ],
       reps: 'Every inning, for every hitter',
       goal: 'You stop standing there for no reason. You can say why: this hitter may be late, so you move 2 steps toward second base.'
@@ -1208,7 +1208,7 @@ window.BD_TERMS_EN = {
         'The fielder covering the base catches it 1 step in front of the base, steps on the base, and throws to first base.'
       ],
       reps: '10 starting with the shortstop + 10 starting with the second baseman',
-      goal: 'From bat contact to the ball in the first baseman’s glove in 4.2 seconds or less is a strong-team level.'
+      goal: 'Time it from bat contact to the ball in the first baseman’s glove. Beating your team’s last time is a pass (for strong high school teams, 4.2 seconds or less is the guide).'
     },
     diagramCaption: 'The second baseman and shortstop pinch in 2 steps forward and 2 steps toward second base from their standard spots, so they reach second base sooner.'
   },
@@ -1220,7 +1220,7 @@ window.BD_TERMS_EN = {
       '[A squeeze or a grounder to third base turns on 1 second] When the runner on third base has already started, standing up from a deep set-up makes the tag at home or the bunt play 0.5 seconds late, and the runner is safe.',
       '[A wider view lets you direct the infield] A little in front, half-turned or leaning low, you see the runner’s start and the hitter’s bunt set-up sooner, and calling to the pitcher and infield is easier.'
     ],
-    misconception: 'The worst move is catching the ball and stopping to wonder where to throw. Decide before the pitch: on a pitchout, catch it and tag the runner from third base at once (or throw to third base); on a bunt, throw to first base if that out is sure, and go home (or to third base) if the runner from third base has come too far. Do not move up so far that the bat can hit your mitt; that is catcher’s interference.',
+    misconception: 'The worst move is catching the ball and stopping to wonder where to throw. Decide before the pitch: on a pitchout, catch it and tag the runner from third base coming home (or throw to third base if that runner went back); on a bunt, throw to first base if that out is sure, and go home (or to third base) if the runner from third base has come too far. Do not move up so far that the bat can hit your mitt; that is catcher’s interference. Never catch in front of or over home plate.',
     drill: {
       name: 'Catcher playing in: squeeze and bunt work in 3 steps',
       steps: [
@@ -1349,12 +1349,12 @@ window.BD_TERMS_EN = {
   'run-008': {
     title: 'In a rundown (Ranna de hasamareta toki)',
     symptoms: ['Caught in a rundown, you give up and get tagged at once', 'You end up on the same base as the runner behind you', 'You cannot buy time in a rundown'],
-    translation: 'The moment you are caught, switch your goal completely: not getting safe yourself, but lasting even 1 second longer, buying time for the runner behind you to reach the next base, and drawing a bad throw.',
+    translation: 'Once you are caught, put "don’t get tagged out right away" first: last even 1 second longer, buy time for the runner behind you to reach the next base, and draw a mistake. If a throw goes off line or you slip a tag, also go for safe by getting back or getting through to the next base.',
     why: [
-      '[The caught runner’s job is buying time and moving the runner behind] With runners on first and second base, first and third base, or second and third base, getting out at once stops the runner behind you. Last close to 10 seconds, and the runner from first base reaches second base, and the runner from second base reaches third base, for sure.',
-      '[After the third trip back and forth, defensive mistakes jump] The more throws fielders make, the more they rush. Throws hit the runner, and tags and base cover cross each other, much more often.'
+      '[The caught runner’s job is buying time and moving the runner behind] With runners on first and second base, first and third base, or second and third base, getting out at once stops the runner behind you. The longer you last, the easier it is for the runner from first base to reach second base, and the runner from second base to reach third base.',
+      '[More throws, more defensive mistakes] The more throws fielders make, the more they rush, and bad throws and collisions on tags happen more often. A fielder without the ball who blocks your path is obstruction.'
     ],
-    misconception: 'The worst move is stopping while you wonder whether to go back to your base or on to the next base. The rule is to let them chase you toward the next base (second base, third base, or home), check that the runner behind you has reached the next base, and only then get out.',
+    misconception: 'The worst move is stopping while you wonder whether to go back to your base or on to the next base. The rule is to not get tagged out right away: let them chase you toward the next base (second base, third base, or home) and move the runner behind you up. If a throw goes off line or you slip a tag, go straight back or on to the next base and try to be safe.',
     drill: {
       name: 'Rundown: fake throws and sharp reversals',
       steps: [
@@ -1365,7 +1365,7 @@ window.BD_TERMS_EN = {
       reps: '4 runs, 2 sets',
       goal: 'You reverse the moment the ball leaves the fielder’s hand and make the defense throw 3 or more times. That is a big win for the runner.'
     },
-    diagramCaption: 'Switch the goal to buying time, moving the runner behind you, and drawing a bad throw. Reverse the moment the fielder lets go of the ball, and last 3 or more trips.'
+    diagramCaption: 'Switch the goal to buying time, moving the runner behind you, and drawing a bad throw. Reverse the moment the fielder lets go of the ball, and last as long as you can. If you get a chance, get back to the base.'
   },
   'run-009': {
     title: 'Leads from second and third (Nirui sanrui kara no rido to sutato)',
@@ -1662,7 +1662,7 @@ window.BD_TERMS_EN = {
       modern: 'At strong schools and in the pros, the call is decided when the runner steps on second base, from the outfielder’s catching pose. From beside the line toward home, the gesture is settled when the runner is 3 to 4 steps from third base. This traffic-light system is followed through.',
       verdict: 'The strong-team third-base coach stands toward home, not on third base, and finishes every decision and sign before the runner reaches third base.'
     },
-    misconception: 'It is not send the runner when in doubt, or stop the runner when in doubt. The basic call is this: with 2 outs, judge from the runner’s speed and the outfielder’s arm and throw accuracy, and send a little more boldly. In Japanese youth baseball, throws often go off line, but running speed also differs a lot, so do not send the runner into a hopeless play. With 0 or 1 out, if the runner is still short of third base when the outfielder catches the ball, stop the runner.',
+    misconception: 'It is not send the runner when in doubt, or stop the runner when in doubt. The basic call is this: with 2 outs, judge from the runner’s speed and the outfielder’s arm and throw accuracy, and send a little more boldly. In Japanese youth baseball, throws often go off line, but running speed also differs a lot, so do not send the runner into a hopeless play. With 0 or 1 out, if the runner is still short of third base when the outfielder fields the hit, stop the runner.',
     drill: {
       name: 'Third-base coach: stand toward home, 2-out and 1-out calls',
       steps: [
@@ -2235,9 +2235,9 @@ window.BD_TERMS_EN = {
   'pit-006': {
     title: 'Quick pitch and pickoff timing (Kuikku moshon to kensei no ma-ai)',
     symptoms: ['Runners steal on you easily', 'Your control breaks down from the set position', 'Your pickoff timing does not match'],
-    translation: 'From the set position, without lifting your leg high, you slide your front foot just above the ground and pitch to the catcher in 1.15 to 1.25 seconds, and you vary the timing so you do not pitch in the same number of seconds every time.',
+    translation: 'From the set position, without lifting your leg high, you slide your front foot just above the ground and pitch to the catcher quickly (for high school and older, 1.15 to 1.25 seconds is the guide), and you vary the timing so you do not pitch in the same number of seconds every time.',
     why: [
-      '[Stopping steals is joint work by pitcher and catcher] Even if the catcher throws to second in 1.9 seconds, if the pitcher takes 1.5 seconds, the total is 3.4 seconds and a fast runner is safe easily. If the pitcher throws in 1.2 seconds, the total is 3.1 seconds and you can get the out.',
+      '[Stopping steals is joint work by pitcher and catcher] By the guide for high school and older, even if the catcher throws to second in 1.9 seconds, if the pitcher takes 1.5 seconds, the total is 3.4 seconds and a fast runner is safe easily. If the pitcher throws in 1.2 seconds, the total is 3.1 seconds and you can get the out. In youth baseball, rather than chasing numbers, focus on not lifting your leg high and changing your pause before each pitch.',
       '[Rhythm change kills steals more than speed] Pitching in the same 1.2 seconds every time lets the runner match your timing. Mixing a pitch after holding 1 second, a pitch after holding 3 seconds, and pickoffs delays the runner’s start.'
     ],
     misconception: 'Thinking quick means hurrying your arm makes only your upper body rush and the ball sail high. Quick means only cutting the leg lift height in half to shorten the time to landing. Your arm swing keeps its normal rhythm.',
@@ -2245,7 +2245,7 @@ window.BD_TERMS_EN = {
       name: 'Slide step: 1.2-second shadow timing',
       steps: [
         'From a still set position, do not lift your front foot to knee height. Float it 10 centimeters above the ground and stride straight out, a slide step.',
-        'Have someone time with a stopwatch from when your leg starts moving to when the mitt pops, or to release. Aim for the 1.2-second range.',
+        'Have someone time with a stopwatch from when your leg starts moving to when the mitt pops, or to release. For high school and older, the guide is the 1.2-second range. In youth baseball, check whether you got faster than your last time.',
         'Practice mixing at random: hold 1 second and pitch, hold 3 seconds and pitch, hold 2 seconds and pick off to first.'
       ],
       reps: '5 of each pattern',
@@ -2258,7 +2258,7 @@ window.BD_TERMS_EN = {
     symptoms: ['You are scared of balks', 'The umpire warns you', 'You get caught on pickoffs and the set'],
     translation: 'With runners on, a balk is called when the pitcher makes an illegal move that deceives the batter or runners, such as stopping, faking a throw, an unnatural step, or not coming still. In principle the ball is dead and every runner advances one base.',
     why: [
-      '[One pitch gives away bases] A balk gives every runner one base for free, which can bring in a run or move a runner into scoring position.',
+      '[One pitch gives away bases] A balk, as a rule, gives every runner one base (with exceptions, such as when the batter hits the balk pitch and everyone moves up at least one base), which can bring in a run or move a runner into scoring position.',
       '[The big premise: no runners, no balk] With no runners on, no movement is a balk. An illegal pitch to the batter is just a ball.'
     ],
     misconception: 'Memorizing only that your foot must point toward the base on a pickoff leaves you unsure about angles. The base idea is to keep your pivot foot, the foot on the rubber, still, and step with your stride foot and body toward the base you want to throw to, first or second. In the set position, you also cannot move until both hands come together and you stop completely.',
@@ -2627,7 +2627,7 @@ window.BD_TERMS_EN = {
       name: 'Same window, same path: fastball and breaking ball pair practice',
       steps: [
         'In pitching practice, throw one high fastball, and have the catcher (or a mark on the net) remember the release height and the first part of the path.',
-        'On the next pitch, throw a slider (or changeup) from exactly the same arm swing and the same height window, and have them check whether it passed through the same path as the fastball most of the way.',
+        'On the next pitch, throw a slider (or changeup) from exactly the same arm swing and the same height window (only for players whose age group and tournament allow breaking balls), and have them check whether it passed through the same path as the fastball most of the way.',
         'Repeat in pairs of 2 pitches (such as high fastball, then same-path slider), so the release point does not shift.'
       ],
       reps: '6 sets of 2-pitch pairs',
@@ -2642,7 +2642,7 @@ window.BD_TERMS_EN = {
     note: 'For choking up with two strikes, see \"With two strikes, choke up\".',
     why: [
       '[In batter counts, the fastball comes] At 2 balls and 0 strikes, or 3 balls and 1 strike, the pitcher does not want a walk, so the chance of a fastball thrown to get a strike (in a hittable spot) jumps up. Taking a full swing without hesitating there is the strong hitter rule.',
-      '[In pitcher counts (after 2 strikes), balls increase] At 0-2 or 1-2, the pitcher aims for a swing and miss with a breaking ball dropping from the strike zone to below it, or a high pitch to chase. The batter widens the zone a little and waits deeper so they can handle breaking balls too.'
+      '[In pitcher counts (after 2 strikes), balls increase] At 0-2 or 1-2, the pitcher aims for a swing and miss with a breaking ball dropping from the strike zone to below it, or a high pitch to chase (breaking balls may be banned or limited by age group or tournament, such as in Japanese elementary-school baseball). The batter widens the zone a little and waits deeper so they can handle breaking balls too.'
     ],
     theoryCompare: {
       traditional: 'Advice was mostly by feel: swing at everything from the first pitch, wait for a pitch you like until 2 strikes.',
