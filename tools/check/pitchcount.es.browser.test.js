@@ -114,7 +114,7 @@ test("PitchCount のスペイン語版の画面（文言・ルールの文・日
       // 設定：出典と確認日、言語の切りかえ
       await tab(page, "settings");
       const settings = await page.locator("#main").innerText();
-      assert.match(settings, /Fuentes de las reglas \(revisadas el 29 de diciembre de 2026\)/, `${name}：出典の見出し`);
+      assert.match(settings, /Fuentes de las reglas \(revisadas el 2 de enero de 2027\)/, `${name}：出典の見出し`);
       assert.equal(await page.locator('#main a[hreflang="ja"]').getAttribute("href"), "/PitchCount/");
       assert.equal(await page.locator('#main a[hreflang="en"]').getAttribute("href"), "/PitchCount/en/");
       assert.match(settings, /Los registros se guardan por separado para cada idioma/);

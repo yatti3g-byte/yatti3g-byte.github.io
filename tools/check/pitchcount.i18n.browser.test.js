@@ -229,6 +229,10 @@ const AUDIT_FIXES = {
 "    'board.editPlayers':'投手を追加・編集する',\n    'board.limitNote':'残りの球数は、大会ルールの上限までの数で、安全に投げられる量ではありません。練習で投げた球や、痛み・疲れは入っていません。痛みのある選手は投げさせないでください。',\n    'player.class':'区分',"
 ],
 [
+"    'cq.rule.window':'- 1日はその日の合計（1日2試合なら2試合の合計）。連続2日は前日とその日の合計。1週間はその日を含む直近7日間の合計。',",
+"    'cq.rule.window':'- 1日はその日の合計（1日2試合なら2試合の合計）。連続2日は前日とその日の合計。1週間は、アプリの計算ではその日を含む直近7日間の合計。大会の数え方が違う場合は、大会要項を優先する。',"
+],
+[
 "    'cq.intro':'あなたは少年野球チームの監督・コーチの、投手起用の参謀です。下の「記録」は、球数カウントアプリ PitchCount が記録した登板と、団体の球数ルールから計算したものです。',",
 "    'cq.intro':'あなたは少年野球・高校野球のチームの監督・コーチの、投手起用の参謀です。下の「記録」は、球数カウントアプリ PitchCount が記録した登板と、団体の球数ルールから計算したものです。',"
 ],
@@ -242,19 +246,15 @@ const AUDIT_FIXES = {
 ],
 [
 "      boys:{name:'ボーイズリーグ（日本少年野球連盟）',short:'ボーイズリーグ',desc:'1日80球・連続2日で120球。連続2日で80球を超えたら3日目は投げられない。3連投は1日40球まで、4連投は禁止',\n        lines:['- 上限：1日80球、連続する2日間で120球','- 連続する2日間で80球を超えたら、3日目は投げられない。3日続けて投げる日は、その日40球まで。4日続けて投げることはできない']},\n      little:{name:'リトルリーグ',short:'リトルリーグ',desc:'リトル年齢で1日50〜95球（11〜12歳は85球）と休養日。3日続けては投げられない',",
-"      boys:{name:'ボーイズリーグ 中学生の部（日本少年野球連盟）',short:'ボーイズ中学生',desc:'1日80球・連続2日で120球。連続2日で80球を超えたら3日目は投げられない。3連投は1日40球まで、4連投は禁止。小学生の部は「自分で決める」で',\n        lines:['- 上限：1日80球、連続する2日間で120球','- 連続する2日間で80球を超えたら、3日目は投げられない。3日続けて投げる日は、その日40球まで。4日続けて投げることはできない',\n          '- 打席の途中で上限に達したら、その打者の打席が終わるまで投げられ、超えた分は数えない。アプリは投げた球をすべて数えるので、残りが少なめに出る',\n          '- ボークの球は数えない。同じ日に2試合で投げたら、連続2日投げたとみなす（アプリは1日として計算する）。練習試合も対象',\n          '- 小学生の部は、1日70球・連続2日で105球、3日続けては投げられない。「自分で決める」で1日70球・連続2日105球を入れる（3日続けて投げることは、アプリでは止めない）']},\n      little:{name:'リトルリーグ',short:'リトルリーグ',desc:'リトル年齢で1日50〜95球（11〜12歳は85球）と休養日。3日続けては投げられない。投げるのは1日1試合まで',"
+"      boys:{name:'ボーイズリーグ 中学生の部（日本少年野球連盟）',short:'ボーイズ中学生',desc:'1日80球・連続2日で120球。連続2日で80球を超えたら3日目は投げられない。3連投は1日40球まで、4連投は禁止。小学生の部は「自分で決める」で',\n        lines:['- 上限：1日80球、連続する2日間で120球','- 連続する2日間で80球を超えたら、3日目は投げられない。3日続けて投げる日は、その日40球まで。4日続けて投げることはできない',\n          '- 打席の途中で上限に達したら、その打者の打席が終わるまで投げられ、超えた分は数えない。アプリは投げた球をすべて数えるので、残りが少なめに出る',\n          '- ボークの球は数えない。同じ日に2試合で投げたら、連続2日投げたとみなす（アプリは1日として計算する）。練習試合も対象',\n          '- 連続する2日間で80球を超えた投手と、3日続けて投げた投手は、翌日はキャッチャーとしても出場できない（アプリではキャッチャーは数えない）',\n          '- 小学生の部は、1日70球・連続2日で105球、3日続けては投げられない。「自分で決める」で1日70球・連続2日105球を入れる（3日続けて投げることは、アプリでは止めない）',\n          '- キッズの部（4年生以下）は、1日50球まで、2日続けて投げることはできない。「自分で決める」で1日50球を入れる（2日続けて投げることは、アプリでは止めない）']},\n      little:{name:'リトルリーグ',short:'リトルリーグ',desc:'リトル年齢で1日50〜95球（11〜12歳は85球）と休養日。3日続けては投げられない。投げるのは1日1試合まで',"
 ],
 [
 "        lines:['- 1日の上限（リトル年齢）：8歳以下50球、9〜10歳75球、11〜12歳85球、13〜14歳95球','- 休養日：1日に21〜35球で1日、36〜50球で2日、51〜65球で3日、66球以上で4日（20球以下は休養日なし）。たとえば土曜に40球なら、日・月が休みで火曜から投げられる','- 3日続けて投げることはできない（20球以下の日も数える）']},",
-"        lines:['- 1日の上限（リトル年齢）：8歳以下50球、9〜10歳75球、11〜12歳85球、13〜14歳95球','- 休養日：1日に21〜35球で1日、36〜50球で2日、51〜65球で3日、66球以上で4日（20球以下は休養日なし）。たとえば土曜に40球なら、日・月が休みで火曜から投げられる','- 3日続けて投げることはできない（20球以下の日も数える）',\n          '- 打席の途中で上限に達したら、その打者が塁に出るかアウトになるまでは投げられる。休養日は、その打者への1球目の時点の球数で決まる。アプリは投げた球の合計で決めるので、境目をまたいだ日は休養日が1日多く出ることがある',\n          '- 投げられるのは1日1試合まで（メジャー・マイナー・インターメディエート）。41球以上投げた日は、その日キャッチャーはできない。キャッチャーを4イニング以上した日は投げられない（アプリではキャッチャーは数えない）']},"
+"        lines:['- 1日の上限（リトル年齢）：8歳以下50球、9〜10歳75球、11〜12歳85球、13〜14歳95球','- 休養日：1日に21〜35球で1日、36〜50球で2日、51〜65球で3日、66球以上で4日（20球以下は休養日なし）。たとえば土曜に40球なら、日・月が休みで火曜から投げられる','- 3日続けて投げることはできない（20球以下の日も数える）',\n          '- 打席の途中で上限に達したら、その打者が塁に出るかアウトになるまでは投げられる。休養日は、その打者への1球目の時点の球数で決まる。アプリは投げた球の合計で決めるので、境目をまたいだ日は休養日が1日多く出ることがある',\n          '- 投げられるのは1日1試合まで（メジャー・マイナー・インターメディエート）。41球以上投げると、その日はキャッチャーができない。ただし、打者の途中で40球に達し、その打者を終わらせて次の打者へ投げる前にマウンドを離れた場合は、合計が41球以上でもキャッチャーができる。キャッチャーを4イニング以上した日は投げられない（アプリではキャッチャーは数えない）']},"
 ],
 [
-"      '学童・中学軟式：全日本軟式野球連盟「2026年 競技者必携改訂について」。学童部は1週間210球以内（4年生以下180球）が新設、少年部は1週間350球以内を追加。 <a href=\"https://jsbb.or.jp/docs/ef12bb25f222e15e423c170cdf1cc501576ca00d.pdf\">PDF</a>',",
-"      '学童・中学軟式：全日本軟式野球連盟「2026年 競技者必携改訂について（訂正版）」（2026年2月6日）。学童部は1週間210球以内（4年生以下180球）が新設、少年部は1週間350球以内を追加（少年部の1週間は、試合で実際に投げた球の合計）。タイムが宣告されたあとに投げた球も数える。 <a href=\"https://jsbb.or.jp/docs/6db2086a4c72666b829666071660a780284aa5ed.pdf\">PDF</a>（2027年1月2日に確認）',"
-],
-[
-"      'ボーイズ：2022年のガイドライン。1日80球、連続する2日間で120球以内。連続2日間で80球を超えたら3日目は投球禁止、3連投は1日40球以内、4連投は禁止。',\n      'リトルリーグ：日本リトルリーグ野球協会は、世界リトルリーグの公認規定・競技規則を使っています（協会「リトルリーグ内規（2024年）」）。1日の上限はリトル年齢で決まり、8歳以下50球・9〜10歳75球・11〜12歳85球・13〜14歳95球。休養日は21〜35球で1日、36〜50球で2日、51〜65球で3日、66球以上で4日。どんな場合も3日続けて投げることはできません（世界リトルリーグ Regulation VI、リトルリーグ信越連盟「2024年度 大会規則」。この項目は2026年12月26日に確認）。 <a href=\"https://www.littleleague.org/playing-rules/pitch-count/\">Regulation VI</a>',\n      '「1週間」は、その日を含む直近7日間で計算しています。大会によって数え方や上限が違うことがあるので、大会要項を確かめてください。'",
-"      'ボーイズ：日本少年野球連盟のガイドライン（2022年、中学生の部）。1日80球、連続する2日間で120球以内。連続2日間で80球を超えたら3日目は投球禁止、3連投は1日40球以内、4連投は禁止。小学生の部は「小学生投手の投球制限統一ガイドライン」で1日70球・連続2日105球・3連投禁止。打席の途中で上限に達したらその打席の終わりまで投げられ超過分は数えない、ボークは数えない、ダブルヘッダーで2試合投げたら連続2日とみなす（日本少年野球連盟 中日本ブロックの大会資料。2027年1月2日に確認）。 <a href=\"https://boys-nakanihon.com/data/upload/ubMGPnxs.pdf\">大会資料</a>',\n      'リトルリーグ：日本リトルリーグ野球協会は、世界リトルリーグの公認規定・競技規則を使っています（協会「リトルリーグ内規（2024年）」）。1日の上限はリトル年齢で決まり、8歳以下50球・9〜10歳75球・11〜12歳85球・13〜14歳95球。休養日は21〜35球で1日、36〜50球で2日、51〜65球で3日、66球以上で4日。どんな場合も3日続けて投げることはできません打席の途中で上限に達したらその打者が終わるまで投げられ、休養日はその打者への1球目の時点の球数で決まる。投げるのは1日1試合まで。41球以上投げた日はキャッチャー不可、キャッチャーを4イニング以上した日は投手不可（世界リトルリーグ Regulation VI、リトルリーグ信越連盟「2024年度 大会規則」。2027年1月2日に確認）。 <a href=\"https://www.littleleague.org/playing-rules/pitch-count/\">Regulation VI</a>',\n      '「1週間」は、どの団体もアプリでは、その日を含む直近7日間で計算しています。大会によって数え方や上限が違うことがあるので、大会要項を確かめてください。',\n      '高校：日本高等学校野球連盟「高校野球特別規則」28（2025年）。 <a href=\"https://www.jhbf.or.jp/memberschool/umpire/specialrule_2025_1.pdf\">PDF</a>（2026年11月26日に確認）'"
+"      '学童・中学軟式：全日本軟式野球連盟「2026年 競技者必携改訂について」。学童部は1週間210球以内（4年生以下180球）が新設、少年部は1週間350球以内を追加。 <a href=\"https://jsbb.or.jp/docs/ef12bb25f222e15e423c170cdf1cc501576ca00d.pdf\">PDF</a>',\n      '高校：日本高野連は「1週間500球」を2025年度から正式な高校野球特別規則にしました。規定では、登板中に500球に達したら、その打者との対戦が終わるまで投げられ、降板した投手は再登板できません。アプリは500球に達した投手を「投げられない」と表示し、選ぶときに確認を出しますが、再登板を止めはしません。対象は公式大会で、1週間は大会の日程で数えます（アプリは直近7日間の参考値）。',\n      'ボーイズ：2022年のガイドライン。1日80球、連続する2日間で120球以内。連続2日間で80球を超えたら3日目は投球禁止、3連投は1日40球以内、4連投は禁止。',\n      'リトルリーグ：日本リトルリーグ野球協会は、世界リトルリーグの公認規定・競技規則を使っています（協会「リトルリーグ内規（2024年）」）。1日の上限はリトル年齢で決まり、8歳以下50球・9〜10歳75球・11〜12歳85球・13〜14歳95球。休養日は21〜35球で1日、36〜50球で2日、51〜65球で3日、66球以上で4日。どんな場合も3日続けて投げることはできません（世界リトルリーグ Regulation VI、リトルリーグ信越連盟「2024年度 大会規則」。この項目は2026年12月26日に確認）。 <a href=\"https://www.littleleague.org/playing-rules/pitch-count/\">Regulation VI</a>',\n      '「1週間」は、その日を含む直近7日間で計算しています。大会によって数え方や上限が違うことがあるので、大会要項を確かめてください。'",
+"      '学童・中学軟式：全日本軟式野球連盟「2026年 競技者必携改訂について（訂正版）」（2026年2月6日）。学童部は1週間210球以内（4年生以下180球）が新設、少年部は1週間350球以内を追加（少年部の1週間は、試合で実際に投げた球の合計）。タイムが宣告されたあとに投げた球も数える。 <a href=\"https://jsbb.or.jp/docs/6db2086a4c72666b829666071660a780284aa5ed.pdf\">PDF</a>（2027年1月2日に確認）',\n      '高校：日本高野連は「1週間500球」を2025年度から正式な高校野球特別規則にしました。規定では、登板中に500球に達したら、その打者との対戦が終わるまで投げられ、降板した投手は再登板できません。アプリは500球に達した投手を「投げられない」と表示し、選ぶときに確認を出しますが、再登板を止めはしません。対象は公式大会で、1週間は大会の日程で数えます（アプリは直近7日間の参考値）。 日本高等学校野球連盟「高校野球特別規則」28（2025年）。 <a href=\"https://www.jhbf.or.jp/memberschool/umpire/specialrule_2025_1.pdf\">PDF</a>（2026年11月26日に確認）',\n      'ボーイズ：日本少年野球連盟のガイドライン（2022年、中学生の部）。1日80球、連続する2日間で120球以内。連続2日間で80球を超えたら3日目は投球禁止、3連投は1日40球以内、4連投は禁止。連続2日間で80球を超えた投手と3連投した投手は、翌日は捕手としても出場できない。小学生の部は「小学生投手の投球制限統一ガイドライン」で1日70球・連続2日105球・3連投禁止。キッズの部（4年生以下）は1日50球・連投禁止（日本少年野球連盟「中学生投手の投球制限ガイドライン 2022年版」）。打席の途中で上限に達したらその打席の終わりまで投げられ超過分は数えない、ボークは数えない、ダブルヘッダーで2試合投げたら連続2日とみなす（日本少年野球連盟 中日本ブロックの大会資料、愛知県東支部予選の大会規定。2027年1月2日に確認）。 <a href=\"https://boysleague-jp.org/wp-content/uploads/2023/03/tamakazugaido_4.pdf\">ガイドライン</a>・<a href=\"https://boys-nakanihon.com/data/upload/ubMGPnxs.pdf\">大会資料</a>',\n      'リトルリーグ：日本リトルリーグ野球協会は、世界リトルリーグの公認規定・競技規則を使っています（協会「リトルリーグ内規（2024年）」）。1日の上限はリトル年齢で決まり、8歳以下50球・9〜10歳75球・11〜12歳85球・13〜14歳95球。休養日は21〜35球で1日、36〜50球で2日、51〜65球で3日、66球以上で4日。どんな場合も3日続けて投げることはできません。打席の途中で上限に達したらその打者が終わるまで投げられ、休養日はその打者への1球目の時点の球数で決まる。投げるのは1日1試合まで。41球以上投げた日はキャッチャー不可（打者の途中で40球に達し、その打者で降りた場合を除く）、キャッチャーを4イニング以上した日は投手不可（世界リトルリーグ Regulation VI、リトルリーグ信越連盟「2024年度 大会規則」。2027年1月2日に確認）。 <a href=\"https://www.littleleague.org/playing-rules/pitch-count/\">Regulation VI</a>',\n      '「1週間」は、どの団体もアプリでは、その日を含む直近7日間で計算しています。大会によって数え方や上限が違うことがあるので、大会要項を確かめてください。'"
 ],
 [
 "      (w?'<p class=\"why\">'+esc(w)+'</p>':'')+'</li>';}).join('')+'</ul>';\n  h+='<div class=\"row\"><button class=\"btn primary\" data-act=\"tab\" data-v=\"count\">'+(D.live?t('board.backToCount'):t('board.startCount'))+'</button><button class=\"btn\" data-act=\"shareBoard\">'+t('board.shareLine')+'</button></div>';",
@@ -277,6 +277,10 @@ const AUDIT_FIXES = {
 "  'board.editPlayers': 'Add or edit pitchers',\n  'board.limitNote': 'The pitches left are the count up to the league or tournament limit, not a safe amount. They don’t include practice throws, pain, or fatigue. Don’t let a player with pain pitch.',\n  'player.class': 'Age group',"
 ],
 [
+"  'cq.rule.window': '- \"Per day\" is the total for that day (both games on a doubleheader day). \"2 days in a row\" is the day before plus that day. \"Per week\" is the last 7 days including that day.',",
+"  'cq.rule.window': '- \"Per day\" is the total for that day (both games on a doubleheader day). \"2 days in a row\" is the day before plus that day. \"Per week\" is, in this app, the last 7 days including that day. If the tournament counts it differently, follow the tournament rules.',"
+],
+[
 "  'cq.intro': 'You are an assistant to the manager and coaches of a youth baseball team, helping them decide how to use their pitchers. The \"Records\" below are outings logged in the pitch count app PitchCount, and numbers the app calculated from the league\\'s pitch count rules.',",
 "  'cq.intro': 'You are an assistant to the manager and coaches of a youth or high school baseball team, helping them decide how to use their pitchers. The \"Records\" below are outings logged in the pitch count app PitchCount, and numbers the app calculated from the league\\'s pitch count rules.',"
 ],
@@ -291,6 +295,10 @@ const AUDIT_FIXES = {
 "  'board.editPlayers': 'Agregar o editar lanzadores',\n  'board.limitNote': 'Los lanzamientos que quedan son los que faltan para el límite de la liga o del torneo, no una cantidad segura. No incluyen lo lanzado en práctica, el dolor ni el cansancio. No dejes lanzar a un jugador con dolor.',\n  'player.class': 'Grupo de edad',"
 ],
 [
+"  'cq.rule.window': '- “Por día” es el total de ese día (los dos juegos en un día de doble juego). “2 días seguidos” es el día anterior más ese día. “Por semana” son los últimos 7 días contando ese día.',",
+"  'cq.rule.window': '- “Por día” es el total de ese día (los dos juegos en un día de doble juego). “2 días seguidos” es el día anterior más ese día. “Por semana” son, en esta app, los últimos 7 días contando ese día. Si el torneo lo cuenta de otra forma, sigue las reglas del torneo.',"
+],
+[
 "  'cq.intro': 'Tu papel es ayudar al mánager y a los coaches de un equipo de béisbol juvenil a decidir cómo usar a sus lanzadores. Los “Registros” de abajo son salidas anotadas en PitchCount, una app para contar lanzamientos, y números que la app calculó con las reglas de conteo de lanzamientos de la liga.',",
 "  'cq.intro': 'Tu papel es ayudar al mánager y a los coaches de un equipo de béisbol juvenil o de preparatoria a decidir cómo usar a sus lanzadores. Los “Registros” de abajo son salidas anotadas en PitchCount, una app para contar lanzamientos, y números que la app calculó con las reglas de conteo de lanzamientos de la liga.',"
 ],
@@ -302,17 +310,37 @@ const AUDIT_FIXES = {
 "/PitchCount/data/en/rules.js": [
 [
 "// 出典（2026-12-25 確認）：",
-"// 出典（2026-12-25 確認。リトルの打席の途中・1日1試合・キャッチャーの行は 2027-01-02 に確認）："
+"// 出典（2027-01-02 確認）："
+],
+[
+"  checked: 'December 25, 2026',",
+"  checked: 'January 2, 2027',"
 ],
 [
 "        '- A player may not pitch on 3 days in a row'",
-"        '- A player may not pitch on 3 days in a row',\n        '- If the limit is reached during an at-bat, the pitcher may finish that batter. Rest days are based on the count at the first pitch to that batter. This app uses the total pitches thrown, so it may show one extra rest day when a threshold is crossed during an at-bat',\n        '- Minor, Major and Intermediate (50-70) players may pitch in only one game a day. A player who throws 41 or more pitches may not catch for the rest of that day, and a player who catches 4 or more innings may not pitch that day (this app doesn’t track catching)'"
+"        '- A player may not pitch on 3 days in a row',\n        '- If the limit is reached during an at-bat, the pitcher may finish that batter. Rest days are based on the count at the first pitch to that batter. This app uses the total pitches thrown, so it may show one extra rest day when a threshold is crossed during an at-bat',\n        '- Minor, Major and Intermediate (50-70) players may pitch in only one game a day. A player who throws 41 or more pitches may not catch for the rest of that day, unless they reached 40 during an at-bat and left the mound after finishing that batter, before pitching to another one. And a player who catches 4 or more innings may not pitch that day (this app doesn’t track catching)'"
+],
+[
+"    'Little League: Little League Baseball Regulation VI. Daily limit by league age: 6-8: 50, 9-10: 75, 11-12: 85, 13-16: 95. Rest days for league age 14 and under: 21-35 pitches 1 day, 36-50 2 days, 51-65 3 days, 66 or more 4 days. For 15-16: 31-45 pitches 1 day, 46-60 2 days, 61-75 3 days, 76 or more 4 days. A player may never pitch on 3 consecutive days. A pitcher who reaches the limit during an at-bat may finish that batter. <a href=\"https://www.littleleague.org/playing-rules/pitch-count/\" target=\"_blank\" rel=\"noopener\">littleleague.org</a>',",
+"    'Little League: Little League Baseball Regulation VI. Daily limit by league age: 6-8: 50, 9-10: 75, 11-12: 85, 13-16: 95. Rest days for league age 14 and under: 21-35 pitches 1 day, 36-50 2 days, 51-65 3 days, 66 or more 4 days. For 15-16: 31-45 pitches 1 day, 46-60 2 days, 61-75 3 days, 76 or more 4 days. A player may never pitch on 3 consecutive days. A pitcher who reaches the limit during an at-bat may finish that batter. A pitcher may finish the batter when reaching the limit, and rest days are based on the count at the first pitch to that batter. One game a day for Minors, Majors and Intermediate. 41 or more pitches: no catching that day (except when 40 was reached during an at-bat and the pitcher left after that batter). Catching 4 or more innings: no pitching that day. <a href=\"https://www.littleleague.org/playing-rules/pitch-count/\" target=\"_blank\" rel=\"noopener\">littleleague.org</a>',"
 ]
 ],
 "/PitchCount/data/es/rules.js": [
 [
+"// 出典（2026-12-29 確認）：",
+"// 出典（2027-01-02 確認。打席の途中・1日1試合・キャッチャーの行を足した日）："
+],
+[
+"  checked: '29 de diciembre de 2026',",
+"  checked: '2 de enero de 2027',"
+],
+[
 "        '- Un jugador no puede lanzar 3 días seguidos'",
-"        '- Un jugador no puede lanzar 3 días seguidos',\n        '- Si llega al límite durante un turno al bate, el lanzador puede terminar con ese bateador. Los días de descanso se cuentan con los lanzamientos que llevaba en el primer lanzamiento a ese bateador. Esta app usa el total lanzado, así que puede mostrar un día de descanso de más cuando se cruza un límite durante un turno',\n        '- En Minors, Majors e Intermedia (50-70) solo se puede lanzar en un juego por día. Quien lanza 41 o más no puede ser receptor el resto del día, y quien es receptor 4 entradas o más no puede lanzar ese día (esta app no cuenta el trabajo de receptor)'"
+"        '- Un jugador no puede lanzar 3 días seguidos',\n        '- Si llega al límite durante un turno al bate, el lanzador puede terminar con ese bateador. Los días de descanso se cuentan con los lanzamientos que llevaba en el primer lanzamiento a ese bateador. Esta app usa el total lanzado, así que puede mostrar un día de descanso de más cuando se cruza un límite durante un turno',\n        '- En Minors, Majors e Intermedia (50-70) solo se puede lanzar en un juego por día. Quien lanza 41 o más no puede ser receptor el resto del día, salvo si llegó a 40 durante un turno al bate y dejó el montículo al terminar con ese bateador, antes de lanzarle a otro. Y quien es receptor 4 entradas o más no puede lanzar ese día (esta app no cuenta el trabajo de receptor)'"
+],
+[
+"    'Pequeñas Ligas: Regulación VI de Little League Baseball. Límite diario según la edad de liga: 6-8: 50, 9-10: 75, 11-12: 85, 13-16: 95. Días de descanso para edad de liga de 14 o menos: 21-35 lanzamientos 1 día, 36-50 2 días, 51-65 3 días, 66 o más 4 días. Para 15-16: 31-45 lanzamientos 1 día, 46-60 2 días, 61-75 3 días, 76 o más 4 días. Un jugador nunca puede lanzar 3 días seguidos. Un lanzador que llega al límite durante un turno al bate puede terminar con ese bateador. <a href=\"https://www.littleleague.org/playing-rules/pitch-count/\" target=\"_blank\" rel=\"noopener\">littleleague.org</a> (en inglés)',",
+"    'Pequeñas Ligas: Regulación VI de Little League Baseball. Límite diario según la edad de liga: 6-8: 50, 9-10: 75, 11-12: 85, 13-16: 95. Días de descanso para edad de liga de 14 o menos: 21-35 lanzamientos 1 día, 36-50 2 días, 51-65 3 días, 66 o más 4 días. Para 15-16: 31-45 lanzamientos 1 día, 46-60 2 días, 61-75 3 días, 76 o más 4 días. Un jugador nunca puede lanzar 3 días seguidos. Un lanzador que llega al límite durante un turno al bate puede terminar con ese bateador. <a href=\"https://www.littleleague.org/playing-rules/pitch-count/\" target=\"_blank\" rel=\"noopener\">littleleague.org</a> (en inglés) El lanzador puede terminar con el bateador al llegar al límite, y el descanso se cuenta con los lanzamientos al primer lanzamiento a ese bateador. Un juego por día en Minors, Majors e Intermedia. 41 lanzamientos o más: no puede ser receptor ese día (salvo si llegó a 40 durante un turno y salió al terminar con ese bateador). Receptor 4 entradas o más: no puede lanzar ese día.',"
 ]
 ]
 };

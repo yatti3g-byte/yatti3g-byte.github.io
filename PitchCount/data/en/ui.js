@@ -126,7 +126,7 @@ window.PC_UI_EN = {
   'cq.rule.org': '- Rules: {name}',
   'cq.rule.custom': '- Limits: {day} per day, {two} over 2 days in a row, {week} per week',
   'cq.none': 'none',
-  'cq.rule.window': '- "Per day" is the total for that day (both games on a doubleheader day). "2 days in a row" is the day before plus that day. "Per week" is the last 7 days including that day.',
+  'cq.rule.window': '- "Per day" is the total for that day (both games on a doubleheader day). "2 days in a row" is the day before plus that day. "Per week" is, in this app, the last 7 days including that day. If the tournament counts it differently, follow the tournament rules.',
   'cq.rule.finish': '- A pitcher who reaches the limit during a game may finish the current batter.',
   'cq.anon': 'Pitcher {x}',
   'cq.defaultQ': 'Based on the schedule and records below, tell me anything I should notice about how we use our pitchers.',

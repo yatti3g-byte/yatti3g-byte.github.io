@@ -127,7 +127,7 @@ window.PC_UI_ES = {
   'cq.rule.org': '- Reglas: {name}',
   'cq.rule.custom': '- Límites: {day} por día, {two} en 2 días seguidos, {week} por semana',
   'cq.none': 'ninguno',
-  'cq.rule.window': '- “Por día” es el total de ese día (los dos juegos en un día de doble juego). “2 días seguidos” es el día anterior más ese día. “Por semana” son los últimos 7 días contando ese día.',
+  'cq.rule.window': '- “Por día” es el total de ese día (los dos juegos en un día de doble juego). “2 días seguidos” es el día anterior más ese día. “Por semana” son, en esta app, los últimos 7 días contando ese día. Si el torneo lo cuenta de otra forma, sigue las reglas del torneo.',
   'cq.rule.finish': '- Un lanzador que llega al límite durante un juego puede terminar con el bateador actual.',
   'cq.anon': 'Lanzador {x}',
   'cq.defaultQ': 'Con base en el calendario y los registros de abajo, dime qué debería notar sobre cómo usamos a nuestros lanzadores.',
