@@ -80,6 +80,14 @@ test("早稲田式の記号が資料の形になっている（2027-01-01 に NP
   }
 });
 
+test("ヒットの図の文字に、進塁線の印（／＼◇）を重ねて書かない（線は図に描くため）", () => {
+  // 記号（sym）は線も文字で表す（カードには図がないため）。図（diagram）は進塁線を描くので、文字は番号だけにする
+  for (const [id, label] of [["single-hit", "7"], ["double-hit", "9"], ["triple-hit", "8"], ["home-run", "7"], ["infield-hit", "⑥"], ["ground-rule-double", "9"]]) {
+    assert.equal(plays.find(p => p.id === id).diagram.label, label, id);
+  }
+  for (const p of plays) if (p.diagram.bases.length) assert.doesNotMatch(p.diagram.label, /[／＼◇]/, p.id + "：進塁線を描く図に線の印を重ねて書いている");
+});
+
 test("慶應式の記号や説明が残っていない", () => {
   const text = fs.readFileSync(path.join(ROOT, "TapScorebook/data/plays.js"), "utf8");
   assert.doesNotMatch(text, /keio|慶應/);
